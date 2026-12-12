@@ -13,6 +13,7 @@ import os
 import asyncio,sys,json
 from playwright.async_api import async_playwright
 BASE=os.environ.get('GYM_BASE', 'http://localhost:8082')
+NATIVE_PLAN=False  # True for the default (everyone Pro) checks
 SIZES={'phone':(390,844),'tablet':(1024,768),'desktop':(1440,900)}
 SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','11':'/workout-settings','12':'/developer','13':'/menu'}
 MAIN={'home':'3','social':'8','workout':'4','leaderboard':'7','coach':'10'}
@@ -44,8 +45,11 @@ async def shows(pg,target,wait=3000):
         await pg.wait_for_timeout(150); waited+=150
 async def path(pg): return await pg.evaluate("location.pathname")
 async def goto(pg,p,q=''):
+    # Everyone is Pro for now (GYM-289), so a Free check opens with ?plan=free (#936). Addresses that name a plan keep it.
+    if 'plan=' not in q and 'proEnds=' not in q and not NATIVE_PLAN: q=(q+'&' if q else '?')+'plan=free'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
 async def run(size,reps):
+    global NATIVE_PLAN
     w,h=SIZES[size]
     async with async_playwright() as p:
         b=await p.chromium.launch(channel='chrome',args=['--no-sandbox'])
@@ -113,6 +117,16 @@ async def run(size,reps):
             if size!='desktop': await click(pg,'menu-button')
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Pro, monthly' in txt and 'Go Pro' not in txt, f'{size} Pro plan line {txt[:2]}'); ok('Developer panel' not in txt, f'{size} developer line shown to a non developer')
+            # the default, with no plan in the address, is everyone Pro (GYM-289.1): /ad and /go-pro open Home, no Go Pro line
+            NATIVE_PLAN=True
+            for pth in ('/ad','/go-pro'):
+                await goto(pg,pth); ok(await shows(pg,'3'), f'{size} default {pth} shows {await cur(pg)} not Home')
+            await goto(pg,'/')
+            if size!='desktop': await click(pg,'menu-button')
+            txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
+            ok('Go Pro' not in txt, f'{size} default (everyone Pro) shows a Go Pro line {txt[:2]}')
+            ok('Everything free while we test' in txt and 'Pro, monthly' not in txt, f'{size} default plan line (Ryan 2026-12-12): {txt[:2]}')
+            NATIVE_PLAN=False
             # yearly plan line, and swipe to close the Menu (Ryan, 2026-12-07)
             await goto(pg,'/','?plan=pro&proPlan=yearly')
             if size!='desktop': await click(pg,'menu-button')

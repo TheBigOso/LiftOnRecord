@@ -130,7 +130,8 @@ async def run(size, reps):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         for rep in range(reps):
             # 1 Fresh loads: no history, so the fixed back place, named
-            fresh = [('/go-pro', '', 'Home', '/'), ('/workout', '', 'Exercises', '/pick-exercises'), ('/stats', '?plan=pro', 'Home', '/'),
+            # Go Pro is the hidden Free plan while everyone is Pro (GYM-289), so it opens with ?plan=free (#936).
+            fresh = [('/go-pro', '?plan=free', 'Home', '/'), ('/workout', '', 'Exercises', '/pick-exercises'), ('/stats', '?plan=pro', 'Home', '/'),
                      ('/profile', '', 'Home', '/'), ('/progress-photos', '?plan=pro', 'Profile', '/profile'),
                      ('/workout-settings', '', 'Profile', '/profile'), ('/developer', '', 'Home', '/')]
             for route, q, want, dest in fresh:
@@ -202,7 +203,7 @@ async def run(size, reps):
             await back_is(pg, size, 'Stats after going back', 'Leaderboard', '/leaderboard')
 
             # 7 Go Pro always goes back Home (GYM-113), even from a locked card
-            await go(pg, '/leaderboard')
+            await go(pg, '/leaderboard', '?plan=free')
             ok(await tap(pg, S('locked-go-pro', 'screen-7')), f'{size} no Go Pro on the locked Leaderboard')
             await on(pg, '/go-pro')
             await back_is(pg, size, 'Go Pro from the Leaderboard', 'Home', '/')

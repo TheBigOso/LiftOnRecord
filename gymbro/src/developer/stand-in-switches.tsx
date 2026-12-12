@@ -1,5 +1,5 @@
 /**
- * Stand-in switches: let a developer try the app as Free or Pro, with a workout in progress,
+ * Stand-in switches: let a developer try the app as the hidden Free plan (everyone is Pro for now), with a workout in progress,
  * on a first day with no ads, and so on. They only change this device's stand-in session
  * (src/state/session.ts) and reset on reload. They give no one any access: once accounts live on
  * the server (GYM-43.1, GYM-75), the server decides the plan and developer status, not these switches.
@@ -24,11 +24,11 @@ export function StandInSwitches() {
         For trying screens before the server is built. They change only this device and reset on reload.
       </Text>
       <SwitchRow
-        label="Pro plan"
-        detail="Off is Free, with ads and locked cards"
-        on={session.plan === 'pro'}
-        onChange={(on) => setSession(on ? { plan: 'pro' } : { plan: 'free', proEndsInDays: null })}
-        testID="dev-switch-pro"
+        label="Test: show the Free plan"
+        detail="Test only. Everyone has every feature free for now; this shows the hidden Free plan, with ads and locked cards"
+        on={session.plan === 'free'}
+        onChange={(on) => setSession(on ? { plan: 'free', proEndsInDays: null } : { plan: 'pro' })}
+        testID="dev-switch-free-plan"
       />
       <SwitchRow
         label="Workout in progress"
