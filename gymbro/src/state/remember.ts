@@ -274,13 +274,24 @@ function fill(saved: Loaded) {
   if (finished.length > 0) showHistory(finished);
 }
 
+/** The longest the splash waits for the phone's storage. Reading takes a few hundredths of a second. */
+const LOAD_LIMIT_MS = 5000;
+
 async function start() {
   stage = 'loading';
   try {
-    memory = openPhoneMemory();
-    loaded = await memory.load();
-    for (const problem of loaded.problems) console.warn('[remember]', problem);
-    fill(loaded);
+    const opened = openPhoneMemory();
+    const found = await Promise.race([opened.load(), new Promise<null>((resolve) => setTimeout(() => resolve(null), LOAD_LIMIT_MS))]);
+    if (found === null) {
+      // The storage did not answer. The app opens anyway, in memory, and saves nothing this run, so whatever is on
+      // the phone is left as it is for the next open.
+      console.warn('[remember] the phone storage did not answer in time; nothing is read or saved this run');
+    } else {
+      memory = opened;
+      loaded = found;
+      for (const problem of found.problems) console.warn('[remember]', problem);
+      fill(found);
+    }
   } catch (error) {
     // Never stop the app from opening: it runs as before, in memory.
     console.warn('[remember] could not read what was saved on this phone', error);
