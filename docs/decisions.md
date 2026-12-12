@@ -571,3 +571,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Everyone gets Pro for now. The Free plan is not deleted: its code, limits and paywall stay, and it is turned back on later (#936). (GYM-94)
 - Running the AI coach on each user's own Claude account (the hybrid coach) is a later project, kept in #926; the coach demo page is the reference.
 - AI coach spending alerts at $50, $80 and $95 go to Ryan only; users get no advance warning ("No, I don't want to warn users. That's for me." "You got to warn me though."). (#924)
+
+## 2026-12-12 (chat, answer to question 9 of the wire diagram update)
+- Approved one new package, react-native-webview, so videos play inside the Exercise page on phones: "yes its ok to add playing videos inside the page needs one new package (react-native-webview)". Built as GYM-56.6 on branch gym-56-in-page-video; not yet tried on a real phone. (GYM-56)
