@@ -169,7 +169,8 @@ function MenuLineButton({
         size={20}
         color={line.planLine || active ? colors.accent : colors.textMuted}
       />
-      <Text numberOfLines={1} style={[styles.rowLabel, active && { color: colors.accent }]}>
+      {/* The plan line may wrap to two lines so Ryan's words are never cut off in the narrow desktop side menu (GYM-289.1). */}
+      <Text numberOfLines={line.planLine ? 2 : 1} style={[styles.rowLabel, active && { color: colors.accent }]}>
         {label}
       </Text>
       {badge ? (

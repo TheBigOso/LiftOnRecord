@@ -126,6 +126,15 @@ async def run(size,reps):
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Go Pro' not in txt, f'{size} default (everyone Pro) shows a Go Pro line {txt[:2]}')
             ok('Everything free while we test' in txt and 'Pro, monthly' not in txt, f'{size} default plan line (Ryan 2026-12-12): {txt[:2]}')
+            # the whole sentence is visible, not cut with an ellipsis, at 390, 1024 and 1440 (validation F-1)
+            cut=await pg.evaluate("""()=>{const l=[...document.querySelectorAll('[data-testid="line-plan"]')].find(e=>e.getBoundingClientRect().width>0);if(!l)return 'no line';
+              const t=[...l.querySelectorAll('div')].find(e=>e.children.length===0&&e.textContent.trim()==='Everything free while we test');if(!t)return 'no text';
+              const r=l.getBoundingClientRect(),b=t.getBoundingClientRect();
+              if(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)return 'cut: '+t.scrollWidth+'x'+t.scrollHeight+' in '+t.clientWidth+'x'+t.clientHeight;
+              if(b.left<r.left||b.right>r.right+0.5||b.bottom>r.bottom+0.5||b.top<r.top)return 'outside the orange box';
+              const range=document.createRange();range.selectNodeContents(t);const lines=new Set([...range.getClientRects()].map(x=>Math.round(x.top))).size;
+              return lines<=2?'ok':'more than 2 lines'}""")
+            ok(cut=='ok', f'{size} Menu plan line cut off or missing: {cut}')
             NATIVE_PLAN=False
             # yearly plan line, and swipe to close the Menu (Ryan, 2026-12-07)
             await goto(pg,'/','?plan=pro&proPlan=yearly')
