@@ -1,0 +1,233 @@
+{
+  "shots": [
+    {
+      "name": "workout-twenty-sets",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout",
+          "wait": 700
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "waitFor": "finish-workout",
+          "wait": 900
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 500
+        },
+        {
+          "click": "sets-count"
+        },
+        {
+          "fill": [
+            "sets-count",
+            "20"
+          ]
+        },
+        {
+          "press": "Enter",
+          "wait": 700
+        },
+        {
+          "click": "sets-more",
+          "wait": 600
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "workout-set-20-row",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout",
+          "wait": 700
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "waitFor": "finish-workout",
+          "wait": 900
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 500
+        },
+        {
+          "click": "sets-count"
+        },
+        {
+          "fill": [
+            "sets-count",
+            "20"
+          ]
+        },
+        {
+          "press": "Enter",
+          "wait": 700
+        },
+        {
+          "click": "sets-more",
+          "wait": 600
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 600
+        },
+        {
+          "scroll": "set-row-20",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "your-workout-twenty-sets",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout",
+          "wait": 700
+        },
+        {
+          "waitFor": "yw-card-toggle-barbell-bench-press"
+        },
+        {
+          "click": "yw-card-toggle-barbell-bench-press",
+          "wait": 500
+        },
+        {
+          "fill": [
+            "yw-sets-barbell-bench-press-value",
+            "20"
+          ]
+        },
+        {
+          "press": "Enter",
+          "wait": 700
+        },
+        {
+          "scroll": "yw-sets-barbell-bench-press-value",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "workout-twenty-sets-flow",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "record": true,
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout",
+          "wait": 700
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "waitFor": "finish-workout",
+          "wait": 900
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 500
+        },
+        {
+          "click": "sets-count"
+        },
+        {
+          "fill": [
+            "sets-count",
+            "20"
+          ]
+        },
+        {
+          "press": "Enter",
+          "wait": 1200
+        },
+        {
+          "scroll": "set-row-20",
+          "wait": 1200
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 800
+        },
+        {
+          "click": "sets-more",
+          "wait": 1500
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-set-data.py 10",
+    "python3 scripts/check-stats-server.py 1",
+    "python3 scripts/check-reps-per-set.py 1",
+    "python3 scripts/check-your-workout.py phone 1",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-workout.py tablet 1",
+    "python3 scripts/check-workout.py desktop 1"
+  ]
+}

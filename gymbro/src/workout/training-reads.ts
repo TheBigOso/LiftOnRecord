@@ -35,7 +35,8 @@ function load(): TrainingReads | null {
     const adapter: typeof import('./server') = require('./server');
     return {
       recordsAfterCheck: async (exerciseId, setNumber) =>
-        (await adapter.recordsAfterCheck(exerciseId, setNumber)).map((record) => ({ ...record, unit: record.unit === 'kg' ? 'kg' : 'lb' })),
+        // 'reps' is the unit of most_reps_at_weight, one of the four record kinds (GYM-915).
+        (await adapter.recordsAfterCheck(exerciseId, setNumber)).map((record) => ({ ...record, unit: record.unit === 'kg' || record.unit === 'reps' ? record.unit : 'lb' })),
       compareNow: async () => {
         const sessionId = adapter.currentSessionId();
         return sessionId ? adapter.compareWithLast(sessionId) : [];

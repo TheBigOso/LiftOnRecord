@@ -3,20 +3,29 @@
  * (records-text.test.ts) runs it as is.
  */
 
-/** One record a checked set beats: a set_records row (migration 2040) as the training adapter returns it. */
-export type BeatenRecord = { kind: string; scope: string; value: number; previousBest: number | null; unit: 'lb' | 'kg' };
+/**
+ * One record a checked set beats: a set_records row (migrations 2040 and 11915) as the training adapter returns it.
+ * Four kinds (GYM-915): heaviest, most_reps_at_weight (its value is reps, unit 'reps'), best_one_rep_max, most_volume.
+ * heaviest_for_reps is the older kind a server without migration 11915 still sends.
+ */
+export type BeatenRecord = { kind: string; scope: string; value: number; previousBest: number | null; unit: 'lb' | 'kg' | 'reps' };
 
 const scopeOrder: Record<string, number> = { world: 0, best_ever: 1, '90_days': 2, best_90_days: 2 };
-const kindOrder: Record<string, number> = { heaviest: 1, heaviest_for_reps: 2, most_volume: 3 };
+const kindOrder: Record<string, number> = { heaviest: 1, most_reps_at_weight: 2, heaviest_for_reps: 2, best_one_rep_max: 3, most_volume: 4 };
 
-/** Biggest first, as GYM-203 says: world, then best ever, then 90 days; within one level heaviest, for the reps, most in one set. */
+/**
+ * Biggest first, as GYM-203 says: world, then best ever, then 90 days; within one level heaviest weight, most reps at
+ * the weight, best estimated one-rep max, biggest set (GYM-915).
+ */
 export function biggestFirst(records: BeatenRecord[]): BeatenRecord[] {
   return [...records].sort((a, b) => (scopeOrder[a.scope] ?? 9) - (scopeOrder[b.scope] ?? 9) || (kindOrder[a.kind] ?? 9) - (kindOrder[b.kind] ?? 9));
 }
 
-function amount(value: number, unit: 'lb' | 'kg'): string {
+function amount(value: number, unit: 'lb' | 'kg' | 'reps'): string {
   const rounded = Math.round(value * 10) / 10;
-  return `${rounded.toLocaleString('en-US', { maximumFractionDigits: 1 })} ${unit}`;
+  const text = rounded.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  if (unit === 'reps') return `${text} ${rounded === 1 ? 'rep' : 'reps'}`;
+  return `${text} ${unit}`;
 }
 
 function level(scope: string): string {
@@ -25,6 +34,8 @@ function level(scope: string): string {
 
 function what(kind: string): string {
   if (kind === 'heaviest_for_reps') return 'heaviest weight for these reps';
+  if (kind === 'most_reps_at_weight') return 'most reps at this weight';
+  if (kind === 'best_one_rep_max') return 'best estimated one-rep max';
   if (kind === 'most_volume') return 'most weight in one set';
   return 'heaviest weight';
 }

@@ -1,0 +1,48 @@
+$ python3 scripts/check-set-data.py 10
+{"checks": 31, "unit_tests_passed": 210, "runs": 10, "failed": 0}
+$ python3 scripts/check-stats-server.py 1
+{"checks": 93, "unit_tests_passed": 80, "runs": 1, "failed": 0}
+$ python3 scripts/check-reps-per-set.py 1
+{"checks": 25, "unit_tests_passed": 22, "runs": 1, "failed": 0}
+$ python3 scripts/check-your-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 155,
+ "fails": [
+  "phone sets stop at 10: 13"
+ ]
+}
+$ python3 scripts/check-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 220,
+ "fails": [
+  "phone over 10 sets",
+  "phone empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-workout.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 214,
+ "fails": [
+  "tablet over 10 sets",
+  "tablet empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-workout.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 214,
+ "fails": [
+  "desktop over 10 sets",
+  "desktop empty suggestion sent"
+ ],
+ "notes": []
+}

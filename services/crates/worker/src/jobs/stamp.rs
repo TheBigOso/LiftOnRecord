@@ -6,7 +6,8 @@
 //! it was lifted.
 //!
 //! New sets (logged_on_pro still null) are first checked with `public.lift_hold_reasons`; a set with
-//! any reason gets `held_for_review` and a `lift_reviews` row, then its stamp, in one statement. Sets
+//! any reason gets `held_for_review` and a `lift_reviews` row, then its stamp, in one statement. A
+//! warm-up set (`warm_up`, GYM-915) is never held and never counts as the previous best. Sets
 //! already stamped are stamped again whenever a period changes (a refund or failed payment closes a
 //! period early), for every person who has any period.
 
@@ -71,14 +72,15 @@ pub async fn run(pool: &PgPool) -> Result<StampReport, JobError> {
 /// Checks one new set, holds it when needed, stamps it. Returns whether it was held.
 const NEW_SET: &str = "
 with s as (
-  select l.id, l.user_id, l.exercise_id, l.session_id, l.logged_at, l.reps,
+  select l.id, l.user_id, l.exercise_id, l.session_id, l.logged_at, l.reps, l.warm_up,
          public.training_convert(l.weight, l.unit, 'lb') as w_lb
     from public.set_logs l where l.id = $1
 ), prev as (
   select max(public.training_convert(p.weight, p.unit, 'lb')) as best
     from public.set_logs p, s
    where p.user_id = s.user_id and p.exercise_id = s.exercise_id and p.id <> s.id
-     and p.done and p.deleted_at is null and not p.held_for_review and p.logged_at < s.logged_at
+     and p.done and p.deleted_at is null and not p.held_for_review and not p.warm_up
+     and p.logged_at < s.logged_at
 ), gap as (
   select extract(epoch from s.logged_at - max(p.logged_at)) as secs
     from public.set_logs p, s
@@ -86,7 +88,9 @@ with s as (
      and p.done and p.deleted_at is null and p.logged_at <= s.logged_at
    group by s.logged_at
 ), checked as (
-  select s.*, public.lift_hold_reasons(s.w_lb, s.reps, prev.best, bw.lb, gap.secs, bw.change_7d_lb) as reasons,
+  select s.*,
+         case when s.warm_up then '{}'::text[]
+              else public.lift_hold_reasons(s.w_lb, s.reps, prev.best, bw.lb, gap.secs, bw.change_7d_lb) end as reasons,
          exists (select 1 from public.pro_periods pp
                   where pp.user_id = s.user_id and s.logged_at >= pp.started_at
                     and (pp.ended_at is null or s.logged_at < pp.ended_at)) as on_pro

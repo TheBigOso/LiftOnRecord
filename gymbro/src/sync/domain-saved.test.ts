@@ -169,8 +169,8 @@ test('sets are cleaned the way the server checks them', () => {
   assert.deepEqual(sets[0], { weight: 0, reps: 1, half: false, drop_set: false }, 'half only on the last row');
   assert.deepEqual(sets[1], { weight: 9999, reps: 999, half: false, drop_set: false });
   assert.deepEqual(sets[2], { weight: 22.5, reps: 8, half: false, drop_set: false });
-  const many = cleanSavedSets(Array.from({ length: 14 }, () => ({ weight: 10, reps: 10 })));
-  assert.equal(many?.length, 10, 'at most 10 rows');
+  const many = cleanSavedSets(Array.from({ length: 24 }, () => ({ weight: 10, reps: 10 })));
+  assert.equal(many?.length, 20, 'at most 20 rows (GYM-915)');
 });
 
 test('Save as a workout sends the workout row, then its exercises in order, once', async () => {
@@ -221,6 +221,57 @@ test('an exercise taken out of a saved workout is marked deleted_at and disappea
   assert.deepEqual(there.exercises.map((e) => e.exerciseId), ['push-up']);
   assert.equal(await other.engine.row(TABLES.savedWorkoutExercises, savedExerciseId(W1, 'push-up')).then((r) => r?.exercise_id), 'push-up');
   if (!rulesHaveDeletedAt) console.log('# note: rules.ts must add deleted_at to saved_workout_exercises columns (s8 report)');
+});
+
+test('GYM-915: a saved superset reloads paired, with warm-ups and hold seconds, on this device and another', async () => {
+  const { db, engine } = setup();
+  await saveSavedWorkout(engine, USER, {
+    ...pushDay,
+    exercises: [
+      { exerciseId: 'barbell-bench-press', supersetGroup: 1, sets: [{ weight: 95, reps: 10, warmUp: true }, { weight: 155, reps: 8 }] },
+      { exerciseId: 'pull-up', supersetGroup: 1, sets: [{ weight: 0, reps: 1, seconds: 45 }] },
+      { exerciseId: 'push-up', sets: Array.from({ length: 20 }, () => ({ weight: 0, reps: 15 })) },
+    ],
+  });
+  await engine.sync();
+  const bench = db.table(TABLES.savedWorkoutExercises).get(`${W1}/barbell-bench-press`) as Row;
+  const pullUp = db.table(TABLES.savedWorkoutExercises).get(`${W1}/pull-up`) as Row;
+  const pushUp = db.table(TABLES.savedWorkoutExercises).get(`${W1}/push-up`) as Row;
+  assert.equal(bench.superset_group, 1);
+  assert.equal(pullUp.superset_group, 1);
+  assert.equal('superset_group' in pushUp, false, 'not sent when the exercise has no superset');
+  assert.deepEqual((bench.sets as Row[])[0], { weight: 95, reps: 10, half: false, drop_set: false, warm_up: true });
+  assert.deepEqual((pullUp.sets as Row[])[0], { weight: 0, reps: 1, half: false, drop_set: false, seconds: 45 });
+  assert.equal((pushUp.sets as unknown[]).length, 20, '20 sets are saved');
+
+  const pairs = (read: { exercises: { exerciseId: string; supersetGroup: number | null }[] }) =>
+    read.exercises.map((e) => `${e.exerciseId}:${e.supersetGroup ?? '-'}`);
+  const [here] = await savedWorkouts(engine, USER);
+  assert.deepEqual(pairs(here), ['barbell-bench-press:1', 'pull-up:1', 'push-up:-']);
+  assert.equal(here.exercises[0].sets[0].warmUp, true);
+  assert.equal(here.exercises[1].sets[0].seconds, 45);
+
+  // Another device pulls the saved workout and gets the same pairs.
+  const other = setup();
+  other.db.tables = db.tables;
+  await other.engine.pull(TABLES.savedWorkouts);
+  await other.engine.pull(TABLES.savedWorkoutExercises);
+  const [there] = await savedWorkouts(other.engine, USER);
+  assert.deepEqual(pairs(there), ['barbell-bench-press:1', 'pull-up:1', 'push-up:-']);
+  assert.equal(there.exercises[2].sets.length, 20);
+
+  // Taking the pull-up out of the superset sends null; a number outside 1 to 99 is saved as no superset.
+  await saveSavedWorkout(engine, USER, {
+    ...pushDay,
+    exercises: [
+      { exerciseId: 'barbell-bench-press', supersetGroup: 1, sets: [{ weight: 155, reps: 8 }] },
+      { exerciseId: 'pull-up', supersetGroup: null, sets: [{ weight: 0, reps: 8 }] },
+      { exerciseId: 'push-up', supersetGroup: 100, sets: [{ weight: 0, reps: 15 }] },
+    ],
+  });
+  await engine.sync();
+  assert.equal((db.table(TABLES.savedWorkoutExercises).get(`${W1}/pull-up`) as Row).superset_group, null);
+  assert.equal((db.table(TABLES.savedWorkoutExercises).get(`${W1}/push-up`) as Row).superset_group, null);
 });
 
 test('Edit on the detail screen (GYM-249): a new name, a new order, one taken out and one added, same row', async () => {

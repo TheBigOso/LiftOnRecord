@@ -58,6 +58,7 @@ with ranges (range_key, days) as (values
     join public.workout_sessions w on w.id = d.session_id
     join public.session_exercises e on e.session_id = d.session_id and e.exercise_id = d.exercise_id
    where d.done and d.deleted_at is null and w.deleted_at is null and e.deleted_at is null
+     and not d.warm_up -- GYM-915: warm-ups are left out of weight moved and best weight
      and w.status in ('in_progress', 'finished', 'stopped')
      and d.logged_at >= now() - interval '1825 days'
      and d.logged_at <= now() + interval '1 day'

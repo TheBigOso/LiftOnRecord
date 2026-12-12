@@ -191,6 +191,8 @@ create table public.set_logs (
   logged_at timestamptz,
   logged_on_pro boolean,
   held_for_review boolean not null default false,
+  -- 11915_set_data.sql (GYM-915)
+  warm_up boolean not null default false,
   updated_at timestamptz not null default now(),
   deleted_at timestamptz,
   check (not done or logged_at is not null)
