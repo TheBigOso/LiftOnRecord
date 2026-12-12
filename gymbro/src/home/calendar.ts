@@ -34,6 +34,16 @@ export function todayKey(now: number = Date.now()): string {
   return dayKeyAt(now);
 }
 
+/**
+ * Milliseconds from `now` to the next local midnight, at least 1. The week strip waits this long and then reads
+ * today again, so "today" moves to the new day on its own instead of waiting for a reload (GYM-280).
+ */
+export function msToNextDay(now: number = Date.now()): number {
+  const at = new Date(now);
+  const next = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 0, 0, 0, 0).getTime();
+  return Math.max(1, next - now);
+}
+
 function parts(key: string): { y: number; m: number; d: number } {
   const [y, m, d] = key.split('-').map(Number);
   return { y, m: m - 1, d };
@@ -311,6 +321,18 @@ export function canPlan(key: string, today: string): boolean {
 export function togglePlanned(groups: string[], group: string, order: readonly string[]): string[] {
   const next = groups.includes(group) ? groups.filter((item) => item !== group) : [...groups, group];
   return order.filter((item) => next.includes(item));
+}
+
+/**
+ * Which day of a week the strip shows: the day tapped when it is in that week, else today when the week holds it,
+ * else the newest day trained in that week, else its last day gone by, else its first day.
+ * Today comes before the newest trained day, so Home opens on today and not on yesterday (GYM-280).
+ */
+export function selectedDay<T>(days: Map<string, T[]>, keys: string[], today: string, picked: string | null): string {
+  if (picked && keys.includes(picked)) return picked;
+  if (keys.includes(today)) return today;
+  const goneBy = keys.filter((key) => daysFrom(key, today) >= 0);
+  return newestTrained(days, keys, today) ?? goneBy[goneBy.length - 1] ?? keys[0];
 }
 
 /** How many weeks ahead the week strip pages, so the next days can be planned (GYM-280). */

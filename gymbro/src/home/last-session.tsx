@@ -14,35 +14,38 @@ import { colors, radius, spacing, type } from '@/constants/theme';
 import { useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
+import { useTodayWorkout } from '@/state/today-workout';
+import { convert, weightText, type Units } from '@/stats/data';
 
 import { whenDone, type HistoryEntry } from './history';
 
-/** The numbers of one workout day: sets, and weight moved (sets times reps times kilograms). */
-function day(entries: HistoryEntry[], daysAgo: number) {
+/**
+ * The numbers of one workout day: sets, and weight moved (sets times reps times the weight), in the person's own
+ * unit. The weight of each lift is converted first, as the day's card above does, so the two numbers agree
+ * (GYM-280 fix: Home used to say kg here whatever unit the person uses).
+ */
+function day(entries: HistoryEntry[], daysAgo: number, units: Units) {
   const items = entries.filter((entry) => entry.daysAgo === daysAgo);
   return {
     sets: items.reduce((sum, entry) => sum + entry.sets, 0),
-    kg: items.reduce((sum, entry) => sum + entry.sets * entry.reps * entry.kg, 0),
+    moved: items.reduce((sum, entry) => sum + entry.sets * entry.reps * convert(entry.kg, 'kg', units), 0),
   };
 }
 
-export function lastSessionNumbers(history: HistoryEntry[]) {
+export function lastSessionNumbers(history: HistoryEntry[], units: Units) {
   if (history.length === 0) return null;
   const days = [...new Set(history.map((entry) => entry.daysAgo))].sort((a, b) => a - b);
-  const last = day(history, days[0]);
-  const before = days.length > 1 ? day(history, days[1]) : null;
-  return { daysAgo: days[0], ...last, change: before ? last.kg - before.kg : null };
-}
-
-function kgText(kg: number): string {
-  return `${kg.toLocaleString('en-US')} kg`;
+  const last = day(history, days[0], units);
+  const before = days.length > 1 ? day(history, days[1], units) : null;
+  return { daysAgo: days[0], ...last, change: before ? last.moved - before.moved : null };
 }
 
 export function LastSession() {
   const session = useSession();
   const goTo = useGoTo();
   const openGoPro = useOpenGoPro();
-  const numbers = lastSessionNumbers(session.history);
+  const { units } = useTodayWorkout();
+  const numbers = lastSessionNumbers(session.history, units);
   if (!numbers) return null;
 
   if (session.plan !== 'pro') {
@@ -66,12 +69,12 @@ export function LastSession() {
       </View>
       <Text style={type.small}>{whenDone(numbers.daysAgo)}</Text>
       <Text style={type.bodyBold} testID="last-session-numbers">
-        {numbers.sets} sets, {kgText(numbers.kg)} moved
+        {numbers.sets} sets, {weightText(numbers.moved, units)} moved
       </Text>
       {numbers.change !== null ? (
         <Text style={type.small} testID="last-session-change">
           {numbers.change >= 0 ? '+' : '-'}
-          {kgText(Math.abs(numbers.change))} from last time
+          {weightText(Math.abs(numbers.change), units)} from last time
         </Text>
       ) : null}
     </View>
