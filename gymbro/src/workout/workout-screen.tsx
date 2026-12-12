@@ -25,7 +25,8 @@ import { open, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
-import { setsFor, setTodayWorkout, startingSets, useTodayWorkout } from '@/state/today-workout';
+import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { defaultGoal, goalFromInline } from '@/workout-settings/options';
 
 import { clipLength, hasModel, ModelBox, startingModel, type ModelState } from './model-box';
 import { Comments, Related, SuggestionBox, Videos, WhyItWorks, YourStats } from './sections';
@@ -35,7 +36,7 @@ import { RecordMessageBox } from './record-message';
 import { SaveOffline } from './save-offline';
 import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
-import { suggestedSets } from './suggested';
+import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { exerciseName, finishWorkout, lastTime, markSwappedOut, startWorkout } from './store';
 import { TodayPlan } from './today-plan';
@@ -131,8 +132,10 @@ export function WorkoutScreen() {
   const name = current ? exerciseName(current) : '';
   const last = current ? lastTime(session, current, today.units) : undefined;
   const rows = current ? setsFor(current, last, today) : [];
-  // Suggested weight (last time's) beside the suggested reps (today's plan) for each set (GYM-282).
-  const suggested = current ? suggestedSets(startingSets(last, today), rows.length, last) : [];
+  // The suggested weight beside the suggested reps for each set (GYM-282): the reps of the saved style and a
+  // weight worked out from last time for those reps and the goal's effort, so the goal and style both change it.
+  const goal = goalFromInline(session.goal) ?? defaultGoal;
+  const suggested = current ? suggestedSets(suggestionPlan(today, goal), rows.length, last) : [];
   const starred = session.starredExercises.includes(current);
 
   const show = (id: string) => {
