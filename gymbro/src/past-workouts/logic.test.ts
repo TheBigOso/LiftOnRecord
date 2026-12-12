@@ -126,9 +126,11 @@ test('typed text: problems are shown, not saved', () => {
   assert.match(heavy[0].problem ?? '', /more than 4500 kg/);
 });
 
-test('typed text: more than 10 sets keeps the first 10; the same exercise twice is one exercise', () => {
-  const [many] = parseWorkoutText('Bench 60x5x12', 'kg', find);
-  assert.equal(many.sets.length, 10);
+test('typed text: more than 20 sets keeps the first 20 (GYM-915); the same exercise twice is one exercise', () => {
+  const [many] = parseWorkoutText('Bench 60x5x25', 'kg', find);
+  assert.equal(many.sets.length, 20);
+  // 12 sets, more than the old limit of 10, are all kept.
+  assert.equal(parseWorkoutText('Bench 60x5x12', 'kg', find)[0].sets.length, 12);
   assert.ok(lineUsable(many));
   const lines = parseWorkoutText('Bench 60x8\nBench 70x5', 'kg', find);
   const exercises = exercisesFromLines(lines);
@@ -180,10 +182,10 @@ test('editing the date, exercises and sets', () => {
       ['barbell-full-squat', 1],
     ]
   );
-  // At most 10 sets.
+  // At most 20 sets, the same as the Workout screen (GYM-915).
   let big = draft;
-  for (let i = 0; i < 15; i++) big = addSet(big, 0);
-  assert.equal(big.exercises[0].sets.length, 10);
+  for (let i = 0; i < 30; i++) big = addSet(big, 0);
+  assert.equal(big.exercises[0].sets.length, 20);
 });
 
 test('delete with Undo', () => {

@@ -57,8 +57,8 @@ export type ListWorkout = {
   today?: unknown;
 };
 
-/** The most sets one exercise can have (set_logs.set_number is 1 to 10). */
-export const maxSets = 10;
+/** The most sets one exercise can have: 20, the same as the Workout screen (GYM-915; set_logs.set_number is 1 to 20). */
+export const maxSets = 20;
 /** Heaviest weight the server takes (set_logs check): 9999 lb or 4500 kg. */
 export const maxWeight: Record<Unit, number> = { lb: 9999, kg: 4500 };
 

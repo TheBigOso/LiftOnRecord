@@ -19,7 +19,7 @@
  * Pure TypeScript with relative imports only, so the node unit test (domain-past.test.ts) can run it.
  */
 
-import { sessionExerciseId, setId } from './domain';
+import { MAX_SETS, sessionExerciseId, setId } from './domain';
 import type { SyncEngine } from './engine';
 import { stableId } from './ids';
 import { TABLES } from './rules';
@@ -86,7 +86,7 @@ export async function savePastWorkout(engine: SyncEngine, userId: string, workou
   const sets = (await engine.rows(TABLES.setLogs)).filter((row) => row.session_id === id);
   const limit = workout.unit === 'kg' ? 4500 : 9999;
   for (const exercise of exercises) {
-    const rows = exercise.sets.slice(0, 10);
+    const rows = exercise.sets.slice(0, MAX_SETS);
     for (let i = 0; i < rows.length; i++) {
       const setRowId = setId(id, exercise.id, i + 1);
       const before = sets.find((row) => row.id === setRowId);
