@@ -3,6 +3,9 @@
     "name": "gymbro",
     "slug": "gymbro",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "gymbro",
@@ -48,6 +51,9 @@
         "projectId": "a0ca400a-272a-4dc8-aaad-8f844505f4ad"
       }
     },
-    "owner": "thebigosos-team"
+    "owner": "thebigosos-team",
+    "updates": {
+      "url": "https://u.expo.dev/a0ca400a-272a-4dc8-aaad-8f844505f4ad"
+    }
   }
 }
