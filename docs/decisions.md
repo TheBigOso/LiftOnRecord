@@ -571,3 +571,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Everyone gets Pro for now. The Free plan is not deleted: its code, limits and paywall stay, and it is turned back on later (#936). (GYM-94)
 - Running the AI coach on each user's own Claude account (the hybrid coach) is a later project, kept in #926; the coach demo page is the reference.
 - AI coach spending alerts at $50, $80 and $95 go to Ryan only; users get no advance warning ("No, I don't want to warn users. That's for me." "You got to warn me though."). (#924)
+
+## 2026-12-12 (chat, after the batch 3 validation)
+- Year calendar on Stats (#999): "Keep small squares, make tapping a day optional." The year view is for looking; the small squares stay and are not tapped. Tapping a month name opens the month view (Workout history), where days are full size and tappable. The readability check treats the year squares as display, not as 44 px controls. (GYM-913, GYM-255)
