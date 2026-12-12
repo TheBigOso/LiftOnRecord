@@ -1,0 +1,21 @@
+$ python3 scripts/check-plan.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 214,
+ "fails": []
+}
+$ python3 scripts/check-developer.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 98,
+ "fails": []
+}
+$ python3 scripts/check-shell.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 406,
+ "fails": []
+}
