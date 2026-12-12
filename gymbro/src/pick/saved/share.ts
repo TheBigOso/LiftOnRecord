@@ -13,7 +13,15 @@ import type { SavedWorkout } from './saved-store';
 export type ShareResult = { ok: boolean; message: string };
 
 export async function shareSaved(workout: SavedWorkout): Promise<ShareResult> {
-  const message = shareText(workout);
+  return shareAsText(shareText(workout));
+}
+
+/**
+ * Share any workout text the same way (GYM-253 shares a workout just finished from Stats): the share sheet on a
+ * phone, the browser's share sheet where it has one, else the clipboard. One place, so every Share in the app
+ * says the same thing.
+ */
+export async function shareAsText(message: string): Promise<ShareResult> {
   const canShare = Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.share === 'function');
   if (canShare) {
     try {

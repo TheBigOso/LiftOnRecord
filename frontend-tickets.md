@@ -7411,3 +7411,48 @@ Ideas for later; explore before committing.
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
+
+## GYM-253 Workout finish, summary, then Save or Share, as one smooth path
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 5 Workout to 6 Stats to 7 Leaderboard
+**Build**
+- Asked for by Ryan on 2026-12-09: out of the ranked top 20 of flow and design items he picked this one to build first, saying "the app flow should be number one and app design should be number one".
+- Builds on what GYM-48, GYM-72, GYM-73, GYM-76, GYM-145, GYM-146 and GYM-192 already built: every Finish (the floating Finish workout, the strip's Finish, Finish: see your stats, and Finish workout on the empty card) lands on Stats for the workout just done, with "Workout finished. Undo", the finish-up card (note, Share to friends' activity, Back to the workout, Save as a workout) and the floating Done on Pro, and the short summary on Free. This ticket fills the gaps; it does not rebuild those.
+- Finish and unlogged sets: Ryan's GYM-72 says there is no "are you sure" step on Finish, because Undo and Back to the workout already cover a wrong tap. So no confirm was added; instead the Undo bar names what was left out: "Workout finished. 3 sets not checked off were left out." Where you left off still shows below.
+- The summary opened from Finish: the tiles (weight moved, workouts, sets done, time training), the exercises table, and a new Records card listing each exercise whose heaviest checked set beats every earlier workout ("New best: Barbell Bench Press, 900 lb x 8, best before 165 lb x 6"), or "No new records this time". Stand-in: worked out on the device (src/stats/finish.ts); a server build should read set_records (GYM-226).
+- Save as a workout: an optional "Name it (optional)" box above the button, filled with the Your workout name. Blank keeps the muscle groups and date name (GYM-192). After saving: "Saved as <name>" and an "Open Saved workouts" link to the Saved workouts list on Pick exercises, whose row opens the saved workout detail screen (GYM-249).
+- Share this workout: React Native's own Share through the helper the saved workout detail screen already has (src/pick/saved/share.ts, GYM-249), so no package is added and every Share in the app says the same thing. The share sheet on a phone and in a browser that has one, else the text is copied. The text has the workout name, exercises and set counts, never weights. GYM-25's share link and QR code replace it later.
+- Back from the summary goes Home, and never reopens the workout just finished: Finish dismisses the Workout screen and opens the summary on top of Home (openAfterFinish in src/shell/navigate.ts), so the top bar's Back says Home, and the browser's Back and the phone's Back go Home too. Back to the workout and Undo still reopen it on purpose (GYM-52, GYM-76).
+- Finishing with nothing logged (no set checked off): a plain "Nothing logged yet" card in place of the summary, Free and Pro: "No sets were checked off, so this workout does not count toward your stats or the Leaderboard." with Back to the workout and Close without saving. Close takes it off today's finished list and goes Home. No floating Done, no tiles, no records, no Save.
+- Done is kept as Ryan decided: it opens the Leaderboard (GYM-73, GYM-145 "Do not change it to Home during the build"), and the Leaderboard's own Finish goes Home (GYM-78). The workout is cleared at Finish, so the Resume bar is already gone on the summary, the Leaderboard and Home.
+- The "Saved as" and share lines are white, not orange: orange is kept for things that can be tapped.
+- Open point: everyone reads as Pro for now (GYM-278), so Records and Share are on the summary every signed-in person sees. GYM-145 and GYM-146 fix what the Free summary holds, so Records and Share were left off it; the name box for Save is on both. Ryan decides whether Free keeps them when #936 turns Free back on.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times, in src/stats/finish.test.ts through scripts/check-stats-server.py: recordsIn (heavier, same weight more reps, same weight fewer reps, a first time, an unchecked set, a bodyweight set, only earlier workouts count, one record per exercise), unloggedSets, nothingLogged, undoBarText.
+- Every screen path tested 10 times in a real browser, scripts/check-finish.py: Finish on the strip and the floating Finish, the Undo bar wording, the tiles, the exercises table, the Records card, the note, the floating Done, Share, Save with a name, Open Saved workouts and the saved row opening the detail screen, the top bar's Back, the browser's Back, Done to the Leaderboard, a workout with nothing logged, Close without saving, Back to the workout, and the Free summary.
+- Edge cases: nothing checked off, every set checked off, a blank name, a 60 character name, a bodyweight exercise, a first-ever workout (no record), no clipboard and no share sheet, Free and Pro.
+- Formatting checked 10 times at phone (390), tablet (820) and desktop (1440): nothing cut off, no sideways scroll, every control at least 44 px, every control named, no long dashes and no section sign.
+**Function review** (each is checked before release, per GYM-80)
+- recordsIn: the exercises whose heaviest checked set beats every earlier workout, and what it beat.
+- unloggedSets, nothingLogged, undoBarText: the count on the Undo bar and its words.
+- saveAsWorkout(workout, units, typedName): the typed name wins, blank keeps the Your workout name, else the groups and date.
+- discardFinished: the empty workout leaves today's finished list and nothing is counted.
+- finishedText, shareFinished: name, exercises and set counts, never weights.
+- openAfterFinish: the summary opens on top of Home, so all three Backs go Home.
+**Acceptance**
+- [ ] Every Finish lands on the summary, and the Undo bar names the unchecked sets left out.
+- [ ] The summary shows time, exercises, sets, weight moved, records and the note.
+- [ ] Save as a workout with a name lists it under that name in Saved workouts, and its row opens the GYM-249 detail screen; blank uses the groups and date.
+- [ ] Share opens the share sheet or copies the text, and says which.
+- [ ] Back from the summary goes Home (top bar, browser, phone) and never reopens the finished workout.
+- [ ] Finishing with nothing logged shows "Nothing logged yet" with a way back, and nothing is counted.
+- [ ] Done opens the Leaderboard, as GYM-73 and GYM-145 decided.
+- [ ] No Resume bar after Finish, on the summary, the Leaderboard or Home.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-253.3 has passed.
+**Skill tasks**
+- [x] GYM-253.1 `skill:expo-app`: the Undo bar count, the Records card, the name box on Save, the Open Saved workouts link, Share this workout, Back to Home, and Nothing logged yet.
+- [x] GYM-253.2 `skill:qa`: src/stats/finish.test.ts and scripts/check-finish.py at phone, tablet and desktop.
+- [ ] GYM-253.3 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-253.4 Function review: go through each function review line and record the result.

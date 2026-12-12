@@ -1,0 +1,25 @@
+{
+ "size": "desktop",
+ "checks": 60,
+ "failed": 18,
+ "fails": [
+  "desktop Undo bar does not name the sets left out: ''",
+  "desktop no records card on the summary",
+  "desktop Share said ''",
+  "desktop no name box above Save as a workout",
+  "desktop saved message 'Saved as Chest, Dec 12'",
+  "desktop no Open Saved workouts link",
+  "desktop Open Saved workouts went to /stats",
+  "desktop the saved workout is not in Saved workouts: 'Chest, 12 Dec2 exercises \u00b7 Chest \u00b7 Not done yetRemove | Push day4 exercises \u00b7 Chest, Shoulders, Arms \u00b7 Last done 5 DecRemove | Back, Legs, Glutes, 3 Dec3 exercises \u00b7 Back, Legs, Glutes \u00b7 Not done yetR'",
+  "desktop no row to open for the saved workout",
+  "desktop the back button says 'Back to Workout'",
+  "desktop the back button went to /workout",
+  "desktop the browser back went to /workout",
+  "desktop no Nothing logged yet card",
+  "desktop an empty workout shows stats-done",
+  "desktop an empty workout shows stats-finish-up",
+  "desktop an empty workout shows stats-tiles",
+  "desktop Close without saving went to /stats",
+  "desktop no name box on the Free summary"
+ ]
+}

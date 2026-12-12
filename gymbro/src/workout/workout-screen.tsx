@@ -21,7 +21,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { exerciseById } from '@/pick/library';
 import { StandardPanel } from '@/pick/your-workout/standard-panel';
 import { setPicked, toggleStarred } from '@/pick/picks';
-import { open, useGoTo, useOpenGoPro } from '@/shell/navigate';
+import { open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
@@ -151,7 +151,8 @@ export function WorkoutScreen() {
   const finish = () => {
     // Every Finish here (floating Finish, the strip, Finish: see your stats) can be undone on Stats (Ryan, 2026-12-08).
     if (!finishWorkout(session, { undo: true })) return;
-    open(`${screens.stats.path}?from=finish`);
+    // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
+    openAfterFinish(`${screens.stats.path}?from=finish`);
   };
   const toPick = (pickStep: 'groups' | 'exercises', addGroup?: string) => {
     const change: Parameters<typeof setSession>[0] = { pickStep };

@@ -1,0 +1,25 @@
+{
+ "size": "tablet",
+ "checks": 60,
+ "failed": 18,
+ "fails": [
+  "tablet Undo bar does not name the sets left out: ''",
+  "tablet no records card on the summary",
+  "tablet Share said ''",
+  "tablet no name box above Save as a workout",
+  "tablet saved message 'Saved as Chest, Dec 12'",
+  "tablet no Open Saved workouts link",
+  "tablet Open Saved workouts went to /stats",
+  "tablet the saved workout is not in Saved workouts: 'Chest, 12 Dec2 exercises \u00b7 Chest \u00b7 Not done yetRemove | Push day4 exercises \u00b7 Chest, Shoulders, Arms \u00b7 Last done 5 DecRemove | Back, Legs, Glutes, 3 Dec3 exercises \u00b7 Back, Legs, Glutes \u00b7 Not done yetR'",
+  "tablet no row to open for the saved workout",
+  "tablet the back button says 'Back to Workout'",
+  "tablet the back button went to /workout",
+  "tablet the browser back went to /workout",
+  "tablet no Nothing logged yet card",
+  "tablet an empty workout shows stats-done",
+  "tablet an empty workout shows stats-finish-up",
+  "tablet an empty workout shows stats-tiles",
+  "tablet Close without saving went to /stats",
+  "tablet no name box on the Free summary"
+ ]
+}
