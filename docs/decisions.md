@@ -576,3 +576,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - While everyone gets every feature free, the Menu plan line reads "Everything free while we test" (chat, 2026-12-12; GYM-289).
 - Faster logging keeps the screen awake during a workout, with an on/off setting (chat, 2026-12-12; GYM-294, #916, PR #1000).
 - Edited or added past sessions count on the leaderboards; the 20 lb hold for review still applies (chat, 2026-12-12; GYM-288, #912, PR #1003).
+- Exercise models stay on Supabase Storage (not jsDelivr or GitHub), including the 2,621 not uploaded yet; shrink them to fit if possible, otherwise the Supabase Pro plan (chat, 2026-12-12).
