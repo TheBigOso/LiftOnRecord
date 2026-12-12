@@ -82,12 +82,11 @@ async def run(size,reps):
             # 4 menu lines
             for key,target in LINES.items():
                 await goto(pg,'/social')
-                if size=='desktop': hit=await click(pg,'line-'+key) if key!='coach' else True
+                if size=='desktop': hit=await click(pg,'line-'+key)
                 else:
                     ok(await click(pg,'menu-button'), f'{size} no menu button'); ok(await vis(pg,'screen-13'), f'{size} menu did not open')
                     hit=await click(pg,'line-'+key)
                 ok(hit, f'{size} no line {key}')
-                if key=='coach' and size=='desktop': continue
                 ok(await shows(pg,target), f'{size} line {key} shows {await cur(pg)} at {await path(pg)} not {target}')
                 ok(not await vis(pg,'screen-13'), f'{size} menu still open after line {key}')
             # line order
@@ -95,7 +94,7 @@ async def run(size,reps):
             if size!='desktop': await click(pg,'menu-button')
             order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
             want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
-            if size=='desktop': want.remove('AI coach')
+            # The side menu lists every line too, AI coach included (GYM-252).
             ok(order==want, f'{size} menu order {order}')
             # menu open/close, identity, scrim
             if size!='desktop':
