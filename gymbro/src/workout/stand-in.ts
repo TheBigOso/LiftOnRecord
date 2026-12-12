@@ -1,11 +1,14 @@
 /**
  * Stand-in content for the Workout screen until the server and the reviewed exercise guide exist.
- * Working muscles come from GYM-07 (per exercise, from the library), the steps from GYM-35, the
- * related exercises from GYM-54, comments from GYM-15 (videos moved to youtube.ts, GYM-56). Every line here is
- * sample wording, shown so the screen can be used and checked; none of it is a reviewed fact.
+ * Working muscles come from GYM-07 (per exercise, from the library), the steps from GYM-35, the easier,
+ * harder and Variations cards from the library files (GYM-907), comments from GYM-15 (videos moved to youtube.ts,
+ * GYM-56). Every line here is sample wording, shown so the screen can be used and checked; none of it is a reviewed
+ * fact.
  */
 
-import { exercisesIn, type Exercise } from '@/pick/library';
+import { exerciseById, type Exercise } from '@/pick/library';
+
+import { difficultyName, easierAndHarder, variationsOf, type VariationFacts, type VariationKind } from './variations';
 
 /** Stand-in working muscles by everyday muscle group. The real list is per exercise (GYM-07). */
 const musclesByGroup: Record<string, { main: string[]; helping: string[] }> = {
@@ -36,15 +39,55 @@ export function timeText(seconds: number): string {
 }
 
 /**
- * Easier, harder and similar exercises. Stand-in rule: neighbours in the same muscle group, A to Z.
- * The real links between exercises come from the catalog (GYM-54).
+ * Easier, harder and Variations of this (GYM-907). The rule is in variations.ts, the facts per exercise (main muscle,
+ * equipment, difficulty) in src/data/exercise-variations.json from the library files. Easier and Harder are one
+ * difficulty step from the exercise for the same main muscle; the Variations row leaves those two out.
+ * The server catalog (GYM-54) and the hand-picked lists (GYM-45, GYM-62) replace or win over this later.
  */
-export function relatedExercises(exercise: Exercise | undefined) {
-  if (!exercise) return { easier: [], harder: [], similar: [] };
-  const list = exercisesIn([exercise.group]).filter((item) => item.id !== exercise.id);
-  const at = Math.max(0, exercisesIn([exercise.group]).findIndex((item) => item.id === exercise.id));
-  const around = [...list.slice(at), ...list.slice(0, at)];
-  return { easier: around.slice(0, 1), harder: around.slice(1, 2), similar: around.slice(2, 5) };
+let variationFacts: VariationFacts | null = null;
+function facts(): VariationFacts {
+  if (!variationFacts) variationFacts = require('@/data/exercise-variations.json') as VariationFacts;
+  return variationFacts;
+}
+
+/** Hand-picked variations by exercise id (GYM-45, GYM-62). None are picked yet, so the rule fills every row. */
+const handPicked: Record<string, readonly string[]> = {};
+
+const variationOptions = {
+  group: (id: string) => exerciseById(id)?.group,
+  name: (id: string) => exerciseById(id)?.name ?? id,
+  available: (id: string) => exerciseById(id) !== undefined,
+  handPicked,
+};
+
+export type RelatedCard = { exercise: Exercise; kind: VariationKind; detail: string };
+export type RelatedExercises = { easier: RelatedCard[]; harder: RelatedCard[]; variations: RelatedCard[] };
+
+const relatedCache = new Map<string, RelatedExercises>();
+
+/** The small line under a card's name: its equipment and difficulty, like "Dumbbell · Beginner". */
+function detailOf(id: string): string {
+  const row = facts().x[id];
+  return row ? [facts().equipment[row[1]], difficultyName(row)].filter(Boolean).join(' · ') : '';
+}
+
+function card(id: string | undefined, kind: VariationKind): RelatedCard[] {
+  const exercise = id ? exerciseById(id) : undefined;
+  return exercise ? [{ exercise, kind, detail: detailOf(exercise.id) }] : [];
+}
+
+export function relatedExercises(exercise: Exercise | undefined): RelatedExercises {
+  if (!exercise) return { easier: [], harder: [], variations: [] };
+  const cached = relatedCache.get(exercise.id);
+  if (cached) return cached;
+  const steps = easierAndHarder(exercise.id, facts(), variationOptions);
+  const variations = variationsOf(exercise.id, facts(), {
+    ...variationOptions,
+    exclude: [steps.easier, steps.harder].filter((id): id is string => Boolean(id)),
+  }).flatMap(({ id, kind }) => card(id, kind));
+  const related = { easier: card(steps.easier, 'Easier'), harder: card(steps.harder, 'Harder'), variations };
+  relatedCache.set(exercise.id, related);
+  return related;
 }
 
 export type Comment = {

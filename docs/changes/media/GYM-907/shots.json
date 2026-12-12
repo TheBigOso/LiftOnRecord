@@ -1,0 +1,47 @@
+{
+  "shots": [
+    {
+      "name": "variations-bench-press",
+      "path": "/workout?exercises=barbell-bench-press,dumbbell-front-raise,heel-walk&noAds=1",
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "click": "jump-related", "wait": 900 },
+        { "scroll": "variations", "wait": 800 }
+      ]
+    },
+    {
+      "name": "variations-front-raise",
+      "path": "/workout?exercises=barbell-bench-press,dumbbell-front-raise,heel-walk&noAds=1",
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "click": "tile-dumbbell-front-raise", "wait": 900 },
+        { "click": "jump-related", "wait": 900 },
+        { "scroll": "variations", "wait": 800 }
+      ]
+    },
+    {
+      "name": "variations-heel-walk",
+      "path": "/workout?exercises=barbell-bench-press,dumbbell-front-raise,heel-walk&noAds=1",
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "click": "tile-heel-walk", "wait": 900 },
+        { "click": "jump-related", "wait": 900 },
+        { "scroll": "variations", "wait": 800 }
+      ]
+    },
+    {
+      "name": "add-a-variation",
+      "path": "/workout?exercises=barbell-bench-press,dumbbell-front-raise,heel-walk&noAds=1",
+      "record": true,
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "click": "jump-related", "wait": 900 },
+        { "scroll": "variations", "wait": 900 },
+        { "click": "related-barbell-spoto-press", "wait": 900 },
+        { "click": "related-add", "wait": 900 },
+        { "scroll": "related-message", "wait": 1200 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-variations.py 10", "python3 scripts/check-workout.py phone 1"]
+}
