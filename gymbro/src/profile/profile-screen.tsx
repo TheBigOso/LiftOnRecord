@@ -37,9 +37,11 @@ export function ProfileScreen() {
   const behind = useInert(qr);
   // /profile?part=privacy (the Menu's Privacy line, Social's "Choose what to share") opens at the privacy part,
   // which starts with "What friends can see". On the web the card is scrolled to the top of the page.
-  // /profile?part=suggestions (the suggestion box's "See My suggestions", GYM-16.2) opens at My suggestions the same way.
+  // /profile?part=settings (the Menu's Settings line, GYM-95, GYM-252) opens at Settings, and
+  // /profile?part=suggestions (the suggestion box's "See My suggestions", GYM-16.2) at My suggestions, the same way.
   const { part } = useLocalSearchParams<{ part?: string }>();
   const privacyRef = useRef<ComponentRef<typeof View>>(null);
+  const settingsRef = useRef<ComponentRef<typeof View>>(null);
   const suggestionsRef = useRef<ComponentRef<typeof View>>(null);
   // Server on: the profile comes from the server each time the screen opens (no-op with the stand-in).
   useFocusEffect(
@@ -49,7 +51,14 @@ export function ProfileScreen() {
   );
   useFocusEffect(
     useCallback(() => {
-      const target = part === 'privacy' ? privacyRef : part === 'suggestions' ? suggestionsRef : null;
+      const target =
+        part === 'privacy'
+          ? privacyRef
+          : part === 'settings'
+            ? settingsRef
+            : part === 'suggestions'
+              ? suggestionsRef
+              : null;
       if (!target || Platform.OS !== 'web') return;
       const timer = setTimeout(() => {
         (target.current as unknown as HTMLElement | null)?.scrollIntoView?.({ block: 'start' });
@@ -73,7 +82,9 @@ export function ProfileScreen() {
         <WorldCard />
         <ContactsCard />
       </View>
-      <SettingsCard />
+      <View ref={settingsRef} testID="profile-settings-part">
+        <SettingsCard />
+      </View>
       <NoticesCard />
       <SignInCard />
       <SecurityCard />

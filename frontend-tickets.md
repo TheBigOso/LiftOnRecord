@@ -7653,3 +7653,42 @@ Ideas for later; explore before committing.
 - [ ] GYM-283.2 Function review: go through each function review line and record the result.
 
 ---
+
+## GYM-252 Menu: the same menu on phone, tablet and computer
+**Layer:** 1 (Browse and play)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 13 Menu, the tablet rail and the computer side menu
+**Build**
+- Asked for by Ryan on 2026-12-09: "the app flow should be number one and app design should be number one." He picked this item from the ranked flow and design list (docs/reviews/2026-11-30-flow-review.md, finding 5 and the coder's notes): the three-bar Menu (phone), the tablet Menu and the computer side menu offer the same places in the same order. Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Order, from GYM-188, GYM-190 and GYM-02: identity header, Go Pro (or the plan line), Exercises, Profile, Workout settings, Saved workouts, AI coach, Friends, Stats, Settings, Privacy, Developer panel (developers only), Sign out. The computer side menu used to leave out the AI coach line because AI coach is also a main button; it now lists every line, as GYM-02 says ("the computer side menu lists the same lines in the same order"). The five main buttons stay in the bottom bar (phone), the rail (tablet) and under Go Pro in the side menu (computer).
+- Stats: on the computer it is a side menu line; on tablet it is in the Menu opened from the rail's menu button. GYM-95 fixes the rail as the five main buttons, the menu button and the profile button, so Stats is not added to the rail itself.
+- Settings and Privacy: GYM-95 decided both live in Profile. Settings now opens Profile at its Settings card (`/profile?part=settings`), and Privacy at its privacy part ("What friends can see"), instead of Settings opening the top of Profile.
+- One lit row: exactly one control is lit for the screen showing. On the computer a screen in one of the five main places lights its main button and no menu line (Social used to light Social and Friends); other screens light their own line. In the phone and tablet Menu the line for the screen under the Menu is lit; Home and Leaderboard have no menu line, so none is.
+- Every line is at least 44 px tall at all three sizes.
+- One list in src/shell/routes.ts is drawn by all three, and one rule (activeNavKey in the same file) picks the lit row.
+- Open point: Help and Safety have no menu line in any ticket (the flow review's doctor note asks for one). None is added; Ryan decides whether to have one and where it goes.
+- Open point: on the computer the AI coach and Friends lines repeat the AI coach and Social main buttons just above them. GYM-02 asks for the same lines at all sizes, so they stay. Ryan decides whether to drop them from all three menus instead.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- scripts/check-menu.py opens the menu at phone (390x844), tablet (820x1180) and computer (1440x900), reads the lines in the order drawn, taps every line and records where it lands, and compares the three: same lines, same words, same order, same places.
+- The same script checks the lit row on 12 screens (by aria-current and by the highlight colour), the 44 px heights of every line, main button, Close button and identity header, that Stats shows Stats, and that Settings and Privacy open at their own parts of Profile.
+- scripts/check-shell.py at the three sizes, with the AI coach line now expected in the side menu.
+- Edge cases: the Menu open over a screen with no menu line (Home, Leaderboard), a developer account and a plain account (Developer panel), Free and Pro (the plan line reads Go Pro or the plan), and a direct address such as /profile?part=settings.
+- Formatting checked 10 times at phone, tablet and desktop: no line cut off, no line under 44 px, the Menu does not cover the Close button.
+**Function review** (each is checked before release, per GYM-80)
+- menuLines: one list, every line, in the decided order, with no size left out.
+- activeNavKey(screen, part, lines, withMainButtons): returns one main place or one line key, never both, and nothing on a screen with no line.
+- partOf(path): reads the part out of a path, and nothing when there is none.
+- MenuLines: draws the list at both places and lights only the row activeNavKey names.
+- Shell: keeps the screen and the part under the open Menu, so the Menu lights the right line.
+- ProfileScreen: /profile?part=settings scrolls to the Settings card, ?part=privacy to the privacy part.
+**Acceptance**
+- [ ] The phone Menu, the tablet Menu and the computer side menu list the same lines in the same order and each line goes to the same place.
+- [ ] Stats is reachable on phone, tablet and computer; Settings and Privacy open their own parts of Profile.
+- [ ] Exactly one row is lit for the screen showing; every line is at least 44 px tall.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-252.3 has passed.
+**Skill tasks**
+- [x] GYM-252.1 `skill:expo-app` One menu list and one lit-row rule for all three sizes; Settings opens the Settings part of Profile.
+- [x] GYM-252.2 `skill:qa` scripts/check-menu.py comparing the three menus; proof pictures at three sizes with the menu open.
+- [ ] GYM-252.3 `skill:qa` Follow-up validation, run separately with fresh context: open the menu 10 times at each size and confirm the order, places and lit row.
+- [ ] GYM-252.4 Function review: go through each function review line above and record the result.
