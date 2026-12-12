@@ -16,7 +16,7 @@ BASE=os.environ.get('GYM_BASE', 'http://localhost:8082')
 SIZES={'phone':(390,844),'tablet':(1024,768),'desktop':(1440,900)}
 SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','11':'/workout-settings','12':'/developer','13':'/menu'}
 MAIN={'home':'3','social':'8','workout':'4','leaderboard':'7','coach':'10'}
-LINES={'plan':'2a','exercises':'4','profile':'9','workout-settings':'11','saved-workouts':'4','coach':'10','friends':'8','stats':'6','settings':'9','privacy':'9','developer':'12','sign-out':'1'}
+LINES={'plan':'2a','exercises':'4','profile':'9','workout-settings':'11','saved-workouts':'4','coach':'10','friends':'8','stats':'6','past-workouts':'3b','settings':'9','privacy':'9','developer':'12','sign-out':'1'}
 fails=[];checks=0
 def ok(c,msg):
     global checks; checks+=1

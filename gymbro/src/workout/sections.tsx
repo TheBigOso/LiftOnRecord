@@ -16,7 +16,9 @@ import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 import { useTodayWorkout, type PlannedSet } from '@/state/today-workout';
 import { BarChart } from '@/stats/bar-chart';
-import { allWorkouts, rangeStops } from '@/stats/data';
+import { todayKey } from '@/home/calendar';
+import { correctedWorkouts, usePastLog } from '@/past-workouts/store';
+import { rangeStops } from '@/stats/data';
 import { RangeSlider, rangeIds } from '@/stats/range-slider';
 
 import { formatNumber } from './sets';
@@ -67,6 +69,7 @@ export function YourStats({
 }) {
   const session = useSession();
   const today = useTodayWorkout();
+  const pastLog = usePastLog();
   const [stop, setStopState] = useState(yourStatsStop);
   const serverRows = useServerCompare();
   // A new exercise on screen asks compare_with_last again (server builds; nothing is asked with the switch off).
@@ -88,8 +91,9 @@ export function YourStats({
     setStopState(next);
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
-  // One list of this exercise's sessions feeds the range numbers and the last 10 sessions (GYM-913).
-  const sessions = sessionsFor(allWorkouts(today.finished, session.history, units), id, rows);
+  // One list of this exercise's sessions feeds the range numbers and the last 10 sessions (GYM-913). It is read
+  // through the past workouts log (GYM-912), so an edited, added or deleted past workout shows here too.
+  const sessions = sessionsFor(correctedWorkouts(today.finished, session.history, units, pastLog, todayKey()), id, rows);
   const stats = rangeStats(sessions, days, units);
   // Compared with last time (GYM-226): the server's compare_with_last rows when they hold every set checked here,
   // else the same rows made from the copy on the device (switch off, no signal, or a set still being sent).

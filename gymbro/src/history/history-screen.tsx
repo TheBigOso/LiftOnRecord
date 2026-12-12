@@ -37,6 +37,7 @@ import {
 import { cardStyle, DayDetail, ForwardIcon, useWorkoutDays, workoutMoved, type DayWorkout } from '@/home/day-workouts';
 import { muscleGroups } from '@/home/groups';
 import { DayCell } from '@/home/week-strip';
+import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 
 type Mode = 'weeks' | 'month' | 'year';
@@ -92,6 +93,7 @@ export function HistoryScreen() {
   const [anchor, setAnchor] = useState(start);
   const [picked, setPicked] = useState<string | null>(isDayKey(day) ? start : null);
   const [width, setWidth] = useState(0);
+  const goTo = useGoTo();
 
   const { first, last } = periodOf(mode, anchor);
   const keys = daysBetweenKeys(first, last);
@@ -229,6 +231,15 @@ export function HistoryScreen() {
           </Pressable>
         );
       })}
+      {/* The List switch (GYM-912): the same workouts as a list grouped by week, to open and edit. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="List: every workout as a list, to open and edit"
+        testID="history-list"
+        onPress={() => goTo(screens.pastWorkouts.path)}
+        style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
+        <Text style={styles.tabText}>List</Text>
+      </Pressable>
     </View>
   );
 

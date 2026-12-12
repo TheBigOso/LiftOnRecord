@@ -13,7 +13,8 @@ import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
-import { allWorkouts, type StatsWorkout } from '@/stats/data';
+import { correctedWorkouts, usePastLog } from '@/past-workouts/store';
+import type { StatsWorkout } from '@/stats/data';
 
 import { Chip } from '@/workout/ui';
 
@@ -31,7 +32,9 @@ export function useWorkoutDays(): { today: string; units: 'lb' | 'kg'; days: Map
   const workout = useTodayWorkout();
   const today = todayKey();
   const units = workout.units;
-  const all = allWorkouts(workout.finished, session.history, units);
+  // With the person's edits, removed workouts and missed days logged from Past workouts (GYM-912).
+  const pastLog = usePastLog();
+  const all = correctedWorkouts(workout.finished, session.history, units, pastLog, today);
   // A workout finished on this device today can also come back in the history after sync: list it once.
   const doneToday = new Set(all.filter((item) => item.today && item.daysAgo === 0).flatMap((item) => item.exercises.map((exercise) => exercise.id)));
   const synced = (item: StatsWorkout) => !item.today && item.daysAgo === 0 && doneToday.size > 0 && item.exercises.every((exercise) => doneToday.has(exercise.id));

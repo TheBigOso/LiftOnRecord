@@ -11,7 +11,7 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, TextLink } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { Favorites } from '@/home/exercise-lists';
 import { useScreenSize } from '@/hooks/use-screen-size';
@@ -25,6 +25,8 @@ import { useFinishedCompare } from '@/workout/compare';
 import { statsFocusKey } from '@/workout/sheet-rules';
 import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
+import { todayKey } from '@/home/calendar';
+import { correctedWorkouts, usePastLog } from '@/past-workouts/store';
 
 import { finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
 import { BarChart } from './bar-chart';
@@ -33,7 +35,6 @@ import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
 import { dayKey } from './adapter';
 import {
-  allWorkouts,
   dateFor,
   exerciseStats,
   inRange,
@@ -71,7 +72,9 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const from = inSheet ? undefined : params.from;
   const units = today.units;
 
-  const workouts = allWorkouts(today.finished, session.history, units);
+  // With the person's edits, removed workouts and missed days logged from Past workouts (GYM-912).
+  const pastLog = usePastLog();
+  const workouts = correctedWorkouts(today.finished, session.history, units, pastLog, todayKey());
   // The first of today's finished workouts, else the newest finished one in the history (GYM-144).
   const shown = workouts.find((workout) => workout.today === today.finished[0] && workout.today) ?? workouts.find((workout) => !workout.today);
   // In the sheet over a workout, Show for starts on the exercise on the page when the workout shown has it (GYM-251).
@@ -164,6 +167,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       </Text>
       <Text style={type.body}>Finish your first workout to see your stats here.</Text>
       <Button label="Start workout" variant="primary" testID="stats-start-workout" onPress={() => goTo(screens.home.path)} />
+      <TextLink label="Log a past workout" testID="stats-log-past" onPress={() => goTo(screens.logPastWorkout.path)} />
     </View>
   );
 
@@ -314,6 +318,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           <Text style={type.small} testID="stats-workout-name">
             {shown.name}
           </Text>
+          <TextLink label="Past workouts" testID="stats-past-workouts" onPress={() => goTo(screens.pastWorkouts.path)} />
         </View>
         <View style={styles.card} testID="stats-what-to-show">
           <View style={wide ? styles.showForWide : undefined}>
