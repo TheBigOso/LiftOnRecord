@@ -7411,3 +7411,34 @@ Ideas for later; explore before committing.
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
+
+---
+
+## GYM-282 A suggested weight beside the suggested reps on each set
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 5 Exercise page (Workout), Sets and reps
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, testing the Workout screen on incline dumbbell press): "Can we put like a suggested weight and a suggested reps. We have reps of 10, but let's do weight." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Every set row on the Workout screen shows a "Suggested" line with a weight beside the reps, adjusted by the goal and the style in Workout settings.
+- The reps of each set come from the standard the style writes (GYM-183): a pyramid gives 10, 8, 6, 4, 2 and 5x5 gives five fives, so each set has its own reps and never the first set's reps on every set. A row past the style's sets (a set added today) takes the style's last set.
+- The weight is worked out from the person's own last time for that exercise: their estimated one-rep max (Epley, as Stats uses), the weight that comes to for that set's reps, then the goal's effort share (`effort` in `gymbro/src/workout-settings/options.ts`: one-rep max 1, strength 0.95, muscle size 0.9, HIIT 0.8, endurance 0.7). It is rounded to the plates of the person's unit, 5 lb or 2.5 kg. So each set of a pyramid gets its own weight, and changing the goal alone changes every weight.
+- With no last time for that exercise the weight is the words "No weight yet": never a made-up number, and never a long dash (house rule).
+- Last time at bodyweight stays "Bodyweight": there is no weight to work from.
+- The suggestion never follows the row's own numbers or "Use what I did last time": the row says what the set is set to, the suggestion says what the goal and style ask for, and the line under the row says last time once ("Same as last time" while the row is still on last time's numbers). Changing a set's weight leaves the suggestion as it was.
+- Files: `gymbro/src/workout/suggested.ts` (the rules), `sets-card.tsx` (the line), `workout-screen.tsx` (passes it), `workout-settings/options.ts` (the goal's effort).
+- Open point: the very first suggested weight for an exercise with no history at all. Today it is words, not a number. See `docs/changes/GYM-282.1.md`.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- `gymbro/src/workout/suggested.test.ts` through `scripts/check-stats-server.py`: each case 10 times. Every style's reps per set, a pyramid's own weight per set, every goal changing the weight and never the reps, the Epley weight and the plate rounding in lb and kg, no last time, bodyweight, a set added today, and the line under the row.
+- `gymbro/scripts/check-suggested-weight.py`: with history, with no history, a bodyweight exercise, changing the style (pyramid) and the goal (endurance, one-rep max) through the gear and Workout settings and asserting the suggestion changes, changing a set's weight, no long dash, nothing cut off and no sideways scroll, at 320, 390, 820, 1024 and 1440 px wide.
+- Edge cases: an exercise never done, a cleared history, a half set, 1 to 10 sets, kg, a typed weight of 1,234.5, a weight at the 9,999 lb top.
+**Function review** (each is checked before release, per GYM-80)
+- Every set shows a suggested weight beside its suggested reps; changing the goal or the style in Workout settings changes what is suggested; an exercise with no history shows words, never a number.
+**Acceptance**
+- [x] Does each set show a suggested weight next to the reps?
+- [x] Changing the goal or the style updates the suggestion.
+- [x] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-282.1 has passed.
+**Skill tasks**
+- [x] GYM-282.1 `skill:qa` Follow-up validation, run separately with fresh context, against the testing list above. First run failed; the four problems its report listed are fixed on `gym-282-goal-style-fixes` and need a second validation run.
+- [ ] GYM-282.2 Function review: go through each function review line and record the result.

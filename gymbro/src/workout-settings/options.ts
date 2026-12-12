@@ -13,15 +13,22 @@ export type Goal = {
   inline: string;
   /** Standard rest between sets, from Ryan (2026-12-07). Every goal has one. */
   rest: string;
+  /**
+   * How hard a set is meant to be: the share of the weight the person could lift for that set's reps
+   * (GYM-282). The style decides the reps of each set, the goal decides the effort, so changing the goal
+   * changes the suggested weight (workout/suggested.ts). Going for a one-rep max is the full estimate;
+   * endurance is the lightest. The numbers are a first rule and an open point for Ryan.
+   */
+  effort: number;
 };
 
 /** The five goals, in the mockup's order. Default is Muscle size (GYM-195). */
 export const goals: Goal[] = [
-  { key: 'strength', label: 'Strength', inline: 'strength', rest: '2 to 5 minutes' },
-  { key: 'endurance', label: 'Endurance', inline: 'endurance', rest: '30 to 60 seconds' },
-  { key: 'hiit', label: 'HIIT', inline: 'HIIT', rest: '15 to 30 seconds' },
-  { key: 'one-rep-max', label: 'One-rep max', inline: 'one-rep max', rest: '3 to 5 minutes' },
-  { key: 'muscle-size', label: 'Muscle size', inline: 'muscle size', rest: '60 to 90 seconds' },
+  { key: 'strength', label: 'Strength', inline: 'strength', rest: '2 to 5 minutes', effort: 0.95 },
+  { key: 'endurance', label: 'Endurance', inline: 'endurance', rest: '30 to 60 seconds', effort: 0.7 },
+  { key: 'hiit', label: 'HIIT', inline: 'HIIT', rest: '15 to 30 seconds', effort: 0.8 },
+  { key: 'one-rep-max', label: 'One-rep max', inline: 'one-rep max', rest: '3 to 5 minutes', effort: 1 },
+  { key: 'muscle-size', label: 'Muscle size', inline: 'muscle size', rest: '60 to 90 seconds', effort: 0.9 },
 ];
 
 export const defaultGoal: GoalKey = 'muscle-size';

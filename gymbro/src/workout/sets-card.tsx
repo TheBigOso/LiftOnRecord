@@ -28,7 +28,7 @@ import {
   upNextIndex,
 } from './sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
-import { suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
+import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
 function rowName(rows: PlannedSet[], index: number) {
@@ -250,7 +250,8 @@ function SetRow({
 }) {
   const label = rowName(rows, index);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
-  const lastLine = last ? `Last time: ${last.weight > 0 ? `${formatNumber(last.weight)} ${units}` : 'bodyweight'} × ${last.reps}` : 'Not done before';
+  // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
+  const lastLine = lastTimeText(row, units, last);
   return (
     <View style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
       <Pressable
@@ -284,15 +285,18 @@ function SetRow({
             {numbers}
           </Text>
           {suggestion ? (
-            // The suggested weight beside the suggested reps (GYM-282). No last time: the weight is a dash.
+            // The suggested weight beside the suggested reps, from the goal and style (GYM-282).
+            // The pair keeps the weight and the reps on one line, even at 320 px (GYM-282.1).
             <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
               <Text style={styles.suggestedLabel}>Suggested</Text>
-              <Text style={styles.suggestedValue} testID={`set-suggested-weight-${index + 1}`}>
-                {suggestedWeightText(suggestion, units)}
-              </Text>
-              <Text style={styles.suggestedValue} testID={`set-suggested-reps-${index + 1}`}>
-                {suggestedRepsText(suggestion)}
-              </Text>
+              <View style={styles.suggestedPair}>
+                <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-weight-${index + 1}`}>
+                  {suggestedWeightText(suggestion, units)}
+                </Text>
+                <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-reps-${index + 1}`}>
+                  {suggestedRepsText(suggestion)}
+                </Text>
+              </View>
             </View>
           ) : null}
           <Text style={type.small}>{lastLine}</Text>
@@ -430,6 +434,8 @@ const styles = StyleSheet.create({
   badge: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 6, paddingVertical: 1 },
   badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
   suggested: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: spacing.md, rowGap: 2 },
+  // The weight and the reps never split across two lines, however narrow the screen is (GYM-282.1).
+  suggestedPair: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'nowrap', columnGap: spacing.md, flexShrink: 0 },
   suggestedLabel: { ...type.small, color: colors.textMuted },
   suggestedValue: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
   editor: { gap: spacing.md, padding: spacing.md, paddingTop: 0 },
