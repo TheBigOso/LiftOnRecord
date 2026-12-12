@@ -94,7 +94,7 @@ async def run(size,reps):
             await goto(pg,'/')
             if size!='desktop': await click(pg,'menu-button')
             order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
-            want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
+            want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Past workouts','Settings','Privacy','Developer panel','Sign out']
             if size=='desktop': want.remove('AI coach')
             ok(order==want, f'{size} menu order {order}')
             # menu open/close, identity, scrim
