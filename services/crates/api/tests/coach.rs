@@ -825,11 +825,11 @@ async fn no_coach_settings_is_503_not_configured() {
     assert_eq!(body["error"]["code"], "not_configured");
 }
 
-// ---------- which library ids the prompt lists (wave 3 fixes) ----------
+// ---------- which library ids the prompt lists (GYM-224: the whole library, within a fixed size) ----------
 
-async fn library(pool: &PgPool, user: Uuid, about: Option<&str>) -> Vec<String> {
+async fn library(pool: &PgPool, user: Uuid, about: Option<&str>, question: &str) -> Vec<String> {
     let mut conn = pool.acquire().await.unwrap();
-    gymbro_clients::coach::library_ids(&mut conn, user, about)
+    gymbro_clients::coach::library_ids(&mut conn, user, about, question)
         .await
         .unwrap()
 }
@@ -845,45 +845,82 @@ async fn facts(pool: &PgPool, ids: &[String]) -> Vec<(String, String, String)> {
     .unwrap()
 }
 
+/// The first 400 library ids by name: all the coach could ever see before GYM-224.
+async fn first_400(pool: &PgPool) -> std::collections::HashSet<String> {
+    sqlx::query_scalar(
+        "select id from public.exercises where removed_at is null order by id limit 400",
+    )
+    .fetch_all(pool)
+    .await
+    .unwrap()
+    .into_iter()
+    .collect()
+}
+
+/// The checks every list passes: within the fixed size, no id twice, nothing removed.
+fn within_size(ids: &[String]) {
+    use gymbro_clients::coach::{LIBRARY_CHARS_CAP, LIBRARY_IDS_CAP};
+    assert!(
+        ids.join(", ").len() <= LIBRARY_CHARS_CAP,
+        "{} characters",
+        ids.join(", ").len()
+    );
+    assert!(ids.len() as i64 <= LIBRARY_IDS_CAP);
+    assert!(ids.len() > 250, "the size is used: {} ids", ids.len());
+    let mut unique = ids.to_vec();
+    unique.sort();
+    unique.dedup();
+    assert_eq!(unique.len(), ids.len(), "no id twice");
+}
+
+async fn session(pool: &PgPool, user: Uuid, status: &str) -> Uuid {
+    sqlx::query_scalar(
+        "insert into public.workout_sessions (user_id, status, day, started_at, finished_at)
+         values ($1, $2, current_date, now() - interval '1 hour', case when $2 = 'finished' then now() end)
+         returning id",
+    )
+    .bind(user)
+    .bind(status)
+    .fetch_one(pool)
+    .await
+    .unwrap()
+}
+
+async fn pick(pool: &PgPool, session: Uuid, user: Uuid, id: &str, pos: i32, ago: &str) {
+    sqlx::query(
+        "insert into public.session_exercises (session_id, exercise_id, user_id, position, created_at)
+         values ($1, $2, $3, $4, now() - $5::interval)",
+    )
+    .bind(session)
+    .bind(id)
+    .bind(user)
+    .bind(pos)
+    .bind(ago)
+    .execute(pool)
+    .await
+    .unwrap();
+}
+
 #[tokio::test]
-async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_goal() {
+async fn library_ids_put_the_about_exercise_and_its_group_first_then_picks_then_fit_the_goal() {
     if skip_db() {
         return;
     }
     let a = api("library").await;
     let u = user(&a.pool, "Library Lifter").await;
-    // Exercises far down the alphabet, so the old "first 400 by id" never listed them.
+    // Exercises far down the alphabet and not chest, so the old "first 400 by id" never listed them.
     let late: Vec<String> = sqlx::query_scalar(
-        "select id from public.exercises where removed_at is null and equipment <> 'Other' order by id desc limit 3",
+        "select id from public.exercises where removed_at is null and equipment <> 'Other' and muscle_group <> 'Chest'
+          order by id desc limit 3",
     )
     .fetch_all(&a.pool)
     .await
     .unwrap();
     let (picked_old, picked_new, starred) = (&late[0], &late[1], &late[2]);
-    let session: Uuid = sqlx::query_scalar(
-        "insert into public.workout_sessions (user_id, status, day, started_at) values ($1, 'in_progress', current_date, now()) returning id",
-    )
-    .bind(u)
-    .fetch_one(&a.pool)
-    .await
-    .unwrap();
-    for (pos, (id, ago)) in [(picked_old, "2 days"), (picked_new, "1 hour")]
-        .into_iter()
-        .enumerate()
-    {
-        sqlx::query(
-            "insert into public.session_exercises (session_id, exercise_id, user_id, position, created_at)
-             values ($1, $2, $3, $4, now() - $5::interval)",
-        )
-        .bind(session)
-        .bind(id)
-        .bind(u)
-        .bind(pos as i32)
-        .bind(ago)
-        .execute(&a.pool)
-        .await
-        .unwrap();
-    }
+    // A finished workout (no checked sets, so nothing rests): picks, not today's groups.
+    let done = session(&a.pool, u, "finished").await;
+    pick(&a.pool, done, u, picked_old, 0, "2 days").await;
+    pick(&a.pool, done, u, picked_new, 1, "1 hour").await;
     sqlx::query("insert into public.favorites (user_id, exercise_id) values ($1, $2)")
         .bind(u)
         .bind(starred)
@@ -893,56 +930,31 @@ async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_
     // A removed exercise never appears, even when it was picked.
     let removed: String = sqlx::query_scalar(
         "update public.exercises set removed_at = now()
-          where id = (select id from public.exercises where removed_at is null and id <> all($1) order by id desc limit 1)
+          where id = (select id from public.exercises where removed_at is null and muscle_group <> 'Chest'
+                        and id <> all($1) order by id desc limit 1)
           returning id",
     )
     .bind(&late)
     .fetch_one(&a.pool)
     .await
     .unwrap();
-    sqlx::query(
-        "insert into public.session_exercises (session_id, exercise_id, user_id, position) values ($1, $2, $3, 5)",
-    )
-    .bind(session)
-    .bind(&removed)
-    .bind(u)
-    .execute(&a.pool)
-    .await
-    .unwrap();
-    let about_group: String =
-        sqlx::query_scalar("select muscle_group from public.exercises where id = $1")
-            .bind(BENCH)
-            .fetch_one(&a.pool)
-            .await
-            .unwrap();
+    pick(&a.pool, done, u, &removed, 5, "1 hour").await;
 
-    let ids = library(&a.pool, u, Some(BENCH)).await;
-    assert_eq!(
-        ids.len() as i64,
-        gymbro_clients::coach::LIBRARY_IDS_CAP,
-        "still capped"
+    let ids = library(&a.pool, u, Some(BENCH), "How is my form?").await;
+    within_size(&ids);
+    assert_eq!(ids[0], BENCH, "the about exercise first");
+    let rows = facts(&a.pool, &ids).await;
+    let cap = gymbro_clients::coach::TODAY_GROUPS_CAP as usize;
+    assert!(
+        rows[1..1 + cap].iter().all(|r| r.1 == "Chest"),
+        "then the about exercise's muscle group"
     );
     assert_eq!(
-        &ids[..4],
-        [
-            picked_new.clone(),
-            picked_old.clone(),
-            starred.clone(),
-            BENCH.to_string()
-        ],
-        "newest pick, older pick, starred, then the about exercise"
+        &ids[1 + cap..4 + cap],
+        [picked_new.clone(), picked_old.clone(), starred.clone()],
+        "then the newest pick, the older pick and the starred exercise"
     );
     assert!(!ids.contains(&removed), "removed exercises are left out");
-    let mut unique = ids.clone();
-    unique.sort();
-    unique.dedup();
-    assert_eq!(unique.len(), ids.len(), "no id twice");
-    let rows = facts(&a.pool, &ids).await;
-    let group_cap = gymbro_clients::coach::ABOUT_GROUP_CAP as usize;
-    assert!(
-        rows[4..4 + group_cap].iter().all(|r| r.1 == about_group),
-        "the about exercise's muscle group comes next"
-    );
     let groups: std::collections::BTreeSet<&str> = rows.iter().map(|r| r.1.as_str()).collect();
     assert_eq!(
         groups.len(),
@@ -959,7 +971,7 @@ async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_
         .execute(&a.pool)
         .await
         .unwrap();
-    let strength_ids = library(&a.pool, fresh, None).await;
+    let strength_ids = library(&a.pool, fresh, None, "").await;
     // Another person's picks and stars never shape this list: it is the same without them.
     for delete in [
         "delete from public.session_exercises where user_id = $1",
@@ -968,7 +980,7 @@ async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_
         sqlx::query(delete).bind(u).execute(&a.pool).await.unwrap();
     }
     assert_eq!(
-        library(&a.pool, fresh, None).await,
+        library(&a.pool, fresh, None, "").await,
         strength_ids,
         "no other user's data in the list"
     );
@@ -978,7 +990,7 @@ async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_
         .execute(&a.pool)
         .await
         .unwrap();
-    let endurance = facts(&a.pool, &library(&a.pool, fresh, None).await).await;
+    let endurance = facts(&a.pool, &library(&a.pool, fresh, None, "").await).await;
     assert!(share(&strength, "Barbell") > share(&endurance, "Barbell"));
     assert!(share(&endurance, "Bodyweight") > share(&strength, "Bodyweight"));
     assert_eq!(
@@ -986,13 +998,220 @@ async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_
         0,
         "Other equipment only fills last"
     );
-    // No picks, stars or about exercise: still capped, still every group.
-    assert_eq!(
-        strength.len() as i64,
-        gymbro_clients::coach::LIBRARY_IDS_CAP
-    );
+    // No history, no question, no about exercise: still the full size, still every group.
+    within_size(&strength_ids);
     let g: std::collections::BTreeSet<&str> = strength.iter().map(|r| r.1.as_str()).collect();
     assert_eq!(g.len(), 7);
+}
+
+#[tokio::test]
+async fn a_question_about_any_muscle_group_lists_that_groups_exercises_from_the_whole_library() {
+    if skip_db() {
+        return;
+    }
+    let a = api("question").await;
+    let early = first_400(&a.pool).await;
+    let cap = gymbro_clients::coach::TODAY_GROUPS_CAP as usize;
+    // Ten questions, every group by an everyday nickname, two with equipment, two with two groups.
+    let cases: [(&str, &[&str]); 10] = [
+        ("What should I do for my pecs?", &["Chest"]),
+        ("Best lat exercises?", &["Back"]),
+        ("Shoulders today, any ideas?", &["Shoulders"]),
+        ("Give me a biceps workout", &["Arms"]),
+        ("quads please", &["Legs"]),
+        ("glute day", &["Glutes"]),
+        ("abs finisher?", &["Core"]),
+        ("chest and triceps", &["Chest", "Arms"]),
+        ("back and biceps with dumbbells only", &["Back", "Arms"]),
+        ("legs with no equipment", &["Legs"]),
+    ];
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    for (n, (question, groups)) in cases.iter().enumerate() {
+        // A person with no history and no workout settings (no equipment set).
+        let u = user(&a.pool, &format!("Question Lifter {n}")).await;
+        let ids = library(&a.pool, u, None, question).await;
+        within_size(&ids);
+        let rows = facts(&a.pool, &ids).await;
+        assert!(
+            rows[..cap].iter().all(|r| groups.contains(&r.1.as_str())),
+            "{question}: today's groups come first"
+        );
+        for g in groups.iter() {
+            let in_group = rows[..cap].iter().filter(|r| r.1 == *g).count();
+            assert!(
+                in_group >= cap / groups.len() - 1,
+                "{question}: {g} gets its share ({in_group})"
+            );
+        }
+        let past_400 = rows
+            .iter()
+            .filter(|r| groups.contains(&r.1.as_str()) && !early.contains(&r.0))
+            .count();
+        assert!(
+            past_400 >= 100,
+            "{question}: {past_400} of its exercises sit past the first 400 ids"
+        );
+        let all: std::collections::BTreeSet<&str> = rows.iter().map(|r| r.1.as_str()).collect();
+        assert_eq!(
+            all.len(),
+            7,
+            "{question}: the rest still covers every group"
+        );
+        seen.extend(ids);
+    }
+    // Ten people between them see most of the library, not the same first ids.
+    assert!(seen.len() >= 1500, "{} different ids", seen.len());
+
+    // Equipment named in the question leads its groups.
+    let u = user(&a.pool, "Equipment Lifter").await;
+    let any = facts(&a.pool, &library(&a.pool, u, None, "back and biceps").await).await;
+    let dumbbells = facts(
+        &a.pool,
+        &library(&a.pool, u, None, "back and biceps with dumbbells only").await,
+    )
+    .await;
+    let db = |rows: &[(String, String, String)]| {
+        rows[..cap].iter().filter(|r| r.2 == "Dumbbell").count()
+    };
+    assert!(
+        db(&dumbbells) > db(&any),
+        "{} > {}",
+        db(&dumbbells),
+        db(&any)
+    );
+    let bodyweight = facts(
+        &a.pool,
+        &library(&a.pool, u, None, "legs with no equipment").await,
+    )
+    .await;
+    assert!(
+        rows_with(&bodyweight[..20], "Bodyweight") == 20,
+        "body weight first"
+    );
+
+    // Cardio and Stretching are coming soon: nothing to list for them, so the list is the usual one.
+    let usual = library(&a.pool, u, None, "What should I do today?").await;
+    assert_eq!(library(&a.pool, u, None, "Any cardio ideas?").await, usual);
+    assert_eq!(
+        library(&a.pool, u, None, "stretching routine?").await,
+        usual
+    );
+    within_size(&usual);
+}
+
+fn rows_with(rows: &[(String, String, String)], equipment: &str) -> usize {
+    rows.iter().filter(|r| r.2 == equipment).count()
+}
+
+#[tokio::test]
+async fn todays_workout_groups_and_the_question_share_the_top_of_the_list() {
+    if skip_db() {
+        return;
+    }
+    let a = api("today").await;
+    let u = user(&a.pool, "Today Lifter").await;
+    let legs: String = sqlx::query_scalar(
+        "select id from public.exercises where muscle_group = 'Legs' and removed_at is null order by id desc limit 1",
+    )
+    .fetch_one(&a.pool)
+    .await
+    .unwrap();
+    let now = session(&a.pool, u, "in_progress").await;
+    pick(&a.pool, now, u, &legs, 0, "5 minutes").await;
+    let ids = library(&a.pool, u, None, "what about abs?").await;
+    within_size(&ids);
+    assert_eq!(ids[0], legs, "today's own pick first");
+    let rows = facts(&a.pool, &ids).await;
+    let cap = gymbro_clients::coach::TODAY_GROUPS_CAP as usize;
+    let top = &rows[1..1 + cap];
+    assert_eq!(top.iter().filter(|r| r.1 == "Legs").count(), cap / 2);
+    assert_eq!(top.iter().filter(|r| r.1 == "Core").count(), cap / 2);
+
+    // A group resting under the 48-hour rule fills last: before, chest is spread through the fill;
+    // once trained 3 hours ago, every other group comes before any chest.
+    let before = facts(&a.pool, &library(&a.pool, u, None, "").await).await;
+    let chest_before = before.iter().filter(|r| r.1 == "Chest").count();
+    assert!(chest_before > 20, "{chest_before}");
+    trained(&a.pool, u, BENCH, "finished", 3).await;
+    let rows = facts(&a.pool, &library(&a.pool, u, None, "").await).await;
+    // BENCH itself is a pick now, so look at the fill after it.
+    let fill_start = rows.iter().position(|r| r.0 == BENCH).unwrap() + 1;
+    let fill = &rows[fill_start..];
+    let first_chest = fill
+        .iter()
+        .position(|r| r.1 == "Chest")
+        .unwrap_or(fill.len());
+    assert!(
+        fill[first_chest..].iter().all(|r| r.1 == "Chest"),
+        "chest rests, so it comes after every other group"
+    );
+    assert!(fill.iter().filter(|r| r.1 == "Chest").count() < chest_before);
+}
+
+#[tokio::test]
+async fn the_coach_can_suggest_a_late_library_exercise_and_never_one_outside_the_library() {
+    if skip_db() {
+        return;
+    }
+    let a = api("wholelib").await;
+    let u = pro_user(&a.pool, "Whole Library Lifter").await;
+    let early = first_400(&a.pool).await;
+    let question = "What can I do for my pecs?";
+    let listed = library(&a.pool, u, None, question).await;
+    let rows = facts(&a.pool, &listed).await;
+    let late = rows
+        .iter()
+        .find(|r| r.1 == "Chest" && !early.contains(&r.0))
+        .map(|r| r.0.clone())
+        .expect("a chest exercise past the first 400 ids is listed");
+    let plan = format!(
+        "Try this.\n<plan>{{\"name\":\"Chest\",\"exercises\":[{{\"exercise_id\":\"{late}\",\"sets\":4,\"reps\":10}},{{\"exercise_id\":\"made-up-chest-press\",\"sets\":3,\"reps\":8}}]}}</plan>"
+    );
+    Mock::given(method("POST"))
+        .and(path("/v1/messages"))
+        .and(body_string_contains(late.clone()))
+        .respond_with(ResponseTemplate::new(200).set_body_json(text_reply(&plan)))
+        .expect(1)
+        .mount(&a.claude)
+        .await;
+    let (status, body) = a.send(u, message(question)).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let ids: Vec<&str> = body["suggested_plan"]["exercises"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["exercise_id"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        ids,
+        [late.as_str()],
+        "the late exercise stays, the made-up one is refused"
+    );
+
+    // The prompt's library line is the chosen list, within its size.
+    let sent = a.claude.received_requests().await.unwrap();
+    let request: Value = serde_json::from_slice(&sent[0].body).unwrap();
+    let system = request["system"].as_str().unwrap();
+    let line = system
+        .lines()
+        .find(|l| l.starts_with("Library ids: "))
+        .unwrap();
+    assert_eq!(line, format!("Library ids: {}.", listed.join(", ")));
+    assert!(line.len() <= gymbro_clients::coach::LIBRARY_CHARS_CAP + "Library ids: .".len());
+    assert!(!system.contains("coming soon"));
+
+    // A cardio question tells the coach Cardio is coming soon.
+    a.claude.reset().await;
+    Mock::given(method("POST"))
+        .and(body_string_contains(
+            "Cardio is coming soon: the library has no exercises for it yet, so say so and do not suggest one.",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(text_reply("Cardio is coming soon.")))
+        .expect(1)
+        .mount(&a.claude)
+        .await;
+    let (status, body) = a.send(u, message("Any cardio for today?")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
 }
 
 /// One workout of `user` with one checked set of `exercise`, lifted `hours_ago` hours ago.
