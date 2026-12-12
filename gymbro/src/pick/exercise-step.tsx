@@ -3,6 +3,8 @@
  * Tap a row to pick it for today, tap again to remove it. The star favorites it and never picks it.
  * The top 50 exercises (GYM-235) come first in their group, after starred ones, then the next 200 of the top 250 (GYM-240),
  * each with its still picture (GYM-237, GYM-242).
+ * Never tried (GYM-908) keeps only the exercises the person has never done, from their own logs on the phone. The
+ * Equipment filter is shared with Fresh ideas on Home (GYM-908), so both follow the same choice.
  */
 
 import { Image } from 'expo-image';
@@ -15,16 +17,19 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
+import { useWorkoutDays } from '@/home/day-workouts';
+import { lastDone, matchesEquipment, neverTried } from '@/home/fresh-ideas';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 
 import { Dropdown } from './dropdown';
+import { equipmentOptions, setEquipmentFilter, useEquipmentFilter } from './equipment-filter';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { togglePick, toggleStarred } from './picks';
 
 /** Top 50 exercises sort by their rank, then the next 200 of the top 250 (GYM-240) by theirs; every other exercise after them. */
-function order(id: string): number {
+export function listOrder(id: string): number {
   const rank = topRank(id);
   if (rank >= 0) return rank;
   const next = nextRank(id);
@@ -105,9 +110,12 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
 export function ExerciseStep() {
   const session = useSession();
   const [group, setGroup] = useState('all');
-  const [equipment, setEquipment] = useState('all');
+  const equipment = useEquipmentFilter();
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
+  const [neverOnly, setNeverOnly] = useState(false);
+  const { today, days } = useWorkoutDays();
+  const last = useMemo(() => lastDone(days, today), [days, today]);
   const [shown, setShown] = useState(pageSize);
 
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
@@ -119,22 +127,19 @@ export function ExerciseStep() {
     } else {
       list = exercisesIn(group === 'all' ? listable : [group]);
     }
-    if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
+    list = list.filter((exercise) => matchesEquipment(exercise.equipment, equipment));
+    if (neverOnly) list = neverTried(list, last);
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
       // The top 250 first, most common first (the sort keeps the A to Z order of the rest), then starred ones above all.
-      list = [...list].sort((a, b) => order(a.id) - order(b.id));
+      list = [...list].sort((a, b) => listOrder(a.id) - listOrder(b.id));
       const star = list.filter((exercise) => session.starredExercises.includes(exercise.id));
       list = [...star, ...list.filter((exercise) => !session.starredExercises.includes(exercise.id))];
     }
     return list;
-  }, [group, equipment, starredOnly, pickedOnly, listable, session.pickedExercises, session.starredExercises]);
+  }, [group, equipment, starredOnly, pickedOnly, neverOnly, last, listable, session.pickedExercises, session.starredExercises]);
 
   const groupOptions = [{ key: 'all', label: listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
-  const equipmentOptions = [
-    { key: 'all', label: 'All equipment' },
-    ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
-  ];
   const reset = (change: () => void) => {
     change();
     setShown(pageSize);
@@ -158,7 +163,7 @@ export function ExerciseStep() {
         {pickedOnly ? null : (
           <Dropdown label="Muscle group" testID="filter-group" options={groupOptions} value={group} onChange={(key) => reset(() => setGroup(key))} />
         )}
-        <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
+        <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipmentFilter(key))} />
       </View>
       <View style={styles.filters}>
         <Pressable
@@ -170,6 +175,17 @@ export function ExerciseStep() {
           onPress={() => reset(() => setPickedOnly(!pickedOnly))}
           style={({ pressed }) => [styles.chip, pickedOnly && styles.chipOn, pressed && styles.pressed]}>
           <Text style={[styles.chipText, pickedOnly && { color: colors.onAccent }]}>Picked only</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Never tried"
+          accessibilityHint="Shows only the exercises you have never done"
+          accessibilityState={{ selected: neverOnly }}
+          aria-pressed={neverOnly}
+          testID="never-tried"
+          onPress={() => reset(() => setNeverOnly(!neverOnly))}
+          style={({ pressed }) => [styles.chip, neverOnly && styles.chipOn, pressed && styles.pressed]}>
+          <Text style={[styles.chipText, neverOnly && { color: colors.onAccent }]}>Never tried</Text>
         </Pressable>
         <Button label="Search all exercises" variant="secondary" testID="search-all" style={styles.searchAll} onPress={() => open(screens.searchExercises.path)} />
       </View>
@@ -199,7 +215,11 @@ export function ExerciseStep() {
       ) : filtered.length === 0 ? (
         listable.length === 0 && !pickedOnly ? null : (
           <Text accessibilityLiveRegion="polite" style={styles.none} testID="nothing-matches">
-            {pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
+            {pickedOnly && session.pickedExercises.length === 0
+              ? 'Nothing picked yet.'
+              : neverOnly
+                ? 'You have tried every exercise that matches these filters.'
+                : 'No exercises match these filters.'}
           </Text>
         )
       ) : (
