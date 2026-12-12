@@ -23,11 +23,18 @@ export function StandInSwitches() {
       <Text style={type.small}>
         For trying screens before the server is built. They change only this device and reset on reload.
       </Text>
+      {/*
+        On is a Pro that was bought, so the paid wording ("Pro, monthly", the renewal date, Manage subscription)
+        can be reached from here while everyone gets Pro for now. Off is Free. Without paidPro the switch only ever
+        showed "Pro, free for now" (GYM-278.3), so the paid wording could not be tried at all.
+      */}
       <SwitchRow
         label="Pro plan"
-        detail="Off is Free, with ads and locked cards"
-        on={session.plan === 'pro'}
-        onChange={(on) => setSession(on ? { plan: 'pro' } : { plan: 'free', proEndsInDays: null })}
+        detail="On is a Pro that was bought; off is Free, with ads and locked cards"
+        on={session.plan === 'pro' && session.paidPro}
+        onChange={(on) =>
+          setSession(on ? { plan: 'pro', paidPro: true } : { plan: 'free', paidPro: false, proEndsInDays: null })
+        }
         testID="dev-switch-pro"
       />
       <SwitchRow

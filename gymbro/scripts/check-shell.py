@@ -43,9 +43,9 @@ async def shows(pg,target,wait=3000):
         if waited>=wait: return False
         await pg.wait_for_timeout(150); waited+=150
 async def path(pg): return await pg.evaluate("location.pathname")
-async def goto(pg,p,q='',free=True):
-    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
-    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+async def goto(pg,p,q='',free=False):
+    # Everyone is Pro for now (GYM-278), so a page opens as a live account reads today
+    # ("Pro, free for now", GYM-278.3). A check written for the Free plan asks for it: free=True (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
 async def run(size,reps):
@@ -93,7 +93,7 @@ async def run(size,reps):
                 ok(await shows(pg,target), f'{size} line {key} shows {await cur(pg)} at {await path(pg)} not {target}')
                 ok(not await vis(pg,'screen-13'), f'{size} menu still open after line {key}')
             # line order
-            await goto(pg,'/')
+            await goto(pg,'/', free=True)
             if size!='desktop': await click(pg,'menu-button')
             order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
             want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Settings','Privacy','Developer panel','Sign out']

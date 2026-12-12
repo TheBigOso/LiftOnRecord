@@ -60,9 +60,9 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def go(pg, p, q='', free=True):
-    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
-    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+async def go(pg, p, q='', free=False):
+    # Everyone is Pro for now (GYM-278), so a page opens as a live account reads today
+    # ("Pro, free for now", GYM-278.3). A check written for the Free plan asks for it: free=True (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
@@ -91,7 +91,7 @@ async def run(size, reps):
         A = 'screen-2'; G = 'screen-2a'
         for rep in range(reps):
             # ---------- Screen 2, Free plan ad ----------
-            await go(pg, '/ad')
+            await go(pg, '/ad', free=True)
             ok(await vis(pg, f'[data-testid="{A}"]', 3000), f'{size} ad screen not shown')
             ok(not await anyvis(pg, FRAME[size]), f'{size} ad shows the frame')
             for t in ('ad-tag', 'ad-opens-in', 'ad-box', 'ad-progress', 'ad-count', 'ad-go-pro', 'ad-why', 'ad-continue', 'ad-skip-note'):
@@ -126,12 +126,12 @@ async def run(size, reps):
             ok(await home_shown(pg), f'{size} second sign in the same day went to {await path(pg)}, not Home')
 
             # Skip (test only) opens Home
-            await go(pg, '/ad'); ok(await click(pg, S(A, 'ad-continue')), f'{size} no skip')
+            await go(pg, '/ad', free=True); ok(await click(pg, S(A, 'ad-continue')), f'{size} no skip')
             ok(await home_shown(pg), f'{size} skip went to {await path(pg)}')
 
             # Go Pro, no ads: stops the countdown, opens Go Pro; leaving opens Home, the ad does not return
             for leave in ('stay-on-free', 'back-button', 'browser-back'):
-                await go(pg, '/ad'); await pg.wait_for_timeout(1000)
+                await go(pg, '/ad', free=True); await pg.wait_for_timeout(1000)
                 ok(await click(pg, S(A, 'ad-go-pro')), f'{size} no Go Pro on the ad')
                 ok(await on(pg, '/go-pro') and await vis(pg, f'[data-testid="{G}"]', 3000), f'{size} ad Go Pro went to {await path(pg)}')
                 ok(not await anyvis(pg, A), f'{size} ad still showing behind Go Pro')
@@ -149,12 +149,12 @@ async def run(size, reps):
 
             # rules that skip the ad, with no wait and no message
             for q, why in (('?plan=pro', 'Pro'), ('?noAds=1', 'first day'), ('?workout=1', 'workout in progress'), ('?adFails=1', 'ad cannot load'), ('?adShown=1', 'already shown today')):
-                await go(pg, '/ad', q)
+                await go(pg, '/ad', q, free=True)
                 ok(await home_shown(pg), f'{size} ad not skipped for {why}: {await path(pg)}')
                 ok(not await anyvis(pg, A), f'{size} ad screen drawn for {why}')
 
             # ---------- Screen 2a, Go Pro (Free) ----------
-            await go(pg, '/go-pro')
+            await go(pg, '/go-pro', free=True)
             ok(await vis(pg, f'[data-testid="{G}"]', 3000), f'{size} Go Pro not shown')
             ok(await anyvis(pg, FRAME[size]), f'{size} Go Pro has no frame')
             ok(await vis(pg, '[data-testid="back-button"]'), f'{size} Go Pro has no back button')
@@ -232,11 +232,11 @@ async def run(size, reps):
             ok(await on(pg, '/go-pro'), f'{size} Go Pro line went to {await path(pg)}')
             ok(await attr(pg, S(G, 'plan-monthly'), 'aria-checked') == 'true', f'{size} reopened Go Pro not on Monthly')
             # back button from a fresh load
-            await go(pg, '/go-pro'); await click(pg, '[data-testid="back-button"]'); ok(await home_shown(pg), f'{size} back from 2a went to {await path(pg)}')
+            await go(pg, '/go-pro', free=True); await click(pg, '[data-testid="back-button"]'); ok(await home_shown(pg), f'{size} back from 2a went to {await path(pg)}')
 
             # stand-in purchase (test build): Pro at once, Home, menu line reads Pro, no ad, Pro view
             for kind, other in (('monthly', 'Yearly'), ('yearly', 'Monthly')):
-                await go(pg, '/go-pro'); await click(pg, S(G, f'plan-{kind}')); await click(pg, S(G, 'go-pro-buy'))
+                await go(pg, '/go-pro', free=True); await click(pg, S(G, f'plan-{kind}')); await click(pg, S(G, 'go-pro-buy'))
                 ok(await home_shown(pg), f'{size} {kind} purchase went to {await path(pg)}')
                 ok(not await anyvis(pg, 'banner-ad'), f'{size} banner ad still shows after buying')
                 if size != 'desktop': await click(pg, '[data-testid="menu-button"]')
@@ -252,8 +252,14 @@ async def run(size, reps):
             await go(pg, '/go-pro', free=False)
             ok((await text(pg, S(G, 'pro-view-title'))) == 'You are on Pro', f'{size} free for now: Pro view title')
             ok((await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan reads {await text(pg, S(G, "pro-view-plan"))!r}')
-            for t in ('pro-view-renews', 'pro-view-ends', 'pro-view-switch', 'pro-view-switch-note', 'cancel-anytime', 'go-pro-buy', 'stay-on-free', 'plan-choice', 'free-card', 'restore-purchases'):
+            for t in ('pro-view-renews', 'pro-view-ends', 'pro-view-switch', 'pro-view-switch-note', 'cancel-anytime', 'go-pro-buy', 'stay-on-free', 'plan-choice', 'free-card'):
                 ok(await pg.query_selector(S(G, t)) is None, f'{size} free for now Pro sees {t}')
+            # Restore purchases stays: somebody who bought Pro on another device has to be able to get it back,
+            # and only then do the paid wording and Manage subscription come back (the GYM-278.3 fix in this batch).
+            ok(await vis(pg, S(G, 'restore-purchases')), f'{size} free for now Pro has no Restore purchases')
+            ok(await click(pg, S(G, 'restore-purchases')), f'{size} Restore purchases does not take a tap')
+            await pg.wait_for_timeout(1400)
+            ok('You are on Pro, free for now' in (await text(pg, S(G, 'go-pro-message')) or ''), f'{size} restore message {await text(pg, S(G, "go-pro-message"))!r}')
             page_text = await pg.evaluate("(r)=>[...document.querySelectorAll('[data-testid=\"'+r+'\"]')].pop().innerText", G)
             for word in ('$', 'Renews', 'onthly', 'early', 'App Store', 'Google Play', 'Billed', 'subscription'):
                 ok(word not in page_text, f'{size} free for now Go Pro says {word!r}')
@@ -294,7 +300,7 @@ async def run(size, reps):
             if size == 'phone':
                 await pg.set_viewport_size({'width': 320, 'height': 700})
                 for pth, root in (('/ad', A), ('/go-pro', G)):
-                    await go(pg, pth); await layout(pg, root, '320', pth)
+                    await go(pg, pth, free=True); await layout(pg, root, '320', pth)
                 await pg.set_viewport_size({'width': w, 'height': h})
         ok(not errs, f'{size} console errors {errs[:3]}')
         await b.close()

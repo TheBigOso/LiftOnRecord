@@ -63,9 +63,9 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def go(pg, p, q='', free=True):
-    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
-    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+async def go(pg, p, q='', free=False):
+    # Everyone is Pro for now (GYM-278), so a page opens as a live account reads today
+    # ("Pro, free for now", GYM-278.3). A check written for the Free plan asks for it: free=True (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
@@ -102,7 +102,7 @@ async def run(size, reps):
         T = today_text()
         for rep in range(reps):
             # 1 the screen and its cards
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await pg.query_selector('[data-testid="screen-9"]') is not None, f'{size} no screen 9')
             for card in ('name', 'details', 'body', 'photos', 'friends', 'world', 'contacts', 'settings', 'notices', 'sign-in', 'security', 'suggestions', 'delete-account'):
                 ok(await has(pg, f'card-{card}'), f'{size} no card {card}')
@@ -180,7 +180,7 @@ async def run(size, reps):
             ok('Next change:' in (await text(pg, 'name-message') or ''), f'{size} name changed 5 days ago not refused')
 
             # 5 private details
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             await fill(pg, 'first-name', 'Ry'); await fill(pg, 'last-name', 'O')
             await fill(pg, 'email-box', 'not an email'); await tap(pg, 'save-details')
             ok((await text(pg, 'details-message') or '').startswith('Not saved. Enter an email'), f'{size} bad email {await text(pg,"details-message")!r}')
@@ -198,7 +198,7 @@ async def run(size, reps):
             ok(await text(pg, 'signed-in-as') == 'Signed in as ryan@example.com', f'{size} signed in as changed before confirm')
 
             # 6 body: units, height, weight
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await attr(pg, 'units-lb', 'aria-checked') == 'true', f'{size} lb not picked first')
             ok(await attr(pg, 'height-box', 'value') == '5 ft 11', f'{size} height {await attr(pg,"height-box","value")!r}')
             for val, good in (('3 ft 0', True), ('8 ft 11', True), ('2 ft 11', False), ('9 ft 0', False), ('5 ft 11.5', True), ('', False)):
@@ -244,13 +244,13 @@ async def run(size, reps):
             await tap(pg, 'workout-settings-link')
             ok(await on(pg, '/workout-settings'), f'{size} workout settings link went to {await path(pg)}')
             # leaving the page with a changed height saves it
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             await fill(pg, 'height-box', '5 ft 9'); await tap(pg, 'open-9a')
             await on(pg, '/progress-photos'); await pg.go_back(); await on(pg, '/profile'); await pg.wait_for_timeout(500)
             ok(await attr(pg, 'height-box', 'value') == '5 ft 9', f'{size} height not saved on leaving the page: {await attr(pg,"height-box","value")!r}')
 
             # 7 progress photos card on Profile
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await has(pg, 'photos-private') and 'stay private' in (await text(pg, 'photos-help') or ''), f'{size} photos help')
             RM = sel('photo-tiles') + ' [data-testid^="photo-remove-"]'
             tiles = await pg.query_selector_all(RM)
@@ -297,7 +297,7 @@ async def run(size, reps):
             ok(await on(pg, '/progress-photos'), f'{size} Pro compare went to {await path(pg)}')
 
             # 8 friends, world, contacts
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             for k in ('friend-workouts', 'friend-stats', 'friend-bodyWeight', 'friend-photos', 'friend-leaderboards', 'find-me', 'world-world', 'world-weightClass', 'world-ratio', 'world-ageGroup', 'contacts-switch'):
                 ok(await attr(pg, k, 'aria-checked') == 'false', f'{size} {k} not off at start')
             for k in ('friend-stats', 'friend-photos', 'find-me', 'world-world', 'world-ageGroup'):
@@ -322,7 +322,7 @@ async def run(size, reps):
             ok(await on(pg, '/consent'), f'{size} contacts switch went to {await path(pg)} not consent')
 
             # 9 settings, notices, sign-in, suggestions
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(not await has(pg, 'manage-subscription', wait=200), f'{size} Free sees Manage subscription')
             ok(await attr(pg, 'leaderboard-sort-weight', 'aria-checked') == 'true', f'{size} sort not weight first')
             await tap(pg, 'leaderboard-sort-ratio')
@@ -338,7 +338,7 @@ async def run(size, reps):
             ok(not await has(pg, 'removed-rw-1', wait=200) and await text(pg, 'removed-message') == 'Push day is back in Saved workouts.', f'{size} restore')
             await pg.wait_for_timeout(800); await tap(pg, 'restore-rw-2'); await pg.wait_for_timeout(800); await tap(pg, 'restore-rw-3')
             ok(await text(pg, 'removed-empty') == 'Nothing removed in the last 30 days.', f'{size} empty removed list')
-            await go(pg, '/profile', '?removed=0'); await tap(pg, 'recently-removed')
+            await go(pg, '/profile', '?removed=0', free=True); await tap(pg, 'recently-removed')
             ok(await has(pg, 'removed-empty'), f'{size} removed=0 not empty')
             for k in ('notice-friendRequest', 'notice-requestAccepted', 'notice-friendRecord', 'notice-commentReplies'):
                 ok(await attr(pg, k, 'aria-checked') == 'true', f'{size} {k} not on at start')
@@ -348,7 +348,7 @@ async def run(size, reps):
             await tap(pg, 'disconnect-facebook')
             ok((await text(pg, 'sign-in-message') or '').startswith('Facebook is disconnected'), f'{size} disconnect')
             ok(not await has(pg, 'disconnect-facebook', wait=200), f'{size} disconnect button still there')
-            await go(pg, '/profile', '?facebookOnly=1')
+            await go(pg, '/profile', '?facebookOnly=1', free=True)
             await tap(pg, 'disconnect-facebook')
             ok(await has(pg, 'facebook-form'), f'{size} Facebook only: no form')
             await tap(pg, 'fb-cancel')
@@ -368,7 +368,7 @@ async def run(size, reps):
             ok(await tap(pg, 'delete-account'), f'{size} free for now: no Delete account button')
             ok(await has(pg, 'delete-account-first') and not await has(pg, 'delete-account-subscription', wait=200), f'{size} free for now Pro is told about a subscription')
             await tap(pg, 'delete-account-cancel')
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await text(pg, 'profile-plan') == 'Free plan', f'{size} Free plan line {await text(pg, "profile-plan")!r}')
             await go(pg, '/profile', '?plan=pro')
             ok(await text(pg, 'profile-plan') == 'Pro plan', f'{size} bought Pro plan line {await text(pg, "profile-plan")!r}')
@@ -383,12 +383,12 @@ async def run(size, reps):
 
             # 11 test-only buttons the shell uses
             for n, pth in (('9a', '/progress-photos'), ('11', '/workout-settings'), ('12', '/developer')):
-                await go(pg, '/profile'); await tap(pg, f'open-{n}')
+                await go(pg, '/profile', free=True); await tap(pg, f'open-{n}')
                 ok(await on(pg, pth), f'{size} open-{n} went to {await path(pg)}')
 
             # 12 screen 9a, Free
             R = 'screen-9a'
-            await go(pg, '/progress-photos')
+            await go(pg, '/progress-photos', free=True)
             ok(await has(pg, 'pose', R), f'{size} 9a no pose buttons')
             ok(await attr(pg, 'pose-front', 'aria-checked', R) == 'true', f'{size} Front not first')
             ok(await has(pg, 'photos-private-tag', R), f'{size} 9a no private tag')
@@ -473,7 +473,7 @@ async def run(size, reps):
             ok(await has(pg, 'pose', R) and await has(pg, 'changed-no-last', R), f'{size} back from list')
 
             # 14a Delete account (GYM-208): asks twice; with the switch off nothing is deleted and nobody is signed out
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await tap(pg, 'delete-account'), f'{size} no Delete account button')
             ok(await has(pg, 'delete-account-first') and not await has(pg, 'delete-account-second', wait=200), f'{size} Delete account first question')
             ok(not await has(pg, 'delete-account-subscription', wait=200), f'{size} Free is told about a subscription')
@@ -493,7 +493,7 @@ async def run(size, reps):
 
             # 14b Security (GYM-03.9, stand-in): two-factor on with the QR code and a code, backup phone add, change and
             # remove, and Turn off refused for the owner and developers. Hidden for other accounts (first build).
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await text(pg, 'security-status') == 'Two-factor sign-in is off.', f'{size} security status {await text(pg, "security-status")!r}')
             ok('under Security' in (await text(pg, 'sign-in-ways') or ''), f'{size} sign-in card does not point to Security')
             ok(await tap(pg, 'security-turn-on'), f'{size} no Turn on two-factor')
@@ -521,18 +521,18 @@ async def run(size, reps):
             ok('must keep two-factor on' in (await text(pg, 'security-message') or '') and await text(pg, 'security-status') == 'Two-factor sign-in is on.', f'{size} developer turned two-factor off')
             ok(not await small_targets(pg, ROOT), f'{size} small targets with Security open: {(await small_targets(pg, ROOT))[:6]}')
             ok(not await unnamed(pg, ROOT), f'{size} unnamed controls with Security open: {(await unnamed(pg, ROOT))[:6]}')
-            await go(pg, '/profile', '?developer=0')
+            await go(pg, '/profile', '?developer=0', free=True)
             ok(not await has(pg, 'card-security', wait=300) and 'not on this page yet' in (await text(pg, 'sign-in-ways') or ''), f'{size} Security shown to an account that is not a developer')
 
             # 15 back buttons
-            await go(pg, '/progress-photos'); await pg.click('[data-testid="back-button"] >> visible=true')
+            await go(pg, '/progress-photos', free=True); await pg.click('[data-testid="back-button"] >> visible=true')
             ok(await on(pg, '/profile'), f'{size} 9a back went to {await path(pg)}')
-            await go(pg, '/profile'); await pg.click('[data-testid="back-button"] >> visible=true')
+            await go(pg, '/profile', free=True); await pg.click('[data-testid="back-button"] >> visible=true')
             ok(await on(pg, '/'), f'{size} 9 back went to {await path(pg)}')
         # no sideways scroll, long name
         for rw in (320, 360, 480, 600, 768, 1024, 1280, 1440):
             for pth, q in (('/profile', '?name=AVeryLongProfileNameThatGoesOnAndOnForever%231234&plan=pro'), ('/progress-photos', '?plan=pro'), ('/progress-photos', '')):
-                await pg.set_viewport_size({'width': rw, 'height': 800}); await go(pg, pth, q)
+                await pg.set_viewport_size({'width': rw, 'height': 800}); await go(pg, pth, q, free=True)
                 ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} at {rw} sideways scroll on {pth}{q}')
                 wide = await pg.evaluate("""(r)=>{const root=[...document.querySelectorAll('[data-testid="'+r+'"]')].pop();if(!root)return 'no root';const R=root.getBoundingClientRect();return [...root.querySelectorAll('*')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right>R.right+1}).length}""", 'screen-9' if pth == '/profile' else 'screen-9a')
                 ok(wide == 0, f'{size} at {rw} {wide} parts stick out on {pth}{q}')

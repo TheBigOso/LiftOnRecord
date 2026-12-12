@@ -67,6 +67,8 @@ export const proCard = {
   restoring: 'Looking for a purchase',
   // PLACEHOLDER: wording of both restore messages (GYM-114).
   restoreNone: 'No purchase was found. Your account is still on Free.',
+  // The same answer for a Pro that nobody paid for: saying "still on Free" there would not be true (GYM-278.3).
+  restoreNoneFreeForNow: 'No purchase was found. You are on Pro, free for now.',
   cancelAnytime: 'Cancel anytime. Paid through the App Store, Google Play or the web.',
 } as const;
 
