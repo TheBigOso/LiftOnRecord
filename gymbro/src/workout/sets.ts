@@ -127,6 +127,14 @@ export function stepReps(reps: number, direction: 1 | -1): number {
   return Math.min(maxReps, Math.max(1, next));
 }
 
+/** What the box says to letters, a minus sign or anything else that is not a number (validation, 2026-12-12). */
+export const numbersOnly = 'Numbers only';
+
+/** A real number with more than one digit after the point ("60.123"): the one case where the decimal sentence fits. */
+function tooManyDecimals(clean: string): boolean {
+  return /^\d*\.\d{2,}$/.test(clean);
+}
+
 /**
  * A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number.
  * A decimal comma counts as the point ("62,5" is 62.5, not 625); a thousands comma ("1,000") is dropped (GYM-917).
@@ -134,7 +142,7 @@ export function stepReps(reps: number, direction: 1 | -1): number {
 export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number } | { error: string } | null {
   const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
-  if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Weight can have one decimal digit.' };
+  if (!/^\d*(\.\d)?$/.test(clean)) return { error: tooManyDecimals(clean) ? 'Weight can have one decimal digit.' : numbersOnly };
   const value = Number(clean);
   if (value > maxWeight[units]) return { error: `The most is ${formatNumber(maxWeight[units])} ${units}` };
   return { value: round1(value) };
@@ -144,7 +152,7 @@ export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number 
 export function parseReps(typed: string): { value: number } | { error: string } | null {
   const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
-  if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Reps can have one decimal digit.' };
+  if (!/^\d*(\.\d)?$/.test(clean)) return { error: tooManyDecimals(clean) ? 'Reps can have one decimal digit.' : numbersOnly };
   const value = Number(clean);
   if (value > maxReps) return { error: `The most is ${maxReps} reps` };
   if (value < 1) return { error: 'The fewest is 1 rep' };

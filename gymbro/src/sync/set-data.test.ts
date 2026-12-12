@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import type { PlannedSet } from '../state/today-workout';
-import { addOne, maxSets, parseCount, rowsForCount, setCount } from '../workout/sets';
+import { addOne, maxSets, numbersOnly, parseCount, parseReps, parseWeight, rowsForCount, setCount } from '../workout/sets';
 
 import { MAX_SETS, cleanSeconds, logSet, summarizeSets } from './domain';
 import { MAX_SAVED_SETS, cleanSavedSets, cleanSupersetGroup } from './domain-saved';
@@ -112,4 +112,18 @@ test('Last time never shows a warm-up as the heaviest set, but still counts it a
   assert.equal(summary?.sets, 3);
   // Only warm-ups: the heaviest of them is shown rather than nothing.
   assert.equal(summarizeSets([{ weight: 95, unit: 'lb', reps: 10, done: true, warm_up: true }])?.weight, 95);
+});
+
+test('validation: letters and other non-numbers in a weight or reps say "Numbers only"; two decimals keep their own sentence', () => {
+  assert.equal(numbersOnly, 'Numbers only');
+  for (const typed of ['abc', '-5', '1e3', '12a', '5 5', '$']) {
+    assert.deepEqual(parseWeight(typed, 'lb'), { error: 'Numbers only' }, `weight ${typed}`);
+    assert.deepEqual(parseReps(typed), { error: 'Numbers only' }, `reps ${typed}`);
+  }
+  assert.deepEqual(parseWeight('60.123', 'lb'), { error: 'Weight can have one decimal digit.' });
+  assert.deepEqual(parseReps('8.25'), { error: 'Reps can have one decimal digit.' });
+  // The good ones are unchanged.
+  assert.deepEqual(parseWeight('62,5', 'kg'), { value: 62.5 });
+  assert.deepEqual(parseWeight('', 'lb'), null);
+  assert.deepEqual(parseReps('8'), { value: 8 });
 });
