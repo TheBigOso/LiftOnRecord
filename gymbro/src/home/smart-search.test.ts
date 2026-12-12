@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
+import { parseWorkoutText } from '../past-workouts/logic';
 import {
   groupNicknames,
   libraryRows,
@@ -196,6 +197,54 @@ test('GYM-911: each keystroke stays fast, and the same text is answered from mem
   assert.ok(slowest < 40, `keystroke ${slowest.toFixed(1)} ms`);
   const once = fresh('rdl', 8);
   assert.equal(fresh('rdl', 8), once, 'the same text gives the same answer without searching again');
+});
+
+test('GYM-911 validation F1: one extra letter at the end ranks the common lift first, like the exact word', () => {
+  // Before the fix: "squatt" gave Squat Thrust first (the joined pair "squatthrust"), "benchh" gave Dumbbell Hip Thrust
+  // ("benchhip") and "deadliftt" gave Dumbbell Deadlift ("deadlifttwo"); "squatt" also began words like "squatting".
+  assert.equal(ids('squatt')[0], 'barbell-full-squat');
+  assert.equal(ids('squattt')[0], 'barbell-full-squat');
+  assert.equal(ids('squats')[0], 'barbell-full-squat');
+  assert.equal(ids('benchh')[0], 'barbell-bench-press');
+  assert.ok(ids('benchh').slice(0, 3).includes('dumbbell-bench-press'));
+  assert.equal(ids('deadliftt')[0], 'barbell-deadlift');
+  assert.equal(ids('deadlift')[0], 'barbell-deadlift', 'the top 50 lift whose other name is "Deadlift" comes first');
+  assert.equal(ids('pushupp')[0], 'push-up');
+  assert.equal(ids('pullupp')[0], 'pull-up');
+  for (const raw of ['squatt', 'benchh', 'deadliftt']) {
+    const first8 = ids(raw, 8);
+    assert.ok(!first8.includes('squat-thrust') || raw !== 'squatt' || first8.indexOf('squat-thrust') > 0, raw);
+    assert.ok(first8.some((id) => top50.has(id)), `${raw}: a common lift is in the first 8`);
+  }
+  // The first letters of the joined pair are not enough: only a word two letters past the first word reaches it.
+  assert.ok(!ids('squatt', 8).includes('dumbbell-thruster'), 'squatt is not the start of "squatthruster"');
+  assert.ok(!ids('benchh', 8).includes('dumbbell-hip-thrust'), 'benchh is not the start of "benchhip"');
+  assert.ok(!ids('deadliftt', 8).includes('dumbbell-deadlift'), 'deadliftt is not the start of "deadlifttwo"');
+});
+
+test('GYM-911 validation F1: the typed-text reader of Log a past workout uses the same ranking', () => {
+  // "squatt 225x5" used to log Squat Thrust. The screen's finder is the search, best first.
+  const reader = (name: string) => find(name, 3).exercises;
+  const first = (raw: string) => parseWorkoutText(raw, 'lb', reader)[0].matches[0]?.id;
+  assert.equal(first('squatt 225x5'), 'barbell-full-squat');
+  assert.equal(first('benchh 185x5x3'), 'barbell-bench-press');
+  assert.equal(first('deadliftt 315x3'), 'barbell-deadlift');
+  assert.equal(first('squat 225x5'), 'barbell-full-squat');
+  assert.equal(first('sqaut 225x5'), 'barbell-full-squat');
+});
+
+test('GYM-911 validation F1: swapped letters, joined words and live typing still work', () => {
+  for (const [raw, first] of [['sqaut', 'barbell-full-squat'], ['benhc', 'barbell-bench-press'], ['benchpress', 'barbell-bench-press'], ['benchpres', 'barbell-bench-press'], ['pushup', 'push-up'], ['pushups', 'push-up']] as const) {
+    assert.equal(ids(raw)[0], first, raw);
+  }
+  assert.ok(ids('deadlfit').includes('barbell-deadlift') && ids('deadlfit').every((id) => /deadlift/.test(text(id))), 'a swapped pair still finds the deadlifts');
+  // A joined pair is found once typed two letters past its first word.
+  assert.equal(ids('pushu')[0], 'push-up');
+  assert.equal(ids('benchpr')[0], 'barbell-bench-press');
+  // A word that really is longer is still found while typing it: "squatting" names stay reachable.
+  const squatting = ids('squatting', 8);
+  assert.ok(squatting.slice(0, 3).every((id) => /squatting/.test(text(id))), squatting.join(', '));
+  assert.ok(ids('squatti', 8).slice(0, 3).every((id) => /squatting/.test(text(id))));
 });
 
 test('GYM-911: typo rules', () => {

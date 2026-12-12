@@ -402,7 +402,7 @@ export function parseWorkoutText(text: string, unit: Unit, find: (name: string) 
   return out;
 }
 
-/** True when a read line can be added (a too-many-sets note still keeps the first ten). */
+/** True when a read line can be added (a too-many-sets note still keeps the first twenty). */
 export function lineUsable(line: ParsedLine): boolean {
   return line.matches.length > 0 && line.sets.length > 0 && (!line.problem || line.problem.startsWith('Only the first'));
 }

@@ -7,6 +7,9 @@
  * - Gym shorthand: db, bb, kb, rdl, ohp, sldl and the like also find the words they stand for, and the other way round.
  * - Common lifts first: the top 50, then the top 250, then the rest, with stretches last, so "chest" opens on presses.
  * - Plurals: "curls" also finds every curl.
+ * - Joined pairs ("push up" also gives "pushup", "bench press" gives "benchpress") are found only once the typed word
+ *   is at least two letters longer than the first word, so "squatt" is a typo of "squat" and not the start of
+ *   "squatthrust" (Squat Thrust), and "benchh" is not the start of "benchhip" (GYM-911 validation, F1).
  * Muscle groups still come first and still know their nicknames (pecs, lats, abs).
  *
  * Plain data in, no imports, so the unit test can run it without the app (src/home/smart-search.test.ts).
@@ -163,6 +166,8 @@ type Built = {
   tier: number[];
   /** Rows of each muscle group. */
   byGroup: Map<string, number[]>;
+  /** Joined pairs that are not words of their own ("benchpress"), to the length of the first word of the pair. */
+  joined: Map<string, number>;
 };
 
 /** Shorthand as a map, so a typed word like "constructor" is never mistaken for one. */
@@ -173,13 +178,17 @@ const shorthandMap = new Map(Object.entries(shorthand).map(([short, full]) => [s
  * stands for ("RDL" also gives "romanian deadlift"), and joined pairs ("push up" also gives "pushup"). Typed shorthand
  * is spelled out when searching, so the other way round needs nothing here.
  */
-function addTerms(text: string, out: Set<string>): string {
+function addTerms(text: string, out: Set<string>, pairs?: Map<string, number>, real?: Set<string>): string {
   const list = words(text);
   for (let i = 0; i < list.length; i++) {
     out.add(list[i]);
+    real?.add(list[i]);
     const full = shorthandMap.get(list[i]);
-    if (full) for (const w of full) out.add(w);
-    if (i + 1 < list.length) out.add(list[i] + list[i + 1]);
+    if (full) for (const w of full) (out.add(w), real?.add(w));
+    if (i + 1 < list.length) {
+      out.add(list[i] + list[i + 1]);
+      pairs?.set(list[i] + list[i + 1], list[i].length);
+    }
   }
   return list.join(' ');
 }
@@ -191,12 +200,14 @@ export function buildIndex(rows: readonly SearchRow[]): Built {
   const aliasText: string[] = [];
   const tier: number[] = [];
   const byGroup = new Map<string, number[]>();
+  const joined = new Map<string, number>();
+  const real = new Set<string>();
   rows.forEach((row, i) => {
     const names = new Set<string>();
-    nameText.push(addTerms(row.name, names));
+    nameText.push(addTerms(row.name, names, joined, real));
     const all = new Set(names);
     let others = '';
-    for (const text of row.aliases) others += ` | ${addTerms(text, all)}`;
+    for (const text of row.aliases) others += ` | ${addTerms(text, all, joined, real)}`;
     aliasText.push(others);
     for (const w of all) {
       const list = postings.get(w);
@@ -210,7 +221,18 @@ export function buildIndex(rows: readonly SearchRow[]): Built {
     if (g) g.push(i);
     else byGroup.set(row.group, [i]);
   });
-  return { rows: [...rows], postings, vocab: [...postings.keys()].sort(), nameWords, nameText, aliasText, tier, byGroup };
+  // A joined pair that is also a word of its own ("pushup") is just a word.
+  for (const w of real) joined.delete(w);
+  return { rows: [...rows], postings, vocab: [...postings.keys()].sort(), nameWords, nameText, aliasText, tier, byGroup, joined };
+}
+
+/**
+ * A joined pair ("benchhip") is reached by a typed word only when the typed word is at least two letters longer than
+ * the pair's first word: "benchh" is a typo of "bench", but "benchpr" is the start of "benchpress". Real words always pass.
+ */
+function reachable(word: string, typedLength: number, joined: ReadonlyMap<string, number>): boolean {
+  const first = joined.get(word);
+  return first === undefined || typedLength >= first + 2;
 }
 
 /**
@@ -218,7 +240,15 @@ export function buildIndex(rows: readonly SearchRow[]): Built {
  * `typo` holds the words it reaches only with typos. `groups` are the muscle groups whose everyday words it starts
  * (or reaches with typos, in `typoGroups`).
  */
-type Term = { typed: string; exact: Set<string>[]; typo: Set<string> | null; groups: string[]; typoGroups: string[] };
+type Term = {
+  typed: string;
+  exact: Set<string>[];
+  typo: Set<string> | null;
+  groups: string[];
+  typoGroups: string[];
+  /** The last letter was typed twice ("squatt", "benchh") and the word without it is a word: likely a typo, not a start. */
+  doubled: boolean;
+};
 
 /** Every search word that starts with `piece`, from the sorted list. */
 function startingWith(piece: string, vocab: readonly string[], into: Set<string>): void {
@@ -233,7 +263,7 @@ function startingWith(piece: string, vocab: readonly string[], into: Set<string>
 }
 
 /** The words a typed word reaches only with typos, worked out the first time they are needed. */
-function typoWords(term: Term, vocab: readonly string[]): Set<string> {
+function typoWords(term: Term, vocab: readonly string[], joined: ReadonlyMap<string, number>): Set<string> {
   if (!term.typo) {
     term.typo = new Set<string>();
     if (typosAllowed(term.typed) > 0) {
@@ -241,7 +271,7 @@ function typoWords(term: Term, vocab: readonly string[]): Set<string> {
       const first = term.typed[0];
       const from = new Set<string>();
       startingWith(first, vocab, from);
-      for (const w of from) if (!w.startsWith(term.typed) && typoMatch(term.typed, w)) term.typo.add(w);
+      for (const w of from) if (!w.startsWith(term.typed) && reachable(w, term.typed.length, joined) && typoMatch(term.typed, w)) term.typo.add(w);
     }
   }
   return term.typo;
@@ -260,13 +290,29 @@ function groupList(text: string): string[] {
   return list;
 }
 
+/** True when `word` is a whole word of the library (a name or another name), not a joined pair. */
+function isWord(word: string, built: Built): boolean {
+  if (built.joined.has(word)) return false;
+  const vocab = built.vocab;
+  let lo = 0;
+  let hi = vocab.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (vocab[mid] < word) lo = mid + 1;
+    else hi = mid;
+  }
+  return vocab[lo] === word;
+}
+
 function termFor(typed: string, built: Built, groupWords: Readonly<Record<string, string>>): Term {
   const pieces = [typed, ...(shorthandMap.get(typed) ?? [])];
   // A plural also matches the single word: "curls" finds every curl.
   const single = singular(typed);
   const exact = pieces.map((piece, p) => {
     const set = new Set<string>();
-    startingWith(p === 0 ? single : piece, built.vocab, set);
+    const start = p === 0 ? single : piece;
+    startingWith(start, built.vocab, set);
+    for (const w of set) if (!reachable(w, start.length, built.joined)) set.delete(w);
     return set;
   });
   const groups: string[] = [];
@@ -276,7 +322,9 @@ function termFor(typed: string, built: Built, groupWords: Readonly<Record<string
     if (list.some((w) => startsWord(typed, w))) groups.push(group);
     else if (list.some((w) => typoMatch(typed, w))) typoGroups.push(group);
   }
-  return { typed, exact, typo: null, groups, typoGroups };
+  // "squatt": a longer word starts with it ("squatting"), yet it is far more likely "squat" with one letter too many.
+  const doubled = typed.length >= 5 && typed.endsWith(typed[typed.length - 1].repeat(2)) && !isWord(single, built) && isWord(typed.slice(0, -1), built);
+  return { typed, exact, typo: null, groups, typoGroups, doubled };
 }
 
 /** How a row matched one typed word. */
@@ -301,7 +349,7 @@ function termFlags(built: Built, term: Term, allowTypos: boolean): Uint8Array {
   }
   for (const group of term.groups) for (const i of built.byGroup.get(group) ?? []) if (flags[i] === NONE) flags[i] = GROUP;
   if (allowTypos) {
-    for (const w of typoWords(term, built.vocab)) for (const i of built.postings.get(w) ?? []) if (flags[i] === NONE) flags[i] = TEXT_TYPO;
+    for (const w of typoWords(term, built.vocab, built.joined)) for (const i of built.postings.get(w) ?? []) if (flags[i] === NONE) flags[i] = TEXT_TYPO;
     for (const group of term.typoGroups) for (const i of built.byGroup.get(group) ?? []) if (flags[i] === NONE) flags[i] = GROUP_TYPO;
   }
   return flags;
@@ -345,7 +393,7 @@ export function makeSearcher(rows: readonly SearchRow[], groups: readonly string
     const collect = (typosForAll: boolean) => {
       const perTerm = terms.map((term) => {
         const plain = termFlags(b, term, false);
-        return typosForAll || count(plain) < fewMatches ? termFlags(b, term, true) : plain;
+        return typosForAll || term.doubled || count(plain) < fewMatches ? termFlags(b, term, true) : plain;
       });
       const found: number[] = [];
       for (let i = 0; i < b.rows.length; i++) if (perTerm.every((f) => f[i] !== NONE)) found.push(i);
@@ -359,8 +407,13 @@ export function makeSearcher(rows: readonly SearchRow[], groups: readonly string
     const joinedSingle = typed.map(singular).join(' ');
     const key = (i: number): number[] => {
       const how = perTerm.map((f) => f[i]);
-      const typo = how.some((f) => f === TEXT_TYPO || f === GROUP_TYPO) ? 1 : 0;
-      const exactName = !typo && b.nameText[i] === joined ? 0 : 1;
+      // A doubled last letter counts as a typo even where a longer word starts with it, so the common lift wins.
+      const typo = how.some((f, t) => f === TEXT_TYPO || f === GROUP_TYPO || (terms[t].doubled && f === TEXT)) ? 1 : 0;
+      // The shown name is what was typed, or (for a top 50 lift) one of its other names: "deadlift" is Barbell
+      // Deadlift's other name. A doubled last letter is read as the word without it, so "squatt" counts like "squat".
+      const otherTypo = how.some((f, t) => (f === TEXT_TYPO || f === GROUP_TYPO) && !terms[t].doubled);
+      const said = terms.map((term) => (term.doubled ? term.typed.slice(0, -1) : term.typed)).join(' ');
+      const exactName = !otherTypo && (b.nameText[i] === said || (b.tier[i] === 0 && (b.aliasText[i].includes(` | ${said} |`) || b.aliasText[i].endsWith(` | ${said}`)))) ? 0 : 1;
       const group = b.rows[i].group;
       // A muscle word ("chest", "legs") on an exercise of another group is a weak match: "Barbell row to the chest".
       const otherGroup = terms.some((term, t) => {
