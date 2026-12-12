@@ -1,1 +1,347 @@
-{"board": "FU-Futureanddecisions", "number": "F1", "title": "Future and decisions", "purpose": "What was decided on 2026-12-11 and what waits until there are more users. Nothing marked Later is built until you say so.", "sections": [{"name": "Decided", "controls": [{"label": "Devices: iPhone, Android, tablets and the website. No desktop app.", "does": "Decided. One Expo app for phones and tablets, exported to the web. There is no separate desktop app.", "tickets": ["GYM-02"], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "decided"}, {"label": "Back end stays on Fly.io and Rust, with Postgres on Supabase (issue #921 closed)", "does": "Decided on 2026-12-11. The free-hosting idea that dropped Fly.io was closed. Cloudflare R2 for model files can come back on its own, which it did as #928 part B.", "tickets": ["GYM-100"], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "decided"}, {"label": "AI coach runs on your own Claude account while users are few (issue #922)", "does": "Decided on 2026-12-11. The switch to limits and a hybrid coach is planned in issues #924 to #927 and shown on the AI coach screen.", "tickets": ["GYM-19"], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "decided"}, {"label": "Lighter process until there are users (issue #923)", "does": "Planned, needs your approval. Fewer checks and reports while the app has no users. It changes GYM-28, GYM-37 and GYM-22.4.", "state": "needs_ok", "tickets": ["GYM-28", "GYM-37"], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11"}]}, {"name": "Later, don't build yet", "controls": [{"label": "Move the 3D model files to Cloudflare R2 (issue #928, part B)", "does": "Later. R2 charges nothing for download bandwidth, so it becomes cheaper than Supabase once many people stream animations. Switch when users grow or the monthly bandwidth bill passes an amount you pick. Your yes goes in docs/decisions.md first. No app update needed, since links come from the server.", "tickets": ["GYM-266"], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "later"}, {"label": "AI coach scale-up (issues #924 to #927)", "does": "Later. Cost tracking with a spending cap (#924), the switch point (#925), a hybrid coach with Pro messages or people's own Claude key (#926), and limits that change without an app update (#927).", "tickets": ["GYM-19"], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "later"}, {"label": "Starting sets and reps from what users actually do (issue #932)", "does": "Later, once there are enough users. A scheduled job averages logged sets, reps and rest for each exercise and uses them as the starting numbers.", "tickets": [], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "later"}, {"label": "Export and import of your history (issue #914)", "does": "Later. A spreadsheet of every set, and bringing history in from Strong, Hevy and FitNotes. Ticket kept, not built now.", "tickets": [], "kind": "note", "goes_to": null, "answers": [], "status": "covered", "plan": "both", "added": "2026-12-11", "state": "later"}]}]}
+{
+ "board": "FU-Futureanddecisions",
+ "number": "F1",
+ "title": "Future and decisions",
+ "purpose": "What was decided on 2026-12-11, what is waiting for your answer, and what waits until there are more users. Nothing marked Later is built until you say so. Ideas and decisions that have no GYM ticket carry their GitHub issue number.",
+ "sections": [
+  {
+   "name": "Decided",
+   "controls": [
+    {
+     "label": "Devices: iPhone, Android, tablets and the website. No desktop app.",
+     "does": "Decided. One Expo app for phones and tablets, exported to the web. There is no separate desktop app.",
+     "tickets": [
+      "GYM-02"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "decided"
+    },
+    {
+     "label": "Back end stays on Fly.io and Rust, with Postgres on Supabase (issue #921 closed)",
+     "does": "Decided on 2026-12-11. The free-hosting idea that dropped Fly.io was closed. Cloudflare R2 for model files can come back on its own, which it did as #928 part B.",
+     "tickets": [
+      "GYM-100"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "decided"
+    },
+    {
+     "label": "AI coach runs on your own Claude account while users are few (issue #922)",
+     "does": "Decided on 2026-12-11. The switch to limits and a hybrid coach is planned in issues #924 to #927 and shown on the AI coach screen.",
+     "tickets": [
+      "GYM-19"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "decided"
+    },
+    {
+     "label": "Lighter process until there are users (issue #923)",
+     "does": "Planned, needs your approval. Fewer checks and reports while the app has no users. It changes GYM-28, GYM-37 and GYM-22.4.",
+     "state": "needs_ok",
+     "tickets": [
+      "GYM-28",
+      "GYM-37"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11"
+    },
+    {
+     "label": "Everyone gets Pro for now; the Free plan is kept, not deleted (GYM-278, GYM-279)",
+     "does": "Decided on 2026-12-11 and built: one switch makes every account read as Pro, so the Leaderboard and Stats show no Go Pro. Bringing Free back is issue #936.",
+     "tickets": [
+      "GYM-278",
+      "GYM-279",
+      "GYM-94"
+     ],
+     "kind": "note",
+     "goes_to": "Paywall",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "decided"
+    },
+    {
+     "label": "Week calendar: the Home strip with the Workout history calendar behind it, weeks start on Monday (GYM-272)",
+     "does": "Decided on 2026-12-11 and built. The small strip while working out (option B) is not in.",
+     "tickets": [
+      "GYM-272"
+     ],
+     "kind": "note",
+     "goes_to": "History",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "decided"
+    },
+    {
+     "label": "Keep all 36 ready-made workouts, with sets and reps (issue #909)",
+     "does": "Decided on 2026-12-11 and built as Workout ideas on Pick exercises (GYM-273).",
+     "tickets": [
+      "GYM-273"
+     ],
+     "kind": "note",
+     "goes_to": "Group",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "decided"
+    },
+    {
+     "label": "Push, Pull, Legs tags are a Settings option, off by default, never in workout names (issue #933)",
+     "does": "Decided on 2026-12-11 and built. Issue #933 has no GYM ticket.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": "Routine",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "decided"
+    },
+    {
+     "label": "AI coach spending: $100 monthly cap, alerts at $50, $80 and $95 to you only (issue #924)",
+     "does": "Decided on 2026-12-11 for later. At $100 the coach pauses until the 1st of the month, with no switch to a cheaper model. Users get no advance warning.",
+     "tickets": [
+      "GYM-19"
+     ],
+     "kind": "note",
+     "goes_to": "Coach",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "decided"
+    }
+   ]
+  },
+  {
+   "name": "Waiting for your answer",
+   "controls": [
+    {
+     "label": "Talk about open-sourcing gymbro and keeping it free (GYM-284, issue #979)",
+     "does": "A discussion ticket. Nothing is built until you decide. To talk through: who pays for hosting as users grow, which licence, whether the animation library is open too, and how it fits with everyone getting Pro for now and Free coming back later.",
+     "tickets": [
+      "GYM-284"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    },
+    {
+     "label": "Phone-only mode by default, sign-in optional (issue #918)",
+     "does": "Decision idea from the openGym comparison, open. Shown on the Sign in screen.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": "Main",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    },
+    {
+     "label": "On and off switches to hide Social, Leaderboard, AI coach and Pro (issue #919)",
+     "does": "Decision idea from the openGym comparison, open. Shown on the Menu.",
+     "tickets": [
+      "GYM-67"
+     ],
+     "kind": "note",
+     "goes_to": "Menu",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    },
+    {
+     "label": "Free history: drop the Pro lock on Last session, ads and Pro on hold (issue #920)",
+     "does": "Decision idea from the openGym comparison, open. Partly overtaken: everyone reads as Pro for now (GYM-278). Shown on Home.",
+     "tickets": [
+      "GYM-278"
+     ],
+     "kind": "note",
+     "goes_to": "Home",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    },
+    {
+     "label": "AI coach optional: off by default, or bring your own key (issue #922)",
+     "does": "Decision idea from the openGym comparison, open. Shown on the AI coach screen.",
+     "tickets": [
+      "GYM-19",
+      "GYM-50"
+     ],
+     "kind": "note",
+     "goes_to": "Coach",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    },
+    {
+     "label": "Steve asks: 101 open questions from the ticket check of 2026-12-04 (issue #713)",
+     "does": "Open. A list of questions for you from the ticket check. It has no GYM ticket; the answers of 2026-12-05 became GYM-101 to GYM-198. Close it if every question is answered.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    }
+   ]
+  },
+  {
+   "name": "Later, don't build yet",
+   "controls": [
+    {
+     "label": "Move the 3D model files to Cloudflare R2 (issue #928, part B)",
+     "does": "Later. R2 charges nothing for download bandwidth, so it becomes cheaper than Supabase once many people stream animations. Switch when users grow or the monthly bandwidth bill passes an amount you pick. Your yes goes in docs/decisions.md first. No app update needed, since links come from the server.",
+     "tickets": [
+      "GYM-266"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "later"
+    },
+    {
+     "label": "AI coach scale-up (issues #924 to #927)",
+     "does": "Later. Cost tracking with a spending cap (#924), the switch point (#925), a hybrid coach with Pro messages or people's own Claude key (#926), and limits that change without an app update (#927).",
+     "tickets": [
+      "GYM-19"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "later"
+    },
+    {
+     "label": "Starting sets and reps from what users actually do (issue #932)",
+     "does": "Later, once there are enough users. A scheduled job averages logged sets, reps and rest for each exercise and uses them as the starting numbers.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "later"
+    },
+    {
+     "label": "Export and import of your history (issue #914)",
+     "does": "Later. A spreadsheet of every set, and bringing history in from Strong, Hevy and FitNotes. Ticket kept, not built now.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-11",
+     "state": "later"
+    },
+    {
+     "label": "Bring back the Free plan (issue #936)",
+     "does": "Later. Everyone is Pro for now. The Free plan, its limits, the ads and the Go Pro screen stay in the code and are turned back on with one switch plus the server rule. It has no GYM ticket.",
+     "tickets": [
+      "GYM-278",
+      "GYM-94"
+     ],
+     "kind": "note",
+     "goes_to": "Paywall",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "later"
+    }
+   ]
+  },
+  {
+   "name": "Research still open",
+   "controls": [
+    {
+     "label": "Research: compare gymbro with the openGym website (issue #847)",
+     "does": "Open. The ideas from it became issues #905 to #933 and tickets GYM-272 to GYM-277. It has no GYM ticket. Can likely be closed: your call.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    },
+    {
+     "label": "Research: compare gymbro with the openGym repo (issue #848)",
+     "does": "Open. Written up in docs/research/opengym-repo.md. It has no GYM ticket. Can likely be closed: your call.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "talk"
+    }
+   ]
+  },
+  {
+   "name": "Old issues with no home on the diagram",
+   "controls": [
+    {
+     "label": "Old exercise animation issues from 2026-11-26 (issues #1 to #62 and #74 to #88): 51 still open, 26 closed",
+     "does": "These 77 issues come from the first ten exercise animations and the old player, before the app tickets: fetch, video and research steps for each exercise, six platform issues, six release issues and fifteen player and exercise fixes. They are not app ideas, so they have no control on a screen. The work they describe now lives in GYM-39, GYM-40 and the exercise content pipeline. Question for you: close the 51 open ones?",
+     "tickets": [
+      "GYM-39",
+      "GYM-40"
+     ],
+     "kind": "note",
+     "goes_to": null,
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-12",
+     "state": "old"
+    }
+   ]
+  }
+ ]
+}
