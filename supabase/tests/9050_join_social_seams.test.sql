@@ -2,6 +2,8 @@
 -- service_set_entitlement (private.is_pro), developer status only from the owner's grant (private.is_developer),
 -- the app team is the owner, and the coach cap and developer tickets follow them. Rolls back at the end.
 \set ON_ERROR_STOP 1
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 create function pg_temp.ok(c boolean, label text) returns void language plpgsql as $$
 begin if c is not true then raise exception 'FAILED: %', label; end if; end $$;
 create function pg_temp.fails(stmt text, label text, want_hint text default null) returns void language plpgsql as $$

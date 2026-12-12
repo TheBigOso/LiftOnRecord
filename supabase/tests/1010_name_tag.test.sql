@@ -1,6 +1,8 @@
 -- Accounts: changing the name, choosing the number on Pro, the 30 day limit, and the Pro-only picture
 -- (GYM-11.6, GYM-94, GYM-169, GYM-170, GYM-197). Rolls back at the end.
 \set ON_ERROR_STOP 1
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 \set A 'a1000000-0000-0000-0000-000000000001'
 \set B 'a1000000-0000-0000-0000-000000000002'
 \set C 'a1000000-0000-0000-0000-000000000003'
