@@ -165,6 +165,22 @@ async def set_rows(pg):
     })""")
 
 
+async def check_off(pg, number, weight=None):
+    """Checks one set off on the Workout screen through its editor, typing a new weight first when given.
+    The editor may already be open (the next set can open by itself after one is checked off)."""
+    if await find(pg, f'set-editor-{number}', 500) is None:
+        await tap(pg, f'set-{number}')
+    if weight is not None:
+        if not await typein(pg, f'set-weight-{number}', weight):
+            return False
+        # GYM-917 asks "did you mean that?" after a big jump in weight: keep the typed number.
+        if await find(pg, f'set-odd-jump-keep-{number}', 400) is not None:
+            await tap(pg, f'set-odd-jump-keep-{number}')
+    if await find(pg, f'set-editor-{number}', 500) is None:
+        await tap(pg, f'set-{number}')
+    return await tap(pg, f'set-done-{number}')
+
+
 class Run:
     def __init__(self, browser, size, video):
         self.browser, self.size, self.video = browser, size, video
@@ -271,13 +287,13 @@ async def flow(run):
     # -- C. Start the workout and check sets off ----------------------------------------------------------------------
     ok(await tap(pg, 'start-workout-pick') and await on_path(pg, '/workout'), f'{s} C Start workout did not open the Workout screen')
     for number in (1, 2):
-        await tap(pg, f'set-{number}'); ok(await tap(pg, f'set-done-{number}'), f'{s} C could not check off bench set {number}')
-    await tap(pg, 'set-3'); await typein(pg, 'set-weight-3', '210'); ok(await tap(pg, 'set-done-3'), f'{s} C could not check off bench set 3')
+        ok(await check_off(pg, number), f'{s} C could not check off bench set {number}')
+    ok(await check_off(pg, 3, '210'), f'{s} C could not check off bench set 3')
     rows = await set_rows(pg)
     ok([r[1] for r in rows[:4]] == [True, True, True, False] and rows[2][0].startswith('210 lb'), f'{s} C bench rows: {rows}')
     ok(await tap(pg, 'strip-next'), f'{s} C no Next exercise')
     ok('Incline' in (await text(pg, 'exercise-name') or ''), f"{s} C the second exercise did not open: {await text(pg, 'exercise-name')}")
-    await tap(pg, 'set-1'); ok(await tap(pg, 'set-done-1'), f'{s} C could not check off incline set 1')
+    ok(await check_off(pg, 1), f'{s} C could not check off incline set 1')
     mid = await remembered(pg)
     ok(mid['session']['workoutInProgress'] is True and mid['today']['startedAt'] > 0, f'{s} C no workout in progress')
     ok(mid['today']['currentExercise'] == INCLINE, f"{s} C open exercise: {mid['today']['currentExercise']}")
@@ -366,7 +382,7 @@ async def flow(run):
     # -- I. A workout left overnight (GYM-258, GYM-93) ----------------------------------------------------------------
     await run.pick_step(pg, 'workout')
     ok(await tap(pg, 'start-workout-pick') and await on_path(pg, '/workout'), f'{s} I could not start the second workout')
-    await tap(pg, 'set-1'); await tap(pg, 'set-done-1')
+    ok(await check_off(pg, 1), f'{s} I could not check off a set in the second workout')
     night = await remembered(pg)
     # Yesterday: move the saved start and the saved day back one day, as if the phone had slept through midnight.
     await pg.evaluate(f"""() => {{
