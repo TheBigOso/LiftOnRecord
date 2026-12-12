@@ -9,3 +9,7 @@ visual-catalog/pages/
 app/dist/
 .ci/
 yt-thumbs/
+
+# Python caches made when the check scripts run
+__pycache__/
+*.pyc
