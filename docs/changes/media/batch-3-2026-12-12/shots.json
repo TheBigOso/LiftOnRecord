@@ -1,0 +1,36 @@
+{
+  "shots": [
+    { "name": "home", "path": "/?noAds=1", "steps": [ { "waitFor": "week-strip" }, { "wait": 800 } ] },
+    { "name": "home-fresh-ideas-two-types", "path": "/?noAds=1", "steps": [ { "waitFor": "fresh-ideas" }, { "scroll": "fresh-ideas" }, { "click": "fresh-ideas-equipment" }, { "click": "fresh-ideas-equipment-1" }, { "click": "fresh-ideas-equipment-2" }, { "click": "fresh-ideas-equipment-done" }, { "wait": 500 }, { "scroll": "fresh-ideas" }, { "wait": 400 } ] },
+    { "name": "list-follows-home", "path": "/?noAds=1", "record": true, "steps": [ { "waitFor": "fresh-ideas" }, { "scroll": "fresh-ideas" }, { "wait": 600 }, { "click": "fresh-ideas-equipment" }, { "wait": 500 }, { "click": "fresh-ideas-equipment-1" }, { "wait": 400 }, { "click": "fresh-ideas-equipment-2" }, { "wait": 400 }, { "click": "fresh-ideas-equipment-done" }, { "wait": 900 }, { "click": "not-trained-more" }, { "wait": 400 }, { "click": "not-trained-chest" }, { "waitFor": "pick-exercises-step" }, { "wait": 800 }, { "click": "never-tried" }, { "wait": 1200 } ] },
+    { "name": "stats-year-calendar", "path": "/stats?plan=pro&finished=some", "steps": [ { "waitFor": "year-calendar" }, { "scroll": "year-calendar" }, { "wait": 600 } ] },
+    { "name": "exercise-your-stats", "path": "/workout?exercises=barbell-bench-press&noAds=1", "steps": [ { "waitFor": "your-stats" }, { "scroll": "last-sessions" }, { "wait": 600 } ] },
+    { "name": "set-odd-jump-question", "path": "/workout?exercises=barbell-bench-press&noAds=1", "steps": [ { "waitFor": "set-1" }, { "click": "set-1" }, { "fill": ["set-weight-1", "100"] }, { "press": "Enter" }, { "wait": 600 }, { "scroll": "set-odd-jump-1" }, { "wait": 300 } ] },
+    { "name": "workout-twenty-sets", "path": "/workout?exercises=barbell-bench-press&noAds=1", "steps": [ { "waitFor": "sets-count" }, { "fill": ["sets-count", "20"] }, { "press": "Enter" }, { "wait": 500 }, { "click": "sets-more" }, { "wait": 500 }, { "scroll": "sets-message" }, { "wait": 300 } ] },
+    { "name": "settings-keep-awake", "path": "/workout-settings?workout=1", "record": true, "steps": [ { "waitFor": "keep-awake-switch" }, { "scroll": "keep-awake-section" }, { "wait": 900 }, { "click": "keep-awake-switch" }, { "wait": 1000 }, { "click": "keep-awake-switch" }, { "wait": 900 } ] },
+    { "name": "past-workouts-list", "path": "/past-workouts", "steps": [ { "wait": 900 } ] }
+  ],
+  "checks": [
+    "python3 scripts/check-a11y.py units 10",
+    "python3 scripts/check-fresh-ideas.py 10",
+    "python3 scripts/check-exercise-kit.py 10",
+    "python3 scripts/check-past-workouts.py 10",
+    "python3 scripts/check-set-data.py 10",
+    "python3 scripts/check-compare-last.py 10",
+    "python3 scripts/check-year-calendar.py 10",
+    "python3 scripts/check-trusted-numbers.py 10",
+    "python3 scripts/check-sync.py",
+    "python3 scripts/check-shared-equipment.py phone 10",
+    "python3 scripts/check-shared-equipment.py tablet 10",
+    "python3 scripts/check-shared-equipment.py desktop 10",
+    "python3 scripts/check-faster-logging.py 10",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-workout.py tablet 1",
+    "python3 scripts/check-workout.py desktop 1",
+    "python3 scripts/check-your-workout.py phone 1",
+    "python3 scripts/check-pick.py phone 1",
+    "python3 scripts/check-home.py phone 1",
+    "python3 scripts/check-workout-settings.py phone 1",
+    "python3 scripts/check-a11y.py phone tablet desktop narrow small --out ../docs/changes/media/batch-3-2026-12-12/a11y.txt"
+  ]
+}
