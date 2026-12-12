@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="f" id="allTickets">All tickets</button>
   </div>
 </header>
-<div class="note"><b>Updated 2026-12-11 for your review.</b> Every one of the 263 tickets (GYM-00 to GYM-271) is now on the diagram: on a screen, in the new <b>Back end</b> lane, or in the <b>Process and tools</b> lane at the bottom. Ticket tags are coloured by what a check of the code found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. <span class="t nw">New</span> marks features added to the diagram today. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div>
+<div class="note"><b>Updated 2026-12-12 for your review.</b> Every one of the 276 tickets (GYM-00 to GYM-284) is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: 153 built, 85 partly, 7 on a branch, 11 not started. <span class="t nw">New</span> marks what was added or changed on the diagram on 2026-12-12; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div>
 
 <style>
 .work{flex:1;min-height:0;display:flex}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .t.none{background:var(--badbg);color:var(--bad);border-color:var(--bad);font-family:inherit;font-weight:600}
 .t.st{font-family:inherit;font-size:10.5px;color:var(--soft);border-color:var(--line)}
 .ctl.s-missing{border-color:var(--bad);background:var(--badbg)}
-.ctl.st-to_add{border-style:dashed;border-color:var(--add)}.ctl.st-now .t.st{color:#0A0A0A;background:#FF7A1A;border-color:#FF7A1A;font-weight:700}
+.ctl.st-to_add{border-style:dashed;border-color:var(--add)}.ctl.st-now .t.st{color:#0A0A0A;background:#FF7A1A;border-color:#FF7A1A;font-weight:700}.ctl.st-built .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}
 .ctl.st-to_add .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}
 .ctl.st-to_remove .nm{text-decoration:line-through;color:var(--soft)}
 .ctl.st-later{border-style:dotted}
@@ -153,11 +153,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <script>
 const REPO='https://github.com/TheBigOso/gym';
-const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','Group','Picker','SavedDetail','SavedEdit','Player','Stats']],['Ranking and friends',['Board','WeightClass','Social','Consent']],['You and your coach',['Profile','Photos','Coach','Routine']],['Around the app',['Menu','Dev']]];
-const SPINE=[['Main','AdVideo'],['AdVideo','Paywall'],['AdVideo','Home'],['Home','Group'],['Group','Picker'],['Group','Player'],['Player','Stats'],['Stats','Board'],['Board','WeightClass'],['Social','Consent'],['Profile','Photos'],['Coach','Group'],['Routine','Home'],['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit']];
+const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','History','Group','Picker','SavedDetail','SavedEdit','Player','Stats']],['Ranking and friends',['Board','WeightClass','Social','Consent']],['You and your coach',['Profile','Photos','Coach','Routine']],['Around the app',['Menu','Dev']]];
+const SPINE=[['Main','AdVideo'],['AdVideo','Paywall'],['AdVideo','Home'],['Home','Group'],['Group','Picker'],['Group','Player'],['Player','Stats'],['Stats','Board'],['Board','WeightClass'],['Social','Consent'],['Profile','Photos'],['Coach','Group'],['Routine','Home'],['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit'],['Home','History'],['History','Player']];
 const KIND={button:'btn',link:'link',input:'box',switch:'sw',tile:'tile',list:'list',card:'card',text:'text',sheet:'sheet',part:'part',message:'msg',notice:'note'};
-const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, don\'t build yet',now:'Now',needs_ok:'Planned, needs your approval',decided:'Decided',approved:'Approved, planned'};
-const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
+const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, don\'t build yet',now:'Now',needs_ok:'Planned, needs your approval',decided:'Decided',approved:'Approved, planned',built:'Built on main, needs your check',talk:'Waiting for your answer',old:'Old issue'};
+const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
+let NEWDAY=null;
 const TS={built:'Built on main, needs your check',partly:'Partly built',branch:'Built only on an unmerged branch',not_started:'Not started',process_done:'Done (process, not a feature)',process_open:'Open (process, not a feature)',merged_into_other:'Folded into another ticket'};
 const CS={built:'Built, check it',partly:'Partly built',branch:'On a branch',not_started:'Not started'};
 const NEEDS={'needs payments':4,'needs the service and sign-in':3,'needs the service':2,'needs sign-in':1,'works on the phone alone':0};
@@ -179,7 +180,7 @@ function md(src){let out='',ul=false;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/
     out+='<p>'+inl(line)+'</p>'}
   return out+(ul?'</ul>':'')}
 function match(c){const a=agg(c),t=tk(c);switch(filter){case 'all':return true;case 'missing':return !(c.tickets||[]).length;case 'built':case 'partly':case 'branch':case 'not_started':return a===filter;
-  case 'new':return !!c.added||t.some(x=>x.new);case 'noissue':return t.some(x=>!x.issue);case 'cost':return t.some(x=>x.running_cost==='adds cost');case 'core':return t.some(x=>x.core);case 'pro':return c.plan==='pro';default:return c.state===filter}}
+  case 'today':return c.added===NEWDAY;case 'new':return !!c.added||t.some(x=>x.new);case 'noissue':return t.some(x=>!x.issue);case 'cost':return t.some(x=>x.running_cost==='adds cost');case 'core':return t.some(x=>x.core);case 'pro':return c.plan==='pro';default:return c.state===filter}}
 function build(){
   const lanes=$('#lanes');lanes.textContent='';let n=0,counts={};for(const [k] of FILTERS)counts[k]=0;
   for(const [name,boards] of LANES){const lane=el('section','lane');lane.append(el('h2',null,name));const row=el('div','row');lane.append(row);
@@ -199,7 +200,7 @@ function build(){
           l.onclick=()=>{r.classList.toggle('open');l.setAttribute('aria-expanded',r.classList.contains('open'));draw()};
           const tags=el('div','tags');
           for(const t of c.tickets||[]){const x=el('button','t g ts-'+(T[t]?T[t].status:'none'),t);x.title=T[t]?TS[T[t].status]:'Missing ticket';x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}
-          if(c.added)tags.append(el('span','t nw','New'));
+          if(c.added&&c.added===NEWDAY)tags.append(el('span','t nw','New'));
           {const a=agg(c);if(a&&c.kind!=='part')tags.append(el('span','t cs cs-'+a,CS[a]))}
           {const nd=needOf(c);if(nd&&nd!=='works on the phone alone')tags.append(el('span','t nd',nd[0].toUpperCase()+nd.slice(1)))}
           for(const u of c.uses||[]){if(!S[u])continue;const g=el('button','t go','used by '+S[u].number+' '+S[u].title);g.onclick=()=>jump(u);tags.append(g)}
@@ -250,7 +251,7 @@ function allTickets(){const groups=[['built','Built on main, needs your check'],
 $('#sclose').onclick=()=>{$('#side').classList.remove('on');requestAnimationFrame(draw)};
 $('#allTickets').onclick=allTickets;$('#q').oninput=apply;addEventListener('resize',draw);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sclose').click()});
-fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta')$('#stamp').textContent=r.stamp}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
+fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
 </script>
 </body>
 </html>
