@@ -14,7 +14,9 @@ import path from 'node:path';
 const [specFile, outDir, prefix = 'after', base = 'http://localhost:8082'] = process.argv.slice(2);
 if (!specFile || !outDir) { console.error('usage: shots.mjs <shots.json> <out dir> [before|after] [base url]'); process.exit(2); }
 const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
-const SIZES = { phone: [390, 844], tablet: [1024, 768], desktop: [1440, 900] };
+// tablet820 is the 820x1180 tablet the away-run rules and the newer check scripts use; "tablet" stays 1024x768
+// so older shots.json files keep their sizes. A shots.json can list either or both.
+const SIZES = { phone: [390, 844], tablet: [1024, 768], tablet820: [820, 1180], desktop: [1440, 900] };
 fs.mkdirSync(outDir, { recursive: true });
 
 const sel = (tid) => `[data-testid="${tid}"] >> visible=true`;
@@ -30,7 +32,8 @@ async function step(page, s) {
   await page.waitForTimeout(s.wait ?? 350);
 }
 
-const browser = await chromium.launch();
+// PW_CHANNEL=chrome uses the browser already on the machine, for a sandbox with no downloaded Playwright browser.
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL, args: ['--no-sandbox'] } : {});
 let failed = 0;
 for (const shot of spec.shots || []) {
   for (const size of shot.sizes || Object.keys(SIZES)) {
