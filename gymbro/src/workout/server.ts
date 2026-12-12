@@ -372,3 +372,12 @@ export async function compareWithLast(sessionId: string) {
   const { data, error } = await supabase.rpc('compare_with_last', { p_session_id: sessionId });
   return error || !Array.isArray(data) ? [] : compareFromRows(data);
 }
+
+/**
+ * GYM-226: compare_with_last for a finished workout of today, found by its start time (Stats). Empty when the
+ * workout never reached the server in this session, or offline.
+ */
+export async function compareForStart(startedAt: number) {
+  const sessionId = sessionByStart.get(startedAt);
+  return sessionId ? compareWithLast(sessionId) : [];
+}

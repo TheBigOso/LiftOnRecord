@@ -21,6 +21,7 @@ import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { useFinishedCompare } from '@/workout/compare';
 import { statsFocusKey } from '@/workout/sheet-rules';
 import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
@@ -152,6 +153,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const liveTotal = useLiveTotal(liveView === 'total' ? liveQuery : null);
   const liveExercise = useLiveExercise(liveView === 'total' ? null : liveQuery, liveView === 'total' ? undefined : liveView);
   const bodyWeight = useBodyWeight(units, String(today.finished.length));
+  // Compared with last time from the server for a finished workout of today (GYM-226); empty keeps the stand-in.
+  const serverCompare = useFinishedCompare(shown?.today);
 
   const empty = (
     <View style={styles.card} testID="stats-empty">
@@ -240,7 +243,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               spoken: `${bar.name}: ${weightText(bar.moved, units)}, ${numberText(bar.reps)} reps`,
             }))}
           />
-          <ExercisesTable workouts={workouts} shown={shown} units={units} />
+          <ExercisesTable workouts={workouts} shown={shown} units={units} serverRows={serverCompare} />
           <ScoreCard moved={total.moved} bestLift={total.bestLift} bodyWeight={bodyWeight} units={units} rangeWord={rangeWord} />
         </>
       );
@@ -293,7 +296,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               }))}
             />
           )}
-          <SetsTable exercise={exercise} before={lastTime(workouts, shown, exercise.id)} units={units} />
+          <SetsTable exercise={exercise} before={lastTime(workouts, shown, exercise.id)} units={units} serverRows={serverCompare} />
           <ScoreCard moved={stats.moved} bestLift={stats.top} bodyWeight={bodyWeight} units={units} rangeWord={rangeWord} />
         </>
       );

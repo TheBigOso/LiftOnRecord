@@ -584,6 +584,8 @@ export function compareFromRows(rows: Row[] | unknown[]) {
     weight: Number(r.weight),
     unit: (r.unit === 'kg' ? 'kg' : 'lb') as WeightUnit,
     reps: Number(r.reps),
+    // GYM-226: the workout the exercise was last done in, so "first time" and "fewer sets last time" read apart.
+    lastSessionId: r.prev_session_id == null ? null : String(r.prev_session_id),
     prev:
       r.prev_session_id == null || r.prev_weight == null
         ? null

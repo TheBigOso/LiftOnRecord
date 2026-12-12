@@ -804,6 +804,8 @@ test('s7: last time, compare with last and records map from the server functions
   ]);
   assert.deepEqual(compared[0].prev, { sessionId: 's0', weight: 130, unit: 'lb', reps: 8 });
   assert.equal(compared[1].prev, null);
+  assert.equal(compared[0].lastSessionId, 's0');
+  assert.equal(compared[1].lastSessionId, null);
   assert.deepEqual(recordsFromRows([{ kind: 'heaviest', scope: 'best_ever', value: '140', previous_best: '135', unit: 'lb' }]), [
     { kind: 'heaviest', scope: 'best_ever', value: 140, previousBest: 135, unit: 'lb' },
   ]);

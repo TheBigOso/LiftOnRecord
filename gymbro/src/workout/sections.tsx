@@ -4,7 +4,7 @@
  * so each works on stand-in data in this session only (see stand-in.ts).
  */
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -21,6 +21,8 @@ import { RangeSlider, rangeIds } from '@/stats/range-slider';
 
 import { formatNumber } from './sets';
 import { useAppTeamAdmin } from './app-team';
+import { lastTimeOnDevice, refreshCompare, useServerCompare } from './compare';
+import { checkedNumbers, compare, covers, deviceRows, workoutLine } from './compare-last';
 import { appTeamDraft, appTeamPostedText, appTeamReply, canReplyAsAppTeam, commentThreads } from './comment-threads';
 import { addWaiting, commentsFor, newCommentId, setComments, toggleLike, useCommunity } from './community';
 import { timeText, youTubeId, type Comment } from './stand-in';
@@ -65,6 +67,9 @@ export function YourStats({
   const session = useSession();
   const today = useTodayWorkout();
   const [stop, setStopState] = useState(yourStatsStop);
+  const serverRows = useServerCompare();
+  // A new exercise on screen asks compare_with_last again (server builds; nothing is asked with the switch off).
+  useEffect(() => refreshCompare(), []);
   if (plan === 'free') {
     return (
       <Section title="Your stats" testID="your-stats" onLayout={onLayout}>
@@ -82,7 +87,12 @@ export function YourStats({
     setStopState(next);
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
-  const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows), days, units);
+  const workouts = allWorkouts(today.finished, session.history, units);
+  const stats = rangeStats(sessionsFor(workouts, id, rows), days, units);
+  // Compared with last time (GYM-226): the server's compare_with_last rows when they hold every set checked here,
+  // else the same rows made from the copy on the device (switch off, no signal, or a set still being sent).
+  const deviceCopy = deviceRows(id, rows, lastTimeOnDevice(session, today, id), units);
+  const compared = workoutLine(compare(covers(serverRows, id, checkedNumbers(rows)) ? serverRows : deviceCopy, id, units), units);
   const { bars, best, bodyweight } = stats;
   const spokenSet = (weight: number, reps: number) => (weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
   const what = bodyweight ? 'Reps in the top set' : 'Top set';
@@ -91,6 +101,11 @@ export function YourStats({
       {stats.comparison ? (
         <Text style={type.bodyBold} testID="stats-compare" accessibilityLiveRegion="polite">
           {stats.comparison}
+        </Text>
+      ) : null}
+      {compared ? (
+        <Text style={type.body} testID="stats-compare-last" accessibilityLiveRegion="polite">
+          {compared}
         </Text>
       ) : null}
       <RangeSlider value={stop} onChange={setStop} rangeWord={rangeWord} ids={rangeIds} />
