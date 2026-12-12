@@ -370,6 +370,8 @@ function NumberLine({
       onMessage(parsed.error);
       return;
     }
+    // An accepted number clears the old line, so a refusal message never sits over a good number (GYM-283 validation, problem 1).
+    onMessage('');
     onValue(parsed.value);
   };
   return (

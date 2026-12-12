@@ -12,7 +12,8 @@ import { colors, fonts, radius, spacing } from '@/constants/theme';
 export function TodayPlan({ line, onBack }: { line: string; onBack: () => void }) {
   return (
     <View style={styles.card} testID="today-plan">
-      <Text style={styles.line} numberOfLines={2} testID="today-plan-line" accessibilityRole="header">
+      {/* Four lines, so all nine muscle groups read in full on the narrowest phone (GYM-281 validation, finding 1). */}
+      <Text style={styles.line} numberOfLines={4} testID="today-plan-line" accessibilityRole="header">
         <Text style={styles.label}>Today: </Text>
         {line || 'No muscle groups picked yet'}
       </Text>

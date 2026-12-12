@@ -11,7 +11,8 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8082')
-SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching']
 fails = []; checks = 0
 
@@ -161,7 +162,7 @@ async def run(size, reps):
             except Exception: pass
             ok(await shown(pg, 'exercise-bar') and not await shown(pg, 'pick-workout-step', 300), f'{size} Lets go worked with nothing picked')
             ok(all(('Chest' in x['label'] or 'Back' in x['label']) for x in r), f'{size} rows outside the groups')
-            ok(await inner(pg, 'today-groups') == 'Chest, Back', f'{size} today bar {await inner(pg,"today-groups")!r}')
+            ok(await inner(pg, 'today-groups') == 'Chest and Back', f'{size} today bar {await inner(pg,"today-groups")!r}')
             # pick, unpick
             first = r[0]['id']
             await tap(pg, f'ex-pick-{first}')
@@ -220,7 +221,7 @@ async def run(size, reps):
             await click(pg, 'back-to-exercises')
             ok(await inner(pg, 'picked-count') == '3 exercises picked', f'{size} picks lost going to Your workout and back')
             await tap(pg, 'clear-picks')
-            ok(await inner(pg, 'picked-count') == '0 exercises picked' and await inner(pg, 'today-groups') == 'Chest, Back', f'{size} Clear picks')
+            ok(await inner(pg, 'picked-count') == '0 exercises picked' and await inner(pg, 'today-groups') == 'Chest and Back', f'{size} Clear picks')
             # show more
             await go(pg, '/pick-exercises', '?selected=Legs&step=exercises&noAds=1')
             n1 = len(await rows(pg)); await tap(pg, 'show-more'); n2 = len(await rows(pg))
