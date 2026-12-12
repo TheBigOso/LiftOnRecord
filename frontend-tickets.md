@@ -5678,8 +5678,10 @@ Third goal: keep the library correct and hear from users.
 - Each release writes `docs/reviews/release-<date>.md`: the tickets in the release, the check task of each, who validated it and when.
 - After a release, the functions in it are checked once more in production (the live app), the same way the Developer panel functions are (GYM-77), and the result is added to the release file.
 - Process tickets that are not app functions (GYM-00, 23, 24, 30, 31, 32, 37) are outside this rule.
+- Added 2026-12-12 after the validation runs: the gate must also catch a ticket's issue being closed when its pull request is merged, before any check task has passed. Issues 968 to 973 (GYM-278 to GYM-283) were all closed on merge while every GYM-278.1 to GYM-283.1 check task was still open, and three of the six runs then failed. So the gate counts a closed ticket issue with an open or missing check task as a stop, names it, and the release file lists it; a ticket issue is not closed by the merge of its pull request, only when its check task has passed and is labelled `validated`. See `docs/reviews/validation-2026-12-12.md`.
 **Acceptance**
 - [ ] Every feature ticket in `frontend-tickets.md` ends with a check task, and each has a GitHub issue.
+- [ ] A ticket whose issue was closed at merge while its check task was open is caught and named, and the release is stopped.
 - [ ] A release that includes a ticket whose check task is not closed and `validated` is stopped, and the ticket is named.
 - [ ] `create-issues.sh` warns on a ticket with no `skill:qa` sub-task.
 - [ ] Each release has its `docs/reviews/release-<date>.md` file, including the production recheck.
@@ -7411,3 +7413,197 @@ Ideas for later; explore before committing.
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
+
+## GYM-278 Leaderboards shows Go Pro, but everyone is Pro for now
+**Layer:** 4 (Social and AI)
+**Skills:** `skill:expo-app`, `skill:auth`, `skill:qa`
+**Storyboard step:** 7 Leaderboard
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go): on the Leaderboard tab the app shows "Go Pro". "We made everybody a pro, so we got to switch this account to a pro." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Ryan decided on 2026-12-11 that everyone gets Pro for now (docs/decisions.md, GYM-94, issue #662). The Free plan is kept, not deleted: its code, limits and paywall stay for later (issue #936).
+- The signed-in account (and every account while the Pro-for-everyone switch is on) reads as Pro, so the Leaderboard shows no Go Pro prompt or locked parts.
+- Do it with one switch that makes every account Pro, not by deleting the Free checks or the Go Pro screen, so issue #936 can turn Free back on.
+- How it is built (on main, pull request 975, shared with GYM-279): one switch, `PRO_FOR_EVERYONE` in `gymbro/src/plan/everyone-pro.ts`, with `planFor(accountPlan)` returning `pro` while it is on and the account's own plan when it is off. Every screen asks that function, so the Leaderboard and screen 7a open fully with no Go Pro card and no locked card. The Free plan, its locked cards, the ads and the Go Pro screen all stay in the code for issue #936. A test build can still see Free with `?plan=free`.
+- Left on main: the server's own entitlement rows still say Free, and the Menu plan line and the Go Pro screen tell everyone they are on "Pro, monthly" at 10 dollars a month while nobody is paying. Change note `docs/changes/GYM-278.md`.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Leaderboard opens with no Go Pro prompt for a new account, an old Free account and a Pro account.
+- With the switch off (Free back on), a Free account still sees the Go Pro prompt as before.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+- Check script: `gymbro/scripts/check-leaderboard.py` (screen 7 and screen 7a) at phone 390x844, tablet 820x1180 and desktop 1440x900, 10 times at each size.
+- Validation: the GYM-278.1 run of 2026-12-12 had not written its report when this section was filed (see `docs/reviews/validation-2026-12-12.md`), so no acceptance box is ticked here.
+**Function review** (each is checked before release, per GYM-80)
+- Leaderboard: no Go Pro prompt while everyone is Pro.
+**Acceptance**
+- [ ] Does the Leaderboard open with no Go Pro prompt on your account?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-278.1 has passed.
+**Skill tasks**
+- [x] GYM-278.0 skill:expo-app: Built on main in pull request 975 (change note `docs/changes/GYM-278.md`).
+- [ ] GYM-278.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-278.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-279 Stats shows Go Pro, but everyone is Pro for now
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:auth`, `skill:qa`
+**Storyboard step:** 6 Stats
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go): the Stats page also shows "Go Pro". "Same with stats, so we got to make sure he's a pro." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Ryan decided on 2026-12-11 that everyone gets Pro for now (docs/decisions.md, GYM-94, issue #662). The Free plan is kept, not deleted: its code, limits and paywall stay for later (issue #936).
+- Every Stats range and card that is locked for Free shows unlocked while the Pro-for-everyone switch is on; no Go Pro prompt.
+- Use the same switch as GYM-278; keep the Free limits in the code for issue #936.
+- How it is built (on main, pull request 975, shared with GYM-278): the same `PRO_FOR_EVERYONE` switch and `planFor` in `gymbro/src/plan/everyone-pro.ts`. Stats asks that function, so all 11 ranges, the tiles and the chart open with no locked card and no Go Pro words, for a new account, a Free account and a Pro account. A test build can still see the Free Stats limits with `?plan=free`, and the Developer panel's Pro switch still turns Pro off in a test build. Change note `docs/changes/GYM-278.md` (it covers both tickets).
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Stats opens with every range unlocked and no Go Pro prompt, for a new, a Free and a Pro account.
+- With the switch off, a Free account sees the Free limits and Go Pro as before.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+- Check script: GYM-279 has no script of its own; `gymbro/scripts/check-stats.py` is the script for the Stats screen, at phone, tablet and desktop, 10 times at each size.
+- Validation: GYM-279.1 on 2026-12-12 is a FAIL, `docs/validation/GYM-279.1/GYM-279.1.md`. The Stats screen itself did what the ticket asks at the three browser sizes (30 runs of the validator's own check, 0 failures), but `check-stats.py` cannot run to the end on main, because its Free checks open `/stats` with no `?plan=free` and the account now reads as Pro. Real iPhone and Android were not tested, and a build with the switch set to false was not made, so the second testing line is not proven.
+**Function review** (each is checked before release, per GYM-80)
+- Stats: no Go Pro prompt and no locked range while everyone is Pro.
+**Acceptance**
+- [x] Does Stats show every range with no Go Pro prompt on your account? (Proven in a browser at phone, tablet and desktop on 2026-12-12, with a stand-in account and the server off; not yet on Ryan's own account.)
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-279.1 has passed.
+**Skill tasks**
+- [x] GYM-279.0 skill:expo-app: Built on main in pull request 975 (change note `docs/changes/GYM-278.md`).
+- [ ] GYM-279.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above. First run 2026-12-12: FAIL, because `check-stats.py` cannot pass on main.
+- [ ] GYM-279.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-280 Home: plan workouts on future days in the week calendar, show the last two days, and put Home in a new order
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go): "For the calendar, we should be able to put future days in, like Saturday and Sunday." "And it should show me the last two days." Home order: "the calendar and then muscle groups. And then after the muscle groups, it should go Friday, December 11th, shoulders, chest. And then favorites and then recents." Builds on the week calendar (GYM-272, issue #846, pull request 959). Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Week calendar on Home: tapping a future day (for example this Saturday or Sunday) lets you plan a workout for that day (pick muscle groups or a saved workout); the day then shows what is planned.
+- The calendar also shows the last two days, with what was done on each.
+- Home order, top to bottom: the week calendar, the muscle group tiles, the day's workout (day and date with its muscle groups, for example "Friday, December 11th: Shoulders, Chest"), favorites, then recents.
+- Design first: Jane updates the Home mockup at phone, tablet and desktop for Ryan's OK before it is built.
+- Open point: where a planned future workout is stored (on the phone only, or a new server table) needs Ryan's go-ahead before a migration.
+- How it is built (on main, pull request 980): `gymbro/src/home/week-strip.tsx` lets today and every coming day of the strip be tapped and marks a planned day with an orange ring; `gymbro/src/home/day-workouts.tsx` shows the picked day's card with seven muscle group chips (Chest, Back, Shoulders, Arms, Legs, Glutes, Core; Cardio and Stretching are left out as coming soon) that plan and unplan that day. The arrows page one week ahead as well as back. Two buttons under the strip show the last two days with what was done ("Yesterday / Chest", "Thursday / Rest day"). Home runs week calendar, muscle group tiles, the picked day, the Today card, favorites, recents. Planned days are kept in the session (`plannedDays`) on the device only.
+- Left on main: planning a saved workout on a day is not built (only muscle group chips); plans are not saved, so they are gone on reload; a planned day does not fill Pick exercises with its groups; the Home mockup round and Ryan's OK were skipped because he asked to build straight away. Change note `docs/changes/GYM-280.md`.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Plan a workout on a future day, change it, remove it.
+- The last two days show what was done, and show empty days clearly.
+- Home sections appear in the new order on every size.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+- Check scripts: `gymbro/scripts/check-home.py` at phone, tablet and desktop, 10 times at each size (it checks the order of the Home sections), and `gymbro/scripts/check-calendar.py` for the week calendar unit tests, 10 times. Gap found on 2026-12-12: no browser check plans a day, changes it, removes it or taps the last two days, so the testing list above is not covered by a script yet.
+- Validation: GYM-280.1 on 2026-12-12 is a FAIL, `docs/validation/GYM-280.1/GYM-280.1.md`. Two high defects (a tap on any day of the strip on a touch screen in a browser paged to next week; on a phone the tapped day's card sits about 1,300 px down, under the muscle group tiles, so nothing visible happened), plans lost on reload, planning a saved workout not built, and only 7 of the 30 browser check runs were done. The touch, the hidden card, which day Home opens on, the midnight change and the missing aria-selected are being fixed on branch `gym-280-calendar-fixes`.
+**Function review** (each is checked before release, per GYM-80)
+- Week calendar: plan a future day, see the last two days.
+- Home: calendar, muscle groups, the day's workout, favorites, recents, in that order.
+**Acceptance**
+- [ ] Can you plan a workout on Saturday or Sunday from the calendar?
+- [x] Does the calendar show the last two days? (Proven in a browser at phone, tablet and desktop on 2026-12-12, with the note that on a phone the day it shows is below the fold.)
+- [ ] Is Home in the order calendar, muscle groups, the day's workout, favorites, recents?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-280.1 has passed.
+**Skill tasks**
+- [x] GYM-280.0 skill:expo-app: Built on main in pull request 980 (change note `docs/changes/GYM-280.md`).
+- [ ] GYM-280.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above. First run 2026-12-12: FAIL, four defects and 23 of the 30 browser runs still owed.
+- [ ] GYM-280.2 Function review: go through each function review line and record the result.
+- [ ] GYM-280.3 skill:design: the Home mockup round for Ryan's OK that the build skipped.
+
+---
+
+## GYM-281 Pick exercises: today's plan at the top, with Back to muscle groups right under it
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises, 5 Exercise page
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go): "When you get to exercise, I think it would be best to have like today chest and back, and then right, back to muscle groups button." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- At the top of the exercise list: today's plan in one line (for example "Today: Chest and Back").
+- Right under it: a Back to muscle groups button that returns to the muscle group step.
+- Design first in the mockups for Ryan's OK.
+- How it is built (on main, pull request 981, on top of GYM-283): `gymbro/src/workout/today-plan.tsx` is the card at the very top of the Exercise page in a workout: the line "Today: " in orange with the groups after it, held to two lines, then a Back to muscle groups button under it that opens Pick exercises on the muscle group step with today's picks kept. `gymbro/src/workout/today-plan-line.ts` builds the words: the groups in Home tile order, no repeats, and the groups of today's exercises when none were picked. Pick exercises itself has had the same line and button since GYM-06.
+- Left on main: no mockup round or record of Ryan's OK; the ticket title and storyboard step say Pick exercises while the build (going by Ryan's words "when you get to exercise") put the card on the Exercise page. Change note `docs/changes/GYM-281.md`.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Today's plan line matches the muscle groups picked, and updates when they change.
+- Back to muscle groups returns to the muscle group step with the picks kept.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+- Check scripts: `gymbro/scripts/check-today-plan.py` (the unit test of the line, 10 runs) and `gymbro/scripts/check-exercise-order.py` at phone, tablet and desktop, 10 times at each size (it checks the line, then the button, then sets and reps, and that the button opens the muscle group step).
+- Validation: GYM-281.1 on 2026-12-12 is a PASS on web, `docs/validation/GYM-281.1/GYM-281.1.md`. 10 of 10 runs of both scripts at each of the three sizes, 0 failures, plus 30 round trips through the button by hand. Two low findings: at 320 px wide with all nine groups picked the end of the line is cut off, and the two screens word the same thing differently ("Back to muscle groups" against "Back to Muscle groups"). A real iPhone and a real Android were not tested, so the second acceptance box is left open.
+**Function review** (each is checked before release, per GYM-80)
+- Pick exercises and the Exercise page: today's plan line at the top, Back to muscle groups under it.
+**Acceptance**
+- [x] Does the exercise list start with today's muscle groups and a Back to muscle groups button? (Proven in a browser at phone, tablet and desktop on 2026-12-12.)
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-281.1 has passed.
+**Skill tasks**
+- [x] GYM-281.0 skill:expo-app: Built on main in pull request 981 (change note `docs/changes/GYM-281.md`).
+- [ ] GYM-281.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above. Web half passed on 2026-12-12; a real iPhone and a real Android are still to do.
+- [ ] GYM-281.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-282 Workout: a suggested weight beside the suggested reps
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:gym-domain`, `skill:qa`
+**Storyboard step:** 5 Exercise page / Workout
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go, on the Workout screen for incline dumbbell press): "Can we put like a suggested weight and a suggested reps. We have reps of 10, but let's do weight." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Each set shows a suggested weight next to the suggested reps.
+- The suggestion comes from the person's own last numbers for that exercise (last time's weight, as GYM-12 prefills), adjusted by the goal and style in Workout settings; with no history it shows a starting weight hint or a dash, never a made-up number.
+- Open point: how to suggest a weight with no history (leave blank, or a rule Kate proposes for Ryan to approve).
+- How it is built (on main, pull request 978): `gymbro/src/workout/suggested.ts` holds pure functions, so the unit tests can run without a browser: `suggestedSets` gives one suggestion per row (rows past the plan take the plan's last set), `suggestedWeightText` gives "155 lb", "Bodyweight" or a dash, `suggestedRepsText` gives "8 reps", and `suggestedLabel` gives the screen reader line "Suggested: 155 lb, 8 reps" or "Suggested: no weight yet, 10 reps". `gymbro/src/workout/sets-card.tsx` shows the line on every set. The reps come from today's plan for the exercise; the weight comes only from the person's own last time, in today's units, and changing a set's weight leaves the suggestion where it was.
+- Left on main: the goal and the style in Workout settings do not change the suggested weight, although the Build line above asks for it; the starting weight rule for an exercise never done is still an open point for Ryan; the dash is an en dash character, which the project's wording rule does not allow. Change note `docs/changes/GYM-282.md`.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Suggested weight with history, with no history, in lb and kg.
+- Changing the goal or style updates the suggestion.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+- Check scripts: `gymbro/scripts/check-suggested-weight.py` at phone, tablet and desktop, 10 times at each size, and the unit tests `gymbro/src/workout/suggested.test.ts` through `gymbro/scripts/check-stats-server.py`. Gap found on 2026-12-12: no check switches to kg, and none tries the goal or the style.
+- Validation: GYM-282.1 on 2026-12-12 is a FAIL, `docs/validation/GYM-282.1/GYM-282.1.md`. 30 of 30 script runs passed (650 checks each) and the layout holds, but with a last time on record no goal and no style changes the suggested weight or reps, which is one line of the testing list above, and neither the change note nor the ticket said it was left out. Three low problems: the suggestion repeats the numbers already on the row, at 320 px a bodyweight exercise wraps the reps under the weight, and the dash is an en dash. The goal and style line is being looked at on branch `gym-282-goal-style-fixes`.
+**Function review** (each is checked before release, per GYM-80)
+- Workout: every set shows a suggested weight beside the suggested reps.
+**Acceptance**
+- [x] Does each set show a suggested weight next to the reps? (Proven in a browser at phone, tablet and desktop on 2026-12-12, 30 of 30 runs.)
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-282.1 has passed.
+**Skill tasks**
+- [x] GYM-282.0 skill:expo-app: Built on main in pull request 978 (change note `docs/changes/GYM-282.md`).
+- [ ] GYM-282.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above. First run 2026-12-12: FAIL, the goal and style do not change the suggestion.
+- [ ] GYM-282.2 Function review: go through each function review line and record the result.
+- [ ] GYM-282.3 Ryan's answer: a starting weight for an exercise never done, and whether the goal and style adjustment is built or dropped.
+
+---
+
+## GYM-283 Exercise page in a workout: sets and reps first, weight and reps side by side, and a new section order
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 5 Exercise page
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go): "I'd like the weight and reps to be side by side on the phone. I think there's enough room. And the sets versus the weight and reps, they should be somehow different colors so they can be separated out." Opening an exercise in a workout: "can you make it so it goes right to sets and reps? Because that's the most important thing. That should be on top." Order: "sets and reps and then picked for today and then the 3D model. And then how to, why it works, your stats." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Section order on the Exercise page opened from a workout, top to bottom: sets and reps, Picked for today, the 3D model, How to, Why it works, Your stats.
+- Opening an exercise lands on sets and reps at the top, not the buttons.
+- On a phone, weight and reps sit side by side on one row.
+- Sets are set apart from weight and reps by colour (within the black, orange and white look), so the set number reads separately from the numbers you enter.
+- Design first: Jane updates the Exercise page mockup at phone, tablet and desktop for Ryan's OK before it is built.
+- How it is built (on main, pull request 977): `gymbro/src/workout/workout-screen.tsx` puts the sections in Ryan's order under the exercise name and moves the jump buttons below Your stats; on tablet and desktop the page uses two columns that read left then right. `gymbro/src/workout/sets-card.tsx` puts the weight box and the reps box side by side on one row at every size, each with its minus and plus buttons under it, and colours the set count, the set names and the set numbers orange while the weight and the reps stay white.
+- Left on main: no mockup round or record of Ryan's OK, because he asked to build straight away; the two column reading order on tablet and desktop has not had his yes. Change note `docs/changes/GYM-283.md`.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- The page opens with sets and reps in view.
+- Sections appear in the new order on every size.
+- Weight and reps fit side by side at 320 and 390 px wide with no clipping.
+- Sets and the weight and reps entries are clearly different colours, with enough contrast.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+- Check script: `gymbro/scripts/check-exercise-order.py` at 320x700, phone 390x844, tablet 820x1180 and desktop 1440x900, 10 times at each size.
+- Validation: GYM-283.1 on 2026-12-12 is a PASS on web, `docs/validation/GYM-283.1/GYM-283.1.md`. 10 of 10 runs at each of the brief's sizes and 40 of 40 at the script's own four sizes, 0 failures, with measurements of the section tops, the side by side boxes and the orange and white contrast. Two low problems, both on the set form this ticket rebuilt: an old error line stays after a correct number is entered, and a minus number gets the wrong message. Both are being fixed on branch `gym-283-small-fixes`. Three points for Ryan: sets and reps starts about 40 percent down a phone screen because the GYM-281 card and the Previous and Next buttons sit above it, a "Ready when you are" card sits between sets and reps and Picked for today, and on tablet and desktop the 3D model is beside sets and reps, so it reads higher than Picked for today. A real iPhone and a real Android were not tested, so that half of GYM-283.1 is still open.
+**Function review** (each is checked before release, per GYM-80)
+- Exercise page from a workout: sets and reps, Picked for today, 3D model, How to, Why it works, Your stats.
+**Acceptance**
+- [x] Does the exercise open straight to sets and reps? (Proven in a browser at phone, tablet and desktop on 2026-12-12; see the point for Ryan about how far down the card starts on a phone.)
+- [x] Are weight and reps side by side on your phone? (Proven at 320 and 390 px wide on 2026-12-12.)
+- [x] Are sets a different colour from weight and reps? (Orange against white, measured on 2026-12-12.)
+- [x] Is the order sets and reps, Picked for today, 3D model, How to, Why it works, Your stats? (Measured on a phone on 2026-12-12; on tablet and desktop the six sections are split over two columns, which needs Ryan's yes.)
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-283.1 has passed.
+**Skill tasks**
+- [x] GYM-283.0 skill:expo-app: Built on main in pull request 977 (change note `docs/changes/GYM-283.md`).
+- [ ] GYM-283.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above. Web half passed on 2026-12-12; a real iPhone and a real Android are still to do.
+- [ ] GYM-283.2 Function review: go through each function review line and record the result.
+
+---
