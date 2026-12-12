@@ -1,6 +1,6 @@
 # All 2,871 exercises play their 3D animation: small files in Supabase Storage, one shared body in the app
 
-**Tickets:** GYM-266 (3D model storage and upload, #899), issue #928 part A (smaller 3D files, approved by Ryan 2026-12-11), GYM-54 (bring in all the 3D models, #427) · **Skill lane:** `skill:3d-player` · **Branch:** `claude/all-exercises-playable` · **PR:** PR_LINK
+**Tickets:** GYM-266 (3D model storage and upload, #899), issue #928 part A (smaller 3D files, approved by Ryan 2026-12-11), GYM-54 (bring in all the 3D models, #427) · **Skill lane:** `skill:3d-player` · **Branch:** `claude/all-exercises-playable` · **PR:** [#1018](https://github.com/TheBigOso/gym/pull/1018)
 **Date:** 2026-12-12
 
 ## What Ryan said
