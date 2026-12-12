@@ -131,7 +131,7 @@ export function canBuyForReal(): boolean {
 function applyFacts(facts: PlanFacts) {
   const period = facts.period ?? current.proKind;
   setPlanState({ proKind: period, renewsAt: facts.renewsAt, store: facts.store });
-  setSession({ plan: planFor(facts.plan), proPeriod: period, proEndsInDays: facts.proEndsInDays });
+  setSession({ plan: planFor(facts.plan), proPeriod: period, paidPro: facts.plan === 'pro', proEndsInDays: facts.proEndsInDays });
 }
 
 let lastRead = 0;

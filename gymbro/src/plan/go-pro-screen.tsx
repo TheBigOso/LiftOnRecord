@@ -23,6 +23,7 @@ import { landingAfterBuying, screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 
 import { dayMonthYear, freeCard, lockedSample, proCard, proEndsText, proView } from './copy';
+import { proIsFreeForNow } from './everyone-pro';
 import { PlanChoice } from './plan-choice';
 import { buyPro, canBuyForReal, refreshPlanFacts, renewalDate, restorePro, usePlanState, type ProKind } from './plan-store';
 import { manageSubscriptionUrl } from './purchases';
@@ -274,6 +275,22 @@ function ProView() {
     if (url) Linking.openURL(url).catch(() => setNote(true));
     else setNote(true);
   };
+  // Everyone gets Pro for now and this account did not buy it: no price, no renewal date and no store (GYM-278.3).
+  if (proIsFreeForNow(session)) {
+    return (
+      <>
+        <Card testID="pro-view" highlight>
+          <Text accessibilityRole="header" style={type.title} testID="pro-view-title">
+            {proView.title}
+          </Text>
+          <Text style={type.bodyBold} testID="pro-view-plan">
+            {proView.freeForNow}
+          </Text>
+        </Card>
+        <ProIncludes />
+      </>
+    );
+  }
   return (
     <>
       <Card testID="pro-view" highlight>
@@ -302,13 +319,19 @@ function ProView() {
           {proCard.cancelAnytime}
         </Text>
       </Card>
-      <Card testID="pro-view-list">
-        <Text accessibilityRole="header" style={type.heading}>
-          Your Pro plan includes
-        </Text>
-        <List items={proCard.includes} testID="pro-list" accent />
-      </Card>
+      <ProIncludes />
     </>
+  );
+}
+
+function ProIncludes() {
+  return (
+    <Card testID="pro-view-list">
+      <Text accessibilityRole="header" style={type.heading}>
+        Your Pro plan includes
+      </Text>
+      <List items={proCard.includes} testID="pro-list" accent />
+    </Card>
   );
 }
 

@@ -30,7 +30,7 @@ export type Stage = 'loading' | 'signed-out' | 'needs-profile' | 'needs-two-fact
 export type Role = 'owner' | 'developer' | null;
 
 /** The session facts the server owns. session.ts copies them in (src/state/session.ts). */
-export type AccountFacts = Pick<AppSession, 'profileName' | 'plan' | 'proPeriod' | 'isDeveloper' | 'noAdsToday' | 'proEndsInDays'>;
+export type AccountFacts = Pick<AppSession, 'profileName' | 'plan' | 'proPeriod' | 'paidPro' | 'isDeveloper' | 'noAdsToday' | 'proEndsInDays'>;
 
 export type AuthSnapshot = {
   stage: Stage;
@@ -216,6 +216,8 @@ export function factsFrom(
     profileName: `${String(profile.profile_name)}#${String(profile.tag_number)}`,
     plan,
     proPeriod: entitlement?.billing_period === 'yearly' ? 'yearly' : 'monthly',
+    // Its own entitlements row says Pro: the account bought it. Otherwise Pro is free for now (GYM-278.3).
+    paidPro: entitlement?.plan === 'pro',
     isDeveloper: role !== null && aal === 'aal2',
     // No banners and no video ad on the first day of a new account (GYM-111): ad_status says so.
     noAdsToday: adStatus ? adStatus.show_banners === false && adStatus.is_pro !== true : false,

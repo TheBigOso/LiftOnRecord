@@ -63,7 +63,10 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def go(pg, p, q=''):
+async def go(pg, p, q='', free=True):
+    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
+    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def small_targets(pg, root):
@@ -357,7 +360,21 @@ async def run(size, reps):
             await tap(pg, 'profile-sign-out')
             ok(await on(pg, '/sign-in'), f'{size} sign out went to {await path(pg)}')
 
-            # 10 Pro settings
+            # 10 Pro, free for now (what everyone sees today, GYM-278.3): the plan line, and nothing about a store
+            await go(pg, '/profile', free=False)
+            ok(await text(pg, 'profile-plan') == 'Pro, free for now', f'{size} free for now plan line {await text(pg, "profile-plan")!r}')
+            ok(not await has(pg, 'manage-subscription', wait=200), f'{size} free for now Pro sees Manage subscription')
+            ok(not await has(pg, 'pro-ending', wait=200) and not await has(pg, 'billing-note', wait=200), f'{size} free for now Pro sees an end date or billing note')
+            ok(await tap(pg, 'delete-account'), f'{size} free for now: no Delete account button')
+            ok(await has(pg, 'delete-account-first') and not await has(pg, 'delete-account-subscription', wait=200), f'{size} free for now Pro is told about a subscription')
+            await tap(pg, 'delete-account-cancel')
+            await go(pg, '/profile')
+            ok(await text(pg, 'profile-plan') == 'Free plan', f'{size} Free plan line {await text(pg, "profile-plan")!r}')
+            await go(pg, '/profile', '?plan=pro')
+            ok(await text(pg, 'profile-plan') == 'Pro plan', f'{size} bought Pro plan line {await text(pg, "profile-plan")!r}')
+            ok(await has(pg, 'manage-subscription'), f'{size} bought Pro has no Manage subscription')
+
+            # 10 Pro settings (a Pro that was bought)
             await go(pg, '/profile', '?proEnds=9')
             ok(await has(pg, 'manage-subscription'), f'{size} Pro has no Manage subscription')
             ok((await text(pg, 'pro-ending') or '').endswith('9 days left.'), f'{size} pro ending {await text(pg,"pro-ending")!r}')

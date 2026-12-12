@@ -578,3 +578,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-12 (chat, answer to question 9 of the wire diagram update)
 - Approved one new package, react-native-webview, so videos play inside the Exercise page on phones: "yes its ok to add playing videos inside the page needs one new package (react-native-webview)". Built as GYM-56.6 on branch gym-56-in-page-video; not yet tried on a real phone. (GYM-56)
+- Menu plan wording while everyone is Pro: "yes Change it to something like 'Pro, free for now'". The Menu plan line, the Profile plan line and the Go Pro screen read "Pro, free for now", with no price, renewal date or Manage subscription, until Free comes back (#936). The paid wording ("Pro, monthly", "Pro, yearly") is kept behind the same switch. (GYM-278.3)
+- The 51 old open exercise animation issues (numbers 1 to 88) stay open for now: Ryan is having ChatGPT look at them. Do not close them.

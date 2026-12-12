@@ -60,7 +60,10 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def go(pg, p, q=''):
+async def go(pg, p, q='', free=True):
+    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
+    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def home_shown(pg):
@@ -245,7 +248,26 @@ async def run(size, reps):
                 for t in ('go-pro-buy', 'stay-on-free', 'plan-choice', 'restore-purchases'):
                     ok(await pg.query_selector(S(G, t)) is None, f'{size} Pro sees {t}')
 
-            # ---------- Screen 2a, Go Pro (Pro) ----------
+            # ---------- Screen 2a, Go Pro (Pro, free for now: what everyone sees today, GYM-278.3) ----------
+            await go(pg, '/go-pro', free=False)
+            ok((await text(pg, S(G, 'pro-view-title'))) == 'You are on Pro', f'{size} free for now: Pro view title')
+            ok((await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan reads {await text(pg, S(G, "pro-view-plan"))!r}')
+            for t in ('pro-view-renews', 'pro-view-ends', 'pro-view-switch', 'pro-view-switch-note', 'cancel-anytime', 'go-pro-buy', 'stay-on-free', 'plan-choice', 'free-card', 'restore-purchases'):
+                ok(await pg.query_selector(S(G, t)) is None, f'{size} free for now Pro sees {t}')
+            page_text = await pg.evaluate("(r)=>[...document.querySelectorAll('[data-testid=\"'+r+'\"]')].pop().innerText", G)
+            for word in ('$', 'Renews', 'onthly', 'early', 'App Store', 'Google Play', 'Billed', 'subscription'):
+                ok(word not in page_text, f'{size} free for now Go Pro says {word!r}')
+            ok(await vis(pg, S(G, 'pro-list')), f'{size} free for now: no Pro list')
+            await layout(pg, G, size, 'Go Pro (Pro, free for now)')
+            await pg.screenshot(path=f'/tmp/plan-{size}-free-for-now.png', full_page=True)
+            await go(pg, '/', free=False)
+            ok(not await anyvis(pg, 'banner-ad'), f'{size} free for now Pro sees a banner ad')
+            if size != 'desktop': await click(pg, '[data-testid="menu-button"]')
+            ok((await text(pg, '[data-testid="line-plan"]')) == 'Pro, free for now', f'{size} free for now plan line {await text(pg, "[data-testid=line-plan]")!r}')
+            await click(pg, '[data-testid="line-plan"]'); ok(await on(pg, '/go-pro'), f'{size} free for now line went to {await path(pg)}')
+            ok(await vis(pg, S(G, 'pro-view-plan'), 2000) and (await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan after the Menu: {await text(pg, S(G, "pro-view-plan"))!r}')
+
+            # ---------- Screen 2a, Go Pro (Pro that was bought: the paid wording, kept for when Free comes back) ----------
             await go(pg, '/go-pro', '?plan=pro')
             ok((await text(pg, S(G, 'pro-view-title'))) == 'You are on Pro', f'{size} Pro view title')
             ok('Monthly' in (await text(pg, S(G, 'pro-view-plan')) or ''), f'{size} default Pro plan not Monthly')

@@ -6,6 +6,7 @@
 import type { Href } from 'expo-router';
 
 import type { IconName } from '@/components/icon';
+import { PRO_FREE_FOR_NOW } from '@/plan/everyone-pro';
 
 export type MainPlace = 'home' | 'social' | 'workout' | 'leaderboard' | 'coach';
 
@@ -252,7 +253,11 @@ export const menuLines: MenuLine[] = [
 ];
 
 /** What the plan line reads. The Pro wording is not decided (GYM-187); "Pro" is a stand-in. */
-/** Free sees Go Pro; Pro sees its plan, "Pro, monthly" or "Pro, yearly" (Ryan, 2026-12-07). */
-export function planLineLabel(plan: 'free' | 'pro', period: 'monthly' | 'yearly' = 'monthly'): string {
-  return plan === 'pro' ? `Pro, ${period}` : 'Go Pro';
+/**
+ * Free sees Go Pro; a Pro that was bought sees its plan, "Pro, monthly" or "Pro, yearly" (Ryan, 2026-12-07).
+ * While everyone gets Pro for now, an account that did not buy it reads "Pro, free for now" (Ryan, 2026-12-12, GYM-278.3).
+ */
+export function planLineLabel(plan: 'free' | 'pro', period: 'monthly' | 'yearly' = 'monthly', freeForNow = false): string {
+  if (plan !== 'pro') return 'Go Pro';
+  return freeForNow ? PRO_FREE_FOR_NOW : `Pro, ${period}`;
 }

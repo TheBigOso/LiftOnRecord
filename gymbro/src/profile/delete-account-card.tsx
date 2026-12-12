@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, radius, spacing, type } from '@/constants/theme';
+import { proIsFreeForNow } from '@/plan/everyone-pro';
 import { useOpenMenuLine } from '@/shell/navigate';
 import { menuLines } from '@/shell/routes';
 import { useSession } from '@/state/session';
@@ -28,7 +29,8 @@ export const DELETE_STAND_IN = 'Not deleted. This build is not connected to the 
 export function DeleteAccountCard() {
   const session = useSession();
   const openLine = useOpenMenuLine();
-  const pro = session.plan === 'pro';
+  // The subscription warning is only for a Pro that was bought (GYM-278.3).
+  const pro = session.plan === 'pro' && !proIsFreeForNow(session);
   const [step, setStep] = useState<Step>('idle');
   const [message, setMessage] = useState<{ text: string; warn: boolean }>({ text: '', warn: false });
 
