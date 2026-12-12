@@ -114,7 +114,7 @@ export async function savePastWorkout(engine: SyncEngine, userId: string, workou
   for (const row of sets) {
     if (row.deleted_at) continue;
     const exercise = exercises.find((item) => item.id === String(row.exercise_id));
-    const count = exercise ? Math.min(10, exercise.sets.length) : 0;
+    const count = exercise ? Math.min(MAX_SETS, exercise.sets.length) : 0;
     if (Number(row.set_number) > count) await engine.write(TABLES.setLogs, { ...row, deleted_at: new Date(now).toISOString() });
   }
   return session;

@@ -271,7 +271,7 @@ export function changeSet(workout: PastWorkout, exercise: number, set: number, c
   };
 }
 
-/** Adds a set like the last one (or 10 reps at no weight). At most 10 sets. */
+/** Adds a set like the last one (or 10 reps at no weight). At most 20 sets (maxSets). */
 export function addSet(workout: PastWorkout, exercise: number): PastWorkout {
   return {
     ...workout,
@@ -310,7 +310,7 @@ export function readNumber(text: string): number {
   return Number(clean);
 }
 
-/** What is wrong with a draft before saving, or null. Weight 0 to the server's limit, reps 1 to 999, 1 to 10 sets. */
+/** What is wrong with a draft before saving, or null. Weight 0 to the server's limit, reps 1 to 999, 1 to 20 sets. */
 export function draftProblem(workout: PastWorkout, today: string): string | null {
   const day = dayProblem(workout.day, today);
   if (day) return day;
@@ -409,7 +409,7 @@ export function lineUsable(line: ParsedLine): boolean {
 
 /**
  * The exercises of the usable lines, each as the exercise picked for it (`picked[line]`, else the best match).
- * The same exercise on two lines is one exercise with both lines' sets (at most 10).
+ * The same exercise on two lines is one exercise with both lines' sets (at most 20).
  */
 export function exercisesFromLines(lines: ParsedLine[], picked: Record<number, string> = {}): PastExercise[] {
   let draft: PastWorkout = { key: '', day: '', name: '', groups: [], unit: 'lb', exercises: [] };

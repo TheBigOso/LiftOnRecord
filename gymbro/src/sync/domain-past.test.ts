@@ -173,6 +173,31 @@ test('an edit changes the same rows: a set, an exercise taken off, fewer sets, a
   assert.equal(server.table(TABLES.setLogs).size, 4);
 });
 
+test('GYM-912 validation F3: editing a workout with 15 sets keeps all 15 on the server, and 11, 20 sets too', async () => {
+  const many = (n: number) => Array.from({ length: n }, (_, i) => ({ weight: 60 + i, reps: 8 }));
+  for (const n of [10, 11, 15, 20]) {
+    const { server, engine, tick, now } = setup();
+    const first: PastWorkoutInput = { key: `many-${n}`, day: '2026-12-08', name: 'Many sets', groups: ['Chest'], unit: 'lb', exercises: [{ id: 'barbell-bench-press', sets: many(n) }] };
+    await savePastWorkout(engine, 'user-1', first, now());
+    await drain(engine, tick);
+    assert.equal(server.live(TABLES.setLogs).length, n, `${n} sets saved once`);
+    // Edit one weight and save again, as the editor does.
+    tick(60_000);
+    const edited = { ...first, exercises: [{ id: 'barbell-bench-press', sets: many(n).map((s, i) => (i === 0 ? { ...s, weight: 70 } : s)) }] };
+    await savePastWorkout(engine, 'user-1', edited, now());
+    await drain(engine, tick);
+    const all = [...server.table(TABLES.setLogs).values()];
+    assert.equal(server.live(TABLES.setLogs).length, n, `${n} sets live after the edit`);
+    assert.deepEqual(all.filter((row) => row.deleted_at).map((row) => row.set_number), [], `no set of ${n} is marked deleted`);
+    assert.equal(all.find((row) => row.set_number === 1)?.weight, 70);
+    // Saving again with fewer sets still removes only the ones past the end.
+    tick(60_000);
+    await savePastWorkout(engine, 'user-1', { ...first, exercises: [{ id: 'barbell-bench-press', sets: many(n).slice(0, 3) }] }, now());
+    await drain(engine, tick);
+    assert.equal(server.live(TABLES.setLogs).length, 3, `${n} sets cut to 3`);
+  }
+});
+
 test('remove and Undo', async () => {
   const { server, engine, tick, now } = setup();
   assert.equal(await removePastWorkout(engine, 'user-1', 'logged-none', now()), null);
