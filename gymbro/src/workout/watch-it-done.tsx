@@ -97,6 +97,11 @@ function Labels({ video, large }: { video: ExerciseVideo; large?: boolean }) {
           </Text>
         ) : null}
       </View>
+      {video.matchScore !== undefined ? (
+        <Text style={type.small} testID={`video-score-${video.id}`}>
+          {video.matchScore === 5 ? 'Exact match' : 'Movement match'} {video.matchScore}/5
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -181,7 +186,9 @@ export function WatchItDone({ exerciseId, name }: { exerciseId: string; name: st
         </Text>
       ) : null}
       <Text style={type.small} testID="videos-unwatched">
-        Picked from YouTube by title and description. The app team has not watched these yet.
+        {videos.some((video) => video.matchScore !== undefined)
+          ? 'AI compared the scored demos with the animation. Human review is pending.'
+          : 'Picked from YouTube by title and description. The app team has not watched these yet.'}
       </Text>
     </View>
   );

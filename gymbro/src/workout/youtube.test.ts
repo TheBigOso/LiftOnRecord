@@ -98,3 +98,30 @@ test('thumbnail, embedded player and watch addresses use the video id', () => {
 test('the no-signal copy is the decided wording', () => {
   assert.equal(noConnectionMessage, 'No connection. The video will play when you are back online.');
 });
+
+test('the embed uses the review start time only when it is a positive integer', () => {
+  const id = 'tuwHzzPdaGc';
+  assert.equal(new URL(embedUrl(id, 20)).searchParams.get('start'), '20');
+  for (const invalid of [undefined, 0, -20, 0.5, NaN, Infinity]) {
+    assert.equal(new URL(embedUrl(id, invalid)).searchParams.has('start'), false);
+  }
+});
+
+test('box jump scores, timestamps and human review stay separate', () => {
+  const sheet = fs.readFileSync(path.join(repo, 'docs', 'video-verification.csv'), 'utf8').split('\n');
+  for (const slug of ['one-to-two-jump-box', 'two-to-one-jump-box']) {
+    for (const video of videosFor(slug)) {
+      const row = sheet.find((line) => line.includes('watch?v=' + video.id));
+      assert.ok(row);
+      assert.ok(video.matchScore && video.matchScore >= 1 && video.matchScore <= 5);
+      assert.equal(row.split(',')[2], String(video.matchScore));
+      assert.equal(row.split(',')[3], video.matchScore === 5 ? 'Yes' : 'No');
+      assert.equal(video.watched, false);
+      const start = new URL(embedUrl(video.id, video.startSeconds)).searchParams.get('start');
+      assert.equal(Number(start), video.startSeconds);
+      assert.equal(row.includes('&t=' + video.startSeconds + 's'), !!video.startSeconds);
+    }
+  }
+  assert.ok(!videosFor('one-to-two-jump-box').some((v) => v.id === 'RVnOWNJ_mPo'));
+  assert.equal(videosFor('dumbbell-floor-fly')[0].matchScore, undefined);
+});

@@ -18,6 +18,9 @@ export type ExerciseVideo = {
   id: string;
   title: string;
   channel: string;
+  startSeconds?: number;
+  /** Visual comparison with the animation. Human approval is tracked separately. */
+  matchScore?: 1 | 2 | 3 | 4 | 5;
   rating: VideoRating;
   /** Where the id was written down. */
   source: string;
@@ -28,10 +31,12 @@ export type ExerciseVideo = {
 const gym56 = 'GYM-56 (issue #446)';
 const docs = (slug: string) => `docs/exercises/${slug}/videos.md`;
 
-type Row = [id: string, title: string, channel: string, rating: VideoRating];
+type Row = [id: string, title: string, channel: string, rating: VideoRating, matchScore?: ExerciseVideo['matchScore'], startSeconds?: number];
 
 function rows(source: string, list: Row[]): ExerciseVideo[] {
-  return list.map(([id, title, channel, rating]) => ({ id, title, channel, rating, source, watched: false }));
+  return list.map(([id, title, channel, rating, matchScore, startSeconds]) => ({
+    id, title, channel, rating, source, watched: false, matchScore, startSeconds,
+  }));
 }
 
 /** Videos by library exercise id, in the order they show: the first is the large card. */
@@ -61,9 +66,9 @@ const videosByExercise: Record<string, ExerciseVideo[]> = {
     ['IjDguatdRKw', 'How To Do Single Leg Lateral Cone Hops (Exercise Demonstration Video and Guide)', 'Live Lean TV Daily Exercises', 'variation'],
   ]),
   'one-to-two-jump-box': rows(docs('one-to-two-jump-box'), [
-    ['w5PUa6QYpe0', 'Single Leg Box Jump', 'OPEX Fitness', 'match'],
-    ['F5fZ3Qau74g', 'Single Leg Box Jump | A Tutorial', 'Signum Fitness & Nutrition', 'match'],
-    ['IUJnZTs1rKw', 'Single leg box jump (two foot landing)', 'Sean Buckley', 'match'],
+    ['w5PUa6QYpe0', 'Single Leg Box Jump', 'OPEX Fitness', 'match', 4, 0],
+    ['F5fZ3Qau74g', 'Single Leg Box Jump | A Tutorial', 'Signum Fitness & Nutrition', 'match', 4, 87],
+    ['IUJnZTs1rKw', 'Single leg box jump (two foot landing)', 'Sean Buckley', 'match', 4, 0],
   ]),
   'one-two-stick-drill': rows(docs('one-two-stick-drill'), [
     ['jdMZABCRxDs', '1-2 Stick w/ Foward Movement', 'Morrill Performance - 4 Spheres Curriculum', 'variation'],
@@ -98,10 +103,10 @@ const videosByExercise: Record<string, ExerciseVideo[]> = {
     ['ksmxuw3JDbQ', 'Exercise Tutorial: Bodyweight Sumo Squat', 'Travis Tarrant', 'variation'],
   ]),
   'two-to-one-jump-box': rows(docs('two-to-one-jump-box'), [
-    ['hCCp24Xavsg', 'How to: Double Leg to Single Leg Box Jump', 'Core Blend Training', 'match'],
-    ['kO6y4DS-z5E', 'Box Jump with Single Leg Landing', 'Will Levy', 'match'],
-    ['JXYT_gFdCDo', 'Standing Box Jump (Single Leg Landing) for Vertical Jump + Balance', 'Elevate Yourself', 'match'],
-    ['i1J2mZaF59M', 'Double Leg Jump to Single Leg Landing', 'Performance Herts', 'variation'],
+    ['hCCp24Xavsg', 'How to: Double Leg to Single Leg Box Jump', 'Core Blend Training', 'match', 5, 13],
+    ['kO6y4DS-z5E', 'Box Jump with Single Leg Landing', 'Will Levy', 'match', 5, 5],
+    ['JXYT_gFdCDo', 'Standing Box Jump (Single Leg Landing) for Vertical Jump + Balance', 'Elevate Yourself', 'match', 4, 14],
+    ['i1J2mZaF59M', 'Double Leg Jump to Single Leg Landing', 'Performance Herts', 'variation', 3, 3],
   ]),
 };
 
@@ -151,8 +156,11 @@ export function thumbnailUrl(id: string): string {
  * playing at once because the person has just tapped the card, plays inline on phones and suggests no
  * videos from other channels at the end.
  */
-export function embedUrl(id: string): string {
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+export function embedUrl(id: string, startSeconds?: number): string {
+  const start = startSeconds !== undefined && Number.isSafeInteger(startSeconds) && startSeconds > 0
+    ? `&start=${startSeconds}`
+    : '';
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${start}`;
 }
 
 /** The video's page on YouTube, for "Watch on YouTube". */
