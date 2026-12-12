@@ -5,6 +5,9 @@
  * The server catalog (GYM-18, GYM-54) replaces it.
  */
 
+import { hiddenByMyGym } from '@/pick/library';
+import { missingKit } from '@/pick/my-gym';
+
 import { muscleGroups } from './groups';
 import { groupNicknames, libraryRows, makeSearcher, warm, type Searcher } from './smart-search';
 
@@ -21,10 +24,28 @@ let searcher: Searcher | null = null;
 /**
  * Muscle groups first (by name or nickname), then exercises (GYM-911): typo tolerant, gym shorthand (db, rdl, ohp),
  * common lifts first and stretches last. The rules live in smart-search.ts.
+ * `myGym: true` leaves out exercises that need kit turned off in My gym, as every other list does (the Home box
+ * passes it). Past workouts and saved workouts keep the whole library: a past workout may have been done at another gym.
  */
-export function search(raw: string): SearchResults {
-  const found = library()(raw, maxExerciseResults);
+export function search(raw: string, options: { myGym?: boolean } = {}): SearchResults {
+  const found = library()(raw, maxExerciseResults, options.myGym ? visibleInMyGym() : undefined);
   return { groups: found.groups, exercises: found.exercises, moreExercises: Math.max(0, found.total - found.exercises.length) };
+}
+
+let lastMissing: ReadonlySet<number> | null = null;
+let lastAllow: ((id: string) => boolean) | undefined;
+
+/**
+ * The My gym filter (GYM-910, validation F2): says no to an exercise that needs kit the person turned off. Undefined
+ * while nothing is turned off. The same function is returned until My gym changes, so the search can reuse its answer.
+ */
+function visibleInMyGym(): ((id: string) => boolean) | undefined {
+  const missing = missingKit();
+  if (missing !== lastMissing) {
+    lastMissing = missing;
+    lastAllow = missing.size === 0 ? undefined : (id) => !hiddenByMyGym(id);
+  }
+  return lastAllow;
 }
 
 /** Builds the search index before the first letter is typed (the box calls this when it gets focus), so typing never waits. */

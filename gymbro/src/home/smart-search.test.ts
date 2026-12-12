@@ -233,6 +233,23 @@ test('GYM-911 validation F1: the typed-text reader of Log a past workout uses th
   assert.equal(first('sqaut 225x5'), 'barbell-full-squat');
 });
 
+test('GYM-910 validation F2: an allow filter (My gym) leaves exercises out of the list and the count', () => {
+  const noDumbbell = (id: string) => !/^dumbbell|-dumbbell-/.test(id);
+  const all = find('dumbbell fly', 8);
+  const some = find('dumbbell fly', 8, noDumbbell);
+  assert.ok(all.exercises.some((e) => /dumbbell/.test(e.id)), 'untouched, dumbbell exercises are listed');
+  assert.ok(some.exercises.every((e) => noDumbbell(e.id)), some.exercises.map((e) => e.id).join(', '));
+  assert.ok(some.total < all.total, `${some.total} of ${all.total}`);
+  // The filter applies before the limit, so the box still fills up with allowed exercises.
+  assert.equal(find('curl', 8, noDumbbell).exercises.length, 8);
+  assert.ok(find('curl', 8, noDumbbell).exercises.every((e) => noDumbbell(e.id)));
+  // Switching the filter on and off is not answered from the old memory.
+  assert.ok(find('dumbbell fly', 8).exercises.some((e) => /dumbbell/.test(e.id)));
+  const nothing = find('dumbbell fly', 8, () => false);
+  assert.deepEqual([nothing.exercises.length, nothing.total], [0, 0]);
+  assert.deepEqual(find('chest', 8, () => false).groups, ['Chest'], 'muscle groups are not filtered');
+});
+
 test('GYM-911 validation F1: swapped letters, joined words and live typing still work', () => {
   for (const [raw, first] of [['sqaut', 'barbell-full-squat'], ['benhc', 'barbell-bench-press'], ['benchpress', 'barbell-bench-press'], ['benchpres', 'barbell-bench-press'], ['pushup', 'push-up'], ['pushups', 'push-up']] as const) {
     assert.equal(ids(raw)[0], first, raw);

@@ -14,6 +14,7 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { openPickExercises } from '@/pick/enter';
+import { useMyGym } from '@/pick/my-gym';
 import { setSession, useSession } from '@/state/session';
 
 import { search, warmSearch } from './search';
@@ -27,7 +28,9 @@ export function SearchBox({ floating = false }: { floating?: boolean }) {
   const input = useRef<TextFieldHandle>(null);
   const { height } = useWindowDimensions();
   const text = session.searchText;
-  const results = search(text);
+  // My gym (GYM-910): exercises that need kit turned off are left out here too, and the list follows a change.
+  useMyGym();
+  const results = search(text, { myGym: true });
   const typing = text.trim().length > 0;
   const none = typing && results.groups.length === 0 && results.exercises.length === 0;
 

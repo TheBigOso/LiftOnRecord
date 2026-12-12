@@ -376,14 +376,18 @@ export function matchGroups(typed: readonly string[], groups: readonly string[],
 /** A typed word uses typos only when it reaches fewer rows than this as typed (so "dumbell" still finds "dumbbell"). */
 export const fewMatches = 10;
 
-export type Searcher = (raw: string, limit: number) => SmartResults;
+/**
+ * `allow` leaves out the exercises it says no to (My gym: exercises that need kit the person turned off). The same
+ * function (the same reference) must be passed while its answer does not change, so the last answer can be reused.
+ */
+export type Searcher = (raw: string, limit: number, allow?: (id: string) => boolean) => SmartResults;
 
 /** Makes the search for a library: muscle groups first, then exercises, best first. Remembers the last answer. */
 export function makeSearcher(rows: readonly SearchRow[], groups: readonly string[], groupWords: Readonly<Record<string, string>>): Searcher {
   let built: Built | null = null;
-  let last: { raw: string; limit: number; result: SmartResults } | null = null;
+  let last: { raw: string; limit: number; allow?: (id: string) => boolean; result: SmartResults } | null = null;
 
-  const run = (raw: string, limit: number): SmartResults => {
+  const run = (raw: string, limit: number, allow?: (id: string) => boolean): SmartResults => {
     const typed = words(raw);
     if (typed.length === 0) return { groups: [], exercises: [], total: 0 };
     if (!built) built = buildIndex(rows);
@@ -396,7 +400,7 @@ export function makeSearcher(rows: readonly SearchRow[], groups: readonly string
         return typosForAll || term.doubled || count(plain) < fewMatches ? termFlags(b, term, true) : plain;
       });
       const found: number[] = [];
-      for (let i = 0; i < b.rows.length; i++) if (perTerm.every((f) => f[i] !== NONE)) found.push(i);
+      for (let i = 0; i < b.rows.length; i++) if (perTerm.every((f) => f[i] !== NONE) && (!allow || allow(b.rows[i].id))) found.push(i);
       return { perTerm, found };
     };
     let { perTerm, found } = collect(false);
@@ -450,10 +454,10 @@ export function makeSearcher(rows: readonly SearchRow[], groups: readonly string
     return { groups: matchGroups(typed, groups, groupWords), exercises, total: found.length };
   };
 
-  return (raw, limit) => {
-    if (last && last.raw === raw && last.limit === limit) return last.result;
-    const result = run(raw, limit);
-    last = { raw, limit, result };
+  return (raw, limit, allow) => {
+    if (last && last.raw === raw && last.limit === limit && last.allow === allow) return last.result;
+    const result = run(raw, limit, allow);
+    last = { raw, limit, allow, result };
     return result;
   };
 }
