@@ -184,7 +184,12 @@ function addTerms(text: string, out: Set<string>, pairs?: Map<string, number>, r
     out.add(list[i]);
     real?.add(list[i]);
     const full = shorthandMap.get(list[i]);
-    if (full) for (const w of full) (out.add(w), real?.add(w));
+    if (full) {
+      for (const w of full) {
+        out.add(w);
+        real?.add(w);
+      }
+    }
     if (i + 1 < list.length) {
       out.add(list[i] + list[i + 1]);
       pairs?.set(list[i] + list[i + 1], list[i].length);
