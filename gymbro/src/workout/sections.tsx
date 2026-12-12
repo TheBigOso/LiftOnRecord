@@ -491,6 +491,6 @@ const styles = StyleSheet.create({
   reply: { marginLeft: spacing.lg, borderLeftWidth: 3, borderLeftColor: colors.accent },
   author: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   badge: { backgroundColor: colors.accent, borderRadius: radius.sm, paddingHorizontal: 8, paddingVertical: 2 },
-  badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  badgeText: type.tag,
   teamNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.accentSoft },
 });

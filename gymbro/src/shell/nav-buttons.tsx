@@ -1,8 +1,8 @@
 import { usePathname } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
-import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, layout, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useSaved } from '@/pick/saved/saved-store';
 import { usePlanState } from '@/plan/plan-store';
 import { useSession } from '@/state/session';
@@ -31,6 +31,10 @@ export function MainNavButton({
   const { workoutInProgress } = useSession();
   const goTo = useGoTo();
   const tint = active ? colors.accent : direction === 'row' ? colors.text : colors.textMuted;
+  // Under 360 px wide the five equal slots are too narrow for "Leaderboard" at the 12 px label floor, so each
+  // button starts at its own label's width and they share what is left (GYM-255).
+  const { width } = useWindowDimensions();
+  const tight = direction === 'stacked' && width < 360;
   return (
     <Pressable
       accessibilityRole="button"
@@ -39,7 +43,7 @@ export function MainNavButton({
       testID={`main-${button.place}`}
       onPress={() => goTo(pathForMainButton(button, workoutInProgress))}
       style={({ pressed }) => [
-        direction === 'stacked' ? styles.stacked : [styles.row, styles.rowCompact],
+        direction === 'stacked' ? [styles.stacked, tight && styles.stackedTight] : [styles.row, styles.rowCompact],
         active && direction === 'row' && styles.rowActive,
         pressed && styles.pressed,
       ]}>
@@ -197,7 +201,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.xs,
   },
-  stackedLabel: { ...type.label, fontSize: 11 },
+  stackedTight: { flexBasis: 'auto' },
+  stackedLabel: { ...type.label, fontSize: textSize.label },
   row: {
     minHeight: touchTarget,
     flexDirection: 'row',
@@ -217,7 +222,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.accent,
   },
-  badgeText: { ...type.label, color: colors.onAccent },
+  badgeText: type.tag,
   rowLabel: { ...type.bodyBold, flex: 1 },
   planLine: {
     borderWidth: 1.5,

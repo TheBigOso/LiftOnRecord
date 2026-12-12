@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   laterImage: { width: '100%', height: '100%' },
   waiting: { height: 300, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg, backgroundColor: colors.surface },
   tag: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 8, paddingVertical: 2 },
-  tagText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  tagText: type.tag,
   boxTitle: { fontFamily: fonts.displayBold, fontSize: 24, color: colors.text, textAlign: 'center' },
   center: { textAlign: 'center' },
   progress: { alignSelf: 'stretch', height: 6, borderRadius: 3, backgroundColor: colors.line, marginTop: spacing.sm, overflow: 'hidden' },

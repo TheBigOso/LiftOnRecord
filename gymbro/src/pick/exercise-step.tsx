@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
   pictureImage: { width: '100%', height: '100%' },
   words: { flex: 1, minWidth: 0, gap: 2 },
   band: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.accent, marginBottom: 2 },
-  bandText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  bandText: type.tag,
   name: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
   side: { alignItems: 'center', justifyContent: 'center', paddingRight: spacing.xs },
   star: { width: touchTarget + 4, height: touchTarget, alignItems: 'center', justifyContent: 'center' },

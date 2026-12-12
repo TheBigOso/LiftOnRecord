@@ -120,6 +120,6 @@ const styles = StyleSheet.create({
   dotInner: { width: 10, height: 10, borderRadius: radius.full, backgroundColor: colors.accent },
   name: { flexShrink: 1 },
   badge: { backgroundColor: colors.accent, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 2 },
-  badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  badgeText: type.tag,
   price: { fontFamily: fonts.displayBold, fontSize: 24, color: colors.text },
 });

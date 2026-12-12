@@ -1,0 +1,391 @@
+== contrast: 18
+FAIL contrast | AI coach | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Ad | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Edit saved workout | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Exercise page | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | History | history-day-# "11" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | History | history-day-# "3" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | History | history-day-# "7" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | History | history-day-# "9" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | History | history-mode-month "Month" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 15 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Home | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Leaderboard | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Pick exercises | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Pick muscle groups | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Saved workout | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Search exercises | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Sharing consent | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Social | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+FAIL contrast | Weight class | week-day-# "13" | 2.89:1, needs 4.5:1 (#5e5e5e on #121212, 17 px) | phone,tablet,desktop,narrow,small
+== icon: 5
+FAIL icon | Profile | photo-p-back-# "Stand-in Back photo from 14 Nov 2026" | icon 2.84:1, needs 3:1 (#6b6b6b on #262626) | phone,tablet,desktop,narrow,small
+FAIL icon | Profile | photo-p-flexed-# "Stand-in Flexed photo from 28 Nov 2026" | icon 2.84:1, needs 3:1 (#6b6b6b on #262626) | phone,tablet,desktop,narrow,small
+FAIL icon | Profile | photo-p-front-# "Stand-in Front photo from 14 Nov 2026" | icon 2.84:1, needs 3:1 (#6b6b6b on #262626) | phone,tablet,desktop,narrow,small
+FAIL icon | Profile | photo-p-side-# "Stand-in Side photo from 14 Nov 2026" | icon 2.84:1, needs 3:1 (#6b6b6b on #262626) | phone,tablet,desktop,narrow,small
+FAIL icon | Progress photos | last-photo "Stand-in Front photo from 14 Nov 2026" | icon 2.84:1, needs 3:1 (#6b6b6b on #262626) | phone,tablet,desktop,narrow,small
+== size: 362
+FAIL size | AI coach | coach-card-dumbbell-front-squat "Squat pattern without loading your back." | 14 px sentence (needs 15 px): 'Squat pattern without loading your back.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | coach-card-dumbbell-stiff-leg-deadlift "Hamstrings, two days after your deadlift" | 14 px sentence (needs 15 px): 'Hamstrings, two days after your deadlifts.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | coach-msg-# "Not medical advice. Stop if anything hur" | 13 px sentence (needs 15 px): 'Not medical advice. Stop if anything hurts.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | coach-next-row-barbell-bench-press "You hit 4 x 8 at 155 lb. Add 5 lb." | 14 px sentence (needs 15 px): 'You hit 4 x 8 at 155 lb. Add 5 lb.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | coach-next-row-dumbbell-lateral-raise "A favorite you have not done yet." | 14 px sentence (needs 15 px): 'A favorite you have not done yet.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | coach-panel "The AI coach never sees your progress ph" | 14 px sentence (needs 15 px): 'The AI coach never sees your progress photos.' | tablet,desktop
+FAIL size | AI coach | coach-subtitle "Uses your logs, routine and favorites." | 14 px sentence (needs 15 px): 'Uses your logs, routine and favorites.' | phone,narrow,small
+FAIL size | AI coach | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | AI coach | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | AI coach | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | AI coach | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | AI coach | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | AI coach | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | AI coach | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Ad | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Ad | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Ad | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Ad | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Ad | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Ad | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Edit saved workout | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Edit saved workout | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Edit saved workout | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Edit saved workout | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Edit saved workout | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Edit saved workout | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | how-to-bar "Barbell Bench Press · 3 steps" | 14 px sentence (needs 15 px): 'Barbell Bench Press · 3 steps' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Exercise page | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Exercise page | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Exercise page | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Exercise page | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Exercise page | model-status "Front view, normal speed, paused at 0:00" | 14 px sentence (needs 15 px): 'Front view, normal speed, paused at 0:00 of 0:05' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | related "Stand-in picks from the same muscle grou" | 14 px sentence (needs 15 px): 'Stand-in picks from the same muscle group until the catalog ' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | set-# "Last time: 155 lb × 8" | 14 px sentence (needs 15 px): 'Last time: 155 lb × 8' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | stats-chart "Pounds (bars), today in orange" | 14 px sentence (needs 15 px): 'Pounds (bars), today in orange' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | stats-chart-dot-label "8" | 11 px label (needs 12 px): '8' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | stats-chart-label "This week" | 11 px label (needs 12 px): 'This week' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | stats-chart-value "154.3" | 11 px label (needs 12 px): '154.3' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | suggest-moment "Mark the moment (0:00)" | 14 px sentence (needs 15 px): 'Mark the moment (0:00)' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | suggestion-box "Private to the app team." | 14 px sentence (needs 15 px): 'Private to the app team.' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Exercise page | why-it-works "Each exercise is looked up in turn. Chec" | 14 px sentence (needs 15 px): 'Each exercise is looked up in turn. Checked studies and arti' | phone,tablet,desktop,narrow,small
+FAIL size | Go Pro | cancel-anytime "Cancel anytime. Paid through the App Sto" | 14 px sentence (needs 15 px): 'Cancel anytime. Paid through the App Store, Google Play or t' | phone,tablet,desktop,narrow,small
+FAIL size | Go Pro | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Go Pro | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Go Pro | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Go Pro | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Go Pro | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | History | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | History | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | History | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | History | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | History | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Home | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Home | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Home | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Home | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Home | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Home | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Home | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Home | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Home | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Home | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Home | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Home | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Home | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Home | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Home | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Home | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Home | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Home | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | class-box "▼" | 11 px label (needs 12 px): '▼' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Leaderboard | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Leaderboard | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Leaderboard | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Leaderboard | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Leaderboard | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | pending-review "Pending review: 1 lift held" | 12 px sentence (needs 15 px): 'Pending review: 1 lift held' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | privacy-classes "You only show in the everyone ranking." | 14 px sentence (needs 15 px): 'You only show in the everyone ranking.' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | privacy-ratio "Others see how much you lifted and a das" | 14 px sentence (needs 15 px): 'Others see how much you lifted and a dash for the ratio.' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | privacy-world "Only you see your row." | 14 px sentence (needs 15 px): 'Only you see your row.' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | rank-best "Best set 196 lb × 10" | 14 px sentence (needs 15 px): 'Best set 196 lb × 10' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | rank-best "Best set 290 lb × 10" | 14 px sentence (needs 15 px): 'Best set 290 lb × 10' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | summary-text "Comparing you and your friends, whatever" | 14 px sentence (needs 15 px): 'Comparing you and your friends, whatever they weigh, on all ' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Leaderboard | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | filter-equipment "▼" | 11 px label (needs 12 px): '▼' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | filter-group "▼" | 11 px label (needs 12 px): '▼' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Pick exercises | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Pick exercises | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Pick exercises | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Pick exercises | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Pick exercises | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Pick exercises | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | give-me-workout-card "Picks the muscle groups you haven’t trai" | 14 px sentence (needs 15 px): 'Picks the muscle groups you haven’t trained lately and fills' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-barbell-big-lifts "5 exercises · Tap to load" | 13 px sentence (needs 15 px): '5 exercises · Tap to load' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-barbell-big-lifts "60 min · Barbell, rack, bench · Chest, B" | 14 px sentence (needs 15 px): '60 min · Barbell, rack, bench · Chest, Back, Shoulders and L' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-dumbbell-full-body-basics "45 min · Dumbbells, bench · All seven gr" | 14 px sentence (needs 15 px): '45 min · Dumbbells, bench · All seven groups' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-dumbbell-full-body-basics "6 exercises · Tap to load" | 13 px sentence (needs 15 px): '6 exercises · Tap to load' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-machine-full-body-circuit "40 min · Machines, cable · All seven gro" | 14 px sentence (needs 15 px): '40 min · Machines, cable · All seven groups' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-machine-full-body-circuit "6 exercises · Tap to load" | 13 px sentence (needs 15 px): '6 exercises · Tap to load' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-upper-body-with-dumbbells "45 min · Dumbbells, bench · Chest, Back," | 14 px sentence (needs 15 px): '45 min · Dumbbells, bench · Chest, Back, Shoulders and Arms' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | idea-load-upper-body-with-dumbbells "6 exercises · Tap to load" | 13 px sentence (needs 15 px): '6 exercises · Tap to load' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Pick muscle groups | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Pick muscle groups | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Pick muscle groups | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Pick muscle groups | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Pick muscle groups | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | saved-load-saved-back-legs "3 exercises · Back, Legs, Glutes · Not d" | 14 px sentence (needs 15 px): '3 exercises · Back, Legs, Glutes · Not done yet' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | saved-load-saved-push-day "4 exercises · Chest, Shoulders, Arms · L" | 14 px sentence (needs 15 px): '4 exercises · Chest, Shoulders, Arms · Last done 5 Dec' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Pick muscle groups | workout-ideas "36 ready-made workouts with sets and rep" | 14 px sentence (needs 15 px): '36 ready-made workouts with sets and reps. Tap one to load i' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-body "Body weight today (lb)" | 12 px sentence (needs 15 px): 'Body weight today (lb)' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-body "Height (ft and in, for example 5 ft 11.5" | 12 px sentence (needs 15 px): 'Height (ft and in, for example 5 ft 11.5)' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-delete-account "Deletes your account and everything in i" | 14 px sentence (needs 15 px): 'Deletes your account and everything in it: workouts, stats, ' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-details "Email (used to sign in)" | 12 px sentence (needs 15 px): 'Email (used to sign in)' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-details "Friends can find you by phone only when " | 14 px sentence (needs 15 px): 'Friends can find you by phone only when Let people find me i' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-details "Only you see these. Friends and the worl" | 14 px sentence (needs 15 px): 'Only you see these. Friends and the world never do.' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-details "Used only for age groups on the world ra" | 14 px sentence (needs 15 px): 'Used only for age groups on the world ranking. Left empty, y' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-details "Year of birth (optional)" | 12 px sentence (needs 15 px): 'Year of birth (optional)' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-friends "All off until you turn them on. Each one" | 14 px sentence (needs 15 px): 'All off until you turn them on. Each one saves at once.' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-name "Your name or number can change once ever" | 14 px sentence (needs 15 px): 'Your name or number can change once every 30 days.' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-notices "Switch off any kind of notice. Reply not" | 14 px sentence (needs 15 px): 'Switch off any kind of notice. Reply notices come inside the' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-settings "Leaderboard opens sorted by" | 12 px sentence (needs 15 px): 'Leaderboard opens sorted by' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | card-world "All off until you turn them on. Only you" | 14 px sentence (needs 15 px): 'All off until you turn them on. Only your profile name and n' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | contacts-switch "Contacts are checked on your phone and n" | 14 px sentence (needs 15 px): 'Contacts are checked on your phone and never uploaded.' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | find-me "By phone number or email. Off: you never" | 14 px sentence (needs 15 px): 'By phone number or email. Off: you never show up in contact ' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | friend-photos "Shares your photo list. Separate from po" | 14 px sentence (needs 15 px): 'Shares your photo list. Separate from posting one comparison' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Profile | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Profile | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Profile | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Profile | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Profile | photo-p-back-# "Stand-in photo" | 11 px label (needs 12 px): 'Stand-in photo' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | photo-p-flexed-# "Stand-in photo" | 11 px label (needs 12 px): 'Stand-in photo' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | photo-p-front-# "Stand-in photo" | 11 px label (needs 12 px): 'Stand-in photo' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | photo-p-side-# "Stand-in photo" | 11 px label (needs 12 px): 'Stand-in photo' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | photo-permission "Off: no comparison runs. You are asked a" | 14 px sentence (needs 15 px): 'Off: no comparison runs. You are asked again before the next' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | photos-help "Your photos stay private unless you turn" | 14 px sentence (needs 15 px): 'Your photos stay private unless you turn on Progress photos ' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | security-help "Two-factor asks for a 6 digit code from " | 14 px sentence (needs 15 px): 'Two-factor asks for a 6 digit code from an authenticator app' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | sign-in-ways "You sign in with email and password and " | 14 px sentence (needs 15 px): 'You sign in with email and password and Facebook. Two-factor' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | suggestion-s-# "App team: Thanks, we moved the bar path " | 14 px sentence (needs 15 px): 'App team: Thanks, we moved the bar path lower. The new anima' | phone,tablet,desktop,narrow,small
+FAIL size | Profile | world-ageGroup "Off: you still rank on the main World li" | 14 px sentence (needs 15 px): 'Off: you still rank on the main World list.' | phone,tablet,desktop,narrow,small
+FAIL size | Progress photos | changed-no-today "Take today's photo to compare it with 14" | 14 px sentence (needs 15 px): "Take today's photo to compare it with 14 Nov 2026." | phone,tablet,desktop,narrow,small
+FAIL size | Progress photos | last-photo "Stand-in photo" | 11 px label (needs 12 px): 'Stand-in photo' | phone,tablet,desktop,narrow,small
+FAIL size | Progress photos | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Progress photos | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Progress photos | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Progress photos | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Progress photos | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Progress photos | pose-hint "Pose the same way as last time. Line up " | 14 px sentence (needs 15 px): 'Pose the same way as last time. Line up with the dashed outl' | phone,tablet,desktop,narrow,small
+FAIL size | Progress photos | post-switch "Needs a last photo and a photo today in " | 14 px sentence (needs 15 px): 'Needs a last photo and a photo today in this pose.' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Saved workout | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Saved workout | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Saved workout | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Saved workout | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Saved workout | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | saved-detail-exercise-barbell-bench-press "4 sets of 8 at 155 lb" | 14 px sentence (needs 15 px): '4 sets of 8 at 155 lb' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | saved-detail-exercise-cable-pushdown "3 sets of 12 at 40 lb" | 14 px sentence (needs 15 px): '3 sets of 12 at 40 lb' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | saved-detail-exercise-dumbbell-bench-press "3 sets of 10 at 55 lb" | 14 px sentence (needs 15 px): '3 sets of 10 at 55 lb' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | saved-detail-exercise-dumbbell-lateral-raise "3 sets of 12 at 20 lb" | 14 px sentence (needs 15 px): '3 sets of 12 at 20 lb' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Saved workout | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | sa-coming-soon "Cardio and Stretching are coming soon." | 14 px sentence (needs 15 px): 'Cardio and Stretching are coming soon.' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | sa-groups "▼" | 11 px label (needs 12 px): '▼' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | sa-label "Search all 2,871 exercises" | 12 px sentence (needs 15 px): 'Search all 2,871 exercises' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Search exercises | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | consent-footer "Change this anytime in Profile, under Pr" | 14 px sentence (needs 15 px): 'Change this anytime in Profile, under Privacy.' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Sharing consent | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Sign in | test-box "New session: no workout in progress. Cur" | 14 px sentence (needs 15 px): 'New session: no workout in progress. Current session: back i' | phone,tablet,desktop,narrow,small
+FAIL size | Sign in | test-box "These skip the ad and open Home. Real us" | 14 px sentence (needs 15 px): 'These skip the ad and open Home. Real users always return to' | phone,tablet,desktop,narrow,small
+FAIL size | Sign in | test-box "Wrong password: shows the message for a " | 14 px sentence (needs 15 px): 'Wrong password: shows the message for a wrong email or passw' | phone,tablet,desktop,narrow,small
+FAIL size | Social | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Social | from-facebook-note "Only finds people already on gymbro." | 14 px sentence (needs 15 px): 'Only finds people already on gymbro.' | desktop
+FAIL size | Social | from-google-note "Only finds people already on gymbro." | 14 px sentence (needs 15 px): 'Only finds people already on gymbro.' | desktop
+FAIL size | Social | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Social | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Social | leaderboard-card "See where you rank with friends and the " | 14 px sentence (needs 15 px): 'See where you rank with friends and the world.' | phone,tablet,desktop,narrow,small
+FAIL size | Social | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Social | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Social | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Social | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Social | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Social | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Social | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Social | privacy-line "Nothing is shared with friends until you" | 14 px sentence (needs 15 px): 'Nothing is shared with friends until you turn it on in Profi' | phone,tablet,desktop,narrow,small
+FAIL size | Social | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Social | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Social | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Social | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Social | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Social | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Social | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Social | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | desktop
+FAIL size | Stats | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Stats | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Stats | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Stats | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Stats | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Stats | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart "Bars: weight moved (lb)" | 14 px sentence (needs 15 px): 'Bars: weight moved (lb)' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-dot-label "10" | 11 px label (needs 12 px): '10' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-dot-label "38" | 11 px label (needs 12 px): '38' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-dot-label "42" | 11 px label (needs 12 px): '42' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-label "Barbell Bench Press" | 11 px label (needs 12 px): 'Barbell Bench Press' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-label "Dumbbell Bench Press" | 11 px label (needs 12 px): 'Dumbbell Bench Press' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-label "Push-up" | 11 px label (needs 12 px): 'Push-up' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-value "0" | 11 px label (needs 12 px): '0' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-value "5,850" | 11 px label (needs 12 px): '5,850' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-chart-value "550" | 11 px label (needs 12 px): '550' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-left-off-next "Up next: Dumbbell Bench Press, set 2" | 14 px sentence (needs 15 px): 'Up next: Dumbbell Bench Press, set 2' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-score "Today. The same two numbers rank you on " | 14 px sentence (needs 15 px): 'Today. The same two numbers rank you on the Leaderboard.' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-score-ratio "Best lift ÷ body weight" | 12 px sentence (needs 15 px): 'Best lift ÷ body weight' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-show-for "▼" | 11 px label (needs 12 px): '▼' | phone,tablet,desktop,narrow,small
+FAIL size | Stats | stats-workout-name "Chest and Arms, Dec 12" | 14 px sentence (needs 15 px): 'Chest and Arms, Dec 12' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | fav-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | goal-tag "Your goal: muscle size" | 13 px sentence (needs 15 px): 'Your goal: muscle size' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | last-session-change "+590 kg from last time" | 14 px sentence (needs 15 px): '+590 kg from last time' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | muscle-groups "Tap one muscle group or several. Nothing" | 14 px sentence (needs 15 px): 'Tap one muscle group or several. Nothing opens until you pre' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | not-trained "Days since each muscle group was last tr" | 14 px sentence (needs 15 px): 'Days since each muscle group was last trained.' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | recent-row-barbell-bench-press "Yesterday: 4 sets of 8 at 70 kg" | 14 px sentence (needs 15 px): 'Yesterday: 4 sets of 8 at 70 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | recent-row-barbell-deadlift "3 days ago: 3 sets of 5 at 110 kg" | 14 px sentence (needs 15 px): '3 days ago: 3 sets of 5 at 110 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | recent-row-barbell-full-squat "12 days ago: 4 sets of 6 at 90 kg" | 14 px sentence (needs 15 px): '12 days ago: 4 sets of 6 at 90 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | recent-row-dumbbell-bench-press "5 days ago: 3 sets of 10 at 26 kg" | 14 px sentence (needs 15 px): '5 days ago: 3 sets of 10 at 26 kg' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | recent-row-pull-up "9 days ago: 3 sets of 8, bodyweight" | 14 px sentence (needs 15 px): '9 days ago: 3 sets of 8, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | recent-row-push-up "Yesterday: 3 sets of 15, bodyweight" | 14 px sentence (needs 15 px): 'Yesterday: 3 sets of 15, bodyweight' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | today-sub "Pick your muscle groups below to build t" | 14 px sentence (needs 15 px): 'Pick your muscle groups below to build today’s workout.' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | wc-help "Tick one class, several, or all of them." | 14 px sentence (needs 15 px): 'Tick one class, several, or all of them. Clear weight class ' | phone,tablet,desktop,narrow,small
+FAIL size | Weight class | week-summary "3 workouts this week · last: Fri, Chest" | 14 px sentence (needs 15 px): '3 workouts this week · last: Fri, Chest' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | changes-card "The app does not plan your days. You pic" | 14 px sentence (needs 15 px): 'The app does not plan your days. You pick the muscle groups ' | tablet,desktop
+FAIL size | Workout settings | main-coach "AI coach" | 11 px label (needs 12 px): 'AI coach' | phone,tablet,narrow,small
+FAIL size | Workout settings | main-home "Home" | 11 px label (needs 12 px): 'Home' | phone,tablet,narrow,small
+FAIL size | Workout settings | main-leaderboard "Leaderboard" | 11 px label (needs 12 px): 'Leaderboard' | phone,tablet,narrow,small
+FAIL size | Workout settings | main-social "Social" | 11 px label (needs 12 px): 'Social' | phone,tablet,narrow,small
+FAIL size | Workout settings | main-workout "Workout" | 11 px label (needs 12 px): 'Workout' | phone,tablet,narrow,small
+FAIL size | Workout settings | ppl-switch "Adds a small Push, Pull or Legs tag to s" | 14 px sentence (needs 15 px): 'Adds a small Push, Pull or Legs tag to saved workouts and th' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | settings-save-note "Saved when you tap Save or leave this sc" | 14 px sentence (needs 15 px): 'Saved when you tap Save or leave this screen.' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | style-line-drop "Drop sets, 3 sets of 10 with the last se" | 14 px sentence (needs 15 px): 'Drop sets, 3 sets of 10 with the last set the drop set.' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | style-line-pyramid "Pyramid 10-8-6-4-2, 5 sets of 10, 8, 6, " | 14 px sentence (needs 15 px): 'Pyramid 10-8-6-4-2, 5 sets of 10, 8, 6, 4, 2.' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | style-line-reverse-pyramid "Reverse pyramid, 5 sets of 2, 4, 6, 8, 1" | 14 px sentence (needs 15 px): 'Reverse pyramid, 5 sets of 2, 4, 6, 8, 10.' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | style-line-straight "Straight sets, 4 sets of 10." | 14 px sentence (needs 15 px): 'Straight sets, 4 sets of 10.' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | style-line-super "Supersets, 3 sets of 10 with exercises p" | 14 px sentence (needs 15 px): 'Supersets, 3 sets of 10 with exercises paired two by two.' | phone,tablet,desktop,narrow,small
+FAIL size | Workout settings | style-note "Your style sets your standard sets and r" | 14 px sentence (needs 15 px): 'Your style sets your standard sets and reps. You can still c' | phone,tablet,desktop,narrow,small
+== load: 1
+FAIL load | Ad | /ad | opened / instead | phone,tablet,desktop,narrow,small
+{"checks": 53405, "screens": 21, "sizes": ["phone", "tablet", "desktop", "narrow", "small"], "text_over_pictures_skipped": 55, "contrast": 18, "icon": 5, "tap": 0, "name": 0, "role": 0, "size": 362, "scroll": 0, "bar": 0, "load": 1, "failed": 386}

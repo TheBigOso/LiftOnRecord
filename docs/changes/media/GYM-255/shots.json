@@ -1,0 +1,102 @@
+{
+  "shots": [
+    {
+      "name": "home",
+      "path": "/?noAds=1",
+      "steps": [
+        {
+          "waitFor": "week-strip"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "exercise-page",
+      "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1",
+      "steps": [
+        {
+          "waitFor": "sets-card"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "stats",
+      "path": "/stats?plan=pro&finished=some",
+      "steps": [
+        {
+          "waitFor": "stats-chart"
+        },
+        {
+          "scroll": "stats-chart"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "path": "/profile",
+      "steps": [
+        {
+          "waitFor": "card-security"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "path": "/sign-in?signedOut=1",
+      "steps": [
+        {
+          "waitFor": "email-link"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "pick-exercises",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "name": "history",
+      "path": "/history",
+      "steps": [
+        {
+          "waitFor": "history-calendar"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-a11y.py units 10",
+    "python3 scripts/check-a11y.py phone tablet desktop narrow small --out ../docs/changes/media/GYM-255/a11y-after.txt",
+    "python3 scripts/check-shell.py phone 1",
+    "python3 scripts/check-home.py phone 1",
+    "python3 scripts/check-stats.py phone 1",
+    "python3 scripts/check-profile.py phone 1",
+    "python3 scripts/check-sign-in.py phone 1",
+    "python3 scripts/check-pick.py phone 1",
+    "python3 scripts/check-coach.py phone 1",
+    "python3 scripts/check-leaderboard.py phone 1",
+    "python3 scripts/check-social.py phone 1",
+    "python3 scripts/check-workout-settings.py phone 1"
+  ]
+}

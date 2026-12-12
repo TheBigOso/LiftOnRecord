@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 export function Dropdown({
   label,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   },
   buttonOpen: { borderColor: colors.accent },
   value: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
-  caret: { fontSize: 11, color: colors.textMuted },
+  caret: { fontSize: textSize.label, color: colors.textMuted },
   panel: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceRaised, overflow: 'hidden' },
   option: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: spacing.md },
   optionOn: { backgroundColor: colors.accentSoft },

@@ -8,7 +8,7 @@ import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewS
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useOpenGoPro } from '@/shell/navigate';
 
 function spaceKey(action: () => void) {
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
   choiceText: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.textMuted },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: colors.text,
     backgroundColor: colors.surfaceRaised,
     borderRadius: radius.md,

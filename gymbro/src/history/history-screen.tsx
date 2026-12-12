@@ -361,5 +361,5 @@ const styles = StyleSheet.create({
   monthName: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
   monthCount: { fontFamily: fonts.displayBold, fontSize: 20, color: colors.text },
   onAccent: { color: colors.text, fontFamily: fonts.bodyBold },
-  future: { color: '#5E5E5E' },
+  future: { color: colors.textFaint },
 });

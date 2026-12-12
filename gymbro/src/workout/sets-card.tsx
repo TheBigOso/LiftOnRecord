@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, minWidth: 0, gap: 2 },
   rowTitleLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   badge: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 6, paddingVertical: 1 },
-  badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  badgeText: type.tag,
   suggested: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: spacing.md, rowGap: 2 },
   suggestedLabel: { ...type.small, color: colors.textMuted },
   suggestedValue: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },

@@ -7,7 +7,7 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import { Toggle } from './controls';
 import {
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   savedLabel: { fontFamily: fonts.displayBold, fontSize: 21, letterSpacing: 0.4, color: colors.textMuted },
-  savedMessage: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accent },
+  savedMessage: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.accent },
   note: {
     minHeight: 88,
     padding: spacing.md,

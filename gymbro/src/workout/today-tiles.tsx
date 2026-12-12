@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   tile: { flexGrow: 1, flexBasis: 140, minHeight: touchTarget + 24, gap: 2, padding: spacing.md, borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, backgroundColor: colors.surfaceRaised },
   tileNow: { borderColor: colors.accent },
   nowTag: { alignSelf: 'flex-start', borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 6, paddingVertical: 1 },
-  nowText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  nowText: type.tag,
   how: { borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, overflow: 'hidden' },
   howBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, minHeight: touchTarget + 16 },
   howText: { flex: 1, minWidth: 0 },

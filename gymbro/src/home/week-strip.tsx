@@ -281,7 +281,7 @@ const cellStyles = StyleSheet.create({
   todayRing: { borderColor: colors.accent },
   selectedRing: { borderColor: colors.text },
   number: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },
-  future: { color: '#5E5E5E' },
+  future: { color: colors.textFaint },
   // Lettering on orange is white and bold (look decided in CLAUDE.md and the GYM-272 mockups).
   onFill: { color: colors.text, fontFamily: fonts.bodyBold },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'transparent' },

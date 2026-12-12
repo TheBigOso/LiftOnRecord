@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { muscleGroups } from '@/home/groups';
 
 /** On the web a checkbox ticks with Space; react-native-web presses on Enter already. */
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   },
   buttonOpen: { borderColor: colors.accent },
   value: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
-  caret: { fontSize: 11, color: colors.textMuted },
+  caret: { fontSize: textSize.label, color: colors.textMuted },
   panel: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceRaised, paddingVertical: spacing.xs },
   check: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md },
   box: {
