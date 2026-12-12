@@ -14,7 +14,7 @@ Browse by muscle group to find exercise names, aliases, equipment, movement deta
 
 ### Video categories and expansion review
 
-[Download the exercise audit workbook](docs/research/exercise-master-audit.xlsx) and open **Video categories**. Filter 5,992 exercise and link pairs by training category or equipment. The tags describe the intended movement. They do not certify playback, clinical suitability or a match to the animation.
+[Download the exercise audit workbook](docs/research/exercise-master-audit.xlsx) and open **Review progress**. The **Studies** tab tracks relevance for 5,742 exercise and paper pairs. The **Catalog** tab links directly to the original papers and videos. In **Video categories**, filter 5,992 exercise and link pairs by training category or equipment. The tags describe the intended movement. They do not certify playback, clinical suitability or a match to the animation.
 
 
 [20 proposed exercises with demos and research](docs/exercise-directory/proposed.md) · [3,633 source variants to check](docs/exercise-directory/variants.csv)
