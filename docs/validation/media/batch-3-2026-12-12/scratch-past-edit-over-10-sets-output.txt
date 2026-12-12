@@ -1,0 +1,12 @@
+# SCRATCH n=10 live=10 deleted=-
+# SCRATCH n=11 live=11 deleted=-
+# SCRATCH n=15 live=15 deleted=-
+# SCRATCH n=20 live=20 deleted=-
+# SCRATCH edit live=10 deleted=11,12,13,14,15 set1 weight=500 logged_on_pro=undefined
+ok 1 - scratch: 10 sets saved once
+ok 2 - scratch: 11 sets saved once
+ok 3 - scratch: 15 sets saved once
+ok 4 - scratch: 20 sets saved once
+not ok 5 - scratch: edit of a 15-set workout keeps 15
+# pass 4
+# fail 1
