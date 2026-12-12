@@ -7411,3 +7411,31 @@ Ideas for later; explore before committing.
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
+
+---
+
+## GYM-278 Leaderboards shows Go Pro, but everyone is Pro for now
+**Layer:** 4 Social and AI
+**Skills:** `skill:expo-app`, `skill:auth`, `skill:qa`
+**Storyboard step:** Leaderboard tab
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go): on the Leaderboard tab the app shows "Go Pro". "We made everybody a pro, so we got to switch this account to a pro." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Ryan decided on 2026-12-11 that everyone gets Pro for now (docs/decisions.md, GYM-94 #662). The Free plan is kept, not deleted: its code, limits and paywall stay for later (#936).
+- The signed-in account (and every account while the Pro-for-everyone switch is on) reads as Pro, so the Leaderboard shows no Go Pro prompt or locked parts.
+- Do it with one switch (for example in src/state/session.ts) that makes every account Pro, not by deleting the Free checks or the Go Pro screen, so #936 can turn Free back on.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Leaderboard opens with no Go Pro prompt for a new account, an old Free account and a Pro account.
+- With the switch off (Free back on), a Free account still sees the Go Pro prompt as before.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Leaderboard: no Go Pro prompt while everyone is Pro.
+- Plan wording (GYM-278.3): the Menu plan line, the Profile plan line and the Go Pro screen read "Pro, free for now" while everyone is Pro, with no price, renewal date or Manage subscription; an account that bought Pro keeps the paid wording.
+**Acceptance**
+- [ ] Does the Leaderboard open with no Go Pro prompt on your account?
+- [ ] Does the Menu plan line read "Pro, free for now" (Ryan, 2026-12-12)?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-278.1 has passed.
+**Skill tasks**
+- [ ] GYM-278.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-278.2 Function review: go through each function review line and record the result.
+- [x] GYM-278.3 skill:expo-app: plan wording while everyone is Pro. What Ryan said (2026-12-12, chat, about the Menu still saying "Pro, monthly" for everyone): "yes Change it to something like 'Pro, free for now'". How it is built: an account that has Pro only because of the switch (PRO_FOR_EVERYONE in gymbro/src/plan/everyone-pro.ts, read through proIsFreeForNow) reads "Pro, free for now" on the Menu plan line, the Profile plan line and the Go Pro screen, with no price, no renewal date, no Switch plan button, no store line and no Manage subscription. An account that bought Pro (its own entitlements row, a stand-in purchase, or ?plan=pro in a test build) keeps the paid wording, and with the switch off the paid wording is back for everyone, so nothing is lost for #936. How it is tested: unit test in src/auth/auth.test.ts (10 runs: no row, Free row, Pro row, switch on and off); scripts/check-shell.py, check-plan.py and check-profile.py at phone, tablet and desktop for the free for now state, the bought Pro state and Free (?plan=free); tsc, eslint, check-sync.py 3 --bundle on a fresh switch-off export, and the release check. Proof in docs/changes/GYM-278-menu-wording/.

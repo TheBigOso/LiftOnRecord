@@ -571,3 +571,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Everyone gets Pro for now. The Free plan is not deleted: its code, limits and paywall stay, and it is turned back on later (#936). (GYM-94)
 - Running the AI coach on each user's own Claude account (the hybrid coach) is a later project, kept in #926; the coach demo page is the reference.
 - AI coach spending alerts at $50, $80 and $95 go to Ryan only; users get no advance warning ("No, I don't want to warn users. That's for me." "You got to warn me though."). (#924)
+
+## 2026-12-12 (chat)
+- Menu plan wording while everyone is Pro: "yes Change it to something like 'Pro, free for now'". The Menu plan line, the Profile plan line and the Go Pro screen read "Pro, free for now", with no price, renewal date or Manage subscription, until Free comes back (#936). The paid wording ("Pro, monthly", "Pro, yearly") is kept behind the same switch. (GYM-278.3)
+- react-native-webview is approved for playing videos inside the page on phones. (GYM-56)
+- The 51 old open exercise animation issues (numbers 1 to 88) stay open for now: Ryan is having ChatGPT look at them. Do not close them.

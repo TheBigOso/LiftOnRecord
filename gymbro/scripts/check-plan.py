@@ -265,7 +265,7 @@ async def run(size, reps):
             if size != 'desktop': await click(pg, '[data-testid="menu-button"]')
             ok((await text(pg, '[data-testid="line-plan"]')) == 'Pro, free for now', f'{size} free for now plan line {await text(pg, "[data-testid=line-plan]")!r}')
             await click(pg, '[data-testid="line-plan"]'); ok(await on(pg, '/go-pro'), f'{size} free for now line went to {await path(pg)}')
-            ok((await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan after the Menu')
+            ok(await vis(pg, S(G, 'pro-view-plan'), 2000) and (await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan after the Menu: {await text(pg, S(G, "pro-view-plan"))!r}')
 
             # ---------- Screen 2a, Go Pro (Pro that was bought: the paid wording, kept for when Free comes back) ----------
             await go(pg, '/go-pro', '?plan=pro')
