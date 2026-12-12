@@ -82,6 +82,11 @@ export type Session = {
   trail: string[];
   /** Workout settings: show Push, Pull, Legs tags on workouts (GYM-933). Off by default; kept on sign out. */
   showPplTags: boolean;
+  /**
+   * Workout settings: keep the screen awake while a workout is in progress (Ryan, 2026-12-12, with GYM-916). On by
+   * default; off lets the phone sleep as normal. Kept on sign out.
+   */
+  keepScreenAwake: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
 };
@@ -140,6 +145,7 @@ function startingSession(): Session {
     giveMeAsk: false,
     trail: [],
     showPplTags: false,
+    keepScreenAwake: true,
     plannedDays: {},
   };
   if (fromServer) {
@@ -193,6 +199,8 @@ function startingSession(): Session {
     if (query.get('unfinished') === '1') session.unfinishedEarlier = true;
     // ?ppl=1 turns the Push, Pull, Legs tags on (proof pictures, GYM-933).
     if (query.get('ppl') === '1') session.showPplTags = true;
+    // ?keepAwake=0 starts with Keep the screen awake turned off (checks and proof pictures).
+    if (query.get('keepAwake') === '0') session.keepScreenAwake = false;
     if (query.get('noAds') === '1' && !fromServer) session.noAdsToday = true;
     // Test builds also take 0, the last day ("Pro ends today").
     const proEndsText = query.get('proEnds');

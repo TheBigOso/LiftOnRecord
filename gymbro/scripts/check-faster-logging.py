@@ -8,6 +8,9 @@ each set opens at last time's weight and reps for that same set, with a "Last ti
 - Plus and minus on the row change only that set's weight or reps; the editor stays closed.
 - Without per-set history the sets start as before (every set at last time's heaviest set).
 - Ticks and row buttons are at least 44 px, sit inside their row, and nothing scrolls sideways.
+- Keep the screen awake during a workout (Ryan, 2026-12-12): the app asks for it only while a workout is in progress
+  (checking the first set starts one), the switch in Workout settings is on at first and turns it off and on right
+  away, and with it off the phone sleeps as normal. Read through the test build's window.__keepAwake().
 
 Build a TEST build and serve it first (the App proof workflow does this and sets GYM_BASE):
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web && node node_modules/expo/bin/cli serve --port 8104
@@ -60,6 +63,21 @@ async def click(pg, tid):
     if not e: raise RuntimeError(f'no {tid}')
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250)
 
+async def awake(pg):
+    """Whether the app is asking for the screen to stay awake (test builds expose it)."""
+    return await pg.evaluate('() => (typeof window.__keepAwake === "function" ? window.__keepAwake() : null)')
+
+SWITCH = '[data-testid="screen-11"] [data-testid="keep-awake-switch"]'
+
+async def switch(pg):
+    return await pg.evaluate("""(sel) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().height > 0); if (!e) return null;
+      const r = e.getBoundingClientRect(); return {checked: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), h: r.height, r: r.right, vw: window.innerWidth}; }""", SWITCH)
+
+async def tap_switch(pg):
+    for e in await pg.query_selector_all(SWITCH):
+        if await e.is_visible():
+            await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return
+
 def layout(tag, rows):
     for i, r in enumerate(rows, 1):
         if r['checked']: continue
@@ -87,8 +105,12 @@ async def one(pg, size, run):
     layout(tag, rows)
     ok(await pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{tag}: page scrolls sideways')
 
+    # Keep the screen awake: not asked for before the workout starts; checking the first set starts it.
+    ok(await awake(pg) is False, f'{tag}: the screen is kept awake before a workout started')
+
     # One tap on set 1's tick logs it at the numbers shown.
     await click(pg, 'set-tick-1')
+    ok(await awake(pg) is True, f'{tag}: the screen is not kept awake after the first set was checked')
     s = await pg.evaluate(READ); rows = s['rows']
     ok(rows[0]['checked'] and rows[0]['tick'] is None, f'{tag}: set 1 not checked after one tap')
     ok(rows[0]['numbers'] == WANT[0], f'{tag}: set 1 logged at {rows[0]["numbers"]}, wanted {WANT[0]}')
@@ -125,6 +147,28 @@ async def one(pg, size, run):
     ok(len(nums) == 4 and len(set(nums)) == 1, f'{tag}: summary history sets {nums}')
     ok(all(r['last'] == f'Last time: {nums[0]}' for r in s['rows']), f'{tag}: summary history last time lines {[r["last"] for r in s["rows"]]}')
     layout(tag + ' summary history', s['rows'])
+
+    # Keep the screen awake during a workout: the switch in Workout settings, on at first, changes right away.
+    await pg.goto(BASE + '/workout-settings', wait_until='networkidle'); await pg.wait_for_timeout(600)
+    sw = await switch(pg)
+    ok(sw is not None and sw['checked'] == 'true', f'{tag}: keep awake switch is not on at first: {sw}')
+    ok(sw is not None and sw['h'] >= 43.5 and sw['r'] <= sw['vw'] + 0.5, f'{tag}: keep awake switch is under 44 px or off the screen: {sw}')
+    ok(sw is not None and 'awake' in (sw['label'] or '').lower(), f'{tag}: keep awake switch has no name: {sw}')
+    ok(await awake(pg) is False, f'{tag}: the screen is kept awake with no workout in progress')
+    await pg.goto(BASE + '/workout-settings?workout=1', wait_until='networkidle'); await pg.wait_for_timeout(600)
+    ok(await awake(pg) is True, f'{tag}: the screen is not kept awake during a workout')
+    await tap_switch(pg)
+    sw = await switch(pg)
+    ok(sw is not None and sw['checked'] == 'false' and await awake(pg) is False, f'{tag}: switch off did not let the screen sleep: {sw}')
+    await tap_switch(pg)
+    sw = await switch(pg)
+    ok(sw is not None and sw['checked'] == 'true' and await awake(pg) is True, f'{tag}: switch back on did not keep the screen awake: {sw}')
+    ok(await pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{tag}: Workout settings scrolls sideways')
+    # Off stays off on the Exercise page of a workout in progress.
+    await pg.goto(BASE + '/workout?exercises=barbell-bench-press&noAds=1&workout=1&keepAwake=0', wait_until='networkidle'); await pg.wait_for_timeout(600)
+    ok(await awake(pg) is False, f'{tag}: the screen is kept awake with the setting off')
+    await pg.goto(BASE + '/workout?exercises=barbell-bench-press&noAds=1&workout=1', wait_until='networkidle'); await pg.wait_for_timeout(600)
+    ok(await awake(pg) is True, f'{tag}: the screen is not kept awake on the Exercise page during a workout')
 
 async def main():
     times = int(sys.argv[1]) if len(sys.argv) > 1 else 10

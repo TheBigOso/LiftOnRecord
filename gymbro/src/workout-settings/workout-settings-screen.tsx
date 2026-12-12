@@ -194,6 +194,22 @@ export function WorkoutSettingsScreen() {
             </View>
           </View>
 
+          {/* Keep the screen awake during a workout (Ryan, 2026-12-12, with GYM-916). On by default; changes right away. */}
+          <View style={styles.section} testID="keep-awake-section">
+            <Text accessibilityRole="header" style={type.heading}>
+              Screen
+            </Text>
+            <View style={styles.card}>
+              <SwitchRow
+                label="Keep the screen awake during a workout"
+                hint="Your phone will not dim or lock while a workout is in progress. Off: it sleeps as normal. Changes right away."
+                on={session.keepScreenAwake}
+                onChange={(next) => setSession({ keepScreenAwake: next })}
+                testID="keep-awake-switch"
+              />
+            </View>
+          </View>
+
           {/* My gym (GYM-910): optional kit list that hides exercises the person can't do. Changes right away. */}
           <MyGymSection />
 
