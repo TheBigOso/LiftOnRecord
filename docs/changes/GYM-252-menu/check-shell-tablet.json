@@ -1,0 +1,13 @@
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 396,
+ "fails": [
+  "tablet address /ad landed on /",
+  "tablet screen 2 not shown at /ad: ['3']",
+  "tablet screen 2 shows the frame",
+  "tablet menu order ['Pro, monthly', 'Exercises', 'Profile', 'Workout settings', 'Saved workouts', 'AI coach', 'Friends', 'Stats', 'Settings', 'Privacy', 'Developer panel', 'Sign out']",
+  "tablet after sign in (Free) shows ['3']",
+  "tablet no continue"
+ ]
+}

@@ -49,6 +49,16 @@ Phone 390x844, tablet 820x1180, computer 1440x900, on Social with the menu open.
 - `check-menu.py` on this branch: 195 checks, 0 failed, all three sizes in one run. The three menus
   came back identical: the same 12 lines, the same words, the same order and the same 12 places.
   Pictures: after-{phone,tablet,desktop}.png.
+- `check-shell.py` on this branch, 1 rep each: phone 402 checks, tablet 396, desktop 323, with the
+  same 6 failures at every size. None of them is from this change: they are the everyone-gets-Pro
+  drift already on main (GYM-94, GYM-278). Four are the Free plan ad screen, which no longer shows
+  because every account reads as Pro ("/ad landed on /", "screen 2 not shown", "screen 2 shows the
+  frame", "no continue", "after sign in (Free) shows 3"), and the sixth is the menu order check,
+  whose only mismatch is the first line reading "Pro, monthly" where the check still expects
+  "Go Pro". The phone and the tablet fail that order check in exactly the same way, and their menus
+  were already complete before this change, which is what shows the failure is the plan wording and
+  not the menu. Branch gym-278-menu-pro-wording is the one fixing that wording; nothing here touches
+  the plan line, so the two do not collide.
 - Checked on Chrome (web export) at the three sizes. Not tried on a real iPhone, iPad or Android
   phone yet; that is GYM-252.3.
 
@@ -89,8 +99,7 @@ Two questions for Ryan. Neither is decided here, and nothing was built on a gues
    at every size, so they are there. Ryan may instead want them dropped from all three menus.
 
 Other things left:
-- `check-shell.py` at the three sizes: OWED. It is updated for the AI coach side menu line but the run
-  did not get the shared browser lock in time. Run it before merging:
+- `check-shell.py` ran at all three sizes (1 rep each), not the 10 reps GYM-100 asks for. That is owed:
   `GYM_BASE=<served build> python3 scripts/check-shell.py <phone|tablet|desktop> 10`.
 - `check-profile.py`, `check-joining.py` and `check-sync.py` were not re-run. Nothing in them asserts
   the old Settings path, so they are expected to pass, but they have not been run on this branch.
