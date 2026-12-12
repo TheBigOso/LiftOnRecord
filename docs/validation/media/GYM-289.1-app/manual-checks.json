@@ -1,0 +1,272 @@
+[
+ [
+  "phone /go-pro lands Home",
+  true,
+  "/"
+ ],
+ [
+  "phone /go-pro?plan=free keeps its screen",
+  true,
+  "/go-pro"
+ ],
+ [
+  "phone /ad lands Home",
+  true,
+  "/"
+ ],
+ [
+  "phone /ad?plan=free keeps its screen",
+  true,
+  "/ad"
+ ],
+ [
+  "phone /go-pro?plan=bogus -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "phone /go-pro?plan= -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "phone /go-pro?plan=FREE -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "phone /go-pro?plan=free&plan=pro -> /go-pro (no crash)",
+  true,
+  ""
+ ],
+ [
+  "phone /go-pro?plan=pro stays (test of paid view)",
+  true,
+  "/go-pro"
+ ],
+ [
+  "phone home has no ad banner",
+  true,
+  ""
+ ],
+ [
+  "phone menu plan line",
+  true,
+  "'Everything free while we test'"
+ ],
+ [
+  "phone tapping the plan line does not break (path /)",
+  true,
+  "/"
+ ],
+ [
+  "phone ?plan=free menu shows Go Pro and not the free line",
+  true,
+  "Go Pro | Exercises | Profile | Workout settings | Saved workouts\n2 | AI coach\nNew | Friends | Stats | Settings | Privacy | Developer panel | Sign out"
+ ],
+ [
+  "phone developer switch present",
+  true,
+  "/developer"
+ ],
+ [
+  "phone developer label reads \"Test: show the Free plan\"",
+  true,
+  ""
+ ],
+ [
+  "phone developer switch off by default",
+  true,
+  "false"
+ ],
+ [
+  "phone developer switch turns on",
+  true,
+  "true"
+ ],
+ [
+  "phone no page errors",
+  true,
+  ""
+ ],
+ [
+  "tablet /go-pro lands Home",
+  true,
+  "/"
+ ],
+ [
+  "tablet /go-pro?plan=free keeps its screen",
+  true,
+  "/go-pro"
+ ],
+ [
+  "tablet /ad lands Home",
+  true,
+  "/"
+ ],
+ [
+  "tablet /ad?plan=free keeps its screen",
+  true,
+  "/ad"
+ ],
+ [
+  "tablet /go-pro?plan=bogus -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "tablet /go-pro?plan= -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "tablet /go-pro?plan=FREE -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "tablet /go-pro?plan=free&plan=pro -> /go-pro (no crash)",
+  true,
+  ""
+ ],
+ [
+  "tablet /go-pro?plan=pro stays (test of paid view)",
+  true,
+  "/go-pro"
+ ],
+ [
+  "tablet home has no ad banner",
+  true,
+  ""
+ ],
+ [
+  "tablet menu plan line",
+  true,
+  "'Everything free while we test'"
+ ],
+ [
+  "tablet tapping the plan line does not break (path /)",
+  true,
+  "/"
+ ],
+ [
+  "tablet ?plan=free menu shows Go Pro and not the free line",
+  true,
+  "Go Pro | Exercises | Profile | Workout settings | Saved workouts\n2 | AI coach\nNew | Friends | Stats | Settings | Privacy | Developer panel | Sign out"
+ ],
+ [
+  "tablet developer switch present",
+  true,
+  "/developer"
+ ],
+ [
+  "tablet developer label reads \"Test: show the Free plan\"",
+  true,
+  ""
+ ],
+ [
+  "tablet developer switch off by default",
+  true,
+  "false"
+ ],
+ [
+  "tablet developer switch turns on",
+  true,
+  "true"
+ ],
+ [
+  "tablet no page errors",
+  true,
+  ""
+ ],
+ [
+  "desktop /go-pro lands Home",
+  true,
+  "/"
+ ],
+ [
+  "desktop /go-pro?plan=free keeps its screen",
+  true,
+  "/go-pro"
+ ],
+ [
+  "desktop /ad lands Home",
+  true,
+  "/"
+ ],
+ [
+  "desktop /ad?plan=free keeps its screen",
+  true,
+  "/ad"
+ ],
+ [
+  "desktop /go-pro?plan=bogus -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "desktop /go-pro?plan= -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "desktop /go-pro?plan=FREE -> / (no crash)",
+  true,
+  ""
+ ],
+ [
+  "desktop /go-pro?plan=free&plan=pro -> /go-pro (no crash)",
+  true,
+  ""
+ ],
+ [
+  "desktop /go-pro?plan=pro stays (test of paid view)",
+  true,
+  "/go-pro"
+ ],
+ [
+  "desktop home has no ad banner",
+  true,
+  ""
+ ],
+ [
+  "desktop menu plan line",
+  true,
+  "'Everything free while we test'"
+ ],
+ [
+  "desktop tapping the plan line does not break (path /)",
+  true,
+  "/"
+ ],
+ [
+  "desktop ?plan=free menu shows Go Pro and not the free line",
+  true,
+  "Go Pro | Exercises | Profile | Workout settings | Saved workouts\n2 | Friends | Stats | Settings | Privacy | Developer panel | Sign out"
+ ],
+ [
+  "desktop developer switch present",
+  true,
+  "/developer"
+ ],
+ [
+  "desktop developer label reads \"Test: show the Free plan\"",
+  true,
+  ""
+ ],
+ [
+  "desktop developer switch off by default",
+  true,
+  "false"
+ ],
+ [
+  "desktop developer switch turns on",
+  true,
+  "true"
+ ],
+ [
+  "desktop no page errors",
+  true,
+  ""
+ ]
+]
