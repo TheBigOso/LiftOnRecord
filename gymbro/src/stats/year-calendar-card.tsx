@@ -11,13 +11,14 @@ import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { daysFrom, oldestDay } from '@/home/calendar';
 import { cardStyle, DayDetail, ForwardIcon, useWorkoutDays } from '@/home/day-workouts';
 
 import { cellSize, daySpoken, heatLevel, monthColumns, newestInYear, rowLabels, yearBounds, yearSummary, yearTotals, yearWeeks } from './year-calendar';
 
-const LABEL_WIDTH = 24;
+// Wide enough for "Wed" at the 12 px label floor (GYM-255).
+const LABEL_WIDTH = 28;
 const MONTH_ROW = 18;
 
 export function YearCalendar() {
@@ -183,8 +184,8 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.text, textAlign: 'center' },
   body: { flexDirection: 'row' },
   rowLabels: { width: LABEL_WIDTH },
-  rowLabel: { fontFamily: fonts.bodySemiBold, fontSize: 10, color: colors.textMuted },
-  month: { position: 'absolute', top: 0, fontFamily: fonts.bodySemiBold, fontSize: 11, color: colors.textMuted },
+  rowLabel: { fontFamily: fonts.bodySemiBold, fontSize: textSize.label, color: colors.textMuted },
+  month: { position: 'absolute', top: 0, fontFamily: fonts.bodySemiBold, fontSize: textSize.label, color: colors.textMuted },
   weeks: { flexDirection: 'row' },
   cell: { borderRadius: 3, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center' },
   cellOn: { backgroundColor: colors.accent },

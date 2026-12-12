@@ -8,7 +8,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, spacing, type } from '@/constants/theme';
+import { colors, fonts, spacing, textSize, type } from '@/constants/theme';
 import { todayKey } from '@/home/calendar';
 
 import { curveSummary, lastSessions } from './last-sessions';
@@ -106,10 +106,10 @@ const styles = StyleSheet.create({
   segment: { position: 'absolute', height: 2, backgroundColor: colors.accent },
   dot: { position: 'absolute', width: DOT, height: DOT, borderRadius: DOT / 2, backgroundColor: colors.accent, borderWidth: 1, borderColor: colors.background },
   dotNewest: { backgroundColor: colors.text },
-  value: { position: 'absolute', textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: 11, lineHeight: 14, color: colors.textMuted },
+  value: { position: 'absolute', textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: textSize.label, lineHeight: 14, color: colors.textMuted },
   valueNewest: { fontFamily: fonts.bodyBold, color: colors.text },
   labels: { flexDirection: 'row', paddingTop: spacing.xs },
-  label: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, paddingHorizontal: 1 },
+  label: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: fonts.body, fontSize: textSize.label, color: colors.textMuted, paddingHorizontal: 1 },
   labelNewest: { fontFamily: fonts.bodyBold, color: colors.text },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 40, paddingVertical: spacing.xs },
   rowLine: { borderTopWidth: 1, borderTopColor: colors.line },
