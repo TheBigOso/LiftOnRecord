@@ -10,7 +10,7 @@ import { test } from 'node:test';
 
 import { byDay, dayKeyAt, weekday } from '../home/calendar';
 
-import { cellSize, daySpoken, heatLevel, monthColumns, newestInYear, rowLabels, yearBounds, yearSummary, yearTotals, yearWeeks } from './year-calendar';
+import { cellSize, daySpoken, heatLevel, monthColumns, monthOpenDay, monthSpan, newestInYear, rowLabels, yearBounds, yearSummary, yearTotals, yearWeeks } from './year-calendar';
 
 test('every week starts on Monday and every day of the year is in exactly one square', () => {
   for (const year of [2024, 2025, 2026, 2027, 2028]) {
@@ -119,4 +119,32 @@ test('square size: wide screens fit the year, phones scroll', () => {
   assert.equal(phone.scroll, true);
   assert.ok(phone.cell >= 16);
   assert.ok(cellSize(5000, 53, 22).cell <= 19);
+});
+
+test('Ryan 2026-12-12 (#999): a month name opens the month view; it needs no small square tapped', () => {
+  const days = new Map<string, string[]>([
+    ['2026-03-04', ['a']],
+    ['2026-03-20', ['b']],
+    ['2026-12-09', ['c', 'd']],
+    ['2026-12-30', ['future']],
+  ]);
+  const today = '2026-12-12';
+  // The newest workout day of that month up to today; the first of the month when it has none.
+  assert.equal(monthOpenDay(days, 2026, 2, today), '2026-03-20');
+  assert.equal(monthOpenDay(days, 2026, 11, today), '2026-12-09', 'a workout still to come is not opened');
+  assert.equal(monthOpenDay(days, 2026, 0, today), '2026-01-01');
+  assert.equal(monthOpenDay(new Map(), 2026, 11, today), '2026-12-01');
+  // A month that has not started yet cannot be opened.
+  assert.equal(monthOpenDay(days, 2026, 0, '2025-12-31'), null);
+  assert.equal(monthOpenDay(days, 2027, 0, today), null);
+  assert.equal(monthOpenDay(days, 2026, 11, '2026-12-01'), '2026-12-01');
+  // Each month name is as wide as its weeks, 4 or more, so a 44 px tall name is a fair target at the narrowest fit.
+  for (const year of [2024, 2025, 2026, 2027]) {
+    const weeks = yearWeeks(year).length;
+    const spans = Array.from({ length: 12 }, (_, month) => monthSpan(year, month, weeks));
+    assert.ok(spans.every((span) => span >= 4 && span <= 6), `${year}: ${spans.join(',')}`);
+    assert.equal(spans.reduce((a, b) => a + b, 0), weeks - monthColumns(year)[0].column, `${year} the names cover every week`);
+    // The narrowest year view (a computer fits 13 px a week; a phone uses 19) still gives a name at least 44 px wide.
+    assert.ok(Math.min(...spans) * 13 >= 44);
+  }
 });

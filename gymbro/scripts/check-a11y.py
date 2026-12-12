@@ -22,6 +22,11 @@
      - size:     a sentence under 15 px or a short label under 12 px
      - scroll:   the screen scrolls sideways
      - bar:      a bottom bar label that is cut off (phone sizes)
+   The day squares of the year calendar on Stats (testid year-day-...) are treated as non-tap display, not as
+   controls, so they are never listed under "tap". Ryan's decision (2026-12-12, #999): "Keep small squares, make
+   tapping a day optional." The year view is for looking; tapping a month name opens the month view, where days are
+   full size and tappable (those month names are 44 px tall and are checked like every other control). To keep that
+   honest, a square that is made tappable again (role, tabindex or a link) is listed as a failure, small or not.
    Text over a picture is counted as skipped, not failed (the colour behind it is a photo), and anything
    drawn under another screen (Home under a stack screen) is left out.
    Prints a summary and every failure; exits 1 on any failure. GYM_BASE sets the server (default
@@ -123,7 +128,7 @@ def units(times):
 
 AUDIT = r"""
 (labelFloor) => {
-  const res = { text: [], icons: [], taps: [], scroll: null, bar: [], skipped: 0 };
+  const res = { text: [], icons: [], taps: [], scroll: null, bar: [], skipped: 0, yearSquares: 0 };
   const W = window.innerWidth;
   const rgba = (s) => {
     const m = /rgba?\(([^)]+)\)/.exec(s || '');
@@ -240,6 +245,11 @@ AUDIT = r"""
     const tab = el.getAttribute('tabindex');
     const native = NATIVE.includes(el.tagName) && !(el.tagName === 'INPUT' && el.type === 'hidden') && !(el.tagName === 'A' && !el.hasAttribute('href'));
     const interactive = native || ROLES.includes(role) || (tab !== null && +tab >= 0);
+    // Year calendar squares: display only (Ryan, 2026-12-12). Counted, never listed as a small tap target; but if one
+    // is made interactive again it is reported as a tap target so it cannot hide there.
+    if ((el.getAttribute('data-testid') || '').startsWith('year-day-') && !(el.getAttribute('data-testid') || '').endsWith('-two')) {
+      if (!interactive) { if (visible(el)) res.yearSquares++; continue; }
+    }
     if (!interactive || !visible(el) || covered(el)) continue;
     if (role === 'presentation' || role === 'none') continue;
     const s = css(el);
@@ -303,6 +313,7 @@ async def audit(sizes, out_file):
     decided = {}  # (screen, who) -> {detail, sizes}: white on #FF7A1A, Ryan's decided exception
     checks = 0
     skipped = 0
+    year_squares = 0
     seen = {'text': 0, 'icons': 0, 'controls': 0}
     seen_screens = []
 
@@ -334,6 +345,7 @@ async def audit(sizes, out_file):
                     seen_screens.append(screen)
                 r = await page.evaluate(AUDIT, LABEL_FLOOR)
                 skipped += r['skipped']
+                year_squares += r['yearSquares']
                 seen['text'] += len(r['text']); seen['icons'] += len(r['icons']); seen['controls'] += len(r['taps'])
                 for t in r['text']:
                     checks += 2
@@ -394,7 +406,7 @@ async def audit(sizes, out_file):
         for (screen, who_), v in sorted(decided.items()):
             lines.append(f"DECIDED white-on-orange | {screen} | {who_} | {v['detail']}, bold | {','.join(v['sizes'])}")
     summary = {'checks': checks, 'screens': len(seen_screens), 'sizes': sizes, 'texts_seen': seen['text'],
-               'icons_seen': seen['icons'], 'controls_seen': seen['controls'], 'text_over_pictures_skipped': skipped,
+               'icons_seen': seen['icons'], 'controls_seen': seen['controls'], 'text_over_pictures_skipped': skipped, 'year_squares_display_only': year_squares,
                **counts, 'decided_white_on_orange': len(decided), 'failed': sum(counts.values())}
     report = '\n'.join(lines + [json.dumps(summary)])
     if out_file:

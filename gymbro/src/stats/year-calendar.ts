@@ -90,8 +90,34 @@ export function newestInYear<T>(days: Map<string, T[]>, year: number, today: str
 }
 
 /**
+ * The day a tap on a month opens in the month view (Workout history): the newest day with a workout in that month up
+ * to today, else the first of the month (or today, in this month). Null for a month that has not started yet.
+ * Ryan, 2026-12-12 (#999): the year view is for looking, so the month is what is tapped, not a small square.
+ */
+export function monthOpenDay<T>(days: Map<string, T[]>, year: number, month: number, today: string): string | null {
+  const prefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+  const first = `${prefix}-01`;
+  if (daysFrom(first, today) < 0) return null;
+  let newest: string | null = null;
+  for (const key of days.keys()) {
+    if (key.slice(0, 7) !== prefix || daysFrom(key, today) < 0) continue;
+    if (!newest || key > newest) newest = key;
+  }
+  return newest ?? first;
+}
+
+/** How many weeks (columns) a month's name spans over the calendar: from its first week to the next month's first week. */
+export function monthSpan(year: number, month: number, weeks: number): number {
+  const columns = monthColumns(year);
+  const next = month + 1 < 12 ? columns[month + 1].column : weeks;
+  return Math.max(1, next - columns[month].column);
+}
+
+/**
  * The size of one square and the space between squares, from the width there is. Wide screens fit the whole year;
- * narrow ones keep squares big enough to tap and scroll sideways, opening on the newest weeks.
+ * narrow ones keep the squares at 16 px and scroll sideways, opening on the newest weeks. The squares are small on
+ * purpose and only for looking (Ryan, 2026-12-12: "Keep small squares, make tapping a day optional"); the month
+ * names over them are what is tapped.
  */
 export function cellSize(width: number, weeks: number, labelWidth: number): { cell: number; gap: number; scroll: boolean } {
   const gap = 3;
