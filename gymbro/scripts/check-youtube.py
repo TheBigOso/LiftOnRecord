@@ -1,5 +1,5 @@
-"""Runs the YouTube videos unit test (GYM-56): compiles src/workout/youtube.ts and youtube.test.ts to plain
-JavaScript in a temporary folder and runs the test with `node --test`, `times` times (default 10, per GYM-100).
+"""Runs the YouTube unit tests (GYM-56): compiles src/workout/youtube.test.ts and youtube-embed.test.ts to plain
+JavaScript in a temporary folder and runs the tests with `node --test`, `times` times (default 10, per GYM-100).
 
 Usage (from gymbro/):  python3 scripts/check-youtube.py [times]
 Prints JSON with the number of checks, unit tests passed and failures.
@@ -8,6 +8,8 @@ import json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
+# youtube.test: the videos per exercise (GYM-56.1). youtube-embed.test: the in-page player's rules (GYM-56.6).
+TESTS = ['youtube.test', 'youtube-embed.test']
 
 
 def main():
@@ -20,7 +22,7 @@ def main():
                 'target': 'es2022', 'module': 'nodenext', 'moduleResolution': 'nodenext', 'rootDir': SRC, 'outDir': out,
                 'noCheck': True, 'isolatedModules': True, 'skipLibCheck': True, 'esModuleInterop': True,
             },
-            'files': [os.path.join(SRC, 'workout', 'youtube.test.ts')],
+            'files': [os.path.join(SRC, 'workout', name + '.ts') for name in TESTS],
         }
         path = os.path.join(out, 'tsconfig.json')
         with open(path, 'w') as f:
@@ -30,9 +32,9 @@ def main():
         if r.returncode != 0:
             fails.append('compile failed: ' + r.stdout[-2000:] + r.stderr[-2000:])
         else:
-            test_file = os.path.join(out, 'workout', 'youtube.test.js')
+            test_files = [os.path.join(out, 'workout', name + '.js') for name in TESTS]
             for i in range(times):
-                r = subprocess.run(['node', '--test', '--test-reporter=tap', test_file], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
+                r = subprocess.run(['node', '--test', '--test-reporter=tap', *test_files], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
                 passed = int((re.search(r'^# pass (\d+)', r.stdout, re.M) or [0, 0])[1])
                 failed = int((re.search(r'^# fail (\d+)', r.stdout, re.M) or [0, 0])[1])
                 passed_total += passed
