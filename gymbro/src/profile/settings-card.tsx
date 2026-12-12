@@ -14,6 +14,7 @@ import { colors, radius, spacing, type } from '@/constants/theme';
 import { proEndsLine } from '@/home/pro-ends-card';
 import { saveLeaderboardPrefs } from '@/leaderboard/store';
 import { daysLeft, restoreSaved, savedTitle, useSaved } from '@/pick/saved/saved-store';
+import { proIsFreeForNow } from '@/plan/everyone-pro';
 import { useOpenMenuLine } from '@/shell/navigate';
 import { menuLines } from '@/shell/routes';
 import { useSession } from '@/state/session';
@@ -40,7 +41,8 @@ export function SettingsCard() {
   const session = useSession();
   const profile = useProfile();
   const saved = useSaved();
-  const pro = session.plan === 'pro';
+  // Manage subscription is only for a Pro that was bought: a free for now Pro has no store subscription (GYM-278.3).
+  const pro = session.plan === 'pro' && !proIsFreeForNow(session);
   const [billingNote, setBillingNote] = useState(false);
   const [showRemoved, setShowRemoved] = useState(false);
   const [message, setMessage] = useState('');

@@ -81,7 +81,10 @@ async def on(pg, p, wait=3000):
     return await path(pg) == p
 
 
-async def go(pg, p, q=''):
+async def go(pg, p, q='', free=True):
+    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
+    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(800)
 
 

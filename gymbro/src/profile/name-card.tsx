@@ -10,6 +10,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { TextField } from '@/components/text-field';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { PRO_FREE_FOR_NOW, proIsFreeForNow } from '@/plan/everyone-pro';
 import { setSession, useSession } from '@/state/session';
 
 import { freeNumber, liveProfile, pairTaken, setProfile, splitProfileName, useProfile } from './store';
@@ -127,7 +128,9 @@ export function NameCard({ onShowQr }: { onShowQr: () => void }) {
           <Text style={styles.fullName} numberOfLines={2} testID="profile-full-name">
             {preview}
           </Text>
-          <Text style={type.small}>{pro ? 'Pro' : 'Free'} plan</Text>
+          <Text style={type.small} testID="profile-plan">
+            {proIsFreeForNow(session) ? PRO_FREE_FOR_NOW : `${pro ? 'Pro' : 'Free'} plan`}
+          </Text>
         </View>
       </View>
       <View style={shared.row}>

@@ -6,7 +6,7 @@
  * functions refusing with their hints, and TOTP factors. Nothing here talks to a real server.
  */
 
-import { planFor, PRO_FOR_EVERYONE } from '../plan/everyone-pro';
+import { planFor, PRO_FOR_EVERYONE, PRO_FREE_FOR_NOW, proIsFreeForNow } from '../plan/everyone-pro';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -284,7 +284,7 @@ test('sign in ok: ready with the facts from the server', async () => {
   const snap = auth.getSnapshot();
   assert.equal(snap.stage, 'ready');
   assert.deepEqual(snap.auth, { status: 'signed-in', userId: id, email: 'pat@example.com', aal: 'aal1' });
-  assert.deepEqual(snap.facts, { profileName: 'Pat#1234', plan: 'pro', proPeriod: 'yearly', isDeveloper: false, noAdsToday: false, proEndsInDays: null });
+  assert.deepEqual(snap.facts, { profileName: 'Pat#1234', plan: 'pro', proPeriod: 'yearly', paidPro: true, isDeveloper: false, noAdsToday: false, proEndsInDays: null });
 });
 
 test('wrong password and unknown email get the same plain message', async () => {
@@ -564,7 +564,7 @@ test('helpers: stage, Pro ends days, facts', () => {
   assert.equal(proEndsInDays({ plan: 'pro', will_renew: false, ends_at: '2027-02-01T00:00:00Z' }, now), null);
   const facts = factsFrom({ profile_name: 'Ry', tag_number: 7777 }, null, 'owner', { show_banners: true, is_pro: false }, 'aal1', now);
   // No entitlements row: Free, which reads as Pro while everyone gets Pro (GYM-94, GYM-278).
-  assert.deepEqual(facts, { profileName: 'Ry#7777', plan: planFor('free'), proPeriod: 'monthly', isDeveloper: false, noAdsToday: false, proEndsInDays: null });
+  assert.deepEqual(facts, { profileName: 'Ry#7777', plan: planFor('free'), proPeriod: 'monthly', paidPro: false, isDeveloper: false, noAdsToday: false, proEndsInDays: null });
 });
 
 test('a second sign-in link inside the 20 second wait: the server refusal reads plainly, with the seconds (GYM-107)', async () => {
@@ -604,5 +604,29 @@ test('everyone gets Pro for now: a Free account reads as Pro, and the switch kee
     assert.equal(free.plan, PRO_FOR_EVERYONE ? 'pro' : 'free');
     assert.equal(pro.plan, 'pro');
     assert.equal(planFor('pro'), 'pro');
+  }
+});
+
+test('Pro that nobody paid for reads "Pro, free for now"; a bought Pro and the switch off keep the paid wording (GYM-278.3)', () => {
+  const now = Date.parse('2026-12-12T12:00:00Z');
+  assert.equal(PRO_FREE_FOR_NOW, 'Pro, free for now');
+  for (let run = 0; run < 10; run++) {
+    const none = factsFrom({ profile_name: 'Ry', tag_number: 7777 }, null, null, null, 'aal1', now);
+    const free = factsFrom({ profile_name: 'Ry', tag_number: 7777 }, { plan: 'free', billing_period: null, will_renew: false, ends_at: null }, null, null, 'aal1', now);
+    const paid = factsFrom({ profile_name: 'Ry', tag_number: 7777 }, { plan: 'pro', billing_period: 'yearly', will_renew: true, ends_at: null }, null, null, 'aal1', now);
+    // No row, or a Free row: Pro only because of the switch, so it is free for now.
+    assert.equal(none.paidPro, false);
+    assert.equal(free.paidPro, false);
+    assert.equal(proIsFreeForNow(none), PRO_FOR_EVERYONE);
+    assert.equal(proIsFreeForNow(free), PRO_FOR_EVERYONE);
+    // A Pro row: the account bought it, so its plan, renewal date and Manage subscription stay.
+    assert.equal(paid.paidPro, true);
+    assert.equal(proIsFreeForNow(paid), false);
+    // The switch decides: on, an unpaid Pro is free for now; off (Free is back, #936), nothing is.
+    assert.equal(proIsFreeForNow({ plan: 'pro', paidPro: false }, true), true);
+    assert.equal(proIsFreeForNow({ plan: 'pro', paidPro: true }, true), false);
+    assert.equal(proIsFreeForNow({ plan: 'free', paidPro: false }, true), false);
+    assert.equal(proIsFreeForNow({ plan: 'pro', paidPro: false }, false), false);
+    assert.equal(proIsFreeForNow({ plan: 'pro', paidPro: true }, false), false);
   }
 });

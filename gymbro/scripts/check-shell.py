@@ -43,7 +43,10 @@ async def shows(pg,target,wait=3000):
         if waited>=wait: return False
         await pg.wait_for_timeout(150); waited+=150
 async def path(pg): return await pg.evaluate("location.pathname")
-async def goto(pg,p,q=''):
+async def goto(pg,p,q='',free=True):
+    # Everyone is Pro for now (GYM-278). These checks were written for Free, so a page opens as Free (?plan=free)
+    # unless the address names a plan or free=False asks for what people see today ("Pro, free for now", GYM-278.3).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
 async def run(size,reps):
     w,h=SIZES[size]
@@ -113,6 +116,15 @@ async def run(size,reps):
             if size!='desktop': await click(pg,'menu-button')
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Pro, monthly' in txt and 'Go Pro' not in txt, f'{size} Pro plan line {txt[:2]}'); ok('Developer panel' not in txt, f'{size} developer line shown to a non developer')
+            # what everyone sees today: Pro that nobody paid for reads "Pro, free for now" (Ryan, 2026-12-12, GYM-278.3)
+            await goto(pg,'/','',free=False)
+            if size!='desktop': await click(pg,'menu-button')
+            txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
+            ok('Pro, free for now' in txt and 'Go Pro' not in txt, f'{size} free for now plan line {txt[:2]}')
+            ok(not any(w in t for t in txt for w in ('monthly','yearly','Renews','$')), f'{size} free for now menu names a paid plan {txt[:2]}')
+            cut=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="line-plan"]')].filter(e=>e.getBoundingClientRect().width>0).some(e=>[...e.querySelectorAll('[dir]')].some(t=>t.scrollWidth>t.clientWidth+1)||e.getBoundingClientRect().right>innerWidth+1)""")
+            ok(not cut, f'{size} free for now plan line is cut off')
+            ok(await click(pg,'line-plan') and await shows(pg,'2a'), f'{size} free for now plan line shows {await cur(pg)}')
             # yearly plan line, and swipe to close the Menu (Ryan, 2026-12-07)
             await goto(pg,'/','?plan=pro&proPlan=yearly')
             if size!='desktop': await click(pg,'menu-button')

@@ -28,6 +28,11 @@ export type Session = {
   plan: 'free' | 'pro';
   /** Which Pro plan: the Menu's plan line names it. Go Pro (GYM-75) sets it when buying. A test sets ?proPlan=yearly. */
   proPeriod: 'monthly' | 'yearly';
+  /**
+   * The account itself bought Pro (its own entitlements row, a stand-in purchase, or ?plan=pro in a test).
+   * False while it has Pro only because everyone gets Pro for now: plan labels then read "Pro, free for now" (GYM-278.3).
+   */
+  paidPro: boolean;
   isDeveloper: boolean;
   workoutInProgress: boolean;
   profileName: string;
@@ -102,6 +107,7 @@ const SIGNED_OUT_FACTS = {
   signedIn: false,
   plan: 'free',
   proPeriod: 'monthly',
+  paidPro: false,
   proEndsInDays: null,
   isDeveloper: false,
   profileName: '',
@@ -114,6 +120,7 @@ function startingSession(): Session {
     // Everyone gets Pro for now (GYM-94, GYM-278); the Free plan stays in the code for #936.
     plan: planFor('free'),
     proPeriod: 'monthly',
+    paidPro: false,
     // Developer status comes from the server (GYM-77.1). Until then only test builds have it.
     isDeveloper: testBuild,
     workoutInProgress: false,
@@ -150,7 +157,11 @@ function startingSession(): Session {
     const query = new URLSearchParams(window.location.search);
     // With the server on, these facts belong to the server and the address cannot change them.
     if (!fromServer) {
-      if (query.get('plan') === 'pro') session.plan = 'pro';
+      // ?plan=pro is an account that bought Pro, so the paid wording stays testable while everyone is Pro (GYM-278.3).
+      if (query.get('plan') === 'pro') {
+        session.plan = 'pro';
+        session.paidPro = true;
+      }
       // Free stays testable while everyone is Pro (#936).
       if (query.get('plan') === 'free') session.plan = 'free';
       if (query.get('proPlan') === 'yearly') session.proPeriod = 'yearly';
@@ -184,6 +195,8 @@ function startingSession(): Session {
     const lowest = process.env.EXPO_PUBLIC_TEST_BUILD === '1' || __DEV__ ? 0 : 1;
     if (!fromServer && proEndsText !== null && proEndsText !== '' && Number.isInteger(proEnds) && proEnds >= lowest && proEnds <= 14) {
       session.plan = 'pro';
+      // Only a Pro that was bought and then cancelled has an end date.
+      session.paidPro = true;
       session.proEndsInDays = proEnds;
     }
     const step = query.get('step');
