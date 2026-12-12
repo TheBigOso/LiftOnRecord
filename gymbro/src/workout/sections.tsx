@@ -29,6 +29,7 @@ import { timeText, youTubeId, type Comment } from './stand-in';
 import { suggestionKinds } from './suggestion-limit';
 import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
+import { LastSessions } from './last-sessions-view';
 import { openingStop, rangeStats, sessionsFor } from './your-stats';
 import { WatchItDone } from './watch-it-done';
 
@@ -87,8 +88,9 @@ export function YourStats({
     setStopState(next);
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
-  const workouts = allWorkouts(today.finished, session.history, units);
-  const stats = rangeStats(sessionsFor(workouts, id, rows), days, units);
+  // One list of this exercise's sessions feeds the range numbers and the last 10 sessions (GYM-913).
+  const sessions = sessionsFor(allWorkouts(today.finished, session.history, units), id, rows);
+  const stats = rangeStats(sessions, days, units);
   // Compared with last time (GYM-226): the server's compare_with_last rows when they hold every set checked here,
   // else the same rows made from the copy on the device (switch off, no signal, or a set still being sent).
   const deviceCopy = deviceRows(id, rows, lastTimeOnDevice(session, today, id), units);
@@ -133,6 +135,8 @@ export function YourStats({
           spoken: `${bar.label}${bar.today && bar.label !== 'Today' ? ', today' : ''}: ${spokenSet(bar.weight, bar.reps)}`,
         }))}
       />
+      {/* The newest 10 sessions and their curve, whatever the range (GYM-913). */}
+      <LastSessions sessions={sessions} units={units} />
       <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} />
     </Section>
   );

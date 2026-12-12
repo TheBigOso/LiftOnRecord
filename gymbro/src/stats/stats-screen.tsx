@@ -48,6 +48,7 @@ import {
   weightText,
 } from './data';
 import { setStats, useBodyWeight, useLiveExercise, useLiveTotal, useStats } from './store';
+import { YearCalendar } from './year-calendar-card';
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
@@ -368,6 +369,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               </View>
             ) : null}
             {body}
+            {/* Your year (GYM-913): every day of the year, tap one to see its workouts. Not in the sheet over a workout. */}
+            {shown && !inSheet ? <YearCalendar /> : null}
             {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
             <NotTrainedCard />
             {testBuild && !inSheet ? (

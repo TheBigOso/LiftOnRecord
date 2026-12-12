@@ -1,0 +1,31 @@
+{
+  "shots": [
+    { "name": "stats-year", "path": "/stats?noAds=1", "steps": [ { "waitFor": "year-calendar" }, { "wait": 800 }, { "scroll": "year-calendar" }, { "wait": 600 } ] },
+    { "name": "stats-year-day", "path": "/stats?noAds=1", "steps": [ { "waitFor": "year-calendar" }, { "wait": 800 }, { "scroll": "day-detail" }, { "wait": 600 } ] },
+    {
+      "name": "exercise-last-sessions",
+      "path": "/workout?exercises=barbell-bench-press&noAds=1",
+      "steps": [ { "waitFor": "sets-card" }, { "click": "set-1" }, { "click": "set-done-1" }, { "wait": 600 }, { "scroll": "last-sessions" }, { "wait": 800 } ]
+    },
+    {
+      "name": "exercise-last-sessions-bodyweight",
+      "path": "/workout?exercises=push-up&noAds=1",
+      "steps": [ { "waitFor": "sets-card" }, { "click": "set-1" }, { "click": "set-done-1" }, { "wait": 600 }, { "scroll": "last-sessions" }, { "wait": 800 } ]
+    },
+    {
+      "name": "year-then-exercise",
+      "path": "/stats?noAds=1",
+      "record": true,
+      "sizes": ["phone"],
+      "steps": [
+        { "waitFor": "year-calendar" }, { "wait": 900 },
+        { "scroll": "year-calendar", "wait": 1200 },
+        { "scroll": "day-detail", "wait": 1200 },
+        { "click": "day-exercise-barbell-bench-press" },
+        { "waitFor": "sets-card" }, { "wait": 1000 },
+        { "scroll": "last-sessions", "wait": 1500 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-year-calendar.py 10"]
+}
