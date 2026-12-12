@@ -9,7 +9,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { standInNames } from '@/home/history';
 import { exerciseById } from '@/pick/library';
@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
   },
   classBoxOpen: { borderColor: colors.accent },
   classBoxText: { flex: 1, minWidth: 0, gap: 2 },
-  caret: { fontSize: 11, color: colors.textMuted },
+  caret: { fontSize: textSize.label, color: colors.textMuted },
   chooser: { gap: spacing.md },
   classActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
   logWeight: { gap: spacing.xs },

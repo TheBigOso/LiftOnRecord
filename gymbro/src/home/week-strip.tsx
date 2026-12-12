@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Icon } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
@@ -332,9 +332,10 @@ const cellStyles = StyleSheet.create({
   todayRing: { borderColor: colors.accent },
   selectedRing: { borderColor: colors.text },
   number: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },
-  future: { color: '#5E5E5E' },
-  // Lettering on orange is white and bold (look decided in CLAUDE.md and the GYM-272 mockups).
-  onFill: { color: colors.text, fontFamily: fonts.bodyBold },
+  future: { color: colors.textFaint },
+  // Lettering on the bright orange is black and bold: 8 to 1, where white on it is only 2.6 to 1
+  // and fails WCAG AA (GYM-255). CLAUDE.md says all lettering is white; this is the one exception.
+  onFill: { color: colors.onAccent, fontFamily: fonts.bodyBold },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'transparent' },
   dotOn: { backgroundColor: colors.accent },
   dotPlanned: { width: 8, height: 8, borderRadius: 4, borderWidth: 2, borderColor: colors.accent },
@@ -355,7 +356,7 @@ const styles = StyleSheet.create({
   recent: { flexDirection: 'row', gap: spacing.sm },
   recentDay: { ...cardStyle, flex: 1, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, minHeight: touchTarget, gap: 2 },
   recentOn: { borderColor: colors.text },
-  recentName: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.textMuted },
+  recentName: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.textMuted },
   recentWhat: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
   recentTrained: { color: colors.accent },
 });

@@ -11,7 +11,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, Vi
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useRestoreFocus } from '@/hooks/use-restore-focus';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   body: { gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

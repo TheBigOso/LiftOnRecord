@@ -11,7 +11,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import { barTones, olderBarColor, showsLatestSplit, spokenWithTone } from './bar-tone';
 
@@ -201,15 +201,15 @@ const styles = StyleSheet.create({
   lineBand: { height: LINE_BAND },
   plot: { height: HEIGHT, flexDirection: 'row', alignItems: 'flex-end', borderBottomWidth: 1, borderBottomColor: colors.line },
   column: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'flex-end', gap: 2, paddingHorizontal: 3 },
-  value: { fontFamily: fonts.bodySemiBold, fontSize: 11, color: colors.textMuted, maxWidth: '100%' },
+  value: { fontFamily: fonts.bodySemiBold, fontSize: textSize.label, color: colors.textMuted, maxWidth: '100%' },
   valueLatest: { fontFamily: fonts.bodyBold, color: colors.text },
   bar: { width: '70%', maxWidth: 48, borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: colors.accent },
   barOlder: { backgroundColor: olderBarColor },
   note: { color: colors.accent },
   segment: { position: 'absolute', height: 2, backgroundColor: colors.text },
-  dotLabel: { position: 'absolute', textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: 11, lineHeight: 14, color: colors.text },
+  dotLabel: { position: 'absolute', textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: textSize.label, lineHeight: 14, color: colors.text },
   dot: { position: 'absolute', width: DOT, height: DOT, borderRadius: DOT / 2, backgroundColor: colors.text, borderWidth: 1, borderColor: colors.background },
   labels: { flexDirection: 'row', paddingTop: spacing.xs },
-  label: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, paddingHorizontal: 2 },
+  label: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: fonts.body, fontSize: textSize.label, color: colors.textMuted, paddingHorizontal: 2 },
   labelLatest: { fontFamily: fonts.bodyBold, color: colors.text },
 });

@@ -15,7 +15,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollView
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useGoTo } from '@/shell/navigate';
 import { serverBuild } from '@/server/gate';
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

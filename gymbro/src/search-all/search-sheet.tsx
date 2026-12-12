@@ -172,7 +172,7 @@ export function SearchSheet() {
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <View style={styles.searchWrap}>
-            <Text style={type.label} testID="sa-label">
+            <Text style={type.fieldLabel} testID="sa-label">
               Search all {total} exercises
             </Text>
             <View style={styles.field}>

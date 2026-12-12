@@ -9,7 +9,7 @@ import { useCallback, useRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 
 import { SwitchRow } from '@/profile/ui';
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   error: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: colors.text,
     padding: spacing.md,
     borderRadius: radius.md,

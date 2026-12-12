@@ -8,7 +8,7 @@
 
 import { Linking, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 import { LinkButton, Section, styles as ui } from './ui';
 import { checkedText, linkHost, sourceLine, whyItWorksFor, type NumberedSource } from './why-it-works';
@@ -96,7 +96,7 @@ function SourceRow({ source }: { source: NumberedSource }) {
 }
 
 const styles = StyleSheet.create({
-  name: { fontFamily: fonts.bodyBold, fontSize: 14, color: '#FFA35C', marginTop: -spacing.sm },
+  name: { fontFamily: fonts.bodyBold, fontSize: textSize.body, color: '#FFA35C', marginTop: -spacing.sm },
   summary: { ...type.body, color: '#D6D6D6', lineHeight: 23 },
   bold: { fontFamily: fonts.bodyBold, color: colors.text },
   lists: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg },
@@ -117,5 +117,5 @@ const styles = StyleSheet.create({
   badge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentSoft },
   badgeText: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.accent },
   rowText: { flex: 1, minWidth: 0, gap: 2 },
-  host: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: colors.accent },
+  host: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.accent },
 });

@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
-import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, layout, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useSaved } from '@/pick/saved/saved-store';
 import { proIsFreeForNow } from '@/plan/everyone-pro';
 import { usePlanState } from '@/plan/plan-store';
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.xs,
   },
-  stackedLabel: { ...type.label, fontSize: 11 },
+  stackedLabel: { ...type.label, fontSize: textSize.label },
   row: {
     minHeight: touchTarget,
     flexDirection: 'row',
