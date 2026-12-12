@@ -65,6 +65,8 @@ export function NotTrainedCard() {
       {gaps.length > firstShown ? (
         <Pressable
           accessibilityRole="button"
+          // The words are on screen; a screen reader needs the label too (GYM-906, GYM-279 validation, defect 2).
+          accessibilityLabel={all ? 'Show fewer muscle groups' : `Show all ${gaps.length} muscle groups`}
           accessibilityState={{ expanded: all }}
           testID="not-trained-more"
           onPress={() => setAll(!all)}

@@ -13,7 +13,8 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
-SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (820, 1180), 'tablet1024': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 ROOT = '[data-testid="screen-5"]'
 fails = []; checks = 0; notes = []
 
@@ -197,6 +198,18 @@ async def run(size, reps):
             await typein(pg, 'set-reps-1', '7.5'); await tap(pg, 'set-reps-more-1'); ok((await rows_text(pg))[0].endswith('8.5'), f'{size} reps decimal: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1'); await tap(pg, 'set-reps-less-1'); ok((await rows_text(pg))[0].endswith('× 1'), f'{size} reps below 1: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1000'); ok(await text(pg, 'sets-message') == 'The most is 999 reps', f'{size} reps over limit {await text(pg,"sets-message")!r}')
+            # An accepted number clears the old refusal line, so it never sits over a good number (GYM-283 validation, problem 1).
+            await typein(pg, 'set-reps-1', '999')
+            ok((await rows_text(pg))[0].endswith('999') and await text(pg, 'sets-message') is None, f'{size} old message stayed after 999 reps {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', '10000'); ok(await text(pg, 'sets-message') == 'The most is 9,999 lb', f'{size} weight over limit again {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', '135')
+            ok((await rows_text(pg))[0].startswith('135 lb') and await text(pg, 'sets-message') is None, f'{size} old message stayed after 135 lb {await text(pg,"sets-message")!r}')
+            # A minus number says why it was refused (GYM-283 validation, problem 2).
+            await typein(pg, 'set-weight-1', '-5')
+            ok(await text(pg, 'sets-message') == 'Weight cannot be below zero.' and (await rows_text(pg))[0].startswith('135 lb'), f'{size} minus weight {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-reps-1', '-3')
+            ok(await text(pg, 'sets-message') == 'Reps cannot be below zero.' and (await rows_text(pg))[0].endswith('999'), f'{size} minus reps {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', 'abc'); ok(await text(pg, 'sets-message') == 'Weight can have one decimal digit.', f'{size} letters in weight {await text(pg,"sets-message")!r}')
             await typein(pg, 'set-reps-1', '10')
             await tap(pg, 'set-done-1')
             ok(await checked_count(pg) == 1 and not await shown(pg, 'set-editor-1', 200), f'{size} Set done did not check and close')

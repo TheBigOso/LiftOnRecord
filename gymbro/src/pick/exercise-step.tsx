@@ -15,6 +15,7 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
+import { joinGroups } from '@/home/groups';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
@@ -146,12 +147,14 @@ export function ExerciseStep() {
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={type.label}>Today</Text>
           <Text numberOfLines={2} style={styles.todayText} testID="today-groups">
-            {session.selectedGroups.length > 0 ? session.selectedGroups.join(', ') : 'No muscle groups picked yet'}
+            {/* The same wording as the Exercise page: "Chest and Back", not "Chest, Back" (GYM-281 validation, finding 2). */}
+            {session.selectedGroups.length > 0 ? joinGroups(session.selectedGroups) : 'No muscle groups picked yet'}
           </Text>
         </View>
         <Button label="Change" variant="quiet" testID="change-groups" style={styles.change} onPress={() => setSession({ pickStep: 'groups' })} />
       </View>
-      <Button label="Back to Muscle groups" variant="secondary" testID="back-to-groups" onPress={() => setSession({ pickStep: 'groups' })} />
+      {/* The same wording as the Exercise page's button (GYM-281 validation, finding 2). */}
+      <Button label="Back to muscle groups" variant="secondary" testID="back-to-groups" onPress={() => setSession({ pickStep: 'groups' })} />
 
       <View style={styles.filters}>
         {/* Picked only lists every pick across all groups, so the group filter steps aside while it is on. */}

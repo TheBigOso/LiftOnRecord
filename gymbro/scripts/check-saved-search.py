@@ -12,7 +12,8 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8103')
-SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'tablet1024': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 ALL = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching']
 fails = []; checks = 0
 
@@ -125,7 +126,7 @@ async def saved_checks(pg, size):
     ok(await on(pg, '/pick-exercises'), f'{size} Start did not return to Pick exercises: {await path(pg)}')
     ok(await step(pg) == 'step-workout' and await shown(pg, S4, 'pick-workout-step'), f'{size} load did not open Your workout: {await step(pg)}')
     ok(await picked_count(pg) == '4 exercises picked', f'{size} load count {await text(pg, S4, "picked-count")}')
-    ok(await text(pg, S4, 'today-groups') == 'Chest, Shoulders, Arms', f'{size} load groups {await text(pg, S4, "today-groups")}')
+    ok(await text(pg, S4, 'today-groups') == 'Chest, Shoulders and Arms', f'{size} load groups {await text(pg, S4, "today-groups")}')
     # 5 with picks: asks first, Cancel changes nothing, Replace replaces
     await tap(pg, S4, 'step-groups')
     await start_saved(pg, 'saved-back-legs')
@@ -139,7 +140,7 @@ async def saved_checks(pg, size):
     await tap(pg, S4, 'step-groups'); await start_saved(pg, 'saved-back-legs'); await tap(pg, SD, 'saved-replace'); await on(pg, '/pick-exercises')
     ok(await step(pg) == 'step-workout', f'{size} replace did not open Your workout')
     ok(await picked_count(pg) == '3 exercises picked', f'{size} replace count {await text(pg, S4, "picked-count")}')
-    ok(await text(pg, S4, 'today-groups') == 'Back, Legs, Glutes', f'{size} replace groups {await text(pg, S4, "today-groups")}')
+    ok(await text(pg, S4, 'today-groups') == 'Back, Legs and Glutes', f'{size} replace groups {await text(pg, S4, "today-groups")}')
     # 6 blocked while a workout is in progress
     await go(pg, '/pick-exercises', '?workout=1')
     await start_saved(pg, 'saved-push-day')
