@@ -11,7 +11,7 @@ import { test } from 'node:test';
 
 import { pastSessionId, pastStart, removePastWorkout, restorePastWorkout, savePastWorkout, type PastWorkoutInput } from './domain-past';
 import { SyncEngine } from './engine';
-import { TABLES } from './rules';
+import { SERVER_COLUMNS, TABLES } from './rules';
 import { MemoryStore } from './store/memory-store';
 import type { Change, Row, SendResult, Transport } from './types';
 
@@ -99,6 +99,33 @@ test('logged offline, sent once when the signal is back', async () => {
     sets.filter((s) => s.exercise_id === 'barbell-bench-press').map((s) => s.weight),
     [60, 60, 62.5]
   );
+});
+
+test('Ryan 2026-12-12: an added or edited past workout counts on the leaderboards; the 20 lb hold stays with the server', async () => {
+  const { server, engine, tick, now } = setup();
+  await savePastWorkout(engine, 'user-1', workout, now());
+  await drain(engine, tick);
+  // An edit too: the third bench set goes from 62.5 kg to 100 kg (far over the earlier best).
+  const edited = { ...workout, exercises: [{ id: 'barbell-bench-press', sets: [{ weight: 60, reps: 8 }, { weight: 60, reps: 8 }, { weight: 100, reps: 6 }] }, workout.exercises[1]] };
+  await savePastWorkout(engine, 'user-1', edited, now());
+  await drain(engine, tick);
+  const sessions = server.live(TABLES.workoutInProgress);
+  const sets = server.live(TABLES.setLogs);
+  // The rows are ordinary finished-workout rows, the ones the leaderboard job reads (services/crates/worker ranks.rs:
+  // done sets, not deleted, of a session in_progress, finished or stopped, with a logged_at in the last 5 years).
+  assert.equal(sessions[0].status, 'finished');
+  assert.equal(sets.length, 4);
+  assert.ok(sets.every((s) => s.done === true && typeof s.logged_at === 'string' && !s.deleted_at));
+  assert.ok(sets.every((s) => Date.parse(String(s.logged_at)) <= now() && Date.parse(String(s.logged_at)) > now() - 1825 * 86_400_000));
+  assert.ok(sets.some((s) => s.weight === 100));
+  // Nothing marks them as typed in later, so nothing can leave them off a board.
+  for (const row of [...sessions, ...sets, ...server.live(TABLES.sessionExercises)]) {
+    for (const column of Object.keys(row)) assert.ok(!/backfill|manual|typed|source|exclude|leaderboard/i.test(column), `${column} would mark a past workout`);
+  }
+  // The cheat hold is the server's alone: the app never sends held_for_review, so a past lift more than 20 lb over
+  // the previous best is held for review like any other lift (CLAUDE.md, Competitions).
+  assert.ok(SERVER_COLUMNS.has('held_for_review'));
+  assert.ok(sets.every((s) => !('held_for_review' in s)));
 });
 
 test('a lost answer and saving twice keep one copy', async () => {
