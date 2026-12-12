@@ -1,0 +1,101 @@
+$ python3 scripts/check-group-pictures.py files 10
+{
+ "mode": "files",
+ "runs": 10,
+ "checks": 1170,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-group-pictures.py phone 10
+{
+ "mode": "phone",
+ "runs": 10,
+ "checks": 6210,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-group-pictures.py tablet 10
+{
+ "mode": "tablet",
+ "runs": 10,
+ "checks": 6210,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-group-pictures.py desktop 10
+{
+ "mode": "desktop",
+ "runs": 10,
+ "checks": 6210,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 395,
+ "fails": [
+  "phone no banner ad on Free",
+  "phone Remove ads went to /",
+  "phone Free Last session not locked",
+  "phone locked Go Pro went to /"
+ ]
+}
+$ python3 scripts/check-home.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 400,
+ "fails": [
+  "tablet no banner ad on Free",
+  "tablet Remove ads went to /",
+  "tablet Free Last session not locked",
+  "tablet locked Go Pro went to /"
+ ]
+}
+$ python3 scripts/check-home.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 400,
+ "fails": [
+  "desktop no banner ad on Free",
+  "desktop Remove ads went to /",
+  "desktop Free Last session not locked",
+  "desktop locked Go Pro went to /"
+ ]
+}
+$ python3 scripts/check-pick.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 291,
+ "fails": [
+  "phone no banner on Free"
+ ]
+}
+$ python3 scripts/check-pick.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 291,
+ "fails": [
+  "tablet no banner on Free"
+ ]
+}
+$ python3 scripts/check-pick.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 291,
+ "fails": [
+  "desktop no banner on Free"
+ ]
+}
+$ python3 scripts/check-top50.py phone tiles
+{"size": "phone", "exercises": 0, "passed": 0, "checks": 203, "failed": 0, "fails": []}
+$ python3 scripts/check-top50.py tablet tiles
+{"size": "tablet", "exercises": 0, "passed": 0, "checks": 203, "failed": 0, "fails": []}
+$ python3 scripts/check-top50.py desktop tiles
+{"size": "desktop", "exercises": 0, "passed": 0, "checks": 203, "failed": 0, "fails": []}

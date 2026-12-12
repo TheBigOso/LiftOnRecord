@@ -1,4 +1,4 @@
-"""Checks Home slices 1 to 3B (GYM-05) and the Home order (GYM-280, GYM-254) in a real browser: the goal tag, the Today card, the nine muscle group tiles, the search box, Favorites, Recent workouts, the banner ad, Last session, the Pro ends card and the Unfinished workout card.
+"""Checks Home slices 1 to 3B (GYM-05) and the Home order (GYM-280, GYM-254) in a real browser: the goal tag, the Today card, the nine muscle group tiles and their pictures (GYM-236), the search box, Favorites, Recent workouts, the banner ad, Last session, the Pro ends card and the Unfinished workout card.
 
 Build a TEST build and serve it first:
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web && node node_modules/expo/bin/cli serve --port 8082
@@ -11,6 +11,7 @@ Prints the number of checks and every failure.
 import os
 import asyncio, sys, json, datetime
 from playwright.async_api import async_playwright
+from tile_pictures import check_tile_pictures
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8082')
 SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -84,12 +85,16 @@ async def run(size, reps):
             ok(all(x[2] >= 100 for x in xs), f'{size} a tile is narrower than 100: {min(x[2] for x in xs)}')
             ok(all(x[3] >= 44 for x in xs), f'{size} a tile is shorter than 44')
             ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll')
+            # 1b each tile shows its muscle group picture (GYM-236), as decoration
+            await check_tile_pictures(pg, '[data-testid="screen-3"]', GROUPS, ok, f'{size} Home')
             # 2 select, unselect, several, Clear
             await click(pg, 'group-Legs')
             ok(await checked(pg, 'Legs') == 'true', f'{size} Legs not selected')
             ok(await text(pg, 'groups-count') == '1 muscle group picked', f'{size} count after one {await text(pg,"groups-count")!r}')
             ok(await path(pg) == '/', f'{size} a tile opened {await path(pg)}')
             await click(pg, 'group-Core'); await click(pg, 'group-Chest')
+            # the pictures stay on selected tiles, clear of the tick (GYM-236)
+            await check_tile_pictures(pg, '[data-testid="screen-3"]', GROUPS, ok, f'{size} Home selected')
             ok(await text(pg, 'groups-count') == '3 muscle groups picked', f'{size} count after three {await text(pg,"groups-count")!r}')
             ok('Legs' in (await text(pg, 'groups-list') or '') and 'Core' in (await text(pg, 'groups-list') or ''), f'{size} list {await text(pg,"groups-list")!r}')
             await click(pg, 'group-Legs')

@@ -1,4 +1,5 @@
-"""Checks Pick exercises (GYM-06, slice 1: the frame, the step switch and the muscle groups step) in a real browser.
+"""Checks Pick exercises (GYM-06, slice 1: the frame, the step switch and the muscle groups step) in a real browser,
+including the muscle group pictures on the tiles (GYM-236, see tile_pictures.py).
 
 Build a TEST build and serve it first:
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear && node node_modules/expo/bin/cli serve --port 8082
@@ -9,6 +10,7 @@ Prints the number of checks and every failure.
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+from tile_pictures import check_tile_pictures
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8082')
 SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -91,6 +93,8 @@ async def run(size, reps):
             ok(order == GROUPS, f'{size} tile order {order}')
             ok(await boxes(pg) == 1, f'{size} search boxes shown: {await boxes(pg)}')
             ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} count {await text(pg,"groups-count")!r}')
+            # 1b each tile shows its muscle group picture (GYM-236), as decoration
+            await check_tile_pictures(pg, '[data-testid="screen-4"]', GROUPS, ok, f'{size} Pick')
             # 2 Next with nothing picked
             await click(pg, 'next-pick')
             ok(await text(pg, 'pick-message') == 'Pick a muscle group first.' and await selected(pg, 'groups') == 'true', f'{size} Next with none: {await text(pg,"pick-message")!r}')
@@ -102,6 +106,8 @@ async def run(size, reps):
             order = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid=\"screen-4\"] [data-testid^=\"group-\"]')].map(e=>e.dataset.testid.slice(6))")
             ok(order[:3] == ['Chest', 'Back', 'Core'], f'{size} star order {order[:4]}')
             ok(await checked(pg, 'Core') == 'true', f'{size} star changed selection')
+            # the pictures stay with selected and starred tiles, clear of the tick and the star (GYM-236)
+            await check_tile_pictures(pg, '[data-testid="screen-4"]', GROUPS, ok, f'{size} Pick selected and starred')
             await click(pg, 'clear-groups')
             ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} Clear')
             # 4 Next with groups opens the exercise step, nothing lost
