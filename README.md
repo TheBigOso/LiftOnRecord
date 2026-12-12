@@ -2,6 +2,25 @@
 
 Data-driven 3D exercise animations for the gym app. One shared rig, one JSON module per exercise, a solver that turns coaching targets into joint angles, a Three.js player, and glTF export so every exercise can live inside a 3D scene (Unity, Unreal, Blender, three.js, model-viewer).
 
+## Exercise directory
+
+**2,871 exercises in the app** · 31.9% of the 9,000 goal · 6,129 still needed
+
+Browse by muscle group to find exercise names, aliases, equipment, movement details and 3D models.
+
+[Chest (323)](docs/exercise-directory/chest.md) · [Back (389)](docs/exercise-directory/back.md) · [Shoulders (379)](docs/exercise-directory/shoulders.md) · [Arms (347)](docs/exercise-directory/arms.md)
+
+[Legs (548)](docs/exercise-directory/legs.md) · [Glutes (330)](docs/exercise-directory/glutes.md) · [Core (555)](docs/exercise-directory/core.md)
+
+### Video categories and expansion review
+
+[Download the exercise audit workbook](docs/research/exercise-master-audit.xlsx) and open **Video categories**. Filter 5,992 exercise and link pairs by training category or equipment. The tags describe the intended movement. They do not certify playback, clinical suitability or a match to the animation.
+
+
+[20 proposed exercises with demos and research](docs/exercise-directory/proposed.md) · [3,633 source variants to check](docs/exercise-directory/variants.csv)
+
+The variants include possible duplicates, alternate views and four of the proposals. Only exercises with app IDs count toward the goal.
+
 ## What's here
 
 | Path | What it is |
