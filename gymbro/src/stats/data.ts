@@ -133,9 +133,11 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     };
   });
 
-  const days = [...new Set(history.map((entry) => entry.daysAgo))].sort((a, b) => a - b);
+  // Lines made from this phone's own finished workouts (GYM-257) are those workouts again: they are in `finished`.
+  const lines = history.filter((entry) => !entry.onPhone);
+  const days = [...new Set(lines.map((entry) => entry.daysAgo))].sort((a, b) => a - b);
   const past: StatsWorkout[] = days.map((daysAgo) => {
-    const entries = history.filter((entry) => entry.daysAgo === daysAgo);
+    const entries = lines.filter((entry) => entry.daysAgo === daysAgo);
     const groups = [...new Set(entries.map((entry) => exerciseById(entry.id)?.group).filter((group): group is string => !!group))];
     const exercises = entries.map((entry) => ({
       id: entry.id,

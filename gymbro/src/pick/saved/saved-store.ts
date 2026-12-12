@@ -429,3 +429,16 @@ export function loadSaved(workout: SavedWorkout, session: Pick<Session, 'workout
   setSession({ selectedGroups: [...workout.groups], pickStep: 'workout', searchText: '' });
   return 'loaded';
 }
+
+// ---- on-phone memory (GYM-257) --------------------------------------------------------------------------------
+// With the server switch off, src/state/remember.ts saves the list on the phone after every change and puts it
+// back when the app opens.
+
+export function subscribeSaved(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/** Puts back the saved workouts, the coach workout, Recently removed and the last done days. */
+export function restoreSavedStore(saved: Pick<SavedStore, 'saved' | 'coachWorkout' | 'removed' | 'lastDone'>) {
+  update(saved);
+}

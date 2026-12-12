@@ -20,7 +20,8 @@ export class KeyValueStore implements LocalStore {
   private read<T>(key: string, empty: T): T {
     try {
       const text = this.storage.getItem(PREFIX + key);
-      return text ? (JSON.parse(text) as T) : empty;
+      // Saved text that reads as nothing ("null") is the same as no text.
+      return text ? ((JSON.parse(text) as T | null) ?? empty) : empty;
     } catch {
       return empty;
     }
@@ -28,12 +29,21 @@ export class KeyValueStore implements LocalStore {
 
   private write(key: string, value: unknown) {
     this.storage.setItem(PREFIX + key, JSON.stringify(value));
-    const known = this.read<string[]>('keys', []);
+    const found = this.read<unknown>('keys', []);
+    const known = Array.isArray(found) ? (found as string[]) : [];
     if (!known.includes(key)) this.storage.setItem(PREFIX + 'keys', JSON.stringify([...known, key]));
   }
 
   private rows(table: string) {
-    return this.read<Record<string, Row>>(`rows.${table}`, {});
+    // Saved text that is valid JSON but not a table of rows (damaged, or written by something else) reads as an
+    // empty table, the same as text that is not JSON at all (GYM-257).
+    const found = this.read<unknown>(`rows.${table}`, {});
+    if (typeof found !== 'object' || found === null || Array.isArray(found)) return {};
+    const rows: Record<string, Row> = {};
+    for (const [id, row] of Object.entries(found)) {
+      if (typeof row === 'object' && row !== null && !Array.isArray(row)) rows[id] = row as Row;
+    }
+    return rows;
   }
 
   async getRow(table: string, id: string) {
@@ -68,7 +78,8 @@ export class KeyValueStore implements LocalStore {
     this.write('meta', { ...this.read<Record<string, string>>('meta', {}), [key]: value });
   }
   async clear() {
-    for (const key of this.read<string[]>('keys', [])) this.storage.removeItem(PREFIX + key);
+    const found = this.read<unknown>('keys', []);
+    for (const key of Array.isArray(found) ? (found as string[]) : []) this.storage.removeItem(PREFIX + key);
     this.storage.removeItem(PREFIX + 'keys');
   }
 }

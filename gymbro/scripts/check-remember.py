@@ -1,0 +1,491 @@
+"""Checks that everything set is remembered on the device with the server switch off (GYM-257, GYM-258).
+
+Two parts.
+
+1. Unit tests (no browser, no server): compiles src/sync/remember/remember.test.ts to plain JavaScript and runs it
+   with `node --test`: save and load round trips on all three local stores (memory, the web's key-value store, the
+   phones' SQLite store on a real database file), broken data, data versions, last time's numbers, and coming back
+   to a workout.
+       python3 scripts/check-remember.py unit [times]
+
+2. A real browser. Build a TEST build with the switch off and serve it first:
+       env -u EXPO_PUBLIC_USE_SERVER EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear
+       node node_modules/expo/bin/cli serve --port 8257
+   Then run, once per size, with how many times to repeat:
+       GYM_BASE=http://localhost:8257 python3 scripts/check-remember.py phone 1
+       GYM_BASE=http://localhost:8257 python3 scripts/check-remember.py tablet 1
+       GYM_BASE=http://localhost:8257 python3 scripts/check-remember.py desktop 1
+   Add --video DIR to record the run (one .webm per browser tab, in the order opened).
+
+   What the browser part does, the way a person would: ticks muscle groups, picks exercises, sets weight and reps
+   on several sets, reloads; starts the workout, checks sets off, closes the tab and opens the app again (lands back
+   on the workout); finishes; opens the app again and looks for the workout on Home and Stats; opens the next
+   workout and reads its starting numbers; changes the goal, style and unit; leaves a workout overnight; breaks the
+   saved data; and pretends a newer app wrote it. Last, it proves the other check scripts still get a fresh start on
+   every load (a test build driven by a test tool only remembers when the address says ?remember=1).
+
+Prints the number of checks and every failure. Exit code 1 when anything failed.
+"""
+import asyncio, json, os, re, shutil, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'src')
+BASE = os.environ.get('GYM_BASE', 'http://localhost:8257')
+SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+BENCH, INCLINE, PUSHUP = 'barbell-bench-press', 'incline-dumbbell-press', 'push-up'
+STATE_KEY = 'gymbro.sync.rows.phone_state'
+FINISHED_KEY = 'gymbro.sync.rows.phone_finished'
+META_KEY = 'gymbro.sync.meta'
+fails = []; checks = 0
+
+
+def ok(cond, msg):
+    global checks; checks += 1
+    if not cond: fails.append(msg)
+    return bool(cond)
+
+
+# ---- part 1: unit tests ---------------------------------------------------------------------------------------------
+
+def unit(times):
+    out = tempfile.mkdtemp(prefix='gym-remember-test-')
+    passed_total = 0
+    try:
+        config = {
+            'compilerOptions': {
+                'target': 'es2022', 'module': 'nodenext', 'moduleResolution': 'nodenext', 'rootDir': SRC, 'outDir': out,
+                'noCheck': True, 'isolatedModules': True, 'skipLibCheck': True, 'esModuleInterop': True,
+            },
+            'files': [os.path.join(SRC, 'sync', 'remember', 'remember.test.ts')],
+        }
+        path = os.path.join(out, 'tsconfig.json')
+        with open(path, 'w') as f:
+            json.dump(config, f)
+        tsc = os.path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc')
+        r = subprocess.run(['node', tsc, '-p', path], capture_output=True, text=True, cwd=ROOT)
+        if not ok(r.returncode == 0, 'compile failed: ' + r.stdout[-2000:] + r.stderr[-2000:]):
+            return 0
+        test_file = os.path.join(out, 'sync', 'remember', 'remember.test.js')
+        for i in range(times):
+            r = subprocess.run(['node', '--test', '--test-reporter=tap', test_file], capture_output=True, text=True, cwd=out)
+            passed = int((re.search(r'^# pass (\d+)', r.stdout, re.M) or [0, 0])[1])
+            failed = int((re.search(r'^# fail (\d+)', r.stdout, re.M) or [0, 0])[1])
+            passed_total += passed
+            ok(r.returncode == 0 and failed == 0 and passed > 0, f'unit tests run {i + 1}: {failed} failed\n' + r.stdout[-4000:] + r.stderr[-2000:])
+            global checks
+            checks += passed
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+    return passed_total
+
+
+# ---- part 2: the browser --------------------------------------------------------------------------------------------
+
+def sel(tid):
+    return f'[data-testid="{tid}"]'
+
+
+async def find(pg, tid, wait=4000):
+    """The visible element with this test id (the last one drawn, as sheets sit on top), or None."""
+    waited = 0
+    while True:
+        for e in reversed(await pg.query_selector_all(sel(tid))):
+            if await e.is_visible():
+                return e
+        if waited >= wait:
+            return None
+        await pg.wait_for_timeout(120); waited += 120
+
+
+async def tap(pg, tid, wait=4000):
+    e = await find(pg, tid, wait)
+    if not e:
+        return False
+    # The bottom bar floats over the end of the page: bring the control to the middle first, and let it settle.
+    await e.evaluate("e => e.scrollIntoView({block: 'center'})")
+    await pg.wait_for_timeout(250)
+    await e.click(); await pg.wait_for_timeout(250)
+    return True
+
+
+async def typein(pg, tid, value):
+    e = await find(pg, tid)
+    if not e:
+        return False
+    await e.evaluate("e => e.scrollIntoView({block: 'center'})")
+    await pg.wait_for_timeout(200)
+    await e.click(); await e.fill(value); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(250)
+    return True
+
+
+async def text(pg, tid, wait=4000):
+    e = await find(pg, tid, wait)
+    return (await e.inner_text()).strip() if e else None
+
+
+async def attr(pg, tid, name):
+    e = await find(pg, tid)
+    return await e.get_attribute(name) if e else None
+
+
+async def path(pg):
+    return await pg.evaluate('location.pathname')
+
+
+async def on_path(pg, want, wait=5000):
+    waited = 0
+    while await path(pg) != want:
+        if waited >= wait:
+            return False
+        await pg.wait_for_timeout(120); waited += 120
+    return True
+
+
+async def remembered(pg):
+    """What the stores hold now, after every write asked for so far has reached the device."""
+    await pg.evaluate('window.__remember.idle()')
+    return await pg.evaluate('JSON.parse(JSON.stringify(window.__remember.state()))')
+
+
+async def start_info(pg):
+    return await pg.evaluate('({on: window.__remember.on(), loaded: window.__remember.loaded(), status: window.__remember.status()})')
+
+
+async def yw_rows(pg, exercise):
+    return await pg.evaluate(f"""() => [...document.querySelectorAll('[data-testid^="yw-set-text-{exercise}-"]')].filter(e => e.offsetParent).map(e => e.innerText.trim())""")
+
+
+async def set_rows(pg):
+    """The Workout screen's set rows: [numbers, checked]."""
+    await find(pg, 'set-row-1')
+    return await pg.evaluate("""() => [...document.querySelectorAll('[data-testid^="set-numbers-"]')].filter(e => e.offsetParent).map(e => {
+      const row = e.closest('[data-testid^="set-row-"]');
+      const done = [...row.querySelectorAll('[role="button"]')].some(b => /, done\\./.test(b.getAttribute('aria-label') || ''));
+      return [e.innerText.trim(), done];
+    })""")
+
+
+class Run:
+    def __init__(self, browser, size, video):
+        self.browser, self.size, self.video = browser, size, video
+        self.errors = []
+        self.ctx = None
+
+    async def context(self):
+        width, height = SIZES[self.size]
+        options = {'viewport': {'width': width, 'height': height}}
+        if self.video:
+            options['record_video_dir'] = self.video
+            options['record_video_size'] = {'width': width, 'height': height}
+        return await self.browser.new_context(**options)
+
+    async def open(self, where='/', remember=True, ctx=None):
+        """A new tab on the same device: what opening the app again is on the web."""
+        pg = await (ctx or self.ctx).new_page()
+        pg.on('pageerror', lambda e: self.errors.append(f'page error: {e}'[:300]))
+        pg.on('console', lambda m: self.errors.append(f'console error: {m.text}'[:300]) if m.type == 'error' and 'favicon' not in m.text and 'Failed to load resource' not in m.text else None)
+        mark = ('&' if '?' in where else '?') + 'remember=1' if remember else ''
+        await pg.goto(BASE + where + mark, wait_until='networkidle')
+        await pg.wait_for_timeout(900)
+        return pg
+
+    async def pick_step(self, pg, step):
+        """Opens Pick exercises on one of its three steps, through the app's own buttons."""
+        if await path(pg) != '/pick-exercises':
+            await pg.goto(BASE + '/pick-exercises', wait_until='networkidle'); await pg.wait_for_timeout(700)
+        await tap(pg, f'step-{step}')
+        await pg.wait_for_timeout(400)
+
+
+async def flow(run):
+    s = run.size
+    run.ctx = await run.context()
+
+    # -- A. A brand new device: nothing saved yet --------------------------------------------------------------------
+    pg = await run.open('/')
+    if not await pg.evaluate('typeof window.__remember === "object"'):
+        ok(False, f'{s} this build has no on-phone memory (GYM-257 is not in it), or it is not a test build with the server switch off')
+        await run.ctx.close()
+        return
+    info = await start_info(pg)
+    ok(info['on'] is True, f'{s} A remembering is not on with ?remember=1')
+    ok(info['loaded'] and info['loaded']['status'] == 'fresh', f"{s} A a new device did not start fresh: {info['loaded']}")
+    ok(await path(pg) == '/', f'{s} A a new device did not open on Home: {await path(pg)}')
+
+    # 1. Pick muscle groups (and star one).
+    ok(await tap(pg, 'group-Chest') and await tap(pg, 'group-Back'), f'{s} A could not tick Chest and Back')
+    ok(await tap(pg, 'star-Legs'), f'{s} A could not star Legs')
+    ok(await attr(pg, 'group-Chest', 'aria-checked') == 'true', f'{s} A Chest not ticked')
+    # 2. Pick exercises in those groups (and star one).
+    ok(await tap(pg, 'next-pick') and await on_path(pg, '/pick-exercises'), f'{s} A Next did not open Pick exercises')
+    for exercise in (BENCH, INCLINE, PUSHUP):
+        ok(await tap(pg, f'ex-pick-{exercise}'), f'{s} A could not pick {exercise}')
+    ok(await tap(pg, f'ex-star-{INCLINE}'), f'{s} A could not star {INCLINE}')
+    ok(await tap(pg, 'lets-go'), f'{s} A no Let us go button')
+    # 3. Set the weight and reps of several sets, and name the workout.
+    ok(await find(pg, f'yw-card-{BENCH}') is not None, f'{s} A Your workout did not list the bench press')
+    if await attr(pg, f'yw-card-toggle-{BENCH}', 'aria-expanded') != 'true':
+        await tap(pg, f'yw-card-toggle-{BENCH}')
+    for index, (weight, reps) in enumerate([('185', '8'), ('195', '6'), ('205.5', '4')]):
+        await tap(pg, f'yw-set-{BENCH}-{index}')
+        ok(await typein(pg, f'yw-weight-{BENCH}-{index}-value', weight) and await typein(pg, f'yw-reps-{BENCH}-{index}-value', reps), f'{s} A could not set bench set {index + 1}')
+        await tap(pg, f'yw-done-set-{BENCH}-{index}')
+    await tap(pg, f'yw-card-toggle-{INCLINE}')
+    for index, (weight, reps) in enumerate([('60', '12'), ('65', '10')]):
+        await tap(pg, f'yw-set-{INCLINE}-{index}')
+        ok(await typein(pg, f'yw-weight-{INCLINE}-{index}-value', weight) and await typein(pg, f'yw-reps-{INCLINE}-{index}-value', reps), f'{s} A could not set incline set {index + 1}')
+        await tap(pg, f'yw-done-set-{INCLINE}-{index}')
+    name = await find(pg, 'workout-name')
+    if name:
+        await name.fill('Remember test'); await pg.wait_for_timeout(200)
+    incline_rows = await yw_rows(pg, INCLINE)
+    ok(incline_rows[:2] == ['60 lb x 12', '65 lb x 10'], f'{s} A incline rows before the reload: {incline_rows}')
+    before = await remembered(pg)
+    ok(before['session']['selectedGroups'] == ['Chest', 'Back'], f"{s} A groups: {before['session']['selectedGroups']}")
+    ok(before['session']['pickedExercises'] == [BENCH, INCLINE, PUSHUP], f"{s} A picks: {before['session']['pickedExercises']}")
+    ok([(r['weight'], r['reps']) for r in before['today']['sets'].get(BENCH, [])][:3] == [(185, 8), (195, 6), (205.5, 4)], f"{s} A bench sets: {before['today']['sets'].get(BENCH)}")
+    status = (await start_info(pg))['status']
+    ok(status['writes'] > 0 and status['errors'] == 0, f'{s} A writes {status}')
+    version = await pg.evaluate(f"JSON.parse(localStorage.getItem('{META_KEY}') || '{{}}')['phone.version']")
+    ok(version == '1', f'{s} A the data version was not saved: {version!r}')
+
+    # -- B. Reload the page before starting: everything set is still there --------------------------------------------
+    await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(900)
+    info = await start_info(pg)
+    ok(info['loaded']['status'] == 'loaded' and info['loaded']['problems'] == [], f"{s} B after reload: {info['loaded']}")
+    after = await remembered(pg)
+    for key in ('selectedGroups', 'starredGroups', 'starredExercises', 'pickedExercises'):
+        ok(after['session'][key] == before['session'][key], f"{s} B {key} changed over a reload: {before['session'][key]} -> {after['session'][key]}")
+    ok('Legs' in after['session']['starredGroups'] and INCLINE in after['session']['starredExercises'], f'{s} B stars lost')
+    ok(after['today']['sets'] == before['today']['sets'], f"{s} B sets changed over a reload: {after['today']['sets']}")
+    ok(after['today']['name'] == 'Remember test', f"{s} B the workout name was lost: {after['today']['name']!r}")
+    # And on the screens: Your workout lists the same three exercises with the same numbers; Home has the groups ticked.
+    await run.pick_step(pg, 'workout')
+    if await attr(pg, f'yw-card-toggle-{INCLINE}', 'aria-expanded') != 'true':
+        await tap(pg, f'yw-card-toggle-{INCLINE}')
+    ok((await yw_rows(pg, INCLINE))[:2] == ['60 lb x 12', '65 lb x 10'], f'{s} B incline rows after the reload: {await yw_rows(pg, INCLINE)}')
+    await tap(pg, f'yw-card-toggle-{BENCH}')
+    ok((await yw_rows(pg, BENCH))[:3] == ['185 lb x 8', '195 lb x 6', '205.5 lb x 4'], f'{s} B bench rows after the reload: {await yw_rows(pg, BENCH)}')
+    ok((await pg.input_value(sel('workout-name'))) == 'Remember test', f'{s} B the name box is empty after the reload')
+
+    # -- C. Start the workout and check sets off ----------------------------------------------------------------------
+    ok(await tap(pg, 'start-workout-pick') and await on_path(pg, '/workout'), f'{s} C Start workout did not open the Workout screen')
+    for number in (1, 2):
+        await tap(pg, f'set-{number}'); ok(await tap(pg, f'set-done-{number}'), f'{s} C could not check off bench set {number}')
+    await tap(pg, 'set-3'); await typein(pg, 'set-weight-3', '210'); ok(await tap(pg, 'set-done-3'), f'{s} C could not check off bench set 3')
+    rows = await set_rows(pg)
+    ok([r[1] for r in rows[:4]] == [True, True, True, False] and rows[2][0].startswith('210 lb'), f'{s} C bench rows: {rows}')
+    ok(await tap(pg, 'strip-next'), f'{s} C no Next exercise')
+    ok('Incline' in (await text(pg, 'exercise-name') or ''), f"{s} C the second exercise did not open: {await text(pg, 'exercise-name')}")
+    await tap(pg, 'set-1'); ok(await tap(pg, 'set-done-1'), f'{s} C could not check off incline set 1')
+    mid = await remembered(pg)
+    ok(mid['session']['workoutInProgress'] is True and mid['today']['startedAt'] > 0, f'{s} C no workout in progress')
+    ok(mid['today']['currentExercise'] == INCLINE, f"{s} C open exercise: {mid['today']['currentExercise']}")
+
+    # -- D. Close the app in the middle of the workout and open it again (GYM-258) ------------------------------------
+    await pg.close()
+    pg = await run.open('/')
+    ok(await on_path(pg, '/workout'), f'{s} D opening the app mid-workout did not go back to the workout: {await path(pg)}')
+    ok('Incline' in (await text(pg, 'exercise-name') or ''), f"{s} D not on the exercise that was open: {await text(pg, 'exercise-name')}")
+    back = await remembered(pg)
+    ok(back['today']['sets'] == mid['today']['sets'], f"{s} D sets changed while the app was closed: {back['today']['sets']}")
+    ok(back['today']['startedAt'] == mid['today']['startedAt'] and back['session']['workoutInProgress'] is True, f'{s} D the workout in progress was lost')
+    rows = await set_rows(pg)
+    ok(len(rows) >= 2 and rows[0] == ['60 lb × 12', True] and rows[1][1] is False, f'{s} D incline rows after reopening: {rows}')
+    await tap(pg, 'strip-previous')
+    rows = await set_rows(pg)
+    ok([r[1] for r in rows[:4]] == [True, True, True, False] and rows[0][0].startswith('185 lb') and rows[2][0].startswith('210 lb'), f'{s} D bench rows after reopening: {rows}')
+    # A plain reload on the Workout screen stays there, with the same ticks.
+    await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(900)
+    ok(await path(pg) == '/workout' and (await remembered(pg))['today']['sets'] == mid['today']['sets'], f'{s} D a reload on the Workout screen lost something')
+
+    # -- E. Finish the workout ----------------------------------------------------------------------------------------
+    ok(await tap(pg, 'finish-workout') and await on_path(pg, '/stats'), f'{s} E Finish did not open Stats')
+    done = await remembered(pg)
+    ok(len(done['today']['finished']) == 1 and done['session']['workoutInProgress'] is False, f"{s} E finished list: {len(done['today']['finished'])}")
+    first = done['today']['finished'][0] if done['today']['finished'] else {'exercises': []}
+    checked = {e['id']: [(r['weight'], r['reps']) for r in e['sets'] if r['done']] for e in first['exercises']}
+    ok(checked.get(BENCH) == [(185, 8), (195, 6), (210, 4)] and checked.get(INCLINE) == [(60, 12)] and checked.get(PUSHUP) == [], f'{s} E checked sets in the finished workout: {checked}')
+    stats_name = await text(pg, 'stats-workout-name')
+    await pg.wait_for_timeout(600)
+
+    # -- F. Open the app again: the finished workout is in Stats and on Home, and no workout is in progress -----------
+    await pg.close()
+    pg = await run.open('/')
+    ok(await path(pg) == '/', f'{s} F with no workout in progress the app did not open on Home: {await path(pg)}')
+    again = await remembered(pg)
+    ok(again['today']['finished'] == done['today']['finished'], f'{s} F the finished workout changed while the app was closed')
+    ok(again['session']['workoutInProgress'] is False and again['today']['sets'] == {}, f'{s} F a workout is in progress after Finish')
+    ok(again['session']['pickedExercises'] == [BENCH, INCLINE, PUSHUP] and again['session']['selectedGroups'] == ['Chest', 'Back'], f'{s} F picks or groups lost after Finish')
+    ok(await find(pg, 'workout-in-progress', 300) is None and await find(pg, 'unfinished-card', 300) is None, f'{s} F Home shows a workout in progress')
+    recent = await text(pg, f'recent-row-{INCLINE}')
+    ok(recent is not None and 'Today: 1 set of 12' in recent, f'{s} F Home recent workouts has no line for the incline press: {recent!r}')
+    recent = await text(pg, f'recent-row-{BENCH}')
+    ok(recent is not None and 'Today: 3 sets of 4' in recent, f'{s} F Home recent line for the bench press: {recent!r}')
+    lines = await pg.evaluate("""() => [...document.querySelectorAll('[data-testid^="recent-row-"]')].map(e => e.dataset.testid)""")
+    ok(len(lines) == len(set(lines)), f'{s} F an exercise is listed twice in Recent workouts: {lines}')
+    await pg.goto(BASE + '/stats', wait_until='networkidle'); await pg.wait_for_timeout(900)
+    ok(await find(pg, 'stats-empty', 300) is None, f'{s} F Stats is empty after reopening')
+    ok(await text(pg, 'stats-workout-name') == stats_name and stats_name is not None, f"{s} F Stats shows {await text(pg, 'stats-workout-name')!r}, not {stats_name!r}")
+    body = await pg.inner_text('body')
+    ok('Barbell Bench Press' in body and 'Incline Dumbbell Press' in body, f'{s} F Stats does not list the exercises of the finished workout')
+
+    # -- G. The next workout starts from last time's numbers ----------------------------------------------------------
+    await run.pick_step(pg, 'workout')
+    if await attr(pg, f'yw-card-toggle-{INCLINE}', 'aria-expanded') != 'true':
+        await tap(pg, f'yw-card-toggle-{INCLINE}')
+    ok(await yw_rows(pg, INCLINE) == ['60 lb x 12'], f'{s} G the incline press does not start from last time (1 set of 12 at 60 lb): {await yw_rows(pg, INCLINE)}')
+    await tap(pg, f'yw-card-toggle-{BENCH}')
+    bench = await yw_rows(pg, BENCH)
+    # On main every set starts at last time's heaviest set; with GYM-916 merged each set starts at that same set.
+    ok(bench in (['210 lb x 4'] * 3, ['185 lb x 8', '195 lb x 6', '210 lb x 4']), f'{s} G the bench press does not start from last time: {bench}')
+    history = {line['id']: line for line in (await remembered(pg))['history']}
+    ok(history.get(BENCH, {}).get('onPhone') is True and history[BENCH]['weight'] == 210 and history[BENCH]['sets'] == 3, f'{s} G last time for the bench press: {history.get(BENCH)}')
+    ok(PUSHUP in history and not history[PUSHUP].get('onPhone'), f'{s} G an exercise with no checked set got a last time from this phone')
+
+    # -- H. Workout settings and the unit -----------------------------------------------------------------------------
+    await pg.goto(BASE + '/workout-settings', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    ok(await tap(pg, 'goal-strength') and await tap(pg, 'style-pyramid') and await tap(pg, 'settings-save'), f'{s} H could not save Workout settings')
+    await pg.wait_for_timeout(500)
+    await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    ok(await tap(pg, 'units-kg'), f'{s} H could not switch to kg')
+    await remembered(pg)
+    await pg.close()
+    pg = await run.open('/')
+    kept = await remembered(pg)
+    ok(kept['settings'] == {'goal': 'strength', 'style': 'pyramid'}, f"{s} H goal and style after reopening: {kept['settings']}")
+    ok(kept['today']['units'] == 'kg', f"{s} H unit after reopening: {kept['today']['units']}")
+    ok(kept['today']['standardSets'] == 5 and kept['today'].get('standardRepsPerSet') == [10, 8, 6, 4, 2], f"{s} H the style's standard sets after reopening: {kept['today']['standardSets']} {kept['today'].get('standardRepsPerSet')}")
+    ok('strength' in (await text(pg, 'goal-tag') or ''), f"{s} H Home's goal after reopening: {await text(pg, 'goal-tag')!r}")
+    await pg.goto(BASE + '/workout-settings', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    ok(await attr(pg, 'goal-strength', 'aria-checked') == 'true' and await attr(pg, 'style-pyramid', 'aria-checked') == 'true', f'{s} H Workout settings does not show the saved goal and style')
+    await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    ok(await attr(pg, 'units-kg', 'aria-checked') == 'true', f'{s} H Profile does not show kg')
+    await tap(pg, 'units-lb'); await remembered(pg)
+
+    # -- I. A workout left overnight (GYM-258, GYM-93) ----------------------------------------------------------------
+    await run.pick_step(pg, 'workout')
+    ok(await tap(pg, 'start-workout-pick') and await on_path(pg, '/workout'), f'{s} I could not start the second workout')
+    await tap(pg, 'set-1'); await tap(pg, 'set-done-1')
+    night = await remembered(pg)
+    # Yesterday: move the saved start and the saved day back one day, as if the phone had slept through midnight.
+    await pg.evaluate(f"""() => {{
+      const table = JSON.parse(localStorage.getItem('{STATE_KEY}'));
+      const day = new Date(Date.now() - 86400000);
+      const pad = n => String(n).padStart(2, '0');
+      table.session.body.workoutDay = `${{day.getFullYear()}}-${{pad(day.getMonth() + 1)}}-${{pad(day.getDate())}}`;
+      table.today.body.startedAt -= 86400000;
+      localStorage.setItem('{STATE_KEY}', JSON.stringify(table));
+    }}""")
+    await pg.close()
+    pg = await run.open('/')
+    ok(await path(pg) == '/', f'{s} I the next day the app did not stay on Home: {await path(pg)}')
+    ok(await find(pg, 'unfinished-card') is not None, f'{s} I no Unfinished workout card the next day')
+    late = await remembered(pg)
+    ok(late['session']['unfinishedEarlier'] is True and late['session']['workoutInProgress'] is False, f"{s} I flags the next day: {late['session']}")
+    ok(late['today']['sets'] == night['today']['sets'], f'{s} I the unfinished workout lost its sets')
+    # Closed and opened again without answering: the card is still there.
+    await pg.close(); pg = await run.open('/')
+    ok(await find(pg, 'unfinished-card') is not None and await path(pg) == '/', f'{s} I the Unfinished workout card did not stay')
+    ok(await tap(pg, 'unfinished-resume') and await on_path(pg, '/workout'), f'{s} I Resume workout did not open the workout')
+    rows = await set_rows(pg)
+    ok(len(rows) > 0 and rows[0][1] is True, f'{s} I the resumed workout lost its checked set: {rows}')
+    await remembered(pg)
+    # Resumed today, so opening the app again goes straight back to it.
+    await pg.close(); pg = await run.open('/')
+    ok(await on_path(pg, '/workout'), f'{s} I a workout resumed today did not come back on reopening: {await path(pg)}')
+    ok(await tap(pg, 'finish-workout') and await on_path(pg, '/stats'), f'{s} I could not finish the resumed workout')
+    two = await remembered(pg)
+    ok(len(two['today']['finished']) == 2, f"{s} I finished workouts: {len(two['today']['finished'])}")
+    saved_rows = await pg.evaluate(f"Object.keys(JSON.parse(localStorage.getItem('{FINISHED_KEY}')))")
+    ok(len(saved_rows) == 2, f'{s} I finished workouts are not one row each: {saved_rows}')
+
+    # -- J. Broken saved data never stops the app ---------------------------------------------------------------------
+    good_finished = await pg.evaluate(f"localStorage.getItem('{FINISHED_KEY}')")
+    await pg.evaluate(f"""() => localStorage.setItem('{STATE_KEY}', '{{"session":{{"id":"session","body":{{"pickedExercises":["barbell-be')""")
+    await pg.close(); pg = await run.open('/')
+    ok(await find(pg, 'group-Chest') is not None, f'{s} J the app did not open with a cut-off record')
+    info = await start_info(pg)
+    broke = await remembered(pg)
+    ok(info['loaded']['status'] == 'loaded' and info['loaded']['finished'] == 2, f"{s} J the finished workouts were lost with the other record broken: {info['loaded']}")
+    ok(broke['session']['pickedExercises'] == [] and broke['session']['selectedGroups'] == [], f'{s} J the broken record did not start fresh')
+    for bad in ('not json at all', '{"a":', '[1,2,3]', 'null'):
+        await pg.evaluate(f"""bad => {{ localStorage.setItem('{STATE_KEY}', bad); localStorage.setItem('{FINISHED_KEY}', bad); localStorage.setItem('{META_KEY}', bad); }}""", bad)
+        await pg.close(); pg = await run.open('/')
+        ok(await find(pg, 'group-Chest') is not None and await path(pg) == '/', f'{s} J the app did not open with saved data {bad!r}')
+        info = await start_info(pg)
+        ok(info['loaded']['status'] == 'fresh', f"{s} J saved data {bad!r} did not start fresh: {info['loaded']}")
+        # It keeps going: a pick made now is saved and comes back.
+        await tap(pg, 'group-Legs'); await remembered(pg)
+        await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(900)
+        ok((await remembered(pg))['session']['selectedGroups'] == ['Legs'], f'{s} J nothing is remembered after starting fresh from {bad!r}')
+
+    # -- K. Data saved by a newer app is left alone -------------------------------------------------------------------
+    await pg.evaluate(f"""good => {{
+      localStorage.setItem('{FINISHED_KEY}', good);
+      const meta = JSON.parse(localStorage.getItem('{META_KEY}')); meta['phone.version'] = '99';
+      localStorage.setItem('{META_KEY}', JSON.stringify(meta));
+    }}""", good_finished)
+    state_text = await pg.evaluate(f"localStorage.getItem('{STATE_KEY}')")
+    await pg.close(); pg = await run.open('/')
+    info = await start_info(pg)
+    ok(info['loaded']['status'] == 'newer' and info['loaded']['version'] == 99, f"{s} K newer data: {info['loaded']}")
+    ok(await find(pg, 'group-Chest') is not None, f'{s} K the app did not open over newer data')
+    await tap(pg, 'group-Core'); await remembered(pg)
+    ok(await pg.evaluate(f"localStorage.getItem('{STATE_KEY}')") == state_text and await pg.evaluate(f"localStorage.getItem('{FINISHED_KEY}')") == good_finished, f'{s} K newer data was written over')
+    await pg.close()
+    await run.ctx.close()
+
+    # -- L. The other check scripts keep their fresh start ------------------------------------------------------------
+    ctx = await run.context()
+    pg = await run.open('/', remember=False, ctx=ctx)
+    ok(await pg.evaluate('window.__remember.on()') is False, f'{s} L a test build driven by a test tool remembers without being asked')
+    await tap(pg, 'group-Chest')
+    await pg.wait_for_timeout(300)
+    keys = await pg.evaluate("Object.keys(localStorage).filter(key => key.startsWith('gymbro.sync'))")
+    ok(keys == [], f'{s} L something was saved without ?remember=1: {keys}')
+    await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(900)
+    ok(await attr(pg, 'group-Chest', 'aria-checked') == 'false', f'{s} L a reload without ?remember=1 did not start fresh')
+    # ?remember=1 holds for the tab; ?remember=0 turns it off again.
+    await pg.goto(BASE + '/?remember=1', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    await tap(pg, 'group-Back'); await remembered(pg)
+    await pg.goto(BASE + '/', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    ok(await attr(pg, 'group-Back', 'aria-checked') == 'true', f'{s} L ?remember=1 did not hold for the tab')
+    await pg.goto(BASE + '/?remember=0', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    ok(await attr(pg, 'group-Back', 'aria-checked') == 'false' and await pg.evaluate('window.__remember.on()') is False, f'{s} L ?remember=0 did not turn remembering off')
+    await pg.close()
+    await ctx.close()
+
+    ok(run.errors == [], f'{s} errors in the browser: {run.errors[:5]}')
+
+
+async def browser(size, times, video):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for _ in range(times):
+            await flow(Run(b, size, video))
+        await b.close()
+
+
+def main():
+    args = sys.argv[1:]
+    video = None
+    if '--video' in args:
+        i = args.index('--video'); video = os.path.abspath(args[i + 1]); del args[i:i + 2]
+    what = args[0] if args else 'unit'
+    times = int(args[1]) if len(args) > 1 else 1
+    if what == 'unit':
+        passed = unit(times)
+        print(json.dumps({'part': 'unit', 'checks': checks, 'unit_tests_passed': passed, 'runs': times, 'failed': len(fails)}))
+    elif what in SIZES:
+        asyncio.run(browser(what, times, video))
+        print(json.dumps({'part': 'browser', 'size': what, 'runs': times, 'checks': checks, 'failed': len(fails)}))
+    else:
+        print('usage: check-remember.py unit [times] | phone|tablet|desktop [times] [--video DIR]'); sys.exit(2)
+    for f in fails:
+        print('FAIL:', f)
+    sys.exit(1 if fails else 0)
+
+
+main()

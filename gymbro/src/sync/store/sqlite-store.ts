@@ -15,6 +15,19 @@ CREATE TABLE IF NOT EXISTS outbox (id TEXT PRIMARY KEY NOT NULL, made_at INTEGER
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
 `;
 
+/**
+ * One saved row's text as an object. Text that is not valid JSON (a write cut short, a damaged file) reads as "no
+ * row" instead of throwing, so one bad row can never stop the app from opening or hide the good rows (GYM-257).
+ */
+function parseBody<T>(body: string): T | undefined {
+  try {
+    const value: unknown = JSON.parse(body);
+    return typeof value === 'object' && value !== null ? (value as T) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export class SqliteStore implements LocalStore {
   private ready: Promise<SQLiteDatabase>;
 
@@ -28,7 +41,7 @@ export class SqliteStore implements LocalStore {
   async getRow(table: string, id: string) {
     const db = await this.ready;
     const found = await db.getFirstAsync<{ body: string }>('SELECT body FROM rows WHERE tbl = ? AND id = ?', table, id);
-    return found ? (JSON.parse(found.body) as Row) : undefined;
+    return found ? parseBody<Row>(found.body) : undefined;
   }
   async putRow(table: string, row: Row) {
     const db = await this.ready;
@@ -41,12 +54,12 @@ export class SqliteStore implements LocalStore {
   async listRows(table: string) {
     const db = await this.ready;
     const all = await db.getAllAsync<{ body: string }>('SELECT body FROM rows WHERE tbl = ?', table);
-    return all.map((r) => JSON.parse(r.body) as Row);
+    return all.flatMap((r) => parseBody<Row>(r.body) ?? []);
   }
   async outboxAll() {
     const db = await this.ready;
     const all = await db.getAllAsync<{ body: string }>('SELECT body FROM outbox ORDER BY made_at, id');
-    return all.map((r) => JSON.parse(r.body) as Change);
+    return all.flatMap((r) => parseBody<Change>(r.body) ?? []);
   }
   async outboxPut(change: Change) {
     const db = await this.ready;

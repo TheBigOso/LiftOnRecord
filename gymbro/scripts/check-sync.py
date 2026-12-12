@@ -8,6 +8,8 @@
    @/server/gate and @/server/auth. `import type` is allowed anywhere (it is erased from the bundle). gate.ts and
    auth.ts themselves may not import the Supabase client, the sync layer or supabase-js, so importing them pulls
    no server code in. Stores load their server.ts only behind `serverBuild ? require('./server') : null`.
+   @/sync/remember (what the phone remembers with the switch off, GYM-257) may be imported too: every file it
+   reaches is checked for server imports.
 3. Proves no secret is in the app: .env.example has empty values and no service key name is read anywhere in src.
 4. Proves a web export made with the switch off has no server code: no file in it contains "supabase" or
    "gotrue". It checks gymbro/dist (or the folder given with --bundle DIR). Without --bundle and with no dist
@@ -66,7 +68,9 @@ def unit_tests(out, times):
 
 # @/sync/network is only the device's online flag (NetInfo, plus the browser's own flag); screens may read it, as the
 # Exercise page's video section does (GYM-56.1).
-ALLOWED = {'@/server/gate', '@/server/auth', '@/sync/network'}
+# @/sync/remember is what the phone remembers with the switch off (GYM-257): the local store and plain functions.
+# remember_door_is_clean() below proves that nothing it imports, however deep, is server code.
+ALLOWED = {'@/server/gate', '@/server/auth', '@/sync/network', '@/sync/remember'}
 # from '...' after an import or export (type-only ones are skipped below), and require('...').
 SPEC = re.compile(r"""(?:^|[\s;])(import|export)\s+(type\s+)?[^'";]*?from\s+['"]([^'"]+)['"]|(?:^|[\s;])import\s+['"]([^'"]+)['"]|require\(\s*['"]([^'"]+)['"]\s*\)""", re.M)
 
@@ -131,6 +135,53 @@ def no_imports_outside():
             ok(not bad, f'src/server/{name} statically imports {spec}, which would put server code in every bundle')
 
 
+def source_file(target):
+    """The file an @/ specifier points at, or None (a package, or nothing there)."""
+    if not target.startswith('@/'):
+        return None
+    base = os.path.join(SRC, *target[2:].split('/'))
+    for candidate in (base + '.ts', base + '.tsx', os.path.join(base, 'index.ts'), os.path.join(base, 'index.tsx')):
+        if os.path.isfile(candidate):
+            return candidate
+    return None
+
+
+def remember_door_is_clean():
+    """GYM-257: every file reachable from src/sync/remember/index.ts by a real (not type-only) import or require
+    stays clear of the Supabase client, src/server and the sync engine's own door (src/sync/index.ts)."""
+    start = os.path.join(SRC, 'sync', 'remember', 'index.ts')
+    if not os.path.exists(start):
+        ok(False, 'src/sync/remember/index.ts is missing')
+        return
+    seen, todo = set(), [start]
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        rel = os.path.relpath(p, ROOT)
+        for spec, type_only in specifiers(open(p, encoding='utf-8').read()):
+            if type_only:
+                continue
+            target = resolve(spec, p)
+            bad = target.startswith('@supabase/') or re.match(r'^@/server(/|$)', target) or target in ('@/sync', '@/sync/index')
+            ok(not bad, f'{rel} imports {spec}: the phone memory (GYM-257) must not pull server code into a switch-off bundle')
+            found = source_file(target)
+            if found:
+                todo.append(found)
+            elif target.startswith('@/'):
+                # A platform file pair (local-store.ts and local-store.native.ts): follow every variant.
+                base = os.path.join(SRC, *target[2:].split('/'))
+                for ext in ('.native.ts', '.web.ts', '.ios.ts', '.android.ts'):
+                    if os.path.isfile(base + ext):
+                        todo.append(base + ext)
+        # The phone variant of a file reached by its plain name is bundled on phones, so it is checked too.
+        stem = p[:-3] if p.endswith('.ts') else None
+        if stem and not stem.endswith('.native') and os.path.isfile(stem + '.native.ts'):
+            todo.append(stem + '.native.ts')
+    ok(len(seen) >= 5, f'the phone memory door reached only {len(seen)} files: the walk is broken')
+
+
 def bundle_has_no_server_code(folder, required):
     if not os.path.isdir(folder):
         ok(not required, f'bundle folder {folder} does not exist')
@@ -183,6 +234,7 @@ def main():
     finally:
         shutil.rmtree(out, ignore_errors=True)
     no_imports_outside()
+    remember_door_is_clean()
     no_secrets()
     bundled = bundle_has_no_server_code(bundle, required)
     print(json.dumps({'checks': checks, 'unit_tests_passed': unit, 'runs': times, 'bundle_checked': bundled, 'failed': len(fails)}))

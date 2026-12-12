@@ -233,3 +233,20 @@ if (testBuild && Platform.OS === 'web' && typeof window !== 'undefined') {
     return { ...current, standardSets, standardReps };
   };
 }
+
+// ---- on-phone memory (GYM-257) --------------------------------------------------------------------------------
+// With the server switch off, src/state/remember.ts saves the goal and style on the phone after every Save and
+// puts them back when the app opens.
+
+export function subscribeWorkoutSettings(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/**
+ * Puts the saved goal and style back. It is not a Save: nothing is counted, no message shows, and today's standard
+ * sets and reps are not touched (they are remembered on their own). Picks still waiting to be saved are kept.
+ */
+export function restoreWorkoutSettings(saved: { goal: GoalKey; style: StyleKey }) {
+  const editing = hasChanges();
+  set(editing ? { goal: saved.goal, style: saved.style } : { goal: saved.goal, style: saved.style, draftGoal: saved.goal, draftStyle: saved.style });
+}

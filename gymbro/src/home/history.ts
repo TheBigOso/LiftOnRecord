@@ -10,6 +10,11 @@ export type HistoryEntry = {
   name: string;
   /** How many days ago it was last done. 0 is today. */
   daysAgo: number;
+  /**
+   * Made from a workout finished on this phone with the server switch off (GYM-257, src/sync/remember/history.ts).
+   * Stats already lists that workout itself, so it leaves these lines out of its past workouts.
+   */
+  onPhone?: boolean;
   sets: number;
   reps: number;
   /** Weight in kilograms; 0 is bodyweight. */
