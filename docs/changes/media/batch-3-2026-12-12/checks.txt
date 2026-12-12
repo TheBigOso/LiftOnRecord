@@ -1,0 +1,143 @@
+$ python3 scripts/check-a11y.py units 10
+{"checks": 12, "runs": 10, "unit_tests_passed": 80, "font_sizes_under_floor": 0, "failed": 0}
+$ python3 scripts/check-fresh-ideas.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 110, "failed": 0}
+$ python3 scripts/check-exercise-kit.py 10
+{"checks": 12, "runs": 10, "unit_tests_passed": 90, "failed": 0}
+$ python3 scripts/check-past-workouts.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 190, "failed": 0}
+$ python3 scripts/check-set-data.py 10
+{"checks": 31, "unit_tests_passed": 210, "runs": 10, "failed": 0}
+$ python3 scripts/check-compare-last.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 130, "failed": 0}
+$ python3 scripts/check-year-calendar.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 180, "failed": 0}
+$ python3 scripts/check-trusted-numbers.py 10
+{"checks": 11, "runs": 10, "zones": ["America/Los_Angeles", "Asia/Kolkata", "Asia/Tokyo", "Pacific/Auckland", "UTC"], "unit_tests_passed": 130, "failed": 0}
+$ python3 scripts/check-sync.py
+{"checks": 803, "unit_tests_passed": 39, "runs": 1, "bundle_checked": false, "failed": 0}
+$ python3 scripts/check-shared-equipment.py phone 10
+{
+ "size": "phone",
+ "reps": 10,
+ "checks": 191,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-shared-equipment.py tablet 10
+{
+ "size": "tablet",
+ "reps": 10,
+ "checks": 191,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-shared-equipment.py desktop 10
+{
+ "size": "desktop",
+ "reps": 10,
+ "checks": 191,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-faster-logging.py 10
+{"checks": 6160, "runs": 10, "failed": 0}
+$ python3 scripts/check-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 230,
+ "fails": [
+  "phone empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-workout.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 224,
+ "fails": [
+  "tablet empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-workout.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 224,
+ "fails": [
+  "desktop empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-your-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 155,
+ "fails": []
+}
+$ python3 scripts/check-pick.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 293,
+ "fails": []
+}
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 413,
+ "fails": []
+}
+$ python3 scripts/check-workout-settings.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 88,
+ "fails": []
+}
+$ python3 scripts/check-a11y.py phone tablet desktop narrow small --out ../docs/changes/media/batch-3-2026-12-12/a11y.txt
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jan 21, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jan 28, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jan 7, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jul 1, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jul 15, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jul 22, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jul 29, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jul 8, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jun 10, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jun 17, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jun 24, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Jun 3, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Mar 11, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Mar 18, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Mar 25, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Mar 4, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, May 13, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, May 20, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, May 27, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, May 6, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Nov 11, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Nov 18, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Nov 25, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Nov 4, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Oct 14, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Oct 21, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Oct 28, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Oct 7, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Sep 16, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Sep 2, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Sep 23, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Sep 30, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+FAIL tap | Stats | year-day-#-#-# "Wednesday, Sep 9, rest day" | 16 x 16 px (needs 44 x 44) | phone,tablet,desktop,narrow,small
+== decided: Ryan's bright orange (white bold lettering on #FF7A1A, not counted as failed): 5
+DECIDED white-on-orange | History | history-day-# "11" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "3" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "7" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "9" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-mode-month "Month" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 15 px), bold | phone,tablet,desktop,narrow,small
+{"checks": 54020, "screens": 21, "sizes": ["phone", "tablet", "desktop", "narrow", "small"], "texts_seen": 11775, "icons_seen": 2875, "controls_seen": 9080, "text_over_pictures_skipped": 2, "contrast": 0, "notbold": 0, "icon": 0, "tap": 365, "name": 0, "role": 0, "size": 0, "scroll": 0, "bar": 0, "load": 0, "decided_white_on_orange": 5, "failed": 365}
