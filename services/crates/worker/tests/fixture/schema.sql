@@ -280,7 +280,9 @@ create table public.lift_reviews (
   exercise_id text not null,
   reasons text[] not null check (cardinality(reasons) > 0),
   status text not null default 'held' check (status in ('held', 'approved', 'rejected')),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz,
+  reviewed_by uuid references auth.users (id) on delete set null
 );
 
 -- 4080_coach.sql (plus the four per-message columns asked of stream 4)

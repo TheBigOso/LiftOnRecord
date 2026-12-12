@@ -52,9 +52,11 @@ update public.workout_sessions set logged_on_pro = true where id = '20010000-000
 reset role;
 select pg_temp.ok((select logged_on_pro and held_for_review from public.set_logs where id = '20010000-0000-0000-0000-00000000a001'), 'server stamped the set');
 
--- After stamping, the app can still change its own columns, and the stamp stays.
+-- After stamping, the app can still change its own columns, and the stamp stays. (A change to weight, unit, reps or
+-- warm-up sends the set back to be judged again by the 20 lb hold, so the stamp is cleared by the server's trigger:
+-- migration 11920, tested in 11920_set_edit_rejudge.test.sql.)
 select test_as('20010000-0000-0000-0000-00000000000a');
-select pg_temp.ok(pg_temp.touched($$update public.set_logs set reps = 6 where id = '20010000-0000-0000-0000-00000000a001'$$) = 1, 'app changes reps after stamping');
+select pg_temp.ok(pg_temp.touched($$update public.set_logs set half = true where id = '20010000-0000-0000-0000-00000000a001'$$) = 1, 'app changes a non-lift column after stamping');
 select pg_temp.fails($$update public.set_logs set logged_on_pro = null where id = '20010000-0000-0000-0000-00000000a001'$$, 'app clears logged_on_pro');
 select pg_temp.ok((select logged_on_pro from public.set_logs where id = '20010000-0000-0000-0000-00000000a001'), 'stamp still there');
 
