@@ -573,3 +573,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - AI coach spending alerts at $50, $80 and $95 go to Ryan only; users get no advance warning ("No, I don't want to warn users. That's for me." "You got to warn me though."). (#924)
 - Every feature marked New on the wire diagram gets a ticket, and each ticket has five parts: build, test, research, test again, then Ryan verifies (voice, 2026-12-12; GYM-285 to GYM-300).
 - Everyone gets every feature free for now so more people test the app; the paid plan stays behind its switch (PRO_FOR_EVERYONE) until there is a significant number of users, and is not deleted (voice, 2026-12-12; GYM-289, GYM-94, #920, #936).
+- While everyone gets every feature free, the Menu plan line reads "Everything free while we test" (chat, 2026-12-12; GYM-289).
+- Faster logging keeps the screen awake during a workout, with an on/off setting (chat, 2026-12-12; GYM-294, #916, PR #1000).
+- Edited or added past sessions count on the leaderboards; the 20 lb hold for review still applies (chat, 2026-12-12; GYM-288, #912, PR #1003).
