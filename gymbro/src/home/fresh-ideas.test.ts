@@ -132,6 +132,25 @@ test('GYM-908: the row and Never tried respect the equipment filter', () => {
   assert.deepEqual(list.map((item) => item.id), ['row', 'squat']);
 });
 
+test('Batch 3 (GYM-908 with GYM-910): the row and Never tried follow several equipment picks at once', () => {
+  const last = new Map([['bench', 1]]);
+  // No picks means all equipment, the same as "all".
+  assert.deepEqual(freshIdeas(library, last, ['Chest', 'Back'], [], 0, 10), freshIdeas(library, last, ['Chest', 'Back'], anyEquipment, 0, 10));
+  assert.equal(matchesEquipment(3, []), true);
+  // Dumbbell and Cable together: both kinds, nothing else.
+  const both = freshIdeas(library, last, ['Chest', 'Back'], ['1', '2'], 0, 10);
+  assert.deepEqual(both.map((idea) => idea.id).sort(), ['cable-cross', 'db-bench', 'db-row', 'fly', 'pulldown', 'rare-chest']);
+  assert.ok(freshPool(library, last, ['Chest', 'Back'], ['1', '2']).every((idea) => idea.equipment === 1 || idea.equipment === 2));
+  assert.equal(matchesEquipment(1, ['1', '2']), true);
+  assert.equal(matchesEquipment(2, ['1', '2']), true);
+  assert.equal(matchesEquipment(0, ['1', '2']), false);
+  // One pick in a list gives the same ideas as that one index on its own.
+  assert.deepEqual(freshIdeas(library, last, ['Chest', 'Back', 'Arms'], ['1'], 0, 10), freshIdeas(library, last, ['Chest', 'Back', 'Arms'], '1', 0, 10));
+  // The list's Never tried filter, then two Equipment picks, as the exercise list applies them.
+  const list = neverTried(library, last).filter((item) => matchesEquipment(item.equipment, ['0', '4']));
+  assert.deepEqual(list.map((item) => item.id), ['push-up', 'row', 'squat']);
+});
+
 test('GYM-908: the row shows five at a time, Shuffle changes them and repeats for the same seed', () => {
   const last = new Map<string, number>();
   const all = ['Chest', 'Back', 'Legs', 'Arms'];

@@ -1,0 +1,58 @@
+{
+  "shots": [
+    {
+      "name": "equipment-filter-open",
+      "path": "/pick-exercises?selected=Legs&step=exercises&noAds=1",
+      "record": true,
+      "steps": [
+        { "waitFor": "filter-equipment" },
+        { "wait": 600 },
+        { "click": "filter-equipment" },
+        { "wait": 500 },
+        { "click": "filter-equipment-7" },
+        { "wait": 400 },
+        { "click": "filter-equipment-8" },
+        { "wait": 700 }
+      ]
+    },
+    {
+      "name": "equipment-filter-list",
+      "path": "/pick-exercises?selected=Legs&step=exercises&noAds=1",
+      "steps": [
+        { "waitFor": "filter-equipment" },
+        { "wait": 600 },
+        { "click": "filter-equipment" },
+        { "wait": 400 },
+        { "click": "filter-equipment-7" },
+        { "wait": 300 },
+        { "click": "filter-equipment-8" },
+        { "wait": 300 },
+        { "click": "filter-equipment-done" },
+        { "wait": 500 },
+        { "scroll": "exercise-list" },
+        { "wait": 600 }
+      ]
+    },
+    {
+      "name": "settings-my-gym",
+      "path": "/workout-settings",
+      "record": true,
+      "steps": [
+        { "waitFor": "my-gym-section" },
+        { "wait": 600 },
+        { "scroll": "my-gym-section" },
+        { "wait": 500 },
+        { "click": "kit-6" },
+        { "wait": 500 },
+        { "click": "kit-7" },
+        { "wait": 800 }
+      ]
+    },
+    {
+      "name": "pick-with-my-gym",
+      "path": "/pick-exercises?selected=Legs&step=exercises&noAds=1&noKit=6,7",
+      "steps": [ { "waitFor": "my-gym-note" }, { "wait": 800 } ]
+    }
+  ],
+  "checks": ["python3 scripts/check-exercise-kit.py 10", "python3 scripts/check-pick.py phone 1"]
+}
