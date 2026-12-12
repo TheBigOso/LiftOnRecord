@@ -7274,19 +7274,24 @@ Ideas for later; explore before committing.
 - Section chips sit under the exercise name and stay pinned there while the page scrolls, at all three sizes. They jump to each part, in the order and with the labels GYM-48 gave: Log sets, How to, Videos, Why it works, Comments, Your stats, Easier, harder, similar. (The item listed shorter labels, Log, How to, Videos, Why, Comments, Stats; GYM-48 is Ryan's earlier ticket, so its labels and its seventh chip are kept.)
 - No rest timer: Ryan removed it on 2026-12-02 (GYM-85), which wins over the flow review's idea of a rest timer in the bar. If he wants it back, the bar has room for it.
 - Unchanged: the Resume bar rules (GYM-48, GYM-92; the Workout screen itself never shows it), the sheet rule (GYM-130), the workout strip and the floating Finish (GYM-253 owns those; on a phone the floating Finish only moves up to sit above the pinned bar), Coach and Stats (GYM-251).
+- **What GYM-283 changed (2026-12-11, Ryan's newer order for the Exercise page; recorded here 2026-12-12).** Where the two lines above disagree with GYM-283 (#977), GYM-283 wins, and that is what is built:
+  - The chips are not pinned under the exercise name. They sit below the top sections (sets and reps, Picked for today, the 3D model, How to, Why it works, Your stats) in GYM-283's order: Log sets, How to, Why it works, Your stats, Easier harder similar, Videos, Comments.
+  - There is no separate logger column on tablet and computer. GYM-283's two columns already put sets and reps first on the left, so the sets stay in view at the top and no pinned bar is needed there.
+  - Kept from GYM-250: the pinned phone bar, its set line that reopens that set, Log set, Next, and the floating Finish lifting above the bar.
+  - GYM-281's "Today: Chest and Back" line and Back to muscle groups stay at the very top, above the sets card and the chips.
 **Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
 - Phone: scroll to the comments; the bar shows above the bottom bar and below the floating Finish, with the up next set. Log set checks it off and the bar moves to the next set. The set line opens that set in view. Next goes to the next exercise. Scrolling the Sets and reps card into view hides the bar.
 - Tablet and computer: scroll the left column to the comments; Sets and reps is still in view on the right; no pinned bar.
 - Chips: in the GYM-48 order; each one brings its section into view just under the pinned chips; the chips stay in view after scrolling.
 - Edge cases: a viewed exercise that is not in today's workout has no bar; the last exercise has no Next in the bar; every button is at least 44 by 44 and named; no sideways scroll from 320 to 1440 wide.
 **Acceptance**
-- [ ] On a phone the set that is up next, Log set and Next stay in view while you scroll the how-to, videos, why and comments.
+- [x] On a phone the set that is up next, Log set and Next stay in view while you scroll the how-to, videos, why and comments.
 - [ ] On tablet and computer the logger has its own column and stays in view.
-- [ ] The chips under the exercise name stay in view and jump to each part.
+- [x] The chips jump to each part (GYM-283 moved them below the top sections, so they are not pinned under the name).
 - [ ] It holds on phone, tablet and web.
 **Skill tasks**
-- [ ] GYM-250.1 `skill:expo-app` Pinned logger on phone, logger side column on tablet and computer, pinned section chips
-- [ ] GYM-250.2 `skill:qa` scripts/check-workout.py section 12b at phone, tablet and desktop, plus proof screenshots scrolled down
+- [x] GYM-250.1 `skill:expo-app` Pinned logger on phone, and the chips where GYM-283 put them (GYM-283 dropped the logger side column and the pinned chips)
+- [x] GYM-250.2 `skill:qa` scripts/check-workout.py section 12b at phone, tablet and desktop, plus proof screenshots scrolled down (run 3 times at each of 390x844, 820x1180 and 1440x900 on 2026-12-12, 0 failed; `docs/changes/GYM-249-250-finish.md`)
 
 ---
 
@@ -7403,11 +7408,11 @@ Ideas for later; explore before committing.
 **Function review** (each is checked before release, per GYM-80)
 - Every saved workout row opens its detail screen; Start, Edit and Share do what they say; Back always returns to where the person came from.
 **Acceptance**
-- [ ] Tapping a saved workout opens its detail screen with name, muscle groups, exercises with sets and reps or weights, and last done.
-- [ ] Start loads it as today's workout with the GYM-125 and GYM-126 rules; Edit renames, reorders, removes and adds and returns to the detail screen; Share shares it without weights.
-- [ ] A missing or removed workout shows the missing state, never a blank page.
+- [x] Tapping a saved workout opens its detail screen with name, muscle groups, exercises with sets and reps or weights, and last done.
+- [x] Start loads it as today's workout with the GYM-125 and GYM-126 rules; Edit renames, reorders, removes and adds and returns to the detail screen; Share shares it without weights.
+- [x] A missing or removed workout shows the missing state, never a blank page.
 - [ ] It holds on phone, tablet and web, switch off and switch on.
 **Skill tasks** (kept inside this ticket)
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
-- [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
+- [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated. Run 3 times at each of 390x844, 820x1180 and 1440x900 on 2026-12-12, 0 failed (`docs/changes/GYM-249-250-finish.md`).
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).

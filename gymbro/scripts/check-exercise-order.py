@@ -14,7 +14,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
-SIZES = {'narrow': (320, 700), 'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'narrow': (320, 700), 'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
 PATH = '/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1'
 ROOT = '[data-testid="screen-5"]'
 ORANGE = 'rgb(255, 122, 26)'

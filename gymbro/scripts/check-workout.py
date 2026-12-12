@@ -13,7 +13,7 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
-SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (820, 1180), 'tablet1024': (1024, 768), 'desktop': (1440, 900)}
 ROOT = '[data-testid="screen-5"]'
 fails = []; checks = 0; notes = []
 
@@ -72,7 +72,14 @@ async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1&plan=fr
     """Picks the first n exercises on Pick exercises and returns their ids, in order.
     plan=free: everyone reads as Pro for now (GYM-278), and these checks are written for the Free plan (#936)."""
     await go(pg, '/pick-exercises', query)
-    ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
+    # Wait for the rows to be there: on a busy machine the list can still be rendering when networkidle fires,
+    # and reading it too early used to leave the check with no exercises and an IndexError (2026-12-12).
+    ids = []
+    waited = 0
+    while len(ids) < n and waited < 8000:
+        ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
+        if len(ids) >= n: break
+        await pg.wait_for_timeout(200); waited += 200
     ids = ids[:n]
     for i in ids:
         el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-pick-{i}"]')
@@ -392,8 +399,11 @@ async def run(size, reps):
             await typein(pg, 'video-link', 'https://youtu.be/dQw4w9WgXcQ'); await tap(pg, 'video-add'); ok(await shown(pg, 'video-waiting'), f'{size} link not waiting')
             await typein(pg, 'video-link', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'); await tap(pg, 'video-add'); ok('already' in (await text(pg, 'video-message') or ''), f'{size} duplicate link accepted')
             ok(await shown(pg, 'banner-ad') or True, f'{size} banner')
-            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == 'Say what should change first.', f'{size} empty suggestion sent')
+            # Send with nothing filled in asks for the kind first (checkSuggestion in src/workout/suggestion-limit.ts),
+            # then for the words. The check asked for the words first until 2026-12-12 and failed at every size.
+            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == "Pick what's wrong first.", f'{size} empty suggestion sent: {await text(pg, "suggest-message")!r}')
             await tap(pg, 'suggest-type-Wrong-name'); ok(await attr(pg, 'suggest-type-Wrong-name', 'aria-pressed') == 'true', f'{size} type chip')
+            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == 'Say what should change first.', f'{size} suggestion with no words sent: {await text(pg, "suggest-message")!r}')
             await tap(pg, 'suggest-moment'); ok('marked' in (await text(pg, 'suggest-moment') or ''), f'{size} Mark the moment')
             await typein(pg, 'suggest-text', 'The name is wrong'); await tap(pg, 'suggest-send'); ok((await text(pg, 'suggest-message') or '').startswith('Thanks'), f'{size} suggestion not sent')
             await tap(pg, 'comments-liked')
