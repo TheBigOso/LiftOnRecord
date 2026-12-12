@@ -5,6 +5,10 @@
  * Opened from Finish (address ?from=finish) it adds the finish-up card and the floating Done.
  * Free sees the locked card; after Finish, the short summary with the two locked cards.
  * Anyone who has never finished a workout, Free too, sees "No workouts yet" with Start workout (Ryan, 2026-12-07).
+ * The finish path (GYM-253): the records the workout set, a name for Save as a workout with a link on to Saved
+ * workouts, Share this workout, the count of sets left unchecked on the Undo bar, and a "Nothing logged yet" card
+ * when no set was checked off. Back from the summary goes Home, because Finish opens the summary on top of Home
+ * (openAfterFinish in src/shell/navigate.ts), so it never reopens the workout just finished.
  */
 
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -19,15 +23,30 @@ import { openLeaderboardAfterWorkout } from '@/leaderboard/leaderboard-screen';
 import { open, useGoBack, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
-import { useSession } from '@/state/session';
+import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { statsFocusKey } from '@/workout/sheet-rules';
 import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
 
-import { finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
+import { discardFinished, finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
 import { BarChart } from './bar-chart';
-import { ExercisesTable, FinishUpCard, FreeSummary, LeftOffCard, LockedCard, SaveButton, ScoreCard, SetsTable, Tiles } from './cards';
+import {
+  ExercisesTable,
+  FinishUpCard,
+  FreeSummary,
+  LeftOffCard,
+  LockedCard,
+  NothingLoggedCard,
+  RecordsCard,
+  SaveAsWorkout,
+  SaveButton,
+  ScoreCard,
+  SetsTable,
+  Tiles,
+} from './cards';
+import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
+import { shareFinished } from './share';
 import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
 import { dayKey } from './adapter';
@@ -79,7 +98,46 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   }, [focusKey]);
   const fromFinish = from === 'finish' && !!shown?.today && !state.closed.includes(shown.key);
   const savedAs = shown ? state.savedAs[shown.key] : undefined;
-  const save = () => shown && saveAsWorkout(shown, units);
+  const save = (name?: string) => shown && saveAsWorkout(shown, units, name);
+  // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
+  const logged = !(fromFinish && !!shown && nothingLogged(shown));
+  const [shareMessage, setShareMessage] = useState('');
+  const shareNow = () => {
+    if (!shown) return;
+    setShareMessage('');
+    void shareFinished(shown).then((result) => setShareMessage(result.message));
+  };
+  // Saved workouts is the list on Pick exercises; its rows open the saved workout detail screen (GYM-249).
+  const openSaved = () => {
+    setSession({ pickStep: 'groups' });
+    goTo(screens.pickExercises.path);
+  };
+  const saveBlock = shown ? (
+    <SaveAsWorkout
+      key={shown.key}
+      savedAs={savedAs}
+      startName={shown.today?.name.trim() ?? ''}
+      fallbackName={shown.name}
+      onSave={(name) => save(name)}
+      onOpenSaved={openSaved}
+    />
+  ) : null;
+  // The way back from the summary is Home (GYM-253): the workout just finished is cut out of the trail, so the top
+  // bar's back button names Home and goes Home. openAfterFinish has already put Home under it in the router.
+  useFocusEffect(
+    useCallback(() => {
+      if (!fromFinish) return;
+      const trail = getSession().trail;
+      const want = trail.includes(screens.stats.path) ? [screens.home.path, screens.stats.path] : [screens.home.path];
+      if (trail.length === want.length && trail.every((path, at) => path === want[at])) return;
+      setSession({ trail: want });
+    }, [fromFinish])
+  );
+  const closeEmpty = () => {
+    if (!shown?.today) return;
+    discardFinished(shown.today);
+    goTo(screens.home.path);
+  };
   const back = () => {
     if (!shown?.today) return;
     reopenWorkout(shown.today, session.pickedExercises);
@@ -143,7 +201,9 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   };
   const goPro = useOpenGoPro();
   const isPro = session.plan === 'pro';
-  const showDone = isPro && fromFinish;
+  const showDone = isPro && fromFinish && logged;
+  // How many planned sets were never checked off, named on the Undo bar in place of a confirm step (GYM-72).
+  const leftOut = undoShown && shown ? unloggedSets(shown) : 0;
 
   // Server build: the range shown, asked of the server (null answers keep the numbers added up on the device).
   const liveView = shown && showForOptions(shown).some((option) => option.key === state.view) ? state.view : 'total';
@@ -166,6 +226,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const body = (() => {
     // Never finished a workout: the same "No workouts yet" for Free and Pro; Free gets the locked card once there is one.
     if (!shown) return empty;
+    // Finish with nothing checked off: a plain message with a way back, Free or Pro (GYM-253).
+    if (!logged) return <NothingLoggedCard onBack={back} onClose={closeEmpty} />;
 
     if (!isPro) {
       const lockedStats = (
@@ -184,8 +246,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               moved={weightText(total.moved, units)}
               sets={numberText(total.sets)}
               time={minutesText(total.minutes)}
-              savedAs={savedAs}
-              onSave={save}
+              save={saveBlock}
               onBack={back}
               onDone={done}
             />
@@ -318,6 +379,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           <RangeSlider value={state.range} onChange={(next) => setStats({ range: next })} rangeWord={rangeWord} />
         </View>
         {numbers}
+        {fromFinish ? <RecordsCard records={recordsIn(shown, workouts)} units={units} /> : null}
         {fromFinish ? (
           <FinishUpCard
             note={state.draftFor === shown.key ? state.draftNote : ''}
@@ -325,12 +387,13 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             onNote={(text) => setStats({ draftFor: shown.key, draftNote: text, draftShare: state.draftFor === shown.key ? state.draftShare : false })}
             onShare={(next) => setStats({ draftFor: shown.key, draftShare: next, draftNote: state.draftFor === shown.key ? state.draftNote : '' })}
             onBack={back}
-            savedAs={savedAs}
-            onSave={save}
+            save={saveBlock}
+            onShareNow={shareNow}
+            shareMessage={shareMessage}
           />
         ) : (
           <View style={styles.card} testID="stats-save-card">
-            <SaveButton savedAs={savedAs} onSave={save} />
+            <SaveButton savedAs={savedAs} onSave={() => save()} />
           </View>
         )}
         {left ? (
@@ -360,7 +423,9 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             )}
             {undoShown ? (
               <View style={styles.undoBar} testID="stats-undo-bar" accessibilityLiveRegion="polite" role="status">
-                <Text style={[type.bodyBold, styles.undoText]}>Workout finished.</Text>
+                <Text style={[type.bodyBold, styles.undoText]} testID="stats-undo-text">
+                  {undoBarText(leftOut)}
+                </Text>
                 <Button label="Undo" variant="secondary" testID="stats-undo" onPress={undo} style={styles.undoButton} />
               </View>
             ) : null}
