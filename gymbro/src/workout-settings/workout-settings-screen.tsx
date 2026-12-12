@@ -18,7 +18,7 @@ import { setSession, useSession } from '@/state/session';
 import { goalFor, goals, styleFor, styles as workoutStyles } from './options';
 import { useReturn } from './came-from';
 import { MyGymSection } from './my-gym-section';
-import { pickGoal, pickStyle, saveWorkoutSettings, startEditing, useWorkoutSettings } from './store';
+import { pickGoal, pickStyle, saveWorkoutSettings, setKeepScreenAwake, startEditing, useWorkoutSettings } from './store';
 
 /** On the web, Space and Enter pick a radio card the way a keyboard person expects. */
 function keyboardPick(pick: () => void) {
@@ -203,8 +203,8 @@ export function WorkoutSettingsScreen() {
               <SwitchRow
                 label="Keep the screen awake during a workout"
                 hint="Your phone will not dim or lock while a workout is in progress. Off: it sleeps as normal. Changes right away."
-                on={session.keepScreenAwake}
-                onChange={(next) => setSession({ keepScreenAwake: next })}
+                on={settings.keepScreenAwake}
+                onChange={setKeepScreenAwake}
                 testID="keep-awake-switch"
               />
             </View>

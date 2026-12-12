@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { useSession } from '@/state/session';
+import { useWorkoutSettings } from '@/workout-settings/store';
 
 /** One tag for the workout, so nothing else that keeps the screen awake is switched off with it. */
 const TAG = 'gym-workout';
@@ -40,7 +41,8 @@ function ask(awake: boolean) {
 /** Mounted once for the whole app (src/shell/shell.tsx), so it holds on every screen during a workout. */
 export function useKeepAwakeDuringWorkout() {
   const session = useSession();
-  const on = wantsScreenAwake(session.workoutInProgress, session.keepScreenAwake);
+  const { keepScreenAwake } = useWorkoutSettings();
+  const on = wantsScreenAwake(session.workoutInProgress, keepScreenAwake);
   useEffect(() => {
     wanted = on;
     if (!on) return;
