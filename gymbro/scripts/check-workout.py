@@ -247,7 +247,9 @@ async def run(size, reps):
             await tap(pg, 'sets-fewer'); await typein(pg, 'sets-count', '1'); await tap(pg, 'sets-more')
             m = await text(pg, 'sets-message') or ''
             ok('added' in m and 'back' not in m, f'{size} plus after a typed count brought a removed set back: {m!r}')
-            await typein(pg, 'sets-count', '10'); await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '10' and await text(pg, 'sets-message') == 'The most is 10 sets.', f'{size} over 10 sets')
+            # GYM-915: up to 20 sets (was 10)
+            await typein(pg, 'sets-count', '20'); ok(len(await rows_text(pg)) == 20, f'{size} typed count 20 gave {len(await rows_text(pg))} rows')
+            await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '20' and await text(pg, 'sets-message') == 'The most is 20 sets.', f'{size} over 20 sets: {await text(pg, "sets-message")!r}')
             await typein(pg, 'sets-count', str(max(2, n)))
 
             # 9 leaving and coming back keeps checked sets (GYM-88), Next names the next exercise
