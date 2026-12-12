@@ -571,3 +571,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Everyone gets Pro for now. The Free plan is not deleted: its code, limits and paywall stay, and it is turned back on later (#936). (GYM-94)
 - Running the AI coach on each user's own Claude account (the hybrid coach) is a later project, kept in #926; the coach demo page is the reference.
 - AI coach spending alerts at $50, $80 and $95 go to Ryan only; users get no advance warning ("No, I don't want to warn users. That's for me." "You got to warn me though."). (#924)
+- Every feature marked New on the wire diagram gets a ticket, and each ticket has five parts: build, test, research, test again, then Ryan verifies (voice, 2026-12-12; GYM-285 to GYM-300).
+- Everyone gets every feature free for now so more people test the app; the paid plan stays behind its switch (PRO_FOR_EVERYONE) until there is a significant number of users, and is not deleted (voice, 2026-12-12; GYM-289, GYM-94, #920, #936).
