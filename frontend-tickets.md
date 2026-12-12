@@ -1126,6 +1126,38 @@ First goal: show off your exercise library. Someone can open the app on any devi
 - [ ] GYM-56.3 `skill:postgres` Add the YouTube video id and thumbnail link to the exercise video table, and a rule or check for two different channels per exercise
 - [ ] GYM-56.4 `skill:research` Watch the eight test videos, confirm or replace each, and apply the two-different-creators rule in the GYM-40 search
 - [ ] GYM-56.5 `skill:qa` Follow-up validation: on iPhone, Android and web, check every test video's thumbnail is the right one, each plays in the page, the videos change with the exercise, and the fallback card shows with no connection
+- [ ] GYM-56.6 `skill:expo-app` Videos play inside the Exercise page on iPhone and Android, in a web view that loads only YouTube's player (built on branch `gym-56-in-page-video`, waiting for a try on a real phone)
+
+**GYM-56.6 Videos play inside the page on phones (sub-task of GYM-56, written 2026-12-12)**
+**Build**
+- Asked for by Ryan on 2026-12-12 (chat, answering question 9 of `docs/reviews/wire-diagram-update-2026-12-12.md`): "yes its ok to add playing videos inside the page needs one new package (react-native-webview)". GYM-56 already says "Tapping a video plays it inside the Exercise page on iPhone, Android and the web, without leaving the app"; after GYM-56.1 phones still opened the in-app browser sheet, because the package was not approved yet.
+- How to build it: add `react-native-webview` with `npx expo install` so the version matches the Expo SDK (14.0.1 for SDK 58; it is part of Expo Go, so no new app build is needed to try it). No other package.
+- On iPhone and Android (`gymbro/src/workout/youtube-player.tsx`) a tap on a video card puts a web view in the card's place, 16:9, inside "Watch it done". The web view shows one small page made by the app (`embedPageHtml` in `youtube-embed.ts`) that holds a single frame: YouTube's embedded player from the privacy-enhanced address `www.youtube-nocookie.com/embed/<id>`, with `playsinline=1`, no autoplay (the user taps play in the player) and the app's own address (`https://` plus the app id, Expo Go's id until the app has store ids) so YouTube knows which app is asking. Without that address YouTube shows "error 153" instead of the video.
+- Only YouTube loads in the box (`decideNavigation`, `decideNewWindow`): the page itself and frames on youtube-nocookie.com and youtube.com load; a tap on a YouTube link (the logo, the title) opens YouTube outside the app; every other address, scheme or new window is stopped. The page's own rules (Content Security Policy) also allow nothing but the YouTube frame.
+- No bridge from the page to the app: no `onMessage`, no injected script, no file or location access. Scripts stay on inside the web view because the player is YouTube's script.
+- On the web the iframe stays (`youtube-player.web.tsx`); it now says "Loading the video..." until the player has loaded.
+- States, in plain words: "Loading the video..." while it loads; "The video could not load. Try again, or open it in YouTube." with a Try again button when the web view reports an error or is still loading after 20 seconds; with no signal the existing "No connection. The video will play when you are back online." and nothing plays.
+- The way out is kept: "Open in YouTube" under the player opens the video's YouTube page in the in-app browser sheet (expo-web-browser), as phones did before.
+- Open point: the app cannot see errors YouTube shows inside its own player (a removed video, "error 153", "Sign in to confirm you're not a bot"), because there is no bridge. "Open in YouTube" is the answer for those. Whether autoplay after the tap is wanted on phones (it is off, as asked) is Ryan's call after he tries it.
+- Open point: the app has no store ids yet (`app.json` has no bundle identifier or Android package). When they are chosen the player address picks them up by itself; nothing to change.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times (`python3 scripts/check-youtube.py 10`, unit tests in `youtube-embed.test.ts`): the app address, the player address (privacy-enhanced, inline, no autoplay), the page (one frame, no script, title cannot break out), the address rule for the page, for frames and for new windows, the loading and error words, and a read of the phone player's source for the no-bridge rule.
+- The page in a real browser, 10 times at each box size (`python3 scripts/check-video-page.py 10`): one player frame for the right video, YouTube is told the app address, the player fills the box with no scrolling, and a picture, script, frame or request to any other site is stopped.
+- Edge cases: no signal (No connection message, nothing plays), signal back (plays), a thumbnail that cannot load (plain card), a title with quotes and angle brackets, addresses made to look like YouTube (`youtube.com.evil.example`, `youtube.com@evil.example`), `intent:`, `tel:`, `javascript:` and `file:` addresses.
+- Formatting checked 10 times at phone, tablet and desktop on the web build (`scripts/check-watch-it-done.py <size> 10`): the player sits in the card's place, the Loading words show and go, Stop video, Next and Previous still work, nothing overlaps.
+- On a real phone (cannot be done on the build computer; steps are in `docs/changes/GYM-56-in-page-video.md`): Ryan's Pixel in Expo Go, then an iPhone.
+**Function review** (each is checked before release, per GYM-80)
+- A tap on a video card on a phone shows YouTube's player inside the Exercise page; the page behind it does not change and the app is not left.
+- The video does not start by itself; it plays in the box after a tap on the player's play button, and full screen works from the player's own button.
+- A tap on the YouTube logo or the title opens YouTube outside the app; no other link or pop-up opens anything.
+- Loading, could not load (with Try again) and No connection show the words above.
+- Open in YouTube opens the video's YouTube page in the in-app browser sheet, and closing it comes back to the exercise.
+- Stop video, Next, Previous and a tap in Picked for today stop the video.
+**Acceptance**
+- [ ] On Ryan's Pixel in Expo Go, does a tapped video play inside the Exercise page for all eight test videos?
+- [ ] Does the same hold on an iPhone, and does the web still play in the page?
+- [ ] With no signal, does it say "No connection. The video will play when you are back online."?
+- [ ] Nothing in this sub-task ships to production until GYM-56.5 has passed on iPhone, Android and web.
 
 ## GYM-57 How to do it, collapsed, under the exercise tiles
 **Layer:** 1 (Browse and play)
