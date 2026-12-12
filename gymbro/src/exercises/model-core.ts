@@ -8,6 +8,7 @@
  * 2. Saved on this device before, and still the right size: play the saved copy, with no network.
  * 3. Otherwise download <server>/storage/v1/object/public/exercise-models/<path>, check its size and sha256 and only
  *    then save it. A file that arrives broken (wrong size or sha256) is fetched once more; broken twice is an error.
+ *    This is the same for the top 250 (the manifest) and for every other exercise (the library list, GYM-266).
  * 4. No connection and not saved: a clear error that says so, with Try again in the player.
  */
 
@@ -75,6 +76,17 @@ export const MESSAGES = {
   notSetUp: 'This build has no server address, so the 3D animation cannot be downloaded.',
 } as const;
 
+/**
+ * The models of every exercise outside the manifest, in the same bucket (library-models.ts, GYM-266). The list is
+ * big (all 2,871 exercises), so it is only read when an exercise is opened.
+ */
+export type Library = {
+  /** The library's line for this exercise, or undefined. */
+  entry(slug: string): ModelEntry | undefined;
+  /** Every line, to count what is saved. */
+  all(): ModelEntry[];
+};
+
 export type ModelSourceDeps = {
   manifest: Manifest;
   /** Bundled models by slug, or null when the build bundles none. */
@@ -82,6 +94,8 @@ export type ModelSourceDeps = {
   /** The Supabase project address, for example https://abc.supabase.co, or '' when the build has none. */
   serverUrl: string;
   store: ModelStore;
+  /** The rest of the library, or null or left out for a source with the manifest only. */
+  library?: Library | null;
 };
 
 /** The public address of a model in the bucket. */
@@ -89,21 +103,23 @@ export function modelUrl(serverUrl: string, bucket: string, path: string): strin
   return `${serverUrl.replace(/\/+$/, '')}/storage/v1/object/public/${bucket}/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-export function createModelSource({ manifest, bundled, serverUrl, store }: ModelSourceDeps) {
+export function createModelSource({ manifest, bundled, serverUrl, store, library = null }: ModelSourceDeps) {
   const entries = new Map(manifest.models.map((entry) => [entry.slug, entry]));
+  /** The model's line: the manifest first (the top 250), then the rest of the library. */
+  const entryFor = (slug: string): ModelEntry | undefined => entries.get(slug) ?? library?.entry(slug);
   // One download per model at a time: opening an exercise while Save for offline fetches it shares the same download.
   const running = new Map<string, { promise: Promise<ModelFile>; listeners: Set<(p: Progress) => void> }>();
 
-  /** True when this exercise can show a model in this build: bundled, or in the manifest with a server to ask. */
+  /** True when this exercise can show a model in this build: bundled, or listed with a server to ask. */
   function has(slug: string): boolean {
     if (bundled?.[slug] !== undefined) return true;
-    return entries.has(slug) && serverUrl !== '';
+    return serverUrl !== '' && entryFor(slug) !== undefined;
   }
 
   /** True when the model plays with no network: bundled, or saved before. */
   async function isSaved(slug: string): Promise<boolean> {
     if (bundled?.[slug] !== undefined) return true;
-    const entry = entries.get(slug);
+    const entry = entryFor(slug);
     return entry ? (await store.saved(entry)) !== null : false;
   }
 
@@ -130,7 +146,7 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
   async function get(slug: string, onProgress?: (p: Progress) => void, signal?: AbortSignal): Promise<ModelFile> {
     const module = bundled?.[slug];
     if (module !== undefined) return { kind: 'module', module };
-    const entry = entries.get(slug);
+    const entry = entryFor(slug);
     if (!entry) throw new ModelError('missing', MESSAGES.missing);
     if (!serverUrl) throw new ModelError('not-set-up', MESSAGES.notSetUp);
     const saved = await store.saved(entry);
@@ -160,7 +176,7 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
     slugs: string[],
     onStep: (step: { done: number; total: number; slug: string; progress?: Progress }) => void
   ): Promise<{ saved: number; total: number; error?: ModelError }> {
-    const wanted = slugs.filter((slug) => bundled?.[slug] === undefined && entries.has(slug));
+    const wanted = slugs.filter((slug) => bundled?.[slug] === undefined && entryFor(slug) !== undefined);
     let done = 0;
     for (const slug of wanted) {
       try {
@@ -179,7 +195,7 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
   async function notSaved(slugs: string[]): Promise<string[]> {
     const out: string[] = [];
     for (const slug of slugs) {
-      if (bundled?.[slug] !== undefined || !entries.has(slug)) continue;
+      if (bundled?.[slug] !== undefined || entryFor(slug) === undefined) continue;
       if (!(await isSaved(slug))) out.push(slug);
     }
     return out;
@@ -191,7 +207,8 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
     get,
     saveAll,
     notSaved,
-    usage: () => store.usage(manifest.models),
+    // The library list holds the top 250 too, under the same names, so each saved model is counted once.
+    usage: () => store.usage(library ? [...manifest.models, ...library.all()] : manifest.models),
     clear: () => store.clear(),
     /** True when this build downloads models (no bundled models, and a server address). */
     downloads: bundled === null && serverUrl !== '',

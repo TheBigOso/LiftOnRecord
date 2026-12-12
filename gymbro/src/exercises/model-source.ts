@@ -14,12 +14,18 @@
  *
  * Downloads come from <EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/exercise-models/<path>, the public bucket
  * made by supabase/migrations/10700_exercise_models_bucket.sql; no key is needed to read it.
+ *
+ * Every exercise in the library, all 2,871, is listed (GYM-266, issue 928 part A): the top 250 in the manifest and
+ * the rest in library-models.ts, read only when an exercise is opened. The files in the bucket are small: each
+ * holds the exercise's own movement and equipment, and the Studio clay body they all share ships once with the app
+ * (body.ts, body-join.ts).
  */
 
 import { useSyncExternalStore } from 'react';
 
 import manifestJson from '@/data/model-manifest.json';
 
+import { library } from './library-models';
 import { createModelSource, type Manifest, type ModelError } from './model-core';
 import { modelStore } from './model-store';
 
@@ -36,6 +42,7 @@ export const models = createModelSource({
   bundled,
   serverUrl: (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim(),
   store: modelStore,
+  library,
 });
 
 /** The saved models line and the Save for offline progress, shared by the Workout screen and Profile. */

@@ -2,7 +2,9 @@
 /**
  * Node unit test for the model source rules (GYM-241, src/exercises/model-core.ts) with a fake store and a fake
  * network: bundled models, a saved copy used with no network, a broken download fetched once more, no connection,
- * server errors, one shared download, Save for offline and Clear. Run with scripts/check-model-source.py, which
+ * server errors, one shared download, Save for offline and Clear; the rest of the library in the same bucket
+ * (GYM-266); and putting the shared body back into an exercise's small file (body-join.ts).
+ * Run with scripts/check-model-source.py, which
  * compiles src/exercises/model-core.ts and this file to plain JavaScript and runs it with `node --test`.
  */
 
@@ -10,6 +12,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 
+import { bodiesNeeded, joinBody, NotAModel, readGlb, UnknownBody, writeGlb } from './body-join';
 import {
   BrokenDownload,
   checkFile,
@@ -19,6 +22,7 @@ import {
   modelUrl,
   ServerAnswer,
   sizeText,
+  type Library,
   type Manifest,
   type ModelEntry,
   type ModelFile,
@@ -257,4 +261,175 @@ test('the real manifest: 250 models, unique slugs and paths with their sha, ever
     assert.equal(m.path, `${m.slug}/${m.sha256.slice(0, 12)}.glb`);
     assert.ok(m.bytes > 0 && m.bytes <= 5 * 1024 * 1024, `${m.slug} size`);
   }
+});
+
+// The whole library (GYM-266): every exercise outside the manifest is in the same bucket, listed in library-models.ts.
+
+const libraryFiles: Record<string, Buffer> = { 'razor-curl': bytesOf('razor'), 'jack-step': bytesOf('jack') };
+Object.assign(files, libraryFiles);
+const fakeLibrary: Library = {
+  entry: (slug) => (Object.hasOwn(libraryFiles, slug) ? entryFor(slug, libraryFiles[slug]) : undefined),
+  all: () => Object.entries(libraryFiles).map(([slug, data]) => entryFor(slug, data)),
+};
+const withLibrary = (store: ModelStore, bundled: Record<string, number> | null = null, serverUrl = SERVER) =>
+  createModelSource({ manifest, bundled, serverUrl, store, library: fakeLibrary });
+
+test('library: an exercise outside the top 250 downloads from the same bucket, is saved, then opens with no network', async () => {
+  const fake = fakeStore();
+  const s = withLibrary(fake.store);
+  assert.equal(s.has('razor-curl'), true);
+  assert.equal(await s.isSaved('razor-curl'), false);
+  const seen: Progress[] = [];
+  assert.equal((await s.get('razor-curl', (p) => seen.push(p))).kind, 'uri');
+  assert.deepEqual(fake.requests, [`${SERVER}/storage/v1/object/public/exercise-models/${fakeLibrary.entry('razor-curl')!.path}`]);
+  assert.equal(seen.at(-1)!.received, libraryFiles['razor-curl'].length);
+  fake.goOffline();
+  assert.equal((await s.get('razor-curl')).kind, 'uri');
+  assert.equal(fake.requests.length, 1, 'the saved copy needs no request');
+  assert.equal(await s.isSaved('razor-curl'), true);
+});
+
+test('library: the same checks as the top 250: a damaged file is fetched once more, and each failure says what happened', async () => {
+  const kind = (wanted: string) => (e: unknown) => e instanceof ModelError && e.kind === wanted;
+  const damaged = fakeStore(['damaged']);
+  assert.equal((await withLibrary(damaged.store).get('jack-step')).kind, 'uri');
+  assert.deepEqual(damaged.agains, [false, true]);
+  await assert.rejects(withLibrary(fakeStore(['damaged', 'short']).store).get('jack-step'), kind('broken'));
+  // The bucket has no such file yet (not uploaded): a server answer, never "offline".
+  await assert.rejects(withLibrary(fakeStore([404]).store).get('jack-step'), kind('server'));
+  const offline = fakeStore();
+  offline.goOffline();
+  await assert.rejects(withLibrary(offline.store).get('jack-step'), kind('offline'));
+  assert.equal(offline.saved.size, 0);
+  offline.goOnline();
+  assert.equal((await withLibrary(offline.store).get('jack-step')).kind, 'uri');
+});
+
+test('library: the manifest wins for the top 250, a build with no server address downloads nothing, and unknown ids have no model', async () => {
+  const fake = fakeStore();
+  const s = withLibrary(fake.store);
+  await s.get('push-up');
+  assert.deepEqual(fake.requests, [`${SERVER}/storage/v1/object/public/exercise-models/${entry('push-up').path}`]);
+  const none = withLibrary(fakeStore().store, { 'push-up': 1 }, '');
+  assert.equal(none.has('razor-curl'), false);
+  assert.equal(none.has('push-up'), true);
+  assert.equal(none.downloads, false);
+  await assert.rejects(none.get('razor-curl'), (e: unknown) => e instanceof ModelError && e.kind === 'not-set-up');
+  await assert.rejects(s.get('not-an-exercise'), (e: unknown) => e instanceof ModelError && e.kind === 'missing');
+  assert.equal(s.has('not-an-exercise'), false);
+  // Without the library list nothing changes for the manifest.
+  assert.equal(source(fakeStore().store).has('razor-curl'), false);
+});
+
+test('library: Save for offline and the saved count cover library models, and Clear removes them', async () => {
+  const fake = fakeStore();
+  const s = withLibrary(fake.store);
+  assert.deepEqual(await s.notSaved(['razor-curl', 'jack-step', 'push-up', 'not-an-exercise']), ['razor-curl', 'jack-step', 'push-up']);
+  assert.deepEqual(await s.saveAll(['razor-curl', 'jack-step'], () => {}), { saved: 2, total: 2 });
+  assert.deepEqual(await s.usage(), { count: 2, bytes: libraryFiles['razor-curl'].length + libraryFiles['jack-step'].length, counted: true });
+  await s.clear();
+  assert.deepEqual(await s.notSaved(['razor-curl']), ['razor-curl']);
+});
+
+// The shared body (issue 928 part A): an exercise's small file names the body as a second buffer; joinBody puts it back.
+
+const bodyBin = Uint8Array.from({ length: 22 }, (_, i) => 200 + i); // not a multiple of 4, as a real file may be
+const ownBin = Uint8Array.from({ length: 10 }, (_, i) => i + 1);
+const smallFile = () =>
+  writeGlb(
+    {
+      asset: { version: '2.0' },
+      buffers: [{ byteLength: 10 }, { byteLength: 22, uri: 'studio-clay-body-abc.bin' }],
+      bufferViews: [
+        { buffer: 0, byteOffset: 4, byteLength: 6 },
+        { buffer: 1, byteLength: 8 },
+        { buffer: 1, byteOffset: 8, byteLength: 14, target: 34962 },
+      ],
+      nodes: [{ name: 'Armature é' }],
+    },
+    ownBin
+  );
+const slice = (bin: Uint8Array, view: { byteOffset?: number; byteLength: number }) => Array.from(bin.subarray(view.byteOffset ?? 0, (view.byteOffset ?? 0) + view.byteLength));
+
+test('body: a small file and the body join into one whole model with the same data in every view', () => {
+  const small = smallFile();
+  assert.deepEqual(bodiesNeeded(small), ['studio-clay-body-abc.bin']);
+  for (const body of [bodyBin, bodyBin.buffer.slice(0)]) {
+    const whole = joinBody(small, (uri) => (uri === 'studio-clay-body-abc.bin' ? body : undefined));
+    const { json, bin } = readGlb(whole);
+    assert.deepEqual(json.buffers, [{ byteLength: bin.length }], 'one buffer, inside the file');
+    assert.equal(bin.length % 4, 0);
+    assert.deepEqual(bodiesNeeded(whole), []);
+    const views = json.bufferViews!;
+    assert.ok(views.every((view) => view.buffer === 0));
+    assert.deepEqual(slice(bin, views[0]), [5, 6, 7, 8, 9, 10]);
+    assert.deepEqual(slice(bin, views[1]), Array.from(bodyBin.subarray(0, 8)));
+    assert.deepEqual(slice(bin, views[2]), Array.from(bodyBin.subarray(8, 22)));
+    assert.equal((views[2] as { target?: number }).target, 34962, 'everything else in a view is kept');
+    assert.deepEqual(json.nodes, [{ name: 'Armature é' }], 'names survive, also outside ASCII');
+    assert.equal(new DataView(whole).getUint32(8, true), whole.byteLength, 'the file says its own length');
+    // Joining again changes nothing: the result is an ordinary whole model.
+    assert.equal(joinBody(whole, () => undefined), whole);
+  }
+});
+
+test('body: a whole model is left alone, an unknown or wrong body is refused, and a file that is not a model says so', () => {
+  const whole = writeGlb({ asset: { version: '2.0' }, buffers: [{ byteLength: 10 }], bufferViews: [{ buffer: 0, byteLength: 10 }] }, ownBin);
+  assert.equal(joinBody(whole, () => assert.fail('a whole model asks for no body')), whole);
+  assert.deepEqual(bodiesNeeded(whole), []);
+  assert.throws(() => joinBody(smallFile(), () => undefined), (e: unknown) => e instanceof UnknownBody && e.uri === 'studio-clay-body-abc.bin' && e.message.includes('does not have the body'));
+  assert.throws(() => joinBody(smallFile(), () => bodyBin.subarray(0, 20)), UnknownBody, 'a body of the wrong length is not used');
+  assert.throws(() => readGlb(new TextEncoder().encode('<html>not a model</html>').buffer as ArrayBuffer), NotAModel);
+  assert.throws(() => readGlb(new ArrayBuffer(4)), NotAModel);
+  const noBin = writeGlb({ asset: { version: '2.0' } }, new Uint8Array(0));
+  assert.equal(readGlb(noBin).bin.length, 0);
+});
+
+test('the real lists: all 2,871 exercises in the library list, the top 250 the same in the manifest, small files, a frame for every one outside the top 250', async () => {
+  const { existsSync, readFileSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const app = process.env.GYM_APP ?? process.cwd();
+  const read = (file: string) => JSON.parse(readFileSync(join(app, file), 'utf8'));
+  type Row = [number, string, number[]?, number?, number?, number[]?, Record<string, string[]>?];
+  const data = read('src/data/library-models.json') as { commit: string; body: string; count: number; totalBytes: number; models: Record<string, Row> };
+  const ids = (read('src/data/exercise-index.json') as [string, string, string[]][]).map((row) => row[0]);
+  const top = new Map((read('src/data/model-manifest.json') as Manifest).models.map((m) => [m.slug, m]));
+  const reviewed = { ...read('src/data/top50-frames.json'), ...read('src/data/top250-frames.json') } as Record<string, unknown>;
+  assert.match(data.commit, /^[0-9a-f]{40}$/, 'made from one commit, never a branch');
+  assert.equal(ids.length, 2871);
+  assert.deepEqual(Object.keys(data.models).sort(), [...ids].sort(), 'one line per exercise in the app, no more and no fewer');
+  assert.equal(data.count, ids.length);
+  // The body the files name ships with the app, under the name that holds its sha256.
+  const bodyFile = join(app, 'assets/models/body', data.body);
+  assert.ok(existsSync(bodyFile), `${data.body} is in assets/models/body`);
+  assert.equal(createHash('sha256').update(readFileSync(bodyFile)).digest('hex').slice(0, 12), /^studio-clay-body-([0-9a-f]{12})\.bin$/.exec(data.body)?.[1]);
+  assert.ok(readFileSync(join(app, 'src/exercises/body-files.ts'), 'utf8').includes(`'${data.body}'`), 'body-files.ts names the body');
+  assert.ok(statSync(bodyFile).size < 2 * 1024 * 1024, 'the body adds little to the install');
+  let total = 0;
+  let framed = 0;
+  for (const [slug, row] of Object.entries(data.models)) {
+    const [bytes, sha256, box, clip, lying, views, see] = row;
+    total += bytes;
+    assert.match(sha256, /^[0-9a-f]{64}$/, slug);
+    assert.ok(Number.isInteger(bytes) && bytes > 10_000 && bytes <= 600_000, `${slug} is a small file (${bytes} bytes)`);
+    const inManifest = top.get(slug);
+    if (inManifest) assert.deepEqual([bytes, sha256, `${slug}/${sha256.slice(0, 12)}.glb`], [inManifest.bytes, inManifest.sha256, inManifest.path], `${slug} is the same file in the manifest`);
+    if (reviewed[slug]) {
+      assert.ok(inManifest, `${slug} is one of the top 250`);
+      assert.equal(row.length, 2, `${slug} keeps its reviewed frame`);
+      continue;
+    }
+    framed += 1;
+    assert.ok(box && box.length === 6 && box.every(Number.isFinite), `${slug} box`);
+    assert.ok(box![3] > box![0] && box![4] > box![1] && box![5] > box![2], `${slug} box has a size`);
+    assert.ok(typeof clip === 'number' && clip >= 0.5 && clip <= 120, `${slug} clip length ${clip}`);
+    assert.ok(lying === 0 || lying === 1, `${slug} lying`);
+    assert.ok(views && views.length === 6 && views.every((v) => Number.isInteger(v) && v >= -180 && v <= 180), `${slug} angles`);
+    if (see) for (const [angle, parts] of Object.entries(see)) assert.ok(['front', 'side', 'back'].includes(angle) && parts.length > 0 && parts.every((part) => typeof part === 'string'), `${slug} see-through`);
+  }
+  assert.equal(total, data.totalBytes);
+  assert.equal(top.size, 250);
+  assert.equal(framed, 2621);
+  // The whole library fits the Storage of Supabase's free plan (1 GB) with room to spare.
+  assert.ok(total < 500 * 1024 * 1024, `all the small files together are ${Math.round(total / 1e6)} MB`);
 });

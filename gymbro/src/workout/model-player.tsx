@@ -14,7 +14,8 @@
  * The model file comes from src/exercises/model-source.ts (GYM-241): bundled in test builds; in server builds
  * downloaded from Supabase Storage the first time the exercise is opened (with progress shown), checked, saved on the
  * device and played from the saved copy after that, with no network. Not saved and offline shows a clear message
- * with Try again.
+ * with Try again. Every exercise in the library is in Storage this way (GYM-266), as a small file with only its own
+ * movement and equipment; the Studio clay body they share ships with the app and is put back before parsing.
  */
 
 /* eslint-disable react/no-unknown-property -- the three.js elements of @react-three/fiber take attach, args, position and object */
@@ -30,6 +31,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { bodyBytes, savedModelBytes } from '@/exercises/body';
+import { bodiesNeeded, joinBody, UnknownBody } from '@/exercises/body-join';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
 import { ModelError, sizeText, type ModelFile, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
@@ -54,9 +57,28 @@ type Props = {
 };
 
 /**
+ * The model's bytes when it came from Storage: the browser already holds them, a phone reads its saved file. A model
+ * from Storage holds only the exercise's own movement and equipment (issue 928 part A, GYM-266); the Studio clay
+ * body it names ships with the app and is put back here (src/exercises/body-join.ts), which gives the loader one
+ * ordinary, complete model. A file that is already whole comes back as it is.
+ */
+async function wholeModel(file: Exclude<ModelFile, { kind: 'module' }>): Promise<ArrayBuffer> {
+  const data = file.kind === 'bytes' ? file.data : await savedModelBytes(file.uri);
+  const names = bodiesNeeded(data);
+  if (names.length === 0) return data;
+  const bodies = new Map<string, ArrayBuffer>();
+  for (const name of names) {
+    const body = bodyBytes(name);
+    if (!body) throw new UnknownBody(name);
+    bodies.set(name, await body);
+  }
+  return joinBody(data, (name) => bodies.get(name));
+}
+
+/**
  * Reads the glb. A bundled model: a web address from the bundle on the web; on phones fiber's loader reads the
- * bundled file itself. A saved model on a phone: its file address (fiber's loader reads file: addresses through
- * expo-file-system). A model in the browser: the checked bytes, parsed directly.
+ * bundled file itself. A model from Storage (saved on a phone, or the checked bytes in the browser): made whole
+ * with the shared body, then parsed directly.
  */
 function loadModel(file: ModelFile): Promise<Loaded> {
   return new Promise((resolve, reject) => {
@@ -68,12 +90,11 @@ function loadModel(file: ModelFile): Promise<Loaded> {
     };
     const failed = (error: unknown) => reject(error instanceof Error ? error : new Error('The model could not be loaded.'));
     const loader = new GLTFLoader();
-    if (file.kind === 'bytes') {
-      loader.parse(file.data, '', done, failed);
+    if (file.kind !== 'module') {
+      wholeModel(file).then((data) => loader.parse(data, '', done, failed), failed);
       return;
     }
-    const url = file.kind === 'uri' ? file.uri : Platform.OS === 'web' ? Asset.fromModule(file.module).uri : file.module;
-    loader.load(url, done, undefined, failed);
+    loader.load(Platform.OS === 'web' ? Asset.fromModule(file.module).uri : file.module, done, undefined, failed);
   });
 }
 

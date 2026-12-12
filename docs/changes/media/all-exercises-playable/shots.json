@@ -1,0 +1,6 @@
+{
+  "shots": [
+    { "name": "list-chest", "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1", "steps": [ { "scroll": "ex-row-band-chest-fly", "wait": 600 } ] }
+  ],
+  "checks": ["python3 scripts/check-model-source.py 3"]
+}

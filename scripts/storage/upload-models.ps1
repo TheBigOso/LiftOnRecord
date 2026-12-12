@@ -1,3 +1,10 @@
+# SUPERSEDED (GYM-266, issue 928 part A). Use scripts/storage/upload-models.mjs instead, or press Run workflow on
+# "Upload exercise models" in GitHub Actions. The bucket now holds a small file per exercise (without the shared
+# Studio clay body) for all 2,871 exercises, made and checked by that script; this one compared the whole model files
+# with the manifest, which now lists the small files, so it would refuse every file. It stops here on purpose.
+Write-Host 'This script is superseded. Run: node --experimental-strip-types --no-warnings scripts/storage/upload-models.mjs  (see its first lines), or use the "Upload exercise models" workflow in GitHub Actions.' -ForegroundColor Yellow
+exit 1
+
 <#
 .SYNOPSIS
   Uploads the top 250 exercise models (glb) to the exercise-models bucket in Supabase Storage (GYM-241).

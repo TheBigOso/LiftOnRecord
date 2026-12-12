@@ -1,10 +1,13 @@
 /**
- * The 3D model panel and Working muscles (GYM-52, GYM-07, GYM-238). Exercises with a model (the top 50, GYM-235)
- * play it in the 3D player (model-player.tsx, loaded only when needed). The next 200 of the top 250 (GYM-240) are
- * downloaded from Storage (GYM-241) and play the same way; a build with no server address to download from (test
- * builds) shows their still picture with a note instead. Every other exercise keeps the clearly labelled stand-in box. Play, the camera angle, the speed and the time stamps work on both; the state carries over
- * when the exercise changes, as GYM-52 asks. On the 3D player the user can also drag left or right to turn the model
- * all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
+ * The 3D model panel and Working muscles (GYM-52, GYM-07, GYM-238). Every exercise in the library plays its model
+ * in the 3D player (model-player.tsx, loaded only when needed): the top 50 (GYM-235) from the app in builds that
+ * carry them, every other one downloaded from Storage the first time the exercise is opened and saved on the
+ * device (the top 250, GYM-241; the whole library, GYM-266).
+ * A build with no server address to download from (the builds made for the check scripts) keeps two stand-ins: one
+ * of the next 200 (GYM-240) shows its still picture with a note, and an exercise outside the top 250 shows the
+ * clearly labelled stand-in box. Play, the camera angle, the speed and the time stamps work on all of them; the
+ * state carries over when the exercise changes, as GYM-52 asks. On the 3D player the user can also drag left or
+ * right to turn the model all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
  */
 
 import { Image } from 'expo-image';
@@ -52,7 +55,8 @@ export function ModelBox({
   // One of the next 200 in a build that cannot download it (no server address): picture only.
   const later = !real && slug ? nextExercise(slug) : undefined;
   const listed = real?.exercise ?? later;
-  // The top 250 list their own muscles; the rest keep the stand-in list by group until GYM-07.
+  // The top 250 list their own muscles; the rest (which have a model but no row of their own) keep the stand-in list
+  // by group until GYM-07.
   const muscles = listed ? { main: listed.main, helping: listed.helpers } : workingMuscles(group);
   const still = later && slug ? pictureFor(slug) : undefined;
   const length = real ? real.frame.clipSeconds : clipLength;
