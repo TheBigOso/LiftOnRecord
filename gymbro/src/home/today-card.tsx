@@ -8,7 +8,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button, TextLink } from '@/components/button';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { openPickExercises } from '@/pick/enter';
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     flexShrink: 1,
   },
-  goalText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.text },
+  goalText: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.text },
   block: { gap: spacing.lg },
   blockWide: { flexDirection: 'row', alignItems: 'center', gap: spacing.xl },
   text: { gap: spacing.sm },

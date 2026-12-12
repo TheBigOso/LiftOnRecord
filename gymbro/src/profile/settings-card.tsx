@@ -64,7 +64,7 @@ export function SettingsCard() {
         </View>
       ) : null}
       <View style={styles.group}>
-        <Text style={type.label}>Leaderboard opens sorted by</Text>
+        <Text style={type.fieldLabel}>Leaderboard opens sorted by</Text>
         <Choice
           label="Leaderboard opens sorted by"
           testID="leaderboard-sort"

@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 
@@ -198,12 +198,12 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, padding: spacing.md },
   headText: { flex: 1, minWidth: 0, gap: 2 },
   name: { fontFamily: fonts.bodySemiBold, fontSize: 17, color: colors.text },
-  summary: { fontFamily: fonts.body, fontSize: 14, color: colors.textMuted },
+  summary: { fontFamily: fonts.body, fontSize: textSize.body, color: colors.textMuted },
   chevron: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: colors.accent },
   body: { gap: spacing.md, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

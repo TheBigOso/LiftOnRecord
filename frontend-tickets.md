@@ -7411,3 +7411,38 @@ Ideas for later; explore before committing.
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
+
+---
+
+## GYM-255 Readability and tap targets on every screen
+**Layer:** 1 (Flow and design)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** all screens (1 to 13, and 3a, 4a, 4b, 4c, 7a, 8a, 9a, 2a)
+**Build**
+- Asked for by Ryan on 2026-12-09: "the app flow should be number one and app design should be number one." He picked this item from the ranked top 20 of the flow and design review (docs/reviews/2026-11-30-flow-review.md).
+- Every screen is audited at phone size, and the same checks run at tablet and desktop: text contrast against the colour behind it meets WCAG AA (4.5 to 1 for body text, 3 to 1 for large text and icons); every tappable control is at least 44 by 44 px (hitSlop is enough for a small icon on a phone); body text is at least 15 px and short labels at least 12 px; every icon-only button has an accessibility label and a role.
+- Fixes go in the theme first (src/constants/theme.ts: the `textSize` floor, `type.small` at 15 px, `type.label` at 13 px, the new `type.fieldLabel` and `type.tag`, and `hitSlopFor`), then in each component that set its own smaller size or box.
+- `gymbro/scripts/check-a11y.py` opens every screen of a test export in a real browser and reports text contrast, icon contrast, tap size, missing names or roles and text size. It reads src/shell/routes.ts and fails when a screen there is not in its own list, so a screen added later cannot slip out of the audit. It exits 1 on any failure.
+- Kept as Ryan decided: the bright orange #FF7A1A (he chose it over a deeper, higher contrast one). Lettering on that orange stays black and bold (`colors.onAccent`), which gives 8 to 1; white on the same orange is 2.6 to 1 and fails AA.
+- Open point: CLAUDE.md says all lettering is white. Lettering on orange is the one exception and needs Ryan's yes, with the two numbers above.
+- Not in this ticket: the Home layout (GYM-254, GYM-280) and the Exercise page layout (GYM-250, GYM-283). Only token level and font size fixes reach them.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- scripts/check-a11y.py at phone, tablet and desktop over every screen in src/shell/routes.ts, plus the states that only open on a tap (a day of the week calendar, a workout idea, the Edit page of a saved workout, Workout with no last time): a before report and an after report.
+- Edge cases: the 320 wide phone (no sideways scroll), the 360 wide phone (the bottom bar labels still fit on one line), an empty field (its placeholder is measured too), a disabled control (left out, as WCAG allows), text over the animation or a picture (listed as skipped, never passed silently).
+- The check scripts of the touched screens: check-home, check-pick, check-profile, check-workout-settings, check-coach, check-stats, check-shell, check-leaderboard, check-saved-detail, check-suggested-weight, check-sync.
+- Formatting checked at phone 390x844, tablet 820x1180 and desktop 1440x900, with screenshots in docs/changes/GYM-255-a11y/.
+**Function review** (each is checked before release, per GYM-80)
+- `textSize`, `type.small`, `type.label`, `type.fieldLabel`, `type.tag`, `hitSlopFor` in src/constants/theme.ts: every screen reads its sizes from them, and nothing sets a smaller size of its own.
+- `check-a11y.py` `missing_screens`: adding a screen to routes.ts without adding it to the audit fails the check.
+- `check-a11y.py` `behind`, `icon_ratio`: the colour behind a run of text and an icon's own colour are read from the page, and text over a picture is skipped rather than passed.
+**Acceptance**
+- [ ] `python3 scripts/check-a11y.py phone tablet desktop` on a test export reports 0 contrast, 0 tap size, 0 name or role and 0 text size failures, or every remaining one is named in the change note with the ticket that owns it.
+- [ ] No screen gains sideways scroll from 320 to 1440 wide, and the bottom bar labels still fit on one line at 360 wide.
+- [ ] tsc, eslint and the check scripts of the touched screens pass.
+- [ ] Nothing in this ticket ships to production until GYM-255.4 has passed.
+**Skill tasks** (kept inside this ticket)
+- [x] GYM-255.1 `skill:design`: theme tokens for the readability floor and for text on orange.
+- [x] GYM-255.2 `skill:expo-app`: per component fixes for small text, small tap areas and missing names.
+- [x] GYM-255.3 `skill:qa`: scripts/check-a11y.py with a before and an after report, and screenshots at phone, tablet and desktop.
+- [ ] GYM-255.4 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-255.5 Function review: go through each function review line and record the result.

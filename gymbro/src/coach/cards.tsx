@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: type.heading,
   subhead: { ...type.label, color: colors.accent, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: spacing.xs },
-  advice: { ...type.small, fontSize: 13, marginTop: spacing.xs },
+  advice: { ...type.small, marginTop: spacing.xs },
   rows: { gap: spacing.sm },
   row: { gap: 2, paddingVertical: spacing.sm, borderTopWidth: 1, borderTopColor: colors.line },
   rowHead: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.md },
