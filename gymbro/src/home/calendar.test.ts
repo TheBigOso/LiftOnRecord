@@ -8,9 +8,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { pointOf, swipeBetween, swipeStep } from './swipe';
+
 import {
   addDays,
   canPlan,
+  msToNextDay,
+  selectedDay,
   weekOffsetOf,
   fullDay,
   lastTwoDays,
@@ -214,5 +218,86 @@ test('GYM-280: weeks ahead are named and counted from this week', () => {
     assert.equal(weekTitle('2026-12-11', 1), 'Next week');
     assert.equal(weekCountText(0, 1), 'Tap a day to plan it');
     assert.equal(weekCountText(2, 0), '2 workouts this week');
+  }
+});
+
+test('GYM-280 fix: the day shown with no tap is today, and a tap wins', () => {
+  const today = '2026-12-12';
+  const keys = weekDays(weekStartFor(today, 0));
+  const days = new Map([
+    ['2026-12-11', [{ day: '2026-12-11' }]],
+    ['2026-12-10', [{ day: '2026-12-10' }]],
+  ]);
+  for (let run = 0; run < 10; run += 1) {
+    // Today, not the last day trained (yesterday): the defect the validator found.
+    assert.equal(selectedDay(days, keys, today, null), today);
+    assert.equal(selectedDay(new Map(), keys, today, null), today);
+    // A tap wins, days still to come included.
+    assert.equal(selectedDay(days, keys, today, '2026-12-13'), '2026-12-13');
+    assert.equal(selectedDay(days, keys, today, '2026-12-10'), '2026-12-10');
+    // A day tapped in another week does not stick to this one.
+    assert.equal(selectedDay(days, keys, today, '2026-12-01'), today);
+    // A week gone by: the newest day trained in it, else its last day.
+    const before = weekDays(weekStartFor(today, -1));
+    assert.equal(selectedDay(days, before, today, null), before[6]);
+    assert.equal(selectedDay(new Map(), before, today, null), before[6]);
+    // A week ahead: its first day.
+    const ahead = weekDays(weekStartFor(today, 1));
+    assert.equal(selectedDay(days, ahead, today, null), ahead[0]);
+  }
+});
+
+test('GYM-280 fix: today moves on its own at midnight', () => {
+  for (let run = 0; run < 10; run += 1) {
+    const at = (text: string) => msToNextDay(new Date(text).getTime());
+    assert.equal(at('2026-12-12T23:59:50'), 10_000);
+    assert.equal(at('2026-12-12T00:00:00'), 86_400_000);
+    assert.equal(at('2026-12-12T12:00:00'), 43_200_000);
+    assert.ok(at('2026-12-12T23:59:59.999') >= 1);
+    // Never zero or negative, so the wait can never spin.
+    assert.ok(msToNextDay(Date.now()) >= 1);
+  }
+});
+
+test('GYM-280 fix: a tap is not a swipe, and a swipe goes the way it was made', () => {
+  for (let run = 0; run < 10; run += 1) {
+    // A tap: no distance, so the week stays.
+    assert.equal(swipeStep(0, 0), 0);
+    assert.equal(swipeStep(3, 4), 0);
+    assert.equal(swipeStep(-30, 2), 0, 'under the threshold');
+    // A clear sideways swipe pages the way it was made: right is the week before, left the week after.
+    assert.equal(swipeStep(90, 5), -1);
+    assert.equal(swipeStep(-90, 5), 1);
+    assert.equal(swipeStep(50, 0), -1, 'exactly the threshold');
+    // Mostly up and down (a scroll) pages nothing.
+    assert.equal(swipeStep(60, 200), 0);
+    // A distance that is not a number can never page: this is the defect that made a web tap jump a week.
+    assert.equal(swipeStep(Number.NaN, Number.NaN), 0);
+    assert.equal(swipeStep(Number.NaN, 0), 0);
+    assert.equal(swipeStep(Number.POSITIVE_INFINITY, 0), 0);
+  }
+});
+
+test('GYM-280 fix: the point of a tap is read from every shape an event comes in', () => {
+  for (let run = 0; run < 10; run += 1) {
+    // React Native on a phone: pageX on the event itself.
+    assert.deepEqual(pointOf({ nativeEvent: { pageX: 12, pageY: 34 } }), { x: 12, y: 34 });
+    // A browser touch: the point is only in the touch list, and touches is empty on the release.
+    assert.deepEqual(pointOf({ nativeEvent: { touches: [], changedTouches: [{ pageX: 7, pageY: 8 }] } }), { x: 7, y: 8 });
+    assert.deepEqual(pointOf({ nativeEvent: { touches: [{ pageX: 5, pageY: 6 }] } }), { x: 5, y: 6 });
+    // A mouse or pointer event on the web.
+    assert.deepEqual(pointOf({ pageX: 1, pageY: 2 }), { x: 1, y: 2 });
+    assert.deepEqual(pointOf({ clientX: 3, clientY: 4 }), { x: 3, y: 4 });
+    // Nothing readable: null, so nothing is taken for a swipe.
+    assert.equal(pointOf({ nativeEvent: {} }), null);
+    assert.equal(pointOf({ nativeEvent: { touches: [], changedTouches: [] } }), null);
+    assert.equal(pointOf(undefined), null);
+    assert.equal(pointOf(null), null);
+    // The old code read nativeEvent.pageX, which a browser touch event does not have: that is what this guards.
+    assert.equal(swipeBetween(pointOf({ nativeEvent: {} }), pointOf({ nativeEvent: {} })), 0);
+    assert.equal(swipeBetween({ x: 10, y: 10 }, { x: 11, y: 12 }), 0, 'a tap');
+    assert.equal(swipeBetween({ x: 200, y: 10 }, { x: 60, y: 20 }), 1, 'swiped left');
+    assert.equal(swipeBetween({ x: 60, y: 10 }, { x: 200, y: 20 }), -1, 'swiped right');
+    assert.equal(swipeBetween(null, { x: 1, y: 1 }), 0);
   }
 });

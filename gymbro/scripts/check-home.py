@@ -13,7 +13,7 @@ import asyncio, sys, json, datetime
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8082')
-SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (820, 1180), 'tablet1024': (1024, 768), 'desktop': (1440, 900)}
 GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching']
 fails = []; checks = 0
 
@@ -275,7 +275,7 @@ async def run(size, reps):
             # 12 Favorites and Recent workouts (slice 3A)
             await home(pg)
             ok(await shown(pg, 'favorites') and await shown(pg, 'recent-workouts'), f'{size} no Favorites or Recent workouts')
-            ok('Yesterday: 4 sets of 8 at 70 kg' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
+            ok('Yesterday: 4 sets of 8 at 154.3 lb' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
             ok('Not done in 9 days' in (await text(pg, 'fav-row-pull-up') or ''), f'{size} fav old line {await text(pg,"fav-row-pull-up")!r}')
             ok('Not done yet' in (await text(pg, 'fav-row-dumbbell-lateral-raise') or ''), f'{size} fav never line')
             ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')
@@ -350,8 +350,9 @@ async def run(size, reps):
             await click(pg, 'last-session-go-pro')
             ok(await on(pg, '/go-pro'), f'{size} locked Go Pro went to {await path(pg)}')
             await home(pg, '?plan=pro')
-            ok(await text(pg, 'last-session-numbers') == '7 sets, 2,240 kg moved', f'{size} last session numbers {await text(pg,"last-session-numbers")!r}')
-            ok(await text(pg, 'last-session-change') == '+590 kg from last time', f'{size} last session change {await text(pg,"last-session-change")!r}')
+            # GYM-280 fix: Home shows weights in the person's own unit, so these are lb like the day's card above.
+            ok(await text(pg, 'last-session-numbers') == '7 sets, 4,937.6 lb moved', f'{size} last session numbers {await text(pg,"last-session-numbers")!r}')
+            ok(await text(pg, 'last-session-change') == '+1,300.1 lb from last time', f'{size} last session change {await text(pg,"last-session-change")!r}')
             await click(pg, 'see-stats')
             ok(await on(pg, '/stats'), f'{size} See stats went to {await path(pg)}')
             await home(pg, '?history=0')

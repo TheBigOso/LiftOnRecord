@@ -9,8 +9,8 @@
  * groups, so the strip's state lives in useWeek on Home.
  */
 
-import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type GestureResponderEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
@@ -28,6 +28,7 @@ import {
   newestTrained,
   planAheadWeeks,
   recentDayName,
+  selectedDay,
   togglePlanned,
   weekCountText,
   weekDays,
@@ -39,6 +40,7 @@ import {
 } from './calendar';
 import { muscleGroups } from './groups';
 import { cardStyle, DayDetail, dayGroups, ForwardIcon, useWorkoutDays } from './day-workouts';
+import { pointOf, swipeBetween, type Point } from './swipe';
 
 export type DayMark = 'dot' | 'fill';
 
@@ -84,6 +86,9 @@ export function DayCell({
       accessibilityRole="button"
       accessibilityLabel={`${longDay(day, today)}${isToday ? ', today' : ''}, ${what}`}
       accessibilityState={{ selected, disabled: off }}
+      // On the web accessibilityState alone does not reach the page, so a screen reader could not tell which day
+      // was picked (GYM-280 fix): aria-selected says it outright.
+      aria-selected={selected}
       disabled={off}
       testID={testID}
       onPress={onPress}
@@ -119,10 +124,13 @@ export function useWeek() {
 
   const earliest = earliestOffset(days, today);
   const keys = weekDays(weekStartFor(today, offset));
-  const visible = keys.filter((key) => daysFrom(key, today) >= 0);
-  // The day tapped, else the newest day trained this week, else today (this week), the last day (a past week) or
-  // the first day (a week ahead).
-  const selected = picked && keys.includes(picked) ? picked : (newestTrained(days, keys, today) ?? visible[visible.length - 1] ?? keys[0]);
+  // The day tapped, else today (this week), else the newest day trained, the last day gone by (a past week) or the
+  // first day (a week ahead). Today comes first, so Home opens on today and not on yesterday (GYM-280 fix).
+  const selected = selectedDay(days, keys, today, picked);
+
+  // Goes up on every tap that picks a day, so Home can bring the day's card into view (GYM-280 fix). It starts at
+  // 0, so a fresh Home never scrolls on its own.
+  const [picks, setPicks] = useState(0);
 
   const page = (step: number) => {
     const next = Math.min(planAheadWeeks, Math.max(earliest, offset + step));
@@ -130,10 +138,16 @@ export function useWeek() {
     setOffset(next);
     setPicked(null);
   };
+  /** Picks the day tapped in the strip. */
+  const pick = (key: string) => {
+    setPicked(key);
+    setPicks((count) => count + 1);
+  };
   /** Shows a day: pages to its week and picks it (the last two days under the strip). */
   const show = (key: string) => {
     setOffset(Math.min(planAheadWeeks, Math.max(earliest, weekOffsetOf(key, today))));
     setPicked(key);
+    setPicks((count) => count + 1);
   };
   const plan = session.plannedDays;
   const togglePlan = (key: string, group: string) => {
@@ -143,11 +157,11 @@ export function useWeek() {
     else delete rest[key];
     setSession({ plannedDays: rest });
   };
-  return { today, units, days, offset, earliest, keys, selected, plan, setPicked, page, show, togglePlan };
+  return { today, units, days, offset, earliest, keys, selected, plan, picks, pick, page, show, togglePlan };
 }
 
 export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<ViewStyle> }) {
-  const { today, days, offset, earliest, keys, selected, plan, setPicked, page, show } = week;
+  const { today, days, offset, earliest, keys, selected, plan, pick, page, show } = week;
   const goTo = useGoTo();
   const count = countOn(days, keys);
   const last = newestTrained(days, keys, today);
@@ -156,20 +170,47 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
   const canBack = offset > earliest;
   const canForward = offset < planAheadWeeks;
 
-  // A sideways swipe over the days pages too: right for the week before, left for the week after.
-  const touch = useRef<{ x: number; y: number } | null>(null);
-  const onTouchStart = (event: GestureResponderEvent) => {
-    touch.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+  // A sideways swipe over the days pages too: right for the week before, left for the week after. A tap stays a tap:
+  // it moves almost nothing, so it pages nothing, and the day it is on selects it. Touch on the web, touch on a
+  // phone and a mouse drag all go through pointOf and swipeBetween, which only page on a clear sideways distance
+  // and never on a point they cannot read (GYM-280 fix; before this a web tap jumped to next week).
+  const from = useRef<Point | null>(null);
+  const pageNow = useRef(page);
+  useEffect(() => {
+    pageNow.current = page;
+  });
+  const endAt = (to: Point | null) => {
+    const start = from.current;
+    from.current = null;
+    const step = swipeBetween(start, to);
+    if (step !== 0) pageNow.current(step);
   };
-  const onTouchEnd = (event: GestureResponderEvent) => {
-    const from = touch.current;
-    touch.current = null;
-    if (!from) return;
-    const dx = event.nativeEvent.pageX - from.x;
-    const dy = event.nativeEvent.pageY - from.y;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 2) return;
-    page(dx > 0 ? -1 : 1);
-  };
+  const row = useRef<React.ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    // A mouse drag on the web: only pointer events carry it, and their point sits on the event itself. Touch is
+    // left to the touch handlers below, so one swipe is never counted twice.
+    const node = row.current as unknown as HTMLElement | null;
+    if (Platform.OS !== 'web' || !node || typeof node.addEventListener !== 'function') return;
+    const down = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      from.current = pointOf(event);
+      // Hold the pointer, so the release is reported here even when the mouse has been dragged off the strip.
+      try {
+        node.setPointerCapture(event.pointerId);
+      } catch {
+        // Older browsers without pointer capture: the release is still caught when it happens over the strip.
+      }
+    };
+    const up = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') endAt(pointOf(event));
+    };
+    node.addEventListener('pointerdown', down);
+    node.addEventListener('pointerup', up);
+    return () => {
+      node.removeEventListener('pointerdown', down);
+      node.removeEventListener('pointerup', up);
+    };
+  }, []);
 
   return (
     <View style={[styles.wrap, style]} testID="week-calendar">
@@ -206,7 +247,16 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
             <ForwardIcon size={22} color={colors.text} />
           </Pressable>
         </View>
-        <View style={styles.row} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <View
+          ref={row}
+          style={styles.row}
+          onTouchStart={(event) => {
+            from.current = pointOf(event);
+          }}
+          onTouchEnd={(event) => endAt(pointOf(event))}
+          onTouchCancel={() => {
+            from.current = null;
+          }}>
           {keys.map((key, index) => (
             <View key={key} style={styles.column}>
               <Text style={type.label}>{weekdayHeads()[index]}</Text>
@@ -220,7 +270,7 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
                 testID={`week-day-${index}`}
                 planned={canPlan(key, today) && (plan[key]?.length ?? 0) > 0}
                 allowFuture
-                onPress={() => setPicked(key)}
+                onPress={() => pick(key)}
               />
             </View>
           ))}
@@ -240,6 +290,7 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
               accessibilityRole="button"
               accessibilityLabel={`${recentDayName(key, today)}, ${what}. Show that day`}
               accessibilityState={{ selected: key === selected }}
+              aria-selected={key === selected}
               testID={`recent-day-${index}`}
               onPress={() => show(key)}
               style={({ pressed }) => [styles.recentDay, key === selected && styles.recentOn, pressed && styles.pressed]}>
