@@ -9,6 +9,8 @@ import type { HistoryEntry } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
+import { localDaysBetween, workoutMinutes } from '../numbers/trusted';
+
 export type Units = 'lb' | 'kg';
 
 export type StatsSet = { weight: number; reps: number; done: boolean; half?: boolean };
@@ -87,12 +89,9 @@ export function shortDate(daysAgo: number, now = new Date()): string {
   return `${months[date.getMonth()]} ${date.getDate()}`;
 }
 
-/** Whole local days between a time and now. */
+/** Whole local days between a time and now (tested in several time zones at 11:59 pm, GYM-917). */
 export function daysSince(time: number, now = new Date()): number {
-  const then = new Date(time);
-  const a = new Date(then.getFullYear(), then.getMonth(), then.getDate()).getTime();
-  const b = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  return Math.max(0, Math.round((b - a) / 86400000));
+  return localDaysBetween(time, now.getTime());
 }
 
 function joinGroups(groups: string[]): string {
@@ -118,10 +117,12 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
       name: exercise.name,
       sets: exercise.sets.map((set: PlannedSet) => ({ weight: set.weight, reps: set.reps, done: set.done, half: set.half })),
     }));
-    // Measured from the start when the finished workout has it (set at Finish), else 2.5 minutes a checked set.
-    const started = workout.startedAt;
+    // Measured from the start when the finished workout has it (set at Finish), leaving out breaks of more than
+    // 30 minutes between checked sets (GYM-917), else 2.5 minutes a checked set.
     const allSets = exercises.flatMap((exercise) => exercise.sets);
-    const minutes = started && started < workout.finishedAt ? Math.round((workout.finishedAt - started) / 60000) : Math.round(setCount(allSets.filter((set) => set.done)) * 2.5);
+    const doneTimes = workout.exercises.flatMap((exercise) => exercise.sets.map((set) => set.doneAt));
+    const measured = workoutMinutes(workout.startedAt, workout.finishedAt, doneTimes);
+    const minutes = measured ?? Math.round(setCount(allSets.filter((set) => set.done)) * 2.5);
     return {
       key: `today-${workout.finishedAt}`,
       name: workoutName(workout.name, workout.groups, daysAgo, now),

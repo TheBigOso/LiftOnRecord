@@ -11,12 +11,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
+import { NumberDoneBar, numberDoneIds } from '@/components/number-done-bar';
 import { TextField } from '@/components/text-field';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 import { setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+
+import { weighInQuestion } from '../numbers/trusted';
 
 import { addWeighIn, getProfile, setHeight, useProfile } from './store';
 import { Card, Choice, Message, SmallButton, shared } from './ui';
@@ -33,6 +36,7 @@ import {
   weightText,
   weightValue,
   type Units,
+  type Weight,
 } from './units';
 
 type Note = { text: string; warn: boolean };
@@ -97,6 +101,8 @@ export function BodyCard() {
   const [weight, setWeight] = useState('');
   const [weightNote, setWeightNote] = useState<Note | null>(null);
   const [unusual, setUnusual] = useState(false);
+  // A weigh-in more than 15 percent off the last one waits here for Save anyway or Fix it (GYM-917).
+  const [oddWeight, setOddWeight] = useState<{ weight: Weight; question: string } | null>(null);
 
   // Leaving the page saves a changed height, or puts it back (GYM-165).
   const draftRef = useRef({ height, units });
@@ -126,17 +132,33 @@ export function BodyCard() {
     setWeight('');
     setWeightNote(null);
     setUnusual(false);
+    setOddWeight(null);
   };
 
-  const logWeight = () => {
-    const parsed = parseWeight(weight, units);
-    setUnusual(false);
-    if (!parsed) return setWeightNote({ text: weightMessage, warn: true });
+  const saveWeight = (parsed: Weight) => {
+    setOddWeight(null);
     setUnusual(weightUnusual(parsed));
     const day = today();
     addWeighIn(day, parsed);
     setWeight('');
     setWeightNote({ text: `Logged ${weightText(parsed, units)} for ${dayText(day)}.`, warn: false });
+  };
+
+  const logWeight = () => {
+    const parsed = parseWeight(weight, units);
+    setUnusual(false);
+    setOddWeight(null);
+    if (!parsed) return setWeightNote({ text: weightMessage, warn: true });
+    // Ask first when it is more than 15 percent off the last weigh-in, like 7.8 after 78 (GYM-917).
+    const { weighIns } = getProfile();
+    const last = weighIns[weighIns.length - 1];
+    const question = last ? weighInQuestion(weightValue(last.weight, units), parsed.value, units) : null;
+    if (question) {
+      setWeightNote(null);
+      setOddWeight({ weight: parsed, question });
+      return;
+    }
+    saveWeight(parsed);
   };
 
   const latest = profile.weighIns[profile.weighIns.length - 1];
@@ -193,9 +215,14 @@ export function BodyCard() {
           <TextField
             label={`Body weight today (${units})`}
             value={weight}
-            onChangeText={setWeight}
+            onChangeText={(text) => {
+              setWeight(text);
+              setOddWeight(null);
+            }}
             keyboardType="decimal-pad"
             inputMode="decimal"
+            returnKeyType="done"
+            inputAccessoryViewID={numberDoneIds.body}
             placeholder={units === 'lb' ? 'For example 205.5' : 'For example 93.2'}
             onSubmitEditing={logWeight}
             testID="weight-box"
@@ -203,7 +230,33 @@ export function BodyCard() {
         </View>
         <SmallButton label="Log weight" primary testID="log-weight" style={styles.inlineButton} onPress={logWeight} />
       </View>
+      <NumberDoneBar id={numberDoneIds.body} />
       <Message text={weightNote?.text ?? ''} tone={weightNote?.warn ? 'warn' : 'info'} testID="weight-message" />
+      {oddWeight ? (
+        <View style={styles.ask} testID="weight-odd-jump">
+          <Message text={oddWeight.question} tone="warn" testID="weight-odd-jump-question" />
+          <View style={styles.askButtons}>
+            <SmallButton
+              label="Save anyway"
+              accessibilityLabel={`Save ${weightText(oddWeight.weight, units)} anyway`}
+              testID="weight-odd-jump-save"
+              style={styles.askButton}
+              onPress={() => saveWeight(oddWeight.weight)}
+            />
+            <SmallButton
+              label="Fix it"
+              primary
+              accessibilityLabel="Fix the weight before saving"
+              testID="weight-odd-jump-fix"
+              style={styles.askButton}
+              onPress={() => {
+                setOddWeight(null);
+                setWeightNote({ text: 'Not logged. Fix the number and press Log weight.', warn: false });
+              }}
+            />
+          </View>
+        </View>
+      ) : null}
       <Message text={unusual ? unusualWeightMessage : ''} tone="warn" testID="weight-unusual" />
       <Text style={type.bodyBold} testID="latest-weigh-in">
         {latest ? `Latest weigh-in: ${weightText(latest.weight, units)} on ${dayText(latest.day)}` : 'No weigh-ins yet'}
@@ -231,6 +284,9 @@ export function BodyCard() {
 const styles = StyleSheet.create({
   inline: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
   inlineButton: { minHeight: 52, minWidth: 72 },
+  ask: { gap: spacing.sm },
+  askButtons: { flexDirection: 'row', gap: spacing.sm },
+  askButton: { flex: 1, minHeight: 48 },
   chart: { flexDirection: 'row', height: 132, gap: spacing.sm, paddingTop: spacing.xs },
   chartScale: { justifyContent: 'space-between', paddingVertical: 2 },
   plot: {

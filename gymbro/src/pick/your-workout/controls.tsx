@@ -6,6 +6,7 @@
 import { useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { NumberDoneBar, numberDoneIds } from '@/components/number-done-bar';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 
 import { cleanTyping, raw, readTyped, show } from './numbers';
@@ -69,54 +70,60 @@ export function NumberBox({
     );
   }
   return (
-    <TextInput
-      accessibilityLabel={label}
-      testID={testID}
-      value={draft ?? show(value)}
-      inputMode="decimal"
-      keyboardType="decimal-pad"
-      selectTextOnFocus={Platform.OS !== 'web'}
-      onFocus={(event) => {
-        typedSomething.current = false;
-        setDraft(raw(value));
-        // On the web the number is selected a moment after focus (Safari needs the wait), but never once typing
-        // has begun: a late select would swallow a fast first key, so "-3" became 3 (validation, GYM-90).
-        if (Platform.OS === 'web') {
-          const node = event.target as unknown as { select?: () => void };
-          setTimeout(() => {
-            if (!typedSomething.current) node.select?.();
-          }, 0);
-        }
-      }}
-      onChangeText={(text) => {
-        typedSomething.current = true;
-        // A minus is never taken: with onMinus it stays in the box until it is deleted, and the caller says why.
-        if (text.includes('-') && onMinus) {
-          onMinus();
-          setDraft(`-${cleanTyping(text)}`);
-          return;
-        }
-        setDraft(cleanTyping(text));
-      }}
-      onBlur={commit}
-      onSubmitEditing={commit}
-      {...(Platform.OS === 'web'
-        ? ({
-            onKeyPress: (event: { nativeEvent: { key: string; ctrlKey?: boolean; metaKey?: boolean }; target?: { blur?: () => void } }) => {
-              const { key, ctrlKey, metaKey } = event.nativeEvent;
-              // A key that types: the browser sends no change when the same number is typed over itself.
-              if ((key.length === 1 && !ctrlKey && !metaKey) || key === 'Backspace' || key === 'Delete') typedSomething.current = true;
-              // Escape puts the old number back.
-              if (key === 'Escape') {
-                cancelled.current = true;
-                setDraft(null);
-                (event.target as { blur?: () => void } | undefined)?.blur?.();
-              }
-            },
-          } as object)
-        : {})}
-      style={[styles.box, styles.input, wide && styles.boxWide]}
-    />
+    <>
+      {/* The Done key on top of the iPhone keypad (GYM-917); nothing on Android and the web. */}
+      <NumberDoneBar id={numberDoneIds.yourWorkout} />
+      <TextInput
+        accessibilityLabel={label}
+        testID={testID}
+        value={draft ?? show(value)}
+        inputMode="decimal"
+        keyboardType="decimal-pad"
+        returnKeyType="done"
+        inputAccessoryViewID={numberDoneIds.yourWorkout}
+        selectTextOnFocus={Platform.OS !== 'web'}
+        onFocus={(event) => {
+          typedSomething.current = false;
+          setDraft(raw(value));
+          // On the web the number is selected a moment after focus (Safari needs the wait), but never once typing
+          // has begun: a late select would swallow a fast first key, so "-3" became 3 (validation, GYM-90).
+          if (Platform.OS === 'web') {
+            const node = event.target as unknown as { select?: () => void };
+            setTimeout(() => {
+              if (!typedSomething.current) node.select?.();
+            }, 0);
+          }
+        }}
+        onChangeText={(text) => {
+          typedSomething.current = true;
+          // A minus is never taken: with onMinus it stays in the box until it is deleted, and the caller says why.
+          if (text.includes('-') && onMinus) {
+            onMinus();
+            setDraft(`-${cleanTyping(text)}`);
+            return;
+          }
+          setDraft(cleanTyping(text));
+        }}
+        onBlur={commit}
+        onSubmitEditing={commit}
+        {...(Platform.OS === 'web'
+          ? ({
+              onKeyPress: (event: { nativeEvent: { key: string; ctrlKey?: boolean; metaKey?: boolean }; target?: { blur?: () => void } }) => {
+                const { key, ctrlKey, metaKey } = event.nativeEvent;
+                // A key that types: the browser sends no change when the same number is typed over itself.
+                if ((key.length === 1 && !ctrlKey && !metaKey) || key === 'Backspace' || key === 'Delete') typedSomething.current = true;
+                // Escape puts the old number back.
+                if (key === 'Escape') {
+                  cancelled.current = true;
+                  setDraft(null);
+                  (event.target as { blur?: () => void } | undefined)?.blur?.();
+                }
+              },
+            } as object)
+          : {})}
+        style={[styles.box, styles.input, wide && styles.boxWide]}
+      />
+    </>
   );
 }
 

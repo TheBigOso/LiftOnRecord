@@ -1,0 +1,6 @@
+$ python3 scripts/check-trusted-numbers.py 10
+{"checks": 11, "runs": 10, "zones": ["America/Los_Angeles", "Asia/Kolkata", "Asia/Tokyo", "Pacific/Auckland", "UTC"], "unit_tests_passed": 130, "failed": 0}
+$ python3 scripts/check-sync.py
+{"checks": 719, "unit_tests_passed": 39, "runs": 1, "bundle_checked": false, "failed": 0}
+$ python3 scripts/check-stats-server.py
+{"checks": 91, "unit_tests_passed": 78, "runs": 1, "failed": 0}

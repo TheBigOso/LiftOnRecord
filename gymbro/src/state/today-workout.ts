@@ -22,6 +22,8 @@ export type PlannedSet = {
   done: boolean;
   /** The last row of a half set, like the 5th row of 4.5 sets (GYM-138). */
   half?: boolean;
+  /** When it was first checked off (Date.getTime()). Workout length leaves out long breaks with it (GYM-917). */
+  doneAt?: number;
 };
 
 export type FinishedWorkout = {

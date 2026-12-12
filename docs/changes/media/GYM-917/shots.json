@@ -1,0 +1,16 @@
+{
+  "shots": [
+    { "name": "profile-decimal-comma", "path": "/profile",
+      "steps": [ {"waitFor": "weight-box"}, {"scroll": "weight-box"}, {"fill": ["weight-box", "205,5"]}, {"click": "log-weight"}, {"wait": 500}, {"scroll": "weight-message", "wait": 600} ] },
+    { "name": "profile-odd-jump", "path": "/profile",
+      "steps": [ {"waitFor": "weight-box"}, {"scroll": "weight-box"}, {"fill": ["weight-box", "20,6"]}, {"click": "log-weight"}, {"wait": 500}, {"scroll": "weight-message", "wait": 300}, {"scroll": "card-body", "wait": 300}, {"scroll": "log-weight", "wait": 600} ] },
+    { "name": "set-decimal-comma", "path": "/workout?exercises=barbell-bench-press,dumbbell-pendlay-row&noAds=1",
+      "steps": [ {"waitFor": "sets-card"}, {"click": "set-1"}, {"wait": 500}, {"fill": ["set-weight-1", "155,5"]}, {"press": "Tab"}, {"wait": 500}, {"scroll": "set-row-1", "wait": 600} ] },
+    { "name": "set-odd-jump", "path": "/workout?exercises=barbell-bench-press,dumbbell-pendlay-row&noAds=1",
+      "steps": [ {"waitFor": "sets-card"}, {"click": "set-1"}, {"wait": 500}, {"fill": ["set-weight-1", "1550"]}, {"press": "Tab"}, {"wait": 500}, {"scroll": "set-row-1", "wait": 600} ] },
+    { "name": "profile-odd-jump-flow", "path": "/profile", "record": true,
+      "steps": [ {"waitFor": "weight-box"}, {"scroll": "weight-box", "wait": 800}, {"fill": ["weight-box", "20,6"]}, {"wait": 600}, {"click": "log-weight"}, {"wait": 1500},
+                 {"click": "weight-odd-jump-fix"}, {"wait": 1000}, {"fill": ["weight-box", "205,5"]}, {"wait": 600}, {"click": "log-weight"}, {"wait": 1500} ] }
+  ],
+  "checks": ["python3 scripts/check-trusted-numbers.py 10", "python3 scripts/check-sync.py", "python3 scripts/check-stats-server.py"]
+}

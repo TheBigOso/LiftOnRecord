@@ -12,8 +12,11 @@ import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
+import { NumberDoneBar, numberDoneIds } from '@/components/number-done-bar';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import type { PlannedSet } from '@/state/today-workout';
+
+import { setWeightQuestion } from '../numbers/trusted';
 
 import {
   addOne,
@@ -137,7 +140,8 @@ export function SetsCard({
 
   const checkOff = (index: number) => {
     onBeforeLog();
-    const next = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
+    // The time it was checked lets workout length leave out long breaks (GYM-917).
+    const next = rows.map((row, i) => (i === index ? { ...row, done: true, doneAt: Date.now() } : row));
     save(next);
     setOpen(-1);
     onChecked?.(index + 1);
@@ -186,12 +190,15 @@ export function SetsCard({
           onSubmitEditing={commitCount}
           inputMode="decimal"
           keyboardType="decimal-pad"
+          returnKeyType="done"
+          inputAccessoryViewID={numberDoneIds.sets}
           selectTextOnFocus
           style={styles.countBox}
         />
         <StepButton sign="+" label="One more set" testID="sets-more" onPress={more} />
         <Text style={[type.bodyBold, styles.countWord]}>sets</Text>
       </View>
+      <NumberDoneBar id={numberDoneIds.sets} />
       <Note text={message} testID="sets-message" onPress={() => setMessage('')} />
 
       <View style={styles.rows}>
@@ -252,6 +259,14 @@ function SetRow({
   onMessage: (text: string) => void;
 }) {
   const label = rowName(rows, index);
+  // A typed weight more than 15 percent off last time waits here for Keep it or Change it (GYM-917).
+  const [oddWeight, setOddWeight] = useState<{ weight: number; question: string } | null>(null);
+  const typedWeight = (weight: number) => {
+    const question = last && weight !== row.weight ? setWeightQuestion(last.weight, weight, units) : null;
+    if (question) return setOddWeight({ weight, question });
+    setOddWeight(null);
+    onChange({ weight });
+  };
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
   const lastText = lastLine(last, index, units);
   return (
@@ -347,9 +362,12 @@ function SetRow({
               label={`Weight, ${units}`}
               value={row.weight}
               index={index}
-              onStep={(direction) => onChange({ weight: stepWeight(row.weight, units, direction) })}
+              onStep={(direction) => {
+                setOddWeight(null);
+                onChange({ weight: stepWeight(row.weight, units, direction) });
+              }}
               parse={(typed) => parseWeight(typed, units)}
-              onValue={(weight) => onChange({ weight })}
+              onValue={typedWeight}
               onMessage={onMessage}
               lessLabel="Less weight"
               moreLabel="More weight"
@@ -367,8 +385,29 @@ function SetRow({
               moreLabel="More reps"
             />
           </View>
+          {oddWeight ? (
+            <View style={styles.ask} testID={`set-odd-jump-${index + 1}`}>
+              <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.askText} testID={`set-odd-jump-question-${index + 1}`}>
+                {oddWeight.question}
+              </Text>
+              <View style={styles.askButtons}>
+                <Button
+                  label="Keep it"
+                  variant="secondary"
+                  testID={`set-odd-jump-keep-${index + 1}`}
+                  onPress={() => {
+                    onChange({ weight: oddWeight.weight });
+                    setOddWeight(null);
+                  }}
+                  style={styles.askButton}
+                />
+                <Button label="Change it" variant="primary" testID={`set-odd-jump-change-${index + 1}`} onPress={() => setOddWeight(null)} style={styles.askButton} />
+              </View>
+            </View>
+          ) : null}
           <View style={styles.editorButtons}>
-            {!row.done ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
+            {/* While the odd-weight question waits, the set cannot be checked off with the old number by mistake. */}
+            {!row.done && !oddWeight ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
             <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />
           </View>
         </View>
@@ -425,6 +464,8 @@ function NumberLine({
         onSubmitEditing={commit}
         inputMode="decimal"
         keyboardType="decimal-pad"
+        returnKeyType="done"
+        inputAccessoryViewID={numberDoneIds.sets}
         selectTextOnFocus
         style={styles.numberBox}
       />
@@ -496,5 +537,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   editorButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  ask: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accent, backgroundColor: colors.background },
+  askText: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
+  askButtons: { flexDirection: 'row', gap: spacing.sm },
+  askButton: { flex: 1 },
   grow: { flexGrow: 1, flexBasis: 140 },
 });
