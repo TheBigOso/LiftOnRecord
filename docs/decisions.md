@@ -579,3 +579,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Exercise models stay on Supabase Storage (not jsDelivr or GitHub), including the 2,621 not uploaded yet; shrink them to fit if possible, otherwise the Supabase Pro plan (chat, 2026-12-12).
 - Year calendar on Stats: the small day squares stay; the year view is for looking, and tapping a month opens the month view where days are full size and tappable (chat, 2026-12-12; GYM-913, PR #999, #1015).
 - Keep the screen awake holds for the whole workout in progress, with no time limit (chat, 2026-12-12; GYM-294, PR #1000, #1015).
+- Remembering on the phone: picked muscle groups and exercises clear each new day; last time's numbers come only from checked-off sets; the made-up examples stay until his own data arrives; an "Erase everything on this phone" button goes in Settings with a confirm step (chat, 2026-12-12; GYM-257, PR #1017).
