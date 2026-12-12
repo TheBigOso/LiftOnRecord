@@ -10,7 +10,7 @@
 
 import { getSupabase } from '@/server/client';
 import { isServerOn } from '@/server/switch';
-import { daysBetween, lastTimeFromRows, loadHistory, localDay, type HistoryItem } from '@/sync';
+import { daysBetween, lastTimeFromRows, loadHistory, localDay, setsInOrder, type HistoryItem } from '@/sync';
 import { exerciseById } from '@/pick/library';
 import { getSession, setSession } from '@/state/session';
 
@@ -33,7 +33,7 @@ function nameOf(id: string) {
 
 /** One history line as Home and the Workout screen read it. */
 export function toEntry(item: HistoryItem): HistoryEntry {
-  return { id: item.exerciseId, name: nameOf(item.exerciseId), daysAgo: item.daysAgo, sets: item.sets, reps: item.reps, kg: item.kg, weight: item.weight, unit: item.unit };
+  return { id: item.exerciseId, name: nameOf(item.exerciseId), daysAgo: item.daysAgo, sets: item.sets, reps: item.reps, kg: item.kg, weight: item.weight, unit: item.unit, perSet: item.perSet };
 }
 
 function fetcher(userId: string) {
@@ -89,7 +89,7 @@ export async function fillLastTimes(ids: string[]) {
     if (error || !Array.isArray(data)) continue;
     const last = lastTimeFromRows(data);
     if (!last) continue;
-    found.push({ id, name: nameOf(id), daysAgo: daysBetween(last.day, today), sets: last.sets, reps: last.reps, kg: last.kg, weight: last.weight, unit: last.unit });
+    found.push({ id, name: nameOf(id), daysAgo: daysBetween(last.day, today), sets: last.sets, reps: last.reps, kg: last.kg, weight: last.weight, unit: last.unit, perSet: setsInOrder(data) });
   }
   if (!found.length) return;
   const history = [...getSession().history.filter((h) => !found.some((f) => f.id === h.id)), ...found].sort((a, b) => a.daysAgo - b.daysAgo);

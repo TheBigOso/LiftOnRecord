@@ -9,13 +9,22 @@
  * Pure functions only, so scripts/check-stats-server.py can test them.
  */
 
+import type { LastSet } from './last-sets';
+
 export type Suggestion = { weight: number | null; reps: number };
 
-/** One suggestion per row. Rows past the plan (a set added today) take the plan's last set. */
-export function suggestedSets(plan: { reps: number }[], rowCount: number, last?: { weight: number }): Suggestion[] {
-  const weight = last ? last.weight : null;
+/**
+ * One suggestion per row. Rows past the plan (a set added today) take the plan's last set. With last time known
+ * set by set, each set's weight is that same set's last time (GYM-916); a set past last time's sets takes last
+ * time's last set.
+ */
+export function suggestedSets(plan: { reps: number }[], rowCount: number, last?: { weight: number; perSet?: LastSet[] }): Suggestion[] {
   const fallback = plan.length > 0 ? plan[plan.length - 1].reps : 0;
-  return Array.from({ length: rowCount }, (_, index) => ({ weight, reps: plan[index]?.reps ?? fallback }));
+  const perSet = last?.perSet ?? [];
+  return Array.from({ length: rowCount }, (_, index) => ({
+    weight: last ? (perSet[index] ?? perSet[perSet.length - 1])?.weight ?? last.weight : null,
+    reps: plan[index]?.reps ?? fallback,
+  }));
 }
 
 function number(value: number): string {

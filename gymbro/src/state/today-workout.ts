@@ -105,12 +105,26 @@ export function useTodayWorkout(): TodayWorkout {
   );
 }
 
+/** Last time's numbers: the heaviest set, and every set in order when the history has them (GYM-916). */
+export type LastNumbers = { sets: number; reps: number; weight: number; perSet?: { weight: number; reps: number; half?: boolean }[] };
+
 /**
  * The sets an exercise starts with when it has none yet (GYM-183): last time's numbers when
  * "Use what I did last time" is on and there is a last time, else the standard sets and reps at weight 0.
+ * With last time's sets known one by one, each set starts at that same set's numbers (GYM-916): set 3 at last
+ * time's set 3, not set 1.
  */
-export function startingSets(last: { sets: number; reps: number; weight: number } | undefined, workout: TodayWorkout = current): PlannedSet[] {
+export function startingSets(last: LastNumbers | undefined, workout: TodayWorkout = current): PlannedSet[] {
   const useLast = workout.useLastTime && last;
+  if (useLast && last.perSet && last.perSet.length > 0) {
+    const perSet = last.perSet;
+    return perSet.map((set, index) => ({
+      weight: set.weight,
+      reps: set.reps,
+      done: false,
+      ...(set.half && index === perSet.length - 1 ? { half: true } : {}),
+    }));
+  }
   const from = useLast ? last : { sets: workout.standardSets, reps: workout.standardReps, weight: 0 };
   const perSet = useLast ? undefined : workout.standardRepsPerSet;
   const whole = Math.floor(from.sets);
@@ -124,7 +138,7 @@ export function startingSets(last: { sets: number; reps: number; weight: number 
 }
 
 /** One exercise's sets: the ones set already, or its starting sets. */
-export function setsFor(id: string, last?: { sets: number; reps: number; weight: number }, workout: TodayWorkout = current): PlannedSet[] {
+export function setsFor(id: string, last?: LastNumbers, workout: TodayWorkout = current): PlannedSet[] {
   return workout.sets[id] ?? startingSets(last, workout);
 }
 

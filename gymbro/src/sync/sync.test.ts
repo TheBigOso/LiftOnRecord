@@ -20,6 +20,7 @@ import {
   daysBetween,
   favoriteId,
   lastTimeFromRows,
+  setsInOrder,
   loadHistory,
   logPickedSet,
   recordsFromRows,
@@ -775,6 +776,19 @@ test('s7: history reads finished workouts page by page, newest first, one line p
   assert.equal(bench.weight, 110, 'the heaviest checked set');
   assert.equal(bench.reps, 6);
   assert.equal(bench.unit, 'lb');
+  // GYM-916: every checked set in order, so set 2 opens at last time's set 2.
+  assert.deepEqual(bench.perSet, [{ weight: 100, unit: 'lb', reps: 8 }, { weight: 110, unit: 'lb', reps: 6 }]);
+  assert.deepEqual(first.items[1].perSet, [{ weight: 100, unit: 'kg', reps: 5, half: true }]);
+  assert.deepEqual(
+    setsInOrder([
+      { set_number: 3, weight: 60, unit: 'kg', reps: 6, done: true },
+      { set_number: 1, weight: 135, unit: 'lb', reps: 10, done: true },
+      { set_number: 2, weight: 145, unit: 'lb', reps: 8, done: false },
+      { set_number: 2, weight: 150, unit: 'lb', reps: 8, done: true, deleted_at: '2026-12-01' },
+    ]),
+    [{ weight: 135, unit: 'lb', reps: 10 }, { weight: 60, unit: 'kg', reps: 6 }],
+    'by set number, checked and not deleted only'
+  );
   assert.equal(first.items[1].sets, 0.5, 'a half set counts 0.5');
   assert.equal(first.items[1].kg, 100);
   assert.equal(first.more, true);

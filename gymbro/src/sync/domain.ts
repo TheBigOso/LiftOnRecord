@@ -491,6 +491,18 @@ export function summarizeSets(sets: DoneSet[]): { sets: number; reps: number; we
   };
 }
 
+/** One checked set of last time, its weight as typed with its unit (GYM-916). */
+export type TypedSet = { weight: number; unit: WeightUnit; reps: number; half?: boolean };
+
+/** GYM-916: last time's checked sets in order of set number, so each set can open at that same set's numbers. */
+export function setsInOrder(sets: DoneSet[]): TypedSet[] {
+  return sets
+    .filter((s) => s.done !== false && !s.deleted_at)
+    .map((s, index) => ({ s, index, n: Number(s.set_number) }))
+    .sort((a, b) => (Number.isFinite(a.n) && Number.isFinite(b.n) && a.n !== b.n ? a.n - b.n : a.index - b.index))
+    .map(({ s }) => ({ weight: Number(s.weight), unit: s.unit === 'kg' ? 'kg' : 'lb', reps: Number(s.reps), ...(s.half ? { half: true } : {}) }));
+}
+
 /** GYM-08.2, GYM-89.4: the rows of get_last_session(p_exercise_id) as last time's numbers, with its day. */
 export function lastTimeFromRows(rows: (DoneSet & { day?: unknown })[]) {
   const summary = summarizeSets(rows);
@@ -509,6 +521,8 @@ export type HistoryItem = {
   weight: number;
   unit: WeightUnit;
   kg: number;
+  /** Every checked set in order (GYM-916). */
+  perSet?: TypedSet[];
 };
 
 /** A finished workout with its sets, as the history read asks for it (workout_sessions with set_logs and session_exercises). */
@@ -541,7 +555,7 @@ export function historyFromSessions(sessions: HistorySession[], today: string, s
       const summary = summarizeSets(sets);
       if (!summary) continue;
       seen.add(exerciseId);
-      out.push({ exerciseId, sessionId: session.id, day: session.day, daysAgo: daysBetween(session.day, today), ...summary });
+      out.push({ exerciseId, sessionId: session.id, day: session.day, daysAgo: daysBetween(session.day, today), ...summary, perSet: setsInOrder(sets) });
     }
   }
   return out;

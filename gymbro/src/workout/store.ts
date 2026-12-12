@@ -12,6 +12,7 @@ import { exerciseById } from '@/pick/library';
 import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type PlannedSet } from '@/state/today-workout';
 import { setSession, type Session } from '@/state/session';
 
+import { perSetIn } from './last-sets';
 import { fromKg } from './sets';
 import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
@@ -75,11 +76,20 @@ export function getSwappedOut(): string[] {
   return current.swappedOut;
 }
 
-/** Last time's numbers for an exercise, in the person's unit, from the history (stand-in, or the server's). */
+/**
+ * Last time's numbers for an exercise, in the person's unit, from the history (stand-in, or the server's), with
+ * every set in order when the history has them (GYM-916).
+ */
 export function lastTime(session: Session, id: string, units: 'lb' | 'kg') {
   const entry = session.history.find((item) => item.id === id);
   if (!entry) return undefined;
-  return { sets: entry.sets, reps: entry.reps, weight: entry.unit === undefined ? fromKg(entry.kg, units) : entryWeight(entry, units) };
+  const perSet = perSetIn(entry.perSet, units);
+  return {
+    sets: entry.sets,
+    reps: entry.reps,
+    weight: entry.unit === undefined ? fromKg(entry.kg, units) : entryWeight(entry, units),
+    ...(perSet ? { perSet } : {}),
+  };
 }
 
 export function exerciseName(id: string): string {

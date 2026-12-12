@@ -5,7 +5,8 @@
  */
 
 import { entryWeight, type HistoryEntry } from '@/home/history';
-import type { PlannedSet, TodayWorkout } from '@/state/today-workout';
+import type { LastNumbers, PlannedSet, TodayWorkout } from '@/state/today-workout';
+import { lastRowsOf, perSetIn } from '@/workout/last-sets';
 
 export type Units = TodayWorkout['units'];
 
@@ -167,18 +168,19 @@ export function summary(rows: PlannedSet[]): string {
  * Last time's numbers for an exercise in the person's unit. Stand-in: the history keeps one weight in kg
  * for every set; pounds are rounded to the nearest 5 lb. The server's per-set history (GYM-89.4) replaces it.
  */
-export function lastTimeFor(history: HistoryEntry[], id: string, units: Units): { sets: number; reps: number; weight: number } | undefined {
+export function lastTimeFor(history: HistoryEntry[], id: string, units: Units): LastNumbers | undefined {
   const entry = history.find((item) => item.id === id);
   if (!entry) return undefined;
   // Stand-in kg values stay as they were in kg; the server's exact weight is used when it is in the person's unit.
   const weight = units === 'kg' && entry.unit === undefined ? entry.kg : entryWeight(entry, units);
-  return { sets: entry.sets, reps: entry.reps, weight };
+  // Every set in order when the history has them, so each set row starts at that set's numbers (GYM-916).
+  const perSet = perSetIn(entry.perSet, units);
+  return { sets: entry.sets, reps: entry.reps, weight, ...(perSet ? { perSet } : {}) };
 }
 
-/** The rows of last time, one per set, for the "Last time" line of each set row. */
-export function lastRows(last: { sets: number; reps: number; weight: number } | undefined): { weight: number; reps: number }[] {
-  if (!last) return [];
-  return Array.from({ length: Math.ceil(last.sets) }, () => ({ weight: last.weight, reps: last.reps }));
+/** The rows of last time, one per set, for the "Last time" line of each set row (set by set when known, GYM-916). */
+export function lastRows(last: LastNumbers | undefined): { weight: number; reps: number }[] {
+  return lastRowsOf(last).map((row) => ({ weight: row.weight, reps: row.reps }));
 }
 
 /**

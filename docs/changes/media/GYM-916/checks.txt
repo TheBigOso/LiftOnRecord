@@ -1,0 +1,36 @@
+$ python3 scripts/check-last-sets.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 70, "failed": 0}
+$ python3 scripts/check-faster-logging.py 10
+{"checks": 5680, "runs": 10, "failed": 0}
+$ python3 scripts/check-suggested-weight.py 10
+{"checks": 2600, "runs": 10, "failed": 0}
+$ python3 scripts/check-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 220,
+ "fails": [
+  "phone empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-workout.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 214,
+ "fails": [
+  "tablet empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-workout.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 214,
+ "fails": [
+  "desktop empty suggestion sent"
+ ],
+ "notes": []
+}

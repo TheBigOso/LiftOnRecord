@@ -3,6 +3,8 @@
  * Every set starts unchecked; the first unchecked set is "Up next". Tap a set to open its editor,
  * one at a time. A checked set cannot be unchecked, only corrected. One fewer set keeps the removed
  * set so One more set brings it back exactly as it was.
+ * Faster logging (GYM-916): each set not yet done has a tick that logs it in one tap at the numbers shown, and
+ * plus and minus for weight and reps right on the row. Each set's "Last time" line is that same set's last time.
  */
 
 import { useState } from 'react';
@@ -27,6 +29,7 @@ import {
   stepWeight,
   upNextIndex,
 } from './sets';
+import { lastLine, tickLabel, type LastTime } from './last-sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
@@ -56,7 +59,7 @@ export function SetsCard({
   name: string;
   rows: PlannedSet[];
   units: 'lb' | 'kg';
-  last?: { sets: number; reps: number; weight: number };
+  last?: LastTime;
   /** The next exercise's name, or undefined on the last exercise. */
   nextName?: string;
   /** Called before a set is checked: starts the workout when none is in progress. */
@@ -239,7 +242,7 @@ function SetRow({
   row: PlannedSet;
   rows: PlannedSet[];
   units: 'lb' | 'kg';
-  last?: { sets: number; reps: number; weight: number };
+  last?: LastTime;
   suggestion?: Suggestion;
   upNext: boolean;
   open: boolean;
@@ -250,54 +253,91 @@ function SetRow({
 }) {
   const label = rowName(rows, index);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
-  const lastLine = last ? `Last time: ${last.weight > 0 ? `${formatNumber(last.weight)} ${units}` : 'bodyweight'} × ${last.reps}` : 'Not done before';
+  const lastText = lastLine(last, index, units);
   return (
     <View style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={
-          open
-            ? `Close ${label}`
-            : `${label}: ${numbers}${row.done ? ', done' : upNext ? ', up next' : ''}.${suggestion ? ` ${suggestedLabel(suggestion, units)}.` : ''} Change weight and reps`
-        }
-        accessibilityState={{ expanded: open }}
-        aria-expanded={open}
-        testID={`set-${index + 1}`}
-        onPress={onToggle}
-        style={({ pressed }) => [styles.rowHead, pressed && ui.pressed]}>
-        <View style={[styles.check, row.done && styles.checkOn]}>
-          {row.done ? <Text style={styles.checkMark}>{'✓'}</Text> : <Text style={styles.checkNumber}>{index + 1}</Text>}
-        </View>
-        <View style={styles.rowText}>
-          <View style={styles.rowTitleLine}>
-            {/* Sets in orange, weight and reps in white, so they read apart (GYM-283). */}
-            <Text style={styles.setLabel} testID={`set-label-${index + 1}`}>
-              {label}
+      <View style={styles.rowHead}>
+        {row.done ? (
+          // The same 44 px box as the tick, so done and not done line up.
+          <View style={styles.tick} testID={`set-checked-${index + 1}`}>
+            <View style={[styles.check, styles.checkOn]}>
+              <Text style={styles.checkMark}>{'✓'}</Text>
+            </View>
+          </View>
+        ) : (
+          // One tap logs the set at the numbers shown (GYM-916).
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tickLabel(label, row.weight, row.reps, units)}
+            testID={`set-tick-${index + 1}`}
+            hitSlop={5}
+            onPress={onDone}
+            style={({ pressed }) => [styles.tick, pressed && ui.pressed]}>
+            <View style={styles.check}>
+              <Text style={styles.checkNumber}>{index + 1}</Text>
+            </View>
+          </Pressable>
+        )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={
+            open
+              ? `Close ${label}`
+              : `${label}: ${numbers}${row.done ? ', done' : upNext ? ', up next' : ''}.${suggestion ? ` ${suggestedLabel(suggestion, units)}.` : ''} Change weight and reps`
+          }
+          accessibilityState={{ expanded: open }}
+          aria-expanded={open}
+          testID={`set-${index + 1}`}
+          onPress={onToggle}
+          style={({ pressed }) => [styles.rowOpenArea, pressed && ui.pressed]}>
+          <View style={styles.rowText}>
+            <View style={styles.rowTitleLine}>
+              {/* Sets in orange, weight and reps in white, so they read apart (GYM-283). */}
+              <Text style={styles.setLabel} testID={`set-label-${index + 1}`}>
+                {label}
+              </Text>
+              {upNext ? (
+                <View style={styles.badge} testID={`set-up-next-${index + 1}`}>
+                  <Text style={styles.badgeText}>Up next</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
+              {numbers}
             </Text>
-            {upNext ? (
-              <View style={styles.badge} testID={`set-up-next-${index + 1}`}>
-                <Text style={styles.badgeText}>Up next</Text>
+            {suggestion ? (
+              // The suggested weight beside the suggested reps (GYM-282). No last time: the weight is a dash.
+              <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
+                <Text style={styles.suggestedLabel}>Suggested</Text>
+                <Text style={styles.suggestedValue} testID={`set-suggested-weight-${index + 1}`}>
+                  {suggestedWeightText(suggestion, units)}
+                </Text>
+                <Text style={styles.suggestedValue} testID={`set-suggested-reps-${index + 1}`}>
+                  {suggestedRepsText(suggestion)}
+                </Text>
               </View>
             ) : null}
+            <Text style={type.small} testID={`set-last-${index + 1}`}>
+              {lastText}
+            </Text>
           </View>
-          <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
-            {numbers}
-          </Text>
-          {suggestion ? (
-            // The suggested weight beside the suggested reps (GYM-282). No last time: the weight is a dash.
-            <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
-              <Text style={styles.suggestedLabel}>Suggested</Text>
-              <Text style={styles.suggestedValue} testID={`set-suggested-weight-${index + 1}`}>
-                {suggestedWeightText(suggestion, units)}
-              </Text>
-              <Text style={styles.suggestedValue} testID={`set-suggested-reps-${index + 1}`}>
-                {suggestedRepsText(suggestion)}
-              </Text>
-            </View>
-          ) : null}
-          <Text style={type.small}>{lastLine}</Text>
+        </Pressable>
+      </View>
+      {!row.done && !open ? (
+        // Plus and minus right on the row, so a change needs no editor (GYM-916).
+        <View style={styles.quick} testID={`set-quick-${index + 1}`}>
+          <View style={styles.quickPair}>
+            <StepButton sign="-" label={`Less weight, set ${index + 1}`} testID={`set-quick-weight-less-${index + 1}`} onPress={() => onChange({ weight: stepWeight(row.weight, units, -1) })} />
+            <Text style={styles.quickWord}>{units}</Text>
+            <StepButton sign="+" label={`More weight, set ${index + 1}`} testID={`set-quick-weight-more-${index + 1}`} onPress={() => onChange({ weight: stepWeight(row.weight, units, 1) })} />
+          </View>
+          <View style={styles.quickPair}>
+            <StepButton sign="-" label={`Less reps, set ${index + 1}`} testID={`set-quick-reps-less-${index + 1}`} onPress={() => onChange({ reps: stepReps(row.reps, -1) })} />
+            <Text style={styles.quickWord}>reps</Text>
+            <StepButton sign="+" label={`More reps, set ${index + 1}`} testID={`set-quick-reps-more-${index + 1}`} onPress={() => onChange({ reps: stepReps(row.reps, 1) })} />
+          </View>
         </View>
-      </Pressable>
+      ) : null}
       {open ? (
         <View style={styles.editor} testID={`set-editor-${index + 1}`}>
           {/* Weight and reps side by side, on a phone too (GYM-283). */}
@@ -418,7 +458,12 @@ const styles = StyleSheet.create({
   rowDone: { borderColor: '#3A3A3A' },
   rowNext: { borderColor: colors.accent },
   rowOpen: { backgroundColor: '#202020' },
-  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, minHeight: touchTarget + 12 },
+  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.sm, minHeight: touchTarget + 12 },
+  rowOpenArea: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', padding: spacing.md, paddingLeft: spacing.xs, minHeight: touchTarget + 12 },
+  tick: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
+  quick: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
+  quickPair: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  quickWord: { minWidth: 36, textAlign: 'center', fontFamily: fonts.bodyBold, fontSize: 14, color: colors.textMuted },
   check: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   checkOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   checkMark: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.onAccent },

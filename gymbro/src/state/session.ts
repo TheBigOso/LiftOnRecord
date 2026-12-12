@@ -174,6 +174,22 @@ function startingSession(): Session {
       session.history = [];
       session.starredExercises = [];
     }
+    // ?lastSets=1 gives Barbell Bench Press last time set by set, as the server's history does (proof pictures, GYM-916).
+    if (query.get('lastSets') === '1') {
+      session.history = session.history.map((entry) =>
+        entry.id === 'barbell-bench-press'
+          ? {
+              ...entry,
+              perSet: [
+                { weight: 135, unit: 'lb', reps: 10 },
+                { weight: 145, unit: 'lb', reps: 8 },
+                { weight: 155, unit: 'lb', reps: 6 },
+                { weight: 155, unit: 'lb', reps: 6 },
+              ],
+            }
+          : entry
+      );
+    }
     if (query.get('unfinished') === '1') session.unfinishedEarlier = true;
     // ?ppl=1 turns the Push, Pull, Legs tags on (proof pictures, GYM-933).
     if (query.get('ppl') === '1') session.showPplTags = true;
