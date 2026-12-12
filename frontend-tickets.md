@@ -7411,3 +7411,52 @@ Ideas for later; explore before committing.
 - [x] GYM-249.1 skill:expo-app: detail screen 4b, Edit 4c, routes, store functions (updateSaved, markStarted, setViewing, findSaved).
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
+
+---
+
+## GYM-280 Home: plan workouts on coming days in the week calendar, show the last two days, and put Home in a new order
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-11 (voice, while testing main in Expo Go; GitHub issue 970): "For the calendar, we should be able to put future days in, like Saturday and Sunday." "And it should show me the last two days." Home order: "the calendar and then muscle groups. And then after the muscle groups, it should go Friday, December 11th, shoulders, chest. And then favorites and then recents." Builds on the week calendar (GYM-272, issue 846, PR 959). Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- Week calendar on Home: tapping a coming day (for example this Saturday or Sunday) lets a workout be planned for that day (pick muscle groups or a saved workout); the day then shows what is planned. A planned day carries an orange ring under its number.
+- The calendar also shows the last two days, with what was done on each, as two buttons under the strip ("Yesterday, Chest" and "Thursday, Rest day"). Tapping one shows that day.
+- Home order, top to bottom: the week calendar with the last two days, the muscle group tiles, the day's workout (the day and date with its muscle groups, for example "Friday, December 11 and Shoulders, Chest"), then favorites, then recents. GYM-254 works inside that order: the Today card, the banner ad on Free and Not trained lately sit between the day and favorites, and on a computer the Today card sits beside the calendar.
+- Files: `gymbro/src/home/week-strip.tsx` (the strip, useWeek, the picked day), `gymbro/src/home/day-workouts.tsx` (the day's card and the plan chips), `gymbro/src/home/calendar.ts` and `gymbro/src/home/swipe.ts` (the date and gesture logic, no React), `gymbro/src/app/(main)/(home)/index.tsx` (the order and bringing the day's card into view).
+- Taps and swipes: a tap selects the day it is on; a swipe pages one week only past a clear sideways distance (50 points, and more sideways than up and down), in the direction it was made. The point of a tap is read from whatever shape the event arrives in, because a web touch event carries no pageX of its own; a point that cannot be read never counts as a swipe.
+- The day shown before any tap is today. Today moves to the new day on its own when midnight passes, with no reload.
+- The picked day says so in the page (aria-selected), on the seven day cells and on the two last-two-days buttons.
+- Weights on Home are in the person's own unit everywhere: the day's card, Favorites, Recent workouts and Last session all use the same conversion, so the same lift never reads lb in one place and kg in another.
+- On a phone the day's card sits under the nine muscle group tiles, far below the fold, so a tap on a day or on a last-two-days button brings that card into view. The order itself does not change.
+- Open point: where a planned workout is kept (on the phone only, or a new server table) needs Ryan's go-ahead before a migration. Until then a plan lives in the session and is gone on a reload.
+- Design first: Jane updates the Home mockup at phone, tablet and desktop for Ryan's OK before more is built here.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- `gymbro/scripts/check-calendar.py` unit mode: the date functions, `selectedDay` (today shows before any tap), `msToNextDay` (today moves at midnight), `swipeStep`, `swipeBetween` and `pointOf` (a tap is never a swipe, a point that cannot be read never pages), `canPlan`, `togglePlanned`, `weekOffsetOf`, `lastTwoDays`, `recentDayName`, `fullDay`. Run 10 times in five time zones.
+- `gymbro/scripts/check-calendar.py browser <size>`: in a real browser with real touch events, a tap on every day of the strip picks that day and keeps the week; a swipe pages one week each way; a 20 px move and an up and down move page nothing; the same with a mouse; the day shown with no tap is today; exactly one day carries aria-selected; the day's card is on screen after every tap, from the strip and from the last two days; the order calendar, muscle groups, day still holds. Run at phone 390x844, tablet 820x1180 and desktop 1440x900.
+- `gymbro/scripts/check-home.py`: the order of the sections at every size, and Home's weights in the person's unit.
+- Plan a workout on a coming day, change it, remove it. The last two days show what was done, and show empty days clearly.
+- Edge cases: a brand new person with no history, Free and Pro, the arrows at their limits, a week with nothing in it, the turn of a month and a year, a tap on a day of another week, midnight while Home is open.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Week calendar: plan a coming day, change it, remove it, see the last two days.
+- A tap on a day picks that day and never moves the week, by touch and by mouse, on the web and on a phone.
+- A swipe moves one week in the direction it was made, and only past a clear distance.
+- Home opens on today, and today moves at midnight with no reload.
+- A screen reader can tell which day is picked.
+- Every weight on Home is in the person's own unit.
+- Home: calendar, muscle groups, the day's workout, favorites, recents, in that order, and the card that changes is on screen.
+**Acceptance**
+- [ ] Can you plan a workout on Saturday or Sunday from the calendar?
+- [ ] Does the calendar show the last two days?
+- [ ] Is Home in the order calendar, muscle groups, the day's workout, favorites, recents?
+- [ ] Does a tap on a day on a phone or tablet screen pick that day, and show you what changed?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-280.1 has passed.
+**Skill tasks**
+- [x] GYM-280.0 skill:expo-app: Built on main (PR 980): plan muscle groups on coming days, the last two days, the new Home order.
+- [x] GYM-280.3 skill:expo-app: The six defects of the validation run fixed on branch gym-280-calendar-fixes (change note `docs/changes/GYM-280-calendar-fixes/`): taps and swipes by touch, the changed card brought into view, today shown first, today moving at midnight, aria-selected, one unit on Home.
+- [ ] GYM-280.1 skill:qa: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-280.2 Function review: go through each function review line and record the result.
+- [ ] GYM-280.4 skill:postgres: Plans survive a reload and a restart. Needs Ryan's go-ahead first (where a plan is kept), then a table with row-level security, a migration and the sync queue. Left for Ryan, not built.
+- [ ] GYM-280.5 skill:expo-app: Plan a saved workout on a day, not only muscle groups, as Ryan's words ask ("pick muscle groups or a saved workout"). Waits on the storage answer in GYM-280.4, since a planned saved workout has to be kept somewhere. Left for Ryan, not built.

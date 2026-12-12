@@ -15,8 +15,6 @@ import {
   canPlan,
   msToNextDay,
   selectedDay,
-  weekDays,
-  weekStartFor,
   weekOffsetOf,
   fullDay,
   lastTwoDays,
