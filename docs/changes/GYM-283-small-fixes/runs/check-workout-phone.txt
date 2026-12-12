@@ -1,0 +1,11 @@
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 628,
+ "fails": [
+  "phone empty suggestion sent",
+  "phone empty suggestion sent",
+  "phone empty suggestion sent"
+ ],
+ "notes": []
+}

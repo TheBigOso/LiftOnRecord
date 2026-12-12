@@ -1,0 +1,37 @@
+=== check-pick phone 3 runs ===
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 213,
+ "fails": [
+  "phone no banner on Free",
+  "phone no banner on Free",
+  "phone no banner on Free"
+ ]
+}
+rc=0
+=== check-pick tablet820 3 runs ===
+{
+ "size": "tablet820",
+ "reps": 3,
+ "checks": 213,
+ "fails": [
+  "tablet820 no banner on Free",
+  "tablet820 no banner on Free",
+  "tablet820 no banner on Free"
+ ]
+}
+rc=0
+=== check-pick desktop 3 runs ===
+{
+ "size": "desktop",
+ "reps": 3,
+ "checks": 213,
+ "fails": [
+  "desktop no banner on Free",
+  "desktop no banner on Free",
+  "desktop no banner on Free"
+ ]
+}
+rc=0
+GROUP EXIT=0

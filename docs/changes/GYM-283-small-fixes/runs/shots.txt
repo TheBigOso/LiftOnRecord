@@ -1,0 +1,2 @@
+pictures in /home/claude/wt/fixsmall/docs/changes/GYM-283-small-fixes/shots
+EXIT=0
