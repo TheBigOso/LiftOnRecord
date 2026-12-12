@@ -123,15 +123,27 @@ async def browser_mode(size, reps):
             return await page.get_attribute(f'[data-testid="{tid}"]', 'aria-selected')
 
         async def touch_tap(tid):
-            b = await box(tid)
-            if not b:
-                return False
-            await page.touchscreen.tap(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
-            await page.wait_for_timeout(450)
-            return True
+            """A real touch tap on an element, after bringing it into view: on a phone a tap on a day scrolls
+            Home down to the day's card, so the strip has to be scrolled back to first, as a person would."""
+            for e in await page.query_selector_all(f'[data-testid="{tid}"]'):
+                if await e.is_visible():
+                    await e.scroll_into_view_if_needed()
+                    await page.wait_for_timeout(500)
+                    b = await e.bounding_box()
+                    if not b:
+                        return False
+                    await page.touchscreen.tap(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+                    await page.wait_for_timeout(600)
+                    return True
+            return False
 
         async def touch_move(tid, dx, dy, steps=6):
             """A real touch swipe over an element: touchStart, touchMove, touchEnd through the browser itself."""
+            for e in await page.query_selector_all(f'[data-testid="{tid}"]'):
+                if await e.is_visible():
+                    await e.scroll_into_view_if_needed()
+                    await page.wait_for_timeout(300)
+                    break
             b = await box(tid)
             if not b:
                 return False
@@ -145,6 +157,11 @@ async def browser_mode(size, reps):
             return True
 
         async def mouse_drag(tid, dx, dy):
+            for e in await page.query_selector_all(f'[data-testid="{tid}"]'):
+                if await e.is_visible():
+                    await e.scroll_into_view_if_needed()
+                    await page.wait_for_timeout(300)
+                    break
             b = await box(tid)
             if not b:
                 return False

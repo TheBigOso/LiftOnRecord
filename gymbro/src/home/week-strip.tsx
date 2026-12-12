@@ -192,7 +192,14 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
     const node = row.current as unknown as HTMLElement | null;
     if (Platform.OS !== 'web' || !node || typeof node.addEventListener !== 'function') return;
     const down = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse') from.current = pointOf(event);
+      if (event.pointerType !== 'mouse') return;
+      from.current = pointOf(event);
+      // Hold the pointer, so the release is reported here even when the mouse has been dragged off the strip.
+      try {
+        node.setPointerCapture(event.pointerId);
+      } catch {
+        // Older browsers without pointer capture: the release is still caught when it happens over the strip.
+      }
     };
     const up = (event: PointerEvent) => {
       if (event.pointerType === 'mouse') endAt(pointOf(event));
