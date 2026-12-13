@@ -323,6 +323,7 @@ async def flow(run):
     ok(await tap(pg, 'finish-workout') and await on_path(pg, '/stats'), f'{s} E Finish did not open Stats')
     done = await remembered(pg)
     ok(len(done['today']['finished']) == 1 and done['session']['workoutInProgress'] is False, f"{s} E finished list: {len(done['today']['finished'])}")
+    ok(await find(pg, 'stats-back-to-workout') is not None, f"{s} E no Back to the workout on Stats for today's workout")
     first = done['today']['finished'][0] if done['today']['finished'] else {'exercises': []}
     checked = {e['id']: [(r['weight'], r['reps']) for r in e['sets'] if r['done']] for e in first['exercises']}
     ok(checked.get(BENCH) == [(185, 8), (195, 6), (210, 4)] and checked.get(INCLINE) == [(60, 12)] and checked.get(PUSHUP) == [], f'{s} E checked sets in the finished workout: {checked}')
@@ -466,6 +467,20 @@ async def flow(run):
     ok(closed['session']['pickedExercises'] == [] and closed['session']['selectedGroups'] == [] and closed['today']['sets'] == {}, f"{s} I2 Finish it now left yesterday's picks: {closed['session']['pickedExercises']} {closed['session']['selectedGroups']}")
     message = await text(pg, 'today-message', 1500)
     ok(message is not None and 'Workout finished.' in message and 'saved' in message, f'{s} I2 the message after Finish it now: {message!r}')
+
+    # -- S. Stats offers Back to the workout only for today's workout (Ryan, 2026-12-12) ------------------------------
+    await pg.goto(BASE + '/stats?from=finish', wait_until='networkidle'); await pg.wait_for_timeout(900)
+    ok(await find(pg, 'stats-back-to-workout') is not None, f"{s} S no Back to the workout for today's workout")
+    # Every finished workout moved back one day, as if they were all from yesterday.
+    await pg.evaluate(f"""() => {{
+      const t = JSON.parse(localStorage.getItem('{FINISHED_KEY}'));
+      for (const row of Object.values(t)) {{ row.workout.finishedAt -= 86400000; if (row.workout.startedAt) row.workout.startedAt -= 86400000; }}
+      localStorage.setItem('{FINISHED_KEY}', JSON.stringify(t));
+    }}""")
+    await pg.close(); pg = await run.open('/stats?from=finish')
+    ok(await find(pg, 'stats-empty', 300) is None and await find(pg, 'stats-workout-name') is not None, f'{s} S Stats did not show the older workout')
+    ok(await find(pg, 'stats-back-to-workout', 800) is None, f'{s} S Back to the workout shows for a workout from an earlier day')
+    ok(await find(pg, 'stats-pick-up', 300) is None, f'{s} S Pick up where you left off shows for a workout from an earlier day')
 
     # -- J. Broken saved data never stops the app ---------------------------------------------------------------------
     good_finished = await pg.evaluate(f"localStorage.getItem('{FINISHED_KEY}')")

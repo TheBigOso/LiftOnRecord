@@ -295,6 +295,15 @@ export type LeftOff = {
   next: { exercise: StatsExercise; set: number };
 };
 
+/**
+ * Back to the workout and Pick up where you left off reopen a finished workout as the workout in progress. Only
+ * today's (Ryan, 2026-12-12): with the server switch off the phone keeps workouts from earlier days too, and
+ * reopening one of those would turn an old workout into today's.
+ */
+export function canReopen(workout: StatsWorkout | undefined): boolean {
+  return !!workout?.today && workout.daysAgo === 0;
+}
+
 export function leftOff(workout: StatsWorkout): LeftOff | null {
   let next: LeftOff['next'] | null = null;
   let last: LeftOff['last'] = null;
