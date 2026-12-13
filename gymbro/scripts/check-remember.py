@@ -343,6 +343,8 @@ async def flow(run):
     ok(recent is not None and 'Today: 1 set of 12' in recent, f'{s} F Home recent workouts has no line for the incline press: {recent!r}')
     recent = await text(pg, f'recent-row-{BENCH}')
     ok(recent is not None and 'Today: 3 sets of 4 at 210 lb' in recent, f'{s} F Home recent line for the bench press (in pounds, as typed): {recent!r}')
+    last = await text(pg, 'last-session-numbers') or ''
+    ok(re.fullmatch(r'\d+ sets, [\d,.]+ lb moved', last) is not None, f"{s} F Home's Last session card is not in pounds: {last!r}")
     fav = await text(pg, f'fav-row-{INCLINE}')
     ok(fav is not None and 'Today: 1 set of 12 at 60 lb' in fav, f'{s} F Home favorite line for the incline press: {fav!r}')
     lines = await pg.evaluate("""() => [...document.querySelectorAll('[data-testid^="recent-row-"]')].map(e => e.dataset.testid)""")
@@ -382,6 +384,9 @@ async def flow(run):
     ok('strength' in (await text(pg, 'goal-tag') or ''), f"{s} H Home's goal after reopening: {await text(pg, 'goal-tag')!r}")
     recent = await text(pg, f'recent-row-{BENCH}') or ''
     ok(re.search(r'at [\d.]+ kg', recent) is not None and ' lb' not in recent, f"{s} H Home's recent line is not in kg after switching to kg: {recent!r}")
+    last = await text(pg, 'last-session-numbers') or ''
+    change = await text(pg, 'last-session-change', 500) or ' kg '
+    ok(re.fullmatch(r'\d+ sets, [\d,.]+ kg moved', last) is not None and ' lb' not in change, f"{s} H Home's Last session card is not in kg after switching to kg: {last!r} {change!r}")
     await pg.goto(BASE + '/workout-settings', wait_until='networkidle'); await pg.wait_for_timeout(700)
     ok(await attr(pg, 'goal-strength', 'aria-checked') == 'true' and await attr(pg, 'style-pyramid', 'aria-checked') == 'true', f'{s} H Workout settings does not show the saved goal and style')
     await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
