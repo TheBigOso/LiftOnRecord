@@ -1,0 +1,194 @@
+{
+ "results": {
+  "phone": {
+   "after_next": "/pick-exercises",
+   "chest_first": [
+    "barbell-bench-press",
+    "incline-dumbbell-press"
+   ],
+   "workout_path": "/workout",
+   "exercise1": "Barbell Bench Press",
+   "sets_summary": "2 of 4 sets done, 2,590 lb moved.",
+   "set1": "135 lb × 10",
+   "set2": "155 lb × 8",
+   "exercise2": "Incline Dumbbell Press",
+   "after_finish": "/stats",
+   "finish_text": true,
+   "open_at": [
+    "135 lb × 10",
+    "145 lb × 8",
+    "155 lb × 6",
+    "155 lb × 6"
+   ],
+   "last_lines": [
+    "Last time: 135 lb × 10",
+    "Last time: 145 lb × 8",
+    "Last time: 155 lb × 6",
+    "Last time: 155 lb × 6"
+   ],
+   "odd_after_62_5": "62.5 lb is 60% less than last time, 155 lb. Keep it?",
+   "set1_62_5": "62.5 lb × 10",
+   "odd_185": "185 lb is 19% more than last time, 155 lb. Keep it?",
+   "done_hidden_while_asking": true,
+   "rows_after_more": 20,
+   "sets_message": "The most is 20 sets.",
+   "sets_count": "",
+   "keep_awake": {
+    "before_workout": false,
+    "after_first_set": true,
+    "settings_in_workout": true,
+    "switch_before": "true",
+    "switch_after_tap": "false",
+    "off": false,
+    "on_again": true
+   },
+   "year": {
+    "days": {
+     "n": 365,
+     "buttons": 0
+    },
+    "months": 12,
+    "month_roles": [
+     "button"
+    ],
+    "min_h": 44
+   },
+   "square_click_path": "/stats",
+   "december": "/history?day=2026-12-11",
+   "month_view": true,
+   "past_sets": 20,
+   "past_add_disabled": "true",
+   "after_save": "/past-workouts",
+   "reopened_sets": 20,
+   "reopened_w15": "22.5",
+   "errors": []
+  },
+  "tablet": {
+   "after_next": "/pick-exercises",
+   "chest_first": [
+    "barbell-bench-press",
+    "incline-dumbbell-press"
+   ],
+   "workout_path": "/workout",
+   "exercise1": "Barbell Bench Press",
+   "sets_summary": "2 of 4 sets done, 2,590 lb moved.",
+   "set1": "135 lb × 10",
+   "set2": "155 lb × 8",
+   "exercise2": "Incline Dumbbell Press",
+   "after_finish": "/stats",
+   "finish_text": true,
+   "open_at": [
+    "135 lb × 10",
+    "145 lb × 8",
+    "155 lb × 6",
+    "155 lb × 6"
+   ],
+   "last_lines": [
+    "Last time: 135 lb × 10",
+    "Last time: 145 lb × 8",
+    "Last time: 155 lb × 6",
+    "Last time: 155 lb × 6"
+   ],
+   "odd_after_62_5": "62.5 lb is 60% less than last time, 155 lb. Keep it?",
+   "set1_62_5": "62.5 lb × 10",
+   "odd_185": "185 lb is 19% more than last time, 155 lb. Keep it?",
+   "done_hidden_while_asking": true,
+   "rows_after_more": 20,
+   "sets_message": "The most is 20 sets.",
+   "sets_count": "",
+   "keep_awake": {
+    "before_workout": false,
+    "after_first_set": true,
+    "settings_in_workout": true,
+    "switch_before": "true",
+    "switch_after_tap": "false",
+    "off": false,
+    "on_again": true
+   },
+   "year": {
+    "days": {
+     "n": 365,
+     "buttons": 0
+    },
+    "months": 12,
+    "month_roles": [
+     "button"
+    ],
+    "min_h": 44
+   },
+   "square_click_path": "/stats",
+   "december": "/history?day=2026-12-11",
+   "month_view": true,
+   "past_sets": 20,
+   "past_add_disabled": "true",
+   "after_save": "/past-workouts",
+   "reopened_sets": 20,
+   "reopened_w15": "22.5",
+   "errors": []
+  },
+  "desktop": {
+   "after_next": "/pick-exercises",
+   "chest_first": [
+    "barbell-bench-press",
+    "incline-dumbbell-press"
+   ],
+   "workout_path": "/workout",
+   "exercise1": "Barbell Bench Press",
+   "sets_summary": "2 of 4 sets done, 2,590 lb moved.",
+   "set1": "135 lb × 10",
+   "set2": "155 lb × 8",
+   "exercise2": "Incline Dumbbell Press",
+   "after_finish": "/stats",
+   "finish_text": true,
+   "open_at": [
+    "135 lb × 10",
+    "145 lb × 8",
+    "155 lb × 6",
+    "155 lb × 6"
+   ],
+   "last_lines": [
+    "Last time: 135 lb × 10",
+    "Last time: 145 lb × 8",
+    "Last time: 155 lb × 6",
+    "Last time: 155 lb × 6"
+   ],
+   "odd_after_62_5": "62.5 lb is 60% less than last time, 155 lb. Keep it?",
+   "set1_62_5": "62.5 lb × 10",
+   "odd_185": "185 lb is 19% more than last time, 155 lb. Keep it?",
+   "done_hidden_while_asking": true,
+   "rows_after_more": 20,
+   "sets_message": "The most is 20 sets.",
+   "sets_count": "",
+   "keep_awake": {
+    "before_workout": false,
+    "after_first_set": true,
+    "settings_in_workout": true,
+    "switch_before": "true",
+    "switch_after_tap": "false",
+    "off": false,
+    "on_again": true
+   },
+   "year": {
+    "days": {
+     "n": 365,
+     "buttons": 0
+    },
+    "months": 12,
+    "month_roles": [
+     "button"
+    ],
+    "min_h": 44
+   },
+   "square_click_path": "/stats",
+   "december": "/history?day=2026-12-11",
+   "month_view": true,
+   "past_sets": 20,
+   "past_add_disabled": "true",
+   "after_save": "/past-workouts",
+   "reopened_sets": 20,
+   "reopened_w15": "22.5",
+   "errors": []
+  }
+ },
+ "fails": []
+}
