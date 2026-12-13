@@ -61,7 +61,8 @@ async def run(size,reps):
         for rep in range(reps):
             # 1 every address loads its own screen, with the right frame
             for n,pth in SCREENS.items():
-                await goto(pg,pth)
+                # 2 (Free plan ad) and 2a (Go Pro) only open for the hidden Free plan or a test-picked plan.
+                await goto(pg,pth,free=n in('2','2a'))
                 ok(await path(pg)==pth, f'{size} address {pth} landed on {await path(pg)}')
                 ok(await shows(pg,n), f'{size} screen {n} not shown at {pth}: {await cur(pg)}')
                 has=await vis(pg,frame)
@@ -78,7 +79,7 @@ async def run(size,reps):
             for n,pth in SCREENS.items():
                 if n in('1','2','4a','7a','8a','13'): continue
                 for place,target in MAIN.items():
-                    await goto(pg,pth)
+                    await goto(pg,pth,free=n=='2a')
                     ok(await click(pg,'main-'+place), f'{size} no main-{place} on {n}')
                     ok(await shows(pg,target), f'{size} from {n} main-{place} shows {await cur(pg)} not {target}')
                     sel=await pg.evaluate("""(t)=>[...document.querySelectorAll('[data-testid="'+t+'"]')].some(e=>e.getAttribute('aria-current')==='page')""",'main-'+place)
@@ -87,7 +88,7 @@ async def run(size,reps):
             await goto(pg,'/','?workout=1'); await click(pg,'main-workout'); ok(await shows(pg,'5'), f'{size} Workout with a workout in progress shows {await cur(pg)}')
             # 4 menu lines
             for key,target in LINES.items():
-                await goto(pg,'/social')
+                await goto(pg,'/social',free=key=='plan')
                 if size=='desktop': hit=await click(pg,'line-'+key)
                 else:
                     ok(await click(pg,'menu-button'), f'{size} no menu button'); ok(await vis(pg,'screen-13'), f'{size} menu did not open')
@@ -106,7 +107,7 @@ async def run(size,reps):
             if size!='desktop':
                 for n,pth in SCREENS.items():
                     if n in('1','2','4a','7a','8a','13'): continue
-                    await goto(pg,pth); ok(await click(pg,'menu-button'),f'{size} no menu button on {n}'); ok(await vis(pg,'screen-13'),f'{size} menu not open from {n}')
+                    await goto(pg,pth,free=n=='2a'); ok(await click(pg,'menu-button'),f'{size} no menu button on {n}'); ok(await vis(pg,'screen-13'),f'{size} menu not open from {n}')
                     ok(await click(pg,'menu-close'),f'{size} no close'); ok(not await vis(pg,'screen-13') and n in await cur(pg), f'{size} close from {n} shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'menu-button'); await click(pg,'menu-identity'); ok(await shows(pg,'9'), f'{size} identity header shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'profile-button'); ok(await shows(pg,'9'), f'{size} profile button shows {await cur(pg)}')
@@ -150,7 +151,7 @@ async def run(size,reps):
             # 5 back buttons
             BACK={'2a':'3','5':'4','6':'3','9':'3','9a':'9','11':'9','12':'3'}
             for n,t in BACK.items():
-                await goto(pg,SCREENS[n]); ok(await click(pg,'back-button'), f'{size} no back on {n}'); ok(await shows(pg,t), f'{size} back from {n} shows {await cur(pg)} not {t}')
+                await goto(pg,SCREENS[n],free=n=='2a'); ok(await click(pg,'back-button'), f'{size} no back on {n}'); ok(await shows(pg,t), f'{size} back from {n} shows {await cur(pg)} not {t}')
             for n,t in {'4a':'4','7a':'7'}.items():
                 await goto(pg,SCREENS[n]); ok(await click(pg,'sheet-close'), f'{size} no close on {n}'); ok(await shows(pg,t), f'{size} close from {n} shows {await cur(pg)}')
             for btn in ('consent-allow','consent-not-now'):
@@ -163,7 +164,7 @@ async def run(size,reps):
             await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-social'); await click(pg,'main-workout')
             ok(await shows(pg,'4'), f'{size} Workout button after leaving shows {await cur(pg)}')
             # 6 signed out, sign out, sign in
-            await goto(pg,'/stats','?signedOut=1'); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
+            await goto(pg,'/stats','?signedOut=1',free=True); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
             await pg.fill('[data-testid="email"]','test@example.com'); await pg.fill('[data-testid="password"]','a password'); await pg.wait_for_timeout(200)
             ok(await click(pg,'sign-in'), f'{size} no sign in button'); ok(await shows(pg,'2'), f'{size} after sign in (Free) shows {await cur(pg)}')
             ok(await click(pg,'ad-continue'), f'{size} no continue'); ok(await shows(pg,'3'), f'{size} after ad shows {await cur(pg)}')

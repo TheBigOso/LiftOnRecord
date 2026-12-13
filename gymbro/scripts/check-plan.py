@@ -259,30 +259,19 @@ async def run(size, reps):
                 for t in ('go-pro-buy', 'stay-on-free', 'plan-choice', 'restore-purchases'):
                     ok(await pg.query_selector(S(G, t)) is None, f'{size} Pro sees {t}')
 
-            # ---------- Screen 2a, Go Pro (Pro, free for now: what everyone sees today, GYM-278.3) ----------
-            await go(pg, '/go-pro', free=False)
-            ok((await text(pg, S(G, 'pro-view-title'))) == 'You are on Pro', f'{size} free for now: Pro view title')
-            ok((await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan reads {await text(pg, S(G, "pro-view-plan"))!r}')
-            for t in ('pro-view-renews', 'pro-view-ends', 'pro-view-switch', 'pro-view-switch-note', 'cancel-anytime', 'go-pro-buy', 'stay-on-free', 'plan-choice', 'free-card'):
-                ok(await pg.query_selector(S(G, t)) is None, f'{size} free for now Pro sees {t}')
-            # Restore purchases stays: somebody who bought Pro on another device has to be able to get it back,
-            # and only then do the paid wording and Manage subscription come back (the GYM-278.3 fix in this batch).
-            ok(await vis(pg, S(G, 'restore-purchases')), f'{size} free for now Pro has no Restore purchases')
-            ok(await click(pg, S(G, 'restore-purchases')), f'{size} Restore purchases does not take a tap')
-            await pg.wait_for_timeout(1400)
-            ok('You are on Pro, free for now' in (await text(pg, S(G, 'go-pro-message')) or ''), f'{size} restore message {await text(pg, S(G, "go-pro-message"))!r}')
-            page_text = await pg.evaluate("(r)=>[...document.querySelectorAll('[data-testid=\"'+r+'\"]')].pop().innerText", G)
-            for word in ('$', 'Renews', 'onthly', 'early', 'App Store', 'Google Play', 'Billed', 'subscription'):
-                ok(word not in page_text, f'{size} free for now Go Pro says {word!r}')
-            ok(await vis(pg, S(G, 'pro-list')), f'{size} free for now: no Pro list')
-            await layout(pg, G, size, 'Go Pro (Pro, free for now)')
-            await pg.screenshot(path=f'/tmp/plan-{size}-free-for-now.png', full_page=True)
-            await go(pg, '/', free=False)
-            ok(not await anyvis(pg, 'banner-ad'), f'{size} free for now Pro sees a banner ad')
+            # ---------- What everyone sees today (GYM-289.1) ----------
+            # Ryan, 2026-12-12: while everything is free the paid plan's screens are hidden and the Menu plan line
+            # reads "Everything free while we test". The older "Pro, free for now" wording (GYM-278.3) is gone.
+            await go(pg, '/')
+            ok(not await anyvis(pg, 'banner-ad'), f'{size} a live account sees a banner ad')
             if size != 'desktop': await click(pg, '[data-testid="menu-button"]')
-            ok((await text(pg, '[data-testid="line-plan"]')) == 'Pro, free for now', f'{size} free for now plan line {await text(pg, "[data-testid=line-plan]")!r}')
-            await click(pg, '[data-testid="line-plan"]'); ok(await on(pg, '/go-pro'), f'{size} free for now line went to {await path(pg)}')
-            ok(await vis(pg, S(G, 'pro-view-plan'), 2000) and (await text(pg, S(G, 'pro-view-plan'))) == 'Pro, free for now', f'{size} free for now plan after the Menu: {await text(pg, S(G, "pro-view-plan"))!r}')
+            ok((await text(pg, '[data-testid="line-plan"]')) == 'Everything free while we test', f'{size} plan line {await text(pg, "[data-testid=line-plan]")!r}')
+            await click(pg, '[data-testid="line-plan"]')
+            ok(await home_shown(pg), f'{size} the plan line went to {await path(pg)}, not Home')
+            # A buyer can still get a purchase back: Restore purchases is in Profile, Settings (this batch's fix).
+            await go(pg, '/profile')
+            ok(await vis(pg, '[data-testid="restore-purchases"]', 3000), f'{size} a live account has no Restore purchases in Profile')
+            ok(await pg.query_selector('[data-testid="manage-subscription"]') is None, f'{size} a live account sees Manage subscription')
 
             # ---------- Screen 2a, Go Pro (Pro that was bought: the paid wording, kept for when Free comes back) ----------
             await go(pg, '/go-pro', '?plan=pro')
