@@ -44,10 +44,13 @@ async def shows(pg,target,wait=3000):
         await pg.wait_for_timeout(150); waited+=150
 async def path(pg): return await pg.evaluate("location.pathname")
 async def goto(pg,p,q='',free=False):
-    # Everyone is Pro for now (GYM-278), so a page opens as a live account reads today
-    # ("Pro, free for now", GYM-278.3). A check written for the Free plan asks for it: free=True (#936).
+    # Everyone is Pro for now (GYM-278, GYM-289): a page opens as a live account reads today, so most
+    # navigation is checked in the state people are in. A check written for the Free plan asks for it
+    # with free=True, and an address that names a plan keeps it (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
+
+
 async def run(size,reps):
     w,h=SIZES[size]
     async with async_playwright() as p:
@@ -115,15 +118,23 @@ async def run(size,reps):
             if size!='desktop': await click(pg,'menu-button')
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Pro, monthly' in txt and 'Go Pro' not in txt, f'{size} Pro plan line {txt[:2]}'); ok('Developer panel' not in txt, f'{size} developer line shown to a non developer')
-            # what everyone sees today: Pro that nobody paid for reads "Pro, free for now" (Ryan, 2026-12-12, GYM-278.3)
-            await goto(pg,'/','',free=False)
+            # the default, with no plan in the address, is everyone Pro (GYM-289.1): /ad and /go-pro open Home, no Go Pro line
+            for pth in ('/ad','/go-pro'):
+                await goto(pg,pth); ok(await shows(pg,'3'), f'{size} default {pth} shows {await cur(pg)} not Home')
+            await goto(pg,'/')
             if size!='desktop': await click(pg,'menu-button')
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
-            ok('Pro, free for now' in txt and 'Go Pro' not in txt, f'{size} free for now plan line {txt[:2]}')
-            ok(not any(w in t for t in txt for w in ('monthly','yearly','Renews','$')), f'{size} free for now menu names a paid plan {txt[:2]}')
-            cut=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="line-plan"]')].filter(e=>e.getBoundingClientRect().width>0).some(e=>[...e.querySelectorAll('[dir]')].some(t=>t.scrollWidth>t.clientWidth+1)||e.getBoundingClientRect().right>innerWidth+1)""")
-            ok(not cut, f'{size} free for now plan line is cut off')
-            ok(await click(pg,'line-plan') and await shows(pg,'2a'), f'{size} free for now plan line shows {await cur(pg)}')
+            ok('Go Pro' not in txt, f'{size} default (everyone Pro) shows a Go Pro line {txt[:2]}')
+            ok('Everything free while we test' in txt and 'Pro, monthly' not in txt, f'{size} default plan line (Ryan 2026-12-12): {txt[:2]}')
+            # the whole sentence is visible, not cut with an ellipsis, at 390, 1024 and 1440 (validation F-1)
+            cut=await pg.evaluate("""()=>{const l=[...document.querySelectorAll('[data-testid="line-plan"]')].find(e=>e.getBoundingClientRect().width>0);if(!l)return 'no line';
+              const t=[...l.querySelectorAll('div')].find(e=>e.children.length===0&&e.textContent.trim()==='Everything free while we test');if(!t)return 'no text';
+              const r=l.getBoundingClientRect(),b=t.getBoundingClientRect();
+              if(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)return 'cut: '+t.scrollWidth+'x'+t.scrollHeight+' in '+t.clientWidth+'x'+t.clientHeight;
+              if(b.left<r.left||b.right>r.right+0.5||b.bottom>r.bottom+0.5||b.top<r.top)return 'outside the orange box';
+              const range=document.createRange();range.selectNodeContents(t);const lines=new Set([...range.getClientRects()].map(x=>Math.round(x.top))).size;
+              return lines<=2?'ok':'more than 2 lines'}""")
+            ok(cut=='ok', f'{size} Menu plan line cut off or missing: {cut}')
             # yearly plan line, and swipe to close the Menu (Ryan, 2026-12-07)
             await goto(pg,'/','?plan=pro&proPlan=yearly')
             if size!='desktop': await click(pg,'menu-button')

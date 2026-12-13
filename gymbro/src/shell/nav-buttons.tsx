@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/icon';
 import { colors, layout, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useSaved } from '@/pick/saved/saved-store';
-import { proIsFreeForNow } from '@/plan/everyone-pro';
+import { everythingFreeLine, paidPlanScreensGoHome } from '@/plan/hidden-plan-screens';
 import { usePlanState } from '@/plan/plan-store';
 import { useSession } from '@/state/session';
 
@@ -91,9 +91,8 @@ export function MenuLines({
   screen?: ScreenInfo;
   part?: string;
 }) {
-  const { plan, paidPro, isDeveloper, coachOpened } = useSession();
-  // Pro that nobody paid for reads "Pro, free for now" (GYM-278.3).
-  const freeForNow = proIsFreeForNow({ plan, paidPro });
+  const session = useSession();
+  const { plan, isDeveloper, coachOpened } = session;
   // Which Pro plan comes from Go Pro's store (GYM-75): "Pro, monthly" or "Pro, yearly".
   const { proKind } = usePlanState();
   // How many workouts are saved, the coach row included; no number when none (GYM-189).
@@ -116,7 +115,7 @@ export function MenuLines({
         <MenuLineButton
           key={line.key}
           line={line}
-          label={line.planLine ? planLineLabel(plan, proKind, freeForNow) : line.label}
+          label={line.planLine ? (paidPlanScreensGoHome(session) ? everythingFreeLine : planLineLabel(plan, proKind)) : line.label}
           count={line.key === 'saved-workouts' && savedCount > 0 ? savedCount : undefined}
           badge={line.key === 'coach' && !coachOpened ? 'New' : undefined}
           active={line.key === lit}
@@ -168,7 +167,8 @@ function MenuLineButton({
         size={20}
         color={line.planLine || active ? colors.accent : colors.textMuted}
       />
-      <Text numberOfLines={1} style={[styles.rowLabel, active && { color: colors.accent }]}>
+      {/* The plan line may wrap to two lines so Ryan's words are never cut off in the narrow desktop side menu (GYM-289.1). */}
+      <Text numberOfLines={line.planLine ? 2 : 1} style={[styles.rowLabel, active && { color: colors.accent }]}>
         {label}
       </Text>
       {badge ? (

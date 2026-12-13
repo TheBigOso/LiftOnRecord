@@ -7451,6 +7451,9 @@ Ideas for later; explore before committing.
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated. Run 3 times at each of 390x844, 820x1180 and 1440x900 on 2026-12-12, 0 failed (`docs/changes/GYM-249-250-finish.md`).
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
 
+GYM-285 to GYM-300 (tickets for the New items on the wire diagram, written 2026-12-12) are in docs/tickets/GYM-285-to-300-wire-diagram-new-items.md.
+
+GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-12-12) is in docs/tickets/GYM-301-model-hosting.md.
 ---
 
 ## GYM-278 Leaderboards shows Go Pro, but everyone is Pro for now

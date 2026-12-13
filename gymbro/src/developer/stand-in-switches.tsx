@@ -1,5 +1,5 @@
 /**
- * Stand-in switches: let a developer try the app as Free or Pro, with a workout in progress,
+ * Stand-in switches: let a developer try the app as the hidden Free plan (everyone is Pro for now), with a workout in progress,
  * on a first day with no ads, and so on. They only change this device's stand-in session
  * (src/state/session.ts) and reset on reload. They give no one any access: once accounts live on
  * the server (GYM-43.1, GYM-75), the server decides the plan and developer status, not these switches.
@@ -23,19 +23,26 @@ export function StandInSwitches() {
       <Text style={type.small}>
         For trying screens before the server is built. They change only this device and reset on reload.
       </Text>
+      <SwitchRow
+        label="Test: show the Free plan"
+        detail="Test only. Everyone has every feature free for now; this shows the hidden Free plan, with ads and locked cards"
+        on={session.plan === 'free'}
+        onChange={(on) => setSession(on ? { plan: 'free', proEndsInDays: null } : { plan: 'pro' })}
+        testID="dev-switch-free-plan"
+      />
       {/*
-        On is a Pro that was bought, so the paid wording ("Pro, monthly", the renewal date, Manage subscription)
-        can be reached from here while everyone gets Pro for now. Off is Free. Without paidPro the switch only ever
-        showed "Pro, free for now" (GYM-278.3), so the paid wording could not be tried at all.
+        A Pro that was bought. Everyone reads as Pro for now without paying, so without this switch nothing in the
+        panel could set paidPro and the paid wording ("Pro, monthly", the renewal date, Manage subscription,
+        Restore purchases) could not be reached at all (GYM-278.3).
       */}
       <SwitchRow
-        label="Pro plan"
-        detail="On is a Pro that was bought; off is Free, with ads and locked cards"
+        label="Test: a Pro that was bought"
+        detail="Test only. On reads as a paid Pro: its plan, renewal date and Manage subscription instead of Pro, free for now"
         on={session.plan === 'pro' && session.paidPro}
         onChange={(on) =>
-          setSession(on ? { plan: 'pro', paidPro: true } : { plan: 'free', paidPro: false, proEndsInDays: null })
+          setSession(on ? { plan: 'pro', paidPro: true } : { plan: 'pro', paidPro: false, proEndsInDays: null })
         }
-        testID="dev-switch-pro"
+        testID="dev-switch-paid-pro"
       />
       <SwitchRow
         label="Workout in progress"

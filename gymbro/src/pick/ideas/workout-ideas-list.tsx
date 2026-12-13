@@ -1,5 +1,5 @@
 /**
- * Workout ideas on Pick exercises (GYM-909, #909): 36 ready-made workouts with their sets and reps, under Saved
+ * Workout ideas on Pick exercises (GYM-909, #909, #931): ready-made workouts (36, then batches of more) with their sets and reps, under Saved
  * workouts. Filters for muscle group, equipment and minutes. One tap on a workout loads it as today's picks with its
  * sets and reps (Your workout step, editable before Start); See exercises shows what is in it first.
  */

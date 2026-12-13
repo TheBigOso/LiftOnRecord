@@ -1,5 +1,7 @@
 -- AI coach daily cap and privacy, developer tickets (GYM-19.1, GYM-78, GYM-43.3).
 -- People: P ...4601 (Pro), Q ...4602 (Free), V ...4603 (developer).
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-000000004601', 'p4600@example.com'),
   ('00000000-0000-0000-0000-000000004602', 'q4600@example.com'),
@@ -126,3 +128,7 @@ begin
       'exercise_feedback', 'leaderboard_prefs', 'leaderboard_rows', 'lift_reviews', 'coach_messages', 'coach_usage', 'dev_tickets']);
   assert missing is null, 'row level security off on: ' || missing;
 end $$;
+
+-- GYM-289.1: this test does not roll back, so put the Pro-for-everyone switch back on for the tests after it.
+reset role;
+select public.service_set_pro_for_everyone(true);

@@ -64,8 +64,8 @@ async def on(pg, p, wait=3000):
     return True
 
 async def go(pg, p, q='', free=False):
-    # Everyone is Pro for now (GYM-278), so a page opens as a live account reads today
-    # ("Pro, free for now", GYM-278.3). A check written for the Free plan asks for it: free=True (#936).
+    # Everyone is Pro for now (GYM-278, GYM-289), so a page opens as a live account reads today.
+    # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
@@ -158,6 +158,11 @@ async def run(size, reps):
             await fill(pg, 'profile-name', 'Again')
             await tap(pg, 'save-name')
             ok('once every 30 days' in (await text(pg, 'name-message') or ''), f'{size} 30 day limit {await text(pg,"name-message")!r}')
+
+            # 3b The default is everyone Pro (GYM-289): Profile has the tag box with no plan in the address
+            await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            ok(await has(pg, 'tag-number'), f'{size} default (everyone Pro): no tag box')
+            ok(not await has(pg, 'locked-tag', wait=200), f'{size} default (everyone Pro): locked tag card shows')
 
             # 4 Pro: tag rules
             await go(pg, '/profile', '?plan=pro')
