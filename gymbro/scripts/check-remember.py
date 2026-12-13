@@ -479,8 +479,12 @@ async def flow(run):
     # Every finished workout moved back one day, as if they were all from yesterday.
     await pg.evaluate(f"""() => {{
       const t = JSON.parse(localStorage.getItem('{FINISHED_KEY}'));
-      for (const row of Object.values(t)) {{ row.workout.finishedAt -= 86400000; if (row.workout.startedAt) row.workout.startedAt -= 86400000; }}
-      localStorage.setItem('{FINISHED_KEY}', JSON.stringify(t));
+      const moved = {{}};
+      for (const row of Object.values(t)) {{
+        row.workout.finishedAt -= 86400000; if (row.workout.startedAt) row.workout.startedAt -= 86400000;
+        row.id = String(row.workout.finishedAt); moved[row.id] = row;
+      }}
+      localStorage.setItem('{FINISHED_KEY}', JSON.stringify(moved));
     }}""")
     await pg.close(); pg = await run.open('/stats?from=finish')
     ok(await find(pg, 'stats-empty', 300) is None and await find(pg, 'stats-workout-name') is not None, f'{s} S Stats did not show the older workout')
@@ -589,8 +593,12 @@ async def flow(run):
     # That workout moves to yesterday; today only 135 x 10 is checked off: 1,160 lb less than last time.
     await pg.evaluate(f"""() => {{
       const t = JSON.parse(localStorage.getItem('{FINISHED_KEY}'));
-      for (const row of Object.values(t)) {{ row.workout.finishedAt -= 86400000; if (row.workout.startedAt) row.workout.startedAt -= 86400000; }}
-      localStorage.setItem('{FINISHED_KEY}', JSON.stringify(t));
+      const moved = {{}};
+      for (const row of Object.values(t)) {{
+        row.workout.finishedAt -= 86400000; if (row.workout.startedAt) row.workout.startedAt -= 86400000;
+        row.id = String(row.workout.finishedAt); moved[row.id] = row;
+      }}
+      localStorage.setItem('{FINISHED_KEY}', JSON.stringify(moved));
     }}""")
     await pg.close(); pg = await run.open('/')
     ok(await text(pg, 'last-session-numbers') == '2 sets, 2,510 lb moved', f"{s} T Last session from yesterday: {await text(pg, 'last-session-numbers')!r}")

@@ -289,6 +289,8 @@ function fill(saved: Loaded, keep: ReadonlySet<SliceKey> = new Set(), runFinishe
     if (unit) unitByWorkout.set(plain.finishedAt, unit);
     return plain;
   });
+  // One workout per finish moment, even if the storage holds a copy under another row id.
+  savedFinished.splice(0, savedFinished.length, ...new Map(savedFinished.map((workout) => [workout.finishedAt, workout] as const)).values());
   const savedAt = new Set(savedFinished.map((workout) => workout.finishedAt));
   const finished = [...savedFinished, ...runFinished.filter((workout) => !savedAt.has(workout.finishedAt))].sort((a, b) => b.finishedAt - a.finishedAt);
 
