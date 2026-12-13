@@ -2,6 +2,12 @@
 
 [Open the master workbook](../../research/exercise-master-audit.xlsx). [Open the earlier link audit](../../research/exercise-link-review.xlsx).
 
+## December 12, 2026 workbook snapshot
+
+The master workbook covers 2,871 catalog exercises. Use **Catalog** to look up an exercise ID, **Videos** and **Studies** for individual sources, and **Video categories** for training classifications. **Review rules** and **Review progress** explain the ratings and outstanding checks.
+
+[Variant media CSV](../../research/variant-media.csv) contains the same 3,633 pending records as **Variant media**, with plain URLs. Join **Source ID** to **Variant review**. These IDs identify source variants, and a name overlap alone does not establish a catalog match. The 2,978 video and 2,134 GIF links lead to source listings. Some require sign-in or purchase. Blank YouTube ratings mean playback has yet to be verified.
+
 ## Progress
 
 | Batch | Exercise IDs | Visual evidence |
