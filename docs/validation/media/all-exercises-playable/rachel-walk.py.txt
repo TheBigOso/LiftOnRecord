@@ -1,0 +1,175 @@
+"""Rachel's own app walk for PR 1018: picks exercises outside the top 250 into a workout, then walks them with
+Next and Previous. For each: right model requested from Storage (small file), plays (canvas changes over time),
+Front/Side/Back draw, speed chips change the pace, nothing important cut at the edges. Saves canvas tiles and page shots.
+Usage: python3 app_check.py SIZE OUTDIR slug,slug,...
+"""
+import asyncio, io, json, os, re, sys, time
+from PIL import Image, ImageChops, ImageDraw
+from playwright.async_api import async_playwright
+
+APP = '/home/claude/wt/val-all-ex/gymbro'
+BASE, STORAGE = 'http://localhost:8762', 'http://localhost:8761'
+BUCKET = f'{STORAGE}/storage/v1/object/public/exercise-models/'
+SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core']
+LIB = json.load(open(f'{APP}/src/data/library-models.json'))['models']
+SORTED = json.load(open(f'{APP}/src/data/exercise-groups.json'))
+NAMES = {r[0]: r[1] for r in json.load(open(f'{APP}/src/data/exercise-index.json'))}
+PAGE = '[data-testid="screen-5"]'
+PLAYER = f'{PAGE} [data-testid="model-player"]'
+ARGS = ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+checks, fails, rows = 0, [], []
+
+def ok(c, m):
+    global checks
+    checks += 1
+    if not c: fails.append(m)
+    return bool(c)
+
+def drawn(png):
+    im = Image.open(io.BytesIO(png)).convert('RGB')
+    d = ImageChops.difference(im, Image.new('RGB', im.size, (0x12, 0x12, 0x12))).convert('L').point(lambda v: 255 if v > 24 else 0)
+    return sum(d.histogram()[255:]) / (im.width * im.height), d.getbbox(), im
+
+def changed(a, b):
+    A, B = Image.open(io.BytesIO(a)).convert('L'), Image.open(io.BytesIO(b)).convert('L')
+    d = ImageChops.difference(A, B).point(lambda v: 255 if v > 16 else 0)
+    return sum(d.histogram()[255:]) / (A.width * A.height)
+
+async def vis(pg, sel):
+    for e in reversed(await pg.query_selector_all(sel)):
+        if await e.is_visible(): return e
+    return None
+
+async def tap(pg, tid, root=PAGE):
+    e = await vis(pg, f'{root} [data-testid="{tid}"]' if root else f'[data-testid="{tid}"]')
+    if e: await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250)
+    return bool(e)
+
+async def pstate(pg):
+    return await pg.evaluate('s => { const e = document.querySelector(s); return e ? [e.dataset.slug, e.dataset.state] : [null, null]; }', PLAYER)
+
+async def wait_loaded(pg, ms=45000):
+    t = 0
+    while t < ms:
+        s = await pstate(pg)
+        if s[1] in ('paused', 'playing', 'error', 'offline'): return s
+        await pg.wait_for_timeout(150); t += 150
+    return await pstate(pg)
+
+async def canvas(pg):
+    c = await vis(pg, f'{PLAYER} canvas')
+    if not c: return None
+    await c.scroll_into_view_if_needed(); await pg.wait_for_timeout(300)
+    return await c.screenshot()
+
+async def status_seconds(pg):
+    t = await pg.inner_text(f'{PAGE} [data-testid="model-status"]')
+    m = re.search(r'(\d+):(\d\d)(?:\.(\d))? of', t)
+    return (int(m[1]) * 60 + int(m[2]) + (int(m[3]) / 10 if m[3] else 0)) if m else None, t
+
+async def run(size, out, slugs):
+    w, h = SIZES[size]
+    seen_req = []
+    by_group = {}
+    for s in slugs: by_group.setdefault(GROUPS[SORTED[s][0]], []).append(s)
+    async with async_playwright() as p:
+        b = await p.chromium.launch(channel='chrome', args=ARGS)
+        for group, batch in by_group.items():
+            ctx = await b.new_context(viewport={'width': w, 'height': h})
+            pg = await ctx.new_page()
+            errs = []
+            pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+            pg.on('console', lambda m: m.type == 'error' and not re.search('THREE.Clock|GL Driver|GPU stall', m.text) and errs.append(m.text[:200]))
+            pg.on('request', lambda r: r.url.startswith(BUCKET) and seen_req.append(r.url[len(BUCKET):]))
+            await pg.goto(BASE + f'/pick-exercises?selected={group}&step=exercises&noAds=1', wait_until='networkidle')
+            root = '[data-testid="screen-4"]'
+            await pg.wait_for_timeout(800)
+            for s in batch:
+                for _ in range(80):
+                    if await pg.query_selector(f'{root} [data-testid="ex-pick-{s}"]'): break
+                    more = await vis(pg, f'{root} [data-testid="show-more"]')
+                    if not more: break
+                    await more.scroll_into_view_if_needed(); await more.click(); await pg.wait_for_timeout(120)
+                e = await pg.query_selector(f'{root} [data-testid="ex-pick-{s}"]')
+                if ok(e, f'{size} {s}: no row in {group}'):
+                    await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(150)
+            await tap(pg, 'step-workout', root=None); await tap(pg, 'open-5', root=None)
+            await pg.wait_for_timeout(800)
+            ok(await pg.evaluate('location.pathname') == '/workout', f'{size} {group}: did not reach /workout')
+            visited = []
+            n = len(batch)
+            for i in range(n):
+                slug, st = await wait_loaded(pg)
+                name = (await pg.inner_text(f'{PAGE} [data-testid="exercise-name"]')).strip()
+                row = {'size': size, 'group': group, 'slug': slug, 'name': name, 'state': st}
+                ok(slug in batch, f'{size} {group}: player slug {slug!r} not one of the picked exercises')
+                ok(slug not in visited, f'{size} {group}: Next showed {slug} twice')
+                ok(NAMES.get(slug) == name, f'{size} {slug}: page name {name!r} vs {NAMES.get(slug)!r}')
+                want = f'{slug}/{LIB[slug][1][:12]}.glb' if slug in LIB else None
+                ok(want in seen_req, f'{size} {slug}: Storage was not asked for {want}')
+                ok(st in ('paused', 'playing'), f'{size} {slug}: state {st}')
+                visited.append(slug)
+                if st not in ('paused', 'playing'):
+                    rows.append(row); await tap(pg, 'strip-next'); continue
+                if st == 'paused': await tap(pg, 'model-play')
+                st2 = (await pstate(pg))[1]
+                ok(st2 == 'playing', f'{size} {slug}: Play did not start playing ({st2})')
+                a = await canvas(pg); await pg.wait_for_timeout(900); bb = await canvas(pg)
+                motion = changed(a, bb) if a and bb else 0
+                row['motion'] = round(motion, 4)
+                ok(motion > 0.0005, f'{size} {slug}: canvas did not change while playing ({motion:.4f})')
+                # speed: compare clock progress at 1x and 0.5x (only on the first exercise of each batch, 3 s each)
+                if i == 0:
+                    await tap(pg, 'model-speed-1x')
+                    t0, _ = await status_seconds(pg); t_start = time.time(); await pg.wait_for_timeout(3000); t1, _ = await status_seconds(pg); wall1 = time.time() - t_start
+                    await tap(pg, 'model-speed-0.5x')
+                    sel = await pg.evaluate('s => { const e = document.querySelector(s); return e ? (e.getAttribute("aria-selected") || e.getAttribute("aria-checked") || e.getAttribute("aria-pressed")) : null; }', f'{PAGE} [data-testid="model-speed-0.5x"]')
+                    u0, _ = await status_seconds(pg); u_start = time.time(); await pg.wait_for_timeout(3000); u1, _ = await status_seconds(pg); wall2 = time.time() - u_start
+                    clip = LIB[slug][3] if len(LIB[slug]) > 3 else None
+                    d1 = (t1 - t0) % clip if None not in (t0, t1, clip) else None
+                    d2 = (u1 - u0) % clip if None not in (u0, u1, clip) else None
+                    row['speed'] = {'1x': d1, '0.5x': d2, 'wall': [round(wall1, 1), round(wall2, 1)], 'selected': sel}
+                    ok(d1 is not None and d2 is not None and d2 < d1, f'{size} {slug}: 0.5x did not slow the clock (1x {d1}, 0.5x {d2})')
+                    await tap(pg, 'model-speed-1x')
+                # pause, then angles
+                await tap(pg, 'model-play')
+                tiles = {}
+                for ang in ('Front', 'Side', 'Back'):
+                    ok(await tap(pg, f'model-angle-{ang}'), f'{size} {slug}: no {ang} chip')
+                    png = await canvas(pg)
+                    if not ok(png, f'{size} {slug}: no canvas at {ang}'): continue
+                    share, box, im = drawn(png)
+                    tiles[ang] = (im, box)
+                    ok(share > 0.01, f'{size} {slug}: {ang} blank')
+                    row.setdefault('edges', {})[ang] = [box[1] <= 1, box[0] <= 1, box[2] >= im.width - 1, box[3] >= im.height - 1] if box else None
+                if len(tiles) == 3:
+                    f, s_, bk = (tiles[k][0] for k in ('Front', 'Side', 'Back'))
+                    ok(changed(_png(f), _png(s_)) > 0.002, f'{size} {slug}: Side looks the same as Front')
+                row['tiles'] = {k: f'{out}/{size}-{slug}-{k}.png' for k in tiles}
+                for k, (im, _) in tiles.items(): im.save(row['tiles'][k])
+                await tap(pg, 'model-angle-Front')
+                if i in (0, 1):
+                    await pg.screenshot(path=f'{out}/page-{size}-{slug}.png')
+                rows.append(row)
+                if i < n - 1:
+                    ok(await tap(pg, 'strip-next'), f'{size} {group}: no Next button'); await pg.wait_for_timeout(500)
+            # Previous: back one, must be the one before
+            if n > 1:
+                await tap(pg, 'strip-previous'); await pg.wait_for_timeout(500)
+                slug, st = await wait_loaded(pg)
+                ok(slug == visited[-2], f'{size} {group}: Previous showed {slug}, expected {visited[-2]}')
+                ok(st in ('paused', 'playing'), f'{size} {group}: after Previous state {st}')
+            ok(not errs, f'{size} {group}: console errors {errs[:3]}')
+            await ctx.close()
+        await b.close()
+
+def _png(im):
+    bio = io.BytesIO(); im.save(bio, 'PNG'); return bio.getvalue()
+
+if __name__ == '__main__':
+    size, out, slugs = sys.argv[1], sys.argv[2], sys.argv[3].split(',')
+    os.makedirs(out, exist_ok=True)
+    asyncio.run(run(size, out, slugs))
+    json.dump(rows, open(f'{out}/rows-{size}.json', 'w'), indent=1)
+    print(json.dumps({'size': size, 'checks': checks, 'failed': len(fails), 'fails': fails, 'exercises': len(rows)}))
