@@ -247,8 +247,8 @@ async def run(size, reps):
             await click(pg, 'main-home'); await on(pg, '/'); await click(pg, 'main-workout')
             await on(pg, '/pick-exercises'); await click(pg, 'step-exercises')
             ok(await inner(pg, 'picked-count') == '1 exercise picked', f'{size} pick lost after leaving: {await inner(pg,"picked-count")!r}')
-            # banner ad shows on Free and not on Pro
-            await go(pg, '/pick-exercises', '?selected=Arms&step=exercises')
+            # banner ad shows on Free and not on Pro. Everyone is Pro for now (GYM-289), so Free is ?plan=free (#936).
+            await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=free')
             ok(await shown(pg, 'banner-ad'), f'{size} no banner on Free')
             await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=pro')
             ok(not await pg.query_selector('[data-testid="screen-4"] [data-testid="banner-ad"]'), f'{size} banner on Pro')
