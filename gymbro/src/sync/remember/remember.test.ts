@@ -289,6 +289,59 @@ for (const kind of KINDS) {
   });
 }
 
+// Erase everything on this phone (Settings, Ryan 2026-12-12).
+for (const kind of KINDS) {
+  test(`${kind}: erase everything removes every saved thing, and saving works again straight after`, async () => {
+    const d = device(kind);
+    try {
+      const memory = new PhoneMemory(d.open());
+      await memory.load();
+      await saveAll(memory);
+      assert.equal(await memory.erase(), true);
+      // The same run keeps saving (one connection, as in the app): a pick made after erasing is kept.
+      memory.saveSlice('session', { ...sample.session, pickedExercises: ['push-up'] });
+      await memory.idle();
+      const store = d.open();
+      assert.deepEqual((await store.listRows(STATE_TABLE)).map((row) => row.id), ['session']);
+      assert.deepEqual(await store.listRows(FINISHED_TABLE), []);
+      assert.equal(await store.getMeta(VERSION_KEY), String(REMEMBER_VERSION));
+      const next = await new PhoneMemory(d.open()).load();
+      assert.equal(next.status, 'loaded');
+      assert.deepEqual(next.session?.pickedExercises, ['push-up']);
+      assert.deepEqual([next.today, next.settings, next.stats, next.savedWorkouts, next.finished], [undefined, undefined, undefined, undefined, []]);
+      // Erasing with nothing saved after it leaves a fresh start.
+      const again = new PhoneMemory(d.open());
+      await again.load();
+      assert.equal(await again.erase(), true);
+      const empty = await new PhoneMemory(d.open()).load();
+      assert.equal(empty.status, 'fresh');
+      assert.deepEqual(empty.finished, []);
+    } finally {
+      d.close();
+    }
+  });
+
+  test(`${kind}: erase everything also removes data a newer app wrote (the person asked), then saves normally`, async () => {
+    const d = device(kind);
+    try {
+      await saveAll(new PhoneMemory(d.open(), { version: 5 }));
+      const older = new PhoneMemory(d.open());
+      assert.equal((await older.load()).status, 'newer');
+      assert.equal(await older.erase(), true);
+      assert.equal(older.status().readOnly, false);
+      older.saveSlice('settings', sample.settings);
+      await older.idle();
+      const loaded = await new PhoneMemory(d.open()).load();
+      assert.equal(loaded.status, 'loaded');
+      assert.equal(loaded.version, REMEMBER_VERSION);
+      assert.deepEqual(loaded.settings, sample.settings);
+      assert.deepEqual([loaded.session, loaded.finished], [undefined, []]);
+    } finally {
+      d.close();
+    }
+  });
+}
+
 test('the finished workout is written before the cleared workout in progress (Finish can never lose the workout)', async () => {
   const order: string[] = [];
   const inner = new MemoryStore();

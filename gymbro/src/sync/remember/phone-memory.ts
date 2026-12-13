@@ -220,6 +220,30 @@ export class PhoneMemory {
     return this.queue;
   }
 
+  /**
+   * Erase everything on this phone (Settings, Ryan 2026-12-12): every row of the local store goes, data written by
+   * a newer app included (the person asked for it). With the server switch off the local store holds nothing else.
+   * Saving works again straight after, from version REMEMBER_VERSION. Resolves when done; false if it failed.
+   */
+  async erase(): Promise<boolean> {
+    this.savedFinished = new Map();
+    this.readOnly = false;
+    this.versionWritten = false;
+    const errorsBefore = this.errors;
+    // Not through write(): that records the version first, and clear() would take it away again.
+    this.queue = this.queue.then(async () => {
+      try {
+        await this.store.clear();
+        this.writes += 1;
+      } catch (error) {
+        this.errors += 1;
+        this.lastError = message(error);
+      }
+    });
+    await this.queue;
+    return this.errors === errorsBefore;
+  }
+
   private stateRow(key: string, body: object): Row {
     return { id: key, v: this.version, updated_at: new Date(this.now()).toISOString(), body };
   }

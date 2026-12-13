@@ -20,8 +20,9 @@ Two parts.
    What the browser part does, the way a person would: ticks muscle groups, picks exercises, sets weight and reps
    on several sets, reloads; starts the workout, checks sets off, closes the tab and opens the app again (lands back
    on the workout); finishes; opens the app again and looks for the workout on Home and Stats; opens the next
-   workout and reads its starting numbers; changes the goal, style and unit; leaves a workout overnight; breaks the
-   saved data; and pretends a newer app wrote it. Last, it proves the other check scripts still get a fresh start on
+   workout and reads its starting numbers; changes the goal, style and unit; leaves a workout overnight; opens the
+   app on a new day (yesterday's picks clear, an unfinished workout keeps its picks until Finish it now); breaks the
+   saved data; pretends a newer app wrote it; and erases everything on this phone from Settings. Last, it proves the other check scripts still get a fresh start on
    every load (a test build driven by a test tool only remembers when the address says ?remember=1).
 
 Prints the number of checks and every failure. Exit code 1 when anything failed.
@@ -226,6 +227,7 @@ async def flow(run):
         await run.ctx.close()
         return
     info = await start_info(pg)
+    fresh_settings = (await remembered(pg))['settings']
     ok(info['on'] is True, f'{s} A remembering is not on with ?remember=1')
     ok(info['loaded'] and info['loaded']['status'] == 'fresh', f"{s} A a new device did not start fresh: {info['loaded']}")
     ok(await path(pg) == '/', f'{s} A a new device did not open on Home: {await path(pg)}')
@@ -494,6 +496,42 @@ async def flow(run):
     ok(await find(pg, 'group-Chest') is not None, f'{s} K the app did not open over newer data')
     await tap(pg, 'group-Core'); await remembered(pg)
     ok(await pg.evaluate(f"localStorage.getItem('{STATE_KEY}')") == state_text and await pg.evaluate(f"localStorage.getItem('{FINISHED_KEY}')") == good_finished, f'{s} K newer data was written over')
+
+    # -- M. Erase everything on this phone (Settings, Ryan 2026-12-12) ------------------------------------------------
+    # Back to this app's version, so everything saved is read again first.
+    await pg.evaluate(f"""() => {{ const meta = JSON.parse(localStorage.getItem('{META_KEY}')); meta['phone.version'] = '1'; localStorage.setItem('{META_KEY}', JSON.stringify(meta)); }}""")
+    await pg.close(); pg = await run.open('/profile')
+    full = await remembered(pg)
+    ok(len(full['today']['finished']) == 3 and 'Legs' in full['session']['starredGroups'], f"{s} M the saved data did not come back before erasing: {len(full['today']['finished'])}")
+    ok(await tap(pg, 'erase-phone'), f'{s} M no Erase everything on this phone button in Settings')
+    confirm = await text(pg, 'erase-phone-confirm')
+    ok(confirm is not None and 'Erase everything on this phone?' in confirm and "This removes your workouts, history, stars and settings from this phone. It can't be undone." in confirm, f'{s} M the confirm wording: {confirm!r}')
+    sizes = await pg.evaluate("""() => ['erase-phone-cancel', 'erase-phone-yes'].map(id => { const r = [...document.querySelectorAll(`[data-testid="${id}"]`)].find(e => e.offsetParent).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })""")
+    ok(sizes[0] == sizes[1] and sizes[0][0] >= 44 and sizes[0][1] >= 44, f'{s} M Cancel and Erase are not two equal-sized buttons: {sizes}')
+    ok(await text(pg, 'erase-phone-cancel') == 'Cancel' and await text(pg, 'erase-phone-yes') == 'Erase', f'{s} M the button words')
+    # Cancel changes nothing.
+    ok(await tap(pg, 'erase-phone-cancel') and await find(pg, 'erase-phone-confirm', 300) is None, f'{s} M Cancel did not close the confirm step')
+    ok(len((await remembered(pg))['today']['finished']) == 3 and await pg.evaluate(f"localStorage.getItem('{FINISHED_KEY}')") is not None, f'{s} M Cancel erased something')
+    # Erase: a fresh start on Home.
+    ok(await tap(pg, 'erase-phone') and await tap(pg, 'erase-phone-yes'), f'{s} M could not press Erase')
+    ok(await on_path(pg, '/'), f'{s} M after Erase the app did not open Home: {await path(pg)}')
+    message = await text(pg, 'today-message', 1500)
+    ok(message == 'Everything on this phone is erased.', f'{s} M the message after Erase: {message!r}')
+    gone = await remembered(pg)
+    ok(gone['today']['finished'] == [] and gone['today']['sets'] == {} and gone['session']['workoutInProgress'] is False, f"{s} M workouts left after Erase: {len(gone['today']['finished'])}")
+    ok(gone['session']['starredGroups'] == ['Chest', 'Back'] and gone['session']['selectedGroups'] == [] and gone['session']['pickedExercises'] == [], f"{s} M stars or picks not back to a fresh start: {gone['session']['starredGroups']}")
+    ok(not any(line.get('onPhone') for line in gone['history']), f'{s} M the history from this phone is still shown after Erase')
+    ok(gone['settings'] == fresh_settings and gone['today']['units'] == 'lb', f"{s} M settings not back to a fresh start: {gone['settings']} {gone['today']['units']}")
+    ok(await find(pg, 'unfinished-card', 300) is None and await find(pg, 'workout-in-progress', 300) is None, f'{s} M Home shows a workout after Erase')
+    keys = await pg.evaluate("Object.keys(localStorage).filter(key => key.startsWith('gymbro.sync'))")
+    ok(keys == [], f'{s} M something is still saved after Erase: {keys}')
+    # Opening the app again is a brand new device; and it remembers again from there.
+    await pg.close(); pg = await run.open('/')
+    info = await start_info(pg)
+    ok(info['loaded']['status'] == 'fresh', f"{s} M opening after Erase is not a fresh start: {info['loaded']}")
+    await tap(pg, 'group-Arms'); await remembered(pg)
+    await pg.close(); pg = await run.open('/')
+    ok((await remembered(pg))['session']['selectedGroups'] == ['Arms'], f'{s} M nothing is remembered after Erase')
     await pg.close()
     await run.ctx.close()
 

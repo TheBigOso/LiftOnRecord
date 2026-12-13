@@ -19,6 +19,7 @@ import { menuLines } from '@/shell/routes';
 import { useSession } from '@/state/session';
 
 import { DownloadsLine } from './downloads-line';
+import { EraseOnPhone } from './erase-on-phone';
 import { showsSecurityCard } from './security-card';
 import { setNotices, setProfile, useProfile, type NoticeKind, type Suggestion } from './store';
 import { dayText } from './units';
@@ -126,6 +127,7 @@ export function SettingsCard() {
         </View>
       ) : null}
       <Message text={message} testID="removed-message" />
+      <EraseOnPhone />
     </Card>
   );
 }

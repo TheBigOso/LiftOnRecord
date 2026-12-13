@@ -59,7 +59,7 @@ import {
 } from '@/sync/remember';
 import { goalFor, goals, styles, type GoalKey, type StyleKey } from '@/workout-settings/options';
 import { getWorkoutSettings, restoreWorkoutSettings, subscribeWorkoutSettings } from '@/workout-settings/store';
-import { getWorkoutScreenState, restoreWorkoutScreenState, subscribeWorkoutScreenState } from '@/workout/store';
+import { clearFinishUndo, getWorkoutScreenState, restoreWorkoutScreenState, subscribeWorkoutScreenState } from '@/workout/store';
 
 import { getSession, setSession, subscribeSession } from './session';
 import { getTodayWorkout, setTodayWorkout, subscribeTodayWorkout, type FinishedWorkout, type TodayWorkout } from './today-workout';
@@ -192,7 +192,7 @@ function changed() {
 
 function flush() {
   flushAsked = false;
-  if (!memory) return;
+  if (!memory || erasing) return;
   const session = getSession();
   const today = localDay();
   const open = session.workoutInProgress || session.unfinishedEarlier;
@@ -335,6 +335,73 @@ function fill(saved: Loaded) {
   // Yesterday's picks clear, unless the workout they belong to is still open.
   clearPicksIfNewDay();
 }
+
+// ---- a fresh start ----------------------------------------------------------------------------------------------------
+
+/** What every remembered store held when the app first loaded, before anything saved was read: a fresh start. */
+const freshStart = (() => {
+  const session = getSession();
+  const settings = getWorkoutSettings();
+  return {
+    session: { ...sessionPart(), pickedToday: session.pickedToday, history: session.history, goal: session.goal },
+    today: getTodayWorkout(),
+    workoutScreen: workoutScreenPart(),
+    settings: { goal: settings.goal, style: settings.style },
+    stats: statsPart(),
+    saved: savedWorkoutsPart(),
+  };
+})();
+
+let erasing = false;
+
+/**
+ * Erase everything on this phone (Settings, Ryan 2026-12-12): removes the workouts, history, stars and settings
+ * saved on this phone and puts every remembered store back to how a fresh install starts. The caller then opens
+ * Home. Only with the server switch off (server builds keep their own local store). Resolves false when the
+ * phone's storage could not be erased (the screens are fresh either way).
+ */
+export async function eraseEverything(): Promise<boolean> {
+  erasing = true;
+  try {
+    const fresh = freshStart;
+    unitByWorkout.clear();
+    baseHistory = fresh.session.history.filter((line) => !line.onPhone);
+    workoutDay = '';
+    picksDay = localDay();
+    clearFinishUndo();
+    const { workoutDay: _day, picksDay: _picks, ...session } = fresh.session;
+    setSession({
+      ...session,
+      unfinishedEarlier: false,
+      workoutInProgress: false,
+      todayMessage: '',
+      addExercisesAsk: false,
+      resumeOrStopAsk: false,
+      pickStep: 'groups',
+      pickStepLeft: 'groups',
+      openedExercise: '',
+      searchText: '',
+    });
+    setTodayWorkout(fresh.today);
+    restoreWorkoutScreenState(fresh.workoutScreen);
+    restoreWorkoutSettings(fresh.settings);
+    setStats(fresh.stats);
+    restoreSavedStore(fresh.saved);
+    const erased = memory ? await memory.erase() : true;
+    // The fresh start is not written back: the phone stays empty until the next change.
+    for (const slice of slices) lastSaved.set(slice.key, slice.part());
+    lastFinished = getTodayWorkout().finished;
+    lastPicks = picksNow();
+    lastInProgress = false;
+    lastOpen = false;
+    return erased;
+  } finally {
+    erasing = false;
+  }
+}
+
+/** The Erase everything on this phone button shows only with the server switch off. */
+export const canEraseOnPhone = process.env.EXPO_PUBLIC_USE_SERVER !== '1';
 
 /** The longest the splash waits for the phone's storage. Reading takes a few hundredths of a second. */
 const LOAD_LIMIT_MS = 5000;
