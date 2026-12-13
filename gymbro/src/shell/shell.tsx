@@ -3,7 +3,7 @@
  * the side menu on a computer, with the top bar. Screens are drawn inside it.
  */
 
-import { Redirect, usePathname } from 'expo-router';
+import { Redirect, useGlobalSearchParams, usePathname } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import {
   Pressable,
@@ -41,6 +41,10 @@ export function Shell({ children }: { children: ReactNode }) {
   const screen = screenForPath(pathname);
   const hydrated = useHydrated();
   const [underMenu, setUnderMenu] = useState<ScreenInfo | undefined>(undefined);
+  // The part a screen is open at (Profile's settings or privacy part), so the right menu line is lit (GYM-252).
+  const { part: partParam } = useGlobalSearchParams<{ part?: string }>();
+  const part = typeof partParam === 'string' ? partParam : undefined;
+  const [underMenuPart, setUnderMenuPart] = useState<string | undefined>(undefined);
   useTrailKeeper();
 
   // On the web the server does not know the window width or who is signed in,
@@ -56,7 +60,9 @@ export function Shell({ children }: { children: ReactNode }) {
   // While the Menu is open, the frame still shows the screen underneath it.
   const isMenu = screen?.path === screens.menu.path;
   if (screen && !isMenu && screen !== underMenu) setUnderMenu(screen);
+  if (screen && !isMenu && part !== underMenuPart) setUnderMenuPart(part);
   const shown = isMenu ? (underMenu ?? screens.home) : screen;
+  const shownPart = isMenu ? underMenuPart : part;
 
   // The Developer panel is for developer accounts only, also by address (GYM-43, GYM-77).
   if (screen?.path === screens.developer.path && !session.isDeveloper) {
@@ -73,7 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
     return <View style={styles.root}>{children}</View>;
   }
 
-  const frameProps = { screen: shown, size, covered: covered || isMenu };
+  const frameProps = { screen: shown, part: shownPart, size, covered: covered || isMenu };
 
   return (
     <View style={[styles.root, size !== 'phone' && styles.rootWide]}>
@@ -90,7 +96,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </Coverable>
         {size === 'phone' && <BottomBar {...frameProps} />}
       </View>
-      {isMenu && <MenuOverlay />}
+      {isMenu && <MenuOverlay screen={shown} part={shownPart} />}
     </View>
   );
 }
@@ -106,7 +112,7 @@ const searchInTopBar = new Set<string>([
   screens.workoutSettings.number,
 ]);
 
-type FrameProps = { screen?: ScreenInfo; size: ScreenSize; covered: boolean };
+type FrameProps = { screen?: ScreenInfo; part?: string; size: ScreenSize; covered: boolean };
 
 /** Dims a part of the frame and stops it from being used while a sheet is open. */
 function Coverable({
@@ -169,7 +175,7 @@ function Rail({ screen, covered }: FrameProps) {
   );
 }
 
-function SideMenu({ screen, covered }: FrameProps) {
+function SideMenu({ screen, part, covered }: FrameProps) {
   const insets = useSafeAreaInsets();
   const { profileName, goal } = useSession();
   const goTo = useGoTo();
@@ -185,10 +191,10 @@ function SideMenu({ screen, covered }: FrameProps) {
           <Text style={styles.wordmarkText}>gymbro</Text>
         </Pressable>
         <ScrollView contentContainerStyle={styles.sideMenuLines}>
-          <MenuLines where="sideMenu" only="plan" />
+          <MenuLines where="sideMenu" only="plan" screen={screen} part={part} />
           <MainNavButtons active={screen?.place} direction="row" />
           <Divider />
-          <MenuLines where="sideMenu" only="rest" activePath={screen?.path} />
+          <MenuLines where="sideMenu" only="rest" screen={screen} part={part} />
         </ScrollView>
         <Pressable
           accessibilityRole="button"

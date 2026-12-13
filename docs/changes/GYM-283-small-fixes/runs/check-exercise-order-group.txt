@@ -1,0 +1,10 @@
+=== check-exercise-order phone 3 runs ===
+{"checks": 60, "runs": 3, "failed": 0}
+rc=0
+=== check-exercise-order tablet820 3 runs ===
+{"checks": 66, "runs": 3, "failed": 0}
+rc=0
+=== check-exercise-order desktop 3 runs ===
+{"checks": 66, "runs": 3, "failed": 0}
+rc=0
+GROUP EXIT=0

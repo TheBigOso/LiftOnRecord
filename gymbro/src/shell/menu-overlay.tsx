@@ -17,14 +17,15 @@ import { MenuSavedNote } from '@/workout-settings/saved-note';
 
 import { MenuLines } from './nav-buttons';
 import { useGoTo } from './navigate';
-import { href, screens } from './routes';
+import { href, screens, type ScreenInfo } from './routes';
 
 function closeMenu() {
   if (router.canGoBack()) router.back();
   else router.replace(href(screens.home.path));
 }
 
-export function MenuOverlay() {
+/** `screen` and `part`: the screen under the Menu, so its own line is the one lit (GYM-252). */
+export function MenuOverlay({ screen, part }: { screen?: ScreenInfo; part?: string }) {
   const insets = useSafeAreaInsets();
   const { profileName, goal } = useSession();
   const goTo = useGoTo();
@@ -117,7 +118,7 @@ export function MenuOverlay() {
         </View>
         <ScrollView contentContainerStyle={styles.lines}>
           <MenuSavedNote where={screens.menu.path} />
-          <MenuLines where="menu" />
+          <MenuLines where="menu" screen={screen} part={part} />
         </ScrollView>
       </View>
     </View>

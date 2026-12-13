@@ -4,6 +4,8 @@
  * ?history=0 is a brand new person with no history and no favorites.
  */
 
+import { convert, weightText, type Units } from '@/stats/data';
+
 export type HistoryEntry = {
   /** The exercise id, the same ids as the exercise names in the search index. */
   id: string;
@@ -51,19 +53,23 @@ export function whenDone(daysAgo: number): string {
   return `${daysAgo} days ago`;
 }
 
-/** "4 sets of 8 at 70 kg" or "3 sets of 15, bodyweight". */
-export function setsText(entry: HistoryEntry): string {
+/**
+ * "4 sets of 8 at 154.3 lb" or "3 sets of 15, bodyweight", in the person's own unit. Home used to say kg here
+ * while the day's card above it said lb for the same lift (GYM-280 fix); the same conversion as the day's card is
+ * used, so the two numbers match.
+ */
+export function setsText(entry: HistoryEntry, units: Units): string {
   const sets = `${entry.sets} ${entry.sets === 1 ? 'set' : 'sets'} of ${entry.reps}`;
-  return entry.kg > 0 ? `${sets} at ${entry.kg} kg` : `${sets}, bodyweight`;
+  return entry.kg > 0 ? `${sets} at ${weightText(convert(entry.kg, 'kg', units), units)}` : `${sets}, bodyweight`;
 }
 
 /**
  * The small line under a favorite: the last session when it was in the last 7 days,
  * "Not done in N days" when it was longer ago, "Not done yet" when never (GYM-143).
  */
-export function favoriteLine(history: HistoryEntry[], id: string): string {
+export function favoriteLine(history: HistoryEntry[], id: string, units: Units): string {
   const entry = history.find((item) => item.id === id);
   if (!entry) return 'Not done yet';
   if (entry.daysAgo > 7) return `Not done in ${entry.daysAgo} days`;
-  return `${whenDone(entry.daysAgo)}: ${setsText(entry)}`;
+  return `${whenDone(entry.daysAgo)}: ${setsText(entry, units)}`;
 }

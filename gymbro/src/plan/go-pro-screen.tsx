@@ -15,7 +15,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollView
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useGoTo } from '@/shell/navigate';
 import { serverBuild } from '@/server/gate';
@@ -23,6 +23,7 @@ import { landingAfterBuying, screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 
 import { dayMonthYear, freeCard, lockedSample, proCard, proEndsText, proView } from './copy';
+import { proIsFreeForNow } from './everyone-pro';
 import { PlanChoice } from './plan-choice';
 import { buyPro, canBuyForReal, refreshPlanFacts, renewalDate, restorePro, usePlanState, type ProKind } from './plan-store';
 import { manageSubscriptionUrl } from './purchases';
@@ -65,7 +66,7 @@ export function GoProScreen() {
       testID={`screen-${screens.goPro.number}`}>
       <View style={styles.column} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
         {session.plan === 'pro' ? (
-          <ProView />
+          <ProView message={message} setMessage={setMessage} restoring={restoring} setRestoring={setRestoring} />
         ) : (
           <FreeView
             chosen={chosen}
@@ -83,6 +84,66 @@ export function GoProScreen() {
         )}
       </View>
     </ScrollView>
+  );
+}
+
+/**
+ * Asking the store for a purchase this account already made (GYM-114). Both views use it: Free, and a Pro
+ * that is free for now, because someone who bought Pro on another device has to be able to get it back.
+ */
+function useRestore(
+  setMessage: (message: Message | null) => void,
+  restoring: boolean,
+  setRestoring: (busy: boolean) => void,
+  mounted: { current: boolean },
+  restoreTimer: { current: ReturnType<typeof setTimeout> | null },
+  /** What to say when the store has no purchase for this account: Free, or Pro that nobody paid for. */
+  noneText: string
+) {
+  const askTheStore = async () => {
+    setMessage(null);
+    setRestoring(true);
+    const result = await restorePro().catch(() => ({ status: 'failed' as const, reason: 'error' }));
+    if (!mounted.current) return;
+    setRestoring(false);
+    // Pro that was bought: the page turns into the paid Pro view by itself.
+    if (result.status === 'checking') setMessage({ text: proCard.checking, testID: 'go-pro-message' });
+    else if (result.status === 'none' || result.status === 'cancelled') setMessage({ text: noneText, testID: 'go-pro-message' });
+    else if (result.status === 'failed') setMessage({ text: proCard.failed, testID: 'go-pro-message' });
+    else if (result.status === 'signed-out') setMessage({ text: proCard.signedOut, testID: 'go-pro-message' });
+    else if (result.status === 'not-set-up') setMessage({ text: proCard.notSetUp, testID: 'go-pro-message' });
+  };
+  return () => {
+    if (restoring) return;
+    if (canBuyForReal()) {
+      void askTheStore();
+      return;
+    }
+    setMessage(null);
+    setRestoring(true);
+    // Stand-in for asking the store (GYM-114): there is no store yet, so nothing is ever found.
+    restoreTimer.current = setTimeout(() => {
+      setRestoring(false);
+      setMessage({ text: noneText, testID: 'go-pro-message' });
+    }, 900);
+  };
+}
+
+/** The Restore purchases link. The busy state sits on the link itself: disabled and aria-busy (GYM-114). */
+function RestoreLink({ restoring, onPress }: { restoring: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={restoring ? proCard.restoring : proCard.restore}
+      accessibilityState={{ disabled: restoring, busy: restoring }}
+      aria-busy={restoring}
+      disabled={restoring}
+      testID="restore-purchases"
+      onPress={onPress}
+      hitSlop={6}
+      style={({ pressed }) => [styles.link, (pressed || restoring) && styles.busy]}>
+      <Text style={styles.linkText}>{restoring ? proCard.restoring : proCard.restore}</Text>
+    </Pressable>
   );
 }
 
@@ -113,9 +174,11 @@ function FreeView({
   const [buying, setBuying] = useState(false);
   useEffect(() => {
     mounted.current = true;
+    // The timer is read through a name of its own, so the cleanup never reads a ref that has moved on.
+    const timer = restoreTimer;
     return () => {
       mounted.current = false;
-      if (restoreTimer.current) clearTimeout(restoreTimer.current);
+      if (timer.current) clearTimeout(timer.current);
     };
   }, []);
   const landing = () => landingAfterBuying(typeof from === 'string' ? from : undefined);
@@ -135,19 +198,7 @@ function FreeView({
     // Cancelled in the store: nothing changes and nothing needs saying.
   };
 
-  const restoreForReal = async () => {
-    setMessage(null);
-    setRestoring(true);
-    const result = await restorePro().catch(() => ({ status: 'failed' as const, reason: 'error' }));
-    if (!mounted.current) return;
-    setRestoring(false);
-    // Pro: the page turns into the Pro view by itself.
-    if (result.status === 'checking') setMessage({ text: proCard.checking, testID: 'go-pro-message' });
-    else if (result.status === 'none' || result.status === 'cancelled') setMessage({ text: proCard.restoreNone, testID: 'go-pro-message' });
-    else if (result.status === 'failed') setMessage({ text: proCard.failed, testID: 'go-pro-message' });
-    else if (result.status === 'signed-out') setMessage({ text: proCard.signedOut, testID: 'go-pro-message' });
-    else if (result.status === 'not-set-up') setMessage({ text: proCard.notSetUp, testID: 'go-pro-message' });
-  };
+  const restore = useRestore(setMessage, restoring, setRestoring, mounted, restoreTimer, proCard.restoreNone);
 
   const buy = () => {
     if (canBuyForReal()) {
@@ -161,21 +212,6 @@ function FreeView({
       return;
     }
     setMessage({ text: serverBuild ? proCard.notSetUp : proCard.notConnected, testID: 'go-pro-message' });
-  };
-
-  const restore = () => {
-    if (restoring) return;
-    if (canBuyForReal()) {
-      void restoreForReal();
-      return;
-    }
-    setMessage(null);
-    setRestoring(true);
-    // Stand-in for asking the store (GYM-114): there is no store yet, so nothing is ever found.
-    restoreTimer.current = setTimeout(() => {
-      setRestoring(false);
-      setMessage({ text: proCard.restoreNone, testID: 'go-pro-message' });
-    }, 900);
   };
 
   const free = (
@@ -218,19 +254,7 @@ function FreeView({
           {message.text}
         </Text>
       ) : null}
-      {/* The busy state sits on the button itself: disabled and aria-busy while the store is asked (GYM-114). */}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={restoring ? proCard.restoring : proCard.restore}
-        accessibilityState={{ disabled: restoring, busy: restoring }}
-        aria-busy={restoring}
-        disabled={restoring}
-        testID="restore-purchases"
-        onPress={restore}
-        hitSlop={6}
-        style={({ pressed }) => [styles.link, (pressed || restoring) && styles.busy]}>
-        <Text style={styles.linkText}>{restoring ? proCard.restoring : proCard.restore}</Text>
-      </Pressable>
+      <RestoreLink restoring={restoring} onPress={restore} />
       <Text style={type.small} testID="cancel-anytime">
         {proCard.cancelAnytime}
       </Text>
@@ -263,17 +287,66 @@ function FreeView({
   );
 }
 
-function ProView() {
+function ProView({
+  message,
+  setMessage,
+  restoring,
+  setRestoring,
+}: {
+  message: Message | null;
+  setMessage: (message: Message | null) => void;
+  restoring: boolean;
+  setRestoring: (busy: boolean) => void;
+}) {
   const session = useSession();
   const plan = usePlanState();
   const [note, setNote] = useState(false);
   const ends = session.proEndsInDays;
+  const mounted = useRef(true);
+  const restoreTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    mounted.current = true;
+    // The timer is read through a name of its own, so the cleanup never reads a ref that has moved on.
+    const timer = restoreTimer;
+    return () => {
+      mounted.current = false;
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+  const restore = useRestore(setMessage, restoring, setRestoring, mounted, restoreTimer, proCard.restoreNoneFreeForNow);
   // Server build: the store that bills the plan has a page to switch plans or turn renewal back on (GYM-116).
   const manage = () => {
     const url = serverBuild ? manageSubscriptionUrl(plan.store) : null;
     if (url) Linking.openURL(url).catch(() => setNote(true));
     else setNote(true);
   };
+  // Everyone gets Pro for now and this account did not buy it: no price, no renewal date and no store (GYM-278.3).
+  if (proIsFreeForNow(session)) {
+    return (
+      <>
+        <Card testID="pro-view" highlight>
+          <Text accessibilityRole="header" style={type.title} testID="pro-view-title">
+            {proView.title}
+          </Text>
+          <Text style={type.bodyBold} testID="pro-view-plan">
+            {proView.freeForNow}
+          </Text>
+          {/*
+            No price and no renewal date, because nobody paid for this one. Restore purchases stays, so a person
+            who did buy Pro on another device can get that purchase back here and then cancel it in the store
+            (GYM-278.3 left it off every screen, which left a real buyer with no way to restore or cancel).
+          */}
+          {message ? (
+            <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.message} testID={message.testID}>
+              {message.text}
+            </Text>
+          ) : null}
+          <RestoreLink restoring={restoring} onPress={restore} />
+        </Card>
+        <ProIncludes />
+      </>
+    );
+  }
   return (
     <>
       <Card testID="pro-view" highlight>
@@ -302,13 +375,19 @@ function ProView() {
           {proCard.cancelAnytime}
         </Text>
       </Card>
-      <Card testID="pro-view-list">
-        <Text accessibilityRole="header" style={type.heading}>
-          Your Pro plan includes
-        </Text>
-        <List items={proCard.includes} testID="pro-list" accent />
-      </Card>
+      <ProIncludes />
     </>
+  );
+}
+
+function ProIncludes() {
+  return (
+    <Card testID="pro-view-list">
+      <Text accessibilityRole="header" style={type.heading}>
+        Your Pro plan includes
+      </Text>
+      <List items={proCard.includes} testID="pro-list" accent />
+    </Card>
   );
 }
 
@@ -368,7 +447,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

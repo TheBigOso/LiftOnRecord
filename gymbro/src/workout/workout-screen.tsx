@@ -21,11 +21,12 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { exerciseById } from '@/pick/library';
 import { StandardPanel } from '@/pick/your-workout/standard-panel';
 import { setPicked, toggleStarred } from '@/pick/picks';
-import { open, useGoTo, useOpenGoPro } from '@/shell/navigate';
+import { open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
-import { setsFor, setTodayWorkout, startingSets, useTodayWorkout } from '@/state/today-workout';
+import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { defaultGoal, goalFromInline } from '@/workout-settings/options';
 
 import { clipLength, hasModel, ModelBox, startingModel, type ModelState } from './model-box';
 import { Comments, Related, SuggestionBox, Videos, WhyItWorks, YourStats } from './sections';
@@ -35,7 +36,7 @@ import { RecordMessageBox } from './record-message';
 import { SaveOffline } from './save-offline';
 import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
-import { suggestedSets } from './suggested';
+import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { exerciseName, finishWorkout, lastTime, markSwappedOut, startWorkout } from './store';
 import { TodayPlan } from './today-plan';
@@ -131,8 +132,10 @@ export function WorkoutScreen() {
   const name = current ? exerciseName(current) : '';
   const last = current ? lastTime(session, current, today.units) : undefined;
   const rows = current ? setsFor(current, last, today) : [];
-  // Suggested weight (last time's) beside the suggested reps (today's plan) for each set (GYM-282).
-  const suggested = current ? suggestedSets(startingSets(last, today), rows.length, last) : [];
+  // The suggested weight beside the suggested reps for each set (GYM-282): the reps of the saved style and a
+  // weight worked out from last time for those reps and the goal's effort, so the goal and style both change it.
+  const goal = goalFromInline(session.goal) ?? defaultGoal;
+  const suggested = current ? suggestedSets(suggestionPlan(today, goal), rows.length, last) : [];
   const starred = session.starredExercises.includes(current);
 
   const show = (id: string) => {
@@ -151,7 +154,8 @@ export function WorkoutScreen() {
   const finish = () => {
     // Every Finish here (floating Finish, the strip, Finish: see your stats) can be undone on Stats (Ryan, 2026-12-08).
     if (!finishWorkout(session, { undo: true })) return;
-    open(`${screens.stats.path}?from=finish`);
+    // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
+    openAfterFinish(`${screens.stats.path}?from=finish`);
   };
   const toPick = (pickStep: 'groups' | 'exercises', addGroup?: string) => {
     const change: Parameters<typeof setSession>[0] = { pickStep };

@@ -30,6 +30,20 @@ export function StandInSwitches() {
         onChange={(on) => setSession(on ? { plan: 'free', proEndsInDays: null } : { plan: 'pro' })}
         testID="dev-switch-free-plan"
       />
+      {/*
+        A Pro that was bought. Everyone reads as Pro for now without paying, so without this switch nothing in the
+        panel could set paidPro and the paid wording ("Pro, monthly", the renewal date, Manage subscription,
+        Restore purchases) could not be reached at all (GYM-278.3).
+      */}
+      <SwitchRow
+        label="Test: a Pro that was bought"
+        detail="Test only. On reads as a paid Pro: its plan, renewal date and Manage subscription instead of Pro, free for now"
+        on={session.plan === 'pro' && session.paidPro}
+        onChange={(on) =>
+          setSession(on ? { plan: 'pro', paidPro: true } : { plan: 'pro', paidPro: false, proEndsInDays: null })
+        }
+        testID="dev-switch-paid-pro"
+      />
       <SwitchRow
         label="Workout in progress"
         detail="The Workout button opens the workout"

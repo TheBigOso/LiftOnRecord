@@ -4,6 +4,7 @@
  * wording the wire diagram does not give word for word; they are listed in docs/changes/GYM-75-plan.md.
  */
 
+import { PRO_FREE_FOR_NOW } from './everyone-pro';
 import type { ProKind } from './plan-store';
 
 /** Seconds the stand-in ad counts down (GYM-82). */
@@ -66,6 +67,8 @@ export const proCard = {
   restoring: 'Looking for a purchase',
   // PLACEHOLDER: wording of both restore messages (GYM-114).
   restoreNone: 'No purchase was found. Your account is still on Free.',
+  // The same answer for a Pro that nobody paid for: saying "still on Free" there would not be true (GYM-278.3).
+  restoreNoneFreeForNow: 'No purchase was found. You are on Pro, free for now.',
   cancelAnytime: 'Cancel anytime. Paid through the App Store, Google Play or the web.',
 } as const;
 
@@ -87,6 +90,8 @@ export const lockedSample = {
 
 export const proView = {
   title: 'You are on Pro',
+  // While everyone gets Pro for now (Ryan, 2026-12-12, GYM-278.3): no price, no renewal date, no store.
+  freeForNow: PRO_FREE_FOR_NOW,
   // PLACEHOLDER: GYM-116 gives the content, not the words.
   planLine: (kind: ProKind) => `Plan: ${kind === 'yearly' ? 'Yearly, $100 a year' : 'Monthly, $10 a month'}`,
   renews: (date: string) => `Renews on ${date}`,

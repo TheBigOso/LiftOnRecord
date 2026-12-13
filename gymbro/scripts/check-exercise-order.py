@@ -8,14 +8,16 @@ Sets are orange; weight and reps are white.
 
 Build a TEST build and serve it first (the App proof workflow does this and sets GYM_BASE):
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web && node node_modules/expo/bin/cli serve --port 8104
-    GYM_BASE=http://localhost:8104 python3 scripts/check-exercise-order.py 10
+    GYM_BASE=http://localhost:8104 python3 scripts/check-exercise-order.py 10 [size]
 """
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
-SIZES = {'narrow': (320, 700), 'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'narrow': (320, 700), 'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 PATH = '/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1'
+NINE = '/workout?selected=Chest,Back,Shoulders,Arms,Legs,Glutes,Core,Cardio,Stretching&exercises=barbell-bench-press&noAds=1'
 ROOT = '[data-testid="screen-5"]'
 ORANGE = 'rgb(255, 122, 26)'
 WHITE = 'rgb(255, 255, 255)'
@@ -84,6 +86,7 @@ async def one(pg, size, run):
     # The page must not scroll sideways.
     ok(await pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{tag}: page scrolls sideways')
     await today_plan(pg, tag)
+    await nine_groups(pg, tag)
 
 async def today_plan(pg, tag):
     """GYM-281 (#971): "Today: Chest and Back" at the very top, Back to muscle groups right under it, which opens the
@@ -105,11 +108,30 @@ async def today_plan(pg, tag):
     kept = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="picked-count"]'); return e ? e.innerText : ''; }""")
     ok('4' in kept or kept == '', f'{tag}: today\'s exercises not kept ({kept!r})')
 
+async def nine_groups(pg, tag):
+    """All nine muscle groups in today's line read in full, with no cut off end, at every size (GYM-281 validation,
+    finding 1: at 320 px the two line limit hid "and Stretching")."""
+    await pg.goto(BASE + NINE, wait_until='networkidle'); await pg.wait_for_timeout(700)
+    line = await pg.evaluate("""() => {
+      const root = document.querySelector('[data-testid="screen-5"]');
+      const e = [...root.querySelectorAll('[data-testid="today-plan-line"]')].find(x => x.offsetParent !== null);
+      if (!e) return null;
+      return { text: e.innerText.trim(), clipped: e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 };
+    }""")
+    ok(line is not None, f'{tag}: nine groups, today line missing')
+    if not line: return
+    ok(line['text'] == 'Today: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio and Stretching', f'{tag}: nine groups line reads {line["text"]!r}')
+    ok(not line['clipped'], f'{tag}: nine groups line is cut off')
+    ok(await pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{tag}: nine groups page scrolls sideways')
+
 async def main():
     times = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    # An optional second argument runs one size only, so a run can use the brief's sizes one at a time.
+    only = sys.argv[2] if len(sys.argv) > 2 else None
+    sizes = {only: SIZES[only]} if only else SIZES
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--no-sandbox'])
-        for size, (w, h) in SIZES.items():
+        for size, (w, h) in sizes.items():
             pg = await b.new_page(viewport={'width': w, 'height': h})
             for run in range(1, times + 1):
                 try:

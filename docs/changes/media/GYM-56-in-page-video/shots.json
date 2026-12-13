@@ -1,0 +1,43 @@
+{
+  "shots": [
+    {
+      "name": "videos",
+      "path": "/workout?exercises=close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-gorilla-row,dumbbell-pendlay-row",
+      "steps": [{ "waitFor": "videos" }, { "scroll": "videos" }, { "wait": 2500 }]
+    },
+    {
+      "name": "videos-playing",
+      "path": "/workout?exercises=close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-gorilla-row,dumbbell-pendlay-row",
+      "steps": [
+        { "waitFor": "videos" },
+        { "scroll": "videos" },
+        { "wait": 1500 },
+        { "click": "video-zZX5AGyg3VQ" },
+        { "waitFor": "video-player-zZX5AGyg3VQ" },
+        { "scroll": "videos" },
+        { "wait": 4000 }
+      ],
+      "record": true
+    },
+    {
+      "name": "videos-offline",
+      "path": "/workout?exercises=close-grip-dumbbell-press,dumbbell-floor-fly&offline=1",
+      "steps": [
+        { "waitFor": "videos" },
+        { "scroll": "videos" },
+        { "wait": 1500 },
+        { "click": "video-zZX5AGyg3VQ" },
+        { "waitFor": "video-offline" },
+        { "scroll": "videos" },
+        { "wait": 500 }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-youtube.py 10",
+    "python3 scripts/check-video-page.py 10",
+    "python3 scripts/check-watch-it-done.py phone 1",
+    "python3 scripts/check-watch-it-done.py tablet 1",
+    "python3 scripts/check-watch-it-done.py desktop 1"
+  ]
+}

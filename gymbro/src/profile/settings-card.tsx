@@ -14,6 +14,9 @@ import { colors, radius, spacing, type } from '@/constants/theme';
 import { proEndsLine } from '@/home/pro-ends-card';
 import { saveLeaderboardPrefs } from '@/leaderboard/store';
 import { daysLeft, restoreSaved, savedTitle, useSaved } from '@/pick/saved/saved-store';
+import { proCard } from '@/plan/copy';
+import { proIsFreeForNow } from '@/plan/everyone-pro';
+import { canBuyForReal, restorePro } from '@/plan/plan-store';
 import { useOpenMenuLine } from '@/shell/navigate';
 import { menuLines } from '@/shell/routes';
 import { useSession } from '@/state/session';
@@ -40,8 +43,34 @@ export function SettingsCard() {
   const session = useSession();
   const profile = useProfile();
   const saved = useSaved();
-  const pro = session.plan === 'pro';
+  // Manage subscription is only for a Pro that was bought: a free for now Pro has no store subscription (GYM-278.3).
+  const pro = session.plan === 'pro' && !proIsFreeForNow(session);
   const [billingNote, setBillingNote] = useState(false);
+  // Restore purchases for everyone else. While everything is free the Go Pro screen is hidden (GYM-289.1), so this
+  // is the only way back for somebody who bought Pro on another device; a restore then brings Manage subscription.
+  const [restoring, setRestoring] = useState(false);
+  const [restoreNote, setRestoreNote] = useState('');
+  const restorePurchases = async () => {
+    if (restoring) return;
+    setRestoreNote('');
+    setRestoring(true);
+    if (!canBuyForReal()) {
+      // No store in this build: nothing is ever found, and nothing is charged.
+      setTimeout(() => {
+        setRestoring(false);
+        setRestoreNote(proCard.restoreNoneFreeForNow);
+      }, 900);
+      return;
+    }
+    const result = await restorePro().catch(() => ({ status: 'failed' as const, reason: 'error' }));
+    setRestoring(false);
+    if (result.status === 'pro') setRestoreNote('Your purchase is back on this device.');
+    else if (result.status === 'checking') setRestoreNote(proCard.checking);
+    else if (result.status === 'failed') setRestoreNote(proCard.failed);
+    else if (result.status === 'signed-out') setRestoreNote(proCard.signedOut);
+    else if (result.status === 'not-set-up') setRestoreNote(proCard.notSetUp);
+    else setRestoreNote(proCard.restoreNoneFreeForNow);
+  };
   const [showRemoved, setShowRemoved] = useState(false);
   const [message, setMessage] = useState('');
   const left = session.proEndsInDays;
@@ -49,6 +78,17 @@ export function SettingsCard() {
   const lastRestore = useRef(0);
   return (
     <Card title="Settings" testID="card-settings">
+      {pro ? null : (
+        <View style={styles.group}>
+          <SmallButton
+            label={restoring ? proCard.restoring : proCard.restore}
+            testID="restore-purchases"
+            disabled={restoring}
+            onPress={() => void restorePurchases()}
+          />
+          <Message text={restoreNote} testID="restore-note" />
+        </View>
+      )}
       {pro ? (
         <View style={styles.group}>
           <SmallButton label="Manage subscription" testID="manage-subscription" onPress={() => setBillingNote(true)} />
@@ -64,7 +104,7 @@ export function SettingsCard() {
         </View>
       ) : null}
       <View style={styles.group}>
-        <Text style={type.label}>Leaderboard opens sorted by</Text>
+        <Text style={type.fieldLabel}>Leaderboard opens sorted by</Text>
         <Choice
           label="Leaderboard opens sorted by"
           testID="leaderboard-sort"

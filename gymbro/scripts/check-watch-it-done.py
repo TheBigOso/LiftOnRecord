@@ -8,9 +8,14 @@ Checks, for the four GYM-56 test exercises: each card shows that video's own You
 i.ytimg.com, so this also says whether the machine can reach YouTube), a tap plays YouTube's embedded player in
 the page, Next, Previous and a tap in Picked for today change the videos, a thumbnail that cannot load shows the
 plain play-button card, and with no signal a tap shows the "No connection" message.
+GYM-56.6: after a tap the box says "Loading the video..." until the player has loaded, then the words go away.
 Prints the number of checks, how many thumbnails loaded, and every failure.
+
+On a machine that is not allowed to reach YouTube, add GYM_YT_STANDIN=1: the thumbnails and the player page are
+then answered by stand-ins made here (a grey picture, a page that says "YouTube stand-in"), and the output says
+"youtube": "stand-in". That proves the app's side only; it says nothing about YouTube itself.
 """
-import asyncio, json, os, sys
+import asyncio, json, os, struct, sys, zlib
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
@@ -25,6 +30,30 @@ EXERCISES = {
 IDS = list(EXERCISES)
 URL = f'{BASE}/workout?exercises={",".join(IDS)}'
 OFFLINE = 'No connection. The video will play when you are back online.'
+LOADING = 'Loading the video...'
+STANDIN = os.environ.get('GYM_YT_STANDIN') == '1'
+
+
+def grey_png(w=480, h=360):
+    """A plain grey picture the size of a YouTube thumbnail, for the stand-in."""
+    def chunk(kind, data): return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
+    rows = (b'\x00' + b'\x55\x55\x55' * w) * h
+    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(rows, 9)) + chunk(b'IEND', b'')
+
+
+PNG = grey_png()
+PLAYER_PAGE = '<!doctype html><body style="margin:0;background:#111;color:#fff;font:16px sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">YouTube stand-in (this machine may not reach YouTube)</body>'
+
+
+async def stand_in(ctx, thumbnails=True):
+    """Answers YouTube's addresses locally when GYM_YT_STANDIN=1. The player page comes a moment late, so Loading shows."""
+    if not STANDIN: return
+    async def player(route):
+        await asyncio.sleep(1.2)
+        await route.fulfill(status=200, content_type='text/html', body=PLAYER_PAGE)
+    await ctx.route('**/www.youtube-nocookie.com/**', player)
+    if thumbnails:
+        await ctx.route('**/i.ytimg.com/**', lambda route: route.fulfill(status=200, content_type='image/png', body=PNG))
 fails = []; checks = 0; thumbs = {'loaded': 0, 'tried': 0}
 
 
@@ -85,12 +114,22 @@ async def run(size, times):
         b = await p.chromium.launch()
         for _ in range(times):
             ctx = await b.new_context(viewport={'width': w, 'height': h})
+            await stand_in(ctx)
             pg = await ctx.new_page()
             await pg.goto(URL, wait_until='networkidle')
             ok(await visible(pg, 'workout-strip', 8000) is not None, f'{size} the Workout screen did not open')
             await check_exercise(pg, size, IDS[0])
             # A tap on the large card plays YouTube's embedded player inside the page.
             await tap(pg, f'video-{EXERCISES[IDS[0]][0]}')
+            if STANDIN:
+                # The stand-in player answers after 1.2 seconds, so the Loading words must be up now (GYM-56.6).
+                loading = await visible(pg, 'video-loading', 600)
+                ok(loading is not None and (await loading.inner_text()).strip() == LOADING, f'{size} no "{LOADING}" while the player loads')
+            gone = False
+            for _ in range(60):
+                if not await pg.query_selector(f'{ROOT} [data-testid="video-loading"]'): gone = True; break
+                await pg.wait_for_timeout(250)
+            ok(gone, f'{size} "{LOADING}" still shows 15 seconds after the tap')
             frame = await pg.query_selector(f'{ROOT} iframe')
             src = (await frame.get_attribute('src')) if frame else ''
             ok(src.startswith(f'https://www.youtube-nocookie.com/embed/{EXERCISES[IDS[0]][0]}'), f'{size} the large card did not play in the page: {src!r}')
@@ -118,6 +157,7 @@ async def run(size, times):
             await ctx.close()
             # A thumbnail that cannot load shows the plain play-button card.
             ctx = await b.new_context(viewport={'width': w, 'height': h})
+            await stand_in(ctx, thumbnails=False)
             await ctx.route('**/i.ytimg.com/**', lambda route: route.abort())
             pg = await ctx.new_page()
             await pg.goto(URL, wait_until='networkidle')
@@ -133,6 +173,6 @@ if __name__ == '__main__':
     size = sys.argv[1] if len(sys.argv) > 1 else 'phone'
     times = int(sys.argv[2]) if len(sys.argv) > 2 else 1
     asyncio.run(run(size, times))
-    print(json.dumps({'size': size, 'checks': checks, 'thumbnails_loaded': f"{thumbs['loaded']} of {thumbs['tried']}", 'failed': len(fails)}))
+    print(json.dumps({'size': size, 'checks': checks, 'youtube': 'stand-in' if STANDIN else 'real', 'thumbnails_loaded': f"{thumbs['loaded']} of {thumbs['tried']}", 'failed': len(fails)}))
     for f in fails: print('FAIL:', f)
     sys.exit(1 if fails else 0)

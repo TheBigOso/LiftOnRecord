@@ -10,7 +10,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useGoBack, useOpenGoPro } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   },
   boxOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   tick: { color: colors.onAccent, fontSize: 16, lineHeight: 18 },
-  yours: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accent },
+  yours: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.accent },
   star: { width: touchTarget + 4, height: touchTarget + 4, alignItems: 'center', justifyContent: 'center' },
   bar: {
     gap: spacing.sm,

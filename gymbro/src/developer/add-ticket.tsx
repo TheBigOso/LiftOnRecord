@@ -9,7 +9,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { TextField, type TextFieldHandle } from '@/components/text-field';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import { ChoiceButton, Section, SwitchRow } from './parts';
 import { type TicketKind } from './stand-in';
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   kinds: { flexDirection: 'row', gap: spacing.sm },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

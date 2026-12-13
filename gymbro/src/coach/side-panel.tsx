@@ -28,7 +28,7 @@ export function SidePanel() {
   const session = useSession();
   const today = useTodayWorkout();
   const goTo = useGoTo();
-  const last = lastSessionNumbers(session.history);
+  const last = lastSessionNumbers(session.history, today.units);
   const privacy = menuLines.find((line) => line.key === 'privacy')!;
   const favorites = session.starredExercises.length;
   return (

@@ -62,7 +62,10 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def go(pg, p, q=''):
+async def go(pg, p, q='', free=False):
+    # Everyone is Pro for now (GYM-278, GYM-289), so a page opens as a live account reads today.
+    # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def home_shown(pg):
@@ -256,7 +259,21 @@ async def run(size, reps):
                 for t in ('go-pro-buy', 'stay-on-free', 'plan-choice', 'restore-purchases'):
                     ok(await pg.query_selector(S(G, t)) is None, f'{size} Pro sees {t}')
 
-            # ---------- Screen 2a, Go Pro (Pro) ----------
+            # ---------- What everyone sees today (GYM-289.1) ----------
+            # Ryan, 2026-12-12: while everything is free the paid plan's screens are hidden and the Menu plan line
+            # reads "Everything free while we test". The older "Pro, free for now" wording (GYM-278.3) is gone.
+            await go(pg, '/')
+            ok(not await anyvis(pg, 'banner-ad'), f'{size} a live account sees a banner ad')
+            if size != 'desktop': await click(pg, '[data-testid="menu-button"]')
+            ok((await text(pg, '[data-testid="line-plan"]')) == 'Everything free while we test', f'{size} plan line {await text(pg, "[data-testid=line-plan]")!r}')
+            await click(pg, '[data-testid="line-plan"]')
+            ok(await home_shown(pg), f'{size} the plan line went to {await path(pg)}, not Home')
+            # A buyer can still get a purchase back: Restore purchases is in Profile, Settings (this batch's fix).
+            await go(pg, '/profile')
+            ok(await vis(pg, '[data-testid="restore-purchases"]', 3000), f'{size} a live account has no Restore purchases in Profile')
+            ok(await pg.query_selector('[data-testid="manage-subscription"]') is None, f'{size} a live account sees Manage subscription')
+
+            # ---------- Screen 2a, Go Pro (Pro that was bought: the paid wording, kept for when Free comes back) ----------
             await go(pg, '/go-pro', '?plan=pro')
             ok((await text(pg, S(G, 'pro-view-title'))) == 'You are on Pro', f'{size} Pro view title')
             ok('Monthly' in (await text(pg, S(G, 'pro-view-plan')) or ''), f'{size} default Pro plan not Monthly')

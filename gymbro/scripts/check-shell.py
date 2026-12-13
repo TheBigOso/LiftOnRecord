@@ -13,7 +13,6 @@ import os
 import asyncio,sys,json
 from playwright.async_api import async_playwright
 BASE=os.environ.get('GYM_BASE', 'http://localhost:8082')
-NATIVE_PLAN=False  # True for the default (everyone Pro) checks
 SIZES={'phone':(390,844),'tablet':(1024,768),'desktop':(1440,900)}
 SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','11':'/workout-settings','12':'/developer','13':'/menu'}
 MAIN={'home':'3','social':'8','workout':'4','leaderboard':'7','coach':'10'}
@@ -44,12 +43,15 @@ async def shows(pg,target,wait=3000):
         if waited>=wait: return False
         await pg.wait_for_timeout(150); waited+=150
 async def path(pg): return await pg.evaluate("location.pathname")
-async def goto(pg,p,q=''):
-    # Everyone is Pro for now (GYM-289), so a Free check opens with ?plan=free (#936). Addresses that name a plan keep it.
-    if 'plan=' not in q and 'proEnds=' not in q and not NATIVE_PLAN: q=(q+'&' if q else '?')+'plan=free'
+async def goto(pg,p,q='',free=False):
+    # Everyone is Pro for now (GYM-278, GYM-289): a page opens as a live account reads today, so most
+    # navigation is checked in the state people are in. A check written for the Free plan asks for it
+    # with free=True, and an address that names a plan keeps it (#936).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
+
+
 async def run(size,reps):
-    global NATIVE_PLAN
     w,h=SIZES[size]
     async with async_playwright() as p:
         b=await p.chromium.launch(channel='chrome',args=['--no-sandbox'])
@@ -59,7 +61,8 @@ async def run(size,reps):
         for rep in range(reps):
             # 1 every address loads its own screen, with the right frame
             for n,pth in SCREENS.items():
-                await goto(pg,pth)
+                # 2 (Free plan ad) and 2a (Go Pro) only open for the hidden Free plan or a test-picked plan.
+                await goto(pg,pth,free=n in('2','2a'))
                 ok(await path(pg)==pth, f'{size} address {pth} landed on {await path(pg)}')
                 ok(await shows(pg,n), f'{size} screen {n} not shown at {pth}: {await cur(pg)}')
                 has=await vis(pg,frame)
@@ -76,7 +79,7 @@ async def run(size,reps):
             for n,pth in SCREENS.items():
                 if n in('1','2','4a','7a','8a','13'): continue
                 for place,target in MAIN.items():
-                    await goto(pg,pth)
+                    await goto(pg,pth,free=n=='2a')
                     ok(await click(pg,'main-'+place), f'{size} no main-{place} on {n}')
                     ok(await shows(pg,target), f'{size} from {n} main-{place} shows {await cur(pg)} not {target}')
                     sel=await pg.evaluate("""(t)=>[...document.querySelectorAll('[data-testid="'+t+'"]')].some(e=>e.getAttribute('aria-current')==='page')""",'main-'+place)
@@ -85,27 +88,26 @@ async def run(size,reps):
             await goto(pg,'/','?workout=1'); await click(pg,'main-workout'); ok(await shows(pg,'5'), f'{size} Workout with a workout in progress shows {await cur(pg)}')
             # 4 menu lines
             for key,target in LINES.items():
-                await goto(pg,'/social')
-                if size=='desktop': hit=await click(pg,'line-'+key) if key!='coach' else True
+                await goto(pg,'/social',free=key=='plan')
+                if size=='desktop': hit=await click(pg,'line-'+key)
                 else:
                     ok(await click(pg,'menu-button'), f'{size} no menu button'); ok(await vis(pg,'screen-13'), f'{size} menu did not open')
                     hit=await click(pg,'line-'+key)
                 ok(hit, f'{size} no line {key}')
-                if key=='coach' and size=='desktop': continue
                 ok(await shows(pg,target), f'{size} line {key} shows {await cur(pg)} at {await path(pg)} not {target}')
                 ok(not await vis(pg,'screen-13'), f'{size} menu still open after line {key}')
             # line order
-            await goto(pg,'/')
+            await goto(pg,'/', free=True)
             if size!='desktop': await click(pg,'menu-button')
             order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
             want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
-            if size=='desktop': want.remove('AI coach')
+            # The side menu lists every line too, AI coach included (GYM-252).
             ok(order==want, f'{size} menu order {order}')
             # menu open/close, identity, scrim
             if size!='desktop':
                 for n,pth in SCREENS.items():
                     if n in('1','2','4a','7a','8a','13'): continue
-                    await goto(pg,pth); ok(await click(pg,'menu-button'),f'{size} no menu button on {n}'); ok(await vis(pg,'screen-13'),f'{size} menu not open from {n}')
+                    await goto(pg,pth,free=n=='2a'); ok(await click(pg,'menu-button'),f'{size} no menu button on {n}'); ok(await vis(pg,'screen-13'),f'{size} menu not open from {n}')
                     ok(await click(pg,'menu-close'),f'{size} no close'); ok(not await vis(pg,'screen-13') and n in await cur(pg), f'{size} close from {n} shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'menu-button'); await click(pg,'menu-identity'); ok(await shows(pg,'9'), f'{size} identity header shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'profile-button'); ok(await shows(pg,'9'), f'{size} profile button shows {await cur(pg)}')
@@ -118,7 +120,6 @@ async def run(size,reps):
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Pro, monthly' in txt and 'Go Pro' not in txt, f'{size} Pro plan line {txt[:2]}'); ok('Developer panel' not in txt, f'{size} developer line shown to a non developer')
             # the default, with no plan in the address, is everyone Pro (GYM-289.1): /ad and /go-pro open Home, no Go Pro line
-            NATIVE_PLAN=True
             for pth in ('/ad','/go-pro'):
                 await goto(pg,pth); ok(await shows(pg,'3'), f'{size} default {pth} shows {await cur(pg)} not Home')
             await goto(pg,'/')
@@ -135,7 +136,6 @@ async def run(size,reps):
               const range=document.createRange();range.selectNodeContents(t);const lines=new Set([...range.getClientRects()].map(x=>Math.round(x.top))).size;
               return lines<=2?'ok':'more than 2 lines'}""")
             ok(cut=='ok', f'{size} Menu plan line cut off or missing: {cut}')
-            NATIVE_PLAN=False
             # yearly plan line, and swipe to close the Menu (Ryan, 2026-12-07)
             await goto(pg,'/','?plan=pro&proPlan=yearly')
             if size!='desktop': await click(pg,'menu-button')
@@ -151,7 +151,7 @@ async def run(size,reps):
             # 5 back buttons
             BACK={'2a':'3','5':'4','6':'3','9':'3','9a':'9','11':'9','12':'3'}
             for n,t in BACK.items():
-                await goto(pg,SCREENS[n]); ok(await click(pg,'back-button'), f'{size} no back on {n}'); ok(await shows(pg,t), f'{size} back from {n} shows {await cur(pg)} not {t}')
+                await goto(pg,SCREENS[n],free=n=='2a'); ok(await click(pg,'back-button'), f'{size} no back on {n}'); ok(await shows(pg,t), f'{size} back from {n} shows {await cur(pg)} not {t}')
             for n,t in {'4a':'4','7a':'7'}.items():
                 await goto(pg,SCREENS[n]); ok(await click(pg,'sheet-close'), f'{size} no close on {n}'); ok(await shows(pg,t), f'{size} close from {n} shows {await cur(pg)}')
             for btn in ('consent-allow','consent-not-now'):
@@ -164,7 +164,7 @@ async def run(size,reps):
             await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-social'); await click(pg,'main-workout')
             ok(await shows(pg,'4'), f'{size} Workout button after leaving shows {await cur(pg)}')
             # 6 signed out, sign out, sign in
-            await goto(pg,'/stats','?signedOut=1'); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
+            await goto(pg,'/stats','?signedOut=1',free=True); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
             await pg.fill('[data-testid="email"]','test@example.com'); await pg.fill('[data-testid="password"]','a password'); await pg.wait_for_timeout(200)
             ok(await click(pg,'sign-in'), f'{size} no sign in button'); ok(await shows(pg,'2'), f'{size} after sign in (Free) shows {await cur(pg)}')
             ok(await click(pg,'ad-continue'), f'{size} no continue'); ok(await shows(pg,'3'), f'{size} after ad shows {await cur(pg)}')

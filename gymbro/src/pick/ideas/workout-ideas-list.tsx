@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { exerciseById } from '@/pick/library';
 import { setSavedAsking } from '@/pick/saved/saved-store';
 import { useSession } from '@/state/session';
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   },
   main: { flex: 1, minWidth: 0, minHeight: 72, justifyContent: 'center', gap: 2, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   name: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
-  count: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: colors.accent },
+  count: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.accent },
   see: {
     width: touchTarget + 52,
     minHeight: touchTarget,
@@ -237,12 +237,12 @@ const styles = StyleSheet.create({
     borderLeftWidth: 1,
     borderLeftColor: colors.line,
   },
-  seeText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.textMuted, textAlign: 'center' },
+  seeText: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.textMuted, textAlign: 'center' },
   exercises: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
   exercise: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
-  exerciseName: { flex: 1, minWidth: 0, fontFamily: fonts.body, fontSize: 14, color: colors.text },
+  exerciseName: { flex: 1, minWidth: 0, fontFamily: fonts.body, fontSize: textSize.body, color: colors.text },
   scheme: { flexShrink: 0, maxWidth: '45%', fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.text, textAlign: 'right' },
-  message: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accent },
+  message: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.accent },
   ask: {
     gap: spacing.sm,
     padding: spacing.md,

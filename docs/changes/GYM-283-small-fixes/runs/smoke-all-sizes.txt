@@ -1,0 +1,36 @@
+ok tablet820: nine groups sideways scroll
+ok tablet820: pick list groups 'Chest and Back'
+ok tablet820: pick list button 'Back to muscle groups'
+ok tablet820 home: Show all label {'label': 'Show all 7 muscle groups', 'text': 'Show all 7'}
+ok tablet820 stats: Show all label {'label': 'Show all 7 muscle groups', 'text': 'Show all 7'}
+ok desktop: 1000 reps message is 'The most is 999 reps'
+ok desktop: after 999 reps row '155 lb × 999' message None
+ok desktop: minus weight message is 'Weight cannot be below zero.'
+ok desktop: minus reps message is 'Reps cannot be below zero.'
+ok desktop: after 135 lb row '135 lb × 999' message None
+ok desktop: nine groups line {'text': 'Today: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio and Stretching', 'clipped': False}
+ok desktop: nine groups line cut off {'text': 'Today: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio and Stretching', 'clipped': False}
+ok desktop: nine groups sideways scroll
+ok desktop: pick list groups 'Chest and Back'
+ok desktop: pick list button 'Back to muscle groups'
+ok desktop home: Show all label {'label': 'Show all 7 muscle groups', 'text': 'Show all 7'}
+ok desktop stats: Show all label {'label': 'Show all 7 muscle groups', 'text': 'Show all 7'}
+ok narrow: 1000 reps message is 'The most is 999 reps'
+ok narrow: after 999 reps row '155 lb × 999' message None
+ok narrow: minus weight message is 'Weight cannot be below zero.'
+ok narrow: minus reps message is 'Reps cannot be below zero.'
+ok narrow: after 135 lb row '135 lb × 999' message None
+ok narrow: nine groups line {'text': 'Today: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio and Stretching', 'clipped': False}
+ok narrow: nine groups line cut off {'text': 'Today: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio and Stretching', 'clipped': False}
+ok narrow: nine groups sideways scroll
+ok narrow: pick list groups 'Chest and Back'
+ok narrow: pick list button 'Back to muscle groups'
+ok narrow home: Show all label {'label': 'Show all 7 muscle groups', 'text': 'Show all 7'}
+ok narrow stats: Show all label {'label': 'Show all 7 muscle groups', 'text': 'Show all 7'}
+{"checks": 48, "failed": 0}
+
+real	18m36.241s
+user	0m2.636s
+sys	0m0.710s
+
+[exited with code 0]

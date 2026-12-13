@@ -1,0 +1,25 @@
+{
+ "size": "phone",
+ "checks": 60,
+ "failed": 18,
+ "fails": [
+  "phone Undo bar does not name the sets left out: ''",
+  "phone no records card on the summary",
+  "phone Share said ''",
+  "phone no name box above Save as a workout",
+  "phone saved message 'Saved as Chest, Dec 12'",
+  "phone no Open Saved workouts link",
+  "phone Open Saved workouts went to /stats",
+  "phone the saved workout is not in Saved workouts: 'Chest, 12 Dec2 exercises \u00b7 Chest \u00b7 Not done yetRemove | Push day4 exercises \u00b7 Chest, Shoulders, Arms \u00b7 Last done 5 DecRemove | Back, Legs, Glutes, 3 Dec3 exercises \u00b7 Back, Legs, Glutes \u00b7 Not done yetR'",
+  "phone no row to open for the saved workout",
+  "phone the back button says 'Back to Workout'",
+  "phone the back button went to /workout",
+  "phone the browser back went to /workout",
+  "phone no Nothing logged yet card",
+  "phone an empty workout shows stats-done",
+  "phone an empty workout shows stats-finish-up",
+  "phone an empty workout shows stats-tiles",
+  "phone Close without saving went to /stats",
+  "phone no name box on the Free summary"
+ ]
+}

@@ -345,7 +345,8 @@ const styles = StyleSheet.create({
   tabOn: { backgroundColor: colors.accent },
   tabText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
   // Lettering on orange is white and bold, as in the mockup.
-  tabTextOn: { fontFamily: fonts.bodyBold, color: colors.text },
+  // Black bold on the bright orange: 8 to 1, where white on it is 2.6 to 1 (GYM-255).
+  tabTextOn: { fontFamily: fonts.bodyBold, color: colors.onAccent },
   yearGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingHorizontal: spacing.sm, paddingBottom: spacing.sm },
   monthTile: {
     width: '30%',
@@ -360,6 +361,6 @@ const styles = StyleSheet.create({
   monthTileOn: { backgroundColor: colors.accent },
   monthName: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
   monthCount: { fontFamily: fonts.displayBold, fontSize: 20, color: colors.text },
-  onAccent: { color: colors.text, fontFamily: fonts.bodyBold },
-  future: { color: '#5E5E5E' },
+  onAccent: { color: colors.onAccent, fontFamily: fonts.bodyBold },
+  future: { color: colors.textFaint },
 });

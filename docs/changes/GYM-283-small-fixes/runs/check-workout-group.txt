@@ -1,0 +1,27 @@
+=== check-workout tablet820 3 runs ===
+{
+ "size": "tablet820",
+ "reps": 3,
+ "checks": 610,
+ "fails": [
+  "tablet820 empty suggestion sent",
+  "tablet820 empty suggestion sent",
+  "tablet820 empty suggestion sent"
+ ],
+ "notes": []
+}
+rc=0
+=== check-workout desktop 3 runs ===
+{
+ "size": "desktop",
+ "reps": 3,
+ "checks": 610,
+ "fails": [
+  "desktop empty suggestion sent",
+  "desktop empty suggestion sent",
+  "desktop empty suggestion sent"
+ ],
+ "notes": []
+}
+rc=0
+GROUP EXIT=0

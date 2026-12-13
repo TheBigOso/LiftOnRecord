@@ -13,7 +13,8 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
-SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 ROOT = '[data-testid="screen-5"]'
 fails = []; checks = 0; notes = []
 
@@ -72,7 +73,14 @@ async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1&plan=fr
     """Picks the first n exercises on Pick exercises and returns their ids, in order.
     plan=free: everyone reads as Pro for now (GYM-278), and these checks are written for the Free plan (#936)."""
     await go(pg, '/pick-exercises', query)
-    ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
+    # Wait for the rows to be there: on a busy machine the list can still be rendering when networkidle fires,
+    # and reading it too early used to leave the check with no exercises and an IndexError (2026-12-12).
+    ids = []
+    waited = 0
+    while len(ids) < n and waited < 8000:
+        ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
+        if len(ids) >= n: break
+        await pg.wait_for_timeout(200); waited += 200
     ids = ids[:n]
     for i in ids:
         el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-pick-{i}"]')
@@ -190,6 +198,18 @@ async def run(size, reps):
             await typein(pg, 'set-reps-1', '7.5'); await tap(pg, 'set-reps-more-1'); ok((await rows_text(pg))[0].endswith('8.5'), f'{size} reps decimal: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1'); await tap(pg, 'set-reps-less-1'); ok((await rows_text(pg))[0].endswith('× 1'), f'{size} reps below 1: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1000'); ok(await text(pg, 'sets-message') == 'The most is 999 reps', f'{size} reps over limit {await text(pg,"sets-message")!r}')
+            # An accepted number clears the old refusal line, so it never sits over a good number (GYM-283 validation, problem 1).
+            await typein(pg, 'set-reps-1', '999')
+            ok((await rows_text(pg))[0].endswith('999') and await text(pg, 'sets-message') is None, f'{size} old message stayed after 999 reps {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', '10000'); ok(await text(pg, 'sets-message') == 'The most is 9,999 lb', f'{size} weight over limit again {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', '135')
+            ok((await rows_text(pg))[0].startswith('135 lb') and await text(pg, 'sets-message') is None, f'{size} old message stayed after 135 lb {await text(pg,"sets-message")!r}')
+            # A minus number says why it was refused (GYM-283 validation, problem 2).
+            await typein(pg, 'set-weight-1', '-5')
+            ok(await text(pg, 'sets-message') == 'Weight cannot be below zero.' and (await rows_text(pg))[0].startswith('135 lb'), f'{size} minus weight {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-reps-1', '-3')
+            ok(await text(pg, 'sets-message') == 'Reps cannot be below zero.' and (await rows_text(pg))[0].endswith('999'), f'{size} minus reps {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', 'abc'); ok(await text(pg, 'sets-message') == 'Weight can have one decimal digit.', f'{size} letters in weight {await text(pg,"sets-message")!r}')
             await typein(pg, 'set-reps-1', '10')
             await tap(pg, 'set-done-1')
             ok(await checked_count(pg) == 1 and not await shown(pg, 'set-editor-1', 200), f'{size} Set done did not check and close')
@@ -392,8 +412,11 @@ async def run(size, reps):
             await typein(pg, 'video-link', 'https://youtu.be/dQw4w9WgXcQ'); await tap(pg, 'video-add'); ok(await shown(pg, 'video-waiting'), f'{size} link not waiting')
             await typein(pg, 'video-link', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'); await tap(pg, 'video-add'); ok('already' in (await text(pg, 'video-message') or ''), f'{size} duplicate link accepted')
             ok(await shown(pg, 'banner-ad') or True, f'{size} banner')
-            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == 'Say what should change first.', f'{size} empty suggestion sent')
+            # Send with nothing filled in asks for the kind first (checkSuggestion in src/workout/suggestion-limit.ts),
+            # then for the words. The check asked for the words first until 2026-12-12 and failed at every size.
+            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == "Pick what's wrong first.", f'{size} empty suggestion sent: {await text(pg, "suggest-message")!r}')
             await tap(pg, 'suggest-type-Wrong-name'); ok(await attr(pg, 'suggest-type-Wrong-name', 'aria-pressed') == 'true', f'{size} type chip')
+            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == 'Say what should change first.', f'{size} suggestion with no words sent: {await text(pg, "suggest-message")!r}')
             await tap(pg, 'suggest-moment'); ok('marked' in (await text(pg, 'suggest-moment') or ''), f'{size} Mark the moment')
             await typein(pg, 'suggest-text', 'The name is wrong'); await tap(pg, 'suggest-send'); ok((await text(pg, 'suggest-message') or '').startswith('Thanks'), f'{size} suggestion not sent')
             await tap(pg, 'comments-liked')

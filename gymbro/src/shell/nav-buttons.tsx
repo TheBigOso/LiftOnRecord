@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
-import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, layout, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useSaved } from '@/pick/saved/saved-store';
 import { everythingFreeLine, paidPlanScreensGoHome } from '@/plan/hidden-plan-screens';
 import { usePlanState } from '@/plan/plan-store';
@@ -10,6 +10,7 @@ import { useSession } from '@/state/session';
 
 import { useGoTo, useOpenMenuLine } from './navigate';
 import {
+  activeNavKey,
   mainButtons,
   menuLines,
   pathForMainButton,
@@ -17,6 +18,7 @@ import {
   type MainButton,
   type MainPlace,
   type MenuLine,
+  type ScreenInfo,
 } from './routes';
 
 /** One of the five main buttons, drawn stacked (bar, rail) or in a row (side menu). */
@@ -75,16 +77,19 @@ export function MainNavButtons({
   );
 }
 
-/** The Menu lines, shared by the slide-in Menu and the computer side menu. */
+/** The Menu lines, shared by the slide-in Menu (phone, tablet) and the computer side menu: one list, one order. */
 export function MenuLines({
   where,
   only,
-  activePath,
+  screen,
+  part,
 }: {
   where: 'menu' | 'sideMenu';
   /** The side menu draws the plan line first, above the main buttons, and the rest below them. */
   only?: 'plan' | 'rest';
-  activePath?: string;
+  /** The screen showing (under the Menu when it is open) and the part it is open at, for the one lit line. */
+  screen?: ScreenInfo;
+  part?: string;
 }) {
   const session = useSession();
   const { plan, isDeveloper, coachOpened } = session;
@@ -98,11 +103,11 @@ export function MenuLines({
   // Workout settings goes back where it was opened from on Save (GYM-182): the Menu, or the screen beside the side menu.
   const withFrom = (line: MenuLine): MenuLine =>
     line.key === 'workout-settings' ? { ...line, path: `${line.path}?from=${where === 'menu' ? '/menu' : pathname}` } : line;
-  const lines = menuLines.filter(
-    (line) =>
-      (!line.developerOnly || isDeveloper) &&
-      !(where === 'sideMenu' && line.hideInSideMenu) &&
-      (only === undefined || (only === 'plan') === Boolean(line.planLine))
+  const visible = menuLines.filter((line) => !line.developerOnly || isDeveloper);
+  // One lit control for the screen showing (GYM-252). The side menu also shows the main buttons, which win.
+  const lit = activeNavKey(screen, part, visible, where === 'sideMenu').line;
+  const lines = visible.filter(
+    (line) => only === undefined || (only === 'plan') === Boolean(line.planLine)
   );
   return (
     <>
@@ -113,20 +118,13 @@ export function MenuLines({
           label={line.planLine ? (paidPlanScreensGoHome(session) ? everythingFreeLine : planLineLabel(plan, proKind)) : line.label}
           count={line.key === 'saved-workouts' && savedCount > 0 ? savedCount : undefined}
           badge={line.key === 'coach' && !coachOpened ? 'New' : undefined}
-          active={where === 'sideMenu' && !line.planLine && isLineActive(line, activePath)}
+          active={line.key === lit}
           compact={where === 'sideMenu'}
           onPress={() => openLine(withFrom(line))}
         />
       ))}
     </>
   );
-}
-
-/** Only lines with a place of their own are highlighted, so two lines never light up together. */
-const highlightable = new Set(['profile', 'workout-settings', 'stats', 'developer']);
-
-function isLineActive(line: MenuLine, activePath?: string) {
-  return highlightable.has(line.key) && line.path === activePath;
 }
 
 function MenuLineButton({
@@ -200,7 +198,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.xs,
   },
-  stackedLabel: { ...type.label, fontSize: 11 },
+  stackedLabel: { ...type.label, fontSize: textSize.label },
   row: {
     minHeight: touchTarget,
     flexDirection: 'row',

@@ -1,0 +1,154 @@
+GYM-249 and GYM-250 finish pass, 2026-12-12: every browser check, 3 runs at each size.
+Test build served on port 9590. Tablet is 820x1180.
+
+########## check-workout.py (probe first) ##########
+--- probe ---
+/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=free | testids: 337 | ex-pick rows: 40
+  first 25: ['top-bar', 'menu-button', 'profile-button', 'screen-3', 'search-box', 'home-search', 'week-calendar', 'week-strip', 'week-prev', 'week-title', 'week-title-text', 'week-next', 'week-day-0', 'week-day-0-dot', 'week-day-1', 'week-day-2', 'week-day-2-dot', 'week-day-3', 'week-day-4', 'week-day-4-dot', 'week-day-5', 'week-day-6', 'week-summary', 'recent-days', 'recent-day-0']
+  body: Pick exercises | T | This week | Mo | 7 | Tu | 8 | We | 9 | Th | 10 | Fr | 11 | Sa | 12 | Su | 13 | 3 workouts this week · last: Fri, Chest | Yesterday | Chest | Thursday | Rest day | Muscle groups | Starred first | Tap one muscle group or several. Nothing opens until you press Next. | Chest | ✓ | Back | Shoulders | Arms | Legs | Glutes | Core | Cardio | Stretching | 
+/workout | testids: 216 | ex-pick rows: 0
+  first 25: ['top-bar', 'menu-button', 'back-button', 'profile-button', 'screen-3', 'search-box', 'home-search', 'week-calendar', 'week-strip', 'week-prev', 'week-title', 'week-title-text', 'week-next', 'week-day-0', 'week-day-0-dot', 'week-day-1', 'week-day-2', 'week-day-2-dot', 'week-day-3', 'week-day-4', 'week-day-4-dot', 'week-day-5', 'week-day-6', 'week-summary', 'recent-days']
+  body: Exercises | Workout | T | This week | Mo | 7 | Tu | 8 | We | 9 | Th | 10 | Fr | 11 | Sa | 12 | Su | 13 | 3 workouts this week · last: Fri, Chest | Yesterday | Chest | Thursday | Rest day | Muscle groups | Starred first | Tap one muscle group or several. Nothing opens until you press Next. | Chest | Back | Shoulders | Arms | Legs | Glutes | Core | Cardio | Stretching
+errors: []
+=== check-workout.py phone 3 ===
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 613,
+ "fails": [],
+ "notes": []
+}
+=== check-workout.py tablet 3 ===
+{
+ "size": "tablet",
+ "reps": 3,
+ "checks": 595,
+ "fails": [],
+ "notes": []
+}
+=== check-workout.py desktop 3 ===
+{
+ "size": "desktop",
+ "reps": 3,
+ "checks": 595,
+ "fails": [],
+ "notes": []
+}
+
+########## check-saved-detail.py ##########
+=== check-saved-detail.py phone 3 ===
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 158,
+ "fails": [
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None",
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None",
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None"
+ ]
+}
+=== check-saved-detail.py tablet 3 ===
+{
+ "size": "tablet",
+ "reps": 3,
+ "checks": 158,
+ "fails": [
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None",
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None",
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None"
+ ]
+}
+=== check-saved-detail.py desktop 3 ===
+{
+ "size": "desktop",
+ "reps": 3,
+ "checks": 158,
+ "fails": [
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None",
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None",
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None"
+ ]
+}
+
+########## check-exercise-order.py, check-saved-search.py, first proof-shot try ##########
+=== check-exercise-order.py 3 ===
+{"checks": 204, "runs": 3, "failed": 0}
+=== check-saved-search.py phone 3 ===
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 317,
+ "fails": []
+}
+=== proof shots ===
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1148/chrome-linux/headless_shell
+╔═════════════════════════════════════════════════════════════════════════╗
+║ Looks like Playwright Test or Playwright was just installed or updated. ║
+║ Please run the following command to download new browsers:              ║
+║                                                                         ║
+║     npx playwright install                                              ║
+║                                                                         ║
+║ <3 Playwright Team                                                      ║
+╚═════════════════════════════════════════════════════════════════════════╝
+    at /home/claude/wt/f249/gymbro/scripts/proof/shots.mjs:35:32 {
+  name: 'Error'
+}
+
+Node.js v22.23.5
+
+########## proof shots (PW_CHANNEL=chrome) ##########
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-detail-phone.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-detail-tablet820.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-detail-desktop.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-edit-phone.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-edit-tablet820.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-edit-desktop.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-list-phone.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-list-tablet820.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-saved-list-desktop.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-logger-scrolled-phone.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-logger-scrolled-tablet820.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-logger-scrolled-desktop.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-logger-chips-phone.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-logger-chips-tablet820.png
+saved /home/claude/wt/f249/docs/changes/media/GYM-249-250-finish/after-logger-chips-desktop.png
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserContext.newPage: Executable doesn't exist at /opt/pw-browsers/ffmpeg-1010/ffmpeg-linux
+╔═════════════════════════════════════════════════════════════════════════╗
+║ Looks like Playwright Test or Playwright was just installed or updated. ║
+║ Please run the following command to download new browsers:              ║
+║                                                                         ║
+║     npx playwright install                                              ║
+║                                                                         ║
+║ <3 Playwright Team                                                      ║
+╚═════════════════════════════════════════════════════════════════════════╝
+    at /home/claude/wt/f249/gymbro/scripts/proof/shots.mjs:44:32 {
+  name: 'Error'
+}
+
+Node.js v22.23.5

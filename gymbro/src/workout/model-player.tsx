@@ -29,7 +29,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
 import { ModelError, sizeText, type ModelFile, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.7)',
     maxWidth: '92%',
   },
-  loadingText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.text, flexShrink: 1 },
+  loadingText: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.text, flexShrink: 1 },
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 4, backgroundColor: colors.line },
   barFill: { height: 4, backgroundColor: colors.accent },
 });

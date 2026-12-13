@@ -1,7 +1,8 @@
 /**
  * The video cards of "Watch it done" on the Exercise page (GYM-56.1, GYM-56.2, GYM-40.5): one large card and a
  * list of more videos under it, each with the video's own YouTube thumbnail, a play button, the title and the
- * channel. A tap plays the video with YouTube's embedded player (youtube-player.tsx). A thumbnail that cannot
+ * channel. A tap puts YouTube's embedded player in the card's place, inside the page: a web view on phones
+ * (youtube-player.tsx, GYM-56.6) and an iframe on the web (youtube-player.web.tsx). A thumbnail that cannot
  * load shows a plain play-button card. With no signal a tap shows the "No connection" message instead.
  * The Workout screen gives this a new key for every exercise, so Next, Previous and a tap in Picked for today
  * show that exercise's videos and stop anything playing.

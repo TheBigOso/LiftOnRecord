@@ -1,0 +1,25 @@
+=== check-pick phone 3 runs ===
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 213,
+ "fails": []
+}
+rc=0
+=== check-pick tablet820 3 runs ===
+{
+ "size": "tablet820",
+ "reps": 3,
+ "checks": 213,
+ "fails": []
+}
+rc=0
+=== check-pick desktop 3 runs ===
+{
+ "size": "desktop",
+ "reps": 3,
+ "checks": 213,
+ "fails": []
+}
+rc=0
+GROUP EXIT=0

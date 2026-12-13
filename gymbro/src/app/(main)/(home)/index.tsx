@@ -16,8 +16,8 @@
  */
 
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { spacing } from '@/constants/theme';
 import { MuscleGroups } from '@/home/muscle-groups';
@@ -39,6 +39,8 @@ import { screens } from '@/shell/routes';
 
 /** Room under the content for the Next bar that floats over the bottom of Home. */
 const nextBarRoom = 192;
+/** A little air over the day's card when Home scrolls to it, so its heading is not against the top edge. */
+const scrollGap = 12;
 /** The right column beside the calendar and tiles on a computer. */
 const sideWidth = 400;
 
@@ -55,6 +57,17 @@ export default function Screen() {
   const { twoColumns, besideTiles, tileColumns } = homeLayout(size, width);
   const week = useWeek();
 
+  // Ryan's order puts the day's card under the nine muscle group tiles, so on a phone it sits well below the fold:
+  // tapping a day or one of the last two days changed a card nobody could see. Home now brings that card into view
+  // whenever a tap picks a day (GYM-280 fix). The order itself is unchanged. On tablet and computer the card is
+  // already on screen, so nothing scrolls there.
+  const scroller = useRef<ScrollViewInstance>(null);
+  const dayTop = useRef(0);
+  useEffect(() => {
+    if (week.picks === 0 || size !== 'phone') return;
+    scroller.current?.scrollTo({ y: Math.max(0, dayTop.current - scrollGap), animated: true });
+  }, [week.picks, size]);
+
   // A brand new person: no history, so no recent workouts, no last session and (usually) nothing starred or saved.
   const { isNew, showFavorites, showSaved } = homeSections(
     session.history.length,
@@ -67,7 +80,15 @@ export default function Screen() {
     <>
       <WeekStrip week={week} />
       <MuscleGroups maxColumns={tileColumns} />
-      <PickedDay week={week} />
+      <View
+        testID="picked-day-slot"
+        onLayout={(event) => {
+          // Where the card sits inside the scroll, so a tap can scroll straight to it: its place in the stack plus
+          // the padding the stack starts at.
+          dayTop.current = event.nativeEvent.layout.y + spacing.lg;
+        }}>
+        <PickedDay week={week} />
+      </View>
     </>
   );
   const recent = isNew ? <WelcomeCard /> : <RecentWorkouts />;
@@ -155,7 +176,7 @@ export default function Screen() {
       style={styles.root}
       testID={`screen-${screens.home.number}`}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
+      <ScrollView ref={scroller} contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
           {size === 'phone' ? <SearchBox /> : null}
           {body}

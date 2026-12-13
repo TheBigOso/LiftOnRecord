@@ -15,6 +15,25 @@ export function open(path: string) {
 }
 
 /**
+ * Opens the summary after Finish (GYM-253). The finished workout is done, so it must not be the screen behind the
+ * summary: Home is opened first and the summary goes on top of it. Back from the summary then goes Home every way
+ * it can be asked for (the top bar's back button, the browser's back, the phone's back), and never reopens the
+ * workout that was just finished. "Back to the workout" and Undo still reopen it on purpose.
+ * The summary also cuts the trail back to Home itself (src/stats/stats-screen.tsx), so the back button names Home
+ * even if the trail keeper has not seen Home go by yet.
+ */
+export function openAfterFinish(path: string) {
+  // Home is opened first, so it is the screen under the summary and the Workout screen is left behind.
+  markMove('forward');
+  move(screens.home.path, screens.workout.path);
+  // Then the summary, on the next tick so the router and the back trail have taken Home in first.
+  setTimeout(() => {
+    markMove('forward');
+    router.navigate(href(path));
+  }, 0);
+}
+
+/**
  * Goes to a screen from anywhere: a main button, a menu line or a back button.
  * Each of the five main places keeps its own history, so moving between two of them
  * switches place, and anything else closes what is on top until the screen is reached.

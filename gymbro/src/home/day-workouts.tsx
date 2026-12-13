@@ -5,6 +5,7 @@
  * device's log and fill in after sync.
  */
 
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
@@ -17,7 +18,7 @@ import { allWorkouts, type StatsWorkout } from '@/stats/data';
 
 import { Chip } from '@/workout/ui';
 
-import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, setsLine, todayKey } from './calendar';
+import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, msToNextDay, setsLine, todayKey } from './calendar';
 import { comingSoonGroups, joinGroups, muscleGroups } from './groups';
 
 /** The groups a day can be planned with: the nine on Home, less the ones still coming soon. */
@@ -25,11 +26,34 @@ const plannable = muscleGroups.filter((group) => !comingSoonGroups.includes(grou
 
 export type DayWorkout = StatsWorkout & { day: string };
 
+/** How often today is read again, in milliseconds, as a safety net under the wait for midnight. */
+const todayCheckEvery = 20_000;
+
+/**
+ * Today, moving to the new day on its own the moment midnight passes (GYM-280 fix: the day the app opened on used
+ * to stay today until a reload, so after midnight the ring, the planned days and the last two days were a day
+ * behind). It waits for midnight and also reads today again every 20 seconds, so a clock the device moves (a time
+ * zone change, waking from sleep) is caught too.
+ */
+export function useToday(): string {
+  const [today, setToday] = useState(() => todayKey());
+  useEffect(() => {
+    const read = () => setToday((was) => (was === todayKey() ? was : todayKey()));
+    const atMidnight = setTimeout(read, msToNextDay() + 1000);
+    const every = setInterval(read, todayCheckEvery);
+    return () => {
+      clearTimeout(atMidnight);
+      clearInterval(every);
+    };
+  }, [today]);
+  return today;
+}
+
 /** Today, the unit, and every finished workout by its local day. */
 export function useWorkoutDays(): { today: string; units: 'lb' | 'kg'; days: Map<string, DayWorkout[]> } {
   const session = useSession();
   const workout = useTodayWorkout();
-  const today = todayKey();
+  const today = useToday();
   const units = workout.units;
   const all = allWorkouts(workout.finished, session.history, units);
   // A workout finished on this device today can also come back in the history after sync: list it once.

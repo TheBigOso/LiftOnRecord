@@ -159,7 +159,7 @@ async def checks_once(pg, size, first):
     await shown(pg, S4, 'today-groups')
     st = await pg.evaluate("""()=>{const t=[...document.querySelectorAll('[data-testid="screen-4"] [role=tab]')].find(e=>e.getAttribute('aria-selected')==='true');return t?t.dataset.testid:null}""")
     ok(st == 'step-workout', f'{size} Start did not open the Your workout step: {st}')
-    ok(await text(pg, S4, 'today-groups') == 'Back, Legs, Glutes', f'{size} Start groups {await text(pg, S4, "today-groups")}')
+    ok(await text(pg, S4, 'today-groups') == 'Back, Legs and Glutes', f'{size} Start groups {await text(pg, S4, "today-groups")}')
     await tap(pg, S4, 'step-groups')
     ok(f'Last done {today_text}' in (await text(pg, S4, 'saved-row-saved-back-legs') or ''), f'{size} last done not today {await text(pg, S4, "saved-row-saved-back-legs")}')
     # 10 missing and empty states
