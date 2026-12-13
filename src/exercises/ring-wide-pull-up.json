@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42950064",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42950064/",
+          "title": "Effects of grip width and angle on sEMG, joint kinematics and moments during pull-ups.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Handle width tested without ring setup confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28828073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28828073/",
+          "title": "Electromyographical Comparison of a Traditional, Suspension Device, and Towel Pull-Up.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Suspended pull-up studied. Ring type and width unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=_IjcBIpHDp4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Ring Wide Pull up Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=so3u7cdfn40",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wide Ring Pull ups",
+          "channel": "Cali-Fit",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/ring-wide-pull-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pull-up grip width/angle sEMG and traditional/suspension/towel pull-up EMG; ring wide pull-up not isolated; videos: second video is titled wide ring pull ups",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ring-wide-pull-up",
     "name": "Ring Wide Pull-up",
     "aliases": [

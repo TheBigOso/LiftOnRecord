@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16095407",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/",
+          "title": "The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supinated flat bench hold differs from dynamic floor press.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28170449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28170449/",
+          "title": "A systematic review of surface electromyography analyses of the bench press movement task.",
+          "journal": "PLoS One",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell bench review lacks floor support and reverse grip confirmation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=gr-hFGEl2CU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reverse Grip Floor Press",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=aMEvoVlmMEg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reverse Grip Floor Press",
+          "channel": "Balance In Motion",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-reverse-grip-floor-press/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/barbell-reverse-grip-floor-press-8ds"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-reverse-grip-bench-press-on-floor/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "True duplicate (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - grip orientation press EMG and bench EMG review; videos show reverse-grip floor press",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "True duplicate",
+            "ids": [
+              "barbell-reverse-grip-bench-press-on-floor",
+              "barbell-reverse-grip-floor-press"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "A reverse-grip floor press under two wordings. Aliases overlap (reverse-grip / underhand / supinated barbell floor press), and they share study 16095407."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-reverse-grip-bench-press-on-floor",
     "name": "Barbell Reverse Grip Bench Press on Floor",
     "aliases": [

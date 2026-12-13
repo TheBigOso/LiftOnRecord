@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28157133",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28157133/",
+          "title": "Progression of Core Stability Exercises Based on the Extent of Muscle Activity.",
+          "journal": "Am J Phys Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Unilateral suspended plank studied. Which limb was supported remains unclear.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28217415",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28217415/",
+          "title": "MUSCLE ACTIVATION PATTERNS DURING SUSPENSION TRAINING EXERCISES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Suspended plank assessed without unilateral setup confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=zaNE50zJ2CA",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "TRX Single leg plank",
+          "channel": "MOXI3",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rTz-tFmh4Wk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Suspender Single Leg Plank Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/suspender-single-leg-plank/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1135/suspension-single-leg-plank/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/suspender-single-leg-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal EMG in stable and suspended plank and roll-out plank variants and EMG in suspension vs floor bridge, push-up, inverted row and plank; Suspender Single Leg Plank not isolated; videos: second video is titled TRX Single leg plank",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "suspender-single-leg-plank",
     "name": "Suspender Single Leg Plank",
     "aliases": [

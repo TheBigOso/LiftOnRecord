@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23302754",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+          "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Reverse fly machine tested with neutral and pronated grips.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "41964926",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41964926/",
+          "title": "Biomechanical evaluation of posterior deltoid exercises and kinematic trajectory modeling.",
+          "journal": "Acta Bioeng Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bent-over dumbbell raises and rows compared with standing face pulls.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ywMSCem375A",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Cross Cable Rear Delt Fly | Form Tutorial",
+          "channel": "Physique Development",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xGOOJnkXmdA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To PROPERLY Do Rear Delt Cable Flys Cross Arm Rear Delt",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-incline-cross-rear-fly/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4012/cable-incline-cross-rear-fly/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-incline-cross-rear-fly/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - horizontal-abduction / rear-deltoid EMG studies (hand position); cable variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "cable-incline-cross-rear-fly",
     "name": "Cable Incline Cross Rear Fly",
     "aliases": [

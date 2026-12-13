@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27806016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27806016/",
+          "title": "A Novel Method for Assessing Muscle Power During the Standing Cable Wood Chop Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing cable wood chop tested for rotational performance.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "34391272",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34391272/",
+          "title": "The influence of rotational movement exercise on the abdominal muscle thickness and trunk mobility - Randomized control trial.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Four-week rotational program lacks a specific backhand condition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=2tZBcK2YjBQ",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Standing Backhand Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=61ara6KJdrU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A STANDING CABLE CORE ROTATION | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/cable-standing-backhand/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - cable wood-chop and rotational-exercise studies; cable backhand swing not isolated; videos: second video shows a standing cable core rotation (closest found; no backhand-specific second video)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-standing-backhand",
     "name": "Cable Standing Backhand",
     "aliases": [

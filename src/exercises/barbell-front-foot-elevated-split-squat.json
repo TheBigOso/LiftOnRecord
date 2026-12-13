@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34055144",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34055144/",
+          "title": "Biomechanical Differences Between the Bulgarian Split-Squat and Back Squat.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bulgarian squat elevates the opposite foot.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40867012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40867012/",
+          "title": "Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bulgarian variants change suspension and trunk position instead of elevating the front foot.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9t7hkH06d2s",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Front Foot Elevated Split Squat",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=88DQdiC2bUA",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to: Front Foot Elevated Barbell Split Squat",
+          "channel": "Core Blend Training",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Athlemove\nIndex",
+          "url": "https://athlemove.com/exercises/barbell-front-foot-elevated-split-squat"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - split-squat studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-front-foot-elevated-split-squat",
     "name": "Barbell Front Foot Elevated Split Squat",
     "aliases": [

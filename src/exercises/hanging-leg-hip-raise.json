@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25111163",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25111163/",
+          "title": "Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Body saw, hanging leg raise and walkout; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine sit-ups and leg raises; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=dtI74p6J6Xo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hanging Leg Hip Raise Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Pr1ieGZ5atk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hanging Leg Raise | HOW-TO",
+          "channel": "ATHLEAN-X™",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/hanging-leg-hip-raise/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/hanging-leg-raise/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/hanging-leg-raise.html"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is an EMG and spine-load study of the hanging leg raise (same exercise); link 2 is a sit-up vs leg-raise EMG study (close variant)",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "hanging-straight-leg-raise",
+              "hanging-leg-hip-raise"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "1651 lists \"Hanging straight-leg raise\" as an alias. They share study 25111163 and video Pr1ieGZ5atk."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "hanging-leg-hip-raise",
     "name": "Hanging Leg Hip Raise",
     "aliases": [

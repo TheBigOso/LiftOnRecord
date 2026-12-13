@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36523892",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36523892/",
+          "title": "Side-To-Side Difference in Electromyographic Activity of Abdominal Muscles during Asymmetric Exercises.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested asymmetric sit-up twists.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "16649890",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/",
+          "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from crunches, hanging knee-ups and abdominal wheel drills.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=GlRBypewCbE",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Twist Toe Touch against Wall Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BMstAAS6LDU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying twist toe touch against the wall muscle man for abs",
+          "channel": "Ghar TV (Ka Brother",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7441/lying-twist-toe-touch-against-wall/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - one-sided abdominal-exercise EMG and traditional abdominal-exercise EMG; twisting toe touch against a wall not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lying-twist-toe-touch-against-wall",
     "name": "Lying Twist Toe Touch against Wall",
     "aliases": [

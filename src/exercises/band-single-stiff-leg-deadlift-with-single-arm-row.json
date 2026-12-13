@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35162922",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35162922/",
+          "title": "An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Romanian and stiff-leg deadlift variations studied without a row.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26134664",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26134664/",
+          "title": "The Effect of Performing Bi- and Unilateral Row Exercises on Core Muscle Activation.",
+          "journal": "Int J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated cable, machine and bent-over rows tested alone.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=HhEvvWhHiLA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Super Band: Single Arm Row Single Leg Deadlift with Row",
+          "channel": "IMPACT-X Performance",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=B_C4ICwqRvI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Deadlift to Single Arm Row with Band",
+          "channel": "Get Strong with Emily",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-single-stiff-leg-deadlift-with-single-arm-row/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3773/band-single-stiff-leg-deadlift-with-single-arm-row/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/resistance-band-single-stiff-leg-deadlift-with-single-arm-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - stiff-leg/Romanian deadlift and unilateral row studies; band exercise: studies are on the free-weight / cable / machine equivalent",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "band-single-stiff-leg-deadlift-with-single-arm-row",
     "name": "Band Single Stiff Leg Deadlift with Single Arm Row",
     "aliases": [

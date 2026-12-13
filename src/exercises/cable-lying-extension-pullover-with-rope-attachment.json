@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21975179",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21975179/",
+          "title": "Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested free barbell pullovers.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "35819335",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+          "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from overhead and neutral cable triceps extensions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=H8loMHtlnHY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A LYING CABLE ROPE PULLOVER | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=NCyixDS7AC4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Lying Extension Pullover (With Cables Attachment) - Exercise - Fitness Oefening - Fitsociety",
+          "channel": "FITsociety",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/lying-cable-pullover-rope-extension.html"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/0184/cable-rope-lying-extension-pullover/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pullover and overhead-triceps-extension studies; lying cable extension-pullover not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "cable-lying-extension-pullover-with-rope-attachment",
     "name": "Cable Lying Extension Pullover (with rope attachment)",
     "aliases": [

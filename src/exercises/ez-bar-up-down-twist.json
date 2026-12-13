@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36523892",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36523892/",
+          "title": "Side-To-Side Difference in Electromyographic Activity of Abdominal Muscles during Asymmetric Exercises.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sit-up twist and side bridges. Posture differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19826303",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19826303/",
+          "title": "Analysis of trunk muscle activity in the side medicine-ball throw.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Side medicine-ball throws. Ballistic throw.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=e1XEiyIW5iA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "#103 ABS & FAT LOSS Workout with EZ Bar #EzBarUpDownTwist #Obliques",
+          "channel": "Heer ML Gangaputra",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3O7Gh0kEs3k",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Tighten up your love handles with this EZ bar exercise...",
+          "channel": "Nick Nilsson - the Mad Scientist of Muscle",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/ez-bar-up-down-twist/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4190/ez-bar-up-down-twist/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/ez-bar-up-down-twist/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - asymmetric abdominal-exercise EMG and side medicine-ball throw trunk EMG; EZ-bar high-low twist not isolated; videos: second video is a general EZ-bar oblique exercise, not confirmed as the up-down twist",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ez-bar-up-down-twist",
     "name": "EZ Bar-Up Down Twist",
     "aliases": [

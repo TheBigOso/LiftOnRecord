@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30013836",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+          "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl.",
+          "journal": "PeerJ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell, straight and EZ bar curls. Only one phase studied.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "11932579",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/",
+          "title": "An electromyographic analysis of sumo and conventional style deadlifts.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested sumo and conventional deadlifts.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=MRNfrNcae1w",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ bar Deadlift with Biceps Curl Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FH4Q4NzWh_Y",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ bar Deadlift with Biceps Curl",
+          "channel": "CoachPlus",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/ez-bar-deadlift-with-biceps-curl/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5240/ez-bar-deadlift-with-biceps-curl/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/ez-bar-deadlift-with-biceps-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - straight / EZ-bar curl EMG and sumo vs conventional deadlift EMG; EZ-bar deadlift-to-curl combo not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ez-barbell-deadlift-with-biceps-curl",
     "name": "EZ Barbell Deadlift with Biceps Curl",
     "aliases": [

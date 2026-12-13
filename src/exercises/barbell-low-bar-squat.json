@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28195975",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28195975/",
+          "title": "The High-Bar and Low-Bar Back-Squats: A Biomechanical Analysis.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Low-bar barbell back squat explicitly tested alongside high-bar technique at heavy loads.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28570490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/",
+          "title": "A Review of the Biomechanical Differences Between the High-Bar and Low-Bar Back-Squat.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Low-bar biomechanics reviewed directly across studies with varying setups.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bbNA17KjBzU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Low Bar Squat: Torso Angle / Butt Wink / Reaching Depth",
+          "channel": "Alan Thrall (Untamed Strength)",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Po9CDtfcLJI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Perform a Low Bar Back Squat",
+          "channel": "Squat University",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-low-bar-squat/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1435/barbell-low-bar-squat/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-low-bar-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - high-bar vs low-bar squat studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-low-bar-squat",
     "name": "Barbell Low Bar Squat",
     "aliases": [

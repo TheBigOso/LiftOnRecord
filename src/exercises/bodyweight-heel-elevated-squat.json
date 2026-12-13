@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35877352",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35877352/",
+          "title": "Effect of Heel Lift Insoles on Lower Extremity Muscle Activation and Joint Work during Barbell Squats.",
+          "journal": "Bioengineering (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested heel inserts during barbell squats.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42551866",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42551866/",
+          "title": "Dose-Dependent Effects of Heel Elevation on Kinetic Chain Reconstruction and Lumbar Stress During Loaded Squatting in Men With Restricted Ankle Dorsiflexion.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested loaded squats with heel elevation from 0 to 5 cm.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8Dfizux70y4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Heel Elevated Bodyweight Squat",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9L6qXXws-fE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bodyweight Squat with Heels Elevated",
+          "channel": "Champion Physical Therapy and Performance",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7577/bodyweight-heel-elevated-squat/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/bodyweight-heel-elevated-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - heel-elevation squat studies; bodyweight version not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bodyweight-heel-elevated-squat",
     "name": "Bodyweight Heel Elevated Squat",
     "aliases": [

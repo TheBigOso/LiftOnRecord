@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19826303",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19826303/",
+          "title": "Analysis of trunk muscle activity in the side medicine-ball throw.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Side medicine-ball throws. Ballistic rotation.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "15296366",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
+          "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Prone horizontal abduction and external rotations. Same muscle group, different action.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eDNTTbumMbM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Low Windmill Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5QXzPJ1zIQI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Windmills: For Core, Shoulders, and Overall Mobility",
+          "channel": "Greg Brookes",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-low-windmill/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4746/dumbbell-low-windmill/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/dumbbell-low-windmill/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - rotational-trunk EMG and shoulder external-rotation EMG studies; low windmill not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-low-windmill",
     "name": "Dumbbell Low Windmill",
     "aliases": [

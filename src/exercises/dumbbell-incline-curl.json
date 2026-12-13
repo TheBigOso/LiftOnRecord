@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42829982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42829982/",
+          "title": "Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Incline dumbbell curls with shoulder extension were trained for 12 weeks against preacher curls.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "24150552",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24150552/",
+          "title": "Effect of the shoulder position on the biceps brachii emg in different dumbbell curls.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "The study measured both lifting and lowering during incline dumbbell curls.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DCe8f6vMe9A",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Stop Screwing Up Incline Dumbbell Curls (PROPER FORM!)",
+          "channel": "ATHLEAN-X™",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=UeleXjsE-98",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Incline Dumbbell Curl",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HhHHBj3qTJ4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do the INCLINE DUMBBELL CURL! | 2 Minute Tutorial",
+          "channel": "Max Euceda",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-incline-curl/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/incline-dumbbell-curl/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - incline-curl hypertrophy study and curl shoulder-position study",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [

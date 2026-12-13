@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25254898",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25254898/",
+          "title": "Muscle activation and strength in squat and Bulgarian squat on stable and unstable surface.",
+          "journal": "Int J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested Bulgarian squat on floor and foam.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31449568",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31449568/",
+          "title": "Muscle activity of Bulgarian squat. Effects of additional vibration, suspension and unstable surface.",
+          "journal": "PLoS One",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested suspended, unstable and vibration Bulgarian squats.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-BppR-qu4f4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Bulgarian Squat Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-Rkf9lW-3U0",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Bulgarian Split Squat",
+          "channel": "Ambitious Athletics",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7207/resistance-band-bulgarian-squat/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resistance-band-bulgarian-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Bulgarian squat EMG on stable/unstable surfaces and with vibration/suspension; band Bulgarian squat not isolated; videos: second video is titled resistance band Bulgarian split squat",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-bulgarian-squat",
     "name": "Resistance Band Bulgarian Squat",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25140093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25140093/",
+          "title": "Comparison of the Tibialis Anterior and Soleus Muscles Activities during the Sit-to-stand Movement with Hip Adduction and Hip Abduction in Elderly Females.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Tibialis activity measured during sit-to-stand tasks.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42129706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42129706/",
+          "title": "Electromyographic activation of extrinsic and intrinsic foot muscles during nine different foot exercises in women with hallux valgus: a cross-sectional comparative study.",
+          "journal": "BMC Musculoskelet Disord",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Foot exercises assessed toe and intrinsic muscles rather than a supported shin raise.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Q9rnEpe-ve4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Supported Tibialis Raise",
+          "channel": "Chad Kackert",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=O8ZcXfwFuqs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall tibialis raise - knees over toes program",
+          "channel": "Peter Feysa - STATE360 Personal Trainer 👊🏻",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10859/standing-floor-tibialis-raise-wall-supported/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - tibialis anterior EMG during sit-to-stand and foot-muscle EMG in nine foot-ankle exercises including calf raise; wall-supported standing tibialis raise not isolated; videos: videos are wall-supported tibialis raises (standing on the floor is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-floor-tibialis-raise-wall-supported",
     "name": "Standing Floor Tibialis Raise Wall Supported",
     "aliases": [

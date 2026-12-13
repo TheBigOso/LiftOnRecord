@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19574661",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19574661/",
+          "title": "Gluteal muscle activation during common therapeutic exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested glute EMG in clams, lunges and single-leg squats.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22034614",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22034614/",
+          "title": "Electromyographic analysis of gluteus medius and gluteus maximus during rehabilitation exercises.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested glute EMG in clamshells and side planks.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Sqviamk5eno",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Abduction on a Chair Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Zm14B5OcZVw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "SEATED HIP ABDUCTION | Exercise Guide | Safe Exercise for Osteoporosis",
+          "channel": "Bonestrong Labs",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8280/seated-abduction-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal EMG during therapeutic exercises and gluteus medius/maximus EMG during rehabilitation exercises; seated hip abduction on a chair not isolated; videos: second video is a seated hip abduction (the chair is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-abduction-on-a-chair",
     "name": "Seated Abduction on a Chair",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40131349",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40131349/",
+          "title": "Prediction of thruster maximum load using clean and jerk one-repetition maximum: influence of gender and experience in CrossFit athletes.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "CrossFit thruster and clean and jerk maximum testing. Maximum test differs from band loading.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30676181",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30676181/",
+          "title": "Effect of Loading Devices on Muscle Activation in Squat and Lunge.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Loaded and unloaded squats and lunges. Squat component only.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=SKIjqYrCLN8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Exercise of The Week - Resistance Band Thrusters",
+          "channel": "Ryan Miller",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VSrh6NbPCe0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Thruster with resistance bands | YuryFit",
+          "channel": "YuryFit",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-thruster/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2970/band-thruster/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/band-thruster/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - thruster load-prediction study and squat study (no form/EMG study found); band exercise: studies are on the free-weight / cable / machine equivalent",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-thruster",
     "name": "Band Thruster",
     "aliases": [

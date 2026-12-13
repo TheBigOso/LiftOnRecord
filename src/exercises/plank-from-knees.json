@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28922049",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28922049/",
+          "title": "Magnitudes of muscle activation of spine stabilizers in healthy adults during prone on elbow planking exercises with and without a fitness ball.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone floor and ball plank variations; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25325773",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25325773/",
+          "title": "An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Long-lever versus traditional prone plank; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9VJ0Oatp5JM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to perform a Front Plank From Knees",
+          "channel": "United Health Education",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=iDSHokfXqyA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Plank From Knee (Modified Plank)",
+          "channel": "PureGym",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9527/plank-from-knees/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - prone plank EMG and long-lever/posterior-tilt plank EMG; plank from knees not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "plank-from-knees",
     "name": "Plank from Knees",
     "aliases": [

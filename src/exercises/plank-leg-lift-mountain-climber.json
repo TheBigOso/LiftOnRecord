@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Cardio and endurance",
+      "additionalCategories": [
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28922049",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28922049/",
+          "title": "Magnitudes of muscle activation of spine stabilizers in healthy adults during prone on elbow planking exercises with and without a fitness ball.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone floor and ball plank variations; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38217576",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38217576/",
+          "title": "Trunk muscle activation in prone plank exercises with different body tilts.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone planks at different tilts; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Q3VGunmvke4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Cardio and endurance",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "High Plank Mountain Climber Core Exercise Tutorial",
+          "channel": "Lift With Michelle - Exercise Form Tutorials",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CWRymkvert8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Cardio and endurance",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Plank Mountain Climber",
+          "channel": "Dr. Chris Pieton || Pelvic Floor PT",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9821/plank-leg-lift-mountain-climber/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - plank-on-ball with hip extension EMG and prone-plank trunk EMG at different tilts; plank leg lift mountain climber not isolated; videos: no video titled plank leg lift mountain climber; videos show plank mountain climbers (the leg lift is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "plank-leg-lift-mountain-climber",
     "name": "Plank Leg Lift Mountain Climber",
     "aliases": [

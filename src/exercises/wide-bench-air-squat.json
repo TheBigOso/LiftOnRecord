@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "10188748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/",
+          "title": "Stance width and bar load effects on leg muscle activity during the parallel squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell parallel squat with wide stance tested; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "33477561",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
+          "title": "The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sumo back squat at 80% maximum; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=sOKBl1zCeW0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "WIDE STANCE AIR SQUAT",
+          "channel": "The Health Movement",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vVjFTNByxiE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bench Air Squat",
+          "channel": "Ben Mcfadzean",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9323/wide-bench-air-squat/"
+        },
+        {
+          "label": "LoadMuscle\nIndex",
+          "url": "https://loadmuscle.com/exercises/wide-bench-air-squat"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg EMG in the parallel squat at different stance widths and loads and gluteal/thigh EMG in squat variations including sumo-stance back squats; Wide Bench Air Squat not isolated; videos: first video is a wide-stance air squat, second a bench air squat (the combination is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "wide-bench-air-squat",
     "name": "Wide Bench Air Squat",
     "aliases": [

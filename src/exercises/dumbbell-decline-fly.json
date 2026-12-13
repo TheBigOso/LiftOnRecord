@@ -4,6 +4,139 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33239937",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
+          "title": "A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Dumbbell flyes studied at six-rep maximum. Bench angle unspecified in abstract.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35599468",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35599468/",
+          "title": "Activation of upper limb muscles in subjects with scapular dyskinesis during bench-press and dumbbell fly on stable and unstable surfaces.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Dumbbell flyes tested on a bench and Swiss ball. Decline angle unspecified.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=4ahnfPhKoFo",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Decline Dumbbell Fly",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HBzfHrehHj4",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chest Decline Dumbbell Fly",
+          "channel": "Fit Gent",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=IMALXhhHRKM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Decline Dumbbell Fly",
+          "channel": "LIVESTRONG",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Bk4-YooAZ50",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Underhand Dumbbell Fly Exercise Tutorial | Upper Chest",
+          "channel": "Buff Dudes Workouts",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-decline-fly/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/decline-dumbbell-flys.html"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/decline-dumbbell-fly/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - fly studies",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-decline-fly",
     "name": "Dumbbell Decline Fly",
     "aliases": [

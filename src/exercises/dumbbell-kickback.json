@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41222890",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41222890/",
+          "title": "Effects of dumbbell weight on the rest-pause triceps kickback exercise in women: kinetic, finite element and EMG analyses.",
+          "journal": "Phys Eng Sci Med",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Dumbbell kickbacks were tracked at several loads using motion analysis and EMG.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "28677940",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28677940/",
+          "title": "Effect of shoulder position on triceps brachii heads activity in dumbbell elbow extension exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Overhead and lying elbow extensions use different shoulder positions from a kickback.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ShCYaoHmWmk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Kickback",
+          "channel": "LivestrongWoman",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=m9me06UBPKc",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Perform Dumbbell Triceps Kickback Exercise",
+          "channel": "Buff Dudes",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-kickback/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-kickback.html"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/dumbbell-kickback/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - kickback study and DB elbow-extension study",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-kickback",
     "name": "Dumbbell Kickback",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19376473",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19376473/",
+          "title": "EMG activation of abdominal muscles in the crunch exercise performed with different external loads.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Crunches with varying load; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "16649890",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/",
+          "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Inclined reverse crunch and other abdominal exercises; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=1Hf_5_rmaOc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Medicine Ball Crunches",
+          "channel": "LIVESTRONG",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=k9ju4qloS_o",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Medicine Ball Crunch | Functional | Strength and Conditioning Exercises",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/medicine-ball-crunch/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/medicine-ball-crunch/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/medicine-ball-crunch/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - crunch EMG with external loads and traditional/nontraditional abdominal-exercise EMG; medicine-ball crunch not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "medicine-ball-crunch",
     "name": "Medicine Ball Crunch",
     "aliases": [

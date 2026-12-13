@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31557703",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31557703/",
+          "title": "Trunk muscle activity during trunk stabilizing exercise with isometric hip rotation using electromyography and ultrasound.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from isometric hip rotation for trunk stability.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "11450877",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11450877/",
+          "title": "Torque and EMG in isometric graded flexion-rotation and extension-rotation.",
+          "journal": "Ergonomics",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested isometric combined flexion or extension with rotation.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=PIKL_X3Qdm0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band Twist (Up-Down) – Proper Form | Abs Exercise",
+          "channel": "Strenivus",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5HhvdtK4s2A",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band twist up down female Waist Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/band-twist-down-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk rotation studies; band exercise: studies are on the free-weight / cable / machine equivalent",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-twist-up-down",
     "name": "Band Twist (Up-Down)",
     "aliases": [

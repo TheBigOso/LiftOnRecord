@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36523892",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36523892/",
+          "title": "Side-To-Side Difference in Electromyographic Activity of Abdominal Muscles during Asymmetric Exercises.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sit-up twist and side bridges. Knee path unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "9118976",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9118976/",
+          "title": "Abdominal and hip flexor muscle activation during various training exercises.",
+          "journal": "Eur J Appl Physiol Occup Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Static and dynamic abdominal drills including leg lifts. Diagonal path unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=GXPCSeFYJPI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Knee Lift Exercise",
+          "channel": "Vive Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=drADgoD_eug",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Low Diagonal Sit w/ Knee Raise",
+          "channel": "Spark BMX Coaching",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9343/sitting-floor-diagonal-knee-raise/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/sitting-floor-diagonal-knee-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal EMG in asymmetric exercises (sit-up twist, oblique leg raise) and hip-flexor EMG in leg lifts; sitting floor diagonal knee raise not isolated; videos: no 'sitting floor diagonal knee raise' video found; first is a seated knee lift, second a low diagonal sit with knee raise",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "sitting-floor-diagonal-knee-raise",
     "name": "Sitting Floor Diagonal Knee Raise",
     "aliases": [

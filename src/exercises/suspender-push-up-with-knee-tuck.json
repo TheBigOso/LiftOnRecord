@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31910394",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31910394/",
+          "title": "Recruitment of Shoulder Prime Movers and Torso Stabilizers During Push-Up Exercises Using a Suspension Training System.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Suspended push-ups omit knee tuck.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28469744",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28469744/",
+          "title": "Core Muscle Activation in Suspension Training Exercises.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Suspended knee tuck tested without push-up sequence.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uhhQUP3jzeo",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Push-Up to Knee Tuck with the Suspension Trainer | Exercise Demo",
+          "channel": "Red Dot Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ce02i0Ssvg4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Suspended push-up with knee tuck",
+          "channel": "QuestWellness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11719/suspender-push-up-with-knee-tuck/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder/torso EMG in standard, feet-suspended, hands-suspended and dual-instability push-ups and core EMG in suspension roll-out, body saw, pike and knee-tuck; Suspender Push-up with Knee Tuck not isolated; videos: no 'Suspender push-up with knee tuck' video found; videos are suspension-trainer push-ups with knee tuck",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "suspender-push-up-with-knee-tuck",
     "name": "Suspender Push-up with Knee Tuck",
     "aliases": [

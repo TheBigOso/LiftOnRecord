@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34341315",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34341315/",
+          "title": "Differences in Muscle Activity and Kinetics Between the Goblet Squat and Landmine Squat in Men and Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Goblet squats compared with landmine squats. Heel elevation unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "37113509",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37113509/",
+          "title": "A Comparison of Muscle Recruitment Across Three Straight-Legged, Hinge-Pattern Resistance Training Exercises.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Hinges assessed without the goblet squat transition.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eK91LPzr5Es",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Goblet Squat with Kettlebell | Hip Hinge, Core Control & Lower Body Strength",
+          "channel": "Fisher Physical Therapy",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7baisivw7f4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "KB Hip Hinge to Goblet Squat",
+          "channel": "True Fitness Windsor",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - goblet-squat EMG and hinge-pattern exercise EMG; hinge-to-goblet-squat combination not isolated; videos: first video is a goblet squat with hip-hinge coaching, second a hinge-to-goblet squat",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "kettlebell-hip-hinge-to-goblet-squat",
     "name": "Kettlebell Hip Hinge to Goblet Squat",
     "aliases": [

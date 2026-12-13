@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40005429",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40005429/",
+          "title": "Effect of Body Position and Support Surface on the Postural Control Challenge During the Pallof Press Exercise: A Smartphone Accelerometer-Based Study.",
+          "journal": "Medicina (Kaunas)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric kneeling and standing Pallof holds. Static holds differ from repeated presses.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "34060953",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34060953/",
+          "title": "Hip and Core Muscle Activation During High-Load Core Stabilization Exercises.",
+          "journal": "Sports Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Bridges and quadruped stabilization drills. No horizontal Pallof movement.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z2YpB5VULlY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band Horizontal Pallof Press Waist Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5_8d8vHgZvU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pallof Press - How To Do Pallof Presses + Variations",
+          "channel": "Girls Gone Strong | Women's Health & Fitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-horizontal-pallof-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0979/band-horizontal-pallof-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/resistance-band-horizontal-pallof-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Pallof-press posture and core studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-horizontal-pallof-press",
     "name": "Band Horizontal Pallof Press",
     "aliases": [

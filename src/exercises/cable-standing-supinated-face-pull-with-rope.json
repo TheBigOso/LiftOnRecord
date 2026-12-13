@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22406014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22406014/",
+          "title": "Muscle loading and activation of the shoulder joint during humeral external rotation by pulley and variable resistance.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from isolated cable and machine external rotation.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "12774999",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/",
+          "title": "Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from prone lower-trapezius overhead raises.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=SuW0H9z9daY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Standing Supinated Face Pull with rope Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3CZbiyz4H4s",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Standing Supinated Face Pull (with rope)",
+          "channel": "COACH DAVID SP",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/7744/cable-standing-supinated-face-pull-with-rope/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/cable-standing-supinated-face-pull-with-rope/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - external-rotation and trapezius exercise studies; this cable face pull not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-standing-supinated-face-pull-with-rope",
     "name": "Cable Standing Supinated Face Pull (with rope)",
     "aliases": [

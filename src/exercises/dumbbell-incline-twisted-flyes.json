@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35599468",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35599468/",
+          "title": "Activation of upper limb muscles in subjects with scapular dyskinesis during bench-press and dumbbell fly on stable and unstable surfaces.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell fly and bench press EMG compared. Bench angle and rotation unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "15903389",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15903389/",
+          "title": "Electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell fly compared with barbell and dumbbell bench presses.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=MpzpZVNH1_c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "My PT Hub Exercise Library - Incline Dumbbell Flyes - With A Twist",
+          "channel": "My PT Hub",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ssiFwHINCYk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Incline Dumbbell Flyes (with a twist)",
+          "channel": "My PT Hub",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-incline-twisted-flyes/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/dumbbell-incline-twisted-flyes-6in"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/dumbbell-incline-twisted-fly/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "True duplicate (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - dumbbell-fly EMG studies; twisted / low-to-high fly not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "True duplicate",
+            "ids": [
+              "dumbbell-incline-twisted-fly",
+              "dumbbell-incline-twisted-flyes"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "Names differ only by the plural \"Flyes\". Both list the aliases \"Incline twisting dumbbell fly\" and \"Incline fly with a twist\", and both cite studies 35599468 and 15903389."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-incline-twisted-flyes",
     "name": "Dumbbell Incline Twisted Flyes",
     "aliases": [

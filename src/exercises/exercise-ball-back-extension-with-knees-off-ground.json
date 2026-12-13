@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16762662",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16762662/",
+          "title": "Do exercise balls provide a training advantage for trunk extensor exercises? A biomechanical evaluation.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Trunk extensions on an exercise ball assessed. Exact limb configuration unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19229445",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19229445/",
+          "title": "Effect of pelvic stabilization and hip position on trunk extensor activity during back extension exercises on a Roman chair.",
+          "journal": "J Rehabil Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Roman chair extensions varied pelvic restraint rather than ball support.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=D9zWVJl7dHI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Stability Ball Back Extension With Knees Off Ground",
+          "channel": "Muscle Master",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YGqr6rLaBdM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Perform Back Extensions on Exercise Ball",
+          "channel": "Vive Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/exercise-ball-back-extension-with-knees-off-ground/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1335/exercise-ball-back-extension-with-knees-off-ground/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/exercise-ball-back-extension-with-knees-off-ground/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - back-extension on exercise ball vs mat biomechanics / EMG and back-extension EMG with pelvic stabilization; this ball back-extension variation not isolated; videos: second video is a general exercise-ball back extension, not the knees-off-ground version",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "exercise-ball-back-extension-with-knees-off-ground",
     "name": "Exercise Ball Back Extension With Knees Off Ground",
     "aliases": [

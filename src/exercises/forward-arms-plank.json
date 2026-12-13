@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25325773",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25325773/",
+          "title": "An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in long-lever and pelvic-tilt planks.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28922049",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28922049/",
+          "title": "Magnitudes of muscle activation of spine stabilizers in healthy adults during prone on elbow planking exercises with and without a fitness ball.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested prone planks on floor and ball.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=so-sI9hdEGc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Long-Lever Forearm Plank",
+          "channel": "Exercise Encyclopedia",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SwGNmrAmXP4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Long Lever Plank",
+          "channel": "The Active Life",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/forward-arms-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - long-lever plank EMG and prone-plank EMG; elbows-forward plank is close to the long-lever plank but not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "forward-arms-plank",
     "name": "Forward Arms Plank",
     "aliases": [

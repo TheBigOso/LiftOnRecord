@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18560185",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18560185/",
+          "title": "Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bodyweight bridges and other core exercises; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "34806596",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34806596/",
+          "title": "Effect of side-sling plank exercise on trunk and hip muscle activation in subjects with gluteus medius weakness.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Side-sling planks with three hip rotations; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=rJTVqdIvrTY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Plank Plus Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=piUGzWcTZTo",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Plank Plus- Reset Your Hip",
+          "channel": "Marc Heller",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/side-plank-plus/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core trunk, hip and thigh EMG including the side bridge and trunk/hip EMG in side-sling planks; side plank plus not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "side-plank-plus",
     "name": "Side Plank Plus",
     "aliases": [

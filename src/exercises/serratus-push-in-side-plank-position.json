@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31584855",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31584855/",
+          "title": "Serratus Anterior and Upper Trapezius Electromyographic Analysis of the Push-Up Plus Exercise: A Systematic Review and Meta-Analysis.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Push-up plus addresses protraction without side plank support.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29648933",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29648933/",
+          "title": "Influence of Body Position on Shoulder and Trunk Muscle Activation During Resisted Isometric Shoulder External Rotation.",
+          "journal": "Sports Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Side plank external rotation targets another shoulder action.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=WrCNTI8M8D4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shoulder Stability: Serratus Anterior Side Plank",
+          "channel": "Creekside Chiropractic and Performance Center",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rFTy91gopUw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Serratus Plank",
+          "channel": "Regen Physio",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9205/serratus-push-in-side-plank-position/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - serratus anterior and upper trapezius EMG in push-up plus variants and shoulder/trunk EMG during resisted isometric external rotation in standing, side-lying and side plank; serratus push in side plank not isolated; videos: videos are titled serratus anterior side plank / serratus plank (the push-in is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "serratus-push-in-side-plank-position",
     "name": "Serratus Push in Side Plank Position",
     "aliases": [

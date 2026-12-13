@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30405437",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30405437/",
+          "title": "Leg Press vs. Smith Machine: Quadriceps Activation and Overall Perceived Effort Profiles.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Leg press directly studied. Reclined lever model unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "40954655",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40954655/",
+          "title": "Muscle activation during horizontal leg press at different blood flow restriction pressures.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Leg press tested with and without blood-flow restriction. Lever angle unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=x9AIKUFQ9uc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The NEW Powertec Leg Press Attachment",
+          "channel": "Home Gym Hacks and Reviews",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=P339w9HRBw4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "powertec levergym leg press",
+          "channel": "Patrick Rezmovits",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/9859/lever-bench-leg-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg-press / Smith-squat quadriceps EMG and horizontal leg-press EMG; lever bench leg press not isolated; videos: videos show Powertec bench / Levergym leg press equipment (an attachment overview and a leg press demo), not a standard lever leg press demo",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-bench-leg-press",
     "name": "Lever Bench Leg Press",
     "aliases": [

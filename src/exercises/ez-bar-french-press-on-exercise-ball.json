@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27669189",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27669189/",
+          "title": "Maximal Strength Performance and Muscle Activation for the Bench Press and Triceps Extension Exercises Adopting Dumbbell, Barbell, and Machine Modalities Over Multiple Sets.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Triceps extension tested without overhead EZ-bar ball combination.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40718776",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40718776/",
+          "title": "Effects of unstable training on muscle activation: a systematic review and meta-analysis of electromyographic studies.",
+          "journal": "PeerJ",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Instability review lacks specific EZ-bar extension protocol.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=OLdBhvhc4nM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Tricep Press - French Press On Ball - Fitness Republic",
+          "channel": "Fitness Republic",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ANd7uB6wCVw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ Bar French Press",
+          "channel": "Jesse Collins Training",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1747/ez-bar-french-press-on-exercise-ball/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/ez-bar-french-press-on-exercise-ball-7hk"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bench-press / triceps-extension EMG and an unstable-training muscle-activation meta-analysis; EZ-bar French press on a ball not isolated; videos: first video is a French press on a ball (bar type not stated); second is an EZ-bar French press off the ball",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ez-bar-french-press-on-exercise-ball",
     "name": "EZ Bar French Press on Exercise Ball",
     "aliases": [

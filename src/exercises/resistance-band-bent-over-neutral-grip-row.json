@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28628370",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28628370/",
+          "title": "Multiple-joint exercises using elastic resistance bands vs. conventional resistance-training equipment: A cross-over study.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested band and cable unilateral rows and pulldowns.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19620925",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19620925/",
+          "title": "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested standing bent-over, inverted and one-arm cable rows.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Y3H17rshgZE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A RESISTANCE BAND BENT OVER ROW | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ebVOodMhdxo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Bent Over Row",
+          "channel": "Pursuit Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-bent-over-neutral-grip-row/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4570/resistance-band-bent-over-neutral-grip-row/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/resistance-band-bent-over-neutral-grip-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - elastic-band vs conventional multi-joint EMG (incl. unilateral row) and rowing-exercise trunk EMG; bent-over neutral-grip band row not isolated; videos: videos are titled resistance band bent-over row; the neutral grip is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-bent-over-neutral-grip-row",
     "name": "Resistance Band Bent Over Neutral Grip Row",
     "aliases": [

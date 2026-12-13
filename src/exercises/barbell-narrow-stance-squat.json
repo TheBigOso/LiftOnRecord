@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "10188748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/",
+          "title": "Stance width and bar load effects on leg muscle activity during the parallel squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Parallel barbell squat including 75% shoulder-width stance.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19130646",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19130646/",
+          "title": "The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Bar-loaded back squat across three widths; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9Ulb6gOqhA4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Barbell Back Squat (Narrow Stance)",
+          "channel": "Fitness Lab",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sMVyjUCp-XI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SQUAT WITH NARROW STANCE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-narrow-stance-squat/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0063/barbell-narrow-stance-squat/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-narrow-stance-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - squat stance-width studies",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "barbell-narrow-stance-squat",
     "name": "Barbell Narrow Stance Squat",
     "aliases": [

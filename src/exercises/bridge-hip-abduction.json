@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27799708",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27799708/",
+          "title": "The effects of performing a one-legged bridge with hip abduction and use of a sling on trunk and lower extremity muscle activation in healthy adults.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single-leg sling bridge with hip abduction. Support differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "28943402",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28943402/",
+          "title": "Effect of modified bridge exercise on trunk muscle activity in healthy adults: a cross sectional study.",
+          "journal": "Braz J Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standard and single-leg bridge variations. No abduction confirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=06yEWTWondY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Glute Bridge with Hip Abduction",
+          "channel": "Renato Nanay Jr",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cXj615jQcbs",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hip abduction isometric with bridge",
+          "channel": "Forged Physical Therapy and Performance PLLC",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/bridge-hip-abduction/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/bridge-hip-abduction/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0144/bridge-hip-abduction/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bridge hip-abduction and modified-bridge studies; this exact bridge not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bridge-hip-abduction",
     "name": "Bridge Hip Abduction",
     "aliases": [

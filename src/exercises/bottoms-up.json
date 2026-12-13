@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25111163",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25111163/",
+          "title": "Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Hanging raises differ from lying tuck and hip lift.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine leg raises lack confirmed tuck and vertical hip lift.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=skKkSXYyybo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bottoms Up - Abs Exercise",
+          "channel": "Fitness Arabia",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fDP6O_aJpDg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Hip Raises",
+          "channel": "LivestrongWoman",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2436/bottoms-up/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/bottoms-up-630"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg-raise / hanging-leg-raise abdominal studies; lying tuck-extend hip raise not isolated; videos show the 'bottoms up' lower-abs move and lying hip raises",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bottoms-up",
     "name": "Bottoms-up",
     "aliases": [

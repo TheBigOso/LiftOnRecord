@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35599715",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35599715/",
+          "title": "Shoulder electromyography activity during push-up variations: a scoping review.",
+          "journal": "Shoulder Elbow",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "The review compared six push-up variations without isolating wide hand spacing.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29809073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29809073/",
+          "title": "Muscle Activity Patterns do not Differ Between Push-Up and Bench Press Exercises.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Push-ups were tested at three hand positions. Exact wide spacing was unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=m3FTgWtJsFE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Wide-Hands Pushup | Nuffield Health",
+          "channel": "Nuffield Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rr6eFNNDQdU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Wide Grip Push-Up | Chest Workout",
+          "channel": "Howcast",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/wide-hand-push-up/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/wide-grip-push-ups.html"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4037/wide-hand-push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up variation studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "wide-hand-push-up",
     "name": "Wide Hand Push-up",
     "aliases": [

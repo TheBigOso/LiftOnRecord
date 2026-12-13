@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34455371",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34455371/",
+          "title": "Differential activation of psoas major and rectus femoris during active straight leg raise to end range.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Straight-leg raise lacks chair support.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "39518756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39518756/",
+          "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises.",
+          "journal": "J Clin Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hip flexion review lacks supported drive detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=CH7tCeJSmyA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Alternating Knee Drive (Assisted) | Balance, Core & Hip Flexor Exercise",
+          "channel": "Conditioned by Kelly Tekin",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6Y4O_GGzSUA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Supported knee drives",
+          "channel": "Maria Carrillo",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - psoas major/rectus femoris EMG during an active straight leg raise and a review of iliopsoas EMG in hip-flexion exercises; chair-supported standing alternating knee drive not isolated; videos: videos are an assisted alternating knee drive and supported knee drives (the chair is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-alternating-knee-drive-chair-supported",
     "name": "Standing Alternating Knee Drive Chair Supported",
     "aliases": [

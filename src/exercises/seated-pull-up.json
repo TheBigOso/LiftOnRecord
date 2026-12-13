@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42950064",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42950064/",
+          "title": "Effects of grip width and angle on sEMG, joint kinematics and moments during pull-ups.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pull-ups compared across grip widths and angles. Low seated support unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "21068680",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/",
+          "title": "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup™ rotational exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Chin-up and pull-up compared with rotating handles. Squat support unconfirmed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=If6W8KVUP_g",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Pull-up",
+          "channel": "Crossfit CDA",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KSvVoCytUZQ",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "SEATED PULL UPS",
+          "channel": "Black Iron Gym",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/seated-pull-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4785/seated-pull-up/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/seated-pull-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pull-up biomechanics and EMG by grip width and angle and pull-up vs chin-up EMG (hanging, not seated); seated pull-up not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "seated-pull-up-low-bar-position",
+              "seated-pull-up"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both aliases list \"Low-bar seated pull-up\" and \"Floor seated pull-up\", and they share study 42950064."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "seated-pull-up",
     "name": "Seated Pull-up",
     "aliases": [

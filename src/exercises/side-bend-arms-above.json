@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "12937449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12937449/",
+          "title": "Neuromuscular Evaluation of Trunk-Training Exercises.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Gymnastic trunk movements including lateral flexion. Arms unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32369764",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32369764/",
+          "title": "Surface Electromyography of the Internal and External Oblique Muscles During Isometric Tasks Targeting the Lateral Trunk.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Isometric lateral plank and side supports. Static test.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZgfCv4zd34w",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Bend Arms Above Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=T4tTux1vlo0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Bend Arms Above Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk EMG in flexion, extension and lateral-flexion exercises and oblique EMG in isometric lateral-trunk tasks; standing side bend with arms above not isolated; videos: both videos are WORLDFITNESS demos (different uploads)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "side-bend-arms-above",
     "name": "Side Bend Arms Above",
     "aliases": [

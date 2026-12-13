@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21975179",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21975179/",
+          "title": "Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell pullover EMG measured at 30% body weight. Decline angle unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35819335",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+          "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Cable elbow extensions compared overhead and neutral positions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xHUi6bx3Mpo",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell pullover and tricep extension",
+          "channel": "The Fitness Life - Strength & Lifestyle Coaching",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=mY6Uv5HNlig",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ Bar Pullover Triceps Extension",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Check bar type"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pullover and overhead triceps-extension studies; combined move not isolated; videos show barbell/EZ-bar pullover-to-triceps extension",
+        "independentReview": "Pending",
+        "focus": "Video setup, Shared video"
+      }
+    },
     "id": "barbell-triceps-extension-bent-arms-pullover",
     "name": "Barbell Triceps Extension Bent Arms Pullover",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32107499",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32107499/",
+          "title": "Electromyographic activity in deadlift exercise and its variants. A systematic review.",
+          "journal": "PLoS One",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review combines deadlift variations and does not isolate this stance in the abstract.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "11932579",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/",
+          "title": "An electromyographic analysis of sumo and conventional style deadlifts.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Conventional deadlifts assessed through ascent and descent at 12RM, separately from sumo.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XxWcirHIwVo",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PROPERLY Deadlift for Growth (5 Easy Steps)",
+          "channel": "Jeremy Ethier",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=r4MzxtBKyNE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Perfect Your Deadlift | Form Check | Men's Health",
+          "channel": "Men's Health",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-deadlift/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/barbell-deadlift/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/barbell-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-deadlift",
     "name": "Barbell Deadlift",
     "aliases": [

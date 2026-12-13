@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19826303",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19826303/",
+          "title": "Analysis of trunk muscle activity in the side medicine-ball throw.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Rotational medicine ball throws studied instead of carries.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27806016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27806016/",
+          "title": "A Novel Method for Assessing Muscle Power During the Standing Cable Wood Chop Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing cable wood chop tested for rotational performance.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=EV8UVMZQ724",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Medicine Ball Diagonal Wood Chop",
+          "channel": "FitSkiing",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=y1xaNmX1ZYY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Med ball Diagonal Wood chop",
+          "channel": "IRON SHARPENS IRON FITNESS (ISIFit)",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8904/diagonal-pick-and-carry-woodchop/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - medicine-ball rotational trunk and cable wood-chop studies; diagonal pick-and-carry woodchop not isolated; videos: videos show medicine-ball diagonal woodchops (pick-and-carry not shown)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "diagonal-pick-and-carry-woodchop",
     "name": "Diagonal Pick and Carry (Woodchop)",
     "aliases": [

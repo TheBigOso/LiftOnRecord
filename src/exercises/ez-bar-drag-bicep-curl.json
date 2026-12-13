@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30013836",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+          "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl.",
+          "journal": "PeerJ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "EZ curl tested without drag path confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36810497",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36810497/",
+          "title": "Bilateral Biceps Curl Shows Distinct Biceps Brachii and Anterior Deltoid Excitation Comparing Straight vs. EZ Barbell Coupled with Arms Flexion/No-Flexion.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "EZ curls varied shoulder flexion without explicit drag technique.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-lbG0qGMMeU",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ Bar Drag Curl",
+          "channel": "Train With Cuz",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=bJT6SMPM4F0",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ Bar Drag Curls",
+          "channel": "WarriorBabe",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LMdNTHH6G8I",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Barbell Drag Curl (Increase Bicep Peaks!)",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Check barbell"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/ez-bar-drag-bicep-curl/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/4422/ez-bar-drag-bicep-curl/"
+        },
+        {
+          "label": "LiftManual",
+          "url": "https://liftmanual.com/ez-bar-drag-bicep-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Yellow",
+        "notes": "The old first title says barbell. The new pair names the EZ bar and drag curl.",
+        "independentReview": "Pending",
+        "shortlistReason": "The old first title says barbell. The new pair names the EZ bar and drag curl."
+      }
+    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [

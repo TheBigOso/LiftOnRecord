@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26464884",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26464884/",
+          "title": "Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises.",
+          "journal": "J Sports Med (Hindawi Publ Corp)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Incline dumbbell press tested, arm count unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26528421",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26528421/",
+          "title": "Differences in unilateral chest press muscle activation and kinematics on a stable versus unstable surface while holding one versus two dumbbells.",
+          "journal": "PeerJ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Unilateral pressing varies stability instead of angle.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=M9kTdehHDtE",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Incline One Arm Press Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=F6PTxYsgbT0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SINGLE ARM DUMBBELL INCLINE PRESS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-incline-one-arm-press/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/incline-one-arm-dumbbell-bench-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1281/dumbbell-incline-one-arm-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - dumbbell incline press EMG and one- vs two-dumbbell bench press EMG studies; incline one-arm press not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-incline-one-arm-press",
     "name": "Dumbbell Incline One Arm Press",
     "aliases": [

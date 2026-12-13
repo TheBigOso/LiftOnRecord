@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23160432",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23160432/",
+          "title": "Which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Electromyographic assessment using fine-wire electrodes.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Hip abductor EMG across eleven exercises. No back-to-side combination confirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22034614",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22034614/",
+          "title": "Electromyographic analysis of gluteus medius and gluteus maximus during rehabilitation exercises.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Clinical gluteal exercise EMG. Kick sequence unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ju9eQphVhwY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bent Knee Back to Side Kick - Exercise - Fitness Oefening - Fitsociety",
+          "channel": "FITsociety",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9hKsATwrmzY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Best buttocks exercises: Side Kick with Bent Knee",
+          "channel": "P4P WORKOUTS",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/bent-knee-back-to-side-kick/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4668/bent-knee-back-to-side-kick/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/bent-knee-back-to-side-kick/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal / hip exercise EMG studies; bent-knee back-to-side kick not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bent-knee-back-to-side-kick",
     "name": "Bent Knee Back to Side Kick",
     "aliases": [

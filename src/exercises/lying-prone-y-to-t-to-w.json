@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37458020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37458020/",
+          "title": "Influence of scapular motion cues on trapezius muscle activity during Y exercise.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Scapular cues in Y exercises. Only one phase studied.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "17606671",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17606671/",
+          "title": "Rehabilitation of scapular muscle balance: which exercises to prescribe?",
+          "journal": "Am J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone abduction and extension for scapular balance. Only one phase studied.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=LyEBEGafDxw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "YTW - Exercise Demo",
+          "channel": "Group HIIT",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QdGTI4Lshg4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Y T W",
+          "channel": "The Active Life",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8546/lying-prone-y-to-t-to-w/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/lying-prone-y-to-t-to-w/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Y-exercise trapezius EMG and scapular-balance exercise review; prone Y-to-T-to-W sequence not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "lying-prone-y-to-t-to-w",
     "name": "Lying Prone Y to T to W",
     "aliases": [

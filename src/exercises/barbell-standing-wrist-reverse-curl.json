@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15320673",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15320673/",
+          "title": "Effect of 12 weeks of wrist and forearm training on high school baseball players.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Forearm training program lacks reverse curl specification.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20579907",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20579907/",
+          "title": "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial.",
+          "journal": "J Shoulder Elbow Surg",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Eccentric extensor training differs from full reverse wrist curl.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Q9Em17et6Z8",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Standing Barbell Reverse Wrist Curl And Extension",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lfQR7oVS8eo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Standing Wrist Curl",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-standing-wrist-reverse-curl/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/6263/barbell-standing-wrist-reverse-curl/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-standing-wrist-reverse-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - no reverse-wrist-curl-specific study found; wrist/forearm training trial and eccentric wrist-extensor trial; second video is a standing wrist curl (palms up)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "barbell-standing-wrist-reverse-curl",
     "name": "Barbell Standing Wrist Reverse Curl",
     "aliases": [

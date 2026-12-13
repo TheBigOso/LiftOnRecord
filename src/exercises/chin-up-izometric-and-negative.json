@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21068680",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/",
+          "title": "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup™ rotational exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Conventional chin-up lacks isolated hold and negative sequence.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28011412",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
+          "title": "Electromyographic analysis of muscle activation during pull-up variations.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Grip comparison used full repetitions rather than holds and negatives.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=f4Urbmaqj1c",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chin up izometric and negative Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fCv0QLAGVTw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bodyweight Chin Up with ISO Hold + Negative",
+          "channel": "Relentless Athletics",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4725/chin-up-izometric-and-negative/"
+        }
+      ],
+      "review": {
+        "proposedName": "Chin-up (Isometric and Negative)",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - chin-up / pull-up EMG studies; this squat-assisted / isometric-negative chin-up variation not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "chin-up-izometric-and-negative"
+            ],
+            "confidence": "high",
+            "proposedName": "Chin-up (Isometric and Negative)",
+            "reason": "Typo \"izometric\". The alias is \"Chin-up hold and negative\"."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "chin-up-izometric-and-negative",
     "name": "Chin-up (izometric and negative)",
     "aliases": [

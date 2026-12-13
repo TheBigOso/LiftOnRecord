@@ -4,6 +4,128 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [
+        "Cardio and endurance"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38863787",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38863787/",
+          "title": "Does Box Height Matter? A Comparative Analysis of Box Height on Box Jump Performance in Men and Women.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Box height varied, single-foot takeoff to two-foot landing unconfirmed.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25087112",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25087112/",
+          "title": "Intensity rankings of plyometric exercises using joint power absorption.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Box jump up tested, asymmetric takeoff not specified.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uprN-NmVINU",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "1 to 2 Box Jump",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=kNIInK_Le8I",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Beginner Box Jump Exercises",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=k7dmYdknbac",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Box Jumps",
+          "channel": "PureGym",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/2-to-1-jump-box/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/1-to-2-box-jump"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/box-jump-2-to-1/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - box-jump performance and plyometric-intensity studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "one-to-two-jump-box",
     "name": "1 to 2 Jump Box",
     "aliases": [

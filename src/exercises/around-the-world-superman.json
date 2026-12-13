@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "10407931",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10407931/",
+          "title": "Toward a better prescription of the prone back extension exercise to strengthen the back muscles.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone extension tested with legs strapped down and torso off a table, without arm circles.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "15265144",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15265144/",
+          "title": "Back muscle fatigue during intermittent prone back extension exercise.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Repeated prone extensions performed with fixed legs on a bench, without arm sweeps.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=N0xZKi5Hxyk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Around The World Superman Hold - Exercise - Fitness Oefening - FITsociety",
+          "channel": "FITsociety",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=h3ps9J3DYJY",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Around-the-World Superman",
+          "channel": "Premier Personal Fitness",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/around-the-world-superman/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4935/around-the-world-superman/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/around-the-world-superman/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - prone back-extension studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "around-the-world-superman",
     "name": "Around the World Superman",
     "aliases": [

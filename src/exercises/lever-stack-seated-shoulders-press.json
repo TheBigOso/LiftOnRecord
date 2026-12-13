@@ -4,6 +4,135 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23096062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
+          "title": "Effects of body position and loading modality on muscle activity and strength in shoulder presses.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated free-weight shoulder presses tested without a machine arm.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "38432822",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38432822/",
+          "title": "Electromyographic analysis of shoulder-complex muscles performing overhead presses with dumbbell, kettlebell, and bottom-up kettlebell.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbells and kettlebells used instead of a lever machine.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=mZy03mDrHss",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Use The Shoulder Press Selectorized Machine",
+          "channel": "UMW Campus Recreation",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4rCxOfue3x4",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Matrix Fitness | Versa Series| Shoulder Press | Setup & Movements",
+          "channel": "Matrix Fitness",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3R14MnZbcpw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PROPERLY Shoulder Machine Press (LEARN FAST)",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BAZkFGeUy5U",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shoulder Press Machine | Tutorial for Gym Beginners",
+          "channel": "Tim Bullici",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "PubMed\n42194886",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42194886/"
+        },
+        {
+          "label": "PubMed\n35936912",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35936912/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Both original papers use free weights. Both replacements study a machine shoulder press. Confirm the horizontal handles on the Matrix machine.",
+        "independentReview": "Pending",
+        "shortlistReason": "Both original papers use free weights. Both replacements study a machine shoulder press. Confirm the horizontal handles on the Matrix machine."
+      }
+    },
     "id": "lever-stack-seated-shoulders-press",
     "name": "Lever Stack Seated Shoulders Press",
     "aliases": [

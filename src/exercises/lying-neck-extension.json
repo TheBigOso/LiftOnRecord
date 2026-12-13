@@ -4,6 +4,109 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28372307",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28372307/",
+          "title": "Asymmetry of neck motion and activation of the cervical paraspinal muscles during prone neck extension in subjects with unilateral posterior neck pain.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone cervical extension. Lying orientation unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22728210",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22728210/",
+          "title": "Localised resistance selectively activates the semispinalis cervicis muscle in patients with neck pain.",
+          "journal": "Man Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated isometric neck extension. Posture differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Cv-TZWcG9Sk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Neck Extension - Proper Form & Technique [4K]",
+          "channel": "Steev",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=aF30tqN3ums",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Neck Pain - Lying Neck Extensions",
+          "channel": "uFixu",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/lying-neck-extension/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10164/lying-neck-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a prone neck-extension cervical-paraspinal EMG study (same exercise, tested in people with and without neck pain); link 2 is a neck-extension exercise EMG study in neck-pain patients (close variant)",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "lying-neck-extension",
+              "prone-cervical-extension"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both list the alias \"Prone neck extension\", and they share study 28372307."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "lying-neck-extension",
     "name": "Lying Neck Extension",
     "aliases": [

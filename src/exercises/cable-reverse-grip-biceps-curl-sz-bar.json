@@ -4,6 +4,109 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bilateral curls tested with varying hand positions. No specific band condition identified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "30013836",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+          "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl.",
+          "journal": "PeerJ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standard straight-bar, EZ-bar and dumbbell curls compared.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=QbQcUdX7rqA",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable EZ Bar Reverse Grip Biceps Curl",
+          "channel": "Strength Metrix",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ypfd1kaI1AU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reverse Curl Exercise Tutorial | Fast Track Forearm Growth With One Exercise",
+          "channel": "Buff Dudes Workouts",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/cable-reverse-grip-ez-bar-biceps-curl/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/1608/cable-reverse-grip-biceps-curl-sz-bar/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - curl hand-position (grip) studies; reverse-grip cable curl not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "cable-reverse-grip-biceps-curl-sz-bar",
+              "cable-standing-reverse-curl-sz-bar"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both describe a reverse-grip EZ/SZ-bar cable curl, the aliases overlap, and both cite studies 36976950 and 30013836."
+          }
+        ],
+        "focus": "Study equipment, Shared video"
+      }
+    },
     "id": "cable-reverse-grip-biceps-curl-sz-bar",
     "name": "Cable Reverse Grip Biceps Curl (SZ-bar)",
     "aliases": [

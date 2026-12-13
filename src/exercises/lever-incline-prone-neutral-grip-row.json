@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21144767",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21144767/",
+          "title": "Selective recruitment of the lower fibers of the trapezius muscle.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone row, posterior fly and prone V-raise. Grip and incline unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24947920",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24947920/",
+          "title": "Analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested seated rows, reverse pec deck and incline pulldowns.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pMuWDxzgs9s",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chest-Supported Incline Prone Row Machine | Gym Plus",
+          "channel": "Gym Plus",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7oqpWiwSjtY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chest-Supported Machine Row - Neutral-Grip",
+          "channel": "Quasar Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/10867/lever-incline-prone-neutral-grip-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - prone-row trapezius EMG and deltoid EMG in seated-row / reverse-pec-deck / inclined pull-down; incline prone neutral-grip lever row not isolated; videos: videos show chest-supported incline prone row machines; neutral grip not stated in the first",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "lever-incline-prone-neutral-grip-row",
     "name": "Lever Incline Prone Neutral Grip Row",
     "aliases": [

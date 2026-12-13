@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34391276",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34391276/",
+          "title": "Activation of the gluteus maximus, gluteus medius and tensor fascia lata muscles during hip internal and external rotation exercises at three hip flexion postures.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested isometric hip rotation at three hip angles.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22034614",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22034614/",
+          "title": "Electromyographic analysis of gluteus medius and gluteus maximus during rehabilitation exercises.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested glute EMG in clamshells and side planks.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=RZWoihmUXlI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band Resisted Hip Rotation",
+          "channel": "Littauer Strength Training",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zn4ZnlbsWHM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Hip External Rotation Isometric Holds",
+          "channel": "Keep It Moving Physical Therapy & Wellness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-lying-hip-external-rotation/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/band-lying-hip-external-rotation/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0982/band-lying-hip-external-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip rotation exercise EMG studies (lying variant not isolated); videos show band hip external rotation (lying version not shown)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-lying-hip-external-rotation",
     "name": "Band Lying Hip External Rotation",
     "aliases": [

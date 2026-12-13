@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41473027",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41473027/",
+          "title": "Biomechanical analyses of the handstand: a systematic review.",
+          "journal": "Front Sports Act Living",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review covers handstand mechanics without isolating the transition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "43080813",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43080813/",
+          "title": "Upper Limb Neuromuscular Characteristics during a Press Handstand on Parallel Bars in Young (10-12 Years Old) and Adult Male Artistic Gymnasts.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Press handstands studied in gymnasts without the wall sequence.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-zCTtIdGPAM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Handstand to Tuck Planche (Negative Handstand Press Skill)",
+          "channel": "LegendaryStrength",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=bld69m3iJe0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Handstand To Tuck Planche Negative",
+          "channel": "Jack Turner / State of Motion",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10997/wall-assisted-handstand-to-tuck-planche-negative/"
+        },
+        {
+          "label": "Athlemove\nIndex",
+          "url": "https://athlemove.com/exercises/negative-wall-assisted-handstand-to-tuck-planche"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - a systematic review of handstand biomechanics and upper-limb EMG in a press handstand on parallel bars; Wall Assisted Handstand to Tuck Planche Negative not isolated; videos: videos are handstand to tuck planche negatives (the wall assist is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "wall-assisted-handstand-to-tuck-planche-negative",
     "name": "Wall Assisted Handstand to Tuck Planche Negative",
     "aliases": [

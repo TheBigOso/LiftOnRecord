@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23302754",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+          "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested machine reverse fly hand positions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "41964926",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41964926/",
+          "title": "Biomechanical evaluation of posterior deltoid exercises and kinematic trajectory modeling.",
+          "journal": "Acta Bioeng Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested bent-over dumbbell raises and rows.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9vUc2C54IM4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chest Supported Cable Rear Delt Flyes",
+          "channel": "My PT Hub",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R8kuCL5d4Hg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Supported Rear Delt Cable Fly",
+          "channel": "Vitruvian fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - horizontal-abduction / rear-deltoid EMG studies; this cable reverse-fly variation not isolated; videos: videos show chest-supported cable rear-delt flys (overhand grip not specified)",
+        "independentReview": "Pending",
+        "focus": "Study equipment, Shared video"
+      }
+    },
     "id": "cable-seated-overhand-grip-rear-delt-fly-with-chest-support",
     "name": "Cable Seated Overhand Grip Rear Delt Fly with Chest Support",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24947920",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24947920/",
+          "title": "Analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Reverse pec deck examined posterior deltoid activity with machine resistance instead of dumbbells.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23302754",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+          "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Reverse fly machine tested two grips. The app uses free dumbbells.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lPt0GqwaqEw",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo 3:22",
+          "playbackNotes": "Chest-supported dumbbell rear-delt fly. Two neutral-grip dumbbells move out and return by about 3:27. Chest rests on an incline bench, while the app uses an unsupported standing hip hinge.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A PROPER Dumbbell Rear Delt Fly",
+          "channel": "Mind Pump TV",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ttvfGg9d76c",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Dumbbell Bent-Over Raise",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-rear-delt-fly/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/dumbbell-rear-delt-fly/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "studies: close variant / category - rear-delt studies (horizontal abduction / deltoid exercises)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-rear-delt-fly",
     "name": "Dumbbell Rear Delt Fly",
     "aliases": [

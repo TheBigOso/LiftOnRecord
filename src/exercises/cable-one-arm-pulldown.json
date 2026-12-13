@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40981044",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40981044/",
+          "title": "Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects of Grip Variations and Forearm Orientation.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pulldown comparison lacks confirmed unilateral execution.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24662157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+          "title": "Effects of grip width on muscle strength and activation in the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Grip-width comparison lacks one-arm setup.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=HBC5s98wXko",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Cable Lat Pulldown Machine",
+          "channel": "OPEX Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XbZgoSNJXm4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "1/2 kneeling single arm lat pulldown",
+          "channel": "The Fitness Life - Strength & Lifestyle Coaching",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-one-arm-pulldown/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/3563/cable-one-arm-pulldown/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-one-arm-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lat pulldown EMG studies; this one-arm / kneeling variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "cable-one-arm-pulldown",
     "name": "Cable One Arm Pulldown",
     "aliases": [

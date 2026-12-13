@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32269663",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32269663/",
+          "title": "Activity of Trunk and Lower Extremity Musculature: Comparison Between Parallel Back Squats and Belt Squats.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Belt squats differ from straight-bar Romanian hinge.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "35162922",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35162922/",
+          "title": "An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Romanian deadlift studied without lever-mounted bar confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=R7VxPGI0GN4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Belt Squat RDL with Straight Bar Attachment – Build Bigger Glutes",
+          "channel": "BodyXhibit | Fitness & Sports Coaching",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=d1pBjwAYuGs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Belt Squat RDL | Elite Physique Training",
+          "channel": "Gareth Sapstead",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/9876/lever-belt-romanian-deadlift-straight-bar/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - belt-squat vs back-squat EMG and Romanian / stiff-leg deadlift EMG; belt-machine straight-bar RDL not isolated; videos: videos show belt-squat RDLs; second does not name the straight bar",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "lever-belt-romanian-deadlift-straight-bar",
     "name": "Lever Belt Romanian Deadlift (straight bar)",
     "aliases": [

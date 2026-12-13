@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42578527",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42578527/",
+          "title": "Activation of the gluteus maximus and multifidus muscles in bridge and hip thrust exercise variations.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bridge variants lack wall abduction.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "37754456",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37754456/",
+          "title": "Decoding Hip Muscle Activation: A Comparative Electromyographic Analysis of Turn-Out Bent Knee Pulse and Single-Leg Banded Glute Bridge Exercises in Healthy Female Subjects.",
+          "journal": "Eur J Investig Health Psychol Educ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Banded unilateral bridge lacks wall support.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=nvnjl0p5Zl0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Glute Bridge Abduction against Wall Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oA-Pjo-do0Y",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Glute Bridge/Abduction Combo",
+          "channel": "Mia Shanté",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7491/glute-bridge-abduction-against-wall/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bridge / hip-thrust variation EMG and bridge-variation hip-muscle EMG; wall bridge with knee openings not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "glute-bridge-abduction-against-wall",
     "name": "Glute Bridge Abduction against Wall",
     "aliases": [

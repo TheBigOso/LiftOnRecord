@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28628370",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28628370/",
+          "title": "Multiple-joint exercises using elastic resistance bands vs. conventional resistance-training equipment: A cross-over study.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Elastic band lat pulldown, row, squat and stiff-leg deadlift; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42647355",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42647355/",
+          "title": "Electromyographic Analysis of Latissimus Dorsi Activation During Common Resistance Training Exercises: A Narrative Review.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review of pulling exercises including rows; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=iqd6P2va9b4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Cross Body Single Straight Arm Supinated Pulldown Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FHylZfuPSkA",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Cross Body Single Straight Arm Supinated Pulldown - Proper Form & Technique [4K]",
+          "channel": "Steev",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resistance-band-cross-body-single-straight-arm-supinated-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - elastic-band vs conventional lateral-pulldown/row EMG and latissimus EMG across exercises; cross-body single straight-arm supinated band pulldown not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-cross-body-single-straight-arm-supinated-pulldown",
     "name": "Resistance Band Cross Body Single Straight Arm Supinated Pulldown",
     "aliases": [

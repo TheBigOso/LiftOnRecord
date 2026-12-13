@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38217576",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38217576/",
+          "title": "Trunk muscle activation in prone plank exercises with different body tilts.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone planks at different tilts; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28922049",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28922049/",
+          "title": "Magnitudes of muscle activation of spine stabilizers in healthy adults during prone on elbow planking exercises with and without a fitness ball.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone floor and ball plank variations; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=yUqzLDaDRaA",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "JF - Dynamic Wall Plank",
+          "channel": "Jodi Johnson",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yPSna4XWTro",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A FEET ELEVATED ON WALL STRAIGHT ARM PLANK | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11019/dynamic-wall-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - prone-plank EMG with feet on wall bars at different tilts and prone-plank EMG; dynamic wall plank (up-down) not isolated; videos: first video is the dynamic wall plank; second is a static feet-on-wall plank, not the dynamic version",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dynamic-wall-plank",
     "name": "Dynamic Wall Plank",
     "aliases": [

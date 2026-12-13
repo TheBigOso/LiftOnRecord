@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25970493",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25970493/",
+          "title": "Effect of Traditional vs. Modified Bent-Knee Sit-Up on Abdominal and Hip Flexor Muscle Electromyographic Activity.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Two timed sit-up variations compared without an overhead press.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "18923563",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18923563/",
+          "title": "The effects of different sit- and curl-up positions on activation of abdominal and hip flexor musculature.",
+          "journal": "Appl Physiol Nutr Metab",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sit-up and curl-up trials varied reach along the floor.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=oOhLkYfZO_8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "GHD Sit Up",
+          "channel": "OPEX Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1pbZ8mX2D1U",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The GHD Sit-up",
+          "channel": "CrossFit",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11282/glute-ham-developer-straight-arms-sit-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bent-knee sit-up EMG and sit- / curl-up position EMG; GHD straight-arm sit-up not isolated; videos: videos show standard GHD sit-ups; straight-arm position not specified in titles",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "glute-ham-developer-straight-arms-sit-up",
     "name": "Glute Ham Developer Straight Arms Sit up",
     "aliases": [

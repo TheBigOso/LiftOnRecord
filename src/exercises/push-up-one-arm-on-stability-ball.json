@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16762080",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16762080/",
+          "title": "Shoulder muscle EMG activity during push up variations on and off a Swiss ball.",
+          "journal": "Dyn Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Swiss ball support studied without confirmed asymmetric single-hand contact.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "17643339",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17643339/",
+          "title": "An unstable support surface does not increase scapulothoracic stabilizing muscle activity during push up and push up plus exercises.",
+          "journal": "Man Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hands on ball studied without single-hand offset confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=24utRB4nUow",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "One Arm Push-up on Stability Ball",
+          "channel": "Dominic Labelle",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=kAps8LUnGj4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "One-Arm Push-Up with Hand on Swiss Ball",
+          "channel": "Pilates & Fitness TV",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0657/push-up-one-arm-on-stability-ball/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder EMG during push-ups on and off a Swiss ball and scapular stabilizer EMG on unstable push-ups; one-arm ball push-up not isolated; videos: videos are titled one-arm push-up on a Swiss/stability ball",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "push-up-one-arm-on-stability-ball",
     "name": "Push up (one arm on stability ball)",
     "aliases": [

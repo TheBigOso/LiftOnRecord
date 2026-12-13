@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27302152",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27302152/",
+          "title": "Muscle Activation Among Supine, Prone, and Side Position Exercises With and Without a Swiss Ball.",
+          "journal": "Sports Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Prone, side and supine core exercises; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38217576",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38217576/",
+          "title": "Trunk muscle activation in prone plank exercises with different body tilts.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone planks at different tilts; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=h21HTJjBb0g",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Plank Knee Tap | Demo",
+          "channel": "Matt Penny",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qyGjSh52fz8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Plank Knee Taps",
+          "channel": "Bootcamp Ideas",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9999/plank-knee-tap/"
+        },
+        {
+          "label": "Athlemove\nIndex",
+          "url": "https://athlemove.com/exercises/plank-knee-tap"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - supine/prone/side exercise EMG and prone-plank trunk EMG at different tilts; plank knee tap not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "plank-knee-tap",
     "name": "Plank Knee Tap",
     "aliases": [

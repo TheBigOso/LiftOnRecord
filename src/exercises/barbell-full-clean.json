@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Olympic weightlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25689955",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25689955/",
+          "title": "Weightlifting pulling derivatives: rationale for implementation and application.",
+          "journal": "Sports Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Pull derivatives omit receiving the clean.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38832262",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38832262/",
+          "title": "Biomechanical mechanisms of anterior cruciate ligament injury in the jerk dip phase of clean and jerk: A case study of an injury event captured on-site.",
+          "journal": "Heliyon",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Clean and jerk analysis focused on jerk dip after the clean.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=21qTUlicEHI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "CLEAN, FULL CLEAN, OR SQUAT CLEAN",
+          "channel": "Atomic Athlete",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=g9Y8QwctmhU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Movement Demo - The Squat Clean",
+          "channel": "Rogue Fitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-full-clean/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5287/barbell-full-clean/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-full-clean/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - weightlifting pulling derivatives and clean-and-jerk biomechanics; videos show full / squat clean",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-full-clean",
     "name": "Barbell Full Clean",
     "aliases": [

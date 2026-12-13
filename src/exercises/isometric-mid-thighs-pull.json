@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35309521",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35309521/",
+          "title": "Test-retest reliability of isometric mid-thigh pull maximum strength assessment: a systematic review.",
+          "journal": "Biol Sport",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Isometric mid-thigh pull reliability review. Direct exercise comparison.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "39193516",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39193516/",
+          "title": "Test-retest reliability of a single isometric mid-thigh pull protocol to assess peak force and strength-endurance.",
+          "journal": "PeerJ",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Isometric mid-thigh pull endurance protocols. Direct exercise comparison.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KzuF_NIu1Vw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Isometric Mid-Thigh Pull",
+          "channel": "Brett Bartholomew",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pGiJcUlZteA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Isometric mid thigh pull test for strength & performance | Melbourne Sports Chiropractor",
+          "channel": "Health & High Performance",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9607/isometric-mid-thighs-pull/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "isometric-mid-thighs-pull",
     "name": "Isometric Mid Thighs Pull",
     "aliases": [

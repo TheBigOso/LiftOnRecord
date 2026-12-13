@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15296366",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
+          "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone horizontal abduction and external rotations. Weight unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25540485",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25540485/",
+          "title": "Rehabilitation Exercises to Induce Balanced Scapular Muscle Activity in an Anti-gravity Posture.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Side-lying rotation and prone abduction. Weight unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=NgmbPi2pbO0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Lying External Shoulder Rotation Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=20v3G-odF5c",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sidelying Shoulder External Rotation with Dumbbell Exercise",
+          "channel": "Release Physical Therapy Washington DC",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-lying-external-shoulder-rotation/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/lying-dumbbell-external-shoulder-rotation/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/dumbbell-lying-external-shoulder-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - external-rotation EMG and prone / side-lying scapular-exercise EMG studies; lying dumbbell external rotation not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-lying-external-shoulder-rotation",
     "name": "Dumbbell Lying External Shoulder Rotation",
     "aliases": [

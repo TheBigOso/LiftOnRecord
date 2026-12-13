@@ -4,6 +4,94 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Strongman",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41755100",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41755100/",
+          "title": "Landmine Press Kinematics Measured with an Enhanced YOLOv8 Model and Mathematical Modeling.",
+          "journal": "Sensors (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Landmine press motion measurement, accessory setup unspecified; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36026487",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36026487/",
+          "title": "Analysis of the Activation of Upper-Extremity Muscles During Various Chest Press Modalities.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell and barbell flat, incline and decline presses; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hns0gvWKuw0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Strongman",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Viking Attachment Landmine Press",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vx7SQNnPuCY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Strongman",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Viking Landmine Floor Press",
+          "channel": "Gareth Sapstead",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - landmine-press kinematics and chest-press modality EMG; neutral-grip Viking-attachment chest press not isolated; videos: videos show a Viking-attachment landmine press and floor press",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "landmine-neutral-grip-chest-press-with-viking-press-attachment",
     "name": "Landmine Neutral Grip Chest Press with Viking Press Attachment",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25799093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25799093/",
+          "title": "Influence of bench angle on upper extremity muscular activation during bench press exercise.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell presses at flat, incline and decline angles. Band resistance and narrow grip unconfirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27669189",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27669189/",
+          "title": "Maximal Strength Performance and Muscle Activation for the Bench Press and Triceps Extension Exercises Adopting Dumbbell, Barbell, and Machine Modalities Over Multiple Sets.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Smith machine, barbell and dumbbell bench pressing. No close-grip band condition.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bY_US1N2S2c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Close Grip Bench Press with Resistance Bands! Best Resistance Bands Exercises!",
+          "channel": "Scott Abel Coaching",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jFN7DfdYiww",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Incline VS. Flat - Close Grip Bench Press",
+          "channel": "Mind Pump Clips",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11724/band-incline-close-grip-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - band exercise: studies are on the free-weight / cable / machine equivalent and elastic-vs-free-weight EMG comparisons; second video shows incline vs flat close-grip bench",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "band-incline-close-grip-press",
     "name": "Band Incline Close grip Press",
     "aliases": [

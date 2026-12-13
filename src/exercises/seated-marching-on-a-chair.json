@@ -4,6 +4,111 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [
+        "Cardio and endurance"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20436242",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20436242/",
+          "title": "Core muscle activation during Swiss ball and traditional abdominal exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Ball exercises omit chair marching.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "34455371",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34455371/",
+          "title": "Differential activation of psoas major and rectus femoris during active straight leg raise to end range.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Straight-leg lift differs from bent-knee marching.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XeIeEv38kcc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [
+            "Cardio and endurance"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Marching - JMC Rehab",
+          "channel": "JMC Videos",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=m1dU70p2fVQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [
+            "Cardio and endurance"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Marching | Patient Exercises",
+          "channel": "Patient Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8416/seated-marching-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core EMG during Swiss ball exercises including a sitting march and psoas/rectus femoris EMG during an active straight leg raise; seated marching on a chair not isolated; videos: videos are titled seated marching; the chair is not stated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "seated-marches-legs-only-on-a-chair",
+              "seated-marching-on-a-chair"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both list the alias \"Seated march\", and they share study 20436242."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "seated-marching-on-a-chair",
     "name": "Seated Marching on a Chair",
     "aliases": [

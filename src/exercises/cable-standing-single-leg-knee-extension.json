@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32643776",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32643776/",
+          "title": "Can Hip Joint Position affect Quadriceps Muscle Responses during Knee Extension Exercise?",
+          "journal": "Int J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested seated and supine isokinetic knee extensions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "36795130",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36795130/",
+          "title": "Hip flexion angle affects longitudinal muscle activity of the rectus femoris in leg extension exercise.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested leg extensions at different hip angles.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=wDyoedaWGy4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Single-Leg Knee Extension",
+          "channel": "Vince McConnell",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8TkAbr4nchs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Cable Leg Extension",
+          "channel": "ThriveTraining",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/standing-cable-leg-extension/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/11206/cable-standing-single-leg-knee-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - knee-extension / leg-extension studies; cable standing single-leg version not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-standing-single-leg-knee-extension",
     "name": "Cable Standing Single Leg Knee Extension",
     "aliases": [

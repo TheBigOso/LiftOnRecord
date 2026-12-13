@@ -4,6 +4,115 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29768093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29768093/",
+          "title": "Alterations in kinematics and muscle activation patterns with the addition of a kipping action during a pull-up activity.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Strict and kipping pull-ups studied without a dip transition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "21068680",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/",
+          "title": "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup™ rotational exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Chin-up and pull-up compared with rotating handles. Squat support unconfirmed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=o69WaY_7k2c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Strict Bar Muscle-Up",
+          "channel": "CrossFit",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OCg3UXgzftc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kipping Bar Muscle-Up",
+          "channel": "CrossFit",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/bar-muscle-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1401/muscle-up-on-vertical-bar/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - kipping vs standard pull-up EMG/kinematics and pull-up/chin-up EMG; bar muscle-up not isolated; videos: first video is a strict bar muscle-up and second a kipping bar muscle-up",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "muscle-up-on-vertical-bar",
+              "muscle-up"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both list the alias \"Bar muscle-up\", and they share study 29768093 and video OCg3UXgzftc."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "muscle-up-on-vertical-bar",
     "name": "Muscle-up (On Vertical Bar)",
     "aliases": [

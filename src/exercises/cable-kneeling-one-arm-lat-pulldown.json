@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40981044",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40981044/",
+          "title": "Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects of Grip Variations and Forearm Orientation.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pulldown grips and torso angles tested without kneeling unilateral setup.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24662157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+          "title": "Effects of grip width on muscle strength and activation in the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Two-hand grip comparison differs from one-arm kneeling pull.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XbZgoSNJXm4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "1/2 kneeling single arm lat pulldown",
+          "channel": "The Fitness Life - Strength & Lifestyle Coaching",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=iOAcUe8P_cc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PROPERLY Perform Half Kneeling Lat Pulldown",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-kneeling-one-arm-lat-pulldown/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4948/cable-kneeling-one-arm-lat-pulldown/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-kneeling-one-arm-lat-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (high), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lat pulldown EMG studies; this variation not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "cable-kneeling-one-arm-lat-pulldown",
+              "cable-kneeling-single-lat-pulldown"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "\"One Arm\" and \"Single\" mean the same thing. Aliases overlap (\"Kneeling single-arm cable pulldown\" / \"Kneeling one-arm cable pulldown\"), both cite studies 40981044 and 24662157, and they share video XbZgoSNJXm4."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "cable-kneeling-one-arm-lat-pulldown",
     "name": "Cable Kneeling One Arm Lat Pulldown",
     "aliases": [

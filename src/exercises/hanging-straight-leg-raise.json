@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25111163",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25111163/",
+          "title": "Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Hanging straight leg raises were directly measured with motion capture and EMG.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "16649890",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/",
+          "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "A hanging knee-up with straps uses bent knees instead of a long straight leg.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7FwGZ8qY5OU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hanging Straight Leg Raise",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Pr1ieGZ5atk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hanging Leg Raise | HOW-TO",
+          "channel": "ATHLEAN-X™",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/hanging-straight-leg-raise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0475/hanging-straight-leg-raise/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/hanging-straight-leg-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Shared original video",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "hanging-straight-leg-raise",
+              "hanging-leg-hip-raise"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "1651 lists \"Hanging straight-leg raise\" as an alias. They share study 25111163 and video Pr1ieGZ5atk."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "hanging-straight-leg-raise",
     "name": "Hanging Straight Leg Raise",
     "aliases": [

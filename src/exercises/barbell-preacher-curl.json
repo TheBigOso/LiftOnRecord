@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42829982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42829982/",
+          "title": "Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Preacher arm used dumbbells rather than a barbell.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32823490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32823490/",
+          "title": "Placing Greater Torque at Shorter or Longer Muscle Lengths? Effects of Cable vs. Barbell Preacher Curl Training on Muscular Strength and Hypertrophy in Young Adults.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Ten-week trial included a distinct barbell preacher curl group.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=qsi2z8vJrHM",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~1:19",
+          "playbackNotes": "Forward-leaning straight-bar preacher curl. Shoulder-width underhand grip, upper arms on the pad, bar up near 1:21 and arms long again by 1:24. Side view shows the torso leaning over the pad, while the app shows a tall seated setup. Seat contact is obscured.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Greg Plitt - Straight Bar Preacher Curl (Bodybuilding)",
+          "channel": "menandmuscles",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Gydpcouclx8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Conquer the EZ-Bar Preacher Curl, Max Out Your Biceps",
+          "channel": "Men's Health",
+          "titleCheck": "Check bar type"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vngli9UR6Hw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Preacher Curls: Do This for Bigger Biceps | Dr. Jim Stoppani",
+          "channel": "Jim Stoppani, PhD",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-preacher-curl/"
+        },
+        {
+          "label": "StrengthLog",
+          "url": "https://www.strengthlog.com/barbell-preacher-curl/"
+        },
+        {
+          "label": "PubMed\n32823490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32823490/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Yellow",
+        "notes": "The original first clip uses a curved bar. The replacement specifies a straight bar. The paper compares cable and barbell preacher curls.",
+        "independentReview": "Pending",
+        "shortlistReason": "The original first clip uses a curved bar. The replacement specifies a straight bar. The paper compares cable and barbell preacher curls."
+      }
+    },
     "id": "barbell-preacher-curl",
     "name": "Barbell Preacher Curl",
     "aliases": [

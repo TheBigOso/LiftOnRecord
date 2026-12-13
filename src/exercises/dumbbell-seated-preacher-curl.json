@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19387393",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19387393/",
+          "title": "Positioning during resistance elbow flexor exercise affects electromyographic activity, heart rate, and perceived exertion.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Seated preacher curls directly tested. Implement unspecified.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42829982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42829982/",
+          "title": "Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Unilateral dumbbell preacher curls studied. Seating unspecified.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=2hmQRh6ZF4o",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do Single Arm Dumbbell Preacher Curls to Finish Off Your Biceps",
+          "channel": "Seriously Strong Training",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=o7MBY7C5tV0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Fix Your Dumbbell Preacher Curls!",
+          "channel": "Alex Leonidas",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-seated-preacher-curl/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/one-arm-dumbbell-preacher-curl/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/dumbbell-scott-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - curl position / preacher studies; videos show single-arm and seated dumbbell preacher curls",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-seated-preacher-curl",
     "name": "Dumbbell Seated Preacher Curl",
     "aliases": [

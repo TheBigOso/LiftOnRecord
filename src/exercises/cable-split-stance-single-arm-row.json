@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26134664",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26134664/",
+          "title": "The Effect of Performing Bi- and Unilateral Row Exercises on Core Muscle Activation.",
+          "journal": "Int J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated cable, machine and bent-over rows tested alone.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "21978788",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21978788/",
+          "title": "Direction-specific recruitment of rotator cuff muscles during bench press and row.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Row and bench press compared for rotator cuff activation.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hz6tOHhV2oc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Split Stance Single Arm Row Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yqXd0UI1PW8",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Split Stance Single Arm Cable Row",
+          "channel": "Fitness Lab",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/standing-one-arm-cable-row.html"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/7564/cable-split-stance-single-arm-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - uni- and bilateral row and row-direction studies; this single-arm cable row not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-split-stance-single-arm-row",
     "name": "Cable Split Stance Single Arm Row",
     "aliases": [

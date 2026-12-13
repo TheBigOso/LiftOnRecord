@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23511698",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23511698/",
+          "title": "EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries.",
+          "journal": "Br J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Eight hip adduction drills assessed. Abstract does not specify a seated lever station.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "34631242",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34631242/",
+          "title": "The Neuromuscular Effects of the Copenhagen Adductor Exercise: A Systematic Review.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review of Copenhagen adduction, a side-supported variant of resisted adduction.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=CjAVezAggkI",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Use The Seated Thigh Adduction (Hip Adduction) Machine",
+          "channel": "PureGym",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fpVHoidfg60",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do The SEATED HIP ADDUCTION MACHINE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-seated-hip-adduction/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/hip-adduction-machine/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/hip-adduction-machine.html"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip adductor exercise studies; videos include a standing cable adduction variant",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "lever-seated-hip-adduction",
     "name": "Lever Seated Hip Adduction",
     "aliases": [

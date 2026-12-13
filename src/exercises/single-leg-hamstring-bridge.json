@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38876665",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38876665/",
+          "title": "Semitendinosus and biceps femoris long head activity during the single leg bridge test in healthy individuals.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Single-leg hamstring bridge to exhaustion. Support height unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28900560",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28900560/",
+          "title": "BUILDING A BETTER GLUTEAL BRIDGE: ELECTROMYOGRAPHIC ANALYSIS OF HIP MUSCLE ACTIVITY DURING MODIFIED SINGLE-LEG BRIDGES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Five single-leg bridge positions. Knee angle unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=cWiHUKPNYHk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Hamstring Bridge",
+          "channel": "RADCENTRE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7CwUsyTqSTI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Hamstring Bridge",
+          "channel": "Mondo Sports Therapy",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9359/single-leg-hamstring-bridge/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/single-leg-hamstring-bridge/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is hamstring EMG and reliability in the single-leg bridge test (same movement); link 2 is gluteal EMG in modified single-leg bridge positions (close variant)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "single-leg-hamstring-bridge",
     "name": "Single Leg Hamstring Bridge",
     "aliases": [

@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28704312",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28704312/",
+          "title": "Trunk Muscle Activation in the Back and Hack Squat at the Same Relative Loads.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hack and back squats compared for trunk activation. Elevation unconfirmed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "30405437",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30405437/",
+          "title": "Leg Press vs. Smith Machine: Quadriceps Activation and Overall Perceived Effort Profiles.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Leg press compared with Smith squat. Machine inclination unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=z5dtU8mVaN0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Reverse Vertical Hack Squat Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=I6WiD6xjwNk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Reverse Vertical Hack Squat Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-reverse-vertical-hack-squat/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/5516/lever-reverse-vertical-hack-squat/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/lever-reverse-vertical-hack-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hack-squat vs back-squat trunk EMG and leg-press / Smith-squat quadriceps EMG; reverse vertical lever hack squat not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-reverse-vertical-hack-squat",
     "name": "Lever Reverse Vertical Hack Squat",
     "aliases": [

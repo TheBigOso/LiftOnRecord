@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34391272",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34391272/",
+          "title": "The influence of rotational movement exercise on the abdominal muscle thickness and trunk mobility - Randomized control trial.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested four weeks of trunk rotation drills.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "11450877",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11450877/",
+          "title": "Torque and EMG in isometric graded flexion-rotation and extension-rotation.",
+          "journal": "Ergonomics",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested isometric combined flexion or extension with rotation.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=JJSNe_wN8i0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band twist up down Waist male Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-zoKn5uTH1Q",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Abs Workout Band Twist Down Up Exercise",
+          "channel": "FitnessWorkout",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/twist-down-up-with-resistance-band/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0931/band-twist-down-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk rotation studies; band exercise: studies are on the free-weight / cable / machine equivalent; first video is a cable twist (down-up)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-twist-down-up",
     "name": "Band Twist (Down-Up)",
     "aliases": [

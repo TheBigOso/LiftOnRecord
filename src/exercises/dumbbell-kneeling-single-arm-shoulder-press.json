@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21877146",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21877146/",
+          "title": "Muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Unilateral press studied seated and standing rather than kneeling.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20300023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20300023/",
+          "title": "Muscle activation when performing the chest press and shoulder press on a stable bench vs. a Swiss ball.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bench and ball presses lack kneeling unilateral stance.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=HcUhNMP8I9w",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kneeling One Arm DB Shoulder Press",
+          "channel": "Functional AF",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hOipOkzeXIA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Kneeling Single Arm Dumbbell Shoulder Press",
+          "channel": "98 Training",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11017/dumbbell-kneeling-single-arm-shoulder-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - unilateral / seated / standing dumbbell shoulder-press core EMG and chest / shoulder-press studies; kneeling single-arm press not isolated; videos: first video is kneeling; second is half-kneeling",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-kneeling-single-arm-shoulder-press",
     "name": "Dumbbell Kneeling Single Arm Shoulder Press",
     "aliases": [

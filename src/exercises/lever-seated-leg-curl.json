@@ -4,6 +4,128 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33009197",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33009197/",
+          "title": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Seated curls directly tested one leg at a time against prone curls.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "37194431",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37194431/",
+          "title": "Myoelectric activity and improvements in strength and hypertrophy are unaffected by the ankle position during prone leg curl exercise - a within person randomized trial.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Ankle-position trial used prone leg curls, changing hip position.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=gck4V5W4m98",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo ~0:30",
+          "playbackNotes": "Selectorized seated curl with thigh restraint, roller behind ankles and integral front grips. Knees curl down and under by 0:31 and return near straight by 0:34.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Use the Seated Leg Curl Machine Correctly From Setup to Exit",
+          "channel": "Julie & Zach @ Mindset Fitness",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=t9sTSr-JYSs",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo 1:12",
+          "playbackNotes": "Seated selectorized curl, thigh restraint, behind-ankle roller, front grips and supported torso. Curls down by 1:13–1:15 and returns near straight at 1:18.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Beginner's Guide: Seated Leg Curl",
+          "channel": "SilverSneakers",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Orxowest56U",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Leg Curl",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-seated-leg-curl/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/0599/lever-seated-leg-curl/"
+        },
+        {
+          "label": "ACSM seated vs prone curl",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "The setup tutorial specifies a seated machine. The study compares seated and prone leg curls.",
+        "independentReview": "Pending",
+        "shortlistReason": "The setup tutorial specifies a seated machine. The study compares seated and prone leg curls."
+      }
+    },
     "id": "lever-seated-leg-curl",
     "name": "Lever Seated Leg Curl",
     "aliases": [

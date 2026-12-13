@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30230042",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30230042/",
+          "title": "High-density electromyography activity in various hamstring exercises.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Straight-knee bridges, hip extension and curls. No kick.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25671354",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25671354/",
+          "title": "Magnitudes of muscle activation of spine stabilizers, gluteals, and hamstrings during supine bridge to neutral position.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Stable and unstable supine bridges. Limb pattern differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Zt3IRxtEcAM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hamstring Bridges with Alternating Kicks",
+          "channel": "Sebastian Gil",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7CwUsyTqSTI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Hamstring Bridge",
+          "channel": "Mondo Sports Therapy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10905/hamstring-bridge-leg-kick-version-2/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hamstring-exercise high-density EMG incl. bridges and stable / unstable bridging EMG; this bridge variation not isolated; videos: second video is a single-leg hamstring bridge, close variant",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "hamstring-bridge-leg-kick-version-2"
+            ],
+            "confidence": "medium",
+            "proposedName": "Hamstring Bridge Leg Kick",
+            "reason": "Catalogue version tag in the display name. No version 1 (or version 2 for VERSION 3 rows) of this exercise exists elsewhere in the list."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "hamstring-bridge-leg-kick-version-2",
     "name": "Hamstring Bridge Leg Kick (VERSION 2)",
     "aliases": [

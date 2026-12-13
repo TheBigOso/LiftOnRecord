@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21560747",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21560747/",
+          "title": "Single maximal versus combination punch kinematics.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Jab speed measured without cable tension.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "41463652",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41463652/",
+          "title": "The Role of Lower Limb Kinetics in Boxing Punches and the Impact of Fatigue on Biomechanical Performance.",
+          "journal": "Bioengineering (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Boxers performed jabs without confirmed cable load.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pCBaU9ncRk4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single-Arm Cable Punch | Exercise Tutorial",
+          "channel": "Korin Sutton",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qnzT0Dp-ZPc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Cable Chest Press Punch",
+          "channel": "Central Athlete",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/8900/cable-standing-jab-version-2/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - punching biomechanics studies; cable jab not isolated; videos: no cable jab video found; videos show a single-arm cable punch and a standing cable chest-press punch",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "cable-standing-jab-version-2"
+            ],
+            "confidence": "medium",
+            "proposedName": "Cable Standing Jab",
+            "reason": "Catalogue version tag in the display name. No version 1 (or version 2 for VERSION 3 rows) of this exercise exists elsewhere in the list."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "cable-standing-jab-version-2",
     "name": "Cable Standing Jab (VERSION 2)",
     "aliases": [

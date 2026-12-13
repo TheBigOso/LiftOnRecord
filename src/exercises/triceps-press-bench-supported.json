@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29503079",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29503079/",
+          "title": "The different role of each head of the triceps brachii muscle in elbow extension.",
+          "journal": "Acta Orthop Traumatol Turc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Elbow extensions at five shoulder angles; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26694502",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26694502/",
+          "title": "Differences in Muscle Activity During Cable Resistance Training Are Influenced by Variations in Handle Types.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "The cable pushdown uses elbow extension but does not test a bodyweight triceps press against a bench.",
+          "reviewer": "Follow-up",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KXYoLZ1v1xk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Triceps Press Head Below Bench Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gtCNypYeQKY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Body Triceps Press Using Flat Bench | Exercise Guide",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10404/triceps-press-bench-supported/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - triceps head EMG in elbow extension at different shoulder elevations and triceps EMG in cable resistance training with different handle conditions; Triceps Press Bench Supported not isolated; videos: videos are bench triceps presses (the bench support is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "triceps-press-bench-supported",
     "name": "Triceps Press Bench Supported",
     "aliases": [

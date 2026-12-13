@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31584855",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31584855/",
+          "title": "Serratus Anterior and Upper Trapezius Electromyographic Analysis of the Push-Up Plus Exercise: A Systematic Review and Meta-Analysis.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Scapular push-up plus assessed without specific incline confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41465779",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41465779/",
+          "title": "Electromyographic Patterns of Scapular Muscles During Four Variations of Protraction-Retraction Exercises.",
+          "journal": "Life (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Protraction tested in quadruped and single-leg positions without incline confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=vtrthd8RMdU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Scapular Push Up Incline",
+          "channel": "Physical Therapy Connections, P.C.",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gcS81x28uAc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Push Up Plus (scapula retraction/protraction) on an incline",
+          "channel": "ReShape Physical Therapy",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/incline-scapula-push-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3011/incline-scapula-push-up/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/incline-scapula-push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up-plus serratus review and scapular protraction-retraction EMG; incline scapular push-up not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "incline-scapula-push-up",
     "name": "Incline Scapula Push-up",
     "aliases": [

@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33310585",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33310585/",
+          "title": "Patellofemoral joint loading during the forward and backward lunge.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Forward and backward lunges to 75% leg length; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31945738",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31945738/",
+          "title": "Myoelectric Responses of Lower-Body Muscles Performing Squat and Lunge Exercise Variations Adopting Visual Feedback With a Laser Sensor.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bodyweight squat and lunge feedback trial; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=NuSAOvrwHbE",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chair-Supported Reverse Lunge Tutorial",
+          "channel": "Body By Finn Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=azx15iak_X0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Reverse Lunge with Chair Support | Exercise with PartnerMD",
+          "channel": "PartnerMD",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - forward vs backward lunge patellofemoral loading and reverse lunge EMG; chair-supported reverse lunge not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "reverse-lunge-chair-supported",
     "name": "Reverse Lunge Chair Supported",
     "aliases": [

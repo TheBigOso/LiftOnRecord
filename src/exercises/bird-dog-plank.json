@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37368569",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37368569/",
+          "title": "Electromyographic and Stabilometric Analysis of the Static and Dynamic \"Standing Bird Dog\" Exercise.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing bird dog variations. Standing instead of plank.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25475504",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25475504/",
+          "title": "Trunk muscle activation during different quadruped stabilization exercises in individuals with chronic low back pain.",
+          "journal": "Physiother Res Int",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Arm and leg raise stabilization drills. Plank support unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8Fc6ZO8owZk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bird Dog Plank",
+          "channel": "FITASTIC",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VXQqir4q9W0",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bird Dog - High Plank",
+          "channel": "XIP Training Systems",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/high-bird-dog-plank/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9002/bird-dog-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bird-dog and quadruped stabilization studies; plank variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bird-dog-plank",
     "name": "Bird Dog Plank",
     "aliases": [

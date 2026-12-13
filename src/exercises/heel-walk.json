@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38876639",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38876639/",
+          "title": "Lower leg muscle activation during the ebbets foot drills.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Heel walking measured separately among Ebbets drills.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20581696",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20581696/",
+          "title": "Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Loaded heel raises on block; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=f1Jt0xVqvtI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Toe and Heel Walking",
+          "channel": "BSR Physical Therapy",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x_AuawYz2NA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Heel Walks Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/heel-walks/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10294/heel-walk/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a lower-leg EMG study of the Ebbets foot drills that includes heel walking (same exercise); link 2 is a heel-raise EMG study (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "heel-walk",
     "name": "Heel Walk",
     "aliases": [

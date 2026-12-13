@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19321909",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19321909/",
+          "title": "Hip-muscle activation during the lunge, single-leg squat, and step-up-and-over exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Lunge compared with two other exercises, direction unspecified.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26418958",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26418958/",
+          "title": "Joint Kinetics and Kinematics During Common Lower Limb Rehabilitation Exercises.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Bodyweight reverse lunges measured directly using force plates.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=raQl44N_REc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Bodyweight Reverse Lunge",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=bB1Jye7cxKY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bodyweight Reverse Lunge",
+          "channel": "Avid Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/bodyweight-rear-lunge/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/319/reverse-lunge/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/rear-bodyweight-lunge.html"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lunge / single-leg-exercise studies (reverse lunge not isolated); videos show bodyweight reverse lunge",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bodyweight-rear-lunge",
     "name": "Bodyweight Rear Lunge",
     "aliases": [

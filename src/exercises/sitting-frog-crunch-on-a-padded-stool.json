@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18923563",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18923563/",
+          "title": "The effects of different sit- and curl-up positions on activation of abdominal and hip flexor musculature.",
+          "journal": "Appl Physiol Nutr Metab",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested varied sit-up and curl-up positions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "9118976",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9118976/",
+          "title": "Abdominal and hip flexor muscle activation during various training exercises.",
+          "journal": "Eur J Appl Physiol Occup Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested sit-ups with leg support and unilateral and bilateral lifts.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-STAdChcl0U",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sitting Frog Crunch on a padded stool Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dbQ7HLrqdpY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A FROG CRUNCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal/hip-flexor EMG across sit-up and curl-up positions and EMG in leg lifts; sitting frog crunch on a stool not isolated; videos: second video is a frog crunch (sitting on a stool not stated)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "sitting-frog-crunch-on-a-padded-stool",
     "name": "Sitting Frog Crunch on a padded stool",
     "aliases": [

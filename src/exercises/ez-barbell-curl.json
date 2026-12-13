@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36810497",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36810497/",
+          "title": "Bilateral Biceps Curl Shows Distinct Biceps Brachii and Anterior Deltoid Excitation Comparing Straight vs. EZ Barbell Coupled with Arms Flexion/No-Flexion.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Bilateral EZ-bar curls were performed with and without shoulder flexion.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "30013836",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+          "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl.",
+          "journal": "PeerJ",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "EZ-bar curls tested directly against straight-bar and dumbbell curls.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=zG2xJ0Q5QtI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo Visible by 1:00",
+          "playbackNotes": "Standing inside-grip EZ-bar curl. Both hands are on the inner bends with an underhand grip. The app uses the outer bends. Bar reaches chest height and lowers under elbow control.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Inside-Grip Bicep Curl With E-Z Bar Curl",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tJIFTI9wZOw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~6:36",
+          "playbackNotes": "In the verified rep, a free EZ bar is held underhand on the inner bends. Elbows travel forward to finish near the neck at 6:38 before the bar lowers back by 6:46. The app uses outer bends and finishes at chest height.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "EZ Bar Curl For Growth | Targeting The Muscle",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/ez-barbell-curl/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/ez-bar-curl.html"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/ez-bar-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ez-barbell-curl",
     "name": "EZ Barbell Curl",
     "aliases": [

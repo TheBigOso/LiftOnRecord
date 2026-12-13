@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40005429",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40005429/",
+          "title": "Effect of Body Position and Support Surface on the Postural Control Challenge During the Pallof Press Exercise: A Smartphone Accelerometer-Based Study.",
+          "journal": "Medicina (Kaunas)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pallof holds included kneeling on foam without a confirmed half-kneeling cable press.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "34060953",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34060953/",
+          "title": "Hip and Core Muscle Activation During High-Load Core Stabilization Exercises.",
+          "journal": "Sports Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Bridge and quadruped stabilizations lack the cable anti-rotation press.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7JBR6JGE1hY",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Kneeling Cable Pallof Press",
+          "channel": "OPEX Fitness",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3yU-y1WiIaE",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pallof Half Kneeling Cable Press—How to do It",
+          "channel": "Bony to Bombshell",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dLXqPbMPLd0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Kneeling Cable Pallof Press / Pallof Press - Half Kneeling - Mid Pulley",
+          "channel": "Versus Performance Training",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-half-kneeling-pallof-press/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/4193/cable-half-kneeling-pallof-press/"
+        },
+        {
+          "label": "PubMed\n40005429",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40005429/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Keep a half-kneeling press demonstration. The study tests postural demands of Pallof press variations. Check the cable height.",
+        "independentReview": "Pending",
+        "shortlistReason": "Keep a half-kneeling press demonstration. The study tests postural demands of Pallof press variations. Check the cable height."
+      }
+    },
     "id": "cable-half-kneeling-pallof-press",
     "name": "Cable Half Kneeling Pallof Press",
     "aliases": [

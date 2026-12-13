@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "6701202",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6701202/",
+          "title": "Electromyographic analysis of selected muscles during the lateral step-up exercise.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested lateral step quadriceps and hamstring EMG.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19778980",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19778980/",
+          "title": "Comparison of gluteus medius muscle electromyographic activity during forward and lateral step-up exercises in older adults.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested forward and lateral step-ups.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=nvTNRV0osDM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Step-up - Peterson - Low Box - Dumbbell",
+          "channel": "FEAK Strength Coaching Software",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yuvRE6PsvJw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Peterson Step Ups",
+          "channel": "The Barbell Physio",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8538/peterson-forward-side-step/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/peterson-forward-side-step/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lateral step-up EMG and forward vs lateral step-up gluteus medius EMG; Peterson forward side step not isolated; videos: videos show Peterson side step-ups; no video titled Peterson forward side step found",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "peterson-forward-side-step",
     "name": "Peterson Forward Side Step",
     "aliases": [

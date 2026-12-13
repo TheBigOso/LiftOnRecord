@@ -4,6 +4,112 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "10188748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/",
+          "title": "Stance width and bar load effects on leg muscle activity during the parallel squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Parallel barbell squat including 75% shoulder-width stance; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31523307",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31523307/",
+          "title": "Surface Electromyography Analysis of Three Squat Exercises.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bench single-leg and bilateral squat comparison; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pHtNBTuOn4Q",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hawaiian Squat",
+          "channel": "Jenny LaBaw",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vdHAXF0S1Bs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hawaiian Squat (Standing Figure 4)",
+          "channel": "EDX Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/hawaian-squat/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3365/hawaian-squat/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/hawaian-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": "Hawaiian Squat",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - stance-width squat EMG and three-squat-exercise EMG; this squat variation / hold not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "hawaian-squat"
+            ],
+            "confidence": "high",
+            "proposedName": "Hawaiian Squat",
+            "reason": "Typo \"Hawaian\" (should be \"Hawaiian\"). The aliases describe a figure-4 squat."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "hawaian-squat",
     "name": "Hawaian Squat",
     "aliases": [

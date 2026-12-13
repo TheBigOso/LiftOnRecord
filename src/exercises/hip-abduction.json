@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41139328",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41139328/",
+          "title": "Comparison of the Effects of 3 Side-lying Exercises on Electromyographic Activities of Lumbopelvic Muscles in Young Females With Hip Abductor Weakness.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Side-lying abduction tested, app position unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "34092590",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34092590/",
+          "title": "Is it appropriate to use external loads during side-lying hip abduction exercise for weakened gluteus medius?",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Side-lying abduction tested, app position unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-rDiQXjeXO0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Foolproof Guide to Side Lying Hip Abduction",
+          "channel": "[P]rehab",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=s6lDpy4AO6w",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sidelying Hip Abduction",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/side-lying-leg-raise/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/38/side-lying-hip-abduction/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/lying-leg-raise-to-side--8le"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "hip-abduction",
     "name": "Hip Abduction (side-lying)",
     "aliases": [

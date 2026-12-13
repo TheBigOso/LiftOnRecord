@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28372307",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28372307/",
+          "title": "Asymmetry of neck motion and activation of the cervical paraspinal muscles during prone neck extension in subjects with unilateral posterior neck pain.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Prone neck extension directly measured for motion and activation.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "25935795",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25935795/",
+          "title": "Can neck exercises enhance the activation of the semispinalis cervicis relative to the splenius capitis at specific spinal levels?",
+          "journal": "Man Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Resistance and neutral neck holds tested in multiple positions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Qk6HsrmtBMc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Cervical Extension Off Edge of Bed",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=MOob8sZ4wsA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Cervical Extension",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/prone-cervical-extension/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/prone-cervical-extension/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5060/prone-cervical-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is cervical paraspinal EMG during prone neck extension (same exercise); link 2 is deep neck extensor EMG during neck-extension exercises (close variant); videos: first video is performed off the edge of a bed",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "lying-neck-extension",
+              "prone-cervical-extension"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both list the alias \"Prone neck extension\", and they share study 28372307."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "prone-cervical-extension",
     "name": "Prone Cervical Extension",
     "aliases": [

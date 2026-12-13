@@ -4,6 +4,105 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42950064",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42950064/",
+          "title": "Effects of grip width and angle on sEMG, joint kinematics and moments during pull-ups.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pull-ups compared across grip widths and angles. Low seated support unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28011412",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
+          "title": "Electromyographic analysis of muscle activation during pull-up variations.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pull-up grips compared separately without confirming mixed hands.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=n6rNEBtEFW0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Low Bar Pull-up",
+          "channel": "Cypher Health & Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2zO6OWzj4og",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Low Bar Chest to Bar Pull Ups",
+          "channel": "High Voltage Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4784/seated-pull-up-low-bar-position/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pull-up biomechanics and EMG by grip width and angle and pull-up EMG by grip type (hanging, not seated at a low bar); seated low-bar pull-up not isolated; videos: second video is titled seated low bar chest-to-bar pull ups",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "seated-pull-up-low-bar-position",
+              "seated-pull-up"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both aliases list \"Low-bar seated pull-up\" and \"Floor seated pull-up\", and they share study 42950064."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "seated-pull-up-low-bar-position",
     "name": "Seated Pull up (low bar position)",
     "aliases": [

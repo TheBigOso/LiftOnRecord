@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29489715",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29489715/",
+          "title": "Force-Velocity Relationship in Three Different Variations of Prone Row Exercises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Smith bent row directly tested, grip unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "26422610",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26422610/",
+          "title": "Activation of Spinal Stabilizers and Shoulder Complex Muscles During an Inverted Row Using a Portable Pull-up Device and Body Weight Resistance.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Inverted row lacks Smith resistance.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ACH6J1zNHUU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Machine Pronated Grip Bent-Over Row",
+          "channel": "Rippel Effect Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=N-_N-fkYJFY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do smith machine bent over rows with a pronated grip",
+          "channel": "Medina Health and Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/smith-bent-over-narrow-pronated-grip-row/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/smith-bent-over-narrow-pronated-grip-row/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5316/smith-bent-over-narrow-pronated-grip-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - force-velocity in three prone row variations and spinal/shoulder EMG in the inverted row; Smith narrow pronated-grip bent-over row not isolated; videos: videos are Smith machine pronated-grip bent-over rows (the narrow grip is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "smith-bent-over-narrow-pronated-grip-row",
     "name": "Smith Bent Over Narrow Pronated Grip Row",
     "aliases": [

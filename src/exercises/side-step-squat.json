@@ -4,6 +4,105 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36549050",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36549050/",
+          "title": "Biomechanical demands of exercises commonly performed by older adults in falls prevention programs.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Side-step and squat tested separately.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23160432",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23160432/",
+          "title": "Which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Electromyographic assessment using fine-wire electrodes.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Gluteal drills lack combined side squat.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Ap5Xjp9lRd8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Step Squat",
+          "channel": "Evan Ruiz",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Qi4N_dB6DXI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Step Squat",
+          "channel": "FIRE Fitness Camp",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10568/side-step-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "True duplicate (high), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - biomechanical demands of hip abduction, side-step, squat, forward lunge and side lunge in older adults and gluteal vs tensor fascia lata EMG including sidestepping and squatting; side step squat not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "True duplicate",
+            "ids": [
+              "bodyweight-side-squat-step",
+              "side-step-squat"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "Word-order difference only (a \"Bodyweight\" prefix). Each lists the other's alias (\"Side step squat\", \"Step-out squat\", \"Lateral step squat\"), and both have the same two videos (Ap5Xjp9lRd8, Qi4N_dB6DXI)."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "side-step-squat",
     "name": "Side Step Squat",
     "aliases": [

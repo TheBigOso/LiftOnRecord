@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30368333",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30368333/",
+          "title": "Quadriceps force production during straight leg raising at different hip positions with and without concomitant ankle dorsiflexion.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Seated straight leg raise tested, rotation varied.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "6611665",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6611665/",
+          "title": "An electromyographic analysis of quadriceps femoris muscle setting and straight leg raising.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine trial lacks seated support.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=EvleorZT7wU",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Leg Raise",
+          "channel": "CrossFit Evolve",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OBJF8FRWg9M",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Leg Raises",
+          "channel": "Pilates & Fitness TV",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/seated-leg-raise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0689/seated-leg-raise/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/seated-leg-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - quadriceps force during straight leg raising at different hip positions and EMG of quadriceps setting and straight leg raising (supine); seated leg raise not isolated; videos: second video is titled seated leg raises (Pilates)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-leg-raise",
     "name": "Seated Leg Raise",
     "aliases": [

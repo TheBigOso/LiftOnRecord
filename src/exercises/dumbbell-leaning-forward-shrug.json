@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24342452",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24342452/",
+          "title": "Modifying a shrug exercise can facilitate the upward rotator muscles of the scapula.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Modified and standard shrugs. Lean unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25553964",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25553964/",
+          "title": "Shrug exercises combined with shoulder abduction improve scapular upward rotator activity and scapular alignment in subjects with scapular downward rotation impairment.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Shrugs at three abduction angles. Lean unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=rCkJp6CW6Hk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Single-Arm Leaning Shrug",
+          "channel": "Nick Tumminello - Trainer of Trainers",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5z7ZtboxbBY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Bent Shrug",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10457/dumbbell-leaning-forward-shrug/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shrug-variation scapular EMG studies; incline / leaning dumbbell shrug not isolated; videos: second video is a bent dumbbell shrug (leaning not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-leaning-forward-shrug",
     "name": "Dumbbell Leaning Forward Shrug",
     "aliases": [

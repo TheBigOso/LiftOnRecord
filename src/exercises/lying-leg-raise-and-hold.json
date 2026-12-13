@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "9280023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9280023/",
+          "title": "An electromyographic comparison of abdominal muscle synergies during curl and double straight leg lowering exercises with control of the pelvic position.",
+          "journal": "Spine (Phila Pa 1976)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Straight-leg lowering differs from sustained elevation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine leg raises lack hold confirmation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=G9x2IVSxoHo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Leg Raise and Hold Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_sGA9TtQTvw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Leg Raise and Hold Hips Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lying-leg-raise-and-hold/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1245/lying-leg-raise-and-hold/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/lying-leg-raise-and-hold/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - curl vs double straight-leg-lowering EMG and sit-up vs leg-raise abdominal EMG; leg raise and hold not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lying-leg-raise-and-hold",
     "name": "Lying Leg Raise and Hold",
     "aliases": [

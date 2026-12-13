@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34055144",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34055144/",
+          "title": "Biomechanical Differences Between the Bulgarian Split-Squat and Back Squat.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bulgarian split squat mechanics compared with back squats.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40867012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40867012/",
+          "title": "Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bulgarian split squats varied trunk position and support. Goblet load unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ODwwmZaa_Tk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bulgarian Split Squat with Woodchop",
+          "channel": "PhysioRun",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wGrZEm6pLYs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bulgarian Split Squats with Med Ball Rotation Demo",
+          "channel": "The Fit House1nm",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10026/medicine-ball-woodchop-bulgarian-split-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Bulgarian split squat vs back squat biomechanics and Bulgarian split squat variation EMG; woodchop Bulgarian split squat not isolated; videos: first video is a Bulgarian split squat with a woodchop (medicine ball not stated); second uses a medicine-ball rotation",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "medicine-ball-woodchop-bulgarian-split-squat",
     "name": "Medicine Ball Woodchop Bulgarian Split Squat",
     "aliases": [

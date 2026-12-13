@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19733487",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19733487/",
+          "title": "Shoulder kinematics during the wall push-up plus exercise.",
+          "journal": "J Shoulder Elbow Surg",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Wall push-up plus assessed without alternating reverse lunge.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31945738",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31945738/",
+          "title": "Myoelectric Responses of Lower-Body Muscles Performing Squat and Lunge Exercise Variations Adopting Visual Feedback With a Laser Sensor.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Reverse lunge assessed without simultaneous wall press.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=aXgvmUuHo5w",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Push up Alternate Rear Lunge against Wall Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wIPJvBQs7RA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Wall Push Ups: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7679/push-up-alternate-rear-lunge-against-wall/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - wall push-up plus scapular kinematics and squat/lunge (incl. reverse lunge) EMG; push-up with alternating rear lunge against a wall not isolated; videos: second video is a standard wall push-up; the alternating rear lunge is not shown",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "push-up-alternate-rear-lunge-against-wall",
     "name": "Push-up Alternate Rear Lunge against Wall",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22406014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22406014/",
+          "title": "Muscle loading and activation of the shoulder joint during humeral external rotation by pulley and variable resistance.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "External rotation with cable and variable resistance. Angle unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "15296366",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
+          "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone horizontal abduction and external rotations. Pulley setup unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=QqX_p9yNqCQ",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Shoulder External Rotation (90/90)",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8w1oLRj31Ug",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Shoulder External Rotation Isometric (90/90)",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/9893/cable-low-shoulder-90-degrees-external-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - external-rotation EMG studies (pulley / dumbbell); cable 90-degree low-pulley version not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "cable-low-shoulder-90-degrees-external-rotation",
     "name": "Cable Low Shoulder 90 degrees External Rotation",
     "aliases": [

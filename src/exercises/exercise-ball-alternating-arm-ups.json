@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35636062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35636062/",
+          "title": "Scapulothoracic muscle activity during kinetic chain variations of a prone elevation exercise.",
+          "journal": "Braz J Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone arm elevation examined under six kinetic chain conditions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "17606671",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17606671/",
+          "title": "Rehabilitation of scapular muscle balance: which exercises to prescribe?",
+          "journal": "Am J Sports Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Trapezius balance assessed across rehabilitation exercises without confirming alternating ball lifts.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=vAGd5T66yzA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Quadruped Stability Ball Alternate Arm Raise",
+          "channel": "YST Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3Nx2qy6Mu18",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Exercise of the Month - Stability Ball Alternate arm and leg",
+          "channel": "talltrainer",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/exercise-ball-alternating-arm-ups/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1332/exercise-ball-alternating-arm-ups/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/exercise-ball-alternating-arm-ups/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - prone-elevation scapular EMG and scapular-muscle-balance exercise review; prone ball alternating arm lift not isolated; videos: videos show alternating arm / arm-and-leg raises on an exercise ball, not exactly prone arm-ups",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "exercise-ball-alternating-arm-ups",
     "name": "Exercise Ball Alternating Arm Ups",
     "aliases": [

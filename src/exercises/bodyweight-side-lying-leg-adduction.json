@@ -4,6 +4,114 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23945760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23945760/",
+          "title": "Adductor longus activation during common hip exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Side-lying adduction tested. Added resistance unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23511698",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23511698/",
+          "title": "EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries.",
+          "journal": "Br J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Adductor drills compared without confirmed side-lying setup.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=knGLKc1jbWs",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hip adduction side lying",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jbEYZ_NMViw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hip Adduction Side Lying",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/side-lying-hip-adduction/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/39/side-lying-hip-adduction/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/side-lying-hip-adduction--8x6"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "bodyweight-side-lying-leg-adduction",
+              "lying-hip-adduction",
+              "side-lying-hip-adduction"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Aliases overlap (\"Side-lying hip adduction\", \"Bottom leg raise\"). 2064 and 2470 share video lhwT35sshrI, and all three cite study 23945760."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "bodyweight-side-lying-leg-adduction",
     "name": "Bodyweight Side Lying Leg Adduction",
     "aliases": [

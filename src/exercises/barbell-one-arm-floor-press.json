@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28170449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28170449/",
+          "title": "A systematic review of surface electromyography analyses of the bench press movement task.",
+          "journal": "PLoS One",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Barbell bench press EMG review; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31397215",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/",
+          "title": "Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Free-weight bench angles and machine chest press; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=0S0pPgQXWNk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Dumbbell Floor Press",
+          "channel": "Functional Bodybuilding",
+          "titleCheck": "Check dumbbell"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vAFw7EPL4eM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Floor Press Exercise Tutorial | Old School Chest Workout",
+          "channel": "Buff Dudes Workouts",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-one-arm-floor-press/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/barbell-one-arm-floor-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0065/barbell-one-arm-floor-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bench-press EMG studies (floor press not isolated); videos show single-arm dumbbell floor press and floor press",
+        "independentReview": "Pending",
+        "focus": "Video setup, Shared video"
+      }
+    },
     "id": "barbell-one-arm-floor-press",
     "name": "Barbell One Arm Floor Press",
     "aliases": [

@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine leg raises differ from alternating weighted flutter kicks.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "18714231",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18714231/",
+          "title": "Influence of pelvis position on the activation of abdominal and hip flexor muscles.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Static double-leg lift lacks alternating flutter action.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=FNHIuJPyHfo",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Flutter Kick",
+          "channel": "Jacob Wright",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qgo0Vkt2-Rc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Flutter Kicks",
+          "channel": "RF Coaching",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal EMG in sit-ups and leg raises and abdominal/hip-flexor EMG in the Janda sit-up and double straight leg lift at three pelvic positions; Weighted Dumbbell Flutter Kick not isolated; videos: videos are titled Dumbbell Flutter Kick and Dumbbell Flutter Kicks",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "weighted-dumbbell-flutter-kick",
     "name": "Weighted Dumbbell Flutter Kick",
     "aliases": [

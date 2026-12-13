@@ -4,6 +4,139 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15228624",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15228624/",
+          "title": "Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: An experimental study.",
+          "journal": "Dyn Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Isometric wide and reverse grip pulldowns and rows studied. No straight-arm condition identified.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "42647355",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42647355/",
+          "title": "Electromyographic Analysis of Latissimus Dorsi Activation During Common Resistance Training Exercises: A Narrative Review.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Review covers pulldown bar paths, pullovers and rows. No straight-arm cable condition identified.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=CLlpzP02cgs",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Straight Arm Cable Pulldowns (Proper Form)",
+          "channel": "Bodybuilding.com",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=a2vmSFvvGJc",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Straight Arm Cable Pulldown",
+          "channel": "Dan Daly, CSCS",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wcVDItawocI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Straight Arm Pulldown - Back Exercise - Bodybuilding.com",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=r34PR1mxzmU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Straight-Arm Pulldown - Back Exercise - Bodybuilding.com",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-straight-arm-pulldown/"
+        },
+        {
+          "label": "WTG",
+          "url": "https://weighttraining.guide/exercises/cable-straight-arm-pull-down/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/0238/cable-straight-arm-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Both original titles omit the cable and come from the same publisher. The new pair names the cable and the straight-arm motion.",
+        "independentReview": "Pending",
+        "shortlistReason": "Both original titles omit the cable and come from the same publisher. The new pair names the cable and the straight-arm motion."
+      }
+    },
     "id": "cable-straight-arm-pulldown",
     "name": "Cable Straight Arm Pulldown",
     "aliases": [

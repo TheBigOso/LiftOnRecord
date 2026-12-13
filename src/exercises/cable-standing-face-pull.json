@@ -4,6 +4,139 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "17606671",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17606671/",
+          "title": "Rehabilitation of scapular muscle balance: which exercises to prescribe?",
+          "journal": "Am J Sports Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Scapular muscle study highlights prone and side-lying drills. No standing cable face pull identified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "15296366",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
+          "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Seven external rotation drills were listed. None included the cable face pull.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5ZC4LagfDQ4",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:03",
+          "playbackNotes": "High-pulley rope face pull. Arms reach at 0:03, rope comes toward the face at 0:04 and arms reach again at 0:06. The cable slopes down more steeply than the app’s eye-level setup.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Rope Face Pull",
+          "channel": "OPEX Fitness",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7ZvpXA_mFpQ",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:09",
+          "playbackNotes": "High-pulley rope face pull in split stance. Arms extended at 0:08, rope at face at 0:14, arms extended again at 0:16. App uses a hip-width stance and eye-level pulley.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Face Pull",
+          "channel": "Muscle & Strength",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ljgqer1ZpXg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "STOP F*cking Up Face Pulls (PROPER FORM!)",
+          "channel": "ATHLEAN-X™",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rep-qVOkqgk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Face Pull",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-standing-face-pull/"
+        },
+        {
+          "label": "NSCA rope face pull",
+          "url": "https://www.nsca.com/education/articles/kinetic-select/face-pull-machine/"
+        },
+        {
+          "label": "PubMed\n41964926",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41964926/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "The paper includes a standing face pull. The guide specifies a rope and a split stance. The original articles concern shoulder exercises more broadly.",
+        "independentReview": "Pending",
+        "shortlistReason": "The paper includes a standing face pull. The guide specifies a rope and a split stance. The original articles concern shoulder exercises more broadly."
+      }
+    },
     "id": "cable-standing-face-pull",
     "name": "Cable Standing Face Pull",
     "aliases": [

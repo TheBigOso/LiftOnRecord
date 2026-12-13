@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38261765",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38261765/",
+          "title": "Comparative Electromyographic Study of Scapular Stabilizing Muscles During Five Main Rehabilitation Exercises.",
+          "journal": "Am J Phys Med Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested prone horizontal abduction with external rotation.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36081701",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36081701/",
+          "title": "Serratus anterior dysfunction examination: wall push-up or shoulder flexion resistance test?",
+          "journal": "JSES Int",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested wall push-up testing for serratus dysfunction.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8aeh4MwunJg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Forearms to Wide Grip Wall Push up Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oduG4CjpSw0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Properly Do A Wall Push-Up - Strength Exercises - Wellen",
+          "channel": "Wellen",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - scapular-stabilizer EMG incl. wall push-up plus and wall push-up serratus study; forearm-to-hand wall push-up not isolated; videos: second video is a standard wall push-up",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "forearms-to-wide-grip-wall-push-up",
     "name": "Forearms to Wide Grip Wall Push-up",
     "aliases": [

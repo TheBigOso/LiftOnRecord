@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21109058",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21109058/",
+          "title": "Electromyographic effect of mat Pilates exercise on the back muscle activity of healthy adult females.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Mat Pilates swimming and single-leg kicks. No sandbag.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24567680",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24567680/",
+          "title": "An Analysis of Muscle Activities of Healthy Women during Pilates Exercises in a Prone Position.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone Pilates back and hip exercises including SW. No sandbag.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hsyz2IIhJBs",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sandbag Flutter Kick Demo",
+          "channel": "Steph Gaudreau - Fuel Your Strength",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xRV_Usgq_Mc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sandbag Flutter Kick",
+          "channel": "MTN STRNG",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10341/swimmer-kick-over-sandbag/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - back-muscle EMG in mat Pilates swimming, single leg kick and double leg kick and back and hip EMG in prone Pilates exercises (double leg kick, swimming, leg beat); Swimmer Kick over Sandbag not isolated; videos: no 'swimmer kick over sandbag' video found; videos are sandbag flutter kicks",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "swimmer-kick-over-sandbag",
     "name": "Swimmer Kick over Sandbag",
     "aliases": [

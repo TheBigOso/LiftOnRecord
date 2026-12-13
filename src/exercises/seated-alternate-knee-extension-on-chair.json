@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "11581557",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11581557/",
+          "title": "Electromyographic activity and applied load during seated quadriceps exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in resisted seated knee extensions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "434132",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/434132/",
+          "title": "EMG comparison of quadriceps femoris activity during knee extension and straight leg raises.",
+          "journal": "Am J Phys Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested straight leg raises versus knee extension.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=VuJZ6dqMf8M",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Knee Extension (LAQ) - Ask Doctor Jo",
+          "channel": "AskDoctorJo",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wvqSwgowlUc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Knee Extension",
+          "channel": "JW Physio Rehabilitation and Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8744/seated-alternate-knee-extension-on-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is quadriceps EMG across seated quadriceps exercises including seated knee extension (same exercise); link 2 is quadriceps EMG in knee extension vs straight leg raise (close variant); videos: videos are titled seated knee extension; the alternating and chair are not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-alternate-knee-extension-on-chair",
     "name": "Seated Alternate Knee Extension on Chair",
     "aliases": [

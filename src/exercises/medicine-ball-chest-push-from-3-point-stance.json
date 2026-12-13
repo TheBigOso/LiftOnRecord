@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21701289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21701289/",
+          "title": "Myoelectric activation and kinetics of different plyometric push-up exercises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Plyometric push-up variations; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29809073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29809073/",
+          "title": "Muscle Activity Patterns do not Differ Between Push-Up and Bench Press Exercises.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Push-ups versus bench press; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=GtpCF3n_3Qw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chest Push From 3 Point Stance, Tutorial, Exercise Video, Workout, SEXioFIT",
+          "channel": "SEXioFIT",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_3oJ9MtjHz4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Staggered Stance Chest Pass Medicine Ball",
+          "channel": "YST Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/medicine-ball-chest-push-from-3-point-stance/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1303/medicine-ball-chest-push-from-3-point-stance/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/medicine-ball-chest-push-from-3-point-stance/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - plyometric push-up EMG/kinetics and push-up vs bench-press muscle activity; 3-point-stance medicine-ball chest push not isolated; videos: second video is a staggered-stance chest pass, not the 3-point stance",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "medicine-ball-chest-push-from-3-point-stance",
     "name": "Medicine Ball Chest Push from 3 Point Stance",
     "aliases": [

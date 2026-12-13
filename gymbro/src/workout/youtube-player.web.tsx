@@ -13,7 +13,7 @@ export function YouTubePlayer({ video }: { video: ExerciseVideo }) {
   return (
     <View style={styles.frame} testID={`video-player-${video.id}`}>
       <iframe
-        src={embedUrl(video.id)}
+        src={embedUrl(video.id, video.startSeconds)}
         title={`${video.title}, ${video.channel}`}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowFullScreen

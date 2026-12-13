@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15902319",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15902319/",
+          "title": "On-the-Field Resistance-Tubing Exercises for Throwers: An Electromyographic Analysis.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Tubing drills including low rows and shoulder flexion. Stance unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28593096",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28593096/",
+          "title": "EMG OF SHOULDER MUSCLES DURING REACTIVE ISOMETRIC ELASTIC RESISTANCE EXERCISES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric band flexion and abduction. Static test.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=iecoSQcsjNM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Standing Single Arm Shoulder Flexion Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dZUPoGzmWIY",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Standing Single Arm Shoulder Flexion - Proper Form & Technique [4K]",
+          "channel": "Steev",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-standing-single-arm-shoulder-flexion/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/6439/resistance-band-standing-single-arm-shoulder-flexion/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/resistance-band-standing-single-arm-shoulder-flexion/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is rubber-tubing humeral flexion EMG (same exercise); link 2 is isometric shoulder flexion with elastic resistance at varying lengths (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-standing-single-arm-shoulder-flexion",
     "name": "Resistance Band Standing Single Arm Shoulder Flexion",
     "aliases": [

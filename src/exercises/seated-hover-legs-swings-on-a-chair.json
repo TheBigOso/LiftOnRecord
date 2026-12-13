@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "11581557",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11581557/",
+          "title": "Electromyographic activity and applied load during seated quadriceps exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Seated quadriceps resistance differs from hovering.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "34455371",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34455371/",
+          "title": "Differential activation of psoas major and rectus femoris during active straight leg raise to end range.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Straight-leg raise omits chair swings.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-L29niBxJWg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Leg Swings Chair Yoga Workout🧘🏼‍♀️🧘🏼‍♂️Chair Yoga Book Part 1 by Erin Madron, Women💜 Men",
+          "channel": "Erin Madron",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CoEWeNQac2o",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Knee Swing High Chair",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - quadriceps EMG across eight seated quadriceps exercises and psoas/rectus femoris EMG during an active straight leg raise; seated hover leg swings not isolated; videos: no 'hover leg swings' video found; first is seated leg swings (chair yoga), second a seated knee swing",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-hover-legs-swings-on-a-chair",
     "name": "Seated Hover Legs Swings on a Chair",
     "aliases": [

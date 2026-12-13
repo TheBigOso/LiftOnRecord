@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33352879",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33352879/",
+          "title": "Multi- and Single-Joint Resistance Exercises Promote Similar Plantar Flexor Activation in Resistance Trained Men.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Leg press and calf raise tested separately.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23016056",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23016056/",
+          "title": "Electromyographic analysis of the triceps surae muscle complex during achilles tendon rehabilitation program exercises.",
+          "journal": "Sports Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single-leg heel raise lacks sled.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7jp75E_jKUc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Sled Calf Press leg str)",
+          "channel": "Breakthrough Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dhRz1Ns60Zg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Calf Raises On The Leg Press",
+          "channel": "PureGym",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/sled-one-leg-calf-press-on-leg-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1392/sled-one-leg-calf-press-on-leg-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/sled-one-leg-calf-press-on-leg-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - soleus/gastrocnemius EMG in leg press vs calf raise and triceps surae EMG across Achilles rehabilitation exercises; one-leg calf press on a leg press sled not isolated; videos: videos are titled sled/leg-press calf press/raise; the one-leg is not stated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "sled-one-leg-calf-press-on-leg-press",
     "name": "Sled One Leg Calf Press on Leg Press",
     "aliases": [

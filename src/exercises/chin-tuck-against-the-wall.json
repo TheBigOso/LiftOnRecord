@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35172275",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35172275/",
+          "title": "Evidence-Based Corrective Exercise Intervention for Forward Head Posture in Adolescents and Young Adults Without Musculoskeletal Pathology: A Critically Appraised Topic.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Postural correction programs reviewed without isolating wall chin tucks.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "37052492",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37052492/",
+          "title": "Immediate neck hypoalgesic effects of craniocervical flexion exercises and cervical retraction exercises among individuals with non-acute neck pain and a directional preference for retraction or extension: preliminary pretest-posttest randomized experimental design.",
+          "journal": "J Man Manip Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Cervical retraction compared with craniocervical flexion. Wall support unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=m78F9cvQe98",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chin Tuck against the Wall Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=b5vyK7k59_E",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chin Tuck on Wall  Neck Strengthening",
+          "channel": "Move Well Chiropractic-Newton",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9536/chin-tuck-against-the-wall/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - chin-tuck (forward head posture) and cervical-retraction vs craniocervical-flexion exercise studies; wall chin tuck not isolated (the chin-tuck-against-resistance papers are swallowing studies)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "chin-tuck-against-the-wall",
     "name": "Chin Tuck against the Wall",
     "aliases": [

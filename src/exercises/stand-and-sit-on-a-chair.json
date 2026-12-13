@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25140093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25140093/",
+          "title": "Comparison of the Tibialis Anterior and Soleus Muscles Activities during the Sit-to-stand Movement with Hip Adduction and Hip Abduction in Elderly Females.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Sit-to-stand with hip adduction and abduction; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28056670",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28056670/",
+          "title": "Electromyographic comparison of conventional machine strength training versus bodyweight exercises in patients with chronic stroke.",
+          "journal": "Top Stroke Rehabil",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Bodyweight chair rise directly performed.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9FwV5CKn9-Y",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chair sit to stand (Box Squat)",
+          "channel": "Banff Sport Medicine Foundation",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sit to Stand",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8417/sit-to-stand-on-a-chair/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/chair-sit-to-stand/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is tibialis anterior and soleus EMG during natural sit-to-stand vs hip adduction/abduction sit-to-stand (same movement); link 2 is chair-rise EMG vs machine leg press in chronic stroke (close variant); videos: videos are titled sit to stand and chair sit to stand (box squat)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "stand-and-sit-on-a-chair",
     "name": "Stand and Sit on a Chair",
     "aliases": [

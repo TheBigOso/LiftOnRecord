@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28129277",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28129277/",
+          "title": "Differences in Muscle Activation and Kinematics Between Cable-Based and Selectorized Weight Training.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested cable versus machine curls, chest and overhead presses.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "19387393",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19387393/",
+          "title": "Positioning during resistance elbow flexor exercise affects electromyographic activity, heart rate, and perceived exertion.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested seated preacher and standing curls.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=2MUEL4nL6hA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PROPERLY Cable Bicep Curl For Bigger Biceps (EASY FIX)",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ppcIRaYJteI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Bicep Curls: The Secret to Massive Gains",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/9919/cable-biceps-curl-with-arm-blaster/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - cable curl and curl hand-position studies; this attachment/arm-blaster variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "cable-biceps-curl-with-arm-blaster",
     "name": "Cable Biceps Curl (with arm blaster)",
     "aliases": [

@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29503079",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29503079/",
+          "title": "The different role of each head of the triceps brachii muscle in elbow extension.",
+          "journal": "Acta Orthop Traumatol Turc",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Triceps activation by shoulder angle. Suspension press unconfirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36293792",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36293792/",
+          "title": "Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ?",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Bench, bar and ring dips. Dip mechanics differ.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=dmV9hGUySTw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Suspender Triceps Extension Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6xY9Vjy_Mmw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Suspended Triceps Press",
+          "channel": "Donald Strange",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/suspension-triceps-extension/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8367/suspender-triceps-press/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/suspension-triceps-extension-6dk"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - triceps head EMG in elbow extension at different shoulder elevations and kinematics and EMG in bench, bar and ring dips; Suspender Triceps Press not isolated; videos: first is a WORLDFITNESS Suspender Triceps Extension demo, second a suspended triceps press",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "suspender-triceps-press",
     "name": "Suspender Triceps Press",
     "aliases": [

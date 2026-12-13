@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23806488",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23806488/",
+          "title": "Immediate effects of active cranio-cervical flexion exercise versus passive mobilisation of the upper cervical spine on pain and performance on the cranio-cervical flexion test.",
+          "journal": "Man Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Active cranio-cervical flexion study does not establish resisted fist contact.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29332030",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29332030/",
+          "title": "What is a more effective method of cranio-cervical flexion exercises?",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Cervical flexion varied jaw position and gaze without fist resistance.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hn6Wwoe4FeM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "5 Sec Fist Against Chin Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KqR1EoEmq9c",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "You're Doing Chin Tucks WRONG | Physical Therapist Teaches The Correct Way",
+          "channel": "Rehab and Revive",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/5-sec-fist-against-chin/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - cranio-cervical / chin-tuck exercise studies (neck isometric not isolated); second video is a chin-tuck tutorial",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "5-sec-fist-against-chin",
     "name": "5 Sec Fist Against Chin",
     "aliases": [

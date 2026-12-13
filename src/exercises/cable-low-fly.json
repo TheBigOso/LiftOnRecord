@@ -4,6 +4,139 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35202059",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35202059/",
+          "title": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Cable crossover mechanics were measured. Low pulley placement and upward sweep were unconfirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "18076235",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18076235/",
+          "title": "A kinetic and electromyographic comparison of the standing cable press and bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Single-arm standing cable presses test pushing mechanics. The target is a bilateral fly.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eQ_NBB6OBH4",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO: Chest \"Low-To-High\" Cable Fly (BIGGER UPPER CHEST) || PERFECT FORM",
+          "channel": "ScottHermanFitness",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2Tu5s-pl1bo",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Low to high cable fly tutorial",
+          "channel": "Idris",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KwvJEXts2lg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to: Cable Fly for Lower Chest (High to Low)",
+          "channel": "Physique Development",
+          "titleCheck": "Wrong direction"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=JUDTGZh4rhg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "STOP F*cking Up Cable Flys (PROPER FORM!)",
+          "channel": "ATHLEAN-X™",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-low-fly/"
+        },
+        {
+          "label": "LiftManual",
+          "url": "https://liftmanual.com/cable-low-fly/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/0179/cable-low-fly/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Red",
+        "animationIssues": "Rendered manifest asset follows a low-to-high path. The thumb appears open at the top.",
+        "proposedCorrection": "Review handle contact from side and three-quarter views.",
+        "duplicates": "Shared original video",
+        "status": "Red",
+        "notes": "Independent contact-sheet review corroborated the movement type. Muscle highlights and continuous playback remain pending. Video 1 goes high to low. Both guides start with low pulleys and finish high. The linked cable press study tests a press.",
+        "independentReview": "Pending",
+        "shortlistReason": "Video 1 goes high to low. Both guides start with low pulleys and finish high. The linked cable press study tests a press."
+      }
+    },
     "id": "cable-low-fly",
     "name": "Cable Low Fly",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18174934",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18174934/",
+          "title": "Electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Repeated standing full-can raises directly tested. External load unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19812522",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19812522/",
+          "title": "Which is the optimal exercise to strengthen supraspinatus?",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric full-can contractions differ from loaded repetitions.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Stuc1jJ0BlM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Weighted Full Can Exercise Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vjrwC4HTAP4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Full can exercise",
+          "channel": "TrackActive",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/weighted-full-can-exercise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5818/weighted-full-can-exercise/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/weighted-full-can-exercise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is supraspinatus and deltoid EMG in the standing scapular-plane elevation (full can) and two other rehabilitation exercises (same exercise, dumbbell load not stated); link 2 is supraspinatus and deltoid EMG in isometric empty-can, full-can, prone elevation and external-rotation positions (close variant); videos: second video is titled Full can exercise (the weight is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "weighted-full-can-exercise",
     "name": "Weighted Full Can Exercise",
     "aliases": [

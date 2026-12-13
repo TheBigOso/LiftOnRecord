@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Olympic weightlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41679289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41679289/",
+          "title": "Kinematic Comparison of Successful Split Jerk and Unsuccessful Frontward Barbell Drop Among Japanese National-Level Male Weightlifters.",
+          "journal": "Int J Sports Physiol Perform",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Direct match in successful and failed competition split jerks.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "39072653",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39072653/",
+          "title": "Kinetics and Kinematics of the Push Press, Push Jerk, and Split Jerk.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Direct match in split jerk kinetics compared with push press and push jerk.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=hDBTFyRJZeQ",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Split Jerk Barbell Warm-up",
+          "channel": "Catalyst Athletics",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qHQwWEHBpSw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Movement Demo - Barbell Split Jerks",
+          "channel": "Rogue Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-split-jerk/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1538/barbell-split-jerk/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-split-jerk/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - split-jerk kinematics and jerk kinetics studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-split-jerk",
     "name": "Barbell Split Jerk",
     "aliases": [

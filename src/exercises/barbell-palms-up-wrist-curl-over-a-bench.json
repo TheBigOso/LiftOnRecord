@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37304875",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37304875/",
+          "title": "Exploring forearm muscle coordination and training applications of various grip positions during maximal isometric finger dead-hangs in rock climbers.",
+          "journal": "PeerJ",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Static climbing grip omits wrist flexion.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "15706076",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15706076/",
+          "title": "Comparison of electromyographic (EMG) activity of selected forearm muscles during low grade resistance therapeutic exercises in individuals diagnosed with lateral epicondylitis.",
+          "journal": "Work",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Ball and putty grip differ from supinated curls.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=dQtMZ3ZEGwU",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Palms-Up Barbell Wrist Curl Over A Bench - Forearms Exercise",
+          "channel": "Fitness Arabia",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q3p0HDQU_zk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Palms-Up Barbell Wrist Curl Over A Bench",
+          "channel": "Musqle",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/barbell-wrist-curl-over-bench.html"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1412/barbell-palms-up-wrist-curl-over-a-bench/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - forearm EMG studies; no wrist-curl-specific study found",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-palms-up-wrist-curl-over-a-bench",
     "name": "Barbell Palms Up Wrist Curl over a bench",
     "aliases": [

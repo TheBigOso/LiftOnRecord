@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24804227",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24804227/",
+          "title": "Angular velocity affects trunk muscle strength and EMG activation during isokinetic axial rotation.",
+          "journal": "Biomed Res Int",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Isokinetic trunk rotation differs from a seated lateral shift.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20605478",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20605478/",
+          "title": "EMG in rotation-flexion of the torso.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Platform flexion and rotation differ from seated lateral translation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=mcgwDcdtpiU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Somatic Full Practice #8: Seated Pelvic Shift",
+          "channel": "Johns Hopkins Medicine",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sJvKL6BU_I4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Torso Twist - Covid Physical Therapy - Exercise",
+          "channel": "Covid Physical Therapy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk EMG during isokinetic axial rotation and torso-muscle EMG in rotation-flexion postures; seated torso shift on a chair not isolated; videos: no 'torso shift' video found; first is a seated pelvic shift, second a seated torso twist",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-torso-shift-on-a-chair",
     "name": "Seated Torso Shift on a Chair",
     "aliases": [

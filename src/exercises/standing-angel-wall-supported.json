@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41465779",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41465779/",
+          "title": "Electromyographic Patterns of Scapular Muscles During Four Variations of Protraction-Retraction Exercises.",
+          "journal": "Life (Basel)",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Push-up plus differs from wall slide.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30660072",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30660072/",
+          "title": "Effects of scapular retraction/protraction position and scapular elevation on shoulder girdle muscle activity during glenohumeral abduction.",
+          "journal": "Hum Mov Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Scapular position varied without wall support.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=k1Q6fGF9T1g",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Angel — Standing - Exercise Demo",
+          "channel": "Dan Frankel",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fIYJVqQLNcA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "standing wall angel",
+          "channel": "Artistic Athletics Physical Therapy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8435/standing-angel-wall-supported/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - scapular-muscle EMG in four protraction-retraction exercises and shoulder-girdle EMG by scapular retraction/protraction position; standing wall angel not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-angel-wall-supported",
     "name": "Standing Angel Wall Supported",
     "aliases": [

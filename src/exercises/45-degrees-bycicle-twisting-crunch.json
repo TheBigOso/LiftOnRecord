@@ -4,6 +4,112 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34383772",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34383772/",
+          "title": "A self-oblique exercise that activates the coordinated activity of abdominal and hip muscles-A pilot study.",
+          "journal": "PLoS One",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Contralateral thigh pressure in supine and half-kneeling positions lacks bicycle motion.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "16649890",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/",
+          "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Abdominal EMG panel included crunches without a bicycle twisting condition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=aacqPwnpv3o",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "45 degree Bycicle Twisting Crunch",
+          "channel": "Gym visual",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tO_3W8uIwww",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "45 Degree Bicycle Twisting Crunch – Proper Form | abs Exercise",
+          "channel": "Strenivus",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/45-degree-bycicle-twisting-crunch/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/45-degree-bycicle-twisting-crunch/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/45-degree-bycicle-twisting-crunch-75m"
+        }
+      ],
+      "review": {
+        "proposedName": "45 Degrees Bicycle Twisting Crunch",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal / oblique studies",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "45-degrees-bycicle-twisting-crunch"
+            ],
+            "confidence": "high",
+            "proposedName": "45 Degrees Bicycle Twisting Crunch",
+            "reason": "Typo \"Bycicle\". The alias is \"45-degree bicycle crunch\". The id also has bycicle."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "45-degrees-bycicle-twisting-crunch",
     "name": "45 degrees Bycicle Twisting Crunch",
     "aliases": [

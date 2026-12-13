@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28469744",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28469744/",
+          "title": "Core Muscle Activation in Suspension Training Exercises.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Suspension rollout directly tested, pillow unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28157133",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28157133/",
+          "title": "Progression of Core Stability Exercises Based on the Extent of Muscle Activity.",
+          "journal": "Am J Phys Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Suspension rollout directly tested, pillow unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=UA7nJROFLlM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "TRX Ab Rollout by TeriFit",
+          "channel": "Teri Crenshaw",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=m2tzCO1nuQo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do TRX Abdominal Roll Outs",
+          "channel": "The Red Delta Project",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9945/suspender-abdominal-rollout-with-pillow/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core EMG in suspension roll-out, body saw, pike and knee-tuck and abdominal EMG in stable and suspended plank and roll-out plank variants; Suspender Abdominal Rollout with Pillow not isolated; videos: no 'Suspender abdominal rollout with pillow' video found; videos are TRX abdominal rollouts (the pillow is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "suspender-abdominal-rollout-with-pillow",
     "name": "Suspender Abdominal Rollout with Pillow",
     "aliases": [

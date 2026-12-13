@@ -4,6 +4,118 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30013836",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+          "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl.",
+          "journal": "PeerJ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell, straight and EZ bar curls. Equipment differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested bilateral curls in three forearm positions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DHKEu6Q84m0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Close Grip High Cable Curl",
+          "channel": "Kas Kuvvet",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gKR2-jMD7ck",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Close Grip Cable Curls off Incline Bench",
+          "channel": "ilovefitnessDOTCOM",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-lying-close-grip-curl/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/cable-lying-close-grip-curl-64h"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "True duplicate (high), Name problem (high), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - biceps-curl hand-position studies; this cable curl variation not isolated; videos: second video shows lying close-grip cable curls off an incline bench",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "True duplicate",
+            "ids": [
+              "cable-lying-close-grip-curl",
+              "cable-lying-close-rip-curl"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "Identical display names. 813 id is cable-lying-close-rip-curl and its alias reads \"Cable Lying Close ?rip Curl (catalogue title)\". Both cite studies 30013836 and 36976950 and share video DHKEu6Q84m0. The known pair."
+          },
+          {
+            "type": "Name problem",
+            "ids": [
+              "cable-lying-close-rip-curl"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "The id has \"rip\" instead of \"grip\", and an alias reads \"Cable Lying Close ?rip Curl (catalogue title)\". The display name is spelled correctly."
+          }
+        ],
+        "focus": "Study equipment, Shared video"
+      }
+    },
     "id": "cable-lying-close-rip-curl",
     "name": "Cable Lying Close Grip Curl",
     "aliases": [

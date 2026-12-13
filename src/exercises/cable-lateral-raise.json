@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40692697",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40692697/",
+          "title": "Dumbbell versus cable lateral raises for lateral deltoid hypertrophy: an experimental study.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Cable lateral raise trained directly with matched range of motion.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "32824894",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32824894/",
+          "title": "An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Humeral rotation and elbow flexion varied. No cable condition identified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=MXfSBXj0xOM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Cable Lateral Raise | Dorian Yates",
+          "channel": "Bodybuildergreats",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Z5FA9aq3L6A",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Cable Lateral Raises",
+          "channel": "PureGym",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-lateral-raise/"
+        },
+        {
+          "label": "StrengthLog",
+          "url": "https://www.strengthlog.com/cable-lateral-raise/"
+        },
+        {
+          "label": "PubMed\n40692697",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40692697/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Keep both videos. The comparison study tests the cable lateral raise directly, so the word dumbbell in the title is useful here.",
+        "independentReview": "Pending",
+        "shortlistReason": "Keep both videos. The comparison study tests the cable lateral raise directly, so the word dumbbell in the title is useful here."
+      }
+    },
     "id": "cable-lateral-raise",
     "name": "Cable Lateral Raise",
     "aliases": [

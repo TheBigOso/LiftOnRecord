@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22067242",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22067242/",
+          "title": "Evaluation of muscle activity during a standardized shoulder resistance training bout in novice individuals.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Front and lateral raises, shrugs and reverse flyes. No hand switch.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41465779",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41465779/",
+          "title": "Electromyographic Patterns of Scapular Muscles During Four Variations of Protraction-Retraction Exercises.",
+          "journal": "Life (Basel)",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Scapular protraction and retraction. No vertical switching.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=n83B0s7gX0U",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Standing Hands Torsion Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9o9T5Nr_F4g",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kneeling Fist to Palm Switch Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check kneeling"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9482/standing-switching-vertical-stacked-hand/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (low), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder-muscle EMG across front raise, reverse fly, shrug and lateral raise and scapular EMG in protraction-retraction exercises; standing switching vertical stacked hand not isolated; videos: no 'standing switching vertical stacked hand' video found; videos are WORLDFITNESS demos of a dumbbell standing hands torsion and a kneeling fist-to-palm switch (not the same exercise)",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "standing-switching-vertical-stacked-hand"
+            ],
+            "confidence": "low",
+            "proposedName": "Standing Stacked Hand Press Switch",
+            "reason": "Garbled word order. The alias is \"Stacked hand press switch\"."
+          }
+        ],
+        "focus": "Video setup, Shared video"
+      }
+    },
     "id": "standing-switching-vertical-stacked-hand",
     "name": "Standing Switching Vertical Stacked Hand",
     "aliases": [

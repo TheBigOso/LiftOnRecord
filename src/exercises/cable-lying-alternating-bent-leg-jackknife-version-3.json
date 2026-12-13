@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21912295",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21912295/",
+          "title": "Electromyographic activity of the rectus abdominis during a traditional crunch and the basic jackknife exercise with the Ab Lounge™.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Traditional crunch versus Ab Lounge jackknife. Equipment differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine leg raises and sit-ups. Only one phase studied.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=a7jy0jDAVTM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Jackknife sit ups - Cable - SL",
+          "channel": "Vincent Carey",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yIwT-zp-Yek",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SINGLE LEG JACKKNIFE WITH ANKLE WEIGHTS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - jackknife and leg-raise abdominal studies; cable alternating bent-leg version not isolated; videos: videos show a cable jackknife sit-up and a single-leg jackknife with ankle weights",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "cable-lying-alternating-bent-leg-jackknife-version-3"
+            ],
+            "confidence": "medium",
+            "proposedName": "Cable Lying Alternating Bent Leg Jackknife",
+            "reason": "Catalogue version tag in the display name. No version 1 (or version 2 for VERSION 3 rows) of this exercise exists elsewhere in the list."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "cable-lying-alternating-bent-leg-jackknife-version-3",
     "name": "Cable Lying Alternating Bent Leg Jackknife (VERSION 3)",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30746289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30746289/",
+          "title": "EXAMINATION OF GLUTEUS MAXIMUS ELECTROMYOGRAPHIC EXCITATION ASSOCIATED WITH DYNAMIC HIP EXTENSION DURING BODY WEIGHT EXERCISE: A SYSTEMATIC REVIEW.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review pooled bodyweight hip extension drills without isolating the standing setup.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19574661",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19574661/",
+          "title": "Gluteal muscle activation during common therapeutic exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Therapeutic exercise panel included hip clams and squats. Floor raise unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=i4rmRxPBmkY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Hip Extension - Ask Doctor Jo",
+          "channel": "AskDoctorJo",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LzuvLW_gJ8w",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Hip Abduction Extension",
+          "channel": "MU Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9073/standing-hip-extension-to-leg-lift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - a review of gluteus maximus EMG in bodyweight hip-extension exercises and gluteal EMG in common therapeutic exercises; standing hip extension to leg lift not isolated; videos: no 'hip extension to leg lift' video found; videos are standing hip extensions (second also abduction)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-hip-extension-to-leg-lift",
     "name": "Standing Hip Extension to Leg Lift",
     "aliases": [

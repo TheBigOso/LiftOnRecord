@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36918403",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36918403/",
+          "title": "Gluteal Muscle Forces during Hip-Focused Injury Prevention and Rehabilitation Exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Hip strengthening drills including split and single-leg squat; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32132843",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/",
+          "title": "Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic Review.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Gluteus maximus activation review; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XPDgYwKExBg",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat with Kick Back",
+          "channel": "Jill Miller",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=POTabNkQkqU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat Kickback",
+          "channel": "3S Fitness",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10545/squat-to-kickback/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal muscle forces in hip-focused exercises and a review of gluteus maximus activation in common strength exercises; squat to kickback not isolated; videos: videos are titled squat with kick back and squat kickback",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "squat-to-kickback",
     "name": "Squat to Kickback",
     "aliases": [

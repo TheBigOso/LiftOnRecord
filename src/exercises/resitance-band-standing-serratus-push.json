@@ -4,6 +4,108 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15902319",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15902319/",
+          "title": "On-the-Field Resistance-Tubing Exercises for Throwers: An Electromyographic Analysis.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in tubing scapular punches and throwing drills.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "10569366",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10569366/",
+          "title": "Serratus anterior muscle activity during selected rehabilitation exercises.",
+          "journal": "Am J Sports Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in serratus punches, dynamic hugs and scaption.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=NkTWEsXgDlY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Serratus Punches with Band",
+          "channel": "The Active Life",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=X6dt8IqmOvE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Serratus Push With Resistance Band",
+          "channel": "Meglio TV",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9201/resitance-band-standing-serratus-push/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resitance-band-standing-serratus-push/"
+        }
+      ],
+      "review": {
+        "proposedName": "Resistance Band Standing Serratus Push",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is rubber-tubing scapular punch EMG (same exercise); link 2 is serratus anterior punch EMG among scapulohumeral exercises (close variant); videos: videos are titled serratus punches/push with a band; the standing position is not stated in the second",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "resitance-band-standing-serratus-push"
+            ],
+            "confidence": "high",
+            "proposedName": "Resistance Band Standing Serratus Push",
+            "reason": "Typo \"Resitance\" (should be \"Resistance\")."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "resitance-band-standing-serratus-push",
     "name": "Resitance Band Standing Serratus Push",
     "aliases": [

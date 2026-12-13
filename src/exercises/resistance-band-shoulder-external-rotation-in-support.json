@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20133444",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20133444/",
+          "title": "Muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Elastic external rotation directly tested. Arm support unclear.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25611493",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25611493/",
+          "title": "Shoulder-muscle electromyography during shoulder external-rotation exercises with and without slight abduction.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Towel-supported rotation studied without confirmed elastic resistance.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ybNV36DoRfY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Shoulder External Rotation | Band | Strength and Conditioning Exercises",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4fM554Org3o",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shoulder External Rotation with Resistance Band",
+          "channel": "Onyx Physical Therapy and Wellness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resistance-band-shoulder-external-rotation-in-support/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder external-rotation EMG with elastic tubing vs dumbbells and standing/side-lying external-rotation EMG; band external rotation in support not isolated; videos: videos show band shoulder external rotation; the supported position is not stated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "resistance-band-shoulder-external-rotation-in-support",
     "name": "Resistance Band Shoulder External Rotation in Support",
     "aliases": [

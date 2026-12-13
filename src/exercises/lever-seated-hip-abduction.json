@@ -4,6 +4,128 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35500965",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35500965/",
+          "title": "Hip abduction machine is better than free weights to target the gluteus medius while minimizing tensor fascia latae activation.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Hip abductor machine directly tested. Lever and seat details unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "26387410",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26387410/",
+          "title": "Gluteus Medius Muscle Activities during Standing Hip Abduction Exercises in the Transverse Plane at Different Angles.",
+          "journal": "J Med Assoc Thai",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing hip abduction at different angles differs from seated machine use.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=tn-ABeb1QAM",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo ~0:28",
+          "playbackNotes": "Seated hip abduction with supported torso and feet, outside knee pads and side grips. Knees open by 0:29 and close around 0:31.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Hip Abduction Machine Tutorial",
+          "channel": "Morgan, M.S., CPT, WFS, FNS",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Nw09BzZPyVs",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo 1:32",
+          "playbackNotes": "Upright segment at 1:32–1:34 shows footrests, outside pads, hands beside the seat and opening/closing. Clearly introduces different postures from about 1:36.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO USE THE SEATED ABDUCTION MACHINE | Coach Kelly Cues",
+          "channel": "Kelly Matthews",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OjI5OpV6IWA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PROPERLY Use The Abductor Machine (STOP DOING THIS)",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-seated-hip-abduction/"
+        },
+        {
+          "label": "Hip abduction study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35500965/"
+        },
+        {
+          "label": "Machine vs band study",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3867074/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Keep the paper that tests a hip abduction machine. The second original article describes standing abduction.",
+        "independentReview": "Pending",
+        "shortlistReason": "Keep the paper that tests a hip abduction machine. The second original article describes standing abduction."
+      }
+    },
     "id": "lever-seated-hip-abduction",
     "name": "Lever Seated Hip Abduction",
     "aliases": [

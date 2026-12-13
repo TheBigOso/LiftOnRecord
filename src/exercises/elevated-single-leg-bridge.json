@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "39933727",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39933727/",
+          "title": "Evaluating the optimal height for hamstring activity in the maximum-speed single-leg bridge test.",
+          "journal": "Int J Sports Med",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Single-leg bridges tested with feet supported on platforms of 20, 40 and 60 cm.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40313161",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40313161/",
+          "title": "Comparison of gluteus maximus muscle activity according to three different foot heights from the ground during bridge exercise.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Foot elevation tested up to 10 cm. Single-leg bench support unconfirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8WKZ1roiU5I",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Elevated Single Leg Bridges",
+          "channel": "Mobility Doc",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XkY4yq1istQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Bridge For the Ultimate Hip Flexor Stretch",
+          "channel": "[P]rehab",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bridge studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "elevated-single-leg-bridge",
     "name": "Elevated Single Leg Bridge",
     "aliases": [

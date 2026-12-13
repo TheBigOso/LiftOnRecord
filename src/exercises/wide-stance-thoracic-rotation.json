@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38902213",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38902213/",
+          "title": "Comparative Analysis of Thoracic Rotation Exercises: Range of Motion Improvement in Standing and Quadruped Variants.",
+          "journal": "Acta Med Okayama",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing Flamenco rotation tested. Wide stance unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22488230",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22488230/",
+          "title": "Reliability of thoracic spine rotation range-of-motion measurements in healthy adults.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Thoracic rotation measured seated, half-kneeling or lumbar-locked instead of wide standing.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Idq7DcpcFeg",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wide Stance Thoracic Rotation (Arms Crossed Dowel)",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yh04jojfTZY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wide stance banded thoracic rotations",
+          "channel": "Performance and Wellness Chiropractic",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9074/wide-stance-thoracic-rotation/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/wide-stance-thoracic-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - thoracic rotation study and measurement paper",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "wide-stance-thoracic-rotation",
     "name": "Wide Stance Thoracic Rotation",
     "aliases": [

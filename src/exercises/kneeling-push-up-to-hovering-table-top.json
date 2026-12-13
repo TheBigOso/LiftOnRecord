@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20103401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20103401/",
+          "title": "Muscle activation during four Pilates core stability exercises in quadruped position.",
+          "journal": "Arch Phys Med Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Pilates quadruped knee stretches omit push-up transition.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24293787",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24293787/",
+          "title": "Is Abdominal Muscle Activity Different from Lumbar Muscle Activity during Four-Point Kneeling?",
+          "journal": "Iran J Med Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Kneeling stabilization lacks push-up into hovering position.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Me0Qj4qAClE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bear Push Up",
+          "channel": "The Charge Movement",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6DZNHmRB6AM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bear hold / Hovering Table Top",
+          "channel": "Melissa Perenc",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8763/kneeling-push-up-to-hovering-table-top/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - quadruped Pilates core EMG and four-point-kneeling abdominal / lumbar EMG; kneeling push-up to hovering table top not isolated; videos: videos show a bear push-up and a bear hold (hovering table top); the combined kneeling push-up to hover is not shown",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "kneeling-push-up-to-hovering-table-top",
     "name": "Kneeling Push-up to Hovering Table Top",
     "aliases": [

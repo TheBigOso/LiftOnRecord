@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42194886",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42194886/",
+          "title": "Effects of Mind-Muscle Connection on Muscle Activity During Machine-Based Shoulder Press in Untrained Individuals.",
+          "journal": "J Clin Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Machine press lacks reverse plate detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "30274549",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30274549/",
+          "title": "Effect of exercise order with barbell and machine modalities on upper body volume load and myoelectric activity.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Smith and barbell differ from reverse plate machine.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Both types named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=YnD6fIMwy2w",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO - PLATE LOADED REVERSE SHOULDER PRESS",
+          "channel": "BEN MIGHTY",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9mhKXyVXbo0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Shoulder Press: Better Than Nebula/Cybex???",
+          "channel": "Domination Nation",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4174/lever-reverse-shoulder-press-plate-loaded/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": "studies: close variant / category - machine shoulder-press EMG and military-press barbell vs Smith-machine EMG; reverse-grip plate-loaded press not isolated; videos: videos show plate-loaded shoulder press machines",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-reverse-shoulder-press-plate-loaded",
     "name": "Lever Reverse Shoulder Press (plate loaded)",
     "aliases": [

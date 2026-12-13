@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Olympic weightlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22614145",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22614145/",
+          "title": "Three-dimensional kinematic analysis of the snatch technique for lifting different barbell weights.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Direct match in 3D tracking of competition-style barbell snatches.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "25530037",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25530037/",
+          "title": "Patterns of barbell acceleration during the snatch in weightlifting competition.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Direct match in competition snatch acceleration from lift-off.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9xQp2sldyts",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Snatch: CrossFit Foundational Movement",
+          "channel": "CrossFit",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yHZ1eZ8fJjc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO SNATCH / A Visual Guide for athletes & coaches / Torokhtiy",
+          "channel": "TOROKHTIY",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-snatch/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/barbell-snatch/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1533/barbell-snatch/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - snatch kinematics studies; videos show squat snatch",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-snatch",
     "name": "Barbell Snatch",
     "aliases": [

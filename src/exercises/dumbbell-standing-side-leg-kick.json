@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26387410",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26387410/",
+          "title": "Gluteus Medius Muscle Activities during Standing Hip Abduction Exercises in the Transverse Plane at Different Angles.",
+          "journal": "J Med Assoc Thai",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing hip abduction lacks a specified dumbbell kick.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26161629",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26161629/",
+          "title": "Resisted Side Stepping: The Effect of Posture on Hip Abductor Muscle Activation.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Band side steps lack unilateral dumbbell kicks.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=d4XF8LD_ZVQ",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do：DUMBBELL STANDING HIP ABDUCTION",
+          "channel": "Leap Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zRq98KyCOhc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Dumbbell Side Kicks (L) Side",
+          "channel": "The GFG Exercise Library",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11200/dumbbell-standing-side-leg-kick/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - standing hip-abduction EMG (gluteus medius) and resisted side-stepping hip-abductor EMG; weighted standing side leg kick not isolated; videos: videos show standing dumbbell hip abduction / side kicks",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-standing-side-leg-kick",
     "name": "Dumbbell Standing Side Leg Kick",
     "aliases": [

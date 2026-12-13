@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36918403",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36918403/",
+          "title": "Gluteal Muscle Forces during Hip-Focused Injury Prevention and Rehabilitation Exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Eight hip exercises included thrusts and side steps without a chair kickback.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30746289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30746289/",
+          "title": "EXAMINATION OF GLUTEUS MAXIMUS ELECTROMYOGRAPHIC EXCITATION ASSOCIATED WITH DYNAMIC HIP EXTENSION DURING BODY WEIGHT EXERCISE: A SYSTEMATIC REVIEW.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review pooled bodyweight hip extension drills without isolating the standing setup.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eXaZGFA5yWk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Glute Kickback - Chair supported",
+          "channel": "Alexis Simmons",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9YZMkQwG5wo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Glute Kickbacks",
+          "channel": "MAB FIT",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/standing-glute-kickback.html"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal muscle forces in hip-focused exercises and a review of gluteus maximus EMG in bodyweight hip-extension exercises; chair-supported standing glute kickback not isolated; videos: second video is titled standing glute kickbacks (the chair is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-glute-kickback-chair-supported",
     "name": "Standing Glute Kickback Chair Supported",
     "aliases": [

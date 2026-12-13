@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28595237",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28595237/",
+          "title": "Comparison of Muscle Activation Between Back Squats and Belt Squats.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Machine belt squat directly tested against back squat. Lever design unconfirmed.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "42092870",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42092870/",
+          "title": "Partial bodyweight-supported squats elicit eccentric contraction of the thigh muscles.",
+          "journal": "BMC Musculoskelet Disord",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Assistance machine varied upward support rather than adding hip-belt resistance.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Zj3oT1AauYs",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Belt Squat Machine | Titan Fitness",
+          "channel": "Titan Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zCQwhvJfCjA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Westside's Louie Simmons talks the benefits of the Belt Squat",
+          "channel": "Rogue Fitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-belt-squat/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/2950/lever-belt-squat/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/lever-belt-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - belt squat vs back squat; bodyweight-supported squat; videos show belt squat machines",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-belt-squat",
     "name": "Lever Belt Squat",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36860706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36860706/",
+          "title": "Effects of chair-based resistance band exercise on physical functioning, sleep quality, and depression of older adults in long-term care facilities: Systematic review and meta-analysis.",
+          "journal": "Int J Nurs Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair-based resistance exercise review in long-term care; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42143500",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42143500/",
+          "title": "Chair-based versus standard home exercise programs in people with COPD: A randomized controlled trial.",
+          "journal": "Heart Lung",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair-based program for COPD; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uA5JjiVNMfU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chair Exercises, Episode 6 - VS Mode (Flippers & Hand Claps)",
+          "channel": "PE Bowman",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0sE3mdmLh5o",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chair Exercises Hand and Elbow to Knee",
+          "channel": "JW Physio Rehabilitation and Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11002/seated-elbow-clap-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - effects of chair-based resistance-band exercise in long-term-care older adults and a chair-based vs standard home exercise trial in COPD (effectiveness, not EMG); seated elbow clap not isolated; videos: no 'seated elbow clap' video found; first is a chair-exercise episode with hand claps, second a chair exercise with hand and elbow to knee",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-elbow-clap-on-a-chair",
     "name": "Seated Elbow Clap on a Chair",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26491615",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26491615/",
+          "title": "ELECTROMYOGRAPHIC ANALYSIS OF SHOULDER GIRDLE MUSCLES DURING COMMON INTERNAL ROTATION EXERCISES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Standing internal rotation at zero and 90 degrees. Band type unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "9548114",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9548114/",
+          "title": "Electromyographic activity and applied load during shoulder rehabilitation exercises using elastic resistance.",
+          "journal": "Am J Sports Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Elastic external and internal rotation, rowing and shrugs. Angle unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XeTmJlBegvs",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Standing Internal Rotation at 90 Degrees",
+          "channel": "MGHOrthopaedics",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6LPzeP0GFzg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing 90°/90° Band Internal Rotation Exercise",
+          "channel": "PLAE",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resistance-band-standing-shoulder-internal-rotation-at-90-degree/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - standing internal-rotation exercises at 0 and 90 degrees of abduction (resistance not stated) and elastic-resistance internal rotation EMG (arm position not stated); band internal rotation at 90 degrees not isolated; videos: first video is the band standing internal rotation at 90 degrees; second is a standing 90/90 band internal rotation",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-standing-shoulder-internal-rotation-at-90-degrees",
     "name": "Resistance Band Standing Shoulder Internal Rotation at 90 degrees",
     "aliases": [

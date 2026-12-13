@@ -4,6 +4,118 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41139328",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41139328/",
+          "title": "Comparison of the Effects of 3 Side-lying Exercises on Electromyographic Activities of Lumbopelvic Muscles in Young Females With Hip Abductor Weakness.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Clam directly assessed, variant unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42686152",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42686152/",
+          "title": "Variations in Gluteus Medius Activity During Clam Exercise: Differences Due to Hip Flexion Angle During Exercise and Maximum Passive Internal Rotation Range.",
+          "journal": "JOSPT Open",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Clam tested at three hip angles.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=gFyIjunfbbg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do the Clamshell Exercise",
+          "channel": "Hinge Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DAAjOdwZdks",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Lying Clam Shell",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/side-lying-clam/"
+        },
+        {
+          "label": "Lyfta\nPage",
+          "url": "https://www.lyfta.app/exercise/side-lying-clam-7zw"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Name problem (medium)",
+        "status": "Gray",
+        "notes": "videos: videos show standard side-lying clamshells; version 2 differences not shown",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "hip-clam-shell",
+              "hip-clam-version-2"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Aliases overlap (\"Bodyweight clamshell\", \"Side-lying clam\"), and they share study 42686152. The research note on 1669 says its videos show standard side-lying clamshells."
+          },
+          {
+            "type": "Name problem",
+            "ids": [
+              "hip-clam-version-2"
+            ],
+            "confidence": "medium",
+            "proposedName": "Hip Clam",
+            "reason": "Catalogue version tag \"(VERSION 2)\". No version 1 exists; row 188 is \"Hip Clam Shell\"."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "hip-clam-version-2",
     "name": "Hip Clam (VERSION 2)",
     "aliases": [

@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26558843",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26558843/",
+          "title": "Electromyographic Comparison of Elastic Resistance and Machine Exercises for High-Intensity Strength Training in Patients With Chronic Stroke.",
+          "journal": "Arch Phys Med Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Unilateral knee flexion and extension tested with bands and machines using dynamic repetitions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "11581557",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11581557/",
+          "title": "Electromyographic activity and applied load during seated quadriceps exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated extension tested with tubing through moving phases rather than an isolated hold.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hbq7CBdOB4k",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Single-Leg Isometric Knee Extension with Band",
+          "channel": "Dinâmico",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lwmgRyEjWvs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance band seated single leg knee extensions",
+          "channel": "Adam Wasylyshyn, MKin, CSCS",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - elastic knee extension EMG in stroke and seated quadriceps-exercise EMG with applied load; single-leg band knee extension hold not isolated; videos: first video is an isometric hold; second is titled seated single leg knee extensions",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-seated-single-leg-knee-extension-hold",
     "name": "Resistance Band Seated Single Leg Knee Extension Hold",
     "aliases": [

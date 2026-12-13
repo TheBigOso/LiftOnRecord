@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19376473",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19376473/",
+          "title": "EMG activation of abdominal muscles in the crunch exercise performed with different external loads.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested crunches at different relative loads.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22893857",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22893857/",
+          "title": "Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested elastic-resisted Swiss ball crunches.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7QUhvTQTqyw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Stability Ball Crunch Full range hands behind head Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QQ4f8XzNP9Q",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Stability Ball Weighted Crunch",
+          "channel": "Faith Barbare",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3332/weighted-stability-ball-crunch-full-range/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal EMG in the crunch with loads of 20-80% of 1RM and core EMG in Swiss-ball crunches with elastic resistance vs a training machine; Weighted Stability Ball Crunch (Full range) not isolated; videos: first video is an unweighted full-range stability ball crunch, second a weighted stability ball crunch",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "weighted-stability-ball-crunch-full-range",
     "name": "Weighted Stability Ball Crunch (Full range)",
     "aliases": [

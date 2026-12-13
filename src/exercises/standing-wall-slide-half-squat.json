@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19276845",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19276845/",
+          "title": "Patellofemoral joint force and stress during the wall squat and one-leg squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Wall squat loading with varying foot position. Depth unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35063016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35063016/",
+          "title": "Differences in the muscle activities of the quadriceps femoris and hamstrings while performing various squat exercises.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Wall, general and Spanish squats. Depth unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=WKVYRXcIqA4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Falls Prevention: Wall Slides (1/2 Squat)",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=f7Agqq0S1bI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO: Standing Wall Slide",
+          "channel": "Fight Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11316/standing-wall-slide-half-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - patellofemoral force in the wall squat vs one-leg squat and quadriceps/hamstring EMG in general, wall and Spanish squats; standing wall-slide half squat not isolated; videos: videos are a half-squat wall slide (falls prevention) and a standing wall slide",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "standing-wall-slide-half-squat",
     "name": "Standing Wall Slide Half Squat",
     "aliases": [

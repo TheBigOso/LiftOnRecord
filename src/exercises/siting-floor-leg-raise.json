@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine leg raises and sit-ups. Posture differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "9118976",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9118976/",
+          "title": "Abdominal and hip flexor muscle activation during various training exercises.",
+          "journal": "Eur J Appl Physiol Occup Physiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Static and dynamic abdominal drills including leg lifts. Seated setup unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=67gOBHf2ir4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sitting Floor Leg Lifts",
+          "channel": "Maryann Berry",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VWmUOGCKtpc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Straight Leg Lifts",
+          "channel": "UCLA Recreation",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9487/siting-floor-leg-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": "Sitting Floor Leg Raise",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal/hip-flexor EMG in supine sit-up and leg raise and EMG in 38 static/dynamic trunk and hip flexion exercises including leg lifts; sitting floor leg raise not isolated; videos: videos are titled sitting floor leg lifts / seated straight leg lifts",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "siting-floor-leg-raise"
+            ],
+            "confidence": "high",
+            "proposedName": "Sitting Floor Leg Raise",
+            "reason": "Typo \"Siting\" (should be \"Sitting\"). The alias is \"Sitting floor leg raise\"."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "siting-floor-leg-raise",
     "name": "Siting Floor Leg Raise",
     "aliases": [

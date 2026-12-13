@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34072905",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34072905/",
+          "title": "Acute Responses of Core Muscle Activity during Bridge Exercises on the Floor vs. the Suspension System.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Supine and prone bridges compared without confirming simultaneous knee tuck.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24556020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24556020/",
+          "title": "Core muscle activity during suspension exercises.",
+          "journal": "J Sci Med Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Suspension circuit included hip abduction in plank.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=hbn-tQaQqho",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "TRX Knee Tuck",
+          "channel": "Champion Physical Therapy and Performance",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Yg32FfTQ8nQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Knee Tuck Suspension Exercise",
+          "channel": "Onnit Academy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10344/suspender-hip-lift-knee-tuck/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core EMG in supine and prone bridges on the floor vs a suspension system and core EMG in suspension hip abduction in plank, hamstring curl, chest press and 45-degree row; Suspender Hip Lift Knee Tuck not isolated; videos: no 'Suspender hip lift knee tuck' video found; videos are suspension-trainer knee tucks (the hip lift is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "suspender-hip-lift-knee-tuck",
     "name": "Suspender Hip Lift Knee Tuck",
     "aliases": [

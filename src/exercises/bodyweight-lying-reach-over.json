@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38902213",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38902213/",
+          "title": "Comparative Analysis of Thoracic Rotation Exercises: Range of Motion Improvement in Standing and Quadruped Variants.",
+          "journal": "Acta Med Okayama",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Quadruped and Flamenco thoracic rotation; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32341799",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32341799/",
+          "title": "Clinical reasoning framework for thoracic spine exercise prescription in sport: a systematic review and narrative synthesis.",
+          "journal": "BMJ Open Sport Exerc Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Thoracic exercise review for athletes; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bV3sTkp3cPI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Alternating Lying Bow Draw with Arm Reach Bodyweight Exercise",
+          "channel": "Onnit Academy",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dlgNGVljnMY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Overhead Dumbbell Reach",
+          "channel": "Pat Barber",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11036/bodyweight-lying-reach-over/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - category only: thoracic-rotation exercise studies; lying reach-over not isolated; closest matches only: lying arm-reach drills (exact reach-over video not found)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bodyweight-lying-reach-over",
     "name": "Bodyweight Lying Reach Over",
     "aliases": [

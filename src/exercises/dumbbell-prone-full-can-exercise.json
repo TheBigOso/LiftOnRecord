@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18174934",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18174934/",
+          "title": "Electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Prone full can at 100 degrees. Direct exercise comparison.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19812522",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19812522/",
+          "title": "Which is the optimal exercise to strengthen supraspinatus?",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric full can and prone elevation. Static test.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eJJtsg1Iqxk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Full Can Exercise",
+          "channel": "CCEDseminars",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gDNYHeTgow0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Shoulder Flexion on Bench (Thumbs Up)",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-prone-full-can-exercise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5820/dumbbell-prone-full-can-exercise/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/dumbbell-prone-full-can-exercise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a fine-wire EMG study of the prone full can exercise (same exercise); link 2 is a supraspinatus EMG study of empty can, full can and prone elevation (close variant); videos: first video is a prone full can demonstration; second is a prone thumbs-up shoulder flexion (dumbbell not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-prone-full-can-exercise",
     "name": "Dumbbell Prone Full Can Exercise",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26383875",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26383875/",
+          "title": "Scapula kinematics of pull-up techniques: Avoiding impingement risk with training changes.",
+          "journal": "J Sci Med Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Scapular tracking during full pull-up ascent differs from isolated straight-arm scapular work.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "31860828",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31860828/",
+          "title": "Muscle Activity Ratios of Scapular Stabilizers During Closed Kinetic Chain Exercises in Healthy Shoulders: A Systematic Review.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Closed-chain scapular exercise review lacks specific hanging scapular pull-up data in abstract.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=d0DVd2V0n7A",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Fix Your Pull Ups with Scapula Pull Ups | Tim Keeley | Physio REHAB",
+          "channel": "Physio REHAB",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-ZIpSoTRsuE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Scapular Pull Ups (Beginner to Advanced Progressions)",
+          "channel": "Zack Henderson",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/scapular-pull-up/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/scap-pull-up/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/scapula-pull-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pull-up scapula studies and closed-chain scapular exercise study; videos show scapular pull-ups",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "scapula-pull-up",
     "name": "Scapula Pull-up",
     "aliases": [

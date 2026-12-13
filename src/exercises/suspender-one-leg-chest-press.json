@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24556020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24556020/",
+          "title": "Core muscle activity during suspension exercises.",
+          "journal": "J Sci Med Sport",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Suspension circuit included hip abduction in plank.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26185520",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26185520/",
+          "title": "Core Muscle Activity during TRX Suspension Exercises with and without Kinesiology Taping in Adults with Chronic Low Back Pain: Implications for Rehabilitation.",
+          "journal": "Evid Based Complement Alternat Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "TRX chest press studied. Single-leg support unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=gPqMiyOWiqY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Suspender One Leg Chest Press Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=NbFcR16qZng",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Suspension Training Single Leg Chest Press",
+          "channel": "FitK",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/suspender-one-leg-chest-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1126/suspension-one-leg-chest-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/suspender-one-leg-chest-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core EMG in suspension hip abduction in plank, hamstring curl, chest press and 45-degree row and core EMG in TRX hamstring curl, hip abduction in plank, chest press and 45-degree row in chronic low back pain; Suspender One Leg Chest Press not isolated; videos: second video is titled Suspension Training Single Leg Chest Press",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "suspender-one-leg-chest-press",
     "name": "Suspender One Leg Chest Press",
     "aliases": [

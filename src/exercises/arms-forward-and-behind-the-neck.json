@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "17193867",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17193867/",
+          "title": "A comparison of serratus anterior muscle activation during a wall slide exercise and other traditional exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Wall slides studied scapular activation during arm elevation rather than the behind-neck reach.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35693853",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35693853/",
+          "title": "Effectiveness of Scapular Stabilization Versus Non-Stabilization Stretching on Shoulder Range of Motion, a Randomized Clinical Trial.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Stretching with scapular stabilization studied without the dynamic reach sequence.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DVCYK-tAsPw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shoulder Mobility - Dowel Rod Routine",
+          "channel": "Vital Metabolic",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ELKH26jRZB0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reach Behind Your Back (Shoulder Mobility Exercises)",
+          "channel": "Rehab Science",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7640/arms-forward-and-behind-the-neck/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder mobility studies; videos show shoulder mobility with dowel / reach-behind-back",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "arms-forward-and-behind-the-neck",
     "name": "Arms Forward and Behind the Neck",
     "aliases": [

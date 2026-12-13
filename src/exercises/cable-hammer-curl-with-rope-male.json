@@ -4,6 +4,146 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Neutral-grip bilateral curls were tested. Cable and rope setup was unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "42874306",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42874306/",
+          "title": "Inter-day ranking of biceps brachii sEMG amplitude during four arm curl exercises.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Hammer curls were one of four exercises. A rope attachment was unconfirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=UyNRVKqqAfI",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Cable Rope Hammer Curls for Bigger Biceps (Proper Form Tutorial)",
+          "channel": "Fitness_With_Sabina",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FA1yES1fVR4",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Use the Cable Machine for Rope Hammer Curls (Step-by-Step)",
+          "channel": "Gymcheq",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VY4walmoM-I",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Perform Cable Hammer Curls | Biceps Exercise Tutorial",
+          "channel": "Buff Dudes Workouts",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RuLeEAXj7Yc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Rope Hammer Curl For Bigger Biceps - Phil Heath",
+          "channel": "Bodybuildergreats",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "FitnessProgramer",
+          "url": "https://fitnessprogramer.com/exercise/cable-rope-hammer-curl/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/0165/cable-rope-hammer-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (low)",
+        "status": "Yellow",
+        "notes": "Both new clips specify the rope and cable. Verify a neutral grip and compare the rope attachment with the app.",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "cable-hammer-curl-with-rope-male"
+            ],
+            "confidence": "low",
+            "proposedName": null,
+            "reason": "The id is cable-hammer-curl-with-rope-male, but the display name \"Cable Hammer Curl (with rope)\" has no tag."
+          }
+        ],
+        "shortlistReason": "Both new clips specify the rope and cable. Verify a neutral grip and compare the rope attachment with the app."
+      }
+    },
     "id": "cable-hammer-curl-with-rope-male",
     "name": "Cable Hammer Curl (with rope)",
     "aliases": [

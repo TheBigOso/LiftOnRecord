@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20093960",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20093960/",
+          "title": "A comparison of muscle activation between a Smith machine and free weight bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Smith machine bench press was tested directly at 70% and 90% of maximum against free weights.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "39740659",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39740659/",
+          "title": "Comparative Effects of the Free Weights and Smith Machine Squat and Bench Press: The Important Role of Specificity for Strength Adaptations.",
+          "journal": "Int J Sports Physiol Perform",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Smith machine bench presses were trained for eight weeks with bench-specific performance testing.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Both types named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=AfcBc_nSHIc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SMITH MACHINE FLAT BENCH PRESS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=O5viuEPDXKY",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Machine Bench Press",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/smith-bench-press/"
+        },
+        {
+          "label": "PubMed\n20093960",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20093960/"
+        },
+        {
+          "label": "PubMed\n39740659",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39740659/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Retain both clips and both studies. Both comparisons include the Smith machine bench press.",
+        "independentReview": "Pending",
+        "shortlistReason": "Retain both clips and both studies. Both comparisons include the Smith machine bench press."
+      }
+    },
     "id": "smith-bench-press",
     "name": "Smith Bench Press",
     "aliases": [

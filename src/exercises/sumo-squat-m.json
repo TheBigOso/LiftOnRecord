@@ -4,6 +4,122 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23945760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23945760/",
+          "title": "Adductor longus activation during common hip exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Sumo squats and side lunges as separate drills; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "33477561",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
+          "title": "The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sumo back squat at 80% maximum; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=4eDJa5MnAmY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sumo Squat",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9ZuXKqRbT9k",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat, Sumo",
+          "channel": "FitnessBlender",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/sumo-squat/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/sumo-squat/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/sumo-squat.html"
+        }
+      ],
+      "review": {
+        "proposedName": "Sumo Squat",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is adductor longus EMG in hip exercises including sumo squats and side lunges (same exercise, sumo squat load not stated); link 2 is gluteal/thigh EMG in squat variations including sumo-stance back squats (close variant); videos: videos are titled Sumo Squat and Squat, Sumo",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "sumo-air-squat",
+              "sumo-squat-m"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Aliases overlap (\"Bodyweight sumo squat\", \"Wide-stance air squat\"), and both cite studies 23945760 and 33477561. 2707 is named \"Sumo Squat m\"; the \"m\" may be a gender tag, but no second version exists."
+          },
+          {
+            "type": "Name problem",
+            "ids": [
+              "sumo-squat-m"
+            ],
+            "confidence": "high",
+            "proposedName": "Sumo Squat",
+            "reason": "The name ends in a stray \" m\". The id is sumo-squat-m and the aliases are \"Sumo squat\", \"Bodyweight sumo squat\"."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "sumo-squat-m",
     "name": "Sumo Squat m",
     "aliases": [

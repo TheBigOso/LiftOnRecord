@@ -4,6 +4,116 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35202059",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35202059/",
+          "title": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Cable crossover joint loads measured, pulley height unspecified.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "18076235",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18076235/",
+          "title": "A kinetic and electromyographic comparison of the standing cable press and bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Single-arm standing cable press tested, no crossover condition.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=NzYVC6HnNbk",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:04",
+          "playbackNotes": "High-to-low cable fly with a waist-level finish. Two high pulleys, D handles and split stance match. Hands meet near the upper thighs at 0:08, below the app’s lower-chest finish, then reopen.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Standing Cable Crossover | Exercise Demo",
+          "channel": "OriGym",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=taI4XduLpTk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:35",
+          "playbackNotes": "High-to-low cable fly with a waist-level finish. Staggered stance and high pulley setup match. Handles meet near waist/hip height at 0:43, below the app’s lower-chest finish, and return wide by 0:52.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Cable Crossovers",
+          "channel": "LIVESTRONG",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=JUDTGZh4rhg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "STOP F*cking Up Cable Flys (PROPER FORM!)",
+          "channel": "ATHLEAN-X™",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Full text crossover study",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8877248/"
+        },
+        {
+          "label": "ACE chest",
+          "url": "https://acewebcontent.azureedge.net/certifiednews/images/article/pdfs/ACE_BestChestExercises.pdf#page=2"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Yellow",
+        "notes": "Keep paper 1 for the cable crossover. Paper 2 tests a press. ACE includes a bent-forward crossover. Check the torso angle.",
+        "independentReview": "Pending",
+        "shortlistReason": "Keep paper 1 for the cable crossover. Paper 2 tests a press. ACE includes a bent-forward crossover. Check the torso angle."
+      }
+    },
     "id": "cable-standing-crossover",
     "name": "Cable Standing Crossover",
     "aliases": [

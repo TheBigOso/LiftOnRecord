@@ -4,6 +4,116 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36081701",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36081701/",
+          "title": "Serratus anterior dysfunction examination: wall push-up or shoulder flexion resistance test?",
+          "journal": "JSES Int",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Wall push-up as clinical test for scapular winging. Clinical test rather than training protocol.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "26749459",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26749459/",
+          "title": "Serratus anterior or pectoralis minor: Which muscle has the upper hand during protraction exercises?",
+          "journal": "Man Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall and floor push-up plus. Extra protraction.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-VmCZ7BuAbQ",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Pushup",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wIPJvBQs7RA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Wall Push Ups: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oduG4CjpSw0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Properly Do A Wall Push-Up - Strength Exercises - Wellen",
+          "channel": "Wellen",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/wall-push-up"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/wall-push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is the wall push-up test for serratus anterior dysfunction (same exercise); link 2 is serratus anterior/pectoralis minor EMG in wall and knee push-up plus (close variant); videos: videos are titled wall push-up (no WORLDFITNESS video for this exact title; the WORLDFITNESS upload is a wide wall push-up)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "push-up-wall",
     "name": "Push-up (wall)",
     "aliases": [

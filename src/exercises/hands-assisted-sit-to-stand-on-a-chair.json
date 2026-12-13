@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36924753",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36924753/",
+          "title": "Increased hip adductor activation during sit-to-stand improves muscle activation timing and rising-up mechanics in individuals with hemiparesis.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Chair rises with and without ball squeeze. Hand assistance unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25846323",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25846323/",
+          "title": "Kinematics and knee muscle activation during sit-to-stand movement in women with knee osteoarthritis.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Sit-to-stand biomechanics in knee osteoarthritis. Hand support unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=qveKmiXEkIQ",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Sit to Stand: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sit to Stand",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - sit-to-stand hip-adductor EMG and sit-to-stand knee-muscle EMG; hands-assisted chair version not isolated; videos: videos show a standard sit-to-stand; hand assistance and chair push-off not specified",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "hands-assisted-sit-to-stand-on-a-chair",
     "name": "Hands Assisted Sit To Stand on a Chair",
     "aliases": [

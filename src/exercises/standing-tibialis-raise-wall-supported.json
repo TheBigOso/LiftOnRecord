@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25140093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25140093/",
+          "title": "Comparison of the Tibialis Anterior and Soleus Muscles Activities during the Sit-to-stand Movement with Hip Adduction and Hip Abduction in Elderly Females.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Tibialis activation during chair rises. No dorsiflexion drill.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42129706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42129706/",
+          "title": "Electromyographic activation of extrinsic and intrinsic foot muscles during nine different foot exercises in women with hallux valgus: a cross-sectional comparative study.",
+          "journal": "BMC Musculoskelet Disord",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Short-foot and diagonal ankle exercises. No wall raise.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=VzIcGAgBiaM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Tibialis Wall Raises (Exercise Demo)",
+          "channel": "The Barefoot Sprinter",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nQKgHwi8W9E",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Tibialis Raise",
+          "channel": "PrimeMVMNT",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9803/standing-tibialis-raise-wall-supported/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - tibialis anterior EMG during sit-to-stand and foot-muscle EMG in nine foot-ankle exercises including calf raise; wall-supported standing tibialis raise not isolated; videos: videos are wall tibialis raises (standing on the floor is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-tibialis-raise-wall-supported",
     "name": "Standing Tibialis Raise Wall Supported",
     "aliases": [

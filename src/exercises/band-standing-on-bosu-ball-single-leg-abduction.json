@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24929612",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24929612/",
+          "title": "Effects of different unstable sole construction on kinematics and muscle activity of lower limb.",
+          "journal": "Hum Mov Sci",
+          "fitOutOf5": 1,
+          "status": "Replace source",
+          "rationale": "Unstable footwear walking differs from stationary BOSU hip abduction.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26387410",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26387410/",
+          "title": "Gluteus Medius Muscle Activities during Standing Hip Abduction Exercises in the Transverse Plane at Different Angles.",
+          "journal": "J Med Assoc Thai",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standing abduction studied without BOSU or band confirmation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=wlnr3hTbZv0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Leg Abduction Bosu",
+          "channel": "YST Exercises",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fnI7_UOVa3s",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "BOSU Side-Lying Hip Abduction",
+          "channel": "BOSU",
+          "titleCheck": "Check lying"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10651/band-standing-on-bosu-ball-single-leg-abduction/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip-abduction and unstable-surface studies (single-leg Bosu not isolated); band exercise: studies are on the free-weight / cable / machine equivalent; videos show Bosu leg abduction (band not shown)",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "band-standing-on-bosu-ball-single-leg-abduction",
     "name": "Band Standing on Bosu Ball Single Leg Abduction",
     "aliases": [

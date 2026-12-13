@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19733487",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19733487/",
+          "title": "Shoulder kinematics during the wall push-up plus exercise.",
+          "journal": "J Shoulder Elbow Surg",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall push-up plus tested without a rotational or pulse sequence.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36081701",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36081701/",
+          "title": "Serratus anterior dysfunction examination: wall push-up or shoulder flexion resistance test?",
+          "journal": "JSES Int",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Wall push-up examined as a scapular dysfunction test.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=U2RBfzAECwg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Twisting Wall Press",
+          "channel": "Chalk And Steel",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=miN74vJbE_w",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Push-Up with Rotation",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (low)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder kinematics during the wall push-up plus and the wall push-up test vs a shoulder-flexion resistance test for serratus anterior dysfunction; Wall Press and Twist (Male) not isolated; videos: no 'wall press and twist' video found; first is a twisting wall press, second a floor push-up with rotation",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "wall-press-and-twist-male"
+            ],
+            "confidence": "low",
+            "proposedName": "Wall Press and Twist",
+            "reason": "\"(Male)\" is a model/animation tag, not part of the exercise. No female counterpart exists."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "wall-press-and-twist-male",
     "name": "Wall Press and Twist (Male)",
     "aliases": [

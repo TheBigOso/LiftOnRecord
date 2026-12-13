@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18923563",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18923563/",
+          "title": "The effects of different sit- and curl-up positions on activation of abdominal and hip flexor musculature.",
+          "journal": "Appl Physiol Nutr Metab",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sit-ups lack chair lean.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30018932",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30018932/",
+          "title": "Effect of hip position and breathing pattern on abdominal muscle activation during curl-up variations.",
+          "journal": "J Exerc Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Curl-ups differ from chair lean.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=hlp5stLkc4k",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "SEATED LEAN BACK | Exercise Guide | Safe Exercise for Osteoporosis",
+          "channel": "Bonestrong Labs",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tdRgeCZ3iSc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Lean Back",
+          "channel": "InstaCare Physical Therapy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8423/seated-lean-back-on-a-chair/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/seated-lean-back-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal and hip-flexor EMG across sit-up/curl-up positions and abdominal EMG during curl-up variations by hip position and breathing; seated lean back not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-lean-back-on-a-chair",
     "name": "Seated Lean Back on a Chair",
     "aliases": [

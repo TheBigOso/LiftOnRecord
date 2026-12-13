@@ -4,6 +4,135 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42842490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42842490/",
+          "title": "Regional Hypertrophy of the Gluteal Muscles Is Task-Specific: Differential Responses to 10 Weeks of Hip Extension Versus Hip Abduction Training.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Unilateral cable hip extension studied over ten weeks. Kneeling position unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "19574661",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19574661/",
+          "title": "Gluteal muscle activation during common therapeutic exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Gluteal EMG across 12 exercises. No confirmation of a kneeling cable setup.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Ibwp50t3b1Y",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:03",
+          "playbackNotes": "Bent-knee quadruped cable kickback. Low cable with ankle cuff and hands on floor. Knee stays bent and heel rises above hip at 0:04. Knee returns under hip by 0:06. The app sends a straighter leg back around torso level.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Quadruped Cable Glute Kickback",
+          "channel": "OPEX Fitness",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-WQzTby1uXo",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo 0:00",
+          "playbackNotes": "Bench-supported cable kickback. Low cable and ankle cuff, with one hand and the opposite knee braced on the bench and the free hand on the upright. The working leg extends and folds forward during the demo.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Quadruped Cable Kickback",
+          "channel": "Michelle MacDonald",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HISXB1yB1Is",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kneeling Glute Kickback (Cable)",
+          "channel": "Energise Coaching",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=l4zReIOfPCQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Cable Kickback (Glute Kickback Form Tutorial)",
+          "channel": "Coach Jazz",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "DCFT",
+          "url": "https://dcft.hohl.dev/en/exercises/quadruped-cable-kickback/"
+        },
+        {
+          "label": "PubMed\n42842490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42842490/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Both videos specify a quadruped cable kickback. Check for the mat and ankle strap. The paper covers cable hip extension without establishing the kneeling setup.",
+        "independentReview": "Pending",
+        "shortlistReason": "Both videos specify a quadruped cable kickback. Check for the mat and ankle strap. The paper covers cable hip extension without establishing the kneeling setup."
+      }
+    },
     "id": "cable-kneeling-glute-kickback",
     "name": "Cable Kneeling Glute Kickback",
     "aliases": [

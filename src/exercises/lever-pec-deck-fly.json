@@ -4,6 +4,128 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35202059",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35202059/",
+          "title": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Cable crossovers offer a related fly motion with different resistance and arm support from a pec deck.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "33239937",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
+          "title": "A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell flyes use free weights in place of pec deck lever pads.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=H4mVGHaK2f4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PERFECT The Pec Deck | (CHEST FLY MISTAKES & TIPS)",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EnMRzs099Jc",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do Pec Deck Machine Fly",
+          "channel": "Idris",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dC7jhEk-29A",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to PROPERLY Reverse Pec Deck Fly (DO THIS)",
+          "channel": "Colossus Fitness",
+          "titleCheck": "Reverse fly, not chest fly"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-pec-deck-fly/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/1030/lever-pec-deck-fly/"
+        },
+        {
+          "label": "ACE chest",
+          "url": "https://acewebcontent.azureedge.net/certifiednews/images/article/pdfs/ACE_BestChestExercises.pdf#page=2"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Rendered manifest asset shows the seated chest fly with forearm pads.",
+        "proposedCorrection": "Check the muscle highlights in the app player.",
+        "duplicates": "No duplicate flag",
+        "status": "Red",
+        "notes": "Independent contact-sheet review corroborated the movement type. Muscle highlights and continuous playback remain pending. Video 2 teaches a reverse fly. The app calls for a chest fly with forearm pads. Check pad style in both videos. ACE tested the pec deck.",
+        "independentReview": "Pending",
+        "shortlistReason": "Video 2 teaches a reverse fly. The app calls for a chest fly with forearm pads. Check pad style in both videos. ACE tested the pec deck."
+      }
+    },
     "id": "lever-pec-deck-fly",
     "name": "Lever Pec Deck Fly",
     "aliases": [

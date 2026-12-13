@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36278743",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36278743/",
+          "title": "Immediate Effects of the Reverse Plank Exercise on Muscle Thickness and Postural Angle in Individuals with the Forward Shoulder Posture.",
+          "journal": "J Funct Morphol Kinesiol",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Five 30-second reverse plank sets.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "28171779",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28171779/",
+          "title": "Trunk muscle activity during different variations of the supine plank exercise.",
+          "journal": "Musculoskelet Sci Pract",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Bilateral and unilateral supine planks on stable and suspended supports.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=PgezBeNqke0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Reverse Plank: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gxz8EKgOLXs",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a reverse plank",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/reverse-plank/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/reverse-plank/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0867/reverse-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is reverse plank exercise effects on muscle thickness and posture (same exercise); link 2 is supine plank trunk EMG, stable vs suspended (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "reverse-plank",
     "name": "Reverse plank",
     "aliases": [

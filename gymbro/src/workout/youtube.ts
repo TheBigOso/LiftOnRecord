@@ -18,6 +18,7 @@ export type ExerciseVideo = {
   id: string;
   title: string;
   channel: string;
+  startSeconds?: number;
   rating: VideoRating;
   /** Where the id was written down. */
   source: string;
@@ -151,8 +152,11 @@ export function thumbnailUrl(id: string): string {
  * playing at once because the person has just tapped the card, plays inline on phones and suggests no
  * videos from other channels at the end.
  */
-export function embedUrl(id: string): string {
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+export function embedUrl(id: string, startSeconds?: number): string {
+  const start = startSeconds !== undefined && Number.isSafeInteger(startSeconds) && startSeconds > 0
+    ? `&start=${startSeconds}`
+    : '';
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${start}`;
 }
 
 /** The video's page on YouTube, for "Watch on YouTube". */

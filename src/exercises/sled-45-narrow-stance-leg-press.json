@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33238589",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33238589/",
+          "title": "Muscle Activation and Kinematic Analysis during the Inclined Leg Press Exercise in Young Females.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Inclined press varying foot rotation and stance; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "34085847",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34085847/",
+          "title": "Influence of Feet Position and Execution Velocity on Muscle Activation and Kinematic Parameters During the Inclined Leg Press Exercise.",
+          "journal": "Sports Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Leg press varying foot placement and tempo; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=kX0HTZEX1dw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sled 45 Narrow Stance Leg Press Thighs Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hSoxnsGoQJI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sled 45 Narrow Stance Leg Press",
+          "channel": "FIT CLUB",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/sled-45-degrees-narrow-stance-leg-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/sled-45-degrees-narrow-stance-leg-press/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/sled-45-degrees-narrow-stance-leg-press--8vr"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "True duplicate (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - inclined leg press muscle activation by feet rotation and stance width and by stance and velocity (100% hip width); narrow-stance 45° leg press not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "True duplicate",
+            "ids": [
+              "sled-45-degrees-narrow-stance-leg-press",
+              "sled-45-narrow-stance-leg-press"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "Names differ only by \"degrees\" vs \"°\". Aliases on both describe a narrow/close-stance 45-degree leg press. They share study 34085847."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "sled-45-narrow-stance-leg-press",
     "name": "Sled 45° Narrow Stance Leg Press",
     "aliases": [

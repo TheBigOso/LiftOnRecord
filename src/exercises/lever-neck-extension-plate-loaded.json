@@ -4,6 +4,103 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22728210",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22728210/",
+          "title": "Localised resistance selectively activates the semispinalis cervicis muscle in patients with neck pain.",
+          "journal": "Man Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric neck extensor tasks; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "9189733",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9189733/",
+          "title": "Specificity of resistance training responses in neck muscle size and strength.",
+          "journal": "Eur J Appl Physiol Occup Physiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Head extension added to general resistance training; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=LBeWlX8Te5g",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Neck Extension | TYTAX® S6",
+          "channel": "TYTAX",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=a3GosFyKEsA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "TYTAX® T1-X | Lever Neck Extension",
+          "channel": "TYTAX",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/lever-neck-extension-plate-loaded/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/2282/lever-neck-extension-plate-loaded/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - neck-extension exercise muscle-activity (EMG) study in neck-pain patients and head-extension resistance-training neck-hypertrophy study; no plate-loaded neck-extension machine study found, lever neck extension not isolated; videos: videos show the TYTAX lever neck extension machine (machine demos)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-neck-extension-plate-loaded",
     "name": "Lever Neck Extension (Plate Loaded)",
     "aliases": [

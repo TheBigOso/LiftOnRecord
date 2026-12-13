@@ -1,0 +1,479 @@
+[
+  {
+    "slug": "barbell-bench-press",
+    "sha256": "6984e65cc2d4bd2a78d988be264c9bd1e1dc8892d1d4bf99eabbb736c86c7fb4",
+    "manifest_matches": true,
+    "evidence": "barbell-bench-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "incline-dumbbell-press",
+    "sha256": "a7c728451dd852d0203cbd9f4609863fbfbbaa508853e9bbf99ddf5f52df10f6",
+    "manifest_matches": true,
+    "evidence": "incline-dumbbell-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-bench-press",
+    "sha256": "7035a3aec71554ac9493019388f964d133bfc7259489ba94dfbdb079b41dcc93",
+    "manifest_matches": true,
+    "evidence": "dumbbell-bench-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "push-up",
+    "sha256": "33a703a4ba9850e85ec5f18d4551d9798aebb9543338f0ff2725fe6bdd4bbc7f",
+    "manifest_matches": true,
+    "evidence": "push-up.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-fly",
+    "sha256": "a3a39e33cf077a84ecf15c676eb555101403a956257cc5c8ecaa8c8c0e8cb332",
+    "manifest_matches": true,
+    "evidence": "dumbbell-fly.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "cable-standing-crossover",
+    "sha256": "d706df52725a66d9cbf9acf87df65637750c4434077f4d9e6c339d59c48f41b9",
+    "manifest_matches": true,
+    "evidence": "cable-standing-crossover.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lever-chest-press",
+    "sha256": "57a5e5996f7ff8d7f32ba6c395982f462d90a253d430d2f05c91a5e66fa8f580",
+    "manifest_matches": true,
+    "evidence": "lever-chest-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "pull-up",
+    "sha256": "b94f94d3073be1d36d896aeb66268f8b8fdcf043e1d188c3251b70752e465347",
+    "manifest_matches": true,
+    "evidence": "pull-up.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "cable-bar-lateral-pulldown",
+    "sha256": "0068e9c42d7b0278fe44b36536f0be8d54b61c0d128b2e2cf7009a7a919e6cce",
+    "manifest_matches": true,
+    "evidence": "cable-bar-lateral-pulldown.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "cable-low-seated-row",
+    "sha256": "52559725ee7ef85864bf84feb909034a0916d691b82dc4df410a5e25ec8f2399",
+    "manifest_matches": true,
+    "evidence": "cable-low-seated-row.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-bent-over-wide-grip-row",
+    "sha256": "2341e5085ccc1a067d4eda205ed21ba0eab3bda87ea70eacdec39f62392272e1",
+    "manifest_matches": true,
+    "evidence": "barbell-bent-over-wide-grip-row.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "one-arm-dumbbell-row",
+    "sha256": "e81cc1fe4b5b9f3331421c63ad1d8e6f647f2a3410f3dd3169a3eb2eefec4879",
+    "manifest_matches": true,
+    "evidence": "one-arm-dumbbell-row.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "chin-up",
+    "sha256": "54f254edf1a1aa4b96088e12efcd9ae99df2ad7577e81006696d87ae2d9fae9e",
+    "manifest_matches": true,
+    "evidence": "chin-up.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lever-t-bar-row-plate-loaded",
+    "sha256": "468d017066b71d3547428608f4025da98d1e8d6302dbee0daa482edd6989fb81",
+    "manifest_matches": true,
+    "evidence": "lever-t-bar-row-plate-loaded.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "hyperextension",
+    "sha256": "a77d3b70b34626cab41ed54b2c5c6b5c26fddc432026c50997c8b060a12d8ec5",
+    "manifest_matches": true,
+    "evidence": "hyperextension.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-standing-shoulders-press",
+    "sha256": "f427424eea5d6a5f7e25f748293a7d6e825871a923e0e562080b3a9a51ebfb16",
+    "manifest_matches": true,
+    "evidence": "barbell-standing-shoulders-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "seated-dumbbell-shoulder-press",
+    "sha256": "81a79e79673beb4263e086a1fc4fca6f100c163c7540bf6b34d9aa81a40f2380",
+    "manifest_matches": true,
+    "evidence": "seated-dumbbell-shoulder-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-lateral-raise",
+    "sha256": "133e0faca5f7e89672ad8a919e9d7dc4fc42aba9b33fd5ce6c20ac03ba3541b8",
+    "manifest_matches": true,
+    "evidence": "dumbbell-lateral-raise.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "cable-standing-face-pull",
+    "sha256": "a1ccb422957e63538393ee5b97502bafeec6b4aa1c4ffa2e59275852719193e6",
+    "manifest_matches": true,
+    "evidence": "cable-standing-face-pull.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-rear-delt-fly",
+    "sha256": "a06224c4c8408f25372482fef1a8354bf52fd1778afcdd855b6661c99af44bb0",
+    "manifest_matches": true,
+    "evidence": "dumbbell-rear-delt-fly.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-front-raise",
+    "sha256": "e7537bc40f31dcea19d503e7e931df9bd2d66c813a1bb144e2e4e9c8f7b24161",
+    "manifest_matches": true,
+    "evidence": "dumbbell-front-raise.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-biceps-curl",
+    "sha256": "080b55e61346f801a81ff05ede5cd52979fb1b1ed71a10936755efba8f95fbce",
+    "manifest_matches": true,
+    "evidence": "dumbbell-biceps-curl.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-hammer-curl",
+    "sha256": "60598ae8c36d7d597e4fe52ac359eb91dc9bb10196de8f2cc0607e252dc60af4",
+    "manifest_matches": true,
+    "evidence": "dumbbell-hammer-curl.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "cable-pushdown",
+    "sha256": "eecc0d02a9e1c13e10fcc04c8b16c075eebb2c43a6e42ed263eb65315fb03a3e",
+    "manifest_matches": true,
+    "evidence": "cable-pushdown.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "ez-barbell-curl",
+    "sha256": "05affe4ba8969093751edec07bf8ab2649ef6a305303edd958e25c974f7d7f42",
+    "manifest_matches": true,
+    "evidence": "ez-barbell-curl.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-lying-triceps-extension-skull-crusher",
+    "sha256": "bd8c80fd9ed72b61fbabf64867695fa802de1280e9f51688d12736d15741821d",
+    "manifest_matches": true,
+    "evidence": "barbell-lying-triceps-extension-skull-crusher.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "seated-dumbbell-overhead-triceps-extension",
+    "sha256": "8c45ba6d77c1464e5ff3e05cc14f26e0f73adaf683794c9af7f65ae87d621841",
+    "manifest_matches": true,
+    "evidence": "seated-dumbbell-overhead-triceps-extension.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-preacher-curl",
+    "sha256": "6bfa9fa64995dea6f8301e1b81c4024bf7edb72cf4ccd391f72bfd76d57631c3",
+    "manifest_matches": true,
+    "evidence": "barbell-preacher-curl.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "bench-dip",
+    "sha256": "227e74d0b9b2b57a19b96c01f18a006353815381b332efec3429db6222dc838c",
+    "manifest_matches": true,
+    "evidence": "bench-dip.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-full-squat",
+    "sha256": "4e7ce71448310891e13d0ad9763ba5c8f98e8f09ad689bc407671e3b0d1fb7d3",
+    "manifest_matches": true,
+    "evidence": "barbell-full-squat.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "sled-45-degrees-leg-press",
+    "sha256": "ba4f34a3edc628e993fcea7b1e7ecb0ca949614e06818cc06c93859e8c3de924",
+    "manifest_matches": true,
+    "evidence": "sled-45-degrees-leg-press.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-romanian-deadlift",
+    "sha256": "79c17cc823beb0fa681c624703e1e4de7b3508477124797133467b3408744dda",
+    "manifest_matches": true,
+    "evidence": "dumbbell-romanian-deadlift.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-lunge",
+    "sha256": "0c7d600f76bf2efb67acdd6a468537328e3d9bb569c0cd58f035b356357b04e5",
+    "manifest_matches": true,
+    "evidence": "dumbbell-lunge.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lever-leg-extension",
+    "sha256": "e3f607ebab3383f554af8e4c7e93e4cb10a09dda8e8ca5455b4bc2e1c2d442fa",
+    "manifest_matches": true,
+    "evidence": "lever-leg-extension.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lever-seated-leg-curl",
+    "sha256": "b809a48515e7fecd4b93c87fb476488d5d5fce199d16d3612eed5926642bf1a9",
+    "manifest_matches": true,
+    "evidence": "lever-seated-leg-curl.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-goblet-squat",
+    "sha256": "4142de9acfc7b67afc05430c50552f06341795b2ff7a05fcd00c5eeb40b06ed5",
+    "manifest_matches": true,
+    "evidence": "dumbbell-goblet-squat.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "dumbbell-bulgarian-split-squat",
+    "sha256": "db4f162ccccc8110ccb40cce9672b148de1e73fd94cc1ed567c68145f57878cd",
+    "manifest_matches": true,
+    "evidence": "dumbbell-bulgarian-split-squat.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "standing-calf-raise",
+    "sha256": "c01621fbc2e27d1fe988d6c715ce5be0a0978d7f7f88f695b8c579288dba2a3f",
+    "manifest_matches": true,
+    "evidence": "standing-calf-raise.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-deadlift",
+    "sha256": "f12f6af479ad1636de65d75f5bbd7c4c38194a23c91a127227feacd147da8a6c",
+    "manifest_matches": true,
+    "evidence": "barbell-deadlift.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "barbell-hip-thrust-inside-rack",
+    "sha256": "a5cdaa4735f3ad5b3df3076575eb5299e421cbac78af46d549845dd4c8f1f08d",
+    "manifest_matches": true,
+    "evidence": "barbell-hip-thrust-inside-rack.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "glute-bridge",
+    "sha256": "812f20a395c182dae5ca8c3966a94ca5a188a5843e5992f294f05d3d51452af1",
+    "manifest_matches": true,
+    "evidence": "glute-bridge.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "step-up",
+    "sha256": "15abf3d3eb96099bd7d12c31b3223bff2727d496cb332a495efaab50147b59e6",
+    "manifest_matches": true,
+    "evidence": "step-up.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "cable-kneeling-glute-kickback",
+    "sha256": "ad560d13beeaca0e545793c00fc4db83714edba6fab346407b5bcb83fd3a3139",
+    "manifest_matches": true,
+    "evidence": "cable-kneeling-glute-kickback.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lever-seated-hip-abduction",
+    "sha256": "b47205b3c57611779dedd2e9ad14c3621f4c95b03c4c4b6192019bb1459a66fe",
+    "manifest_matches": true,
+    "evidence": "lever-seated-hip-abduction.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "front-plank",
+    "sha256": "a1df3deaedb7dcb05c8c826ecfdd319ab482ac2f408c189d44a9ece64057a4c6",
+    "manifest_matches": true,
+    "evidence": "front-plank.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "crunch",
+    "sha256": "6eadd49b09ca38d73d38b9ae4fef57fd14ed89c93094b51ef03aa51b46799993",
+    "manifest_matches": true,
+    "evidence": "crunch.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "hanging-knee-raise",
+    "sha256": "9196be059eebfa11bda846770e46b90555d67356305326f10cb93cf889cbac99",
+    "manifest_matches": true,
+    "evidence": "hanging-knee-raise.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "russian-twist",
+    "sha256": "51e7f18c61ad2615aa56fbd072a58b8b32836abc3ad9366b8854a03f4215f056",
+    "manifest_matches": true,
+    "evidence": "russian-twist.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "side-plank",
+    "sha256": "592c5536425d9a2dd283b120e091ae0b8ebd49d160e7781f0322d472fb2afa5e",
+    "manifest_matches": true,
+    "evidence": "side-plank.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lying-leg-raise",
+    "sha256": "8c366b5a6755a28415c9ac59f884b7474729757e513a1faa40b6a378d335d242",
+    "manifest_matches": true,
+    "evidence": "lying-leg-raise.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": false
+  },
+  {
+    "slug": "lever-pec-deck-fly",
+    "sha256": "fa64c6d4e1dfbe1a991a10bf3345371d389199cfe8887401d93e809583fca180",
+    "manifest_matches": true,
+    "evidence": "lever-pec-deck-fly.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": true
+  },
+  {
+    "slug": "cable-low-fly",
+    "sha256": "1c96adb08d55b41b8c689665a0ae8f134df4ecf5113b9b43fb1cccfe1698fc4d",
+    "manifest_matches": true,
+    "evidence": "cable-low-fly.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": true
+  },
+  {
+    "slug": "lever-stack-seated-low-row",
+    "sha256": "df5fa8ecebe0a01b30ef11fb0cfddb945a924e4037b922f0450bb5c6217410fc",
+    "manifest_matches": true,
+    "evidence": "lever-stack-seated-low-row.jpg",
+    "angles": 4,
+    "sample_times_per_angle": 6,
+    "full_loop_two_angle_capture": true
+  }
+]

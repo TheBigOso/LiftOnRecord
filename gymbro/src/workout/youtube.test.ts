@@ -98,3 +98,11 @@ test('thumbnail, embedded player and watch addresses use the video id', () => {
 test('the no-signal copy is the decided wording', () => {
   assert.equal(noConnectionMessage, 'No connection. The video will play when you are back online.');
 });
+
+test('the embed uses the review start time only when it is a positive integer', () => {
+  const id = 'tuwHzzPdaGc';
+  assert.equal(new URL(embedUrl(id, 20)).searchParams.get('start'), '20');
+  for (const invalid of [undefined, 0, -20, 0.5, NaN, Infinity]) {
+    assert.equal(new URL(embedUrl(id, invalid)).searchParams.has('start'), false);
+  }
+});

@@ -1,0 +1,903 @@
+{
+  "checked": 2871,
+  "note": "Joint channel data only. 5 degrees rotation or 0.03 glTF units translation between first and last key of a track. Verify on playback, including intentional resets.",
+  "candidates": [
+    {
+      "slug": "barbell-suitcase-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "barbell-zercher-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "bird-dog-push-up",
+      "duration": 10,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 7.4052
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 7.4052
+        }
+      ]
+    },
+    {
+      "slug": "chest-tap-push-up",
+      "duration": 8.600000381469727,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 6.3446
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 6.3446
+        }
+      ]
+    },
+    {
+      "slug": "close-grip-push-up-shoulder-tap",
+      "duration": 8.600000381469727,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 6.2555
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 6.2555
+        }
+      ]
+    },
+    {
+      "slug": "cossack-squat",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "rotation_degrees",
+          "delta": 9.0
+        },
+        {
+          "joint": "thigh_l",
+          "kind": "rotation_degrees",
+          "delta": 13.0747
+        },
+        {
+          "joint": "thigh_r",
+          "kind": "rotation_degrees",
+          "delta": 13.0747
+        },
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 14.33
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 14.33
+        },
+        {
+          "joint": "foot_l",
+          "kind": "rotation_degrees",
+          "delta": 6.7723
+        },
+        {
+          "joint": "foot_r",
+          "kind": "rotation_degrees",
+          "delta": 6.7723
+        }
+      ]
+    },
+    {
+      "slug": "cross-body-push-up",
+      "duration": 8.199999809265137,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 6.8762
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 6.8762
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-6-ways-raise",
+      "duration": 7.300000190734863,
+      "flags": [
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 5.9
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 5.9
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 5.31
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 5.31
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-biceps-carry",
+      "duration": 5.150000095367432,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0382
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-cossack-squats",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "rotation_degrees",
+          "delta": 9.0
+        },
+        {
+          "joint": "thigh_l",
+          "kind": "rotation_degrees",
+          "delta": 13.0747
+        },
+        {
+          "joint": "thigh_r",
+          "kind": "rotation_degrees",
+          "delta": 13.0747
+        },
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 14.33
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 14.33
+        },
+        {
+          "joint": "foot_l",
+          "kind": "rotation_degrees",
+          "delta": 6.7723
+        },
+        {
+          "joint": "foot_r",
+          "kind": "rotation_degrees",
+          "delta": 6.7723
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-farmers-carry",
+      "duration": 5.150000095367432,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.1896
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-front-rack-carry",
+      "duration": 5.150000095367432,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0382
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-goblet-walking-lunge",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.7303
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-high-low-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0382
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-overhead-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-rdl-death-march",
+      "duration": 9,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.2978
+        }
+      ]
+    },
+    {
+      "slug": "dumbbell-standing-front-to-lateral-raise",
+      "duration": 5.5,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 6.7041
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 6.7041
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 8.0
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 8.0
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 7.2
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 7.2
+        }
+      ]
+    },
+    {
+      "slug": "heel-walk",
+      "duration": 4.5,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.6489
+        }
+      ]
+    },
+    {
+      "slug": "high-plank-hip-tap",
+      "duration": 3.799999952316284,
+      "flags": [
+        {
+          "joint": "thigh_l",
+          "kind": "rotation_degrees",
+          "delta": 5.6673
+        },
+        {
+          "joint": "thigh_r",
+          "kind": "rotation_degrees",
+          "delta": 5.6673
+        },
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 8.9643
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 8.9643
+        }
+      ]
+    },
+    {
+      "slug": "high-plank-shoulder-tap",
+      "duration": 3.799999952316284,
+      "flags": [
+        {
+          "joint": "thigh_l",
+          "kind": "rotation_degrees",
+          "delta": 5.6673
+        },
+        {
+          "joint": "thigh_r",
+          "kind": "rotation_degrees",
+          "delta": 5.6673
+        },
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 8.9643
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 8.9643
+        }
+      ]
+    },
+    {
+      "slug": "incline-shoulder-tap",
+      "duration": 4.599999904632568,
+      "flags": [
+        {
+          "joint": "thigh_l",
+          "kind": "rotation_degrees",
+          "delta": 5.0169
+        },
+        {
+          "joint": "thigh_r",
+          "kind": "rotation_degrees",
+          "delta": 5.0169
+        },
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 8.2283
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 8.2283
+        }
+      ]
+    },
+    {
+      "slug": "kettlebell-bottoms-up-single-arm-overhead-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "kettlebell-front-rack-walking-lunge",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.7303
+        }
+      ]
+    },
+    {
+      "slug": "kettlebell-goblet-carry",
+      "duration": 5.150000095367432,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.1896
+        }
+      ]
+    },
+    {
+      "slug": "kettlebell-unilateral-clean-grip-farmers-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "lever-belt-bulgarian-split-squat",
+      "duration": 5,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 24.1461
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 24.1461
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 24.0532
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 24.0532
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 21.63
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 21.63
+        }
+      ]
+    },
+    {
+      "slug": "lever-belt-squat",
+      "duration": 6,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 53.2725
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 53.2725
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 53.2289
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 53.2289
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 40.3896
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 40.3896
+        }
+      ]
+    },
+    {
+      "slug": "lever-belt-sumo-squat",
+      "duration": 6,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 54.0686
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 54.0686
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 54.0978
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 54.0978
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 40.8648
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 40.8648
+        }
+      ]
+    },
+    {
+      "slug": "lever-pendulum-squat-plate-loaded",
+      "duration": 6,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 11.0596
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 11.0596
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 16.0299
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 16.0299
+        }
+      ]
+    },
+    {
+      "slug": "medicine-ball-overhead-carry",
+      "duration": 5.300000190734863,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 13.1223
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 13.1223
+        },
+        {
+          "joint": "lowerarm_l",
+          "kind": "rotation_degrees",
+          "delta": 20.4
+        },
+        {
+          "joint": "lowerarm_r",
+          "kind": "rotation_degrees",
+          "delta": 20.4
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 23.0461
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 23.0461
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 9.0046
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 9.0046
+        },
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "plank-shoulder-tap",
+      "duration": 3.799999952316284,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 6.2484
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 6.2484
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-backward-push",
+      "duration": 4.449999809265137,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.9084
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-drag",
+      "duration": 4.449999809265137,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.8652
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-pull-row",
+      "duration": 5.849999904632568,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.3244
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-push",
+      "duration": 5,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.9733
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-rear-batwing",
+      "duration": 4.449999809265137,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.8219
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-rear-drag",
+      "duration": 4.449999809265137,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.8652
+        }
+      ]
+    },
+    {
+      "slug": "power-sled-rear-lunge",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 30.3762
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 30.3762
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 36.8583
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 36.8583
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 28.3792
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 28.3792
+        },
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.7303
+        }
+      ]
+    },
+    {
+      "slug": "push-up-pull",
+      "duration": 8.600000381469727,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 5.9328
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 5.9328
+        }
+      ]
+    },
+    {
+      "slug": "raise-single-arm-push-up",
+      "duration": 9.399999618530273,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 6.3446
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 6.3446
+        }
+      ]
+    },
+    {
+      "slug": "shoulder-tap-push-up",
+      "duration": 8.800000190734863,
+      "flags": [
+        {
+          "joint": "calf_l",
+          "kind": "rotation_degrees",
+          "delta": 6.1179
+        },
+        {
+          "joint": "calf_r",
+          "kind": "rotation_degrees",
+          "delta": 6.1179
+        }
+      ]
+    },
+    {
+      "slug": "smith-incline-shoulder-raises",
+      "duration": 4.400000095367432,
+      "flags": [
+        {
+          "joint": "upperarm_l",
+          "kind": "rotation_degrees",
+          "delta": 76.1256
+        },
+        {
+          "joint": "upperarm_r",
+          "kind": "rotation_degrees",
+          "delta": 76.1256
+        },
+        {
+          "joint": "lowerarm_l",
+          "kind": "rotation_degrees",
+          "delta": 22.4
+        },
+        {
+          "joint": "lowerarm_r",
+          "kind": "rotation_degrees",
+          "delta": 22.4
+        },
+        {
+          "joint": "hand_l",
+          "kind": "rotation_degrees",
+          "delta": 76.2613
+        },
+        {
+          "joint": "hand_r",
+          "kind": "rotation_degrees",
+          "delta": 76.2613
+        },
+        {
+          "joint": "lowerarm_twist_r",
+          "kind": "rotation_degrees",
+          "delta": 66.478
+        },
+        {
+          "joint": "lowerarm_twist_l",
+          "kind": "rotation_degrees",
+          "delta": 66.478
+        }
+      ]
+    },
+    {
+      "slug": "torque-tank-push",
+      "duration": 4.349999904632568,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 0.8652
+        }
+      ]
+    },
+    {
+      "slug": "walking-lunge",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.7303
+        }
+      ]
+    },
+    {
+      "slug": "weighted-bag-walking-lunge",
+      "duration": 8,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.7303
+        }
+      ]
+    },
+    {
+      "slug": "weighted-sandbag-carry-bear-hug",
+      "duration": 5.349999904632568,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    },
+    {
+      "slug": "weighted-sandbag-carry-shoulders",
+      "duration": 5.349999904632568,
+      "flags": [
+        {
+          "joint": "pelvis",
+          "kind": "translation_glb_units",
+          "delta": 1.0815
+        }
+      ]
+    }
+  ]
+}

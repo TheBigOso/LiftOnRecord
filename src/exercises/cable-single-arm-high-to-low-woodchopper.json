@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27806016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27806016/",
+          "title": "A Novel Method for Assessing Muscle Power During the Standing Cable Wood Chop Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Standing cable chop tested. One-arm direction unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "43092731",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43092731/",
+          "title": "A Load-Cell-Based Approach to Assess Maximal Anti-Rotation Break Force During the Cable Woodchop: Test-Retest Reliability and Postural Differences.",
+          "journal": "Sensors (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric cable chop differs from dynamic diagonal pull.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Qx9V1zuzSVA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to: Cable High to Low Woodchop",
+          "channel": "MenoMojo",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gcGNypjIQDo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Woodchop (High to Low) | Best Exercise for Core | Rotational Movement Patterns",
+          "channel": "Rob Morgan",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/8473/cable-single-arm-high-to-low-woodchopper/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/cable-single-arm-high-to-low-woodchopper/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - cable wood-chop studies; single-arm high-to-low variation not isolated; videos: videos show two-handed cable high-to-low woodchops; no single-arm version found",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-single-arm-high-to-low-woodchopper",
     "name": "Cable Single Arm High to Low Woodchopper",
     "aliases": [

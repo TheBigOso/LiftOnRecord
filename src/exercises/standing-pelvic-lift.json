@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34542061",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34542061/",
+          "title": "Immediate changes in chest mobility and trunk muscle activity during pelvic tilt following different trunk muscle exercises.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Trunk side flexion and draw-in examined for effects on pelvic tilt.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25428706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25428706/",
+          "title": "Effect of abdominal drawing-in maneuver during hip extension on the muscle onset time of gluteus maximus, hamstring, and lumbar erector spinae in subjects with hyperlordotic lumbar angle.",
+          "journal": "J Physiol Anthropol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Prone hip extension with pelvic stabilization differs from standing hip hike.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eT2qo-Ut4vI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Pelvic Tilts",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1VQ5ITSDpaI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Standing Pelvic Tilt | Back Workout",
+          "channel": "Howcast",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9890/standing-pelvic-lift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk muscle activity during pelvic tilt after trunk exercises and abdominal drawing-in during hip extension; standing pelvic lift not isolated; videos: no 'standing pelvic lift' video found; videos are standing pelvic tilts",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-pelvic-lift",
     "name": "Standing Pelvic Lift",
     "aliases": [

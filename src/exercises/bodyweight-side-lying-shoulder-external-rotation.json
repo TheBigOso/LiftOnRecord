@@ -4,6 +4,105 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15296366",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
+          "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Side-lying external rotation tested. Load unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27956821",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27956821/",
+          "title": "Shoulder muscle activity during the modified dynamic relocation test and side-lying shoulder external rotation: a cross-sectional study on asymptomatic individuals.",
+          "journal": "J Man Manip Ther",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Unloaded side-lying external rotation directly studied.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=1T29mpVm-g4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO: Bodyweight Sidelying Shoulder External Rotation | Made to Move",
+          "channel": "Made to Move",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7Buyh7FA6Nw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Lying Shoulder External Rotation at 90 Degree’s Flexion.",
+          "channel": "Tier 1 Training & Rehabilitation - Northampton Personal Training and Sports Injury Clinic",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10934/bodyweight-side-lying-shoulder-external-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "bodyweight-side-lying-shoulder-external-rotation",
+              "side-lying-external-rotation"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both aliases say side-lying shoulder external rotation (no weight), and they share study 15296366."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "bodyweight-side-lying-shoulder-external-rotation",
     "name": "Bodyweight Side Lying Shoulder External Rotation",
     "aliases": [

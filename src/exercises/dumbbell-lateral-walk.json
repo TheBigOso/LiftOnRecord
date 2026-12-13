@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22845002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22845002/",
+          "title": "Electromyographic analysis of trunk and hip muscles during resisted lateral band walking.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Lateral steps used a resistance band instead of a dumbbell.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26161629",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26161629/",
+          "title": "Resisted Side Stepping: The Effect of Posture on Hip Abductor Muscle Activation.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Ankle-band side stepping assessed in two stances. Resistance differs from dumbbell.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=0BZEz7OZwOM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Glute Medius Strengthening Tips | Loop Band Lateral Walks",
+          "channel": "Jeffrey S. O'Guin D.C.",
+          "titleCheck": "Band instead of dumbbell"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5wUk8wQNUT8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lateral Band Walks for Glute Medius Activation | GPS Human Performance",
+          "channel": "GPS Human Performance",
+          "titleCheck": "Band instead of dumbbell"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Red",
+        "notes": "Both clips name bands. The app calls for a dumbbell lateral walk. No matching demonstration confirmed.",
+        "independentReview": "Pending",
+        "shortlistReason": "Both clips name bands. The app calls for a dumbbell lateral walk. No matching demonstration confirmed."
+      }
+    },
     "id": "dumbbell-lateral-walk",
     "name": "Dumbbell Lateral Walk",
     "aliases": [

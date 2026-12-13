@@ -14,8 +14,8 @@ import { colors, radius, spacing, type } from '@/constants/theme';
 
 import { embedUrl, type ExerciseVideo } from './youtube';
 
-function play(id: string) {
-  WebBrowser.openBrowserAsync(embedUrl(id), {
+function play(id: string, startSeconds?: number) {
+  WebBrowser.openBrowserAsync(embedUrl(id, startSeconds), {
     controlsColor: colors.accent,
     toolbarColor: colors.background,
     presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
@@ -23,12 +23,13 @@ function play(id: string) {
 }
 
 export function YouTubePlayer({ video }: { video: ExerciseVideo }) {
-  useEffect(() => play(video.id), [video.id]);
+  const { id, startSeconds } = video;
+  useEffect(() => play(id, startSeconds), [id, startSeconds]);
   return (
     <View style={styles.frame} testID={`video-player-${video.id}`}>
       <Text style={[type.bodyBold, styles.center]}>Playing in the video viewer</Text>
       <Text style={[type.small, styles.center]}>Close it to come back to this exercise.</Text>
-      <Button label="Play again" variant="secondary" testID="video-play-again" onPress={() => play(video.id)} />
+      <Button label="Play again" variant="secondary" testID="video-play-again" onPress={() => play(id, startSeconds)} />
     </View>
   );
 }

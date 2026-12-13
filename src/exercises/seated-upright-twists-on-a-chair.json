@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24804227",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24804227/",
+          "title": "Angular velocity affects trunk muscle strength and EMG activation during isokinetic axial rotation.",
+          "journal": "Biomed Res Int",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isokinetic rotation lacks confirmed upright chair support.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "11855379",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11855379/",
+          "title": "EMG activity of trunk muscles and torque output during isometric axial rotation exertion: a comparison between back pain patients and matched controls.",
+          "journal": "J Orthop Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Static standing twists differ from seated dynamic turns.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DtC5qFG3ZJs",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Exercises - seated twist",
+          "channel": "Coventry & Warwickshire Integrated Care System",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=u4Why4067TU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Spine Twist sitting on chair",
+          "channel": "CORE KENSINGTON",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8303/seated-upright-twists-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk EMG during isokinetic axial rotation and abdominal/back EMG during isometric axial rotation (standing); seated upright twists on a chair not isolated; videos: videos are a seated twist and a sitting spine twist on a chair",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-upright-twists-on-a-chair",
     "name": "Seated Upright Twists on a Chair",
     "aliases": [
