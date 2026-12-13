@@ -13,8 +13,10 @@ import { Button, TextLink } from '@/components/button';
 import { colors, radius, spacing, type } from '@/constants/theme';
 import { useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
+import { finishedUnit } from '@/state/remember';
 import { useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
+import { localDay, phoneLastSession, type LastSessionNumbers } from '@/sync/remember';
 
 import { entryWeight, whenDone, type HistoryEntry } from './history';
 
@@ -40,6 +42,23 @@ export function lastSessionNumbers(history: HistoryEntry[], units: Units) {
   return { daysAgo: days[0], ...last, change: before ? Math.round((last.moved - before.moved) * 10) / 10 : null };
 }
 
+const serverBuild = process.env.EXPO_PUBLIC_USE_SERVER === '1';
+
+/**
+ * The Last session numbers to show. With the server switch off they come from the workouts finished on this phone
+ * (checked sets only, compared with the previous real session), the same numbers as the calendar and Stats; the
+ * examples are used only until the first workout is finished. A server build reads its history, as before.
+ */
+export function useLastSessionNumbers(): LastSessionNumbers | null {
+  const session = useSession();
+  const today = useTodayWorkout();
+  if (!serverBuild) {
+    const phone = phoneLastSession(today.finished, finishedUnit, today.units, localDay());
+    if (phone) return phone;
+  }
+  return lastSessionNumbers(session.history, today.units);
+}
+
 /** "2,240 kg" or "4,960 lb". */
 export function movedText(moved: number, units: Units): string {
   return `${moved.toLocaleString('en-US', { maximumFractionDigits: 1 })} ${units}`;
@@ -50,7 +69,7 @@ export function LastSession() {
   const goTo = useGoTo();
   const openGoPro = useOpenGoPro();
   const { units } = useTodayWorkout();
-  const numbers = lastSessionNumbers(session.history, units);
+  const numbers = useLastSessionNumbers();
   if (!numbers) return null;
 
   if (session.plan !== 'pro') {
@@ -74,7 +93,7 @@ export function LastSession() {
       </View>
       <Text style={type.small}>{whenDone(numbers.daysAgo)}</Text>
       <Text style={type.bodyBold} testID="last-session-numbers">
-        {numbers.sets} sets, {movedText(numbers.moved, units)} moved
+        {numbers.sets === 1 ? '1 set' : `${numbers.sets} sets`}, {movedText(numbers.moved, units)} moved
       </Text>
       {numbers.change !== null ? (
         <Text style={type.small} testID="last-session-change">

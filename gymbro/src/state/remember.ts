@@ -400,6 +400,11 @@ export async function eraseEverything(): Promise<boolean> {
   }
 }
 
+/** The unit a finished workout's weights were typed in (Home's Last session card converts with it). */
+export function finishedUnit(workout: FinishedWorkout): Units {
+  return unitOf(workout);
+}
+
 /** The Erase everything on this phone button shows only with the server switch off. */
 export const canEraseOnPhone = process.env.EXPO_PUBLIC_USE_SERVER !== '1';
 

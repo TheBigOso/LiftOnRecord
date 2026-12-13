@@ -9,7 +9,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { TextLink } from '@/components/button';
 import { colors, radius, spacing, type } from '@/constants/theme';
 import { whenDone } from '@/home/history';
-import { lastSessionNumbers } from '@/home/last-session';
+import { useLastSessionNumbers } from '@/home/last-session';
 import { useGoTo } from '@/shell/navigate';
 import { menuLines } from '@/shell/routes';
 import { useSession } from '@/state/session';
@@ -28,7 +28,7 @@ export function SidePanel() {
   const session = useSession();
   const today = useTodayWorkout();
   const goTo = useGoTo();
-  const last = lastSessionNumbers(session.history, today.units);
+  const last = useLastSessionNumbers();
   const privacy = menuLines.find((line) => line.key === 'privacy')!;
   const favorites = session.starredExercises.length;
   return (

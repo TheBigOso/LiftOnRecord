@@ -21,7 +21,7 @@ export function openPhoneMemory(): PhoneMemory {
 }
 
 export { localDay } from '../domain';
-export { mergeHistory, phoneHistory, type PhoneHistoryLine } from './history';
+export { mergeHistory, phoneHistory, phoneLastSession, type LastSessionNumbers, type PhoneHistoryLine } from './history';
 export { PhoneMemory, type Loaded, type MemoryStatus } from './phone-memory';
 export {
   REMEMBER_VERSION,

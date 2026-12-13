@@ -344,7 +344,8 @@ async def flow(run):
     recent = await text(pg, f'recent-row-{BENCH}')
     ok(recent is not None and 'Today: 3 sets of 4 at 210 lb' in recent, f'{s} F Home recent line for the bench press (in pounds, as typed): {recent!r}')
     last = await text(pg, 'last-session-numbers') or ''
-    ok(re.fullmatch(r'\d+ sets, [\d,.]+ lb moved', last) is not None, f"{s} F Home's Last session card is not in pounds: {last!r}")
+    # 185 x 8 + 195 x 6 + 210 x 4 + 60 x 12, checked sets only; no earlier real workout, so no "from last time".
+    ok(last == '4 sets, 4,210 lb moved' and await find(pg, 'last-session-change', 300) is None, f"{s} F Home's Last session card: {last!r} {await text(pg, 'last-session-change', 300)!r}")
     fav = await text(pg, f'fav-row-{INCLINE}')
     ok(fav is not None and 'Today: 1 set of 12 at 60 lb' in fav, f'{s} F Home favorite line for the incline press: {fav!r}')
     lines = await pg.evaluate("""() => [...document.querySelectorAll('[data-testid^="recent-row-"]')].map(e => e.dataset.testid)""")
@@ -385,8 +386,7 @@ async def flow(run):
     recent = await text(pg, f'recent-row-{BENCH}') or ''
     ok(re.search(r'at [\d.]+ kg', recent) is not None and ' lb' not in recent, f"{s} H Home's recent line is not in kg after switching to kg: {recent!r}")
     last = await text(pg, 'last-session-numbers') or ''
-    change = await text(pg, 'last-session-change', 500) or ' kg '
-    ok(re.fullmatch(r'\d+ sets, [\d,.]+ kg moved', last) is not None and ' lb' not in change, f"{s} H Home's Last session card is not in kg after switching to kg: {last!r} {change!r}")
+    ok(last == '4 sets, 1,909.6 kg moved', f"{s} H Home's Last session card after switching to kg (4,210 lb): {last!r}")
     await pg.goto(BASE + '/workout-settings', wait_until='networkidle'); await pg.wait_for_timeout(700)
     ok(await attr(pg, 'goal-strength', 'aria-checked') == 'true' and await attr(pg, 'style-pyramid', 'aria-checked') == 'true', f'{s} H Workout settings does not show the saved goal and style')
     await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
@@ -559,6 +559,45 @@ async def flow(run):
     await tap(pg, 'group-Arms'); await remembered(pg)
     await pg.close(); pg = await run.open('/')
     ok((await remembered(pg))['session']['selectedGroups'] == ['Arms'], f'{s} M nothing is remembered after Erase')
+    await pg.close()
+    await run.ctx.close()
+
+    # -- T. Home's Last session card pins the validator's numbers (validation of GYM-257.1, 2026-12-12) ----------------
+    run.ctx = await run.context()
+    pg = await run.open('/')
+    async def bench_workout(sets_typed, check):
+        ok(await tap(pg, 'group-Chest') and await tap(pg, 'next-pick') and await on_path(pg, '/pick-exercises'), f'{s} T could not open Pick exercises')
+        if await attr(pg, f'ex-pick-{BENCH}', 'aria-checked') != 'true' and await attr(pg, f'ex-pick-{BENCH}', 'aria-pressed') != 'true' and await find(pg, f'yw-card-{BENCH}', 300) is None:
+            await tap(pg, f'ex-pick-{BENCH}')
+        await tap(pg, 'lets-go', 1500)
+        if await find(pg, f'yw-card-{BENCH}', 1500) is None:
+            await run.pick_step(pg, 'workout')
+        if await attr(pg, f'yw-card-toggle-{BENCH}', 'aria-expanded') != 'true':
+            await tap(pg, f'yw-card-toggle-{BENCH}')
+        for index, (weight, reps) in enumerate(sets_typed):
+            await tap(pg, f'yw-set-{BENCH}-{index}')
+            ok(await typein(pg, f'yw-weight-{BENCH}-{index}-value', weight) and await typein(pg, f'yw-reps-{BENCH}-{index}-value', reps), f'{s} T could not set bench set {index + 1}')
+            await tap(pg, f'yw-done-set-{BENCH}-{index}')
+        ok(await tap(pg, 'start-workout-pick') and await on_path(pg, '/workout'), f'{s} T could not start')
+        for number in check:
+            ok(await check_off(pg, number), f'{s} T could not check off set {number}')
+        ok(await tap(pg, 'finish-workout') and await on_path(pg, '/stats'), f'{s} T could not finish')
+        await remembered(pg)
+    await bench_workout([('135', '10'), ('145', '8')], [1, 2])
+    await pg.goto(BASE + '/', wait_until='networkidle'); await pg.wait_for_timeout(900)
+    ok(await text(pg, 'last-session-numbers') == '2 sets, 2,510 lb moved' and await find(pg, 'last-session-change', 300) is None, f"{s} T Last session after the first workout: {await text(pg, 'last-session-numbers')!r} {await text(pg, 'last-session-change', 300)!r}")
+    # That workout moves to yesterday; today only 135 x 10 is checked off: 1,160 lb less than last time.
+    await pg.evaluate(f"""() => {{
+      const t = JSON.parse(localStorage.getItem('{FINISHED_KEY}'));
+      for (const row of Object.values(t)) {{ row.workout.finishedAt -= 86400000; if (row.workout.startedAt) row.workout.startedAt -= 86400000; }}
+      localStorage.setItem('{FINISHED_KEY}', JSON.stringify(t));
+    }}""")
+    await pg.close(); pg = await run.open('/')
+    ok(await text(pg, 'last-session-numbers') == '2 sets, 2,510 lb moved', f"{s} T Last session from yesterday: {await text(pg, 'last-session-numbers')!r}")
+    await bench_workout([('135', '10')], [1])
+    await pg.goto(BASE + '/', wait_until='networkidle'); await pg.wait_for_timeout(900)
+    ok(await text(pg, 'last-session-numbers') == '1 set, 1,350 lb moved', f"{s} T Last session after the second workout: {await text(pg, 'last-session-numbers')!r}")
+    ok(await text(pg, 'last-session-change') == '-1,160 lb from last time', f"{s} T from last time: {await text(pg, 'last-session-change')!r}")
     await pg.close()
     await run.ctx.close()
 

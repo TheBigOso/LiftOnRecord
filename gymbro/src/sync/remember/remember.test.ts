@@ -24,7 +24,7 @@ import { MemoryStore } from '../store/memory-store';
 import { SqliteStore } from '../store/sqlite-store';
 import type { LocalStore, Row } from '../types';
 
-import { mergeHistory, phoneHistory } from './history';
+import { mergeHistory, phoneHistory, phoneLastSession } from './history';
 import { PhoneMemory } from './phone-memory';
 import { FINISHED_TABLE, REMEMBER_VERSION, STATE_TABLE, VERSION_KEY, migrate, picksExpired, readFinished, readSession, readSet, readToday, reopenPlan, type Stored } from './shape';
 
@@ -751,6 +751,30 @@ test('Home\'s Recent workouts and Favorites lines use the person\'s own unit (Ry
   assert.equal(setsText({ ...example, kg: 0, sets: 3, reps: 15 }, 'lb'), '3 sets of 15, bodyweight');
   assert.equal(favoriteLine([bench], 'barbell-bench-press', 'lb'), 'Today: 3 sets of 4 at 205 lb');
   assert.equal(favoriteLine([example], 'barbell-bench-press', 'kg'), 'Yesterday: 4 sets of 8 at 70 kg');
+});
+
+test('Home\'s Last session card comes from the phone\'s own workouts: checked sets only, compared with the previous real session', () => {
+  const today = localDay(NOON);
+  const lb = () => 'lb' as const;
+  // The validator's steps: 135 x 10 and 145 x 8 checked, one set typed but not checked.
+  const first = workout(NOON, [{ id: 'barbell-bench-press', name: 'Barbell Bench Press', sets: [set(135, 10, true), set(145, 8, true), set(300, 5)] }]);
+  assert.deepEqual(phoneLastSession([first], lb, 'lb', today), { daysAgo: 0, sets: 2, moved: 2510, change: null });
+  // A session from two days before at 4,960 lb: this one is 2,450 lb less.
+  const earlier = workout(NOON - 2 * DAY_MS, [{ id: 'barbell-bench-press', name: 'Barbell Bench Press', sets: [set(155, 8, true), set(155, 8, true), set(155, 8, true), set(155, 8, true)] }]);
+  assert.deepEqual(phoneLastSession([first, earlier], lb, 'lb', today), { daysAgo: 0, sets: 2, moved: 2510, change: -2450 });
+  // Two workouts on the same day are one session; a workout with nothing checked is not a session.
+  const sameDay = workout(NOON - 60_000, [{ id: 'push-up', name: 'Push-up', sets: [set(0, 20, true), set(25, 10, true, true)] }]);
+  const empty = workout(NOON - DAY_MS, [{ id: 'pull-up', name: 'Pull-up', sets: [set(0, 8)] }]);
+  assert.deepEqual(phoneLastSession([first, sameDay, empty, earlier], lb, 'lb', today), { daysAgo: 0, sets: 3.5, moved: 2760, change: -2200 });
+  // Last session from yesterday shows as 1 day ago.
+  assert.equal(phoneLastSession([earlier], lb, 'lb', localDay(NOON + DAY_MS))?.daysAgo, 3);
+  // Each workout in the unit it was typed in, shown in the person's unit.
+  const inKg = workout(NOON, [{ id: 'barbell-bench-press', name: 'Barbell Bench Press', sets: [set(100, 5, true)] }]);
+  assert.deepEqual(phoneLastSession([inKg], () => 'kg', 'kg', today), { daysAgo: 0, sets: 1, moved: 500, change: null });
+  assert.equal(phoneLastSession([inKg], () => 'kg', 'lb', today)?.moved, 1102.3);
+  // No finished workout (or nothing checked): null, so the card keeps the examples.
+  assert.equal(phoneLastSession([], lb, 'lb', today), null);
+  assert.equal(phoneLastSession([empty], lb, 'lb', today), null);
 });
 
 // ---- coming back to a workout (GYM-258) -----------------------------------------------------------------------------
