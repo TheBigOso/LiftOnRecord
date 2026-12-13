@@ -5,7 +5,7 @@
  * The server (GYM-10.1, GYM-65.2) replaces this with real queries on workout_sessions and set_logs.
  */
 
-import type { HistoryEntry } from '@/home/history';
+import { entryWeight, type HistoryEntry } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
@@ -142,7 +142,9 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     const exercises = entries.map((entry) => ({
       id: entry.id,
       name: entry.name,
-      sets: Array.from({ length: entry.sets }, () => ({ weight: convert(entry.kg, 'kg', units), reps: entry.reps, done: true })),
+      // The same weight as Home's lines and Your workout (entryWeight: on the plates, or exactly as typed in this
+      // unit), so the calendar, Stats and Home never show one set two ways (validation of GYM-257.1: 154.3 lb vs 155 lb).
+      sets: Array.from({ length: entry.sets }, () => ({ weight: entryWeight(entry, units), reps: entry.reps, done: true })),
     }));
     return {
       key: `history-${daysAgo}`,

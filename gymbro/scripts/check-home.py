@@ -277,6 +277,12 @@ async def run(size, reps):
             ok(await shown(pg, 'favorites') and await shown(pg, 'recent-workouts'), f'{size} no Favorites or Recent workouts')
             ok('Yesterday: 4 sets of 8 at 155 lb' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
             ok('Not done in 9 days' in (await text(pg, 'fav-row-pull-up') or ''), f'{size} fav old line {await text(pg,"fav-row-pull-up")!r}')
+            # The calendar's day card shows the same example set the same way as Favorites (155 lb, not 154.3 lb).
+            day = await pg.evaluate("() => { const d = new Date(Date.now() - 86400000); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }")
+            await pg.goto(BASE + '/history?day=' + day, wait_until='networkidle'); await pg.wait_for_timeout(800)
+            bench_day = await text(pg, 'day-exercise-barbell-bench-press') or ''
+            ok('155 lb' in bench_day and '154.3' not in bench_day, f'{size} calendar day line {bench_day!r}')
+            await home(pg)
             ok('Not done yet' in (await text(pg, 'fav-row-dumbbell-lateral-raise') or ''), f'{size} fav never line')
             ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')
             ok(await shown(pg, 'recent-row-barbell-full-squat'), f'{size} last recent row missing')

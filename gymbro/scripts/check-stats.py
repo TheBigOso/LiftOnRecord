@@ -178,7 +178,7 @@ async def run(size, reps):
             ok(await absent(pg, 'stats-show-for-options'), f'{size} drop-down did not close')
             t = await tiles(pg)
             ok(set(t) == {'top', 'change', 'sessions', 'one-rep-max'}, f'{size} exercise tiles {t}')
-            ok(t.get('top') == '154.3 lb' and t.get('sessions') == '1' and t.get('change') == 'One session', f'{size} bench tiles {t}')
+            ok(t.get('top') == '155 lb' and t.get('sessions') == '1' and t.get('change') == 'One session', f'{size} bench tiles {t}')
             ok(await shown(pg, 'stats-sets-table') and await absent(pg, 'stats-table'), f'{size} sets table not shown for one exercise')
             ok(await count(pg, 'stats-set-1') == 1 and await count(pg, 'stats-set-4') == 1, f'{size} bench sets rows')
             # stops: each tap sets the range and its spoken name
