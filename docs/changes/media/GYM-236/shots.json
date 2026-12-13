@@ -1,0 +1,91 @@
+{
+  "shots": [
+    {
+      "name": "home-group-tiles",
+      "path": "/?noAds=1",
+      "steps": [
+        {
+          "waitFor": "muscle-picture-Chest"
+        },
+        {
+          "scroll": "muscle-groups"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "home-lower-tiles",
+      "path": "/?noAds=1",
+      "steps": [
+        {
+          "waitFor": "muscle-picture-Stretching"
+        },
+        {
+          "scroll": "group-Stretching"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "home-tile-selected",
+      "path": "/?noAds=1",
+      "steps": [
+        {
+          "waitFor": "muscle-picture-Legs"
+        },
+        {
+          "scroll": "group-Legs"
+        },
+        {
+          "click": "group-Legs"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "star-Glutes"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "pick-muscle-groups-step",
+      "path": "/pick-exercises?noAds=1",
+      "steps": [
+        {
+          "waitFor": "step-switch"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "scroll": "screen-4\"] [data-testid=\"muscle-groups"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-group-pictures.py files 10",
+    "python3 scripts/check-group-pictures.py phone 10",
+    "python3 scripts/check-group-pictures.py tablet 10",
+    "python3 scripts/check-group-pictures.py desktop 10",
+    "python3 scripts/check-home.py phone 1",
+    "python3 scripts/check-home.py tablet 1",
+    "python3 scripts/check-home.py desktop 1",
+    "python3 scripts/check-pick.py phone 1",
+    "python3 scripts/check-pick.py tablet 1",
+    "python3 scripts/check-pick.py desktop 1",
+    "python3 scripts/check-top50.py phone tiles",
+    "python3 scripts/check-top50.py tablet tiles",
+    "python3 scripts/check-top50.py desktop tiles"
+  ]
+}

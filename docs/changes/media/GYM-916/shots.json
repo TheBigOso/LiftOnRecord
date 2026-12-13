@@ -1,0 +1,58 @@
+{
+  "shots": [
+    {
+      "name": "sets-per-set",
+      "path": "/workout?exercises=barbell-bench-press&noAds=1&lastSets=1",
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "scroll": "sets-card", "wait": 800 },
+        { "wait": 1200 }
+      ]
+    },
+    {
+      "name": "one-tap",
+      "path": "/workout?exercises=barbell-bench-press&noAds=1&lastSets=1",
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "scroll": "sets-card", "wait": 800 },
+        { "wait": 1200 },
+        { "click": "set-tick-1" },
+        { "wait": 800 },
+        { "click": "set-quick-weight-more-2" },
+        { "wait": 500 },
+        { "click": "set-quick-reps-less-2" },
+        { "wait": 800 },
+        { "scroll": "set-row-2", "wait": 800 }
+      ]
+    },
+    {
+      "name": "one-tap-flow",
+      "path": "/workout?exercises=barbell-bench-press&noAds=1&lastSets=1",
+      "record": true,
+      "sizes": ["phone"],
+      "steps": [
+        { "waitFor": "sets-card" },
+        { "scroll": "sets-card", "wait": 800 },
+        { "wait": 1500 },
+        { "click": "set-tick-1" },
+        { "wait": 1200 },
+        { "click": "set-quick-weight-more-2" },
+        { "wait": 800 },
+        { "click": "set-quick-reps-less-2" },
+        { "wait": 1000 },
+        { "click": "set-tick-2" },
+        { "wait": 1200 },
+        { "click": "set-tick-3" },
+        { "wait": 1500 }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-last-sets.py 10",
+    "python3 scripts/check-faster-logging.py 10",
+    "python3 scripts/check-suggested-weight.py 10",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-workout.py tablet 1",
+    "python3 scripts/check-workout.py desktop 1"
+  ]
+}

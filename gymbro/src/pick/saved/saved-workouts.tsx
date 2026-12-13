@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   rowCoach: { borderColor: colors.accentLine },
   main: { flex: 1, minWidth: 0, minHeight: 64, justifyContent: 'center', gap: 2, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   tag: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.accent, marginBottom: 2 },
-  tagText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  tagText: type.tag,
   name: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
   mainRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   mainText: { flex: 1, minWidth: 0, gap: 2 },

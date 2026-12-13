@@ -1,0 +1,245 @@
+{
+ "results": {
+  "phone": {
+   "fresh_opts": [
+    "All equipment",
+    "Barbell",
+    "Dumbbell",
+    "Cable",
+    "Machine",
+    "Bodyweight"
+   ],
+   "fresh_dumbbell_ideas": [
+    "Incline Dumbbell Press. Chest \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Fly. Chest \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "One-Arm Dumbbell Row. Back \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Romanian Deadlift. Legs \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Lunge. Legs \u00b7 Dumbbell. Never tried. Open its Exercise page"
+   ],
+   "shuffle_changed": true,
+   "list_opts": [
+    "All equipment",
+    "Barbell",
+    "Dumbbell",
+    "Cable",
+    "Machine",
+    "Bodyweight"
+   ],
+   "never_tried_barbell_first": [
+    "Barbell Pause Incline Bench Press. Chest, Barbell",
+    "Barbell Decline Wide Grip Press. Chest, Barbell",
+    "Barbell Reverse Grip Bench Press. Chest, Barbell"
+   ],
+   "chest_rows": 323,
+   "chest_unique": 323,
+   "chest_other_rows": 66,
+   "my_gym_anywhere": false,
+   "hidden_text": false,
+   "search_dumbbell_fly": [
+    "Dumbbell Fly",
+    "Dumbbell Rear Delt Fly",
+    "Incline Dumbbell Fly",
+    "Dumbbell Decline Fly"
+   ],
+   "search_squatt": [
+    "Barbell Full Squat",
+    "Dumbbell Goblet Squat",
+    "Dumbbell Bulgarian Split Squat"
+   ],
+   "search_benchh": [
+    "Barbell Bench Press",
+    "Dumbbell Bench Press",
+    "Bench Dip (Knees Bent)"
+   ],
+   "search_deadliftt": [
+    "Barbell Deadlift",
+    "Dumbbell Romanian Deadlift",
+    "Barbell Stiff Legged Deadlift"
+   ],
+   "search_sqaut": [
+    "Barbell Full Squat",
+    "Dumbbell Goblet Squat",
+    "Dumbbell Bulgarian Split Squat"
+   ],
+   "menu_plan_line": [
+    {
+     "text": "Everything free while we test",
+     "sw": 237,
+     "cw": 237,
+     "sh": 19,
+     "ch": 19,
+     "w": 295
+    }
+   ],
+   "redirect /go-pro": "/",
+   "redirect /ad": "/",
+   "redirect /go-pro?noAds=1": "/",
+   "errors": []
+  },
+  "tablet": {
+   "fresh_opts": [
+    "All equipment",
+    "Barbell",
+    "Dumbbell",
+    "Cable",
+    "Machine",
+    "Bodyweight"
+   ],
+   "fresh_dumbbell_ideas": [
+    "Incline Dumbbell Press. Chest \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Fly. Chest \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "One-Arm Dumbbell Row. Back \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Romanian Deadlift. Legs \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Lunge. Legs \u00b7 Dumbbell. Never tried. Open its Exercise page"
+   ],
+   "shuffle_changed": true,
+   "list_opts": [
+    "All equipment",
+    "Barbell",
+    "Dumbbell",
+    "Cable",
+    "Machine",
+    "Bodyweight"
+   ],
+   "never_tried_barbell_first": [
+    "Barbell Pause Incline Bench Press. Chest, Barbell",
+    "Barbell Decline Wide Grip Press. Chest, Barbell",
+    "Barbell Reverse Grip Bench Press. Chest, Barbell"
+   ],
+   "chest_rows": 323,
+   "chest_unique": 323,
+   "chest_other_rows": 66,
+   "my_gym_anywhere": false,
+   "hidden_text": false,
+   "search_dumbbell_fly": [
+    "Dumbbell Fly",
+    "Dumbbell Rear Delt Fly",
+    "Incline Dumbbell Fly",
+    "Dumbbell Decline Fly"
+   ],
+   "search_squatt": [
+    "Barbell Full Squat",
+    "Dumbbell Goblet Squat",
+    "Dumbbell Bulgarian Split Squat"
+   ],
+   "search_benchh": [
+    "Barbell Bench Press",
+    "Dumbbell Bench Press",
+    "Bench Dip (Knees Bent)"
+   ],
+   "search_deadliftt": [
+    "Barbell Deadlift",
+    "Dumbbell Romanian Deadlift",
+    "Barbell Stiff Legged Deadlift"
+   ],
+   "search_sqaut": [
+    "Barbell Full Squat",
+    "Dumbbell Goblet Squat",
+    "Dumbbell Bulgarian Split Squat"
+   ],
+   "menu_plan_line": [
+    {
+     "text": "Everything free while we test",
+     "sw": 237,
+     "cw": 237,
+     "sh": 19,
+     "ch": 19,
+     "w": 295
+    }
+   ],
+   "side_menu_plan_line": [],
+   "redirect /go-pro": "/",
+   "redirect /ad": "/",
+   "redirect /go-pro?noAds=1": "/",
+   "errors": []
+  },
+  "desktop": {
+   "fresh_opts": [
+    "All equipment",
+    "Barbell",
+    "Dumbbell",
+    "Cable",
+    "Machine",
+    "Bodyweight"
+   ],
+   "fresh_dumbbell_ideas": [
+    "Incline Dumbbell Press. Chest \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Fly. Chest \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "One-Arm Dumbbell Row. Back \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Romanian Deadlift. Legs \u00b7 Dumbbell. Never tried. Open its Exercise page",
+    "Dumbbell Lunge. Legs \u00b7 Dumbbell. Never tried. Open its Exercise page"
+   ],
+   "shuffle_changed": true,
+   "list_opts": [
+    "All equipment",
+    "Barbell",
+    "Dumbbell",
+    "Cable",
+    "Machine",
+    "Bodyweight"
+   ],
+   "never_tried_barbell_first": [
+    "Barbell Pause Incline Bench Press. Chest, Barbell",
+    "Barbell Decline Wide Grip Press. Chest, Barbell",
+    "Barbell Reverse Grip Bench Press. Chest, Barbell"
+   ],
+   "chest_rows": 323,
+   "chest_unique": 323,
+   "chest_other_rows": 66,
+   "my_gym_anywhere": false,
+   "hidden_text": false,
+   "search_dumbbell_fly": [
+    "Dumbbell Fly",
+    "Dumbbell Rear Delt Fly",
+    "Incline Dumbbell Fly",
+    "Dumbbell Decline Fly"
+   ],
+   "search_squatt": [
+    "Barbell Full Squat",
+    "Dumbbell Goblet Squat",
+    "Dumbbell Bulgarian Split Squat"
+   ],
+   "search_benchh": [
+    "Barbell Bench Press",
+    "Dumbbell Bench Press",
+    "Bench Dip (Knees Bent)"
+   ],
+   "search_deadliftt": [
+    "Barbell Deadlift",
+    "Dumbbell Romanian Deadlift",
+    "Barbell Stiff Legged Deadlift"
+   ],
+   "search_sqaut": [
+    "Barbell Full Squat",
+    "Dumbbell Goblet Squat",
+    "Dumbbell Bulgarian Split Squat"
+   ],
+   "menu_plan_line": [
+    {
+     "text": "Everything free while we test",
+     "sw": 181,
+     "cw": 181,
+     "sh": 38,
+     "ch": 38,
+     "w": 239
+    },
+    {
+     "text": "Everything free while we test",
+     "sw": 237,
+     "cw": 237,
+     "sh": 19,
+     "ch": 19,
+     "w": 295
+    }
+   ],
+   "side_menu_plan_line": [
+    "Everything free while we test"
+   ],
+   "redirect /go-pro": "/",
+   "redirect /ad": "/",
+   "redirect /go-pro?noAds=1": "/",
+   "errors": []
+  }
+ },
+ "fails": []
+}

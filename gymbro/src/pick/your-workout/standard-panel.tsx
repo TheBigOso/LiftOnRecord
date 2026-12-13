@@ -11,7 +11,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, Vi
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useRestoreFocus } from '@/hooks/use-restore-focus';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
@@ -21,7 +21,7 @@ import { setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 
 import { setTodayToStandard } from './actions';
 import { Stepper, Switch } from './controls';
-import { checkSets, checkStandardReps, stepSets, stepStandardReps } from './numbers';
+import { checkSets, checkStandardReps, limits, stepSets, stepStandardReps } from './numbers';
 import { setView, useView } from './store';
 
 export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose?: () => void } = {}) {
@@ -88,15 +88,15 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
                 testID="standard-sets"
                 onLess={() => {
                   setMessage('');
-                  setTodayWorkout({ standardSets: stepSets(workout.standardSets, -1) });
+                  setTodayWorkout({ standardSets: stepSets(workout.standardSets, -1, limits.maxStandardSets) });
                 }}
                 onMore={() => {
                   setMessage('');
-                  setTodayWorkout({ standardSets: stepSets(workout.standardSets, 1) });
+                  setTodayWorkout({ standardSets: stepSets(workout.standardSets, 1, limits.maxStandardSets) });
                 }}
                 onSame={() => setMessage('')}
                 onCommit={(next) => {
-                  const checked = checkSets(next);
+                  const checked = checkSets(next, limits.maxStandardSets);
                   if ('message' in checked) {
                     setMessage(checked.message);
                     return checked.message;
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   body: { gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

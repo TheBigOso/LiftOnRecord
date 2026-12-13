@@ -1,0 +1,78 @@
+{
+  "shots": [
+    { "name": "past-list", "path": "/past-workouts", "steps": [ { "waitFor": "past-log" }, { "wait": 800 } ] },
+    { "name": "stats-link", "path": "/stats", "steps": [ { "waitFor": "stats-past-workouts" }, { "scroll": "stats-past-workouts" }, { "wait": 600 } ] },
+    { "name": "history-list-switch", "path": "/history", "steps": [ { "waitFor": "history-list" }, { "wait": 600 } ] },
+    {
+      "name": "edit-set",
+      "path": "/past-workouts",
+      "steps": [
+        { "waitFor": "past-row-history-1" },
+        { "click": "past-row-history-1" },
+        { "waitFor": "past-exercises" },
+        { "fill": ["past-weight-barbell-bench-press-4", "185"] },
+        { "wait": 600 }
+      ]
+    },
+    {
+      "name": "edit-records",
+      "path": "/past-workouts",
+      "steps": [
+        { "waitFor": "past-row-history-1" },
+        { "click": "past-row-history-1" },
+        { "waitFor": "past-exercises" },
+        { "fill": ["past-weight-barbell-bench-press-4", "185"] },
+        { "scroll": "past-records" },
+        { "wait": 600 }
+      ]
+    },
+    {
+      "name": "log-typed-check",
+      "path": "/log-past-workout",
+      "steps": [
+        { "waitFor": "past-text" },
+        { "fill": ["past-text", "Bench 135x8, 135x8, 142,5x6\nSquat 225x5x3\nZercher lunge 40x8"] },
+        { "click": "past-check" },
+        { "waitFor": "past-preview" },
+        { "scroll": "past-preview" },
+        { "wait": 600 }
+      ]
+    },
+    {
+      "name": "log-saved-on-day",
+      "path": "/log-past-workout",
+      "record": true,
+      "steps": [
+        { "waitFor": "past-text" },
+        { "click": "past-day-earlier" },
+        { "click": "past-day-earlier" },
+        { "wait": 500 },
+        { "fill": ["past-text", "Bench 135x8, 135x8, 142,5x6\nSquat 225x5x3"] },
+        { "click": "past-check" },
+        { "waitFor": "past-use-lines" },
+        { "wait": 900 },
+        { "click": "past-use-lines" },
+        { "waitFor": "past-exercises" },
+        { "wait": 900 },
+        { "scroll": "past-save" },
+        { "click": "past-save" },
+        { "waitFor": "past-log" },
+        { "wait": 1200 }
+      ]
+    },
+    {
+      "name": "remove-undo",
+      "path": "/past-workouts",
+      "steps": [
+        { "waitFor": "past-row-history-3" },
+        { "click": "past-row-history-3" },
+        { "waitFor": "past-delete" },
+        { "scroll": "past-delete" },
+        { "click": "past-delete" },
+        { "waitFor": "past-undo-bar" },
+        { "wait": 600 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-past-workouts.py 10", "python3 scripts/check-sync.py"]
+}

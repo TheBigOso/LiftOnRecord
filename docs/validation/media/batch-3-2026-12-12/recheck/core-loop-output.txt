@@ -1,0 +1,159 @@
+phone chest list rows after show-more x 8 : 323
+phone groups in list: {'Chest': 323}
+phone duplicate rows: 0
+phone picked: 2 exercises picked
+phone after lets-go path /pick-exercises
+phone after start path /workout
+phone initial {'summary': 'No sets done yet.', 'msg': None, 'rows': ['1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '2 | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '3 | Set 3 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '4 | Set 4 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +']}
+phone weight 'abc' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+phone weight '' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+phone weight '-20' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+phone weight '0' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Numbers only
+phone weight '62,5' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: True | msg: Numbers only
+phone   odd question: 62.5 lb is 60% less than last time, 155 lb. Keep it?
+phone weight '1e3' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Numbers only
+phone weight '60.123' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Weight can have one decimal digit.
+phone weight '9999' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: True | msg: Weight can have one decimal digit.
+phone   odd question: 9,999 lb is 6351% more than last time, 155 lb. Keep it?
+phone weight '155' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Weight can have one decimal digit.
+phone reps 'abc' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+phone reps '' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+phone reps '-3' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+phone reps '0' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: The fewest is 1 rep
+phone reps '8,5' -> box '8.5' | row: 1 | Set 1 | Up next | 155 lb × 8.5 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+phone reps '999' -> box '999' | row: 1 | Set 1 | Up next | 155 lb × 999 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+phone reps '100' -> box '100' | row: 1 | Set 1 | Up next | 155 lb × 100 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+phone reps '5' -> box '5' | row: 1 | Set 1 | Up next | 155 lb × 5 | Suggested | 155 lb | 8 re | msg: The fewest is 1 rep
+phone 185 over 155 asks? True done button hidden while asking: True
+phone after Keep it: box 185 row 1 | Set 1 | Up next | 185 lb × 5 | Suggested | 155 lb | 8 re
+phone after set1 done ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '2 | Set 2 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +'] 1 of 4 sets done, 925 lb moved.
+phone after set2 tick ✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8
+phone set3 after +w +w -r 3 | Set 3 | Up next | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 
+phone all done ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 3 | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 4 | 190 lb × 4 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8'] 4 of 4 sets done, 4,080 lb moved. Set 4 done. Every set is done.
+phone sets-count 'abc' -> rows 4 | box '4' | msg: Sets can be a whole number or a half.
+phone sets-count '0' -> rows 4 | box '4' | msg: The fewest is 1 set.
+phone sets-count '-2' -> rows 4 | box '4' | msg: Sets can be a whole number or a half.
+phone sets-count '21' -> rows 4 | box '4' | msg: The most is 20 sets.
+phone sets-count '25' -> rows 4 | box '4' | msg: The most is 20 sets.
+phone sets-count '20.5' -> rows 4 | box '4' | msg: The most is 20 sets.
+phone sets-count '' -> rows 4 | box '4' | msg: The most is 20 sets.
+phone 20 then + twice: rows 20 msg: The most is 20 sets.
+phone back to 4: rows 4 ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 3 | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 4 | 190 lb × 4 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8']
+phone exercise 2 initial ['1 | Set 1 | Up next | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +', '2 | Set 2 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +'] No sets done yet.
+phone ex2 after 2 ticks ['✓ | Set 1 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before', '✓ | Set 2 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before', '3 | Set 3 | Up next | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +']
+phone errors: []
+phone after finish path /stats?from=finish
+phone stats page text head: Workout | Stats | T | Stats | Workout finished. | Undo | Chest, Dec 12 | Past workouts | Show stats for | Total workout | ▼ | Time range | Today | 1d | 7d | 30d | 90d | 180d | 275d | 1y | 2y | 3y | 4y | 5y | Weight moved | 4,080 lb | Workouts | 1 | Sets done | 6 | Time training | 0 min | Weight moved, by exercise | Bars: weight moved (lb) | Line: reps | 24 | 20 | 4,080 | 0 | Barbell Bench Press | Incline Dumbbell Press | Exercises today | Barbell Bench Press | Sets | 4 | Top set | 190 lb × 4 | V
+phone in-app Home: path / | groups-count: 1 muscle group picked
+phone path after next /pick-exercises ['ex-pick-barbell-bench-press', 'ex-pick-incline-dumbbell-press', 'ex-pick-dumbbell-bench-press'] ['exercise-list', 'picked-count', 'lets-go']
+phone round2 picked-count before tapping: 2 exercises picked
+phone round2 path /workout
+phone ROUND2 ex1 rows: ['1Set 1Up next155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '2Set 2155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '3Set 3155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '4Set 4155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+']
+phone ROUND2 ex2 rows: ['1Set 1Up nextBodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '2Set 2Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '3Set 3Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '4Set 4Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+']
+phone errors: []
+tablet chest list rows after show-more x 8 : 323
+tablet groups in list: {'Chest': 323}
+tablet duplicate rows: 0
+tablet picked: 2 exercises picked
+tablet after lets-go path /pick-exercises
+tablet after start path /workout
+tablet initial {'summary': 'No sets done yet.', 'msg': None, 'rows': ['1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '2 | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '3 | Set 3 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '4 | Set 4 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +']}
+tablet weight 'abc' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+tablet weight '' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+tablet weight '-20' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+tablet weight '0' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Numbers only
+tablet weight '62,5' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: True | msg: Numbers only
+tablet   odd question: 62.5 lb is 60% less than last time, 155 lb. Keep it?
+tablet weight '1e3' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Numbers only
+tablet weight '60.123' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Weight can have one decimal digit.
+tablet weight '9999' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: True | msg: Weight can have one decimal digit.
+tablet   odd question: 9,999 lb is 6351% more than last time, 155 lb. Keep it?
+tablet weight '155' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Weight can have one decimal digit.
+tablet reps 'abc' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+tablet reps '' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+tablet reps '-3' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+tablet reps '0' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: The fewest is 1 rep
+tablet reps '8,5' -> box '8.5' | row: 1 | Set 1 | Up next | 155 lb × 8.5 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+tablet reps '999' -> box '999' | row: 1 | Set 1 | Up next | 155 lb × 999 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+tablet reps '100' -> box '100' | row: 1 | Set 1 | Up next | 155 lb × 100 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+tablet reps '5' -> box '5' | row: 1 | Set 1 | Up next | 155 lb × 5 | Suggested | 155 lb | 8 re | msg: The fewest is 1 rep
+tablet 185 over 155 asks? True done button hidden while asking: True
+tablet after Keep it: box 185 row 1 | Set 1 | Up next | 185 lb × 5 | Suggested | 155 lb | 8 re
+tablet after set1 done ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '2 | Set 2 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +'] 1 of 4 sets done, 925 lb moved.
+tablet after set2 tick ✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8
+tablet set3 after +w +w -r 3 | Set 3 | Up next | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 
+tablet all done ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 3 | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 4 | 190 lb × 4 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8'] 4 of 4 sets done, 4,080 lb moved. Set 4 done. Every set is done.
+tablet sets-count 'abc' -> rows 4 | box '4' | msg: Sets can be a whole number or a half.
+tablet sets-count '0' -> rows 4 | box '4' | msg: The fewest is 1 set.
+tablet sets-count '-2' -> rows 4 | box '4' | msg: Sets can be a whole number or a half.
+tablet sets-count '21' -> rows 4 | box '4' | msg: The most is 20 sets.
+tablet sets-count '25' -> rows 4 | box '4' | msg: The most is 20 sets.
+tablet sets-count '20.5' -> rows 4 | box '4' | msg: The most is 20 sets.
+tablet sets-count '' -> rows 4 | box '4' | msg: The most is 20 sets.
+tablet 20 then + twice: rows 20 msg: The most is 20 sets.
+tablet back to 4: rows 4 ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 3 | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 4 | 190 lb × 4 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8']
+tablet exercise 2 initial ['1 | Set 1 | Up next | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +', '2 | Set 2 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +'] No sets done yet.
+tablet ex2 after 2 ticks ['✓ | Set 1 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before', '✓ | Set 2 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before', '3 | Set 3 | Up next | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +']
+tablet errors: []
+tablet after finish path /stats?from=finish
+tablet stats page text head: Home | Social | Workout | Leaderboard | AI coach | T | Workout | Stats | Stats | Workout finished. | Undo | Chest, Dec 12 | Past workouts | Show stats for | Total workout | ▼ | Time range | Today | 1d | 7d | 30d | 90d | 180d | 275d | 1y | 2y | 3y | 4y | 5y | Weight moved | 4,080 lb | Workouts | 1 | Sets done | 6 | Time training | 0 min | Weight moved, by exercise | Bars: weight moved (lb) | Line: reps | 24 | 20 | 4,080 | 0 | Barbell Bench Press | Incline Dumbbell Press | Exercises today | Barbel
+tablet in-app Home: path / | groups-count: 1 muscle group picked
+tablet path after next /pick-exercises ['ex-pick-barbell-bench-press', 'ex-pick-incline-dumbbell-press', 'ex-pick-dumbbell-bench-press'] ['exercise-list', 'picked-count', 'lets-go']
+tablet round2 picked-count before tapping: 2 exercises picked
+tablet round2 path /workout
+tablet ROUND2 ex1 rows: ['1Set 1Up next155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '2Set 2155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '3Set 3155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '4Set 4155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+']
+tablet ROUND2 ex2 rows: ['1Set 1Up nextBodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '2Set 2Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '3Set 3Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '4Set 4Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+']
+tablet errors: []
+desktop chest list rows after show-more x 8 : 323
+desktop groups in list: {'Chest': 323}
+desktop duplicate rows: 0
+desktop picked: 2 exercises picked
+desktop after lets-go path /pick-exercises
+desktop after start path /workout
+desktop initial {'summary': 'No sets done yet.', 'msg': None, 'rows': ['1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '2 | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '3 | Set 3 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +', '4 | Set 4 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +']}
+desktop weight 'abc' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+desktop weight '' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+desktop weight '-20' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Numbers only
+desktop weight '0' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Numbers only
+desktop weight '62,5' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: True | msg: Numbers only
+desktop   odd question: 62.5 lb is 60% less than last time, 155 lb. Keep it?
+desktop weight '1e3' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Numbers only
+desktop weight '60.123' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: False | msg: Weight can have one decimal digit.
+desktop weight '9999' -> box '0' | row: 1 | Set 1 | Up next | Bodyweight × 8 | Suggested | 155 lb |  | odd-jump: True | msg: Weight can have one decimal digit.
+desktop   odd question: 9,999 lb is 6351% more than last time, 155 lb. Keep it?
+desktop weight '155' -> box '155' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | odd-jump: False | msg: Weight can have one decimal digit.
+desktop reps 'abc' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+desktop reps '' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+desktop reps '-3' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: Numbers only
+desktop reps '0' -> box '8' | row: 1 | Set 1 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 re | msg: The fewest is 1 rep
+desktop reps '8,5' -> box '8.5' | row: 1 | Set 1 | Up next | 155 lb × 8.5 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+desktop reps '999' -> box '999' | row: 1 | Set 1 | Up next | 155 lb × 999 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+desktop reps '100' -> box '100' | row: 1 | Set 1 | Up next | 155 lb × 100 | Suggested | 155 lb | 8  | msg: The fewest is 1 rep
+desktop reps '5' -> box '5' | row: 1 | Set 1 | Up next | 155 lb × 5 | Suggested | 155 lb | 8 re | msg: The fewest is 1 rep
+desktop 185 over 155 asks? True done button hidden while asking: True
+desktop after Keep it: box 185 row 1 | Set 1 | Up next | 185 lb × 5 | Suggested | 155 lb | 8 re
+desktop after set1 done ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '2 | Set 2 | Up next | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8 | − | lb | + | − | reps | +'] 1 of 4 sets done, 925 lb moved.
+desktop after set2 tick ✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8
+desktop set3 after +w +w -r 3 | Set 3 | Up next | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 
+desktop all done ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 3 | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 4 | 190 lb × 4 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8'] 4 of 4 sets done, 4,080 lb moved. Set 4 done. Every set is done.
+desktop sets-count 'abc' -> rows 4 | box '4' | msg: Sets can be a whole number or a half.
+desktop sets-count '0' -> rows 4 | box '4' | msg: The fewest is 1 set.
+desktop sets-count '-2' -> rows 4 | box '4' | msg: Sets can be a whole number or a half.
+desktop sets-count '21' -> rows 4 | box '4' | msg: The most is 20 sets.
+desktop sets-count '25' -> rows 4 | box '4' | msg: The most is 20 sets.
+desktop sets-count '20.5' -> rows 4 | box '4' | msg: The most is 20 sets.
+desktop sets-count '' -> rows 4 | box '4' | msg: The most is 20 sets.
+desktop 20 then + twice: rows 20 msg: The most is 20 sets.
+desktop back to 4: rows 4 ['✓ | Set 1 | 185 lb × 5 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 2 | 155 lb × 8 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 3 | 165 lb × 7 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8', '✓ | Set 4 | 190 lb × 4 | Suggested | 155 lb | 8 reps | Last time: 155 lb × 8']
+desktop exercise 2 initial ['1 | Set 1 | Up next | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +', '2 | Set 2 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +'] No sets done yet.
+desktop ex2 after 2 ticks ['✓ | Set 1 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before', '✓ | Set 2 | Bodyweight × 10 | Suggested | – | 10 reps | Not done before', '3 | Set 3 | Up next | Bodyweight × 10 | Suggested | – | 10 reps | Not done before | − | lb | + | − | reps | +']
+desktop errors: []
+desktop after finish path /stats?from=finish
+desktop stats page text head: gymbro | Pro, monthly | Home | Social | Workout | Leaderboard | AI coach | Exercises | Profile | Workout settings | Saved workouts | 2 | Friends | Stats | Past workouts | Settings | Privacy | Developer panel | Sign out | T | TheBigOso#7777 | Focus: muscle size | Workout | Stats | Stats | Workout finished. | Undo | Chest, Dec 12 | Past workouts | Show stats for | Total workout | ▼ | Time range | Today | 1d | 7d | 30d | 90d | 180d | 275d | 1y | 2y | 3y | 4y | 5y | Weight moved | 4,080 lb | Workout
+desktop in-app Home: path / | groups-count: 1 muscle group picked
+desktop path after next /pick-exercises ['ex-pick-barbell-bench-press', 'ex-pick-incline-dumbbell-press', 'ex-pick-dumbbell-bench-press'] ['exercise-list', 'picked-count', 'lets-go']
+desktop round2 picked-count before tapping: 2 exercises picked
+desktop round2 path /workout
+desktop ROUND2 ex1 rows: ['1Set 1Up next155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '2Set 2155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '3Set 3155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+', '4Set 4155 lb × 8Suggested155 lb8 repsLast time: 155 lb × 8−lb+−reps+']
+desktop ROUND2 ex2 rows: ['1Set 1Up nextBodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '2Set 2Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '3Set 3Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+', '4Set 4Bodyweight × 10Suggested–10 repsNot done before−lb+−reps+']
+desktop errors: []

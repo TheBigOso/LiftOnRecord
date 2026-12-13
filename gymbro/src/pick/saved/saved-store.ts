@@ -19,7 +19,8 @@ import { useAuth } from '@/server/auth';
 import { setSession, type Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type PlannedSet } from '@/state/today-workout';
 
-export type SavedExercise = { id: string; sets: PlannedSet[] };
+/** supersetGroup (GYM-915): exercises with the same number are a superset (saved_workout_exercises.superset_group). */
+export type SavedExercise = { id: string; sets: PlannedSet[]; supersetGroup?: number | null };
 
 export type SavedWorkout = {
   id: string;
@@ -286,7 +287,7 @@ export function addSaved(workout: Omit<SavedWorkout, 'id' | 'savedOn'> & { saved
     ...workout,
     id: live?.serverOn() ? live.newId() : `saved-${Date.now()}-${current.saved.length}`,
     savedOn: workout.savedOn ?? dayKeyOf(),
-    exercises: workout.exercises.map((exercise) => ({ id: exercise.id, sets: exercise.sets.map((set) => ({ ...set, done: false })) })),
+    exercises: workout.exercises.map((exercise) => ({ ...exercise, sets: exercise.sets.map((set) => ({ ...set, done: false })) })),
   };
   update({ saved: [saved, ...current.saved] });
   if (live?.serverOn()) void live.writeSaved(saved);
@@ -380,7 +381,7 @@ export function updateSaved(id: string, change: { name: string; groups: string[]
     ...before,
     name: change.name.trim().slice(0, 80),
     groups: change.groups,
-    exercises: change.exercises.map((exercise) => ({ id: exercise.id, sets: exercise.sets.map((set) => ({ ...set, done: false })) })),
+    exercises: change.exercises.map((exercise) => ({ ...exercise, sets: exercise.sets.map((set) => ({ ...set, done: false })) })),
   };
   if (id === 'coach') update({ coachWorkout: workout });
   else update({ saved: current.saved.map((item) => (item.id === id ? workout : item)) });

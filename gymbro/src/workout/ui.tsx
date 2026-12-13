@@ -3,7 +3,7 @@
 import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 type KeyEvent = { key: string; preventDefault: () => void };
 
@@ -216,7 +216,7 @@ export const styles = StyleSheet.create({
   sectionTitle: { flex: 1, minWidth: 0 },
   note: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

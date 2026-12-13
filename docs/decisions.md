@@ -581,3 +581,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Keep the screen awake holds for the whole workout in progress, with no time limit (chat, 2026-12-12; GYM-294, PR #1000, #1015).
 - Remembering on the phone: picked muscle groups and exercises clear each new day; last time's numbers come only from checked-off sets; the made-up examples stay until his own data arrives; an "Erase everything on this phone" button goes in Settings with a confirm step (chat, 2026-12-12; GYM-257, PR #1017).
 - Batch 3 approvals: Ryan approved logging upgrades (#916, #915, #917), finding exercises (#911, #907, #908) and history (#912, #913). He did not approve equipment types and My gym (#910, PR #1001), which is taken out of the batch and stays open for later (chat, 2026-12-12; PR #1015).
+
+## 2026-12-12 (chat, after the batch 3 validation)
+- Year calendar on Stats (#999): "Keep small squares, make tapping a day optional." The year view is for looking; the small squares stay and are not tapped. Tapping a month name opens the month view (Workout history), where days are full size and tappable. The readability check treats the year squares as display, not as 44 px controls. (GYM-913, GYM-255)

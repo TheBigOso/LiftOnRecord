@@ -8,7 +8,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button, TextLink } from '@/components/button';
 import { TextField } from '@/components/text-field';
-import { colors, fonts, spacing, type } from '@/constants/theme';
+import { colors, fonts, spacing, textSize, type } from '@/constants/theme';
 
 import { messages, passwordRuleProblem } from './rules';
 import type { Outcome } from './server';
@@ -75,6 +75,6 @@ export function NewPasswordStep({
 const styles = StyleSheet.create({
   form: { gap: spacing.md + 2, width: '100%' },
   title: { fontFamily: fonts.displayBold, fontSize: 40, color: colors.text },
-  message: { minHeight: 18, fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 18, color: '#FFA35C' },
+  message: { minHeight: 20, fontFamily: fonts.bodySemiBold, fontSize: textSize.body, lineHeight: 20, color: '#FFA35C' },
   linkRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
 });

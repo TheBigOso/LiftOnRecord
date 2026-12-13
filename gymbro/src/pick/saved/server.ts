@@ -54,6 +54,8 @@ export function toStore(read: SavedWorkoutRead): SavedWorkout {
     exercises: read.exercises.map((exercise) => ({
       id: exercise.exerciseId,
       sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}) })),
+      // GYM-915: a saved superset loads back paired.
+      ...(exercise.supersetGroup != null ? { supersetGroup: exercise.supersetGroup } : {}),
     })),
   };
 }
@@ -102,6 +104,7 @@ export async function writeSaved(workout: SavedWorkout, options: { isCoach?: boo
     exercises: workout.exercises.map((exercise) => ({
       exerciseId: exercise.id,
       sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, half: set.half })),
+      ...(exercise.supersetGroup === undefined ? {} : { supersetGroup: exercise.supersetGroup }),
     })),
   });
   return true;

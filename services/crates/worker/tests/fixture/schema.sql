@@ -218,6 +218,8 @@ create table public.set_logs (
   logged_at timestamptz,
   logged_on_pro boolean,
   held_for_review boolean not null default false,
+  -- 11915_set_data.sql (GYM-915)
+  warm_up boolean not null default false,
   updated_at timestamptz not null default now(),
   deleted_at timestamptz,
   check (not done or logged_at is not null)
@@ -305,7 +307,9 @@ create table public.lift_reviews (
   exercise_id text not null,
   reasons text[] not null check (cardinality(reasons) > 0),
   status text not null default 'held' check (status in ('held', 'approved', 'rejected')),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz,
+  reviewed_by uuid references auth.users (id) on delete set null
 );
 
 -- 4080_coach.sql (plus the four per-message columns asked of stream 4)

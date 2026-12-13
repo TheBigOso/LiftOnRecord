@@ -1,0 +1,11 @@
+$ python3 scripts/check-fresh-ideas.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 100, "failed": 0}
+$ python3 scripts/check-pick.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 85,
+ "fails": [
+  "phone no banner on Free"
+ ]
+}

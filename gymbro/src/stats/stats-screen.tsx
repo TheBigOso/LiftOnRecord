@@ -11,7 +11,7 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, TextLink } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { Favorites } from '@/home/exercise-lists';
 import { useScreenSize } from '@/hooks/use-screen-size';
@@ -21,9 +21,12 @@ import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { useFinishedCompare } from '@/workout/compare';
 import { statsFocusKey } from '@/workout/sheet-rules';
 import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
+import { todayKey } from '@/home/calendar';
+import { correctedWorkouts, usePastLog } from '@/past-workouts/store';
 
 import { finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
 import { BarChart } from './bar-chart';
@@ -32,7 +35,6 @@ import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
 import { dayKey } from './adapter';
 import {
-  allWorkouts,
   dateFor,
   exerciseStats,
   inRange,
@@ -47,6 +49,7 @@ import {
   weightText,
 } from './data';
 import { setStats, useBodyWeight, useLiveExercise, useLiveTotal, useStats } from './store';
+import { YearCalendar } from './year-calendar-card';
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
@@ -69,7 +72,9 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const from = inSheet ? undefined : params.from;
   const units = today.units;
 
-  const workouts = allWorkouts(today.finished, session.history, units);
+  // With the person's edits, removed workouts and missed days logged from Past workouts (GYM-912).
+  const pastLog = usePastLog();
+  const workouts = correctedWorkouts(today.finished, session.history, units, pastLog, todayKey());
   // The first of today's finished workouts, else the newest finished one in the history (GYM-144).
   const shown = workouts.find((workout) => workout.today === today.finished[0] && workout.today) ?? workouts.find((workout) => !workout.today);
   // In the sheet over a workout, Show for starts on the exercise on the page when the workout shown has it (GYM-251).
@@ -152,6 +157,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const liveTotal = useLiveTotal(liveView === 'total' ? liveQuery : null);
   const liveExercise = useLiveExercise(liveView === 'total' ? null : liveQuery, liveView === 'total' ? undefined : liveView);
   const bodyWeight = useBodyWeight(units, String(today.finished.length));
+  // Compared with last time from the server for a finished workout of today (GYM-226); empty keeps the stand-in.
+  const serverCompare = useFinishedCompare(shown?.today);
 
   const empty = (
     <View style={styles.card} testID="stats-empty">
@@ -160,6 +167,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       </Text>
       <Text style={type.body}>Finish your first workout to see your stats here.</Text>
       <Button label="Start workout" variant="primary" testID="stats-start-workout" onPress={() => goTo(screens.home.path)} />
+      <TextLink label="Log a past workout" testID="stats-log-past" onPress={() => goTo(screens.logPastWorkout.path)} />
     </View>
   );
 
@@ -240,7 +248,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               spoken: `${bar.name}: ${weightText(bar.moved, units)}, ${numberText(bar.reps)} reps`,
             }))}
           />
-          <ExercisesTable workouts={workouts} shown={shown} units={units} />
+          <ExercisesTable workouts={workouts} shown={shown} units={units} serverRows={serverCompare} />
           <ScoreCard moved={total.moved} bestLift={total.bestLift} bodyWeight={bodyWeight} units={units} rangeWord={rangeWord} />
         </>
       );
@@ -293,7 +301,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               }))}
             />
           )}
-          <SetsTable exercise={exercise} before={lastTime(workouts, shown, exercise.id)} units={units} />
+          <SetsTable exercise={exercise} before={lastTime(workouts, shown, exercise.id)} units={units} serverRows={serverCompare} />
           <ScoreCard moved={stats.moved} bestLift={stats.top} bodyWeight={bodyWeight} units={units} rangeWord={rangeWord} />
         </>
       );
@@ -310,6 +318,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           <Text style={type.small} testID="stats-workout-name">
             {shown.name}
           </Text>
+          <TextLink label="Past workouts" testID="stats-past-workouts" onPress={() => goTo(screens.pastWorkouts.path)} />
         </View>
         <View style={styles.card} testID="stats-what-to-show">
           <View style={wide ? styles.showForWide : undefined}>
@@ -365,6 +374,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               </View>
             ) : null}
             {body}
+            {/* Your year (GYM-913): every day of the year, tap one to see its workouts. Not in the sheet over a workout. */}
+            {shown && !inSheet ? <YearCalendar /> : null}
             {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
             <NotTrainedCard />
             {testBuild && !inSheet ? (

@@ -9,7 +9,7 @@ import { useCallback, useRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 
 import { SwitchRow } from '@/profile/ui';
@@ -17,7 +17,7 @@ import { setSession, useSession } from '@/state/session';
 
 import { goalFor, goals, styleFor, styles as workoutStyles } from './options';
 import { useReturn } from './came-from';
-import { pickGoal, pickStyle, saveWorkoutSettings, startEditing, useWorkoutSettings } from './store';
+import { pickGoal, pickStyle, saveWorkoutSettings, setKeepScreenAwake, startEditing, useWorkoutSettings } from './store';
 
 /** On the web, Space and Enter pick a radio card the way a keyboard person expects. */
 function keyboardPick(pick: () => void) {
@@ -193,6 +193,22 @@ export function WorkoutSettingsScreen() {
             </View>
           </View>
 
+          {/* Keep the screen awake during a workout (Ryan, 2026-12-12, with GYM-916). On by default; changes right away. */}
+          <View style={styles.section} testID="keep-awake-section">
+            <Text accessibilityRole="header" style={type.heading}>
+              Screen
+            </Text>
+            <View style={styles.card}>
+              <SwitchRow
+                label="Keep the screen awake during a workout"
+                hint="Your phone will not dim or lock while a workout is in progress. Off: it sleeps as normal. Changes right away."
+                on={settings.keepScreenAwake}
+                onChange={setKeepScreenAwake}
+                testID="keep-awake-switch"
+              />
+            </View>
+          </View>
+
           {!wide && saveBlock}
         </View>
         {wide && (
@@ -262,7 +278,7 @@ const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   error: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: colors.text,
     padding: spacing.md,
     borderRadius: radius.md,

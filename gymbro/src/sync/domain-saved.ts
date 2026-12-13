@@ -8,7 +8,8 @@
  *   own clock); the row stays in Recently removed for 30 days and restore_saved_workout() brings it back.
  *   is_coach marks the one workout accepted from the AI coach.
  * - saved_workout_exercises: the exercises of a saved workout in order (key saved_workout_id and exercise_id),
- *   sets as jsonb [{weight, reps, half, drop_set}] in the saved workout's unit. An exercise taken out of a saved
+ *   sets as jsonb [{weight, reps, half, drop_set, warm_up?, seconds?}] in the saved workout's unit, and superset_group
+ *   (GYM-915, migration 11915): exercises with the same number are a superset, so a saved superset loads back paired. An exercise taken out of a saved
  *   workout is marked with deleted_at (own-row update), so the removal reaches the person's other devices.
  *
  * Pure TypeScript with relative imports only, so the node unit test (domain-saved.test.ts) can drive it with a
@@ -22,7 +23,7 @@ import type { Row } from './types';
 
 export type SavedUnit = 'lb' | 'kg';
 
-export type SavedSetInput = { weight: number; reps: number; half?: boolean; dropSet?: boolean };
+export type SavedSetInput = { weight: number; reps: number; half?: boolean; dropSet?: boolean; warmUp?: boolean; seconds?: number | null };
 
 export type SavedWorkoutInput = {
   /** Made on the phone (a uuid), so a resend never makes a second row. */
@@ -35,7 +36,11 @@ export type SavedWorkoutInput = {
   isCoach?: boolean;
   /** The finished workout it was saved from, if any (saving it twice keeps one copy on the server). */
   sourceSessionId?: string | null;
-  exercises: { exerciseId: string; sets: SavedSetInput[] }[];
+  /**
+   * supersetGroup (GYM-915): exercises with the same number, 1 to 99, are done as a superset. Null takes an exercise
+   * out of its superset; left out, the column is not sent at all.
+   */
+  exercises: { exerciseId: string; sets: SavedSetInput[]; supersetGroup?: number | null }[];
 };
 
 /** A saved workout as the device knows it, with its live exercises in order. */
@@ -48,7 +53,12 @@ export type SavedWorkoutRead = {
   isCoach: boolean;
   removedAt: string | null;
   updatedAt: string;
-  exercises: { exerciseId: string; sets: { weight: number; reps: number; half: boolean; dropSet: boolean }[] }[];
+  exercises: {
+    exerciseId: string;
+    sets: { weight: number; reps: number; half: boolean; dropSet: boolean; warmUp: boolean; seconds: number | null }[];
+    /** The superset the exercise belongs to (GYM-915), null when none. */
+    supersetGroup: number | null;
+  }[];
 };
 
 /** A row of Recently removed workouts (GYM-201). */
@@ -63,19 +73,34 @@ const EXERCISE_ID = /^[a-z0-9][a-z0-9-]{0,99}$/;
 const round1 = (value: number) => Math.round(value * 10) / 10;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
+/** Up to 20 set rows per saved exercise (training_valid_saved_sets, migration 11915; GYM-915, was 10). */
+export const MAX_SAVED_SETS = 20;
+
 /**
- * The sets as the server accepts them (training_valid_saved_sets in 2030): 1 to 10 rows, weight 0 to 9999 and reps
- * 1 to 999 with one decimal, only the last row a half set. Returns null when nothing is left to save.
+ * The sets as the server accepts them (training_valid_saved_sets, 2030 and 11915): 1 to 20 rows, weight 0 to 9999 and
+ * reps 1 to 999 with one decimal, only the last row a half set. warm_up is written only on a warm-up row and seconds
+ * only with a whole number 1 to 3600, so rows without them look exactly as before. Returns null when nothing is left.
  */
 export function cleanSavedSets(sets: SavedSetInput[]): Row[] | null {
-  const kept = sets.filter((set) => Number.isFinite(set.weight) && Number.isFinite(set.reps)).slice(0, 10);
+  const kept = sets.filter((set) => Number.isFinite(set.weight) && Number.isFinite(set.reps)).slice(0, MAX_SAVED_SETS);
   if (kept.length === 0) return null;
-  return kept.map((set, index) => ({
-    weight: round1(clamp(set.weight, 0, 9999)),
-    reps: round1(clamp(set.reps, 1, 999)),
-    half: !!set.half && index === kept.length - 1,
-    drop_set: !!set.dropSet,
-  })) as unknown as Row[];
+  return kept.map((set, index) => {
+    const seconds = set.seconds == null || !Number.isFinite(set.seconds) ? null : Math.round(set.seconds);
+    return {
+      weight: round1(clamp(set.weight, 0, 9999)),
+      reps: round1(clamp(set.reps, 1, 999)),
+      half: !!set.half && index === kept.length - 1,
+      drop_set: !!set.dropSet,
+      ...(set.warmUp ? { warm_up: true } : {}),
+      ...(seconds !== null && seconds >= 1 && seconds <= 3600 ? { seconds } : {}),
+    };
+  }) as unknown as Row[];
+}
+
+/** A superset number as saved_workout_exercises.superset_group takes it: a whole number 1 to 99, else null. */
+export function cleanSupersetGroup(value: number | null | undefined): number | null {
+  if (value == null || !Number.isInteger(value) || value < 1 || value > 99) return null;
+  return value;
 }
 
 /** The live exercise rows of one saved workout on this device, in order. */
@@ -102,11 +127,11 @@ export async function saveSavedWorkout(engine: SyncEngine, userId: string, input
     source_session_id: input.sourceSessionId ?? null,
     removed_at: null,
   });
-  const keep: { exerciseId: string; sets: Row[] }[] = [];
+  const keep: { exerciseId: string; sets: Row[]; group?: number | null }[] = [];
   for (const exercise of input.exercises) {
     const sets = cleanSavedSets(exercise.sets);
     if (!sets || !EXERCISE_ID.test(exercise.exerciseId) || keep.some((k) => k.exerciseId === exercise.exerciseId)) continue;
-    keep.push({ exerciseId: exercise.exerciseId, sets });
+    keep.push({ exerciseId: exercise.exerciseId, sets, ...(exercise.supersetGroup === undefined ? {} : { group: cleanSupersetGroup(exercise.supersetGroup) }) });
   }
   const ids = new Set(keep.map((k) => k.exerciseId));
   for (const row of await exerciseRows(engine, input.id)) {
@@ -122,6 +147,7 @@ export async function saveSavedWorkout(engine: SyncEngine, userId: string, input
       user_id: userId,
       position,
       sets: keep[position].sets,
+      ...(keep[position].group === undefined ? {} : { superset_group: keep[position].group }),
       deleted_at: null,
     });
   }
@@ -146,6 +172,8 @@ function readSets(value: unknown): SavedWorkoutRead['exercises'][number]['sets']
     reps: Number(set.reps ?? 0),
     half: set.half === true,
     dropSet: set.drop_set === true,
+    warmUp: set.warm_up === true,
+    seconds: typeof set.seconds === 'number' ? set.seconds : null,
   }));
 }
 
@@ -159,7 +187,11 @@ async function readWorkout(engine: SyncEngine, row: Row): Promise<SavedWorkoutRe
     isCoach: row.is_coach === true,
     removedAt: row.removed_at ? String(row.removed_at) : null,
     updatedAt: String(row.updated_at ?? ''),
-    exercises: (await exerciseRows(engine, row.id)).map((e) => ({ exerciseId: String(e.exercise_id), sets: readSets(e.sets) })),
+    exercises: (await exerciseRows(engine, row.id)).map((e) => ({
+      exerciseId: String(e.exercise_id),
+      sets: readSets(e.sets),
+      supersetGroup: cleanSupersetGroup(e.superset_group == null ? null : Number(e.superset_group)),
+    })),
   };
 }
 

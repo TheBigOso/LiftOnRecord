@@ -108,17 +108,19 @@ select pg_temp.ok((select count(*) from public.stats_exercise_periods('barbell-b
 insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps, done, logged_at) values
   -- Ties 1 Dec's 102.5 x 3: no record.
   ('20020000-0000-0000-0000-00000000a302', '20020000-0000-0000-0000-0000000005a3', 'barbell-bench-press', 2, 102.5, 'kg', 3, true, '2026-12-08 17:05Z'),
-  -- 105 x 3: heaviest in 90 days (June's 200 is older), heaviest for 3 reps ever and in 90 days.
+  -- 105 x 3: heaviest in 90 days (June's 200 is older). Nothing earlier at 105 kg, and its one-rep max and set are
+  -- smaller than earlier ones (GYM-915 kinds).
   ('20020000-0000-0000-0000-00000000a303', '20020000-0000-0000-0000-0000000005a3', 'barbell-bench-press', 3, 105, 'kg', 3, true, '2026-12-08 17:10Z'),
   -- 210 x 4: beats everything, every kind, both levels.
   ('20020000-0000-0000-0000-00000000a304', '20020000-0000-0000-0000-0000000005a3', 'barbell-bench-press', 4, 210, 'kg', 4, true, '2026-12-08 17:15Z');
 select pg_temp.ok((select count(*) from public.set_records('20020000-0000-0000-0000-00000000a301')) = 0, '60 x 10 beats nothing');
 select pg_temp.ok((select count(*) from public.set_records('20020000-0000-0000-0000-00000000a302')) = 0, 'a tie is no record');
 select pg_temp.ok((select string_agg(scope || ':' || kind, ',') from public.set_records('20020000-0000-0000-0000-00000000a303'))
-  = 'best_ever:heaviest_for_reps,90_days:heaviest,90_days:heaviest_for_reps', '105 x 3 records, biggest first');
+  = '90_days:heaviest', '105 x 3 records, biggest first');
 select pg_temp.ok((select previous_best = 102.5 and value = 105 and unit = 'kg' from public.set_records('20020000-0000-0000-0000-00000000a303') where scope = '90_days' and kind = 'heaviest'), '105 x 3 beats 102.5');
 select pg_temp.ok((select string_agg(scope || ':' || kind, ',') from public.set_records('20020000-0000-0000-0000-00000000a304'))
-  = 'best_ever:heaviest,best_ever:most_volume,90_days:heaviest,90_days:most_volume', '210 x 4: heaviest and most volume, ever and in 90 days (nobody did 4 reps before)');
+  = 'best_ever:heaviest,best_ever:best_one_rep_max,best_ever:most_volume,90_days:heaviest,90_days:best_one_rep_max,90_days:most_volume',
+  '210 x 4: heaviest, one-rep max and biggest set, ever and in 90 days (nothing earlier at 210 kg)');
 select pg_temp.ok((select count(*) from public.set_records('20020000-0000-0000-0000-00000000a001')) = 0, 'first ever set is no record');
 select pg_temp.ok((select count(*) from public.set_records('20020000-0000-0000-0000-00000000a204')) = 0, 'bodyweight set is no record');
 select pg_temp.ok((select count(*) from public.set_records('20020000-0000-0000-0000-00000000a203')) = 0, 'removed set is no record');

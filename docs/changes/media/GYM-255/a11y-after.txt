@@ -1,0 +1,7 @@
+== decided: Ryan's bright orange (white bold lettering on #FF7A1A, not counted as failed): 5
+DECIDED white-on-orange | History | history-day-# "11" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "3" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "7" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "9" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-mode-month "Month" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 15 px), bold | phone,tablet,desktop,narrow,small
+{"checks": 41892, "screens": 21, "sizes": ["phone", "tablet", "desktop", "narrow", "small"], "texts_seen": 9829, "icons_seen": 2589, "controls_seen": 6430, "text_over_pictures_skipped": 4, "contrast": 0, "notbold": 0, "icon": 0, "tap": 0, "name": 0, "role": 0, "size": 0, "scroll": 0, "bar": 0, "load": 0, "decided_white_on_orange": 5, "failed": 0}

@@ -1,0 +1,65 @@
+{
+  "shots": [
+    {
+      "name": "workout-record-message",
+      "path": "/workout?exercises=barbell-bench-press,push-up&noAds=1&plan=pro&server=stand-in",
+      "steps": [
+        { "waitFor": "sets-card" }, { "wait": 1000 },
+        { "click": "set-1" }, { "click": "set-done-1" }, { "wait": 500 },
+        { "click": "set-2" }, { "click": "set-weight-more-2" }, { "click": "set-done-2" }, { "wait": 900 },
+        { "scroll": "record-message" }, { "wait": 500 }
+      ]
+    },
+    {
+      "name": "workout-compared-server",
+      "path": "/workout?exercises=barbell-bench-press,push-up&noAds=1&plan=pro&server=stand-in",
+      "steps": [
+        { "waitFor": "sets-card" }, { "wait": 1000 },
+        { "click": "set-1" }, { "click": "set-done-1" }, { "wait": 500 },
+        { "click": "set-2" }, { "click": "set-weight-more-2" }, { "click": "set-done-2" }, { "wait": 900 },
+        { "scroll": "your-stats" }, { "wait": 700 }
+      ]
+    },
+    {
+      "name": "workout-compared-switch-off",
+      "path": "/workout?exercises=barbell-bench-press,push-up&noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "sets-card" }, { "wait": 1000 },
+        { "click": "set-1" }, { "click": "set-done-1" }, { "wait": 500 },
+        { "click": "set-2" }, { "click": "set-weight-less-2" }, { "click": "set-done-2" }, { "wait": 900 },
+        { "scroll": "your-stats" }, { "wait": 700 }
+      ]
+    },
+    {
+      "name": "stats-compared-server",
+      "path": "/stats?finished=all&from=finish&plan=pro&server=stand-in",
+      "steps": [ { "waitFor": "stats-table" }, { "wait": 1200 }, { "scroll": "stats-table" }, { "wait": 600 } ]
+    },
+    {
+      "name": "stats-compared-switch-off",
+      "path": "/stats?finished=all&from=finish&plan=pro",
+      "steps": [ { "waitFor": "stats-table" }, { "wait": 1200 }, { "scroll": "stats-table" }, { "wait": 600 } ]
+    },
+    {
+      "name": "record-flow",
+      "path": "/workout?exercises=barbell-bench-press,push-up&noAds=1&plan=pro&server=stand-in",
+      "record": true,
+      "sizes": ["phone"],
+      "steps": [
+        { "waitFor": "sets-card" }, { "wait": 1200 },
+        { "click": "set-1" }, { "wait": 600 }, { "click": "set-done-1" }, { "wait": 900 },
+        { "click": "set-2" }, { "wait": 600 }, { "click": "set-weight-more-2" }, { "wait": 600 }, { "click": "set-done-2" }, { "wait": 1800 },
+        { "scroll": "your-stats" }, { "wait": 2000 }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-compare-last.py 10",
+    "python3 scripts/check-records-screens.py phone 10",
+    "python3 scripts/check-records-screens.py tablet 10",
+    "python3 scripts/check-records-screens.py desktop 10",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-stats.py phone 1",
+    "python3 scripts/check-stats-server.py 1"
+  ]
+}

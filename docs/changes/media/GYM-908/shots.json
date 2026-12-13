@@ -1,0 +1,17 @@
+{
+  "shots": [
+    { "name": "home-fresh-ideas", "path": "/", "steps": [ { "waitFor": "week-strip" }, { "wait": 800 }, { "scroll": "fresh-ideas" }, { "wait": 600 } ] },
+    { "name": "home-shuffled", "path": "/", "steps": [ { "waitFor": "fresh-ideas" }, { "scroll": "fresh-ideas" }, { "click": "fresh-ideas-shuffle" }, { "wait": 600 }, { "scroll": "fresh-ideas" }, { "wait": 400 } ] },
+    { "name": "home-dumbbells-only", "path": "/", "steps": [ { "waitFor": "fresh-ideas" }, { "scroll": "fresh-ideas" }, { "click": "fresh-ideas-equipment" }, { "click": "fresh-ideas-equipment-1" }, { "wait": 600 }, { "scroll": "fresh-ideas" }, { "wait": 400 } ] },
+    { "name": "no-logs-hidden", "path": "/?history=0", "steps": [ { "waitFor": "week-strip" }, { "wait": 1200 } ] },
+    { "name": "list-never-tried", "path": "/pick-exercises?step=exercises&selected=Chest", "steps": [ { "waitFor": "never-tried" }, { "click": "never-tried" }, { "wait": 700 } ] },
+    { "name": "list-shares-equipment", "path": "/", "steps": [ { "waitFor": "fresh-ideas" }, { "scroll": "fresh-ideas" }, { "click": "fresh-ideas-equipment" }, { "click": "fresh-ideas-equipment-1" }, { "wait": 400 }, { "click": "not-trained-more" }, { "wait": 400 }, { "click": "not-trained-chest" }, { "waitFor": "pick-exercises-step" }, { "click": "never-tried" }, { "wait": 700 } ] },
+    {
+      "name": "fresh-ideas-flow",
+      "path": "/",
+      "record": true,
+      "steps": [ { "waitFor": "fresh-ideas" }, { "wait": 600 }, { "scroll": "fresh-ideas" }, { "wait": 900 }, { "click": "fresh-ideas-shuffle" }, { "wait": 1000 }, { "click": "fresh-ideas-shuffle" }, { "wait": 1000 }, { "click": "fresh-ideas-equipment" }, { "wait": 600 }, { "click": "fresh-ideas-equipment-1" }, { "wait": 1200 }, { "click": "not-trained-more" }, { "wait": 400 }, { "click": "not-trained-chest" }, { "waitFor": "pick-exercises-step" }, { "wait": 800 }, { "click": "never-tried" }, { "wait": 1500 } ]
+    }
+  ],
+  "checks": ["python3 scripts/check-fresh-ideas.py 10", "python3 scripts/check-pick.py phone 1"]
+}

@@ -13,7 +13,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button, TextLink } from '@/components/button';
 import { TextField, type TextFieldHandle } from '@/components/text-field';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import type { Outcome, TwoFactorStart } from './server';
 
@@ -161,6 +161,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     flexShrink: 1,
   },
-  message: { minHeight: 18, fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 18, color: '#FFA35C' },
+  message: { minHeight: 20, fontFamily: fonts.bodySemiBold, fontSize: textSize.body, lineHeight: 20, color: '#FFA35C' },
   linkRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
 });

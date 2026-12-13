@@ -1,0 +1,29 @@
+# With the fix (PR head e70a93b7):
+# RECHECK n=11 first=11 afterEdit1=11 deletedAfterEdit1=- afterEdit2=11 deleted=- set1.weight=500 set11.reps=3 numbers=1,2,3,4,5,6,7,8,9,10,11
+# RECHECK n=15 first=15 afterEdit1=15 deletedAfterEdit1=- afterEdit2=15 deleted=- set1.weight=500 set15.reps=3 numbers=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+# RECHECK n=20 first=20 afterEdit1=20 deletedAfterEdit1=- afterEdit2=20 deleted=- set1.weight=500 set20.reps=3 numbers=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+# RECHECK cut 20->12 live=12 deleted=13,14,15,16,17,18,19,20
+# Subtest: recheck: edit of a 11-set past workout keeps every set
+ok 1 - recheck: edit of a 11-set past workout keeps every set
+# Subtest: recheck: edit of a 15-set past workout keeps every set
+ok 2 - recheck: edit of a 15-set past workout keeps every set
+# Subtest: recheck: edit of a 20-set past workout keeps every set
+ok 3 - recheck: edit of a 20-set past workout keeps every set
+# Subtest: recheck: cutting a 20-set workout to 12 removes only sets 13 to 20
+ok 4 - recheck: cutting a 20-set workout to 12 removes only sets 13 to 20
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.500292
+
+# Negative control: the same test with the old limit put back (Math.min(10, ...)):
+# RECHECK n=11 first=11 afterEdit1=10 deletedAfterEdit1=11 afterEdit2=11 deleted=- set1.weight=500 set11.reps=3 numbers=1,2,3,4,5,6,7,8,9,10,11
+# RECHECK n=15 first=15 afterEdit1=10 deletedAfterEdit1=11,12,13,14,15 afterEdit2=15 deleted=- set1.weight=500 set15.reps=3 numbers=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+# RECHECK n=20 first=20 afterEdit1=10 deletedAfterEdit1=11,12,13,14,15,16,17,18,19,20 afterEdit2=20 deleted=- set1.weight=500 set20.reps=3 numbers=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+# RECHECK cut 20->12 live=10 deleted=11,12,13,14,15,16,17,18,19,20
+# pass 0
+# fail 4

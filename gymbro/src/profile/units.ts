@@ -4,6 +4,8 @@
  * so switching units and back never drifts (100 lb shows 100 lb again).
  */
 
+import { normalizeDecimal } from '../numbers/trusted';
+
 export type Units = 'lb' | 'kg';
 
 /** A height as typed: whole inches with one decimal (ft mode) or centimetres (cm mode). */
@@ -83,9 +85,12 @@ export function weightText(weight: Weight, units: Units): string {
   return `${num(weightValue(weight, units))} ${units}`;
 }
 
-/** Reads a typed body weight: digits with at most one decimal, above 0. There is no upper limit (Ryan, 2026-12-07). */
+/**
+ * Reads a typed body weight: digits with at most one decimal, above 0. There is no upper limit (Ryan, 2026-12-07).
+ * A decimal comma counts as the point: "62,5" is 62.5 (GYM-917).
+ */
 export function parseWeight(text: string, units: Units): Weight | null {
-  const clean = text.trim();
+  const clean = normalizeDecimal(text);
   if (!/^\d+(?:\.\d)?$/.test(clean)) return null;
   const value = Number(clean);
   if (!(value > 0)) return null;

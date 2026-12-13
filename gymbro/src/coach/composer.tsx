@@ -6,7 +6,7 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 import { editDraft, maxMessageLength, send, startVideo, toggleTalk } from './actions';
 import { quickQuestions } from './stand-in';
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   },
   banner: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

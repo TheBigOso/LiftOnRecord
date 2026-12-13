@@ -10,7 +10,8 @@ For each exercise it opens Pick exercises on the exercise's group and checks:
   - dragging sideways a quarter of the box turns the model 90 degrees (GYM-52.1), an up-and-down drag does not turn
     it, and Front straightens it again,
   - no console errors and no page errors while it is open.
-Once per run it also checks that all nine muscle group tiles on Home show their picture.
+Once per run it also checks that all nine muscle group tiles on Home and on Pick exercises show their picture
+(GYM-236, see tile_pictures.py). `check-top50.py phone tiles` checks only the tiles.
 
 Build a TEST build and serve it first (from gymbro/):
     flock -o /tmp/gym-heavy.lock env EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear
@@ -24,7 +25,7 @@ Prints the number of checks, every failure and a line per exercise.
 """
 import asyncio, io, json, os, sys
 from playwright.async_api import async_playwright
-from PIL import Image, ImageChops
+from tile_pictures import check_tile_pictures
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8291')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,6 +52,7 @@ def ok(cond, msg):
 
 def changed_share(a, b):
     """The share of pixels that differ clearly between two screenshots of the same size."""
+    from PIL import Image, ImageChops  # loaded here, so `check-top50.py <size> tiles` runs without Pillow
     ia, ib = Image.open(io.BytesIO(a)).convert('RGB'), Image.open(io.BytesIO(b)).convert('RGB')
     if ia.size != ib.size:
         return 1.0
@@ -60,6 +62,7 @@ def changed_share(a, b):
 
 def drawn_share(png):
     """The share of pixels that are not the scene background, so a blank or black canvas scores near 0."""
+    from PIL import Image, ImageChops
     im = Image.open(io.BytesIO(png)).convert('RGB')
     bg = Image.new('RGB', im.size, BACKGROUND)
     diff = ImageChops.difference(im, bg).convert('L').point(lambda v: 255 if v > 24 else 0)
@@ -92,12 +95,11 @@ async def visible(pg, selector):
 
 
 async def check_tiles(pg, size):
-    await pg.goto(BASE + '/?noAds=1', wait_until='networkidle')
-    await pg.wait_for_timeout(800)
-    for group in GROUPS:
-        sel = f'[data-testid="muscle-picture-{group}"]'
-        await wait_for(pg, 's => { const b = document.querySelector(s); const i = b && b.querySelector("img"); return !!i && i.complete && i.naturalWidth > 0; }', sel, 5000)
-        ok(await image_loaded(pg, sel), f'{size} Home tile {group} has no picture')
+    """The nine muscle group pictures (GYM-236) on Home and on Pick exercises (Muscle groups step)."""
+    for label, path, root in (('Home', '/?noAds=1', '[data-testid="screen-3"]'), ('Pick', '/pick-exercises?noAds=1', '[data-testid="screen-4"]')):
+        await pg.goto(BASE + path, wait_until='networkidle')
+        await pg.wait_for_timeout(800)
+        await check_tile_pictures(pg, root, GROUPS, ok, f'{size} {label} tiles:')
 
 
 async def check_one(pg, size, row, top_count, errs, shots):
@@ -214,7 +216,7 @@ async def run(size, rows, out, shots):
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         await check_tiles(pg, size)
         tile_errs = [e for e in errs if not any(word in e for word in IGNORED)]
-        ok(not tile_errs, f'{size} Home console errors {tile_errs[:3]}')
+        ok(not tile_errs, f'{size} Home and Pick console errors {tile_errs[:3]}')
         for row in rows:
             results.append(await check_one(pg, size, row, counts[row['group']], errs, shots))
         await b.close()
@@ -234,7 +236,9 @@ def main():
     size = args[0] if args else 'phone'
     rest = args[1:]
     rows = json.load(open(os.path.join(ROOT, 'src/data/top50.json')))
-    if len(rest) == 1 and rest[0].isdigit():
+    if rest == ['tiles']:
+        rows = []
+    elif len(rest) == 1 and rest[0].isdigit():
         n = int(rest[0])
         step = max(1, len(rows) // n)
         rows = rows[::step][:n]

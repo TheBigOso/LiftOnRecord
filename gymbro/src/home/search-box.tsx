@@ -16,7 +16,7 @@ import { screens } from '@/shell/routes';
 import { openPickExercises } from '@/pick/enter';
 import { setSession, useSession } from '@/state/session';
 
-import { search } from './search';
+import { search, warmSearch } from './search';
 
 export const searchLabel = 'Search muscle groups and exercises';
 
@@ -63,7 +63,10 @@ export function SearchBox({ floating = false }: { floating?: boolean }) {
           onKeyPress={(event) => {
             if (event.nativeEvent.key === 'Escape') setSession({ searchText: '' });
           }}
-          onFocus={() => setFocused(true)}
+          onFocus={() => {
+            setFocused(true);
+            warmSearch();
+          }}
           onBlur={() => setFocused(false)}
           style={styles.input}
         />

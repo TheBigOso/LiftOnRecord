@@ -4,29 +4,33 @@
  * so each works on stand-in data in this session only (see stand-in.ts).
  */
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
-import type { Exercise } from '@/pick/library';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 import { useTodayWorkout, type PlannedSet } from '@/state/today-workout';
 import { BarChart } from '@/stats/bar-chart';
-import { allWorkouts, rangeStops } from '@/stats/data';
+import { todayKey } from '@/home/calendar';
+import { correctedWorkouts, usePastLog } from '@/past-workouts/store';
+import { rangeStops } from '@/stats/data';
 import { RangeSlider, rangeIds } from '@/stats/range-slider';
 
 import { formatNumber } from './sets';
 import { useAppTeamAdmin } from './app-team';
+import { lastTimeOnDevice, refreshCompare, useServerCompare } from './compare';
+import { checkedNumbers, compare, covers, deviceRows, workoutLine } from './compare-last';
 import { appTeamDraft, appTeamPostedText, appTeamReply, canReplyAsAppTeam, commentThreads } from './comment-threads';
 import { addWaiting, commentsFor, newCommentId, setComments, toggleLike, useCommunity } from './community';
-import { timeText, youTubeId, type Comment } from './stand-in';
+import { timeText, youTubeId, type Comment, type RelatedCard, type RelatedExercises } from './stand-in';
 import { suggestionKinds } from './suggestion-limit';
 import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
+import { LastSessions } from './last-sessions-view';
 import { openingStop, rangeStats, sessionsFor } from './your-stats';
 import { WatchItDone } from './watch-it-done';
 
@@ -64,7 +68,11 @@ export function YourStats({
 }) {
   const session = useSession();
   const today = useTodayWorkout();
+  const pastLog = usePastLog();
   const [stop, setStopState] = useState(yourStatsStop);
+  const serverRows = useServerCompare();
+  // A new exercise on screen asks compare_with_last again (server builds; nothing is asked with the switch off).
+  useEffect(() => refreshCompare(), []);
   if (plan === 'free') {
     return (
       <Section title="Your stats" testID="your-stats" onLayout={onLayout}>
@@ -82,7 +90,14 @@ export function YourStats({
     setStopState(next);
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
-  const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows), days, units);
+  // One list of this exercise's sessions feeds the range numbers and the last 10 sessions (GYM-913). It is read
+  // through the past workouts log (GYM-912), so an edited, added or deleted past workout shows here too.
+  const sessions = sessionsFor(correctedWorkouts(today.finished, session.history, units, pastLog, todayKey()), id, rows);
+  const stats = rangeStats(sessions, days, units);
+  // Compared with last time (GYM-226): the server's compare_with_last rows when they hold every set checked here,
+  // else the same rows made from the copy on the device (switch off, no signal, or a set still being sent).
+  const deviceCopy = deviceRows(id, rows, lastTimeOnDevice(session, today, id), units);
+  const compared = workoutLine(compare(covers(serverRows, id, checkedNumbers(rows)) ? serverRows : deviceCopy, id, units), units);
   const { bars, best, bodyweight } = stats;
   const spokenSet = (weight: number, reps: number) => (weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
   const what = bodyweight ? 'Reps in the top set' : 'Top set';
@@ -91,6 +106,11 @@ export function YourStats({
       {stats.comparison ? (
         <Text style={type.bodyBold} testID="stats-compare" accessibilityLiveRegion="polite">
           {stats.comparison}
+        </Text>
+      ) : null}
+      {compared ? (
+        <Text style={type.body} testID="stats-compare-last" accessibilityLiveRegion="polite">
+          {compared}
         </Text>
       ) : null}
       <RangeSlider value={stop} onChange={setStop} rangeWord={rangeWord} ids={rangeIds} />
@@ -118,6 +138,8 @@ export function YourStats({
           spoken: `${bar.label}${bar.today && bar.label !== 'Today' ? ', today' : ''}: ${spokenSet(bar.weight, bar.reps)}`,
         }))}
       />
+      {/* The newest 10 sessions and their curve, whatever the range (GYM-913). */}
+      <LastSessions sessions={sessions} units={units} />
       <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} />
     </Section>
   );
@@ -140,7 +162,7 @@ export function Related({
   onAdd,
   canChange,
 }: {
-  related: { easier: Exercise[]; harder: Exercise[]; similar: Exercise[] };
+  related: RelatedExercises;
   onLayout?: Layout;
   onAll: () => void;
   onSwap: (id: string) => void;
@@ -151,13 +173,13 @@ export function Related({
 }) {
   const [chosen, setChosen] = useState('');
   const [message, setMessage] = useState('');
-  const card = (exercise: Exercise, kind: string) => {
+  const card = ({ exercise, kind, detail }: RelatedCard) => {
     const on = chosen === exercise.id;
     return (
       <Pressable
         key={exercise.id}
         accessibilityRole="button"
-        accessibilityLabel={`${kind}: ${exercise.name}`}
+        accessibilityLabel={`${kind}: ${exercise.name}${detail ? `, ${detail}` : ''}`}
         accessibilityState={{ selected: on }}
         aria-pressed={on}
         testID={`related-${exercise.id}`}
@@ -170,18 +192,21 @@ export function Related({
         <Text numberOfLines={2} style={type.bodyBold}>
           {exercise.name}
         </Text>
+        {detail ? <Text style={type.small}>{detail}</Text> : null}
       </Pressable>
     );
   };
+  const steps = [...related.easier, ...related.harder];
   return (
     <Section title="Easier, harder, similar" testID="related" onLayout={onLayout}>
-      <View style={styles.relGrid}>
-        {related.easier.map((e) => card(e, 'Easier'))}
-        {related.harder.map((e) => card(e, 'Harder'))}
+      {steps.length ? <View style={styles.relGrid}>{steps.map(card)}</View> : null}
+      <Text style={type.bodyBold}>Variations of this</Text>
+      <View style={styles.relGrid} testID="variations">
+        {related.variations.map(card)}
       </View>
-      <Text style={type.bodyBold}>Similar exercises</Text>
-      <View style={styles.relGrid}>{related.similar.map((e) => card(e, 'Similar'))}</View>
-      <Text style={type.small}>Stand-in picks from the same muscle group until the catalog links exercises (GYM-54).</Text>
+      <Text style={type.small}>
+        Same main muscle with the same equipment first, then other equipment, then one step easier or harder.
+      </Text>
       <Note text={message} testID="related-message" />
       <View style={ui.row}>
         <Button
@@ -491,6 +516,6 @@ const styles = StyleSheet.create({
   reply: { marginLeft: spacing.lg, borderLeftWidth: 3, borderLeftColor: colors.accent },
   author: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   badge: { backgroundColor: colors.accent, borderRadius: radius.sm, paddingHorizontal: 8, paddingVertical: 2 },
-  badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  badgeText: type.tag,
   teamNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.accentSoft },
 });

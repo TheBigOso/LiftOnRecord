@@ -243,6 +243,303 @@ async fn suspicious_new_sets_are_held_for_review_once() {
     assert_eq!(count, 4);
 }
 
+// GYM-915: a warm-up set is never held and never counts as the previous best.
+#[tokio::test]
+async fn warm_up_sets_are_never_held_or_the_previous_best() {
+    let (pool, _g) = fresh(DB).await;
+    let u = user(&pool, None).await;
+    let t = now();
+    let s1 = session(&pool, u, t - days(3)).await;
+    set(&pool, u, s1, "bench", 200.0, "lb", 5.0, t - days(3)).await;
+    let s2 = session(&pool, u, t - days(1)).await;
+    // 300 lb is far over 220, but it is a warm-up.
+    let warm_up = set(&pool, u, s2, "bench", 300.0, "lb", 5.0, t - days(1)).await;
+    sqlx::query("update public.set_logs set warm_up = true where id = $1")
+        .bind(warm_up)
+        .execute(&pool)
+        .await
+        .unwrap();
+    // 215 lb is within 20 lb of 200 (the warm-up is not the best to beat).
+    let fine = set(
+        &pool,
+        u,
+        s2,
+        "bench",
+        215.0,
+        "lb",
+        5.0,
+        t - days(1) + Duration::minutes(4),
+    )
+    .await;
+    // 245 lb is more than 20 over 215.
+    let jump = set(
+        &pool,
+        u,
+        s2,
+        "bench",
+        245.0,
+        "lb",
+        5.0,
+        t - days(1) + Duration::minutes(9),
+    )
+    .await;
+
+    let report = stamp::run(&pool).await.unwrap();
+    assert_eq!(report.held, 1);
+    let held: Vec<Uuid> =
+        sqlx::query_scalar("select id from public.set_logs where held_for_review order by id")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(held, vec![jump]);
+    assert!(!held.contains(&warm_up));
+    assert!(!held.contains(&fine));
+}
+
+// ---------- Batch 3 finding F4: an edited set is judged by the 20 lb hold again ----------
+// Ryan, 2026-12-12: edited or added past workouts count on the leaderboards, and the 20 lb hold still applies.
+
+/// Changes a set the way an edit in the app does: the same row, new numbers. Runs as the database owner, so the
+/// `set_logs_rejudge` trigger (migration 11920) is what clears the stamp, exactly as for the app.
+async fn edit_set(pool: &PgPool, id: Uuid, weight: f64, unit: &str, reps: f64) {
+    sqlx::query("update public.set_logs set weight = $2, unit = $3, reps = $4 where id = $1")
+        .bind(id)
+        .bind(weight)
+        .bind(unit)
+        .bind(reps)
+        .execute(pool)
+        .await
+        .unwrap();
+}
+
+async fn held(pool: &PgPool, id: Uuid) -> bool {
+    sqlx::query_scalar("select held_for_review from public.set_logs where id = $1")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .unwrap()
+}
+
+async fn review(pool: &PgPool, id: Uuid) -> Option<(Vec<String>, String)> {
+    sqlx::query_as("select reasons, status from public.lift_reviews where set_log_id = $1")
+        .bind(id)
+        .fetch_optional(pool)
+        .await
+        .unwrap()
+}
+
+// A new 400 lb lift after a 135 lb best is held (the rule for new rows, unchanged).
+#[tokio::test]
+async fn f4_new_400_lb_lift_after_a_135_lb_best_is_held() {
+    let (pool, _g) = fresh(DB).await;
+    let u = user(&pool, None).await;
+    let t = now();
+    let s1 = session(&pool, u, t - days(3)).await;
+    let best = set(&pool, u, s1, "bench", 135.0, "lb", 5.0, t - days(3)).await;
+    let s2 = session(&pool, u, t - days(1)).await;
+    let big = set(&pool, u, s2, "bench", 400.0, "lb", 5.0, t - days(1)).await;
+
+    let report = stamp::run(&pool).await.unwrap();
+    assert_eq!((report.new_sets, report.held), (2, 1));
+    assert!(!held(&pool, best).await);
+    assert!(held(&pool, big).await);
+    assert_eq!(
+        review(&pool, big).await,
+        Some((vec!["over_previous_best".to_string()], "held".to_string()))
+    );
+    assert!(on_pro(&pool, big).await.is_some()); // judged and stamped
+}
+
+// Editing an existing 135 lb set to 400 lb is held, whether or not an earlier set exists, and the 400 does not
+// count on the leaderboard.
+#[tokio::test]
+async fn f4_editing_a_135_lb_set_to_400_lb_is_held() {
+    let (pool, _g) = fresh(DB).await;
+    let t = now();
+
+    // The only set of this exercise ever: the weight it had before the edit is the previous best.
+    let a = user(&pool, None).await;
+    go_pro(&pool, a, t - days(60)).await;
+    let sa = session(&pool, a, t - days(2)).await;
+    let only = set(&pool, a, sa, "bench", 135.0, "lb", 5.0, t - days(2)).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(!held(&pool, only).await);
+    assert_eq!(on_pro(&pool, only).await, Some(true));
+
+    edit_set(&pool, only, 400.0, "lb", 5.0).await;
+    // The edit sent it back to be judged.
+    assert_eq!(on_pro(&pool, only).await, None);
+    let report = stamp::run(&pool).await.unwrap();
+    assert_eq!((report.new_sets, report.held), (1, 1));
+    assert!(held(&pool, only).await);
+    assert_eq!(on_pro(&pool, only).await, Some(true));
+    assert_eq!(
+        review(&pool, only).await,
+        Some((vec!["over_previous_best".to_string()], "held".to_string()))
+    );
+    // Not run again, and not a second review.
+    let again = stamp::run(&pool).await.unwrap();
+    assert_eq!((again.new_sets, again.held), (0, 0));
+
+    // The leaderboard leaves the held 400 out (best 0, one held lift).
+    ranks::run(&pool).await.unwrap();
+    let r = row(&pool, a, "bench", "30d").await.unwrap();
+    assert_eq!((r.best_weight, r.moved, r.held_count), (0.0, 0.0, 1));
+
+    // An earlier best exists: the edited later set is held on the usual rule too.
+    let b = user(&pool, None).await;
+    let sb1 = session(&pool, b, t - days(5)).await;
+    set(&pool, b, sb1, "bench", 135.0, "lb", 5.0, t - days(5)).await;
+    let sb2 = session(&pool, b, t - days(1)).await;
+    let later = set(&pool, b, sb2, "bench", 135.0, "lb", 5.0, t - days(1)).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(!held(&pool, later).await);
+    edit_set(&pool, later, 400.0, "lb", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, later).await);
+
+    // The unit counts: 135 lb edited to 200 kg (440 lb) is held, 135 lb edited to 60 kg (132 lb) is not.
+    let c = user(&pool, None).await;
+    let sc = session(&pool, c, t - days(1)).await;
+    let kg_up = set(&pool, c, sc, "squat", 135.0, "lb", 5.0, t - days(1)).await;
+    let kg_ok = set(
+        &pool,
+        c,
+        sc,
+        "curl",
+        135.0,
+        "lb",
+        5.0,
+        t - days(1) + Duration::minutes(10),
+    )
+    .await;
+    stamp::run(&pool).await.unwrap();
+    edit_set(&pool, kg_up, 200.0, "kg", 5.0).await;
+    edit_set(&pool, kg_ok, 60.0, "kg", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, kg_up).await);
+    assert!(!held(&pool, kg_ok).await);
+
+    // Turning a 300 lb warm-up into a real set judges it (a warm-up is never held, a real set can be).
+    let d = user(&pool, None).await;
+    let sd1 = session(&pool, d, t - days(5)).await;
+    set(&pool, d, sd1, "bench", 135.0, "lb", 5.0, t - days(5)).await;
+    let sd2 = session(&pool, d, t - days(1)).await;
+    let warm = set(&pool, d, sd2, "bench", 300.0, "lb", 5.0, t - days(1)).await;
+    sqlx::query("update public.set_logs set warm_up = true where id = $1")
+        .bind(warm)
+        .execute(&pool)
+        .await
+        .unwrap();
+    stamp::run(&pool).await.unwrap();
+    assert!(!held(&pool, warm).await);
+    sqlx::query("update public.set_logs set warm_up = false where id = $1")
+        .bind(warm)
+        .execute(&pool)
+        .await
+        .unwrap();
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, warm).await);
+}
+
+// An edit that stays within 20 lb of the previous best, or changes nothing about the lift, is not held.
+#[tokio::test]
+async fn f4_an_edit_within_the_limit_is_not_held() {
+    let (pool, _g) = fresh(DB).await;
+    let u = user(&pool, None).await;
+    let t = now();
+    let s1 = session(&pool, u, t - days(1)).await;
+    let id = set(&pool, u, s1, "bench", 135.0, "lb", 5.0, t - days(1)).await;
+    stamp::run(&pool).await.unwrap();
+
+    // Exactly 20 lb over the weight it had: fine.
+    edit_set(&pool, id, 155.0, "lb", 5.0).await;
+    let r = stamp::run(&pool).await.unwrap();
+    assert_eq!((r.new_sets, r.held), (1, 0));
+    assert!(!held(&pool, id).await);
+    assert!(review(&pool, id).await.is_none());
+    // More reps at the same weight: judged again, still fine.
+    edit_set(&pool, id, 155.0, "lb", 8.0).await;
+    let r = stamp::run(&pool).await.unwrap();
+    assert_eq!((r.new_sets, r.held), (1, 0));
+    assert!(!held(&pool, id).await);
+
+    // A change that is not the lift (the set number, the done mark's time) keeps the stamp and is not judged again.
+    let stamp_before = on_pro(&pool, id).await;
+    assert!(stamp_before.is_some());
+    sqlx::query("update public.set_logs set set_number = 2, logged_at = logged_at + interval '1 minute' where id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+    assert_eq!(on_pro(&pool, id).await, stamp_before);
+    let r = stamp::run(&pool).await.unwrap();
+    assert_eq!(r.new_sets, 0);
+    assert!(!held(&pool, id).await);
+
+    // More than 20 lb over the best it ever counted at (155) is held: 176 lb.
+    edit_set(&pool, id, 176.0, "lb", 8.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, id).await);
+}
+
+// An edit that lowers a weight still counts, and it lifts a hold and a pending review that the old number caused.
+#[tokio::test]
+async fn f4_an_edit_that_lowers_a_weight_still_counts() {
+    let (pool, _g) = fresh(DB).await;
+    let u = user(&pool, None).await;
+    let t = now();
+    go_pro(&pool, u, t - days(60)).await;
+    let s1 = session(&pool, u, t - days(1)).await;
+    let id = set(&pool, u, s1, "bench", 135.0, "lb", 5.0, t - days(1)).await;
+    stamp::run(&pool).await.unwrap();
+
+    // Lower: 135 to 100 counts, and the leaderboard has it.
+    edit_set(&pool, id, 100.0, "lb", 5.0).await;
+    let r = stamp::run(&pool).await.unwrap();
+    assert_eq!((r.new_sets, r.held), (1, 0));
+    assert!(!held(&pool, id).await);
+    ranks::run(&pool).await.unwrap();
+    let row100 = row(&pool, u, "bench", "30d").await.unwrap();
+    assert_eq!((row100.best_weight, row100.held_count), (100.0, 0));
+
+    // Raised to 400: held (the best it counted at was 135). Then corrected down to 140: the hold and the review go.
+    edit_set(&pool, id, 400.0, "lb", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, id).await);
+    assert!(review(&pool, id).await.is_some());
+    edit_set(&pool, id, 140.0, "lb", 5.0).await;
+    let r = stamp::run(&pool).await.unwrap();
+    assert_eq!((r.new_sets, r.held), (1, 0));
+    assert!(!held(&pool, id).await);
+    assert!(review(&pool, id).await.is_none());
+    ranks::run(&pool).await.unwrap();
+    let row140 = row(&pool, u, "bench", "30d").await.unwrap();
+    assert_eq!((row140.best_weight, row140.held_count), (140.0, 0));
+
+    // A held lift that Ryan approved is judged again when the number changes: back to held, not approved.
+    edit_set(&pool, id, 400.0, "lb", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    sqlx::query("update public.lift_reviews set status = 'approved', reviewed_at = now() where set_log_id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+    edit_set(&pool, id, 450.0, "lb", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, id).await);
+    let (_, status) = review(&pool, id).await.unwrap();
+    assert_eq!(status, "held");
+    // A held number never raises the best it counted at (140): 145 is fine, and then 145 is the best, so 165 is
+    // fine and 166 is not.
+    edit_set(&pool, id, 145.0, "lb", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(!held(&pool, id).await);
+    edit_set(&pool, id, 166.0, "lb", 5.0).await;
+    stamp::run(&pool).await.unwrap();
+    assert!(held(&pool, id).await);
+}
+
 // ---------- GYM-68.1 leaderboard rows ----------
 
 #[derive(Debug, sqlx::FromRow, PartialEq)]

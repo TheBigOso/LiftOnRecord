@@ -7,7 +7,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { NextBar } from '@/home/next-bar';
 import { MuscleGroups } from '@/home/muscle-groups';
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.xl },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

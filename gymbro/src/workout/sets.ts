@@ -5,7 +5,10 @@
 
 import type { PlannedSet } from '@/state/today-workout';
 
-export const maxSets = 10;
+import { normalizeDecimal } from '../numbers/trusted';
+
+/** Up to 20 sets per exercise (GYM-915; was 10). */
+export const maxSets = 20;
 export const maxReps = 999;
 export const maxWeight = { lb: 9999, kg: 4500 } as const;
 export const weightStep = { lb: 5, kg: 2.5 } as const;
@@ -45,7 +48,7 @@ export function removeOne(rows: PlannedSet[]): { rows: PlannedSet[]; removed: Pl
 
 /**
  * One more set: adds a full row before a typed half row (GYM-138). A removed set comes back exactly
- * as it was (GYM-91); a new set starts like the last full set. Null when 10 would be passed.
+ * as it was (GYM-91); a new set starts like the last full set. Null when 20 (maxSets) would be passed.
  */
 export function addOne(rows: PlannedSet[], comeBack?: PlannedSet): { rows: PlannedSet[]; index: number } | null {
   if (setCount(rows) + 1 > maxSets) return null;
@@ -56,9 +59,9 @@ export function addOne(rows: PlannedSet[], comeBack?: PlannedSet): { rows: Plann
   return { rows: [...rows.slice(0, full), added, ...rows.slice(full)], index: full };
 }
 
-/** What the count of sets box accepts: a whole number or a half, 1 to 10 (GYM-138). */
+/** What the count of sets box accepts: a whole number or a half, 1 to 20 (GYM-138, GYM-915). */
 export function parseCount(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim();
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   if (!/^\d{1,2}(\.\d)?$/.test(clean)) return { error: 'Sets can be a whole number or a half.' };
   const value = Number(clean);
@@ -124,11 +127,22 @@ export function stepReps(reps: number, direction: 1 | -1): number {
   return Math.min(maxReps, Math.max(1, next));
 }
 
-/** A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number. */
+/** What the box says to letters, a minus sign or anything else that is not a number (validation, 2026-12-12). */
+export const numbersOnly = 'Numbers only';
+
+/** A real number with more than one digit after the point ("60.123"): the one case where the decimal sentence fits. */
+function tooManyDecimals(clean: string): boolean {
+  return /^\d*\.\d{2,}$/.test(clean);
+}
+
+/**
+ * A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number.
+ * A decimal comma counts as the point ("62,5" is 62.5, not 625); a thousands comma ("1,000") is dropped (GYM-917).
+ */
 export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number } | { error: string } | null {
-  const clean = typed.trim().replace(/,/g, '');
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
-  if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Weight can have one decimal digit.' };
+  if (!/^\d*(\.\d)?$/.test(clean)) return { error: tooManyDecimals(clean) ? 'Weight can have one decimal digit.' : numbersOnly };
   const value = Number(clean);
   if (value > maxWeight[units]) return { error: `The most is ${formatNumber(maxWeight[units])} ${units}` };
   return { value: round1(value) };
@@ -136,9 +150,9 @@ export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number 
 
 /** A typed reps number: one decimal digit, 1 to 999. */
 export function parseReps(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim();
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
-  if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Reps can have one decimal digit.' };
+  if (!/^\d*(\.\d)?$/.test(clean)) return { error: tooManyDecimals(clean) ? 'Reps can have one decimal digit.' : numbersOnly };
   const value = Number(clean);
   if (value > maxReps) return { error: `The most is ${maxReps} reps` };
   if (value < 1) return { error: 'The fewest is 1 rep' };

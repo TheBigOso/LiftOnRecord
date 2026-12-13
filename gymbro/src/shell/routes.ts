@@ -56,6 +56,28 @@ export const screens = {
     place: 'home',
     back: { label: 'Home', path: '/' },
   },
+  // Past workouts (GYM-912): the list, one workout to edit, and logging a missed day. Not on the wire diagram yet.
+  pastWorkouts: {
+    number: '3b',
+    name: 'Past workouts',
+    path: '/past-workouts',
+    frame: 'full',
+    back: { label: 'Stats', path: '/stats' },
+  },
+  pastWorkout: {
+    number: '3c',
+    name: 'Past workout',
+    path: '/past-workout',
+    frame: 'full',
+    back: { label: 'Past workouts', path: '/past-workouts' },
+  },
+  logPastWorkout: {
+    number: '3d',
+    name: 'Log a past workout',
+    path: '/log-past-workout',
+    frame: 'full',
+    back: { label: 'Past workouts', path: '/past-workouts' },
+  },
   pickExercises: {
     number: '4',
     name: 'Pick exercises',
@@ -238,6 +260,7 @@ export const menuLines: MenuLine[] = [
   { key: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path, hideInSideMenu: true },
   { key: 'friends', label: 'Friends', icon: 'social', path: screens.social.path },
   { key: 'stats', label: 'Stats', icon: 'chart', path: screens.stats.path },
+  { key: 'past-workouts', label: 'Past workouts', icon: 'list', path: screens.pastWorkouts.path },
   { key: 'settings', label: 'Settings', icon: 'gear', path: screens.profile.path },
   // Opens the privacy part of Profile (wire diagram).
   { key: 'privacy', label: 'Privacy', icon: 'shield', path: `${screens.profile.path}?part=privacy` },

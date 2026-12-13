@@ -58,14 +58,17 @@ export type TableShape = {
 };
 
 export const SHAPES: Record<string, TableShape> = {
+  // warm_up, seconds (set_logs) and superset_group (session_exercises, saved_workout_exercises) arrive with
+  // supabase/migrations/11915 (GYM-915). The app sends them only when a row carries them, so rows without them still
+  // go to a server that has not had that migration yet.
   [TABLES.setLogs]: {
     key: ['id'],
-    columns: ['id', 'user_id', 'session_id', 'exercise_id', 'set_number', 'weight', 'unit', 'reps', 'target_reps', 'done', 'half', 'drop_set', 'logged_at', 'deleted_at', 'updated_at'],
+    columns: ['id', 'user_id', 'session_id', 'exercise_id', 'set_number', 'weight', 'unit', 'reps', 'target_reps', 'done', 'half', 'drop_set', 'warm_up', 'seconds', 'logged_at', 'deleted_at', 'updated_at'],
     stamp: 'updated_at',
   },
   [TABLES.sessionExercises]: {
     key: ['session_id', 'exercise_id'],
-    columns: ['session_id', 'exercise_id', 'user_id', 'position', 'swapped_out', 'rest_seconds', 'note', 'deleted_at', 'updated_at'],
+    columns: ['session_id', 'exercise_id', 'user_id', 'position', 'swapped_out', 'rest_seconds', 'note', 'superset_group', 'deleted_at', 'updated_at'],
     stamp: 'updated_at',
   },
   [TABLES.workoutInProgress]: {
@@ -97,7 +100,7 @@ export const SHAPES: Record<string, TableShape> = {
   // removal reaches the person's other devices; putting it back sends deleted_at null.
   [TABLES.savedWorkoutExercises]: {
     key: ['saved_workout_id', 'exercise_id'],
-    columns: ['saved_workout_id', 'exercise_id', 'user_id', 'position', 'sets', 'deleted_at', 'updated_at'],
+    columns: ['saved_workout_id', 'exercise_id', 'user_id', 'position', 'sets', 'superset_group', 'deleted_at', 'updated_at'],
     stamp: 'updated_at',
   },
   // A star is removed with deleted_at, so the removal reaches the person's other devices.

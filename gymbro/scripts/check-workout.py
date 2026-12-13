@@ -87,6 +87,15 @@ async def start_from_home(pg):
     await pg.wait_for_timeout(400)
     return await on(pg, '/workout')
 
+async def keep_odd(pg, n, size, typed, must=True):
+    """GYM-917: a typed weight more than 15 percent off last time asks Keep it or Change it before it is saved, and
+    the set's Done button waits. This answers Keep it. With must, the question has to show."""
+    asked = await shown(pg, f'set-odd-jump-{n}', 700 if must else 400)
+    if must:
+        ok(asked, f'{size} no odd-jump question after typing {typed}')
+        ok(not asked or not await shown(pg, f'set-done-{n}', 200), f'{size} Set done stayed while the odd-jump question waits ({typed})')
+    if asked: await tap(pg, f'set-odd-jump-keep-{n}')
+
 async def rows_text(pg):
     return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-5"] [data-testid^="set-numbers-"]')].map(e=>e.innerText)""")
 
@@ -176,17 +185,25 @@ async def run(size, reps):
             await tap(pg, 'set-2'); ok(await shown(pg, 'set-editor-2') and not await shown(pg, 'set-editor-1', 200), f'{size} two editors open')
             await tap(pg, 'set-close-2'); ok(not await shown(pg, 'set-editor-2', 200), f'{size} Close set did not close')
             await tap(pg, 'set-1')
+            # GYM-917: 100 after last time's 155 lb is more than 15 percent off, so it asks first. Change it keeps the
+            # old number; Keep it saves the typed one.
+            before = (await rows_text(pg))[0]
             await typein(pg, 'set-weight-1', '100')
+            ok('100 lb is' in (await text(pg, 'set-odd-jump-question-1') or '') and 'Keep it?' in (await text(pg, 'set-odd-jump-question-1') or ''), f'{size} odd-jump question {await text(pg, "set-odd-jump-question-1")!r}')
+            await tap(pg, 'set-odd-jump-change-1')
+            ok(not await shown(pg, 'set-odd-jump-1', 200) and (await rows_text(pg))[0] == before, f'{size} Change it saved the odd weight: {(await rows_text(pg))[0]}')
+            await typein(pg, 'set-weight-1', '100'); await keep_odd(pg, 1, size, '100')
+            ok((await rows_text(pg))[0].startswith('100 lb'), f'{size} Keep it did not save 100: {(await rows_text(pg))[0]}')
             await tap(pg, 'set-weight-more-1'); ok((await rows_text(pg))[0].startswith('105 lb'), f'{size} More weight: {(await rows_text(pg))[0]}')
             await tap(pg, 'set-weight-less-1'); await tap(pg, 'set-weight-less-1'); ok((await rows_text(pg))[0].startswith('95 lb'), f'{size} Less weight: {(await rows_text(pg))[0]}')
-            await typein(pg, 'set-weight-1', '102.5'); await tap(pg, 'set-weight-more-1')
+            await typein(pg, 'set-weight-1', '102.5'); await keep_odd(pg, 1, size, '102.5'); await tap(pg, 'set-weight-more-1')
             ok((await rows_text(pg))[0].startswith('107.5 lb'), f'{size} typed decimal not kept: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-weight-1', '10000'); ok(await text(pg, 'sets-message') == 'The most is 9,999 lb', f'{size} over limit message {await text(pg,"sets-message")!r}')
             ok((await rows_text(pg))[0].startswith('107.5 lb'), f'{size} over limit was saved')
-            await typein(pg, 'set-weight-1', '9995'); await tap(pg, 'set-weight-more-1'); ok((await rows_text(pg))[0].startswith('9,999 lb'), f'{size} 9995 plus: {(await rows_text(pg))[0]}')
+            await typein(pg, 'set-weight-1', '9995'); await keep_odd(pg, 1, size, '9995'); await tap(pg, 'set-weight-more-1'); ok((await rows_text(pg))[0].startswith('9,999 lb'), f'{size} 9995 plus: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-weight-1', '.'); ok((await rows_text(pg))[0].startswith('9,999 lb'), f'{size} lone point saved')
-            await typein(pg, 'set-weight-1', '0'); await tap(pg, 'set-weight-less-1'); ok((await rows_text(pg))[0].startswith('Bodyweight'), f'{size} weight below 0: {(await rows_text(pg))[0]}')
-            await typein(pg, 'set-weight-1', '135')
+            await typein(pg, 'set-weight-1', '0'); await keep_odd(pg, 1, size, '0', must=False); await tap(pg, 'set-weight-less-1'); ok((await rows_text(pg))[0].startswith('Bodyweight'), f'{size} weight below 0: {(await rows_text(pg))[0]}')
+            await typein(pg, 'set-weight-1', '135'); await keep_odd(pg, 1, size, '135', must=False)
             await typein(pg, 'set-reps-1', '7.5'); await tap(pg, 'set-reps-more-1'); ok((await rows_text(pg))[0].endswith('8.5'), f'{size} reps decimal: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1'); await tap(pg, 'set-reps-less-1'); ok((await rows_text(pg))[0].endswith('× 1'), f'{size} reps below 1: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1000'); ok(await text(pg, 'sets-message') == 'The most is 999 reps', f'{size} reps over limit {await text(pg,"sets-message")!r}')
@@ -227,7 +244,7 @@ async def run(size, reps):
             await tap(pg, 'sets-fewer'); ok(len(await rows_text(pg)) == 1 and await text(pg, 'sets-message') == 'The fewest is 1 set.', f'{size} below 1 set')
             # remove the checked set 1 needs 2 rows: add one, then check that removing set 2 and bringing it back keeps it
             await tap(pg, 'sets-more'); ok(len(await rows_text(pg)) == 2 and 'back exactly' in (await text(pg, 'sets-message') or ''), f'{size} removed set did not come back: {await text(pg,"sets-message")!r}')
-            await tap(pg, 'set-2'); await typein(pg, 'set-weight-2', '60'); await tap(pg, 'set-done-2')
+            await tap(pg, 'set-2'); await typein(pg, 'set-weight-2', '60'); await keep_odd(pg, 2, size, '60', must=False); await tap(pg, 'set-done-2')
             # validation GYM-88: after Set done the keyboard focus moves on, not to the page body
             act = await pg.evaluate("()=>{const a=document.activeElement;return a?(a.dataset.testid||a.tagName):null}")
             ok(act in ('set-3', 'sets-next', 'sets-finish'), f'{size} focus after Set done went to {act}')
@@ -247,7 +264,9 @@ async def run(size, reps):
             await tap(pg, 'sets-fewer'); await typein(pg, 'sets-count', '1'); await tap(pg, 'sets-more')
             m = await text(pg, 'sets-message') or ''
             ok('added' in m and 'back' not in m, f'{size} plus after a typed count brought a removed set back: {m!r}')
-            await typein(pg, 'sets-count', '10'); await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '10' and await text(pg, 'sets-message') == 'The most is 10 sets.', f'{size} over 10 sets')
+            # GYM-915: up to 20 sets (was 10)
+            await typein(pg, 'sets-count', '20'); ok(len(await rows_text(pg)) == 20, f'{size} typed count 20 gave {len(await rows_text(pg))} rows')
+            await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '20' and await text(pg, 'sets-message') == 'The most is 20 sets.', f'{size} over 20 sets: {await text(pg, "sets-message")!r}')
             await typein(pg, 'sets-count', str(max(2, n)))
 
             # 9 leaving and coming back keeps checked sets (GYM-88), Next names the next exercise

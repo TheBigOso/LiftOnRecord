@@ -7,7 +7,9 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
+
+import { cellText, checkedNumbers, compare as compareRows, covers, prevFor, type CompareRow } from '@/workout/compare-last';
 
 import { Toggle } from './controls';
 import {
@@ -53,8 +55,12 @@ export function Tiles({ tiles, columns }: { tiles: { key: string; label: string;
   );
 }
 
-/** Exercises of the workout shown: sets, top set and how each compares with last time. Rows only show. */
-export function ExercisesTable({ workouts, shown, units }: { workouts: StatsWorkout[]; shown: StatsWorkout; units: Units }) {
+/**
+ * Exercises of the workout shown: sets, top set and how each compares with last time. Rows only show.
+ * `serverRows` (GYM-226): compare_with_last for the workout shown. An exercise uses them, set for set, when they hold
+ * exactly its checked sets; otherwise (switch off, offline, an older workout) it keeps the stand-in comparison.
+ */
+export function ExercisesTable({ workouts, shown, units, serverRows = [] }: { workouts: StatsWorkout[]; shown: StatsWorkout; units: Units; serverRows?: CompareRow[] }) {
   return (
     <Card testID="stats-table">
       <Text accessibilityRole="header" style={type.heading}>
@@ -62,7 +68,8 @@ export function ExercisesTable({ workouts, shown, units }: { workouts: StatsWork
       </Text>
       {shown.exercises.map((exercise) => {
         const before = lastTime(workouts, shown, exercise.id);
-        const compare = compareText(exercise, before, units);
+        const fromServer = covers(serverRows, exercise.id, checkedNumbers(exercise.sets));
+        const compare = fromServer ? cellText(compareRows(serverRows, exercise.id, units), units) : compareText(exercise, before, units);
         const top = setText(topSet(exercise.sets.filter((set) => set.done)), units);
         return (
           <View key={exercise.id} style={styles.row} testID={`stats-row-${exercise.id}`} accessible accessibilityLabel={`${exercise.name}. ${numberText(doneCount(exercise))} sets. Top set ${top}. ${compare}.`}>
@@ -79,9 +86,10 @@ export function ExercisesTable({ workouts, shown, units }: { workouts: StatsWork
   );
 }
 
-/** One exercise: its sets in the workout shown against last time. */
-export function SetsTable({ exercise, before, units }: { exercise: StatsExercise; before: StatsExercise | undefined; units: Units }) {
+/** One exercise: its sets in the workout shown against last time (from compare_with_last when `serverRows` hold its checked sets, GYM-226). */
+export function SetsTable({ exercise, before, units, serverRows = [] }: { exercise: StatsExercise; before: StatsExercise | undefined; units: Units; serverRows?: CompareRow[] }) {
   const count = Math.max(exercise.sets.length, before?.sets.length ?? 0);
+  const fromServer = covers(serverRows, exercise.id, checkedNumbers(exercise.sets));
   return (
     <Card testID="stats-sets-table">
       <Text accessibilityRole="header" style={type.heading}>
@@ -96,7 +104,8 @@ export function SetsTable({ exercise, before, units }: { exercise: StatsExercise
         const now = exercise.sets[index];
         const then = before?.sets[index];
         const nowText = now ? `${setText(now, units)}${now.half ? ' (half set)' : ''}${now.done ? '' : ' (not done)'}` : 'None';
-        const thenText = then ? setText(then, units) : 'None';
+        const server = fromServer ? prevFor(serverRows, exercise.id, index + 1, units) : undefined;
+        const thenText = server === null ? 'None' : server ? setText({ ...server, done: true }, units) : then ? setText(then, units) : 'None';
         return (
           <View key={index} style={styles.setRow} testID={`stats-set-${index + 1}`} accessible accessibilityLabel={`Set ${index + 1}: ${nowText}. Last time: ${thenText}.`}>
             <Text style={[type.bodyBold, styles.setNumber]}>{index + 1}</Text>
@@ -323,7 +332,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   savedLabel: { fontFamily: fonts.displayBold, fontSize: 21, letterSpacing: 0.4, color: colors.textMuted },
-  savedMessage: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accent },
+  savedMessage: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.accent },
   note: {
     minHeight: 88,
     padding: spacing.md,

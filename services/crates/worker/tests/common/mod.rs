@@ -9,6 +9,10 @@ use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 pub const FIXTURE: &str = include_str!("../fixture/schema.sql");
+/// The real migration that judges an edited set again (batch 3 finding F4), applied on top of the fixture so the
+/// tests run the same trigger the database gets. It needs only set_logs.
+pub const REJUDGE_MIGRATION: &str =
+    include_str!("../../../../../supabase/migrations/11920_set_edit_rejudge.sql");
 
 static LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
@@ -49,6 +53,10 @@ pub async fn fresh(database: &str) -> (PgPool, tokio::sync::MutexGuard<'static, 
         .execute(&pool)
         .await
         .expect("fixture schema");
+    sqlx::raw_sql(REJUDGE_MIGRATION)
+        .execute(&pool)
+        .await
+        .expect("11920 migration");
     (pool, guard)
 }
 

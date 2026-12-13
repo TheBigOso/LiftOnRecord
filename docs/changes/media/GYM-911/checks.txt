@@ -1,0 +1,9 @@
+$ python3 scripts/check-smart-search.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 130, "failed": 0, "timings_last_run": ["full-name searches: 2871, average 0.58 ms, slowest 9.4 ms", "index build 49.1 ms, slowest keystroke 5.0 ms"]}
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 205,
+ "fails": []
+}

@@ -42,6 +42,13 @@ export type WorkoutSettings = {
   noteFor: string;
   /** Test only: every write fails, as with no signal. */
   failWrites: boolean;
+  /**
+   * Keep the screen awake while a workout is in progress (Ryan, 2026-12-12, GYM-916). On by default. A switch, not a
+   * pick: it changes right away and is not part of Save. It lives here with the goal and style so it is saved with
+   * them wherever they are saved (GYM-257 remembers this store on the phone), and not in the session, which a
+   * restart empties.
+   */
+  keepScreenAwake: boolean;
 };
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
@@ -66,10 +73,13 @@ function starting(): WorkoutSettings {
     note: '',
     noteFor: '',
     failWrites: false,
+    keepScreenAwake: true,
   };
   if (testBuild && Platform.OS === 'web' && typeof window !== 'undefined') {
     const query = new URLSearchParams(window.location.search);
     if (query.get('settingsFail') === '1') settings.failWrites = true;
+    // ?keepAwake=0 starts with Keep the screen awake turned off (checks and proof pictures).
+    if (query.get('keepAwake') === '0') settings.keepScreenAwake = false;
   }
   return settings;
 }
@@ -138,6 +148,11 @@ export function useWorkoutSettings(): WorkoutSettings {
     () => current,
     () => current
   );
+}
+
+/** The Keep the screen awake switch (Workout settings, Screen). Applies at once; nothing waits for Save. */
+export function setKeepScreenAwake(on: boolean) {
+  if (current.keepScreenAwake !== on) set({ keepScreenAwake: on });
 }
 
 /** Save sends the person back to `path`: the saved note waits for that screen (see `noteFor`). */

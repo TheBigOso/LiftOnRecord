@@ -20,11 +20,11 @@ export function upNextLine(rows: PlannedSet[], units: 'lb' | 'kg'): { index: num
   return { index, setName, numbers: `${weight} × ${formatNumber(row.reps)}` };
 }
 
-/** The rows with the up next set checked off, or the same rows when every set is done. */
-export function logUpNext(rows: PlannedSet[]): PlannedSet[] {
+/** The rows with the up next set checked off at `at`, or the same rows when every set is done. */
+export function logUpNext(rows: PlannedSet[], at: number = Date.now()): PlannedSet[] {
   const index = upNextIndex(rows);
   if (index === -1) return rows;
-  return rows.map((item, i) => (i === index ? { ...item, done: true } : item));
+  return rows.map((item, i) => (i === index ? { ...item, done: true, doneAt: at } : item));
 }
 
 /** Where the Sets and reps card sits in the page's scroll, in pixels. */

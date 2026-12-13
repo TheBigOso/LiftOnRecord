@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open, useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -206,7 +206,7 @@ export const detailStyles = StyleSheet.create({
   },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: colors.accentText,
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

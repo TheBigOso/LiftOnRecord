@@ -90,6 +90,10 @@ Everyone is Pro for now (2026-12-12, GYM-289.1), after the files above:
 
 - `migrations/11600_pro_for_everyone.sql` (the switch table `private.app_switches`, `public.pro_for_everyone()`, `private.has_paid_pro()`, and `private.is_pro()` now answers Pro for every account while the switch is on; `public.service_set_pro_for_everyone(boolean)` flips it, service role only). The switch starts ON. To bring Free back: `select public.service_set_pro_for_everyone(false);`
 
+Edited sets judged again by the 20 lb hold (2026-12-12, batch 3 finding F4), after the files above, and before the worker with the matching `stamp.rs` runs:
+
+- `migrations/11920_set_edit_rejudge.sql` (the column `set_logs.rejudge_floor_lb` and the trigger `set_logs_rejudge`; run this before deploying the worker, or an edit made in between is judged by the old code and keeps the old hold)
+
 ### How to push: supabase/scripts/push.sh
 
 ```

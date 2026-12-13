@@ -1,0 +1,17 @@
+{
+ "phone-all": {
+  "loaded": 76,
+  "ok": 76,
+  "fails": []
+ },
+ "tablet": {
+  "loaded": 4,
+  "ok": 4,
+  "fails": []
+ },
+ "desktop": {
+  "loaded": 4,
+  "ok": 4,
+  "fails": []
+ }
+}

@@ -6,9 +6,19 @@
 //! it was lifted.
 //!
 //! New sets (logged_on_pro still null) are first checked with `public.lift_hold_reasons`; a set with
-//! any reason gets `held_for_review` and a `lift_reviews` row, then its stamp, in one statement. Sets
+//! any reason gets `held_for_review` and a `lift_reviews` row, then its stamp, in one statement. A
+//! warm-up set (`warm_up`, GYM-915) is never held and never counts as the previous best. Sets
 //! already stamped are stamped again whenever a period changes (a refund or failed payment closes a
 //! period early), for every person who has any period.
+//!
+//! An edited set is judged again (batch 3 finding F4, Ryan 2026-12-12: edited or added past workouts
+//! count, and the 20 lb hold still applies). The trigger `set_logs_rejudge`
+//! (supabase/migrations/11920) clears `logged_on_pro` when a stamped set changes its weight, unit,
+//! reps or warm-up mark, so the set comes back here as if new. Judging it again starts from scratch:
+//! `held_for_review` is set from the new reasons only (an edit that lowers a weight lifts the hold),
+//! the `lift_reviews` row is rewritten (back to `held`, reviewer cleared) or, when it was still
+//! `held` and no reason is left, removed, and the weight the set had before the edit counts as part
+//! of the previous best (`rejudge_floor_lb`), so editing the only 135 lb set up to 400 lb is held.
 
 use sqlx::PgPool;
 use uuid::Uuid;
@@ -71,14 +81,16 @@ pub async fn run(pool: &PgPool) -> Result<StampReport, JobError> {
 /// Checks one new set, holds it when needed, stamps it. Returns whether it was held.
 const NEW_SET: &str = "
 with s as (
-  select l.id, l.user_id, l.exercise_id, l.session_id, l.logged_at, l.reps,
-         public.training_convert(l.weight, l.unit, 'lb') as w_lb
+  select l.id, l.user_id, l.exercise_id, l.session_id, l.logged_at, l.reps, l.warm_up,
+         public.training_convert(l.weight, l.unit, 'lb') as w_lb, l.rejudge_floor_lb as floor_lb
     from public.set_logs l where l.id = $1
 ), prev as (
-  select max(public.training_convert(p.weight, p.unit, 'lb')) as best
+  -- The best of the sets before it, and (for an edited set) what this very set was before the edit.
+  select greatest(max(public.training_convert(p.weight, p.unit, 'lb')), (select floor_lb from s)) as best
     from public.set_logs p, s
    where p.user_id = s.user_id and p.exercise_id = s.exercise_id and p.id <> s.id
-     and p.done and p.deleted_at is null and not p.held_for_review and p.logged_at < s.logged_at
+     and p.done and p.deleted_at is null and not p.held_for_review and not p.warm_up
+     and p.logged_at < s.logged_at
 ), gap as (
   select extract(epoch from s.logged_at - max(p.logged_at)) as secs
     from public.set_logs p, s
@@ -86,7 +98,9 @@ with s as (
      and p.done and p.deleted_at is null and p.logged_at <= s.logged_at
    group by s.logged_at
 ), checked as (
-  select s.*, public.lift_hold_reasons(s.w_lb, s.reps, prev.best, bw.lb, gap.secs, bw.change_7d_lb) as reasons,
+  select s.*,
+         case when s.warm_up then '{}'::text[]
+              else public.lift_hold_reasons(s.w_lb, s.reps, prev.best, bw.lb, gap.secs, bw.change_7d_lb) end as reasons,
          exists (select 1 from public.pro_periods pp
                   where pp.user_id = s.user_id and s.logged_at >= pp.started_at
                     and (pp.ended_at is null or s.logged_at < pp.ended_at)) as on_pro
@@ -96,11 +110,18 @@ with s as (
 ), review as (
   insert into public.lift_reviews (set_log_id, user_id, exercise_id, reasons)
   select id, user_id, exercise_id, reasons from checked where cardinality(reasons) > 0
-  on conflict (set_log_id) do nothing
+  -- Judged again after an edit: the old decision was about another lift.
+  on conflict (set_log_id) do update
+     set reasons = excluded.reasons, status = 'held', created_at = now(), reviewed_at = null, reviewed_by = null
+  returning set_log_id
+), cleared as (
+  delete from public.lift_reviews r using checked c
+   where r.set_log_id = c.id and cardinality(c.reasons) = 0 and r.status = 'held'
+  returning r.set_log_id
 ), stamped as (
   update public.set_logs l
      set logged_on_pro = c.on_pro,
-         held_for_review = l.held_for_review or cardinality(c.reasons) > 0
+         held_for_review = cardinality(c.reasons) > 0
     from checked c where l.id = c.id
 )
 select cardinality(reasons) > 0 from checked";

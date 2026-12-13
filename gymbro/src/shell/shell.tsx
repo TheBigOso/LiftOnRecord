@@ -24,6 +24,7 @@ import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
 import { useSession } from '@/state/session';
+import { useKeepAwakeDuringWorkout } from '@/workout/keep-awake';
 import { ResumeBar } from '@/workout/resume-bar';
 
 import { useFrameCovered } from './frame-cover';
@@ -42,6 +43,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const [underMenu, setUnderMenu] = useState<ScreenInfo | undefined>(undefined);
   useTrailKeeper();
+  // During a workout the screen stays awake on every screen, unless Workout settings turns it off (Ryan, 2026-12-12).
+  useKeepAwakeDuringWorkout();
 
   // On the web the server does not know the window width or who is signed in,
   // so the frame is drawn only once the page is running in the browser.

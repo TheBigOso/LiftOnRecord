@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { TextField } from '@/components/text-field';
-import { colors, fonts, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
   wayButton: { alignSelf: 'stretch', alignItems: 'flex-start' },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: 10,

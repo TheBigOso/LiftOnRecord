@@ -1,0 +1,4 @@
+$ python3 scripts/check-past-workouts.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 180, "failed": 0}
+$ python3 scripts/check-sync.py
+{"checks": 735, "unit_tests_passed": 39, "runs": 1, "bundle_checked": false, "failed": 0}

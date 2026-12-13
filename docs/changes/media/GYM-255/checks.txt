@@ -1,0 +1,167 @@
+$ python3 scripts/check-a11y.py units 10
+{"checks": 12, "runs": 10, "unit_tests_passed": 80, "font_sizes_under_floor": 0, "failed": 0}
+$ python3 scripts/check-a11y.py phone tablet desktop narrow small --out ../docs/changes/media/GYM-255/a11y-after.txt
+{"checks": 41892, "screens": 21, "sizes": ["phone", "tablet", "desktop", "narrow", "small"], "texts_seen": 9829, "icons_seen": 2589, "controls_seen": 6430, "text_over_pictures_skipped": 4, "contrast": 0, "notbold": 0, "icon": 0, "tap": 0, "name": 0, "role": 0, "size": 0, "scroll": 0, "bar": 0, "load": 0, "decided_white_on_orange": 5, "failed": 0}
+== decided: Ryan's bright orange (white bold lettering on #FF7A1A, not counted as failed): 5
+DECIDED white-on-orange | History | history-day-# "11" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "3" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "7" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-day-# "9" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 17 px), bold | phone,tablet,desktop,narrow,small
+DECIDED white-on-orange | History | history-mode-month "Month" | 2.61:1, needs 4.5:1 (#ffffff on #ff7a1a, 15 px), bold | phone,tablet,desktop,narrow,small
+{"checks": 41892, "screens": 21, "sizes": ["phone", "tablet", "desktop", "narrow", "small"], "texts_seen": 9829, "icons_seen": 2589, "controls_seen": 6430, "text_over_pictures_skipped": 4, "contrast": 0, "notbold": 0, "icon": 0, "tap": 0, "name": 0, "role": 0, "size": 0, "scroll": 0, "bar": 0, "load": 0, "decided_white_on_orange": 5, "failed": 0}
+$ python3 scripts/check-shell.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 402,
+ "fails": [
+  "phone address /ad landed on /",
+  "phone screen 2 not shown at /ad: ['3']",
+  "phone screen 2 shows the frame",
+  "phone menu order ['Pro, monthly', 'Exercises', 'Profile', 'Workout settings', 'Saved workouts', 'AI coach', 'Friends', 'Stats', 'Settings', 'Privacy', 'Developer panel', 'Sign out']",
+  "phone after sign in (Free) shows ['3']",
+  "phone no continue"
+ ]
+}
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 187,
+ "fails": [
+  "phone no banner ad on Free",
+  "phone Remove ads went to /",
+  "phone Free Last session not locked",
+  "phone locked Go Pro went to /"
+ ]
+}
+$ python3 scripts/check-stats.py phone 1
+Traceback (most recent call last):
+  File "/home/runner/work/gym/gym/gymbro/scripts/check-stats.py", line 339, in <module>
+    asyncio.run(main())
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/gym/gym/gymbro/scripts/check-stats.py", line 336, in main
+    await run(size, reps)
+  File "/home/runner/work/gym/gym/gymbro/scripts/check-stats.py", line 314, in run
+    order = await pg.evaluate("""()=>['stats-save','stats-back-to-workout','stats-free-done'].map(t=>[...document.querySelectorAll('[data-testid="screen-6"] [data-testid="'+t+'"]')].pop().getBoundingClientRect().top)""")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 8495, in evaluate
+    await self._impl_obj.evaluate(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_page.py", line 467, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 278, in evaluate
+    await self._channel.send(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:155)
+    at Array.map (<anonymous>)
+    at eval (eval at evaluate (:234:30), <anonymous>:1:62)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+$ python3 scripts/check-profile.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 291,
+ "fails": [
+  "phone free help 'TheBigOso#7777 is yours.'",
+  "phone Free change photo has no locked card",
+  "phone Free tag has no locked card",
+  "phone free clash 'Not saved. Lifter#7777 is taken. Pick another number.'",
+  "phone new number not shown",
+  "phone 30 day limit 'Saved. You are now Again#7777.'",
+  "phone Free compare not locked",
+  "phone locked Go Pro went to /progress-photos",
+  "phone Free sees Manage subscription",
+  "phone Free sees side by side",
+  "phone Free sees post switch",
+  "phone 9a Go Pro went to /progress-photos",
+  "phone Free is told about a subscription"
+ ]
+}
+$ python3 scripts/check-sign-in.py phone 1
+{
+ "size": "phone",
+ "mode": "test",
+ "reps": 1,
+ "checks": 197,
+ "fails": [
+  "phone Free sign in went to /",
+  "phone Enter in password went to /",
+  "phone Enter in email went to /",
+  "phone short password refused on Sign in"
+ ],
+ "fail_count": 4
+}
+$ python3 scripts/check-pick.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 85,
+ "fails": [
+  "phone no banner on Free"
+ ]
+}
+$ python3 scripts/check-coach.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 159,
+ "fails": [
+  "phone Free: no locked card",
+  "phone Free sees Pro parts",
+  "phone Go Pro went to /ai-coach",
+  "phone Free with about shows the box"
+ ]
+}
+$ python3 scripts/check-leaderboard.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 187,
+ "fails": [
+  "phone Free: no locked card",
+  "phone Free: locked card heading",
+  "phone Free: ranked-list shows on the locked page",
+  "phone Free: compare-section shows on the locked page",
+  "phone Free: time-section shows on the locked page",
+  "phone Free: class-section shows on the locked page",
+  "phone Free: privacy-section shows on the locked page",
+  "phone Free: summary shows on the locked page",
+  "phone Free: no Go Pro",
+  "phone Free: Go Pro went to /leaderboard",
+  "phone Free after workout: no Done",
+  "phone Free Done went to /leaderboard",
+  "phone Free 7a not locked",
+  "phone Free 7a shows the class list"
+ ]
+}
+$ python3 scripts/check-social.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 169,
+ "fails": [
+  "phone Free sees own photo post ['p1', 'p2', 'p3', 'p4', 'p5']"
+ ]
+}
+$ python3 scripts/check-workout-settings.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 88,
+ "fails": []
+}

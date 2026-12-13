@@ -17,6 +17,8 @@ export type HistoryEntry = {
   /** From the server only: the heaviest set's weight exactly as typed, with its unit (GYM-202). */
   weight?: number;
   unit?: 'lb' | 'kg';
+  /** From the server only: every checked set in order, each weight as typed with its unit (GYM-916). */
+  perSet?: { weight: number; unit: 'lb' | 'kg'; reps: number; half?: boolean }[];
 };
 
 /**

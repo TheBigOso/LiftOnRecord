@@ -1,0 +1,25 @@
+PASS phone year squares are small and display only squares 365, 16 px, tappable 0, grid role 'img': '5 workouts in 2026. Open a month name to see its days.'
+PASS phone month names are 44 px buttons 12 enabled; sizes [('0', 76, 44), ('1', 76, 44), ('2', 95, 44), ('3', 76, 44), ('4', 95, 44), ('5', 76, 44), ('6', 76, 44), ('7', 95, 44), ('8', 76, 44), ('9', 76, 44), ('10', 95, 44), ('11', 95, 44)]
+PASS phone hint "Tap a month to see its days." 
+PASS phone tapping a small square does nothing path /stats
+PASS phone tapping December opens Workout history month view path /history?day=2026-12-11; text: Stats | Workout history | T | 2 weeks | Month | Year | List | December 2026 | Mo | Tu | We | Th | Fr | Sa | Su | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 2
+PASS phone month view Back reads Stats ['Stats']
+PASS phone month view day cells are full size (>=44 px) and tappable {'n': 31, 'min': 44}
+PASS phone no page errors []
+PASS tablet year squares are small and display only squares 365, 12 px, tappable 0, grid role 'img': '5 workouts in 2026. Open a month name to see its days.'
+PASS tablet month names are 44 px buttons 12 enabled; sizes [('0', 60, 44), ('1', 60, 44), ('2', 75, 44), ('3', 60, 44), ('4', 75, 44), ('5', 60, 44), ('6', 60, 44), ('7', 75, 44), ('8', 60, 44), ('9', 60, 44), ('10', 75, 44), ('11', 75, 44)]
+PASS tablet hint "Tap a month to see its days." 
+PASS tablet tapping a small square does nothing path /stats
+PASS tablet tapping December opens Workout history month view path /history?day=2026-12-11; text: Home | Social | Workout | Leaderboard | AI coach | T | Stats | Workout history | 2 weeks | Month | Year | List | December 2026 | Mo | Tu | We | Th | Fr | Sa | Su | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 
+PASS tablet month view Back reads Stats ['Stats']
+PASS tablet month view day cells are full size (>=44 px) and tappable {'n': 31, 'min': 44}
+PASS tablet no page errors []
+PASS desktop year squares are small and display only squares 365, 10 px, tappable 0, grid role 'img': '5 workouts in 2026. Open a month name to see its days.'
+PASS desktop month names are 44 px buttons 12 enabled; sizes [('0', 52, 44), ('1', 52, 44), ('2', 65, 44), ('3', 52, 44), ('4', 65, 44), ('5', 52, 44), ('6', 52, 44), ('7', 65, 44), ('8', 52, 44), ('9', 52, 44), ('10', 65, 44), ('11', 65, 44)]
+PASS desktop hint "Tap a month to see its days." 
+PASS desktop tapping a small square does nothing path /stats
+PASS desktop tapping December opens Workout history month view path /history?day=2026-12-11; text: gymbro | Pro, monthly | Home | Social | Workout | Leaderboard | AI coach | Exercises | Profile | Workout settings | Saved workouts | 2 | Friends | Stats | Past workouts | Settings | Privacy | Develope
+PASS desktop month view Back reads Stats ['Stats']
+PASS desktop month view day cells are full size (>=44 px) and tappable {'n': 31, 'min': 44}
+PASS desktop no page errors []
+FAILED 0
