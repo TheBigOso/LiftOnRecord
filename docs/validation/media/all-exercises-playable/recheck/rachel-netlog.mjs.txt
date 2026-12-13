@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import http from 'node:http'; import https from 'node:https'; import net from 'node:net';
+const log = (w) => fs.appendFileSync('/home/claude/r1018/up/net.log', w + '\n');
+const of = globalThis.fetch; globalThis.fetch = (u, o) => { log('fetch ' + (o?.method ?? 'GET') + ' ' + u); return Promise.reject(new Error('network blocked by validator')); };
+for (const [n, m] of [['http', http], ['https', https]]) { const r = m.request; m.request = (...a) => { log(n + '.request'); throw new Error('blocked'); }; m.get = m.request; }
+const c = net.connect; net.connect = net.createConnection = (...a) => { log('net.connect ' + JSON.stringify(a[0])); throw new Error('blocked'); };

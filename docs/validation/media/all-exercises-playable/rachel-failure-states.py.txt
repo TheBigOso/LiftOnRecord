@@ -1,0 +1,78 @@
+"""Failure states for a library exercise: Storage answers 404 (not uploaded), and no connection. Screenshots at one size.
+Usage: python3 fail_check.py SIZE OUTDIR"""
+import asyncio, json, sys, os
+from playwright.async_api import async_playwright
+BASE, STORAGE = 'http://localhost:8762', 'http://localhost:8761'
+BUCKET = f'{STORAGE}/storage/v1/object/public/exercise-models/'
+SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+ARGS = ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+PAGE = '[data-testid="screen-5"]'
+CASES = {'missing': 'barbell-split-snatch', 'offline': 'bird-dog-plank'}
+GROUP = {'barbell-split-snatch': None, 'bird-dog-plank': None}
+APP = '/home/claude/wt/val-all-ex/gymbro'
+SORTED = json.load(open(f'{APP}/src/data/exercise-groups.json'))
+GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core']
+out = {}
+
+async def vis(pg, sel):
+    for e in reversed(await pg.query_selector_all(sel)):
+        if await e.is_visible(): return e
+    return None
+
+async def open_ex(pg, slug):
+    await pg.goto(BASE + f'/pick-exercises?selected={GROUPS[SORTED[slug][0]]}&step=exercises&noAds=1', wait_until='networkidle')
+    root = '[data-testid="screen-4"]'
+    await pg.wait_for_timeout(800)
+    for _ in range(80):
+        if await pg.query_selector(f'{root} [data-testid="ex-how-{slug}"]'): break
+        more = await vis(pg, f'{root} [data-testid="show-more"]')
+        if not more: break
+        await more.scroll_into_view_if_needed(); await more.click(); await pg.wait_for_timeout(120)
+    how = await vis(pg, f'{root} [data-testid="ex-how-{slug}"]')
+    await how.scroll_into_view_if_needed(); await how.click(); await pg.wait_for_timeout(500)
+
+async def wait_state(pg, wanted, ms=30000):
+    t = 0
+    while t < ms:
+        s = await pg.evaluate('s => { const e = document.querySelector(s); return e ? e.dataset.state : null; }', f'{PAGE} [data-testid="model-player"]')
+        if s in wanted: return s
+        await pg.wait_for_timeout(150); t += 150
+    return s
+
+async def main(size, d):
+    w, h = SIZES[size]
+    async with async_playwright() as p:
+        b = await p.chromium.launch(channel='chrome', args=ARGS)
+        for case, slug in CASES.items():
+            ctx = await b.new_context(viewport={'width': w, 'height': h})
+            mode = {'m': case}
+            async def handle(route):
+                if mode['m'] == 'missing':
+                    return await route.fulfill(status=404, headers={'access-control-allow-origin': '*', 'content-type': 'application/json'}, body='{"statusCode":"404","error":"not_found","message":"Object not found"}')
+                if mode['m'] == 'offline':
+                    return await route.abort('internetdisconnected')
+                await route.continue_()
+            await ctx.route(BUCKET + '**', handle)
+            pg = await ctx.new_page()
+            await open_ex(pg, slug)
+            if case == 'offline': await ctx.set_offline(True)
+            s = await wait_state(pg, ('error', 'offline', 'paused', 'playing'))
+            box = await vis(pg, f'{PAGE} [data-testid="model-player"]')
+            if box: await box.scroll_into_view_if_needed()
+            await pg.wait_for_timeout(300)
+            title = await pg.evaluate('s => { const e = document.querySelector(s + " [data-testid=model-error]"); return e ? e.innerText : null; }', PAGE)
+            await pg.screenshot(path=f'{d}/{case}-{size}.png')
+            # recover: back online / file there, Try again
+            mode['m'] = 'ok'
+            if case == 'offline': await ctx.set_offline(False)
+            retry = await vis(pg, f'{PAGE} [data-testid="model-retry"]')
+            if retry: await retry.click()
+            s2 = await wait_state(pg, ('paused', 'playing', 'error', 'offline'))
+            out[case] = {'slug': slug, 'state': s, 'text': title, 'after_try_again': s2}
+            await ctx.close()
+        await b.close()
+
+size, d = sys.argv[1], sys.argv[2]
+os.makedirs(d, exist_ok=True)
+asyncio.run(main(size, d))
+print(json.dumps({size: out}))

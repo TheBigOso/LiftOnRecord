@@ -8,6 +8,7 @@ import framesJson from '@/data/top50-frames.json';
 import rowsJson from '@/data/top50.json';
 
 import { pictures } from './assets';
+import { libraryFrameFor } from './library-models';
 import { models } from './model-source';
 import { nextExercise, nextFrameFor, nextPictureFor } from './top250';
 
@@ -60,13 +61,15 @@ export function pictureFor(id: string): number | undefined {
 }
 
 /**
- * The framing of an exercise whose model this build can play (bundled, or downloadable from Storage, GYM-241), or
- * undefined when it has none yet (the player shows the stand-in). The player gets the file from model-source.ts.
- * The next 200 (GYM-240) are in Storage only, with their framing in top250-frames.json (GYM-242): they play in
- * builds that download models, and builds with no server address show their still picture instead (model-box.tsx).
+ * The framing of an exercise whose model this build can play (bundled, or downloadable, GYM-241), or undefined when
+ * it cannot (the player shows the stand-in). The player gets the file from model-source.ts.
+ * - The top 50 and the next 200 (GYM-240) have reviewed frames (top50-frames.json, top250-frames.json, GYM-242) and
+ *   their own row with the working muscles.
+ * - Every other exercise in the library has a frame worked out the same way from its model
+ *   (library-models.ts) and no row of its own: the exercise page keeps the muscle list by group for it.
  */
-export function modelFor(id: string): { frame: ModelFrame; exercise: TopExercise } | undefined {
-  const frame = frames[id] ?? nextFrameFor(id);
-  const exercise = bySlug.get(id) ?? nextExercise(id);
-  return models.has(id) && frame && exercise ? { frame, exercise } : undefined;
+export function modelFor(id: string): { frame: ModelFrame; exercise?: TopExercise } | undefined {
+  if (!models.has(id)) return undefined;
+  const frame = frames[id] ?? nextFrameFor(id) ?? libraryFrameFor(id);
+  return frame ? { frame, exercise: bySlug.get(id) ?? nextExercise(id) } : undefined;
 }

@@ -5,6 +5,8 @@ const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
 config.resolver.assetExts.push('glb');
+// .bin: the Studio clay body every exercise shares, shipped once with the app (assets/models/body, GYM-266).
+config.resolver.assetExts.push('bin');
 
 // Phones: Metro picks the "require" build of three (build/three.cjs), which calls Node's process.emitWarning and
 // crashes in React Native ("undefined is not a function"). Point every import of 'three' at the ES module build,

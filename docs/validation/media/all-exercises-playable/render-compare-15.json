@@ -1,0 +1,617 @@
+[
+ {
+  "slug": "dumbbell-russian-twist-with-legs-supported",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8751,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8359,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8315,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 9303,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8901,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8852,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "eccentric-single-arm-pull-up",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27667,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27458,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 25364,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 26911,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 26995,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27543,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "dumbbell-split-jerk",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 12802,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 12801,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13642,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 14049,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13443,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 12802,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "bird-dog-plank",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7398,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7432,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7304,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7398,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7108,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7413,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "cable-seated-single-arm-chest-press",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 24037,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 24079,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 24156,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 24163,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 24105,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 24037,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "resistance-band-lying-bent-knee-hip-abduction",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7221,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7195,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 6801,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 6792,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7088,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 7221,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "side-step-front-plank",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 5985,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 6001,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 6036,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 6113,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 6207,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 5985,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "wall-push-up-to-back-clap",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 124813,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 124813,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 124813,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 124813,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 124813,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 124813,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "assisted-triceps-dip-kneeling",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 19221,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 19152,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 18476,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 18025,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 18530,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 19221,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "barbell-split-snatch",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 10048,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 12021,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 15273,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 16102,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 14663,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 10100,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "cable-jack-hammer-pushdown",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27594,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27649,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27998,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27983,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27689,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 27594,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "kettlebell-kickstand-one-leg-deadlift",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13087,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13048,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 11734,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 9836,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 12783,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13087,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "pike-push-up-with-parallettes",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8607,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8561,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8450,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8353,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8469,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 8607,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "dumbbell-incline-alternate-reverse-fly",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13626,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13643,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13742,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13626,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 15208,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 13404,
+    "boxesEqual": true
+   }
+  ]
+ },
+ {
+  "slug": "resistance-band-shoulder-external-rotation-in-support",
+  "frames": [
+   {
+    "t": 0,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 31618,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.17,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 31686,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.33,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 32239,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.5,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 32240,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.71,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 32098,
+    "boxesEqual": true
+   },
+   {
+    "t": 0.9,
+    "pixelsDiffer": 0,
+    "pixelsDrawn": 31620,
+    "boxesEqual": true
+   }
+  ]
+ }
+]

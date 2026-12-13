@@ -1,0 +1,81 @@
+Model files for every exercise, checked at commit d0a3e8addf0b3f3afbb6905c67489281ded38535
+(exercise ids from gymbro/src/data/exercise-index.json; files from "git ls-tree -r -l d0a3e8ad exports")
+
+Exercises in the app's list:            2871
+Model files in exports/:                2871
+Exercise ids with no model file:        0
+    none
+Model files with no exercise:           0
+    none
+Ids listed twice:                       0
+    none
+Ids that are not plain (a-z, 0-9, -):   0
+    none
+Other files in exports/:                0
+    none
+Files over the bucket's 5 MB limit:     0
+    none
+Smallest and largest whole model:       1.25 MB and 2.16 MB
+All whole models together:              4.28 GB
+Top 250 exercises found in exports/:    250 of 250
+
+The file name rule is exports/<exercise id>.glb, with nothing changed in the id.
+RESULT: every exercise has its model file, and every model file has its exercise.
+
+Sizes (node scripts/make-library-models.mjs)
+Whole models, as the library exports them:   4.28 GB (1.5 MB each on average)
+The shared body, once, inside the app:        1.1 MB (studio-clay-body-fa92191f649e.bin)
+Small files for Storage, all 2871:            0.260 GB (91 KB each on average, 6.1 percent of the whole models)
+Smallest and largest small file:              forward-arms-plank (39 KB) and dumbbell-side-bridge (291 KB)
+The top 250's small files together:           21.0 MB
+Movement keys kept (none that changes a pose is dropped): 6609295 of 37569072
+Models that could not share the body and stay whole: 0
+
+Every small file joined with the body again, opened and measured
+Models read from git, parsed and checked:  2871
+  with a frame worked out here:            2621
+  top 250, which keep their stored frames: 250
+Lying down (the camera looks along the body): 789
+With parts drawn see-through in some angle:   871
+With equipment that travels, kept in view:    33
+    barbell-squat-with-hanging-band-technique (kb_r, kb_l)
+    kettlebell-alternating-swing (kettlebell)
+    kettlebell-back-squat (kettlebell)
+    kettlebell-dead-clean (kb)
+    kettlebell-deck-squat (kb)
+    kettlebell-double-alternating-hang-clean (kbR, kbL)
+    kettlebell-figure-8 (kb)
+    kettlebell-goblet-shrimp-squat-from-deficit (kb)
+    kettlebell-hip-hinge-to-goblet-squat (kb)
+    kettlebell-incline-alternate-curl (kbR, kbL)
+    kettlebell-lunge-pass-through (kb)
+    kettlebell-one-arm-clean (kbR)
+    kettlebell-one-arm-clean-and-jerk (kbR)
+    kettlebell-pirate-ships (kb)
+    kettlebell-single-leg-deadlift-pass (kb)
+    kettlebell-slingshot (kettlebell)
+    kettlebell-snatch-and-swing (kbR)
+    kettlebell-swing-clean-grip-front-squat-overhead-press (kbR)
+    kettlebell-swing-to-goblet-squat (kb)
+    kettlebell-two-arm-clean (kb)
+    power-sled-backward-push (sled)
+    power-sled-drag (sled)
+    power-sled-pull-row (sled)
+    power-sled-rear-batwing (sled)
+    power-sled-rear-drag (sled)
+    power-sled-rear-lunge (sled)
+    torque-tank-push (sled)
+    v-up-down-with-stability-ball (ball)
+    weighted-bag-half-squat-high-pull (sandbag)
+    weighted-bag-walking-lunge (sandbag)
+    weighted-bag-wood-chop-squat (sandbag)
+    weighted-sandbag-carry-bear-hug (sandbag)
+    weighted-sandbag-carry-shoulders (sandbag)
+With something chosen by hand in a review:    1
+Clip lengths:                              1.9 s to 17.433 s
+Widest movement:                           power-sled-rear-lunge (4.55 m)
+Tallest movement:                          kipping-muscle-up (3.37 m)
+Lowest movement:                           floor-w-raise (0.25 m)
+Exercises with no build/meta file (framed at the middle of the clip): 0
+Problems (a model that does not open, has no animation or body, or an odd frame): 0
+    none

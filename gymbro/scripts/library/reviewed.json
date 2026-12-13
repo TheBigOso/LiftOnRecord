@@ -1,0 +1,6 @@
+{
+  "power-sled-pull-row": {
+    "include": ["sled"],
+    "why": "The sled is the point of the exercise but only creeps toward the body (23 cm over the clip), so the travel rule does not catch it; without this the picture shows a rope leading out of view."
+  }
+}

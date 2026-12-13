@@ -1,14 +1,17 @@
 /**
- * The 3D model panel and Working muscles (GYM-52, GYM-07, GYM-238). Exercises with a model (the top 50, GYM-235)
- * play it in the 3D player (model-player.tsx, loaded only when needed). The next 200 of the top 250 (GYM-240) are
- * downloaded from Storage (GYM-241) and play the same way; a build with no server address to download from (test
- * builds) shows their still picture with a note instead. Every other exercise keeps the clearly labelled stand-in box. Play, the camera angle, the speed and the time stamps work on both; the state carries over
- * when the exercise changes, as GYM-52 asks. On the 3D player the user can also drag left or right to turn the model
- * all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
+ * The 3D model panel and Working muscles (GYM-52, GYM-07, GYM-238). Every exercise in the library plays its model
+ * in the 3D player (model-player.tsx, loaded only when needed): the top 50 (GYM-235) from the app in builds that
+ * carry them, every other one downloaded from Storage the first time the exercise is opened and saved on the
+ * device (the top 250, GYM-241; the whole library, GYM-266).
+ * A build with no server address to download from (the builds made for the check scripts) keeps two stand-ins: one
+ * of the next 200 (GYM-240) shows its still picture with a note, and an exercise outside the top 250 shows the
+ * clearly labelled stand-in box. Play, the camera angle, the speed and the time stamps work on all of them; the
+ * state carries over when the exercise changes, as GYM-52 asks. On the 3D player the user can also drag left or
+ * right to turn the model all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
  */
 
 import { Image } from 'expo-image';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
@@ -52,10 +55,15 @@ export function ModelBox({
   // One of the next 200 in a build that cannot download it (no server address): picture only.
   const later = !real && slug ? nextExercise(slug) : undefined;
   const listed = real?.exercise ?? later;
-  // The top 250 list their own muscles; the rest keep the stand-in list by group until GYM-07.
+  // The top 250 list their own muscles; the rest (which have a model but no row of their own) keep the stand-in list
+  // by group until GYM-07.
   const muscles = listed ? { main: listed.main, helping: listed.helpers } : workingMuscles(group);
   const still = later && slug ? pictureFor(slug) : undefined;
   const length = real ? real.frame.clipSeconds : clipLength;
+  // Storage has no file for this exercise yet (the player shows "Model not ready yet"): nothing to play, so the
+  // status line is hidden and Play, the angles and the speeds are turned off until Try again loads it.
+  const [notReadySlug, setNotReadySlug] = useState<string | null>(null);
+  const notReady = Boolean(real && slug && notReadySlug === slug);
   return (
     <View style={styles.wrap} testID="model-box">
       {real && slug ? (
@@ -74,6 +82,7 @@ export function ModelBox({
             model={model}
             onTime={(at) => onModel({ at })}
             onTurn={(turn) => onModel({ turn })}
+            onNotReady={(now) => setNotReadySlug((old) => (now ? slug : old === slug ? null : old))}
           />
         </Suspense>
       ) : later ? (
@@ -102,22 +111,25 @@ export function ModelBox({
         </View>
       </View>
       )}
+      {notReady ? null : (
       <Text style={type.small} testID="model-status" accessibilityLiveRegion="none">
         {model.angle} view, {real && turnText(model.turn) ? `${turnText(model.turn)}, ` : ''}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
       </Text>
+      )}
       <View style={styles.controls}>
         <Chip
-          label={model.playing ? 'Pause' : 'Play'}
-          accessibilityLabel={model.playing ? 'Pause the animation' : 'Play the animation'}
+          label={model.playing && !notReady ? 'Pause' : 'Play'}
+          accessibilityLabel={notReady ? 'Play, off until the 3D animation is uploaded' : model.playing ? 'Pause the animation' : 'Play the animation'}
           testID="model-play"
-          selected={model.playing}
+          selected={notReady ? false : model.playing}
+          disabled={notReady}
           onPress={() => onModel({ playing: !model.playing })}
         />
         {(['Front', 'Side', 'Back'] as const).map((angle) => (
-          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={model.angle === angle} onPress={() => onModel({ angle, turn: 0 })} />
+          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={!notReady && model.angle === angle} disabled={notReady} onPress={() => onModel({ angle, turn: 0 })} />
         ))}
         {(['0.5x', '1x'] as const).map((speed) => (
-          <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={model.speed === speed} onPress={() => onModel({ speed })} />
+          <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={!notReady && model.speed === speed} disabled={notReady} onPress={() => onModel({ speed })} />
         ))}
       </View>
       <Section title="Working muscles" testID="working-muscles">

@@ -1,0 +1,96 @@
+// Rachel's independent lossless check: original GLB (from git objects) vs small file joined with the shipped body.
+// Own GLB parser and own animation sampler; only joinBody comes from the app (it is the code under test).
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+const [, , APP, origDir, smallDir, ...slugs] = process.argv;
+const { joinBody } = await import(`${APP}/src/exercises/body-join.ts`);
+const lib = JSON.parse(fs.readFileSync(`${APP}/src/data/library-models.json`, 'utf8'));
+const body = fs.readFileSync(`${APP}/assets/models/body/${lib.body}`);
+const sha = (b) => createHash('sha256').update(b).digest('hex');
+
+function parse(buf) {
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('not glb');
+  const jl = dv.getUint32(12, true);
+  const json = JSON.parse(Buffer.from(buf.subarray(20, 20 + jl)).toString('utf8'));
+  const bl = dv.getUint32(20 + jl, true);
+  const bin = buf.subarray(28 + jl, 28 + jl + bl);
+  return { json, bin };
+}
+const NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT2: 4, MAT3: 9, MAT4: 16 };
+const CT = { 5120: [1, 'getInt8'], 5121: [1, 'getUint8'], 5122: [2, 'getInt16'], 5123: [2, 'getUint16'], 5125: [4, 'getUint32'], 5126: [4, 'getFloat32'] };
+function acc(m, i) {
+  const a = m.json.accessors[i], v = m.json.bufferViews[a.bufferView];
+  if (v.buffer !== 0) throw new Error('external buffer after join');
+  const [sz, fn] = CT[a.componentType], n = NC[a.type];
+  const stride = v.byteStride || sz * n, base = (v.byteOffset || 0) + (a.byteOffset || 0);
+  const dv = new DataView(m.bin.buffer, m.bin.byteOffset, m.bin.byteLength);
+  const out = new Array(a.count * n);
+  for (let k = 0; k < a.count; k++) for (let c = 0; c < n; c++) out[k * n + c] = dv[fn](base + k * stride + c * sz, true);
+  return { out, n, count: a.count, a };
+}
+function sample(m, s, t) {
+  const T = acc(m, s.input).out, V = acc(m, s.output), n = V.n, interp = s.interpolation || 'LINEAR';
+  if (interp === 'CUBICSPLINE') throw new Error('cubic');
+  if (t <= T[0]) return V.out.slice(0, n);
+  if (t >= T[T.length - 1]) return V.out.slice((T.length - 1) * n, T.length * n);
+  let k = 0; while (T[k + 1] < t) k++;
+  const a = V.out.slice(k * n, k * n + n), b = V.out.slice((k + 1) * n, (k + 2) * n);
+  if (interp === 'STEP') return a;
+  const u = (t - T[k]) / (T[k + 1] - T[k]);
+  return a.map((x, c) => x + (b[c] - x) * u); // lerp (slerp of equal quats equals lerp: both give a)
+}
+const eqArr = (x, y) => x.length === y.length && x.every((v, i) => Object.is(v, y[i]) || v === y[i]);
+const results = [];
+for (const slug of slugs) {
+  const r = { slug, problems: [] };
+  const orig = fs.readFileSync(`${origDir}/${slug}.glb`);
+  const [bytes, shaWant] = lib.models[slug];
+  const small = fs.readFileSync(`${smallDir}/${slug}/${shaWant.slice(0, 12)}.glb`);
+  r.origBytes = orig.length; r.smallBytes = small.length;
+  if (small.length !== bytes || sha(small) !== shaWant) r.problems.push('small file size/sha differs from library-models.json');
+  const joined = Buffer.from(joinBody(small.buffer.slice(small.byteOffset, small.byteOffset + small.length), (u) => (u === lib.body ? body : undefined)));
+  fs.writeFileSync(`${smallDir}/${slug}.joined.glb`, joined);
+  const O = parse(orig), J = parse(joined);
+  for (const k of ['nodes', 'scenes', 'scene', 'materials', 'asset', 'cameras', 'extensionsUsed']) if (JSON.stringify(O.json[k]) !== JSON.stringify(J.json[k])) r.problems.push(`json.${k} differs`);
+  r.nodes = O.json.nodes.length;
+  // meshes: same names/materials/modes/attribute sets; same data per attribute
+  if (O.json.meshes.length !== J.json.meshes.length) r.problems.push('mesh count');
+  let attrs = 0;
+  O.json.meshes.forEach((mo, mi) => mo.primitives.forEach((po, pi) => {
+    const pj = J.json.meshes[mi].primitives[pi];
+    if (po.material !== pj.material || (po.mode ?? 4) !== (pj.mode ?? 4)) r.problems.push(`mesh ${mi} prim ${pi} material/mode`);
+    if (Object.keys(po.attributes).sort().join() !== Object.keys(pj.attributes).sort().join()) r.problems.push(`mesh ${mi} attributes set`);
+    for (const [name, i] of Object.entries(po.attributes)) { attrs++; if (!eqArr(acc(O, i).out, acc(J, pj.attributes[name]).out)) r.problems.push(`mesh ${mi} ${name} data`); }
+    if (po.indices !== undefined && !eqArr(acc(O, po.indices).out, acc(J, pj.indices).out)) r.problems.push(`mesh ${mi} indices`);
+  }));
+  r.attributes = attrs;
+  (O.json.skins || []).forEach((so, i) => {
+    const sj = J.json.skins[i];
+    if (JSON.stringify(so.joints) !== JSON.stringify(sj.joints) || so.skeleton !== sj.skeleton) r.problems.push('skin joints');
+    if (!eqArr(acc(O, so.inverseBindMatrices).out, acc(J, sj.inverseBindMatrices).out)) r.problems.push('inverse bind matrices');
+  });
+  // animations: same channels; sample both at every original key time and every midpoint
+  let channels = 0, samples = 0, keysO = 0, keysJ = 0;
+  if ((O.json.animations || []).length !== (J.json.animations || []).length) r.problems.push('animation count');
+  (O.json.animations || []).forEach((ao, ai) => {
+    const aj = J.json.animations[ai];
+    if (ao.name !== aj.name || ao.channels.length !== aj.channels.length) r.problems.push(`anim ${ai} name/channel count`);
+    ao.channels.forEach((co, ci) => {
+      channels++;
+      const cj = aj.channels[ci];
+      if (JSON.stringify(co.target) !== JSON.stringify(cj.target)) r.problems.push(`anim ${ai} ch ${ci} target`);
+      const so = ao.samplers[co.sampler], sj = aj.samplers[cj.sampler];
+      if ((so.interpolation || 'LINEAR') !== (sj.interpolation || 'LINEAR')) r.problems.push(`anim ${ai} ch ${ci} interpolation`);
+      const T = acc(O, so.input).out; keysO += T.length; keysJ += acc(J, sj.input).count;
+      const times = [...T]; for (let k = 0; k + 1 < T.length; k++) times.push((T[k] + T[k + 1]) / 2, T[k] + (T[k + 1] - T[k]) * 0.3);
+      let bad = 0;
+      for (const t of times) { samples++; const a = sample(O, so, t), b = sample(J, sj, t); if (!a.every((x, c) => x === b[c])) bad++; }
+      if (bad) r.problems.push(`anim ${ai} ch ${ci} (${co.target.path} node ${co.target.node}): ${bad} samples differ`);
+    });
+  });
+  Object.assign(r, { channels, samples, keysO, keysJ });
+  results.push(r);
+}
+console.log(JSON.stringify(results, null, 1));
+console.error(`${results.length} models, ${results.filter((r) => r.problems.length).length} with problems`);

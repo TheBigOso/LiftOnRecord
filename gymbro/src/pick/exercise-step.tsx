@@ -2,7 +2,8 @@
  * Step 2 of Pick exercises, the exercise list (GYM-06, GYM-44, GYM-51, GYM-83, GYM-123, GYM-206).
  * Tap a row to pick it for today, tap again to remove it. The star favorites it and never picks it.
  * The top 50 exercises (GYM-235) come first in their group, after starred ones, then the next 200 of the top 250 (GYM-240),
- * each with its still picture (GYM-237, GYM-242).
+ * each with its still picture (GYM-237, GYM-242). Every other exercise shows a plain placeholder box of the same size,
+ * so the names line up down the whole list.
  */
 
 import { Image } from 'expo-image';
@@ -60,12 +61,17 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
             }
           },
         } as object)}
-        style={({ pressed }) => [styles.main, picture !== undefined && styles.mainWithPicture, pressed && styles.pressed]}>
+        style={({ pressed }) => [styles.main, styles.mainWithPicture, pressed && styles.pressed]}>
         {picture !== undefined ? (
           <View aria-hidden style={styles.picture} testID={`ex-picture-${exercise.id}`}>
             <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
           </View>
-        ) : null}
+        ) : (
+          // No still picture yet: a plain box of the same size keeps every name in the same place.
+          <View aria-hidden style={[styles.picture, styles.noPicture]} testID={`ex-no-picture-${exercise.id}`}>
+            <Icon name="workout" size={26} color={colors.textMuted} />
+          </View>
+        )}
         <View style={styles.words}>
           {picked ? (
             <View style={styles.band}>
@@ -302,6 +308,7 @@ const styles = StyleSheet.create({
   mainWithPicture: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: spacing.md, paddingLeft: spacing.sm },
   picture: { width: 64, height: 64, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.surface },
   pictureImage: { width: '100%', height: '100%' },
+  noPicture: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.line },
   words: { flex: 1, minWidth: 0, gap: 2 },
   band: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.accent, marginBottom: 2 },
   bandText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },

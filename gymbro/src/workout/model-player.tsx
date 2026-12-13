@@ -14,7 +14,8 @@
  * The model file comes from src/exercises/model-source.ts (GYM-241): bundled in test builds; in server builds
  * downloaded from Supabase Storage the first time the exercise is opened (with progress shown), checked, saved on the
  * device and played from the saved copy after that, with no network. Not saved and offline shows a clear message
- * with Try again.
+ * with Try again. Every exercise in the library is in Storage this way (GYM-266), as a small file with only its own
+ * movement and equipment; the Studio clay body they share ships with the app and is put back before parsing.
  */
 
 /* eslint-disable react/no-unknown-property -- the three.js elements of @react-three/fiber take attach, args, position and object */
@@ -30,6 +31,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { bodyBytes, savedModelBytes } from '@/exercises/body';
+import { bodiesNeeded, joinBody, UnknownBody } from '@/exercises/body-join';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
 import { ModelError, sizeText, type ModelFile, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
@@ -51,12 +54,36 @@ type Props = {
   onTime: (at: number) => void;
   /** The new turn in degrees when a drag ends (GYM-52.1); while dragging, the player turns the model by itself. */
   onTurn: (turn: number) => void;
+  /**
+   * Told true when Storage has no file for this exercise yet (the "Model not ready yet" notice), and false again when
+   * that no longer holds (Try again), so the panel can turn off its status line and controls meanwhile.
+   */
+  onNotReady?: (notReady: boolean) => void;
 };
 
 /**
+ * The model's bytes when it came from Storage: the browser already holds them, a phone reads its saved file. A model
+ * from Storage holds only the exercise's own movement and equipment (issue 928 part A, GYM-266); the Studio clay
+ * body it names ships with the app and is put back here (src/exercises/body-join.ts), which gives the loader one
+ * ordinary, complete model. A file that is already whole comes back as it is.
+ */
+async function wholeModel(file: Exclude<ModelFile, { kind: 'module' }>): Promise<ArrayBuffer> {
+  const data = file.kind === 'bytes' ? file.data : await savedModelBytes(file.uri);
+  const names = bodiesNeeded(data);
+  if (names.length === 0) return data;
+  const bodies = new Map<string, ArrayBuffer>();
+  for (const name of names) {
+    const body = bodyBytes(name);
+    if (!body) throw new UnknownBody(name);
+    bodies.set(name, await body);
+  }
+  return joinBody(data, (name) => bodies.get(name));
+}
+
+/**
  * Reads the glb. A bundled model: a web address from the bundle on the web; on phones fiber's loader reads the
- * bundled file itself. A saved model on a phone: its file address (fiber's loader reads file: addresses through
- * expo-file-system). A model in the browser: the checked bytes, parsed directly.
+ * bundled file itself. A model from Storage (saved on a phone, or the checked bytes in the browser): made whole
+ * with the shared body, then parsed directly.
  */
 function loadModel(file: ModelFile): Promise<Loaded> {
   return new Promise((resolve, reject) => {
@@ -68,12 +95,11 @@ function loadModel(file: ModelFile): Promise<Loaded> {
     };
     const failed = (error: unknown) => reject(error instanceof Error ? error : new Error('The model could not be loaded.'));
     const loader = new GLTFLoader();
-    if (file.kind === 'bytes') {
-      loader.parse(file.data, '', done, failed);
+    if (file.kind !== 'module') {
+      wholeModel(file).then((data) => loader.parse(data, '', done, failed), failed);
       return;
     }
-    const url = file.kind === 'uri' ? file.uri : Platform.OS === 'web' ? Asset.fromModule(file.module).uri : file.module;
-    loader.load(url, done, undefined, failed);
+    loader.load(Platform.OS === 'web' ? Asset.fromModule(file.module).uri : file.module, done, undefined, failed);
   });
 }
 
@@ -262,10 +288,10 @@ function Scene({
   );
 }
 
-export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn }: Props) {
+export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn, onNotReady }: Props) {
   const [attempt, setAttempt] = useState(0);
   // The result of the newest load; a result for another model or an older attempt counts as still loading.
-  const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean }>({ key: '' });
+  const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean; notReady?: boolean }>({ key: '' });
   const [drawError, setDrawError] = useState('');
   // A download in progress for the newest attempt (none for a bundled or saved model).
   const [download, setDownload] = useState<{ key: string; progress: Progress } | null>(null);
@@ -273,6 +299,8 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
   const loaded = result.key === key ? (result.loaded ?? null) : null;
   const error = drawError || (result.key === key ? (result.error ?? '') : '');
   const offline = !drawError && result.key === key && Boolean(result.offline);
+  // Storage has no file for it yet (404 or not found): a plain notice, not the "could not load" box.
+  const notReady = !drawError && result.key === key && Boolean(result.notReady);
   const progress = download?.key === key ? download.progress : null;
   const [seek, setSeek] = useState({ at: 0, count: 0 });
   const [onScreen, setOnScreen] = useState(true);
@@ -398,12 +426,22 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
             key,
             error: problem.message || 'The model could not be loaded.',
             offline: problem instanceof ModelError && problem.kind === 'offline',
+            notReady: problem instanceof ModelError && problem.kind === 'not-ready',
           })
       );
     return () => {
       live = false;
     };
   }, [slug, key]);
+
+  // The panel turns its status line and controls off while the notice shows, and on again after Try again.
+  const tellNotReady = useRef(onNotReady);
+  useEffect(() => {
+    tellNotReady.current = onNotReady;
+  });
+  useEffect(() => {
+    tellNotReady.current?.(notReady);
+  }, [notReady]);
 
   // The model's GPU memory goes when another model (or Try again) replaces it, or the player closes.
   useEffect(() => (loaded ? () => disposeModel(loaded.scene) : undefined), [loaded]);
@@ -440,7 +478,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
     onTime(at);
   };
   const running = model.playing && onScreen && foreground && focused;
-  const state = error ? (offline ? 'offline' : 'error') : loaded ? (running ? 'playing' : 'paused') : progress ? 'downloading' : 'loading';
+  const state = error ? (notReady ? 'not-ready' : offline ? 'offline' : 'error') : loaded ? (running ? 'playing' : 'paused') : progress ? 'downloading' : 'loading';
   const percent = progress && progress.total > 0 ? Math.min(100, Math.floor((progress.received / progress.total) * 100)) : 0;
 
   return (
@@ -451,7 +489,20 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
       accessibilityRole="image"
       accessibilityLabel={`3D animation of ${name}, ${model.angle.toLowerCase()} view`}
       {...({ dataSet: { slug, state } } as object)}>
-      {error ? (
+      {notReady ? (
+        <View style={styles.cover} testID="model-not-ready">
+          <View style={styles.notReadyTag}>
+            <Text style={styles.notReadyTagText}>3D animation</Text>
+          </View>
+          <Text style={styles.coverTitle} testID="model-not-ready-title" accessibilityRole="header">
+            Model not ready yet
+          </Text>
+          <Text style={styles.notReadyText} testID="model-not-ready-text">
+            {error}
+          </Text>
+          <Button label="Try again" variant="secondary" testID="model-retry" onPress={() => setAttempt(attempt + 1)} />
+        </View>
+      ) : error ? (
         <View style={styles.cover} testID="model-error">
           <Text style={styles.coverTitle} testID={offline ? 'model-offline' : undefined}>
             {offline ? 'Not saved for offline yet' : 'The 3D animation could not load'}
@@ -532,6 +583,9 @@ const styles = StyleSheet.create({
     ...Platform.select({ web: { cursor: 'grab', touchAction: 'pan-y', userSelect: 'none' } as object, default: {} }),
   },
   cover: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.lg },
+  notReadyTag: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 8, paddingVertical: 2 },
+  notReadyTagText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  notReadyText: { fontFamily: fonts.body, fontSize: 15, color: colors.text, textAlign: 'center' },
   coverTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.text, textAlign: 'center' },
   center: { textAlign: 'center' },
   loadingTag: {

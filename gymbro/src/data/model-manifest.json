@@ -1,1508 +1,1508 @@
 {
- "version": 3,
+ "version": 4,
  "bucket": "exercise-models",
- "madeFrom": "exports/ at cabe0eb",
- "totalBytes": 364133524,
+ "madeFrom": "exports/ at d0a3e8a, without the shared body studio-clay-body-fa92191f649e.bin",
+ "totalBytes": 20981744,
  "models": [
   {
    "slug": "barbell-bench-press",
-   "path": "barbell-bench-press/6984e65cc2d4.glb",
-   "bytes": 1435832,
-   "sha256": "6984e65cc2d4bd2a78d988be264c9bd1e1dc8892d1d4bf99eabbb736c86c7fb4"
+   "path": "barbell-bench-press/49a17691e131.glb",
+   "bytes": 80800,
+   "sha256": "49a17691e13113d833bd8fea31373561719b2b3ee8ef2e3a041e92265436231a"
   },
   {
    "slug": "incline-dumbbell-press",
-   "path": "incline-dumbbell-press/a7c728451dd8.glb",
-   "bytes": 1383272,
-   "sha256": "a7c728451dd852d0203cbd9f4609863fbfbbaa508853e9bbf99ddf5f52df10f6"
+   "path": "incline-dumbbell-press/e7846daa064d.glb",
+   "bytes": 63668,
+   "sha256": "e7846daa064d6827ba64699f9033ea68b4a72e41e0dfced7dc433fbb85898091"
   },
   {
    "slug": "dumbbell-bench-press",
-   "path": "dumbbell-bench-press/7035a3aec715.glb",
-   "bytes": 1383216,
-   "sha256": "7035a3aec71554ac9493019388f964d133bfc7259489ba94dfbdb079b41dcc93"
+   "path": "dumbbell-bench-press/e622e41fa81b.glb",
+   "bytes": 63612,
+   "sha256": "e622e41fa81bb4099bd213f0ad281d975a5a5409c5a742c74ee340277f39e3d3"
   },
   {
    "slug": "push-up",
-   "path": "push-up/33a703a4ba98.glb",
-   "bytes": 1354036,
-   "sha256": "33a703a4ba9850e85ec5f18d4551d9798aebb9543338f0ff2725fe6bdd4bbc7f"
+   "path": "push-up/f713151d633c.glb",
+   "bytes": 73412,
+   "sha256": "f713151d633cabec14f0d16dfb7e87fa056aa036c2440222badd486a8913115e"
   },
   {
    "slug": "dumbbell-fly",
-   "path": "dumbbell-fly/a3a39e33cf07.glb",
-   "bytes": 1400288,
-   "sha256": "a3a39e33cf077a84ecf15c676eb555101403a956257cc5c8ecaa8c8c0e8cb332"
+   "path": "dumbbell-fly/e98f6f758eec.glb",
+   "bytes": 61932,
+   "sha256": "e98f6f758eec99e1a4f057b774867c8273a42b4aaf56dd53e5d0c681917a6d34"
   },
   {
    "slug": "cable-standing-crossover",
-   "path": "cable-standing-crossover/d706df52725a.glb",
-   "bytes": 1417904,
-   "sha256": "d706df52725a66d9cbf9acf87df65637750c4434077f4d9e6c339d59c48f41b9"
+   "path": "cable-standing-crossover/46d3b6fe2578.glb",
+   "bytes": 80640,
+   "sha256": "46d3b6fe25783a068236727adbb2e3b15c939b3871b46d888b8ae66c79edaa25"
   },
   {
    "slug": "lever-chest-press",
-   "path": "lever-chest-press/57a5e5996f7f.glb",
-   "bytes": 1450872,
-   "sha256": "57a5e5996f7ff8d7f32ba6c395982f462d90a253d430d2f05c91a5e66fa8f580"
+   "path": "lever-chest-press/9e2353f82e50.glb",
+   "bytes": 83424,
+   "sha256": "9e2353f82e508d1a418781018e384d24f8c5b921b4057bf81e1a651bdf1f37a8"
   },
   {
    "slug": "pull-up",
-   "path": "pull-up/b94f94d3073b.glb",
-   "bytes": 1372552,
-   "sha256": "b94f94d3073be1d36d896aeb66268f8b8fdcf043e1d188c3251b70752e465347"
+   "path": "pull-up/99d969425f02.glb",
+   "bytes": 78728,
+   "sha256": "99d969425f0206664a2f27269b8868cf31d30f1381b5a7f6f2b5ac08dcc2c82f"
   },
   {
    "slug": "cable-bar-lateral-pulldown",
-   "path": "cable-bar-lateral-pulldown/0068e9c42d7b.glb",
-   "bytes": 1378216,
-   "sha256": "0068e9c42d7b0278fe44b36536f0be8d54b61c0d128b2e2cf7009a7a919e6cce"
+   "path": "cable-bar-lateral-pulldown/05b675e8a235.glb",
+   "bytes": 93308,
+   "sha256": "05b675e8a235da18023fa412f972cec74ee47e0231023bd85d09c5e43f1ba709"
   },
   {
    "slug": "cable-low-seated-row",
-   "path": "cable-low-seated-row/52559725ee7e.glb",
-   "bytes": 1380076,
-   "sha256": "52559725ee7ef85864bf84feb909034a0916d691b82dc4df410a5e25ec8f2399"
+   "path": "cable-low-seated-row/a9b8b793c25c.glb",
+   "bytes": 94912,
+   "sha256": "a9b8b793c25c6d546e3cca2a2b158feee85e752f2fc3d78a86c1e1421cdb4107"
   },
   {
    "slug": "barbell-bent-over-wide-grip-row",
-   "path": "barbell-bent-over-wide-grip-row/2341e5085ccc.glb",
-   "bytes": 1429536,
-   "sha256": "2341e5085ccc1a067d4eda205ed21ba0eab3bda87ea70eacdec39f62392272e1"
+   "path": "barbell-bent-over-wide-grip-row/8639708c2715.glb",
+   "bytes": 73704,
+   "sha256": "8639708c27152e4adeae9a078552d44c0819a90575211dda4a57362cf33a829b"
   },
   {
    "slug": "one-arm-dumbbell-row",
-   "path": "one-arm-dumbbell-row/e81cc1fe4b5b.glb",
-   "bytes": 1631500,
-   "sha256": "e81cc1fe4b5b9f3331421c63ad1d8e6f647f2a3410f3dd3169a3eb2eefec4879"
+   "path": "one-arm-dumbbell-row/8b63a316df8c.glb",
+   "bytes": 91024,
+   "sha256": "8b63a316df8c5884155e88a387ee25aae7e6944f0a30107554c783b9f3da75a5"
   },
   {
    "slug": "chin-up",
-   "path": "chin-up/54f254edf1a1.glb",
-   "bytes": 1372712,
-   "sha256": "54f254edf1a1aa4b96088e12efcd9ae99df2ad7577e81006696d87ae2d9fae9e"
+   "path": "chin-up/24fdbbe943bb.glb",
+   "bytes": 79024,
+   "sha256": "24fdbbe943bbca5f6027f6ebd28018c94b5bf3e286e9f89cbe4f9f27cecc91cf"
   },
   {
    "slug": "lever-t-bar-row-plate-loaded",
-   "path": "lever-t-bar-row-plate-loaded/468d017066b7.glb",
-   "bytes": 1432156,
-   "sha256": "468d017066b71d3547428608f4025da98d1e8d6302dbee0daa482edd6989fb81"
+   "path": "lever-t-bar-row-plate-loaded/94b73e37c985.glb",
+   "bytes": 86436,
+   "sha256": "94b73e37c985344832d1c3926a6e37fdd38e2ba32a713b1e85fa73984ff116f5"
   },
   {
    "slug": "hyperextension",
-   "path": "hyperextension/a77d3b70b346.glb",
-   "bytes": 1394232,
-   "sha256": "a77d3b70b34626cab41ed54b2c5c6b5c26fddc432026c50997c8b060a12d8ec5"
+   "path": "hyperextension/d44400c5c1e0.glb",
+   "bytes": 62896,
+   "sha256": "d44400c5c1e026b931e384fabaf42b4ab11863edbcea6b208fff937b645c7757"
   },
   {
    "slug": "barbell-standing-shoulders-press",
-   "path": "barbell-standing-shoulders-press/f427424eea5d.glb",
-   "bytes": 1397632,
-   "sha256": "f427424eea5d6a5f7e25f748293a7d6e825871a923e0e562080b3a9a51ebfb16"
+   "path": "barbell-standing-shoulders-press/57e51cbd9b8a.glb",
+   "bytes": 77916,
+   "sha256": "57e51cbd9b8af4662e4d71e5e96de1b97d4a9b6ea3658b3c9fc30f75ce784069"
   },
   {
    "slug": "seated-dumbbell-shoulder-press",
-   "path": "seated-dumbbell-shoulder-press/81a79e79673b.glb",
-   "bytes": 1400028,
-   "sha256": "81a79e79673beb4263e086a1fc4fca6f100c163c7540bf6b34d9aa81a40f2380"
+   "path": "seated-dumbbell-shoulder-press/874501db2342.glb",
+   "bytes": 66200,
+   "sha256": "874501db234249281a44d0ca55fb6b5acefbd9b285634575451924b1542f332a"
   },
   {
    "slug": "dumbbell-lateral-raise",
-   "path": "dumbbell-lateral-raise/133e0faca5f7.glb",
-   "bytes": 1387352,
-   "sha256": "133e0faca5f7e89672ad8a919e9d7dc4fc42aba9b33fd5ce6c20ac03ba3541b8"
+   "path": "dumbbell-lateral-raise/0e5f67903d5d.glb",
+   "bytes": 62236,
+   "sha256": "0e5f67903d5d6486a77557f76e1e7d9f135b83fdaf478f65eb273e8c5f766abe"
   },
   {
    "slug": "cable-standing-face-pull",
-   "path": "cable-standing-face-pull/a1ccb422957e.glb",
-   "bytes": 1403380,
-   "sha256": "a1ccb422957e63538393ee5b97502bafeec6b4aa1c4ffa2e59275852719193e6"
+   "path": "cable-standing-face-pull/f34d91e3e914.glb",
+   "bytes": 81852,
+   "sha256": "f34d91e3e914f9c9a934d4e20cdebbd84451107a178c9d8be79a9aa3636341b0"
   },
   {
    "slug": "dumbbell-rear-delt-fly",
-   "path": "dumbbell-rear-delt-fly/a06224c4c840.glb",
-   "bytes": 1395080,
-   "sha256": "a06224c4c8408f25372482fef1a8354bf52fd1778afcdd855b6661c99af44bb0"
+   "path": "dumbbell-rear-delt-fly/1ed186e6fa4a.glb",
+   "bytes": 56980,
+   "sha256": "1ed186e6fa4a3200fcb7cec7a2e5da2d6b5580975510ae8b583f2f21e62735fe"
   },
   {
    "slug": "dumbbell-front-raise",
-   "path": "dumbbell-front-raise/e7537bc40f31.glb",
-   "bytes": 1387300,
-   "sha256": "e7537bc40f31dcea19d503e7e931df9bd2d66c813a1bb144e2e4e9c8f7b24161"
+   "path": "dumbbell-front-raise/135b712eac87.glb",
+   "bytes": 58464,
+   "sha256": "135b712eac879007fe9627bca6c8f46aea64072484c6d9cb63c6f68a72927053"
   },
   {
    "slug": "dumbbell-biceps-curl",
-   "path": "dumbbell-biceps-curl/080b55e61346.glb",
-   "bytes": 1387200,
-   "sha256": "080b55e61346f801a81ff05ede5cd52979fb1b1ed71a10936755efba8f95fbce"
+   "path": "dumbbell-biceps-curl/4627019b458a.glb",
+   "bytes": 58712,
+   "sha256": "4627019b458abda5477b46fdff2fb072be62deafc535c505221240cec168ce33"
   },
   {
    "slug": "dumbbell-hammer-curl",
-   "path": "dumbbell-hammer-curl/60598ae8c36d.glb",
-   "bytes": 1387236,
-   "sha256": "60598ae8c36d7d597e4fe52ac359eb91dc9bb10196de8f2cc0607e252dc60af4"
+   "path": "dumbbell-hammer-curl/88688d8d7ee5.glb",
+   "bytes": 51092,
+   "sha256": "88688d8d7ee5a9a98c911f4d83c59a22b7234a9de0d52cfeaa6b11a8fb295cd9"
   },
   {
    "slug": "cable-pushdown",
-   "path": "cable-pushdown/eecc0d02a9e1.glb",
-   "bytes": 1368508,
-   "sha256": "eecc0d02a9e1c13e10fcc04c8b16c075eebb2c43a6e42ed263eb65315fb03a3e"
+   "path": "cable-pushdown/dbce00673c6f.glb",
+   "bytes": 70996,
+   "sha256": "dbce00673c6f0217943801b237ac221ce32c8487d68cfb9e5821ef83be51b194"
   },
   {
    "slug": "ez-barbell-curl",
-   "path": "ez-barbell-curl/05affe4ba896.glb",
-   "bytes": 1511524,
-   "sha256": "05affe4ba8969093751edec07bf8ab2649ef6a305303edd958e25c974f7d7f42"
+   "path": "ez-barbell-curl/1e44a681eda4.glb",
+   "bytes": 103204,
+   "sha256": "1e44a681eda4224a3c1422c940d7622420fcceccd93ff042b6431ef7f474c3ff"
   },
   {
    "slug": "barbell-lying-triceps-extension-skull-crusher",
-   "path": "barbell-lying-triceps-extension-skull-crusher/bd8c80fd9ed7.glb",
-   "bytes": 1421204,
-   "sha256": "bd8c80fd9ed72b61fbabf64867695fa802de1280e9f51688d12736d15741821d"
+   "path": "barbell-lying-triceps-extension-skull-crusher/14a324b13f6e.glb",
+   "bytes": 78748,
+   "sha256": "14a324b13f6ee43339f1aa73043fc94282de5baa3a106f35593450729a7755e8"
   },
   {
    "slug": "seated-dumbbell-overhead-triceps-extension",
-   "path": "seated-dumbbell-overhead-triceps-extension/8c45ba6d77c1.glb",
-   "bytes": 1380644,
-   "sha256": "8c45ba6d77c1464e5ff3e05cc14f26e0f73adaf683794c9af7f65ae87d621841"
+   "path": "seated-dumbbell-overhead-triceps-extension/6816fa8a16be.glb",
+   "bytes": 91000,
+   "sha256": "6816fa8a16be8d9b218584054a51e8e4e46c343b81facffb0114c750600c2c15"
   },
   {
    "slug": "barbell-preacher-curl",
-   "path": "barbell-preacher-curl/6bfa9fa64995.glb",
-   "bytes": 1443568,
-   "sha256": "6bfa9fa64995dea6f8301e1b81c4024bf7edb72cf4ccd391f72bfd76d57631c3"
+   "path": "barbell-preacher-curl/4326fe631524.glb",
+   "bytes": 82740,
+   "sha256": "4326fe63152478e8fcbb47f3027b270d4d212bd5a5e6944e5fc6842129a73ce1"
   },
   {
    "slug": "bench-dip",
-   "path": "bench-dip/227e74d0b9b2.glb",
-   "bytes": 1363436,
-   "sha256": "227e74d0b9b2b57a19b96c01f18a006353815381b332efec3429db6222dc838c"
+   "path": "bench-dip/71701736a133.glb",
+   "bytes": 66940,
+   "sha256": "71701736a13317c9c1ec29614984fc166436a7bd356aa057b58a6be91b304af2"
   },
   {
    "slug": "barbell-full-squat",
-   "path": "barbell-full-squat/4e7ce7144831.glb",
-   "bytes": 1461348,
-   "sha256": "4e7ce71448310891e13d0ad9763ba5c8f98e8f09ad689bc407671e3b0d1fb7d3"
+   "path": "barbell-full-squat/d7a5fddf35d3.glb",
+   "bytes": 83008,
+   "sha256": "d7a5fddf35d386a1b31e5772ba777f5047d0621807271179d9117fc33ec2f28c"
   },
   {
    "slug": "sled-45-degrees-leg-press",
-   "path": "sled-45-degrees-leg-press/ba4f34a3edc6.glb",
-   "bytes": 1444700,
-   "sha256": "ba4f34a3edc628e993fcea7b1e7ecb0ca949614e06818cc06c93859e8c3de924"
+   "path": "sled-45-degrees-leg-press/9fabe304d6b8.glb",
+   "bytes": 81944,
+   "sha256": "9fabe304d6b8af0d42540b6355da6baac1e30bfba1cb4c9061f4932d15842304"
   },
   {
    "slug": "dumbbell-romanian-deadlift",
-   "path": "dumbbell-romanian-deadlift/79c17cc823be.glb",
-   "bytes": 1407268,
-   "sha256": "79c17cc823beb0fa681c624703e1e4de7b3508477124797133467b3408744dda"
+   "path": "dumbbell-romanian-deadlift/0cc10d7561c4.glb",
+   "bytes": 85700,
+   "sha256": "0cc10d7561c49aee680be2840296953f369f341b48b3b207f3222185ebcecbd4"
   },
   {
    "slug": "dumbbell-lunge",
-   "path": "dumbbell-lunge/0c7d600f76bf.glb",
-   "bytes": 1665772,
-   "sha256": "0c7d600f76bf2efb67acdd6a468537328e3d9bb569c0cd58f035b356357b04e5"
+   "path": "dumbbell-lunge/ba11c2eaa705.glb",
+   "bytes": 102616,
+   "sha256": "ba11c2eaa7057347e16a1401107a4ec916532093d2ff8c1a4776edf9a8441d30"
   },
   {
    "slug": "lever-leg-extension",
-   "path": "lever-leg-extension/e3f607ebab33.glb",
-   "bytes": 1445100,
-   "sha256": "e3f607ebab3383f554af8e4c7e93e4cb10a09dda8e8ca5455b4bc2e1c2d442fa"
+   "path": "lever-leg-extension/bcc170a0c2f0.glb",
+   "bytes": 80892,
+   "sha256": "bcc170a0c2f04cb1a369cba77f87d4d702073e38a2e39cba2b4b1913030ecf61"
   },
   {
    "slug": "lever-seated-leg-curl",
-   "path": "lever-seated-leg-curl/b809a48515e7.glb",
-   "bytes": 1449288,
-   "sha256": "b809a48515e7fecd4b93c87fb476488d5d5fce199d16d3612eed5926642bf1a9"
+   "path": "lever-seated-leg-curl/674a6851f26c.glb",
+   "bytes": 82384,
+   "sha256": "674a6851f26cde7490ff0c1ab79de4d57599ced33be0c4fce7141a22496ace4d"
   },
   {
    "slug": "dumbbell-goblet-squat",
-   "path": "dumbbell-goblet-squat/4142de9acfc7.glb",
-   "bytes": 1397216,
-   "sha256": "4142de9acfc7b67afc05430c50552f06341795b2ff7a05fcd00c5eeb40b06ed5"
+   "path": "dumbbell-goblet-squat/ed891e0c1b86.glb",
+   "bytes": 76408,
+   "sha256": "ed891e0c1b867f5316d5e8cda6117ef0114129167103d0c2e58d8e0c5d499dc3"
   },
   {
    "slug": "dumbbell-bulgarian-split-squat",
-   "path": "dumbbell-bulgarian-split-squat/db4f162ccccc.glb",
-   "bytes": 1607492,
-   "sha256": "db4f162ccccc8110ccb40cce9672b148de1e73fd94cc1ed567c68145f57878cd"
+   "path": "dumbbell-bulgarian-split-squat/47c6e3910a25.glb",
+   "bytes": 96560,
+   "sha256": "47c6e3910a25c14f41d28e132142253f1de318fc5f754d396477fb4679eefa6c"
   },
   {
    "slug": "standing-calf-raise",
-   "path": "standing-calf-raise/c01621fbc2e2.glb",
-   "bytes": 1355476,
-   "sha256": "c01621fbc2e27d1fe988d6c715ce5be0a0978d7f7f88f695b8c579288dba2a3f"
+   "path": "standing-calf-raise/99f2eae69c25.glb",
+   "bytes": 78112,
+   "sha256": "99f2eae69c2540f573b1c849dedcf09b7b29ef1efe2c597a6aa4bca4577bad52"
   },
   {
    "slug": "barbell-deadlift",
-   "path": "barbell-deadlift/f12f6af479ad.glb",
-   "bytes": 1446928,
-   "sha256": "f12f6af479ad1636de65d75f5bbd7c4c38194a23c91a127227feacd147da8a6c"
+   "path": "barbell-deadlift/e2d9c75f405b.glb",
+   "bytes": 96668,
+   "sha256": "e2d9c75f405bd650ff40936694a0edb9171935510d810cbf976127056a044ae8"
   },
   {
    "slug": "barbell-hip-thrust-inside-rack",
-   "path": "barbell-hip-thrust-inside-rack/a5cdaa4735f3.glb",
-   "bytes": 1474812,
-   "sha256": "a5cdaa4735f3ad5b3df3076575eb5299e421cbac78af46d549845dd4c8f1f08d"
+   "path": "barbell-hip-thrust-inside-rack/942ed40b40fe.glb",
+   "bytes": 106052,
+   "sha256": "942ed40b40fe91bd1a2fc1a26d19265bb86f337b5a15c999e7839a3e7d98b1c0"
   },
   {
    "slug": "glute-bridge",
-   "path": "glute-bridge/812f20a395c1.glb",
-   "bytes": 1387792,
-   "sha256": "812f20a395c182dae5ca8c3966a94ca5a188a5843e5992f294f05d3d51452af1"
+   "path": "glute-bridge/fe6b8b6b0d81.glb",
+   "bytes": 80400,
+   "sha256": "fe6b8b6b0d81c4e51f5236271630f892c1337a25119239fd3378c449326d3801"
   },
   {
    "slug": "step-up",
-   "path": "step-up/15abf3d3eb96.glb",
-   "bytes": 1693164,
-   "sha256": "15abf3d3eb96099bd7d12c31b3223bff2727d496cb332a495efaab50147b59e6"
+   "path": "step-up/43faec6abaa4.glb",
+   "bytes": 87544,
+   "sha256": "43faec6abaa41d7dc8c9ef9f3ce4ce42273eb9411cf0e0a0897269c18d27493d"
   },
   {
    "slug": "cable-kneeling-glute-kickback",
-   "path": "cable-kneeling-glute-kickback/ad560d13beea.glb",
-   "bytes": 1649364,
-   "sha256": "ad560d13beeaca0e545793c00fc4db83714edba6fab346407b5bcb83fd3a3139"
+   "path": "cable-kneeling-glute-kickback/59bdb5bb5604.glb",
+   "bytes": 111152,
+   "sha256": "59bdb5bb56045bb1e007003ff60ee8ffa8154891f40fbccb594f2bb9a50591ea"
   },
   {
    "slug": "lever-seated-hip-abduction",
-   "path": "lever-seated-hip-abduction/b47205b3c576.glb",
-   "bytes": 1487732,
-   "sha256": "b47205b3c57611779dedd2e9ad14c3621f4c95b03c4c4b6192019bb1459a66fe"
+   "path": "lever-seated-hip-abduction/73b70342cb29.glb",
+   "bytes": 87020,
+   "sha256": "73b70342cb29b77741c20c968bf82b00e6fb26e4139c9592f0056ad3890fc642"
   },
   {
    "slug": "front-plank",
-   "path": "front-plank/a1df3deaedb7.glb",
-   "bytes": 1626888,
-   "sha256": "a1df3deaedb7dcb05c8c826ecfdd319ab482ac2f408c189d44a9ece64057a4c6"
+   "path": "front-plank/be8e193adb6b.glb",
+   "bytes": 160080,
+   "sha256": "be8e193adb6b28b8bc4a170f872afb9cfbd573dd2ba23d334de79f29f84399eb"
   },
   {
    "slug": "crunch",
-   "path": "crunch/6eadd49b09ca.glb",
-   "bytes": 1353980,
-   "sha256": "6eadd49b09ca38d73d38b9ae4fef57fd14ed89c93094b51ef03aa51b46799993"
+   "path": "crunch/e11bd4d2a850.glb",
+   "bytes": 61264,
+   "sha256": "e11bd4d2a850b3128231d626362629a915a1e4369870660129027543d19006f1"
   },
   {
    "slug": "hanging-knee-raise",
-   "path": "hanging-knee-raise/9196be059eeb.glb",
-   "bytes": 1364844,
-   "sha256": "9196be059eebfa11bda846770e46b90555d67356305326f10cb93cf889cbac99"
+   "path": "hanging-knee-raise/4e277ad9db1f.glb",
+   "bytes": 92348,
+   "sha256": "4e277ad9db1fc44b8faf3074060f7330c3e0b26bfd9215baa20bbc1b341deee1"
   },
   {
    "slug": "russian-twist",
-   "path": "russian-twist/51e7f18c61ad.glb",
-   "bytes": 1443840,
-   "sha256": "51e7f18c61ad2615aa56fbd072a58b8b32836abc3ad9366b8854a03f4215f056"
+   "path": "russian-twist/530293cc134c.glb",
+   "bytes": 152544,
+   "sha256": "530293cc134cbb4e8517a329f5941f06a9cb9c0f028e9399e048731058582360"
   },
   {
    "slug": "side-plank",
-   "path": "side-plank/592c5536425d.glb",
-   "bytes": 2102116,
-   "sha256": "592c5536425d9a2dd283b120e091ae0b8ebd49d160e7781f0322d472fb2afa5e"
+   "path": "side-plank/6fbbdc999ba3.glb",
+   "bytes": 266664,
+   "sha256": "6fbbdc999ba38bdb835c1d498bfa4e7d5b5451da362a11bcc3c7723f19ce3a41"
   },
   {
    "slug": "lying-leg-raise",
-   "path": "lying-leg-raise/8c366b5a6755.glb",
-   "bytes": 1387792,
-   "sha256": "8c366b5a6755a28415c9ac59f884b7474729757e513a1faa40b6a378d335d242"
+   "path": "lying-leg-raise/e078b4f04eb1.glb",
+   "bytes": 52272,
+   "sha256": "e078b4f04eb1efac9fa26d3803e9d50cb5f7df54893129d853a74a60edd3e2f8"
   },
   {
    "slug": "barbell-pause-incline-bench-press",
-   "path": "barbell-pause-incline-bench-press/6693439e3cfe.glb",
-   "bytes": 1489524,
-   "sha256": "6693439e3cfe3bd58bc671c803bcd3cd5dd332232d560766f7cf5437a73e8836"
+   "path": "barbell-pause-incline-bench-press/118a2cbda129.glb",
+   "bytes": 86124,
+   "sha256": "118a2cbda1290a043e91265ce822b719c357b7fce19fddfafbddfe90f1f162ce"
   },
   {
    "slug": "incline-dumbbell-fly",
-   "path": "incline-dumbbell-fly/4eb06e2add9e.glb",
-   "bytes": 1400380,
-   "sha256": "4eb06e2add9e88ca71601b584be5e6308563a93d06b69a4467bbbb24641a0da3"
+   "path": "incline-dumbbell-fly/f063814ed33c.glb",
+   "bytes": 62028,
+   "sha256": "f063814ed33c825c97f477412b0d5a877e42af0b683c20cca9ab861d748fc8bd"
   },
   {
    "slug": "chest-dip",
-   "path": "chest-dip/afce22b4ed24.glb",
-   "bytes": 1378856,
-   "sha256": "afce22b4ed242573a54e48545ceaf975a6aead3671c37a3405de1d3ebad385e6"
+   "path": "chest-dip/da2aa5cefd99.glb",
+   "bytes": 63964,
+   "sha256": "da2aa5cefd99f67b18dc427e1e9e0cee6cb4b4e22f4b1eb8c5f651ffda336ec2"
   },
   {
    "slug": "lever-pec-deck-fly",
-   "path": "lever-pec-deck-fly/fa64c6d4e1df.glb",
-   "bytes": 1466768,
-   "sha256": "fa64c6d4e1dfbe1a991a10bf3345371d389199cfe8887401d93e809583fca180"
+   "path": "lever-pec-deck-fly/55fda17b7a82.glb",
+   "bytes": 75680,
+   "sha256": "55fda17b7a82904b6a99c809167238abe6a24793fbcc9cd36f325ec9c6d826c3"
   },
   {
    "slug": "barbell-decline-wide-grip-press",
-   "path": "barbell-decline-wide-grip-press/9f4c7f90cfc7.glb",
-   "bytes": 1455972,
-   "sha256": "9f4c7f90cfc783f17f9b7be66f30a43ab0eb25c821d6cf5020d0d6750084a3fa"
+   "path": "barbell-decline-wide-grip-press/9290082ecda8.glb",
+   "bytes": 90072,
+   "sha256": "9290082ecda88940155bd811246c18bb89d83e8152dd44d3c3a60e7a127be9b8"
   },
   {
    "slug": "cable-low-fly",
-   "path": "cable-low-fly/1c96adb08d55.glb",
-   "bytes": 1425064,
-   "sha256": "1c96adb08d55b41b8c689665a0ae8f134df4ecf5113b9b43fb1cccfe1698fc4d"
+   "path": "cable-low-fly/f9695103de13.glb",
+   "bytes": 79472,
+   "sha256": "f9695103de1309878c7a9b5f5a77f85da1bee1c8b5f210b894bf8472f6582ccd"
   },
   {
    "slug": "incline-push-up",
-   "path": "incline-push-up/6e55d57efdf2.glb",
-   "bytes": 1350040,
-   "sha256": "6e55d57efdf23ae8693b3bf1bc3efa8197f8b5aae9d6ac795df42d2f634a57f5"
+   "path": "incline-push-up/328ee6533ec9.glb",
+   "bytes": 73096,
+   "sha256": "328ee6533ec94ac09124ee447ce7c0db40c7e408029209fd9eff0a2506ce69ee"
   },
   {
    "slug": "decline-push-up",
-   "path": "decline-push-up/6c2145ffd57d.glb",
-   "bytes": 1355496,
-   "sha256": "6c2145ffd57d77e5ae6d47cacdf00b414571770de0609fd61d6c6d6180b46eac"
+   "path": "decline-push-up/e2d1aeecca14.glb",
+   "bytes": 71228,
+   "sha256": "e2d1aeecca14ac816f8c1a55b846d21e55d62879e4f25c51fcc00b16bc26f2ec"
   },
   {
    "slug": "wide-hand-push-up",
-   "path": "wide-hand-push-up/e65016619c3f.glb",
-   "bytes": 1354208,
-   "sha256": "e65016619c3f1c3a7686d5e43fec66c4db92c6d5da9db76ee02adf95f67de231"
+   "path": "wide-hand-push-up/0d6f84065da8.glb",
+   "bytes": 72884,
+   "sha256": "0d6f84065da82ec5d57249ca02565f0f3a0da8d61f974cfd66d2568d40b4ab1d"
   },
   {
    "slug": "kneeling-push-up",
-   "path": "kneeling-push-up/9d856bc01997.glb",
-   "bytes": 1347596,
-   "sha256": "9d856bc01997bdc048eaf39d17aac68b669f1bdd3b54c5ecd81fbd5b8c9e2943"
+   "path": "kneeling-push-up/acbed61f8f39.glb",
+   "bytes": 68348,
+   "sha256": "acbed61f8f393f7d5f0b7265db21c080ec1708e5e5c8e4e40c692cec9cdefc73"
   },
   {
    "slug": "dumbbell-pullover",
-   "path": "dumbbell-pullover/b3acd2469b80.glb",
-   "bytes": 1401256,
-   "sha256": "b3acd2469b8052e9f1e9d3b6b717678e37cccdd0b156183d64060367da29ce86"
+   "path": "dumbbell-pullover/8977bd89806a.glb",
+   "bytes": 99140,
+   "sha256": "8977bd89806adbfde1a930c2dd5bd4da1978e12653cf0a63165eba3b55cfc04b"
   },
   {
    "slug": "smith-bench-press",
-   "path": "smith-bench-press/09dbc8bc6900.glb",
-   "bytes": 1579476,
-   "sha256": "09dbc8bc6900be7ed70a9e5e28983cdde0cef67def10b4b66f970725c326f5df"
+   "path": "smith-bench-press/11902de49fe9.glb",
+   "bytes": 108760,
+   "sha256": "11902de49fe94e687d9ad0a090b9c1b9b21682082e2d04e905fea007a0700021"
   },
   {
    "slug": "lever-incline-hammer-chest-press",
-   "path": "lever-incline-hammer-chest-press/59bc3eeea321.glb",
-   "bytes": 1453684,
-   "sha256": "59bc3eeea321b209cd3eb26b62bb48d06cbc6dbe93342223dbdba7c90c82f8ad"
+   "path": "lever-incline-hammer-chest-press/743243415925.glb",
+   "bytes": 86608,
+   "sha256": "74324341592529250a04cf42a1e573bf2bc157e3f6052b235a98bfe7d8a28838"
   },
   {
    "slug": "lever-decline-chest-press",
-   "path": "lever-decline-chest-press/20586bd13698.glb",
-   "bytes": 1450792,
-   "sha256": "20586bd13698547b4a318a5d5472dcab15ea6e76258eb7a0935b8a80e2135574"
+   "path": "lever-decline-chest-press/e280c4b82292.glb",
+   "bytes": 83348,
+   "sha256": "e280c4b822927f4c3b45eb9a801cd5c44bc359e5ad16c128ce7158b9a7a8524f"
   },
   {
    "slug": "dumbbell-floor-press",
-   "path": "dumbbell-floor-press/c75b9ba9b2c8.glb",
-   "bytes": 1373800,
-   "sha256": "c75b9ba9b2c855e7aa2f371846853ecc5b91ceca087d93f178f3b53d461d8fc1"
+   "path": "dumbbell-floor-press/7d6fed03cc22.glb",
+   "bytes": 58728,
+   "sha256": "7d6fed03cc2263ca4a101f924b97f94d90f84caf95bc6762e9f2d865999447e1"
   },
   {
    "slug": "dumbbell-squeeze-press",
-   "path": "dumbbell-squeeze-press/c3735b1d99e2.glb",
-   "bytes": 1383212,
-   "sha256": "c3735b1d99e29dad55e954e286031dedc1acc12c86911ce0e341ec9c3de30882"
+   "path": "dumbbell-squeeze-press/c7dfb43c22cd.glb",
+   "bytes": 63608,
+   "sha256": "c7dfb43c22cde88cbf4373a6d729b6ee27dd008de89337a1e44bd1fbf09b27d7"
   },
   {
    "slug": "lever-seated-fly",
-   "path": "lever-seated-fly/15e48f3cf16d.glb",
-   "bytes": 1472992,
-   "sha256": "15e48f3cf16db5e565e0b05e2431181334ad930cfc50e05f64bf756b25444886"
+   "path": "lever-seated-fly/71d671c11815.glb",
+   "bytes": 77972,
+   "sha256": "71d671c11815029aac54a35984e1689f1eb80a1b67da52d13b1e871a8ab08b36"
   },
   {
    "slug": "incline-dumbbell-hammer-press",
-   "path": "incline-dumbbell-hammer-press/43737f2cef38.glb",
-   "bytes": 1383248,
-   "sha256": "43737f2cef385b92da6bf9f5060574685228178d4aec74fb0e6a6d0042a3f8a2"
+   "path": "incline-dumbbell-hammer-press/44a2f46d0b16.glb",
+   "bytes": 63644,
+   "sha256": "44a2f46d0b162d6f35dd6cc8588e8a407ce77c6129d8eca48bdf8a5c12478517"
   },
   {
    "slug": "barbell-reverse-grip-bench-press",
-   "path": "barbell-reverse-grip-bench-press/4be012e75bb2.glb",
-   "bytes": 1435852,
-   "sha256": "4be012e75bb2ce249f888ab4a881fe7a3535a9e5f71385adca722c08f51505ca"
+   "path": "barbell-reverse-grip-bench-press/8af02002e68f.glb",
+   "bytes": 80952,
+   "sha256": "8af02002e68ff0cd2f11b92e0111eb053a07ce25acf9e51c3e52b16c4730b941"
   },
   {
    "slug": "plyo-push-up",
-   "path": "plyo-push-up/80c54cee4880.glb",
-   "bytes": 1307228,
-   "sha256": "80c54cee48809ae63f8e0024c7ad38140025e31fc678a9531d417771ed48eb4c"
+   "path": "plyo-push-up/78aa5fd2bbd7.glb",
+   "bytes": 70092,
+   "sha256": "78aa5fd2bbd70c5c4fb15698dae688c43d0569cd20bc3fe00decfe0b75240923"
   },
   {
    "slug": "smith-incline-wide-grip-bench-press",
-   "path": "smith-incline-wide-grip-bench-press/c820d8650cfd.glb",
-   "bytes": 1579612,
-   "sha256": "c820d8650cfdf4e9aa17f86b23f80d191885b481c79aeadf1ce148a0dd8bde4e"
+   "path": "smith-incline-wide-grip-bench-press/0b280b6c6385.glb",
+   "bytes": 109072,
+   "sha256": "0b280b6c6385ec454d6a896e86ddb89e2f97e17073b0cae9e33602a6e299b41a"
   },
   {
    "slug": "dumbbell-decline-fly",
-   "path": "dumbbell-decline-fly/66a7a9006c99.glb",
-   "bytes": 1403180,
-   "sha256": "66a7a9006c99f894d3d52cc0860f7bfd2271b6168f95e3f95ff13116aa8addbb"
+   "path": "dumbbell-decline-fly/b8b1294b0756.glb",
+   "bytes": 72896,
+   "sha256": "b8b1294b075679f4ae3fec152843fd8b0cca837592e5a20660afc6e565a12a44"
   },
   {
    "slug": "cable-seated-chest-press",
-   "path": "cable-seated-chest-press/716c64d0048e.glb",
-   "bytes": 1408196,
-   "sha256": "716c64d0048e7cd6851abf151e64509544f5b3cd820af4deb36fac9a8a76c6bf"
+   "path": "cable-seated-chest-press/7fd3ef886e22.glb",
+   "bytes": 83508,
+   "sha256": "7fd3ef886e22c66a484932d1dff63f0265958ca0422b344d1f5822b6bc5c40b3"
   },
   {
    "slug": "cable-decline-fly",
-   "path": "cable-decline-fly/7bbddae44f85.glb",
-   "bytes": 1435112,
-   "sha256": "7bbddae44f85693394a829fc797d3efa319d689d81952a5e5d7d236716d5f07d"
+   "path": "cable-decline-fly/1c6ffa32e7df.glb",
+   "bytes": 85884,
+   "sha256": "1c6ffa32e7df360d4b3009fca61d9eb1cd8892c018c01fb6f0ebfce7ae84a2a4"
   },
   {
    "slug": "cable-straight-arm-pulldown",
-   "path": "cable-straight-arm-pulldown/44f5cbfa9a3b.glb",
-   "bytes": 1376392,
-   "sha256": "44f5cbfa9a3b025a998a49f307fc317d28a07a8891c793c5a4eff6a393d65f92"
+   "path": "cable-straight-arm-pulldown/93be7740bf56.glb",
+   "bytes": 71304,
+   "sha256": "93be7740bf56ce4ff25e19dc249c62d479d2b70f651b263d8a8de269fc0db1a7"
   },
   {
    "slug": "dumbbell-bent-over-row",
-   "path": "dumbbell-bent-over-row/1470c4f7a3b3.glb",
-   "bytes": 1390680,
-   "sha256": "1470c4f7a3b3229ed279acd2c654971b02fb73662bc0cce284fd2a880c6c6d65"
+   "path": "dumbbell-bent-over-row/87bef2d12480.glb",
+   "bytes": 60344,
+   "sha256": "87bef2d1248084623f837ddc40e33801bd3162ddde3a8695df5b6bfad4097b04"
   },
   {
    "slug": "assisted-pull-up",
-   "path": "assisted-pull-up/15eef6561af6.glb",
-   "bytes": 1474968,
-   "sha256": "15eef6561af6ca10bc791ba6dab2535f0c8c78c61eab6a6cb3d46261b71a0c49"
+   "path": "assisted-pull-up/a4fd82f2d972.glb",
+   "bytes": 112400,
+   "sha256": "a4fd82f2d972ca89ea0c724514601b1f8dd250da6e7709a1e90e5dfd0d0a78e0"
   },
   {
    "slug": "cable-close-grip-front-lat-pulldown",
-   "path": "cable-close-grip-front-lat-pulldown/5e595d6cb70e.glb",
-   "bytes": 1378228,
-   "sha256": "5e595d6cb70e9cb2f7183742e9780a000e1ecb3be93d0801d5d1d30b07e8d0a0"
+   "path": "cable-close-grip-front-lat-pulldown/21daaff3b43c.glb",
+   "bytes": 92800,
+   "sha256": "21daaff3b43c9ec8bd1ae4934415cec86d2390129f063487d9e6a2e8b5ea3b3f"
   },
   {
    "slug": "chest-supported-dumbbell-row",
-   "path": "chest-supported-dumbbell-row/3b3d622ef5a9.glb",
-   "bytes": 1400248,
-   "sha256": "3b3d622ef5a922cb1ae7bbae238d60224f5338115636a036efdcb3f89736aa19"
+   "path": "chest-supported-dumbbell-row/25fdb9712bc2.glb",
+   "bytes": 65456,
+   "sha256": "25fdb9712bc290fea771a8a55a4315d070a14c1c32d5132a76bfc2ca6a6d14a4"
   },
   {
    "slug": "high-bar-inverted-row",
-   "path": "high-bar-inverted-row/59ee521bc2c6.glb",
-   "bytes": 1352684,
-   "sha256": "59ee521bc2c6c4b172d99656ed99eb9efb3d8d79d72cda040007c3c3dfb078f2"
+   "path": "high-bar-inverted-row/abd010639e78.glb",
+   "bytes": 72320,
+   "sha256": "abd010639e784a74c0a9080133e887857cffc661a51e4ea587f083d1e1eff8b4"
   },
   {
    "slug": "neutral-grip-chin-up",
-   "path": "neutral-grip-chin-up/6cbd3e439216.glb",
-   "bytes": 1417344,
-   "sha256": "6cbd3e439216f12924c20ad27a6f0307825b29054682909a1a59577e1c5aba84"
+   "path": "neutral-grip-chin-up/094ca290fc53.glb",
+   "bytes": 95656,
+   "sha256": "094ca290fc531f1a83b0ba7057c4abd73e0b10ac22889464e2c0762192f182c8"
   },
   {
    "slug": "wide-grip-pull-up",
-   "path": "wide-grip-pull-up/36847d9ac39d.glb",
-   "bytes": 1372892,
-   "sha256": "36847d9ac39daf2bbf36b255f39fa3264b1725b17c443b846c1a4e0416f469fe"
+   "path": "wide-grip-pull-up/56b9d0c05883.glb",
+   "bytes": 78868,
+   "sha256": "56b9d0c05883e3eb23b6764752de999e1b23e4afd8c5d4b449556d83708f19a2"
   },
   {
    "slug": "cable-neutral-grip-lat-pulldown",
-   "path": "cable-neutral-grip-lat-pulldown/3a0f1676d37e.glb",
-   "bytes": 1381844,
-   "sha256": "3a0f1676d37e55de7027b2093bcae96a186bd27900a8b8504cb0da4c3c924da9"
+   "path": "cable-neutral-grip-lat-pulldown/fe5b10b2c0aa.glb",
+   "bytes": 93896,
+   "sha256": "fe5b10b2c0aadfab1257243e0086664232cb7b97dbdaab0328bb76c263337a2e"
   },
   {
    "slug": "cable-reverse-grip-pulldown",
-   "path": "cable-reverse-grip-pulldown/bf670204d647.glb",
-   "bytes": 1591376,
-   "sha256": "bf670204d6472d1eb2916d7de9ad99b8a6237fb4573ea6267f2fcab75e847c79"
+   "path": "cable-reverse-grip-pulldown/cad529114a49.glb",
+   "bytes": 108004,
+   "sha256": "cad529114a49d431e87dcd9c57b70cb01511e881422d38863c8549d01769cfbc"
   },
   {
    "slug": "dumbbell-shrug",
-   "path": "dumbbell-shrug/e89ea4fa6f7f.glb",
-   "bytes": 1372664,
-   "sha256": "e89ea4fa6f7f1eb75a8bf5f797533303f5aeccb0f0b702ca920971cc8e4c8379"
+   "path": "dumbbell-shrug/f85eca6ba130.glb",
+   "bytes": 54260,
+   "sha256": "f85eca6ba130f10ffaf79fe9346863377d6cb76a114a3e56a9a918f57b264c15"
   },
   {
    "slug": "barbell-reverse-grip-bent-over-row",
-   "path": "barbell-reverse-grip-bent-over-row/545e391818d2.glb",
-   "bytes": 1429532,
-   "sha256": "545e391818d20249d4012f2619d125d193e4bbe99625576b9773930979089305"
+   "path": "barbell-reverse-grip-bent-over-row/a68cd896be7c.glb",
+   "bytes": 73664,
+   "sha256": "a68cd896be7cfab343d8e064c3010449f8f9bb6b98aa1240029f00f35683cdd5"
   },
   {
    "slug": "cable-seated-wide-grip-row",
-   "path": "cable-seated-wide-grip-row/c3fc2e51b67b.glb",
-   "bytes": 1380044,
-   "sha256": "c3fc2e51b67b3a7fe7ecb7bf7efc30d8ffa97a7edebb820021f9a0e6728f6f41"
+   "path": "cable-seated-wide-grip-row/c15f3b726ac1.glb",
+   "bytes": 94532,
+   "sha256": "c15f3b726ac1ea8711c61ceeb7edf9c71d90b0501dffccca77c0fc906402739d"
   },
   {
    "slug": "cable-one-arm-lat-pulldown",
-   "path": "cable-one-arm-lat-pulldown/4a9369014a30.glb",
-   "bytes": 1616252,
-   "sha256": "4a9369014a308a6c77d75daf1a50ebb901e66c416c9796db8a49a627c44e3764"
+   "path": "cable-one-arm-lat-pulldown/b20871a6aebe.glb",
+   "bytes": 120660,
+   "sha256": "b20871a6aebe2fabdbd7eb522c6e83c0e43a85e6fb587021cc607506081458d2"
   },
   {
    "slug": "lever-stack-seated-low-row",
-   "path": "lever-stack-seated-low-row/df5fa8ecebe0.glb",
-   "bytes": 1450200,
-   "sha256": "df5fa8ecebe0a01b30ef11fb0cfddb945a924e4037b922f0450bb5c6217410fc"
+   "path": "lever-stack-seated-low-row/8174bab36cd4.glb",
+   "bytes": 81272,
+   "sha256": "8174bab36cd43b0b3b53b56edcceb5293a21e359db2438fa897b1a100d6b3e21"
   },
   {
    "slug": "lever-lying-t-bar-row",
-   "path": "lever-lying-t-bar-row/b5e2ba4f47cb.glb",
-   "bytes": 1468356,
-   "sha256": "b5e2ba4f47cb1588cb8974d64a32a4974745225ce6838408c9d0a631e824ba9a"
+   "path": "lever-lying-t-bar-row/ba1bddc19752.glb",
+   "bytes": 93816,
+   "sha256": "ba1bddc19752188153a36a17a802f5b55c6dbd527babdf8f64e6be9316105205"
   },
   {
    "slug": "cable-high-row",
-   "path": "cable-high-row/a2d1dd690b76.glb",
-   "bytes": 1377928,
-   "sha256": "a2d1dd690b76e947851eae0fe5d08b7aaf008a5c501824861502ab489d727dc9"
+   "path": "cable-high-row/b24ebb8915ea.glb",
+   "bytes": 87452,
+   "sha256": "b24ebb8915ea2fe29d4f10ef8bf691ede55ae4eb2a65d0eeec36b065c689cd5b"
   },
   {
    "slug": "trap-bar-standing-shrug",
-   "path": "trap-bar-standing-shrug/28d37474cf58.glb",
-   "bytes": 1469356,
-   "sha256": "28d37474cf5870b8f8cfdeae2934a1eb644092ddd2da858c9d79d22bade06090"
+   "path": "trap-bar-standing-shrug/2801dae22c7a.glb",
+   "bytes": 95656,
+   "sha256": "2801dae22c7a32ed84732bb28249032a54b1607c2d855612978bad66383d3bdd"
   },
   {
    "slug": "dumbbell-renegade-row",
-   "path": "dumbbell-renegade-row/016794fc87f6.glb",
-   "bytes": 1441664,
-   "sha256": "016794fc87f6bb70836fbaad03af6ea413968128b8ea601f841c668464039172"
+   "path": "dumbbell-renegade-row/b33099af4f11.glb",
+   "bytes": 55456,
+   "sha256": "b33099af4f111b975b3b2705285e5bd8457fa6adc105aa620752b7750c9dff44"
   },
   {
    "slug": "lever-front-pulldown",
-   "path": "lever-front-pulldown/764eeeb3d51e.glb",
-   "bytes": 1459536,
-   "sha256": "764eeeb3d51e5d3f982eb735d5c62a238fb06a9521e17119d373fc15f83f590b"
+   "path": "lever-front-pulldown/b21c9e0d96ea.glb",
+   "bytes": 87000,
+   "sha256": "b21c9e0d96eac2f09fd0f1086ba37e8d5724b4176bca1feca5a7cc8632f72a23"
   },
   {
    "slug": "superman",
-   "path": "superman/1bca0a5350ae.glb",
-   "bytes": 1387560,
-   "sha256": "1bca0a5350ae62b84de2ef9933d3dcd3745b69ab810492700c3c31af87d69ae5"
+   "path": "superman/d40a9c350621.glb",
+   "bytes": 60600,
+   "sha256": "d40a9c350621180f25ebb996efc1f81f687dc0d18bd210231dd222ff755ee372"
   },
   {
    "slug": "bird-dog",
-   "path": "bird-dog/6e44480c3041.glb",
-   "bytes": 1524192,
-   "sha256": "6e44480c3041eee08a2bbeddbabc7809eb9819e713d8ad78a2e9a361fc291a70"
+   "path": "bird-dog/764439cee37c.glb",
+   "bytes": 65696,
+   "sha256": "764439cee37c9bc8c7267b8d7954134045f6a5a1d7f08731f2e22354101dc86e"
   },
   {
    "slug": "barbell-rack-pull",
-   "path": "barbell-rack-pull/6b98d8426790.glb",
-   "bytes": 1459168,
-   "sha256": "6b98d84267904786f17bb8184b3d434765d868dfe7f207fd2d870bb30844f15b"
+   "path": "barbell-rack-pull/18fc2e2445d2.glb",
+   "bytes": 98904,
+   "sha256": "18fc2e2445d2fe5cb9aa3235e253cc204bbb9bd66e4754fe4e6c6b57956154d7"
   },
   {
    "slug": "pull-up-negative",
-   "path": "pull-up-negative/cb6ca2da5eb5.glb",
-   "bytes": 1427600,
-   "sha256": "cb6ca2da5eb5c731770e81631cfce22ac3ec67308688704c10d361aefd8c9b68"
+   "path": "pull-up-negative/950a9d7d5fcf.glb",
+   "bytes": 91704,
+   "sha256": "950a9d7d5fcf193d1c532924bd9967781e513ffc8c3d6a36b6ff236155dd71a0"
   },
   {
    "slug": "scapula-pull-up",
-   "path": "scapula-pull-up/261568a2b213.glb",
-   "bytes": 1345328,
-   "sha256": "261568a2b213d409cc18a9195732077cf97ddf3ed546643a9e0d1ccfc3e7b710"
+   "path": "scapula-pull-up/5c773a2fd49e.glb",
+   "bytes": 64636,
+   "sha256": "5c773a2fd49e7a315d5ceb5f2736a11bf02cdce39c8ef7115a42d1966e3a7f73"
   },
   {
    "slug": "dumbbell-arnold-press",
-   "path": "dumbbell-arnold-press/ef2bc051235e.glb",
-   "bytes": 1434060,
-   "sha256": "ef2bc051235e8f983443dc34c86b05c067d38e20c9c011ea45644b020ecc3cc5"
+   "path": "dumbbell-arnold-press/22eaeedb3730.glb",
+   "bytes": 71452,
+   "sha256": "22eaeedb37306a5b9ae5817b5775a622d2d66ef77ee82f888ef8665b18b14b41"
   },
   {
    "slug": "barbell-seated-overhead-press",
-   "path": "barbell-seated-overhead-press/2dace80f8faa.glb",
-   "bytes": 1428952,
-   "sha256": "2dace80f8faa4398f0c9d8660b352a025b41db7bf39d42a4304c81906de41eb0"
+   "path": "barbell-seated-overhead-press/38a23844562f.glb",
+   "bytes": 83452,
+   "sha256": "38a23844562f6e8370e9d55824d41828f6bc09646b8f6ad75e5bda864a35777b"
   },
   {
    "slug": "standing-dumbbell-overhead-press",
-   "path": "standing-dumbbell-overhead-press/feee96a94b6e.glb",
-   "bytes": 1390112,
-   "sha256": "feee96a94b6ef79f8368bea8589f214c12ba0c711b2428aaf0af11d1122d912e"
+   "path": "standing-dumbbell-overhead-press/06b042193df0.glb",
+   "bytes": 61440,
+   "sha256": "06b042193df0a9afbfb655936046f3528bb345ee2e96fbc76f7398a6e7fc3e15"
   },
   {
    "slug": "cable-lateral-raise",
-   "path": "cable-lateral-raise/3d30a64d2c02.glb",
-   "bytes": 1643620,
-   "sha256": "3d30a64d2c021336aa21944cef9367199a9102b101bffd67688d17aafd29e2cb"
+   "path": "cable-lateral-raise/9ef9f65ec672.glb",
+   "bytes": 104576,
+   "sha256": "9ef9f65ec672be4709a9e0a594701059736bdc1112a81d1ee09e04d100d74c9a"
   },
   {
    "slug": "lever-stack-seated-shoulders-press",
-   "path": "lever-stack-seated-shoulders-press/09b07795f798.glb",
-   "bytes": 1450676,
-   "sha256": "09b07795f798272100ac552ef1b89129144907c1768825f3c7336de6923ff86a"
+   "path": "lever-stack-seated-shoulders-press/cb0ffee05b90.glb",
+   "bytes": 82960,
+   "sha256": "cb0ffee05b904fd30af47934f3ebd43cd6d1664a3bd4856e6d4c82cba6c65b45"
   },
   {
    "slug": "lever-seated-reverse-fly",
-   "path": "lever-seated-reverse-fly/30848b61a759.glb",
-   "bytes": 1473212,
-   "sha256": "30848b61a759e4ef4ccffb11debea483acdf8f37d6122381283fdb60797df802"
+   "path": "lever-seated-reverse-fly/6070dfc0f40e.glb",
+   "bytes": 78544,
+   "sha256": "6070dfc0f40ec198bf584e2b82c5ceb8b1d434e638eeb0dd9dfd02fe1ddaaf61"
   },
   {
    "slug": "dumbbell-upright-row",
-   "path": "dumbbell-upright-row/38e258db3cfb.glb",
-   "bytes": 1372784,
-   "sha256": "38e258db3cfb1a7093bfb4d8483db5b1fbfff2e1d75fb14b4997b9b987106994"
+   "path": "dumbbell-upright-row/62f6d17f545b.glb",
+   "bytes": 60212,
+   "sha256": "62f6d17f545bf4f4297655a95cb2aca4480aadc5c545d7f151485e37990f5500"
   },
   {
    "slug": "barbell-wide-grip-upright-row",
-   "path": "barbell-wide-grip-upright-row/650333bc85f8.glb",
-   "bytes": 1410816,
-   "sha256": "650333bc85f823493b2937f1053c8b62226f32f8c882068c7ad545cba62cff5c"
+   "path": "barbell-wide-grip-upright-row/5dac565424f1.glb",
+   "bytes": 73384,
+   "sha256": "5dac565424f1d6f6dc0bb203a1bf12f0b6001525ae50260d2acd0cee4cd8be59"
   },
   {
    "slug": "cable-cross-over-revers-fly",
-   "path": "cable-cross-over-revers-fly/1754651eccc2.glb",
-   "bytes": 1398888,
-   "sha256": "1754651eccc2cbce3d2983fda7709d656b05c231f149cce3fa61f11c4e793bda"
+   "path": "cable-cross-over-revers-fly/c09d96e249bd.glb",
+   "bytes": 73764,
+   "sha256": "c09d96e249bd8cec287d53b672bdc744e0f373ee31203bfbde1a66cd52c8e4ec"
   },
   {
    "slug": "landmine-press",
-   "path": "landmine-press/0e639afbfad7.glb",
-   "bytes": 1713216,
-   "sha256": "0e639afbfad73d3176e2a79fdf55271e04473ffe79776984a05514aad098b2ba"
+   "path": "landmine-press/6b1c63c2ac7e.glb",
+   "bytes": 139904,
+   "sha256": "6b1c63c2ac7e2a69d6ebb88664261be461335f7e5ceeab68baec55557b2446c5"
   },
   {
    "slug": "push-press",
-   "path": "push-press/c486045128fe.glb",
-   "bytes": 1411080,
-   "sha256": "c486045128fe6a1f4f089df2e796c7de8c23da377bdc2e7599dae11de8c0e947"
+   "path": "push-press/df9331d7d13a.glb",
+   "bytes": 85716,
+   "sha256": "df9331d7d13a0823471bb90eaf229ffe9c16b707e9c681faaed60267573e840f"
   },
   {
    "slug": "pike-push-up",
-   "path": "pike-push-up/2be78ef39d71.glb",
-   "bytes": 1354064,
-   "sha256": "2be78ef39d7166b1248bf43330abee72f4157c0fea216a6ac171e0b21b1ff475"
+   "path": "pike-push-up/019d0997734f.glb",
+   "bytes": 67040,
+   "sha256": "019d0997734f235ffa4112c0faea4e8128e8f561a6692f6010b3fc5bf9580bd2"
   },
   {
    "slug": "seated-dumbbell-lateral-raise",
-   "path": "seated-dumbbell-lateral-raise/68afe6cacb1c.glb",
-   "bytes": 1397440,
-   "sha256": "68afe6cacb1c9a4089a8ca3055216a098d1f297fece13f69cc15b4b356cc7ddb"
+   "path": "seated-dumbbell-lateral-raise/efaa5aa65ef9.glb",
+   "bytes": 68028,
+   "sha256": "efaa5aa65ef9ad88a4e059b96e785e9dc215e52307d87fab61b9edbf0205f115"
   },
   {
    "slug": "smith-standing-military-press",
-   "path": "smith-standing-military-press/b1470748d512.glb",
-   "bytes": 1569232,
-   "sha256": "b1470748d512c080e17b61188da1775d6e5959d161c9dd977fe53a7eb194a636"
+   "path": "smith-standing-military-press/a7b047677fdb.glb",
+   "bytes": 103124,
+   "sha256": "a7b047677fdb50ca236155008f1c6db739daa0df7e647a37fa40a3a57ada36bc"
   },
   {
    "slug": "dumbbell-external-rotation",
-   "path": "dumbbell-external-rotation/91e7904a4192.glb",
-   "bytes": 1644592,
-   "sha256": "91e7904a41927acb9b4b5be873dd962be8fdccc61075e1b922351406bc8b0b79"
+   "path": "dumbbell-external-rotation/345fbb33687c.glb",
+   "bytes": 74552,
+   "sha256": "345fbb33687c04ebe82d06816b795df3395d47e3c518b49bc61edabd56f0fec6"
   },
   {
    "slug": "lever-standing-lateral-raise",
-   "path": "lever-standing-lateral-raise/59d823c2d8f4.glb",
-   "bytes": 1495980,
-   "sha256": "59d823c2d8f4bdeeade06246d61901ebf3b22dadd957b7fcb87295c7c81ce4df"
+   "path": "lever-standing-lateral-raise/bac3126714ac.glb",
+   "bytes": 87248,
+   "sha256": "bac3126714ac6e29fa12533a10933279ab2cad2eb0520867edfda85d7e31f0d4"
   },
   {
    "slug": "handstand-push-up",
-   "path": "handstand-push-up/2d170b097c30.glb",
-   "bytes": 1389952,
-   "sha256": "2d170b097c30b8e4a890d45f56c128e90785806d8a118a95841ed8b2cf5a9855"
+   "path": "handstand-push-up/2459bee35aa1.glb",
+   "bytes": 64176,
+   "sha256": "2459bee35aa15bb7cfd990e4cc620f4c35eae0cf0b8b033dceb4ed87867a303d"
   },
   {
    "slug": "dumbbell-z-press",
-   "path": "dumbbell-z-press/d7ed99675e97.glb",
-   "bytes": 1397916,
-   "sha256": "d7ed99675e97ec2d7120c832d19f97ecbb52cd67fea426d19bb6791cea3fc783"
+   "path": "dumbbell-z-press/41466618a989.glb",
+   "bytes": 62616,
+   "sha256": "41466618a989db3fbefa9952af284cf06ddaf2913db6f60ad717468fb4d857d2"
   },
   {
    "slug": "kettlebell-strict-press",
-   "path": "kettlebell-strict-press/81026081af90.glb",
-   "bytes": 1634448,
-   "sha256": "81026081af90cdf7820ac798adaf4d6194544060c9c7f2118fac8945c765e747"
+   "path": "kettlebell-strict-press/a03807b27988.glb",
+   "bytes": 98200,
+   "sha256": "a03807b27988bc69f96abcecdf172dd365c1e5edd3b9f55503299a0e2cbb5c1d"
   },
   {
    "slug": "ez-bar-standing-front-raise",
-   "path": "ez-bar-standing-front-raise/7f55229ad19d.glb",
-   "bytes": 1511380,
-   "sha256": "7f55229ad19d6fd09f27ce4af92fb33012dd3b3de48a7307be0373d044620d1c"
+   "path": "ez-bar-standing-front-raise/c0c4467de6b7.glb",
+   "bytes": 96268,
+   "sha256": "c0c4467de6b7e2939d707beacc64e0e6046221314bb3734704c9047b9bbf87b7"
   },
   {
    "slug": "lying-rear-lateral-raise",
-   "path": "lying-rear-lateral-raise/7d5c812bb38f.glb",
-   "bytes": 1404476,
-   "sha256": "7d5c812bb38feaf4748cd8848d94ab41e82ade5448b6d012a4f99f6d0d1594a8"
+   "path": "lying-rear-lateral-raise/28e6af5b5ad6.glb",
+   "bytes": 61184,
+   "sha256": "28e6af5b5ad6926e67362f599aa9318aec1150418dc4733d132b609161b85a26"
   },
   {
    "slug": "dumbbell-lu-raise",
-   "path": "dumbbell-lu-raise/ca9a26c35dbb.glb",
-   "bytes": 1414532,
-   "sha256": "ca9a26c35dbbab4e3c5d36b41c908b1528b11bfb79d0cdba5a7699d1a6d68bed"
+   "path": "dumbbell-lu-raise/d90204b4c89c.glb",
+   "bytes": 65600,
+   "sha256": "d90204b4c89c6b97d06728292a783f0772baf696e6490f8462e2a0c7decab3e8"
   },
   {
    "slug": "barbell-close-grip-bench-press",
-   "path": "barbell-close-grip-bench-press/35f24b818da3.glb",
-   "bytes": 1435860,
-   "sha256": "35f24b818da379aeaebc47c1bd9dcdd2bed2044bf8ed3bba3839f2c9500f4dd8"
+   "path": "barbell-close-grip-bench-press/325966e726fe.glb",
+   "bytes": 80844,
+   "sha256": "325966e726feb2f938305b0bb395145cc5b288d92297909e1139d9a9580324a0"
   },
   {
    "slug": "diamond-push-up",
-   "path": "diamond-push-up/574780d42271.glb",
-   "bytes": 1354148,
-   "sha256": "574780d42271dcb1d34dc69bc51be8c99dc21161a1d5556656c14fbe26494c74"
+   "path": "diamond-push-up/ec3e0dbf8d02.glb",
+   "bytes": 72932,
+   "sha256": "ec3e0dbf8d0205c5ad67d89c565036ba7a105a7695c4b42f400d30867f54b462"
   },
   {
    "slug": "triceps-dip",
-   "path": "triceps-dip/f341f1519276.glb",
-   "bytes": 1379012,
-   "sha256": "f341f1519276a9b66e419b7e9885accee4e86cde2d3fb990d3e13d844494ed87"
+   "path": "triceps-dip/4792c6a8de5f.glb",
+   "bytes": 62732,
+   "sha256": "4792c6a8de5f9c64f63ef5e837f0e36a6aa56141f8f5dbcb798dd51ad43ec1a0"
   },
   {
    "slug": "dumbbell-concentration-curl",
-   "path": "dumbbell-concentration-curl/a3797a1583f7.glb",
-   "bytes": 1646964,
-   "sha256": "a3797a1583f7d08bb2071677d8572ea88ebcadf62275a713221f9126a98d1108"
+   "path": "dumbbell-concentration-curl/913bf07af710.glb",
+   "bytes": 79124,
+   "sha256": "913bf07af7100a9f23c1d0f285fde48415f5b816484d9a5bff83faa25faa3fea"
   },
   {
    "slug": "dumbbell-incline-curl",
-   "path": "dumbbell-incline-curl/792f8749e9f1.glb",
-   "bytes": 1416820,
-   "sha256": "792f8749e9f1c970705aff479bcdabb7757e2750192876482bc96c0e1ff8870b"
+   "path": "dumbbell-incline-curl/3fe58f6b7b0c.glb",
+   "bytes": 64756,
+   "sha256": "3fe58f6b7b0cd29a77ee849a158bb998667398fcaeb819bc8cbce69c41fbfb08"
   },
   {
    "slug": "cable-biceps-curl-sz-bar",
-   "path": "cable-biceps-curl-sz-bar/95a05c08e4bf.glb",
-   "bytes": 1459852,
-   "sha256": "95a05c08e4bf0d12f861309a55dbf4117d876d5e43cfe02dc0781e8f7033cf45"
+   "path": "cable-biceps-curl-sz-bar/8d04d6f243b1.glb",
+   "bytes": 99512,
+   "sha256": "8d04d6f243b19b8686d68a4a7010ccf19b5f00cfdff2349b7cde13778f29c80d"
   },
   {
    "slug": "dumbbell-kickback",
-   "path": "dumbbell-kickback/45d7545a0596.glb",
-   "bytes": 1571744,
-   "sha256": "45d7545a05969d771323d800c4447dfcf592be7ef597be5dcaac96b84ccbaca7"
+   "path": "dumbbell-kickback/e28f8cd7c520.glb",
+   "bytes": 78644,
+   "sha256": "e28f8cd7c5208bdf422535ebca5e1add149ba5a3d482fc7e318b1f353ef0cbed"
   },
   {
    "slug": "cable-high-pulley-overhead-tricep-extension",
-   "path": "cable-high-pulley-overhead-tricep-extension/896f8e0cb5f6.glb",
-   "bytes": 1410848,
-   "sha256": "896f8e0cb5f6db1f2b548c338dcdecc66b9412307651962bc59377672bab25a9"
+   "path": "cable-high-pulley-overhead-tricep-extension/62190925d9d1.glb",
+   "bytes": 77612,
+   "sha256": "62190925d9d153e4c2077afa0d860ce599fdfcad07c8acf7d326b773a90535db"
   },
   {
    "slug": "cable-hammer-curl-with-rope-male",
-   "path": "cable-hammer-curl-with-rope-male/d9530f391998.glb",
-   "bytes": 1407332,
-   "sha256": "d9530f3919985b0c3685787b60107ee10a69bca4ebeb76cdd000207e74eeb9a8"
+   "path": "cable-hammer-curl-with-rope-male/85a3e0a87baa.glb",
+   "bytes": 81340,
+   "sha256": "85a3e0a87baae62c8f256d6af3860dc04fe685b3ce1564b93b5c3bfee3e15daf"
   },
   {
    "slug": "cable-one-arm-triceps-pushdown",
-   "path": "cable-one-arm-triceps-pushdown/cce883d65bb1.glb",
-   "bytes": 1572896,
-   "sha256": "cce883d65bb1ffe3fd200d507ede0f343a25eac228738e494dd217bb9615fe3b"
+   "path": "cable-one-arm-triceps-pushdown/eed8b8aee6ba.glb",
+   "bytes": 100180,
+   "sha256": "eed8b8aee6bae89292b17f1fee5bf813d7c753cb2b55b33f62c774ef1958d201"
   },
   {
    "slug": "cable-reverse-grip-pushdown",
-   "path": "cable-reverse-grip-pushdown/93e6c383cfed.glb",
-   "bytes": 1368312,
-   "sha256": "93e6c383cfed095cf75cb74f751052ec9ba16526e3ed49275138dcc27e60ee20"
+   "path": "cable-reverse-grip-pushdown/92f70a907700.glb",
+   "bytes": 75536,
+   "sha256": "92f70a9077004464234d24019be7e34229fc58d6dce769a39a98e2d71a2a3101"
   },
   {
    "slug": "barbell-reverse-curl",
-   "path": "barbell-reverse-curl/2849fc058d31.glb",
-   "bytes": 1425856,
-   "sha256": "2849fc058d312bcdb94a98805a9c0c0f01b852a888caa22a82292da7d4bb846a"
+   "path": "barbell-reverse-curl/2b66a9447f29.glb",
+   "bytes": 70828,
+   "sha256": "2b66a9447f294e407cbddd3fc8d4f68d21ec78da0e6ef47adc92bfa11379899b"
   },
   {
    "slug": "dumbbell-spider-curl",
-   "path": "dumbbell-spider-curl/d5f51c1f061b.glb",
-   "bytes": 1404104,
-   "sha256": "d5f51c1f061baa460348e94d9b7247d2064fd959aecd40dc4dfd086920934952"
+   "path": "dumbbell-spider-curl/dc5518ac8033.glb",
+   "bytes": 55352,
+   "sha256": "dc5518ac8033dfc0cc7c7fc06a7ac06267adb02ca5582adb2d3f3f073ebc145e"
   },
   {
    "slug": "dumbbell-seated-zottman-curl",
-   "path": "dumbbell-seated-zottman-curl/9de1c1456986.glb",
-   "bytes": 1389916,
-   "sha256": "9de1c14569863ef43e6a6f48b0d6af1d92ea5409c83a81a26052bf418a4bec53"
+   "path": "dumbbell-seated-zottman-curl/26c996b8c4ed.glb",
+   "bytes": 62060,
+   "sha256": "26c996b8c4ed62979529d7549ed2b8b8ea4b0743ce88023f7d557a6e3bd3fed0"
   },
   {
    "slug": "dumbbell-drag-curl",
-   "path": "dumbbell-drag-curl/f9085a121cf4.glb",
-   "bytes": 1387212,
-   "sha256": "f9085a121cf4af0449b3a28b6dc8dd8e587aaf3158fcbccd49e7908ce2bdd2b2"
+   "path": "dumbbell-drag-curl/1c5c59540d39.glb",
+   "bytes": 61112,
+   "sha256": "1c5c59540d392ef4a9c032581c7e3c4bd8db544e1188bfc11a5309a3e4f19b6c"
   },
   {
    "slug": "cable-preacher-curl",
-   "path": "cable-preacher-curl/7e877a83b085.glb",
-   "bytes": 1422536,
-   "sha256": "7e877a83b085213b398450ccef1f69470b715b79d392a92a7fd96131177849eb"
+   "path": "cable-preacher-curl/3456ad157f6d.glb",
+   "bytes": 90360,
+   "sha256": "3456ad157f6d5d9a2e967693bc060db1d40e05e9e591a659b578bc7073366bac"
   },
   {
    "slug": "lever-bicep-curl",
-   "path": "lever-bicep-curl/af5640a8c0fc.glb",
-   "bytes": 1466376,
-   "sha256": "af5640a8c0fc7394ef031b15f0b113dfd20016c999328bffed824cc1d4e05c9f"
+   "path": "lever-bicep-curl/8f32c1c68fad.glb",
+   "bytes": 87552,
+   "sha256": "8f32c1c68fad18a3edd9b11d6551d78532189648d2f29f6777195c8b264b5571"
   },
   {
    "slug": "lever-triceps-dip-plate-loaded",
-   "path": "lever-triceps-dip-plate-loaded/7f7b4ad35c57.glb",
-   "bytes": 1454588,
-   "sha256": "7f7b4ad35c57acfc6386ade6443aca854a280cf6c8fed0f78f0b64c8981e398d"
+   "path": "lever-triceps-dip-plate-loaded/23b6a7fb6eca.glb",
+   "bytes": 88228,
+   "sha256": "23b6a7fb6ecaa2c822ec3f8fc411e0e1efd4da29885dc77214eebc9214b97371"
   },
   {
    "slug": "dumbbell-wrist-curl",
-   "path": "dumbbell-wrist-curl/aafd1b46ac01.glb",
-   "bytes": 1341228,
-   "sha256": "aafd1b46ac017da754afb5cc665a8b6ffb790505e0d8c5b63905e78a6774a226"
+   "path": "dumbbell-wrist-curl/4cebd3612646.glb",
+   "bytes": 52592,
+   "sha256": "4cebd3612646cdda0d36d1458444d7588fa1fc06a20668c027a4db7de2ca4002"
   },
   {
    "slug": "dumbbell-reverse-wrist-curl",
-   "path": "dumbbell-reverse-wrist-curl/32dd60d320ce.glb",
-   "bytes": 1341228,
-   "sha256": "32dd60d320ce1918f1199372b6f98c4e38c35d0e375f0e8503dc3d67399d3805"
+   "path": "dumbbell-reverse-wrist-curl/cf0e043304b8.glb",
+   "bytes": 52592,
+   "sha256": "cf0e043304b8c32cc90d4a469f02390b6a36e70a2244b6766e37e87fdc9c4d72"
   },
   {
    "slug": "dumbbell-skull-crusher",
-   "path": "dumbbell-skull-crusher/7bf25d1fb16d.glb",
-   "bytes": 1383068,
-   "sha256": "7bf25d1fb16d9c2ae2abf9a30aadca42927e87af2adc43d901247556fde54a85"
+   "path": "dumbbell-skull-crusher/60c7c8c524ce.glb",
+   "bytes": 55036,
+   "sha256": "60c7c8c524ce17b699c08c928fa401369503a51469ac2b9968eb2c92caf2b9f4"
   },
   {
    "slug": "dumbbell-cross-body-hammer-curl",
-   "path": "dumbbell-cross-body-hammer-curl/88ab5d192f2f.glb",
-   "bytes": 1489544,
-   "sha256": "88ab5d192f2f3d720ac61041f32fc392e631f65872143c697f4f873cbf683fc3"
+   "path": "dumbbell-cross-body-hammer-curl/8ec88287f2c0.glb",
+   "bytes": 57444,
+   "sha256": "8ec88287f2c07263978656182d01c550ed7c63565a4666b2476bcfd8e5e9899c"
   },
   {
    "slug": "dumbbell-alternate-biceps-curl",
-   "path": "dumbbell-alternate-biceps-curl/7a2f78d2aa37.glb",
-   "bytes": 1489536,
-   "sha256": "7a2f78d2aa370febb100e2867608935bb4ee31360bae1e73d3428d593ffd7aae"
+   "path": "dumbbell-alternate-biceps-curl/188d12480da1.glb",
+   "bytes": 56848,
+   "sha256": "188d12480da1f5e0a78b798960da01f5e1574f436407e514f2214dc5500a81c4"
   },
   {
    "slug": "barbell-jm-bench-press",
-   "path": "barbell-jm-bench-press/09fad269ad13.glb",
-   "bytes": 1435860,
-   "sha256": "09fad269ad13e5d05d67838502de1d61fdeea956d641fc3065fb895f3f76aa2b"
+   "path": "barbell-jm-bench-press/65873a558977.glb",
+   "bytes": 80848,
+   "sha256": "65873a558977ac6004f09c89c38b3ba8d72c4fc99b4a8a7ffed377763114fc18"
   },
   {
    "slug": "dumbbell-seated-preacher-curl",
-   "path": "dumbbell-seated-preacher-curl/7c9d71f85520.glb",
-   "bytes": 1622560,
-   "sha256": "7c9d71f855205ae6145ddf0a3e428c77488b45246fca21d69b0ff1b375e88c79"
+   "path": "dumbbell-seated-preacher-curl/a0f121c82213.glb",
+   "bytes": 88356,
+   "sha256": "a0f121c82213d077b42347f79ef9fdafc4a834043a2a3afc9d41d082e26c557b"
   },
   {
    "slug": "wrist-roller",
-   "path": "wrist-roller/84d84e9af7f1.glb",
-   "bytes": 1406712,
-   "sha256": "84d84e9af7f153e75dcff6c7e0fbda7b206c402a0da4e49373adee467e646b5c"
+   "path": "wrist-roller/7f799341e2ba.glb",
+   "bytes": 95072,
+   "sha256": "7f799341e2baca2eedd849e6c945d63f618b03435fb25d09f5611d8268f9db13"
   },
   {
    "slug": "barbell-front-chest-squat",
-   "path": "barbell-front-chest-squat/b38af1aca89f.glb",
-   "bytes": 1461340,
-   "sha256": "b38af1aca89f70558d26c7a1b0c144095afdf98387c9e366ed3626dfb636c28f"
+   "path": "barbell-front-chest-squat/411f15474c95.glb",
+   "bytes": 84968,
+   "sha256": "411f15474c959228ccbb3c8b78cd6315573b5bf9ee2fcd6c47ad2b127b58d304"
   },
   {
    "slug": "sled-hack-squat",
-   "path": "sled-hack-squat/51e7973a98f7.glb",
-   "bytes": 1470708,
-   "sha256": "51e7973a98f7500fbbede189f79955b3e014d2b7186f09261890960daa51a53b"
+   "path": "sled-hack-squat/8c14866b2e1e.glb",
+   "bytes": 87936,
+   "sha256": "8c14866b2e1e6aa6b29976131cd8474852ba628d5ac7b8cd68d9302938a98f41"
   },
   {
    "slug": "lever-lying-knee-flexion",
-   "path": "lever-lying-knee-flexion/81455aa6f3cb.glb",
-   "bytes": 1438200,
-   "sha256": "81455aa6f3cb86df4cc5cd53dfe31ed8a959dc2b8624758e9ca7c5f513a0671f"
+   "path": "lever-lying-knee-flexion/cdcdf55f87b4.glb",
+   "bytes": 70124,
+   "sha256": "cdcdf55f87b4b5726a304793a2b61dd19240580a32e3773f08fed21f59a4eb5c"
   },
   {
    "slug": "bodyweight-squat",
-   "path": "bodyweight-squat/8946184433db.glb",
-   "bytes": 1387420,
-   "sha256": "8946184433dbb40d3f3083ee9436aa3ffb2c1ca6e4032b15009b722fa7c57728"
+   "path": "bodyweight-squat/eca4acc399db.glb",
+   "bytes": 61252,
+   "sha256": "eca4acc399dbd43326217998515da89b374e2c6f9b9d39aedef41140e91febf9"
   },
   {
    "slug": "walking-lunge",
-   "path": "walking-lunge/13d11bb30509.glb",
-   "bytes": 1455728,
-   "sha256": "13d11bb30509301fafdc0d8505d83d9969b32e877c02c7a41667b4193858fbb5"
+   "path": "walking-lunge/048d4fd412f3.glb",
+   "bytes": 77636,
+   "sha256": "048d4fd412f340360b13b0ddec3fa2a39e2359deebbecfc199f5025d64edab25"
   },
   {
    "slug": "bodyweight-rear-lunge",
-   "path": "bodyweight-rear-lunge/bec7bf59c5f0.glb",
-   "bytes": 1622916,
-   "sha256": "bec7bf59c5f012cd2f7597b655023e0daf2a0623dc6f165c1070950cdfd2a9af"
+   "path": "bodyweight-rear-lunge/17e925aaa6d8.glb",
+   "bytes": 81740,
+   "sha256": "17e925aaa6d82d9f59b613e7fe29f486ee41d17377efb869a438ed90bd233c81"
   },
   {
    "slug": "split-squat",
-   "path": "split-squat/8dd925d1f3cd.glb",
-   "bytes": 1555408,
-   "sha256": "8dd925d1f3cd624b32ff8a10bc61053d89b2a9dec13c2bf2aef91c6a18032c1e"
+   "path": "split-squat/300a6c34c99f.glb",
+   "bytes": 74332,
+   "sha256": "300a6c34c99ff5b32458ef0e904aacab45efa36c20c167a140e16c4d3ddb06bc"
   },
   {
    "slug": "barbell-lateral-lunge",
-   "path": "barbell-lateral-lunge/2b8b3b22adf9.glb",
-   "bytes": 1693000,
-   "sha256": "2b8b3b22adf9ee99fcc331f85870c1dfcf336f412f2ebeec27f16d42cbc994d0"
+   "path": "barbell-lateral-lunge/a4174de0a47b.glb",
+   "bytes": 102900,
+   "sha256": "a4174de0a47b46cf3f5cee131937b317045095854eb41b7547e7e4cfc2e6000d"
   },
   {
    "slug": "dumbbell-step-up",
-   "path": "dumbbell-step-up/4dc07530d80c.glb",
-   "bytes": 1754476,
-   "sha256": "4dc07530d80c62883d65869e80fac408e931afde2ea29fc18e87a5f081d7f67c"
+   "path": "dumbbell-step-up/9af3aae055c1.glb",
+   "bytes": 114076,
+   "sha256": "9af3aae055c1bdafb54dd51303ee87fa13dfeb0eae042de5d678b50cc86bfa74"
   },
   {
    "slug": "dumbbell-front-squat",
-   "path": "dumbbell-front-squat/bd20e1fbd856.glb",
-   "bytes": 1407208,
-   "sha256": "bd20e1fbd856e1db5abe361491b7ffd261e5a233a4592bdf2ef417dde2794721"
+   "path": "dumbbell-front-squat/9924fd86ef9d.glb",
+   "bytes": 69828,
+   "sha256": "9924fd86ef9dbdf5e7943de683181b4100bb26ec9c0129e1a41ee7d814dc4b3f"
   },
   {
    "slug": "smith-squat",
-   "path": "smith-squat/8aabac9617df.glb",
-   "bytes": 1606568,
-   "sha256": "8aabac9617df689585771935b77adc148d3008410c71e3b8bfd70c9ae48c0a9c"
+   "path": "smith-squat/568a8ea6bc66.glb",
+   "bytes": 123368,
+   "sha256": "568a8ea6bc66028194d8aa83cba4db6db392d6be9b985c07389a6a814a9d1f79"
   },
   {
    "slug": "lever-seated-calf-press",
-   "path": "lever-seated-calf-press/14d25a78986f.glb",
-   "bytes": 1443432,
-   "sha256": "14d25a78986f07eca4d9b3ab9e57f7879bfb678bf7cec419aada7d2e0e406d05"
+   "path": "lever-seated-calf-press/a7e5271f40ed.glb",
+   "bytes": 91852,
+   "sha256": "a7e5271f40eddf5d1c80f5fbeb3986d16164f6f6a7466cb48029231e31c0bace"
   },
   {
    "slug": "dumbbell-sumo-squat",
-   "path": "dumbbell-sumo-squat/ff6a34560eb8.glb",
-   "bytes": 1397248,
-   "sha256": "ff6a34560eb8c65f070d6ffdd8d393758f4c0d1bf54c3411723f64e65e6fe6d3"
+   "path": "dumbbell-sumo-squat/fc0e859e73b0.glb",
+   "bytes": 98624,
+   "sha256": "fc0e859e73b04371d6278c24c9f6a33703870432e2cd5e3105d846a371ed2d30"
   },
   {
    "slug": "sissy-squat",
-   "path": "sissy-squat/3fb919769fd2.glb",
-   "bytes": 1390216,
-   "sha256": "3fb919769fd215f0f876209f0d8f8c08b11a26d657c89548316b4d69cf36954f"
+   "path": "sissy-squat/554236602692.glb",
+   "bytes": 65880,
+   "sha256": "55423660269204fd9c7108ed85ad58d6cd094811091b3c9c7ceea54e7f1e2680"
   },
   {
    "slug": "nordic-hamstring-curl",
-   "path": "nordic-hamstring-curl/2459579b77a9.glb",
-   "bytes": 1431576,
-   "sha256": "2459579b77a902ec5dafba1d495c18970851274b33b45059a03bbe0a8afecd87"
+   "path": "nordic-hamstring-curl/98faaf219af9.glb",
+   "bytes": 104440,
+   "sha256": "98faaf219af9c00b7a7c6341dc5c493eef060fa0caa474dc3f4783d56f95ff38"
   },
   {
    "slug": "glute-ham-raise",
-   "path": "glute-ham-raise/21d918233824.glb",
-   "bytes": 1397296,
-   "sha256": "21d9182338240c5804064a42dd9bab5cb761103c492d1863af85a7f729593163"
+   "path": "glute-ham-raise/f4630390ee9b.glb",
+   "bytes": 66000,
+   "sha256": "f4630390ee9b5758e3671015fb1c848b2614c439dcab7faccd62a339e780ec81"
   },
   {
    "slug": "lever-seated-hip-adduction",
-   "path": "lever-seated-hip-adduction/c25249872de5.glb",
-   "bytes": 1487748,
-   "sha256": "c25249872de50c6412f570f353398ba51f57c1ec70abf9fcd4af4adfe038ae81"
+   "path": "lever-seated-hip-adduction/1d9b07c3adb4.glb",
+   "bytes": 87036,
+   "sha256": "1d9b07c3adb4ec452af4d5c3b3a922bdc852d4e8de59e304fbe4ce1d784a04a1"
   },
   {
    "slug": "lever-belt-squat",
-   "path": "lever-belt-squat/72eccd390213.glb",
-   "bytes": 1492576,
-   "sha256": "72eccd390213a9724b617e6d32692b6e12cc5a43949f51fd3566e9d1227a407f"
+   "path": "lever-belt-squat/2f4599473e44.glb",
+   "bytes": 130420,
+   "sha256": "2f4599473e44ace65260b5efb5db21452a7f079d479100d3308a0389182c1f5f"
   },
   {
    "slug": "lever-pendulum-squat-plate-loaded",
-   "path": "lever-pendulum-squat-plate-loaded/82a2236d05fe.glb",
-   "bytes": 1462284,
-   "sha256": "82a2236d05fedaff65ab6e442ff667e9b8d3553e3e606bb72c7c2cbdd32e59fa"
+   "path": "lever-pendulum-squat-plate-loaded/5ec3f34ff4b6.glb",
+   "bytes": 108628,
+   "sha256": "5ec3f34ff4b68628063b2c7617e510215d88438b07498fb969fdcf8752470395"
   },
   {
    "slug": "sled-calf-press-on-leg-press",
-   "path": "sled-calf-press-on-leg-press/f4c172b41906.glb",
-   "bytes": 1424388,
-   "sha256": "f4c172b41906e144ae8891c3f93f19419493d03ffa40cf77af20c7011c5960e7"
+   "path": "sled-calf-press-on-leg-press/0ebd4568b1ff.glb",
+   "bytes": 81872,
+   "sha256": "0ebd4568b1ff631b0bbae2ad6b7a446f42c71ef17535541b9b424e22a987e906"
   },
   {
    "slug": "donkey-calf-raise",
-   "path": "donkey-calf-raise/7ed7cd53567a.glb",
-   "bytes": 1356236,
-   "sha256": "7ed7cd53567af7c0552f95222dad14e6d1928abe52227da089448cc242fe1eff"
+   "path": "donkey-calf-raise/ffa19670e505.glb",
+   "bytes": 71412,
+   "sha256": "ffa19670e50527e3989ff1c04934674797118da6b8bfcd50984914dd06a25491"
   },
   {
    "slug": "bodyweight-single-leg-squat",
-   "path": "bodyweight-single-leg-squat/7f7d4b5bed9f.glb",
-   "bytes": 1589744,
-   "sha256": "7f7d4b5bed9fe6ea5ff8f71bbe86464c7a5f1e06d422922cab7ec19dda62637b"
+   "path": "bodyweight-single-leg-squat/fc08d744d525.glb",
+   "bytes": 88192,
+   "sha256": "fc08d744d525d1d7771db2263e9e25fabc6c754099d2855d811d9512cd896deb"
   },
   {
    "slug": "barbell-stiff-legged-deadlift",
-   "path": "barbell-stiff-legged-deadlift/38a862e36d7c.glb",
-   "bytes": 1446796,
-   "sha256": "38a862e36d7cc09400c66d3453c2ada63ab43ce56244bf46f1407d3506e0dee7"
+   "path": "barbell-stiff-legged-deadlift/88d08569f510.glb",
+   "bytes": 95224,
+   "sha256": "88d08569f5108160a9b699eb7f71ee026f00bc2a83cddb10e89744faa4b85d87"
   },
   {
    "slug": "dumbbell-stiff-leg-deadlift",
-   "path": "dumbbell-stiff-leg-deadlift/3b5fe678667e.glb",
-   "bytes": 1407280,
-   "sha256": "3b5fe678667ee1c561772830693260b8ddae5dff2e6884b1a38bff1e5ead2c7f"
+   "path": "dumbbell-stiff-leg-deadlift/1fbe5342f7ee.glb",
+   "bytes": 86160,
+   "sha256": "1fbe5342f7eea6ab1683a2c8c7cd54a72742e0887597ecfc495f1c638e4f01b3"
   },
   {
    "slug": "trap-bar-deadlift",
-   "path": "trap-bar-deadlift/6eef6923e40e.glb",
-   "bytes": 1505756,
-   "sha256": "6eef6923e40e0f679ec7b68cd2e6616fde91621f57000ffad4ffd54e0bfcc81d"
+   "path": "trap-bar-deadlift/0edbea3465d4.glb",
+   "bytes": 117752,
+   "sha256": "0edbea3465d411d8e2c71b06087a979945c6ebc95b7e0af0a6c1350d770de8e0"
   },
   {
    "slug": "lever-horizontal-leg-press",
-   "path": "lever-horizontal-leg-press/573007eecf70.glb",
-   "bytes": 1463568,
-   "sha256": "573007eecf701ce09f868e60d8a09902d4ad2e9c6db6909d87f00d5f00dd0719"
+   "path": "lever-horizontal-leg-press/7fdf5bf6d66d.glb",
+   "bytes": 91716,
+   "sha256": "7fdf5bf6d66dc917631d7c295346def17cb95f8daac8e947b285a797f8726e04"
   },
   {
    "slug": "barbell-hack-squat",
-   "path": "barbell-hack-squat/971e391a3559.glb",
-   "bytes": 1446704,
-   "sha256": "971e391a355980376bdbe760b47d3f819d7b6b9d9460e5d2cd2fc380761aa885"
+   "path": "barbell-hack-squat/e83ef52c04ec.glb",
+   "bytes": 88260,
+   "sha256": "e83ef52c04ec7abee828432c1f48f5f4cc6538d7919ed680895ceceb563efc38"
   },
   {
    "slug": "dumbbell-goblet-walking-lunge",
-   "path": "dumbbell-goblet-walking-lunge/c20ad93cbb49.glb",
-   "bytes": 1465564,
-   "sha256": "c20ad93cbb49b5f770a56398788d2cb3e73874900b9b77710cf4d9d42302c472"
+   "path": "dumbbell-goblet-walking-lunge/19c726895c76.glb",
+   "bytes": 97764,
+   "sha256": "19c726895c7615ed3c41e87eda52f6a7475cccf7c4c0c235a085feb2572a675b"
   },
   {
    "slug": "barbell-overhead-squat",
-   "path": "barbell-overhead-squat/de9dde2c6df6.glb",
-   "bytes": 1446704,
-   "sha256": "de9dde2c6df611e03e8217eb1e26f1bc391214ef47337624133791e03371cdd0"
+   "path": "barbell-overhead-squat/877688d56ed7.glb",
+   "bytes": 91948,
+   "sha256": "877688d56ed7deda1d3676fdc2e6f193aab81cf2ce7d8a3f1d59a4527b1be0b7"
   },
   {
    "slug": "single-leg-calf-raise-off-step",
-   "path": "single-leg-calf-raise-off-step/f3bc35937304.glb",
-   "bytes": 1659620,
-   "sha256": "f3bc35937304e5ddfc319b6a3fd530e9a3e109f3eec72d368d96bbde83573da0"
+   "path": "single-leg-calf-raise-off-step/985863eac195.glb",
+   "bytes": 103476,
+   "sha256": "985863eac195dd2050b5f83c02f2cdc2d660cbf437c51619dd67f9061650e0c7"
   },
   {
    "slug": "dumbbell-plyo-squat",
-   "path": "dumbbell-plyo-squat/9fb18cbf8846.glb",
-   "bytes": 1387864,
-   "sha256": "9fb18cbf8846b617bce787a8afef19610e96f9bec9e05ed54910ccee0cfe3889"
+   "path": "dumbbell-plyo-squat/ccdfed88344b.glb",
+   "bytes": 78308,
+   "sha256": "ccdfed88344bd1a0a73e28db3863cf56225770a7f32e3a15f41f1e5bdbb226a1"
   },
   {
    "slug": "dumbbell-hip-thrust",
-   "path": "dumbbell-hip-thrust/86d84a9bebba.glb",
-   "bytes": 1407452,
-   "sha256": "86d84a9bebba61a593e98c36a9008b8594b4f5c8d422000cc03312473cee45d5"
+   "path": "dumbbell-hip-thrust/38ec5bba67be.glb",
+   "bytes": 90476,
+   "sha256": "38ec5bba67beca60ee26381faa1d862bf463c1d67b63ccd1ded3d1df99866bee"
   },
   {
    "slug": "single-leg-hip-thrust",
-   "path": "single-leg-hip-thrust/0821d0667d5c.glb",
-   "bytes": 1625744,
-   "sha256": "0821d0667d5c66f960317ef5ad2b5ac2494e4060ab53daed191a1f4e778b33b7"
+   "path": "single-leg-hip-thrust/38afa182520d.glb",
+   "bytes": 95328,
+   "sha256": "38afa182520d3b316c047022cfefef86d0bff67dc218c2cb903e5d1d8e7f7b7e"
   },
   {
    "slug": "hip-thrusts",
-   "path": "hip-thrusts/2d4257d11503.glb",
-   "bytes": 1390156,
-   "sha256": "2d4257d11503719b69ef0eca63c892e1a5fcd58f9d1b1486b286c1df540679d5"
+   "path": "hip-thrusts/2686e028d457.glb",
+   "bytes": 83064,
+   "sha256": "2686e028d457ea53798719921723cf5a65bb035422d613ca5b9182f2f58eeeff"
   },
   {
    "slug": "dumbbell-sumo-deadlift",
-   "path": "dumbbell-sumo-deadlift/0c2aa774692d.glb",
-   "bytes": 1397112,
-   "sha256": "0c2aa774692d802ad2ab90b55d69ff100fd70421b191ad2234a63e3e710fa44a"
+   "path": "dumbbell-sumo-deadlift/8d834c0162a5.glb",
+   "bytes": 101588,
+   "sha256": "8d834c0162a5a534a715835a2aafa7c7f7860765ad69109b5730517221aa56b0"
   },
   {
    "slug": "barbell-paused-sumo-deadlift",
-   "path": "barbell-paused-sumo-deadlift/ed0c8e949c92.glb",
-   "bytes": 1476408,
-   "sha256": "ed0c8e949c92f1c478fff03d6eb9e644320721adce08b235a7803337b71e54ec"
+   "path": "barbell-paused-sumo-deadlift/1e1ec57e952a.glb",
+   "bytes": 94188,
+   "sha256": "1e1ec57e952a4af9c300d22ed6b8f651ce3b77e4d3ec09485fb39db2c5ba3f11"
   },
   {
    "slug": "cable-kneeling-pull-through",
-   "path": "cable-kneeling-pull-through/be8719455204.glb",
-   "bytes": 1405936,
-   "sha256": "be871945520499fdd86c9c1299383233cae50fed1607c57ce8bc4490ff3b4d8f"
+   "path": "cable-kneeling-pull-through/c23febc50c35.glb",
+   "bytes": 84672,
+   "sha256": "c23febc50c355de42f6ed7089fd391d6ea013046504eca469b03a1c7578fc65f"
   },
   {
    "slug": "cable-hip-abduction",
-   "path": "cable-hip-abduction/30db368296a4.glb",
-   "bytes": 1648964,
-   "sha256": "30db368296a47480b05deb28a85db41ff95264992141dac14f5c5feab6356671"
+   "path": "cable-hip-abduction/4e0f6eedb235.glb",
+   "bytes": 141284,
+   "sha256": "4e0f6eedb2352b3c45420a08ee44368ca69a1252600269a222d1dc5584e50224"
   },
   {
    "slug": "fire-hydrant",
-   "path": "fire-hydrant/250b82f08cd0.glb",
-   "bytes": 1555128,
-   "sha256": "250b82f08cd06a84bb30fc576bedeafaccdeb9cfef1dda61f2c9d3a39f8e41fe"
+   "path": "fire-hydrant/7f6b266cc7d5.glb",
+   "bytes": 56884,
+   "sha256": "7f6b266cc7d5e3574376217243aa2168598a326be37214104f74585e05c3183b"
   },
   {
    "slug": "donkey-kick",
-   "path": "donkey-kick/4b501565b2dc.glb",
-   "bytes": 1555040,
-   "sha256": "4b501565b2dcfd0505f7e8bacd5f4c9f56fd84ce59f6687bb04810742d3db5e4"
+   "path": "donkey-kick/b6d62db08291.glb",
+   "bytes": 55144,
+   "sha256": "b6d62db082916316d0035adb6d16e882d91ec467fa9165fc0248a2d3e17894ac"
   },
   {
    "slug": "hip-clam-shell",
-   "path": "hip-clam-shell/e945c8dffe87.glb",
-   "bytes": 1556104,
-   "sha256": "e945c8dffe87ebba2b6b44beeb72b7051b87549d8e9e6a48238cb72266cb923a"
+   "path": "hip-clam-shell/39b093b81800.glb",
+   "bytes": 70188,
+   "sha256": "39b093b818007314c02179d2b0cc68707f0f8eb4bbd97cc7fd3239157df018d6"
   },
   {
    "slug": "single-leg-dumbbell-romanian-deadlift",
-   "path": "single-leg-dumbbell-romanian-deadlift/ec885c2385c9.glb",
-   "bytes": 1678620,
-   "sha256": "ec885c2385c9c0f08ed5fa9d804b461e7a7e309aab078eeac82134af17b46e25"
+   "path": "single-leg-dumbbell-romanian-deadlift/49ffd1136ae2.glb",
+   "bytes": 122844,
+   "sha256": "49ffd1136ae29c2b80718383b29b536ae89acba87928389a71f50dd95a302d2d"
   },
   {
    "slug": "dumbbell-deadlift",
-   "path": "dumbbell-deadlift/8478811e0af3.glb",
-   "bytes": 1407076,
-   "sha256": "8478811e0af3f7fa050a5f905da5fb8129faf119cd74fe07a458dd50fd720cf8"
+   "path": "dumbbell-deadlift/177de6dc8652.glb",
+   "bytes": 80992,
+   "sha256": "177de6dc865298e019524ed5055fcd649b8ea77a7321134f5b146f6b3ac51259"
   },
   {
    "slug": "barbell-low-bar-squat",
-   "path": "barbell-low-bar-squat/d9d6b2a1cb1d.glb",
-   "bytes": 1461204,
-   "sha256": "d9d6b2a1cb1dec4dce7ff124e0095e6f9077df1967130562b6694637b17d2b0e"
+   "path": "barbell-low-bar-squat/eeb80087ba6b.glb",
+   "bytes": 86924,
+   "sha256": "eeb80087ba6bef8bf70475e1da6f5f2f8e64f8887bbc1655b1a7de601b3894d7"
   },
   {
    "slug": "box-squat",
-   "path": "box-squat/f9e1aa7b83de.glb",
-   "bytes": 1403888,
-   "sha256": "f9e1aa7b83de91b14e672920f676015277d9a987dd71427a2af90618865ebd89"
+   "path": "box-squat/d90fe8ee0f97.glb",
+   "bytes": 64308,
+   "sha256": "d90fe8ee0f974ab538411e97dd411ace2dbf007854ca0be146637b8045c0d8b1"
   },
   {
    "slug": "dumbbell-curtsy-lunge",
-   "path": "dumbbell-curtsy-lunge/fd00a46048cd.glb",
-   "bytes": 1665620,
-   "sha256": "fd00a46048cd03c23a5d48ff43efaeb9da35d3eaa8ca9231ed4dd41dec26392d"
+   "path": "dumbbell-curtsy-lunge/b0d1edb2c042.glb",
+   "bytes": 103256,
+   "sha256": "b0d1edb2c042a90925bbe97a5fe7194809257aa1e549a5d4032b29ccaecb566b"
   },
   {
    "slug": "reverse-hyper-on-flat-bench",
-   "path": "reverse-hyper-on-flat-bench/35266a59e93a.glb",
-   "bytes": 1350012,
-   "sha256": "35266a59e93acb8a967190fd6f4561c642fcd0ed2ef59decc287daa3600b517a"
+   "path": "reverse-hyper-on-flat-bench/24bb59a5b7e8.glb",
+   "bytes": 50452,
+   "sha256": "24bb59a5b7e843d70da53e51f9e5583696cb6c6311350dca59f0203bb5dd3191"
   },
   {
    "slug": "barbell-stiff-leg-good-morning",
-   "path": "barbell-stiff-leg-good-morning/013918969a3e.glb",
-   "bytes": 1419216,
-   "sha256": "013918969a3ef29a8bfd45155aeafe9dc35879c0a83da43be726ce6db98453d0"
+   "path": "barbell-stiff-leg-good-morning/1d8f641b2d88.glb",
+   "bytes": 79788,
+   "sha256": "1d8f641b2d885ff84a4cc576cecfd3e4c5812a547c40eb35111d236badb7bad1"
   },
   {
    "slug": "glute-bridge-march",
-   "path": "glute-bridge-march/fc82c0ac4956.glb",
-   "bytes": 1402348,
-   "sha256": "fc82c0ac4956624ed224c11cbfbaaed2d33fa92b43222cc9a2175d35cb0eb6f7"
+   "path": "glute-bridge-march/b4c561fe043a.glb",
+   "bytes": 69564,
+   "sha256": "b4c561fe043af4a257f8c17c43cf2e70524247aeedead206d0ef855e29a9a80f"
   },
   {
    "slug": "elevated-single-leg-bridge",
-   "path": "elevated-single-leg-bridge/b418fc21fa93.glb",
-   "bytes": 1575864,
-   "sha256": "b418fc21fa937f21cb00b4b1495df4eb491a96e733ade501a9321b969fe0e7d6"
+   "path": "elevated-single-leg-bridge/6146a15bb31b.glb",
+   "bytes": 99376,
+   "sha256": "6146a15bb31b1d1ea6b66ed2a3e9675c830f49cfa00bebee198a26ed59eb3af6"
   },
   {
    "slug": "bodyweight-frog-pump",
-   "path": "bodyweight-frog-pump/7f5ef088a0dc.glb",
-   "bytes": 1368164,
-   "sha256": "7f5ef088a0dc54ace931ef44a9a776d0925ba51829c3025371ae1b0fd4f0443e"
+   "path": "bodyweight-frog-pump/a7f0dfef5da6.glb",
+   "bytes": 60224,
+   "sha256": "a7f0dfef5da6f91d3a0d42b6c00148f7fdd371cd1623d0ecbefbf798fc9d0375"
   },
   {
    "slug": "dumbbell-lateral-walk",
-   "path": "dumbbell-lateral-walk/875b5f3b399a.glb",
-   "bytes": 1388352,
-   "sha256": "875b5f3b399aed43a4699b0a290282fee5560ab7ad1999da87faace58304aaaa"
+   "path": "dumbbell-lateral-walk/88a95d62ff45.glb",
+   "bytes": 60528,
+   "sha256": "88a95d62ff45674b418713eba619ceedd0f4f0660e6a678ffebf6b6eb4e1e45b"
   },
   {
    "slug": "lever-glute-press",
-   "path": "lever-glute-press/bd535308de35.glb",
-   "bytes": 1656324,
-   "sha256": "bd535308de352ad5e15a43068436f69d2bb3ac98375e2fe0767aa5348e87b86f"
+   "path": "lever-glute-press/42691ef99997.glb",
+   "bytes": 89316,
+   "sha256": "42691ef99997b8f52b64d64d7c194709ec8c37601bce43b5647966a11e1f7e9f"
   },
   {
    "slug": "sit-up",
-   "path": "sit-up/509ae938ad11.glb",
-   "bytes": 1402576,
-   "sha256": "509ae938ad11e35fbf59a2e79f56b6623a4fa38b3d5330d74562e8104ac974dc"
+   "path": "sit-up/5aa9ead339d0.glb",
+   "bytes": 77128,
+   "sha256": "5aa9ead339d0869cd6672de36d3df576631c386f92200702ad5f8a914e020dbd"
   },
   {
    "slug": "air-bike",
-   "path": "air-bike/b2f98c622632.glb",
-   "bytes": 1402924,
-   "sha256": "b2f98c622632b1b1b696d67bac7d2e58a907d683453ac63626d940c2189137d1"
+   "path": "air-bike/16ca74ddf8d9.glb",
+   "bytes": 85804,
+   "sha256": "16ca74ddf8d92895fd1aca9db34e4fd79f8ad21f260796a0d29b59149839123d"
   },
   {
    "slug": "dead-bug",
-   "path": "dead-bug/55cbc87805dc.glb",
-   "bytes": 1455600,
-   "sha256": "55cbc87805dcde81ff4daa3de718b60a4a80e7e6c822d4e3e5774502ca7463b1"
+   "path": "dead-bug/6a9f68e50653.glb",
+   "bytes": 49880,
+   "sha256": "6a9f68e506537dbf3e7188ef7a323afa909cd0e45d50abc7cf3c7b4c2f13876f"
   },
   {
    "slug": "hanging-straight-leg-raise",
-   "path": "hanging-straight-leg-raise/aa19ca5ba641.glb",
-   "bytes": 1372588,
-   "sha256": "aa19ca5ba641760fe87052b7a3c1bea71f77b08b121a799faac70eb783b1e16c"
+   "path": "hanging-straight-leg-raise/69a19cd2fe14.glb",
+   "bytes": 90444,
+   "sha256": "69a19cd2fe14ab6f3cd0b9568a50cef5747a96edc4c4105779ef42a6a65dad79"
   },
   {
    "slug": "hanging-toes-to-bar",
-   "path": "hanging-toes-to-bar/680a1840664c.glb",
-   "bytes": 1386244,
-   "sha256": "680a1840664c7c037afa4075d8d957d16726e2d7d54f452fac4b8867fe2eefbe"
+   "path": "hanging-toes-to-bar/5cf2da5150cd.glb",
+   "bytes": 87892,
+   "sha256": "5cf2da5150cdf55fda64f953a3cd89662818cb04b7092bef00479173abd7af06"
   },
   {
    "slug": "cable-kneeling-crunch",
-   "path": "cable-kneeling-crunch/9114e992f499.glb",
-   "bytes": 1391448,
-   "sha256": "9114e992f4997e577001e995c4a929e1a93704319aff1b945420fa08a74a1cb7"
+   "path": "cable-kneeling-crunch/922245035aea.glb",
+   "bytes": 92556,
+   "sha256": "922245035aeab739ed19c2f20771bb1ed9118055375d819f3f8b155e13e98786"
   },
   {
    "slug": "wheel-rollout",
-   "path": "wheel-rollout/acb5c22ea328.glb",
-   "bytes": 1408404,
-   "sha256": "acb5c22ea3281f8c06f7342a6c50b86ab78e499a08be56745edcd734eb3c5362"
+   "path": "wheel-rollout/2e66ee90660a.glb",
+   "bytes": 102184,
+   "sha256": "2e66ee90660aacd30ca6ec7f206507776bf2b65f8e7c2dd6752bd0fcb829fbeb"
   },
   {
    "slug": "v-up",
-   "path": "v-up/89c0a892cd4f.glb",
-   "bytes": 1387828,
-   "sha256": "89c0a892cd4f85df4aebe21fa4184daa691003984087fb669536e593eafe6184"
+   "path": "v-up/942fdbeebe14.glb",
+   "bytes": 62256,
+   "sha256": "942fdbeebe14ba95636885b530700d2f3d2d94d2bc9dac7d4ead18b2163b7de2"
   },
   {
    "slug": "reverse-crunch",
-   "path": "reverse-crunch/3600d1a5e82f.glb",
-   "bytes": 1387624,
-   "sha256": "3600d1a5e82f3e3235fd57240ffe3fbfe6bb6ed49516f9d2319c1c2502b9bb52"
+   "path": "reverse-crunch/944ad3675ff1.glb",
+   "bytes": 65348,
+   "sha256": "944ad3675ff1540cb3e08051eab251f545823120968916e662e3b923823f5418"
   },
   {
    "slug": "oblique-crunch",
-   "path": "oblique-crunch/9fc18aac8451.glb",
-   "bytes": 1487776,
-   "sha256": "9fc18aac8451c43f39a8d9e415d2405174897b577e62f885a050b0709ac0d011"
+   "path": "oblique-crunch/d6b02e84990b.glb",
+   "bytes": 100528,
+   "sha256": "d6b02e84990bc1f9ad0727cc30ab740e7f484437954cf02ddecc93f7976e7127"
   },
   {
    "slug": "cable-half-kneeling-pallof-press",
-   "path": "cable-half-kneeling-pallof-press/c33fa85b7703.glb",
-   "bytes": 1594572,
-   "sha256": "c33fa85b7703d9cd33b098a5e51c14b0e3b7d3721dc854f6a3c8aa939106da86"
+   "path": "cable-half-kneeling-pallof-press/c6470c696c3f.glb",
+   "bytes": 80880,
+   "sha256": "c6470c696c3fcaa414ab77fe04df242080345e7dbe51fc7b2775abc8c8b2b282"
   },
   {
    "slug": "cable-standing-wood-chopper",
-   "path": "cable-standing-wood-chopper/ac95892fd67e.glb",
-   "bytes": 1585520,
-   "sha256": "ac95892fd67ebbd1e63b36b09821a9fa5cf298de00d5b54689d5355572c24790"
+   "path": "cable-standing-wood-chopper/dbe854e3771b.glb",
+   "bytes": 147768,
+   "sha256": "dbe854e3771b1be3f9f80eaea280fa4f29b3bd879ef4e80ae8482c7459d45c57"
   },
   {
    "slug": "dumbbell-side-bend",
-   "path": "dumbbell-side-bend/39a6fcabe3e9.glb",
-   "bytes": 1605116,
-   "sha256": "39a6fcabe3e9a1f586cb77c238cabde193ed41e2218e4982d20877eb7329e30b"
+   "path": "dumbbell-side-bend/857d8d59a811.glb",
+   "bytes": 137368,
+   "sha256": "857d8d59a811bcf669ededde563c4b4b67e39d2afa5585fb6ad6b3af557fed16"
   },
   {
    "slug": "hollow-body-hover",
-   "path": "hollow-body-hover/72a9d38df1be.glb",
-   "bytes": 1524304,
-   "sha256": "72a9d38df1be874f57e8c50b98ca3ffb06362f23f68a82d056ddff95969b4fbd"
+   "path": "hollow-body-hover/436508e663a9.glb",
+   "bytes": 72844,
+   "sha256": "436508e663a9c4cfe3a960f759598862cf02039d74a2dcfac6f02799a4f17037"
   },
   {
    "slug": "decline-crunch",
-   "path": "decline-crunch/7ede09dddec5.glb",
-   "bytes": 1364168,
-   "sha256": "7ede09dddec539139010f1aac6b51494ffa22fc19a84867ab0eb332b6e3f8529"
+   "path": "decline-crunch/e82f03fc029e.glb",
+   "bytes": 77732,
+   "sha256": "e82f03fc029e3549bd4a62a11116d136d2e30eaeb3e73aaebd1709ff6a627194"
   },
   {
    "slug": "decline-sit-up",
-   "path": "decline-sit-up/4297f99707b3.glb",
-   "bytes": 1432316,
-   "sha256": "4297f99707b375a8829ce237263ff512ce7eaaa626a7a29af5a486ef7e1de9da"
+   "path": "decline-sit-up/d7cf084d7ba5.glb",
+   "bytes": 91560,
+   "sha256": "d7cf084d7ba50237d2d90a7e919dac394344652759bf85a3d5aea70856077be3"
   },
   {
    "slug": "plank-shoulder-tap",
-   "path": "plank-shoulder-tap/480e934446b7.glb",
-   "bytes": 1314684,
-   "sha256": "480e934446b74c1a9d415fa6c95ff6387f2cd1026898e817b61735b738539f7c"
+   "path": "plank-shoulder-tap/737c4adc745e.glb",
+   "bytes": 58944,
+   "sha256": "737c4adc745e5f7f6123c0ad9f1fa6118e123343e65e96a211f4f7f1e9726889"
   },
   {
    "slug": "lever-seated-crunch-chest-pad",
-   "path": "lever-seated-crunch-chest-pad/1d5fc8aa2b67.glb",
-   "bytes": 1443848,
-   "sha256": "1d5fc8aa2b67dfdb4a4abd185a3ab8ff6466e0b313546f1323fa247020f6705e"
+   "path": "lever-seated-crunch-chest-pad/ab082dd6abed.glb",
+   "bytes": 91776,
+   "sha256": "ab082dd6abed1b31144b656b4221814b20552dafdcbf00a0a52aa460e1e19f84"
   },
   {
    "slug": "alternate-heel-touchers",
-   "path": "alternate-heel-touchers/4a9362b687a1.glb",
-   "bytes": 1422388,
-   "sha256": "4a9362b687a1e23adbff361edbd1e76512900b2614ba19c39d88fbe58b51afaa"
+   "path": "alternate-heel-touchers/fc9843e031e4.glb",
+   "bytes": 64032,
+   "sha256": "fc9843e031e4fe64ad8b1651f6566ba9dc760093c293d0bb6379dd0dfe6af4dc"
   },
   {
    "slug": "lever-abdominal-leg-raise",
-   "path": "lever-abdominal-leg-raise/cec6917889c4.glb",
-   "bytes": 1437688,
-   "sha256": "cec6917889c41d0ba4ae87e5ae5da2c091b344fb6782f7192b6b3ad571173104"
+   "path": "lever-abdominal-leg-raise/2627302532da.glb",
+   "bytes": 74652,
+   "sha256": "2627302532da38dc0068dd085d859de7cad77af7c2c350a241f8469dcace2054"
   },
   {
    "slug": "plank-on-hands",
-   "path": "plank-on-hands/c457f526c41b.glb",
-   "bytes": 1353972,
-   "sha256": "c457f526c41b15b07f1607d7eb09ed7e7951efdbe6bac9397e465082fb7402f0"
+   "path": "plank-on-hands/f937a0810714.glb",
+   "bytes": 52488,
+   "sha256": "f937a081071432a602d80dc0e5c413bdd338476fe45882754d988dfcd6fc3439"
   },
   {
    "slug": "leg-raise-dragon-flag",
-   "path": "leg-raise-dragon-flag/8f168c1fba4b.glb",
-   "bytes": 1411448,
-   "sha256": "8f168c1fba4b2b76a4a88cb329743e6ae75bd11b9a3f75dfa3d39440729b72d5"
+   "path": "leg-raise-dragon-flag/9655e65036e1.glb",
+   "bytes": 91784,
+   "sha256": "9655e65036e1c55bf6cc85626f6c6bda3b945413241a17dbb2581c12b48d6486"
   },
   {
    "slug": "l-sit",
-   "path": "l-sit/51faba84085b.glb",
-   "bytes": 1455944,
-   "sha256": "51faba84085b416e94b472d4429c680abdb7f227ea33647a7cc07c012247ad54"
+   "path": "l-sit/7a740e7dd201.glb",
+   "bytes": 55376,
+   "sha256": "7a740e7dd20161ce8d8a839735ee788939495409f4b048170207f4513bddfe41"
   },
   {
    "slug": "twisting-crunch",
-   "path": "twisting-crunch/67ab305a0863.glb",
-   "bytes": 1430328,
-   "sha256": "67ab305a0863083cc000ce60e0a9dae050cc8e10387e7ab0bbb761c5b0e57b92"
+   "path": "twisting-crunch/2b23880dab77.glb",
+   "bytes": 78468,
+   "sha256": "2b23880dab770fe8ade34c292f20861f6d5c0464f641d772ff5b7a93435d16f0"
   },
   {
    "slug": "dumbbell-windmill",
-   "path": "dumbbell-windmill/989f116abe08.glb",
-   "bytes": 1714640,
-   "sha256": "989f116abe0897736eaa6c566afbd7a3ce37681f4b6a66bbe193bd0042e38280"
+   "path": "dumbbell-windmill/93666ff1f1e9.glb",
+   "bytes": 163204,
+   "sha256": "93666ff1f1e9e2c94b5e981aa96c6df22e040c3da375d20f29e386fb0d7344e9"
   },
   {
    "slug": "weighted-crunch-bent-knee",
-   "path": "weighted-crunch-bent-knee/42d1d8e986d3.glb",
-   "bytes": 1377608,
-   "sha256": "42d1d8e986d360bdf26552f4e5773269677505cd6e31c34d8ff5da954779e078"
+   "path": "weighted-crunch-bent-knee/34c3fb96a537.glb",
+   "bytes": 77696,
+   "sha256": "34c3fb96a537d2d197e855997c153674735545a1898c0611d7f2009bd6001f68"
   },
   {
    "slug": "squat-thrust",
-   "path": "squat-thrust/40a44ce44eb7.glb",
-   "bytes": 1284944,
-   "sha256": "40a44ce44eb7ff7feadeb3facab2a79b4cd688844545d130111bf01ee42d5318"
+   "path": "squat-thrust/877952a99552.glb",
+   "bytes": 66492,
+   "sha256": "877952a995526615853fda061a87524cbd2a79086c3c1d8d1edd1536e0f5afc6"
   },
   {
    "slug": "kettlebell-swing",
-   "path": "kettlebell-swing/4a576f3d9ec0.glb",
-   "bytes": 1424348,
-   "sha256": "4a576f3d9ec0e7534cc0abd89412d8fd8ced59980253aa9d0ba44713807c9028"
+   "path": "kettlebell-swing/e9c4a6dfbd58.glb",
+   "bytes": 117804,
+   "sha256": "e9c4a6dfbd58651e4399d48e5eb3349552009966902585e7d2a1fc069e81d620"
   },
   {
    "slug": "jack-step",
-   "path": "jack-step/55d8d25d1dcf.glb",
-   "bytes": 1306092,
-   "sha256": "55d8d25d1dcfaccf20d6e96d92089165a767ba2bd57a01c5ffcf71e00a563806"
+   "path": "jack-step/073f5ae77317.glb",
+   "bytes": 66044,
+   "sha256": "073f5ae77317cf6b9a0a4ebe1548bd732701d6843f7fe5de6a2890078ed0db9d"
   },
   {
    "slug": "plank-jack",
-   "path": "plank-jack/110db3a7928d.glb",
-   "bytes": 1345600,
-   "sha256": "110db3a7928d0416624477ae5dfa5bba959daaf8189e6f689acc606dee35aec3"
+   "path": "plank-jack/5d527f79c19f.glb",
+   "bytes": 55656,
+   "sha256": "5d527f79c19f70fe240ffdfa967d0c77cefaa9be26c0f37102899181a6bb9e5d"
   },
   {
    "slug": "power-sled-push",
-   "path": "power-sled-push/87ef7a44bb40.glb",
-   "bytes": 1412944,
-   "sha256": "87ef7a44bb40634f0bfa145830247c96823852e3fe625e00847063cc3d73fc33"
+   "path": "power-sled-push/cb4c8e2cebff.glb",
+   "bytes": 93408,
+   "sha256": "cb4c8e2cebfff23ef0baf2579c331ed5cc5cacb00260a66051f093c33ec40dae"
   },
   {
    "slug": "dumbbell-thruster",
-   "path": "dumbbell-thruster/aae0fbde64fe.glb",
-   "bytes": 1407180,
-   "sha256": "aae0fbde64feca7be9e4727d41a40601f91eb674a6e6f5b1794e6be917725c29"
+   "path": "dumbbell-thruster/619add30cabb.glb",
+   "bytes": 77112,
+   "sha256": "619add30cabbb92f32d4e9dc09c606b7a686da07fa482f35b82e8410b91982ed"
   },
   {
    "slug": "dumbbell-farmers-carry",
-   "path": "dumbbell-farmers-carry/046981341887.glb",
-   "bytes": 1379420,
-   "sha256": "046981341887b0d99868b1fa5c960f21769c3fd4333328318a27fb6ed56f1447"
+   "path": "dumbbell-farmers-carry/41ff7d0cc1d7.glb",
+   "bytes": 58512,
+   "sha256": "41ff7d0cc1d7e7ebb933bff3e063777df795c3da352c1a8db82c69ffe9ffba62"
   },
   {
    "slug": "burpee-jump-box",
-   "path": "burpee-jump-box/89b5110efa85.glb",
-   "bytes": 1465708,
-   "sha256": "89b5110efa855d0f4329fee459dc8604944126a35de589a978b04a743aecb3e6"
+   "path": "burpee-jump-box/5da6b831e2f7.glb",
+   "bytes": 116212,
+   "sha256": "5da6b831e2f7916a74c514aedee0e47022090a8cd5c4f89ee67dd89d9374c0d1"
   },
   {
    "slug": "one-to-two-jump-box",
-   "path": "one-to-two-jump-box/df77fb299e5e.glb",
-   "bytes": 1829896,
-   "sha256": "df77fb299e5e820c620dda4a1a6ad9e235bd4b027072cc8be56e4c8f5d455e4f"
+   "path": "one-to-two-jump-box/0f6542b752d1.glb",
+   "bytes": 144280,
+   "sha256": "0f6542b752d14e942d8650c8ae881b8021069ea1936afe4aa6a6cc9c2ef94e20"
   },
   {
    "slug": "jab-crosses",
-   "path": "jab-crosses/0fb9335a5868.glb",
-   "bytes": 1313696,
-   "sha256": "0fb9335a5868be673775e8058058bb4c372a0bac7fdedca852fae90d97c81b35"
+   "path": "jab-crosses/429a65ee9d2b.glb",
+   "bytes": 61776,
+   "sha256": "429a65ee9d2bcf9854077a32d0dd19e4bb744b01e5c1861efae67c03b36a82aa"
   },
   {
    "slug": "forward-hops",
-   "path": "forward-hops/6216af512f27.glb",
-   "bytes": 1494824,
-   "sha256": "6216af512f2757f22f208e516b63bb4e06587d9c68e0564eacdabf3cc267d9cd"
+   "path": "forward-hops/54f7d6a52d60.glb",
+   "bytes": 65956,
+   "sha256": "54f7d6a52d60ac63b21fde5de02b292f8ed961fdb0b6d7647184a83439348e92"
   },
   {
    "slug": "shuffle-hops",
-   "path": "shuffle-hops/1a3069988c8d.glb",
-   "bytes": 1296728,
-   "sha256": "1a3069988c8d04965e162ba70eae376a56027c24b521f7febf68e74c352b51d3"
+   "path": "shuffle-hops/89523c2479ee.glb",
+   "bytes": 51356,
+   "sha256": "89523c2479eef8f9b3cdd272d60024553aa4243033643b0020f4f5ce62b1a49d"
   },
   {
    "slug": "kneeling-back-rotation-stretch",
-   "path": "kneeling-back-rotation-stretch/ab2572a399d2.glb",
-   "bytes": 1760144,
-   "sha256": "ab2572a399d2d915d4f34497432f084d40ddaba9223fc9f579537f5a18d972cc"
+   "path": "kneeling-back-rotation-stretch/1e38e24df1d4.glb",
+   "bytes": 150480,
+   "sha256": "1e38e24df1d4519f6acd6a37ceb62f9993ad14938e39e535416efa6af31d8351"
   },
   {
    "slug": "lying-arms-slide",
-   "path": "lying-arms-slide/a9326671f5f5.glb",
-   "bytes": 1429872,
-   "sha256": "a9326671f5f51b7c0e7026db378a655cdcacd67a3a9f61c55bc81f44e752651e"
+   "path": "lying-arms-slide/5cac2cef6bd7.glb",
+   "bytes": 65600,
+   "sha256": "5cac2cef6bd705619cf2e077e310dc4932c3f45da600bb158f0e1d20e85737e9"
   },
   {
    "slug": "three-leg-dog-pose",
-   "path": "three-leg-dog-pose/e3551e9a19c3.glb",
-   "bytes": 2032472,
-   "sha256": "e3551e9a19c3380d881c5610a61375046237b86a7f14d1a46dc02d1c77b927aa"
+   "path": "three-leg-dog-pose/ffc437d96469.glb",
+   "bytes": 148312,
+   "sha256": "ffc437d964693ef5c24b9d5f2948094d7dae157727e9d17d96de18c549279917"
   },
   {
    "slug": "back-forward-leg-swings",
-   "path": "back-forward-leg-swings/9135dcb0b90c.glb",
-   "bytes": 1706524,
-   "sha256": "9135dcb0b90c9e953271339745868c998555ae5b7dc0647918901b4bb6ac0f7f"
+   "path": "back-forward-leg-swings/defe118c90d6.glb",
+   "bytes": 106000,
+   "sha256": "defe118c90d60c4b5b4d87645de46820fa004953b11626d84795380e5aaaa552"
   },
   {
    "slug": "side-to-side-leg-swings",
-   "path": "side-to-side-leg-swings/7c5aafeb44bf.glb",
-   "bytes": 1679292,
-   "sha256": "7c5aafeb44bf97a7c43d7b45e0f777216499364cf4e4b4cb70748d14b7dea259"
+   "path": "side-to-side-leg-swings/f16c144b4990.glb",
+   "bytes": 120744,
+   "sha256": "f16c144b4990f6051cccea3cdd270571704a60194640aaaca295bfcdac19bbbd"
   },
   {
    "slug": "inchworm",
-   "path": "inchworm/81fa140b33fd.glb",
-   "bytes": 1497400,
-   "sha256": "81fa140b33fdde97e6113feedf7cc6f8c62ce7cab6f103ef44786d3a6a26fcbc"
+   "path": "inchworm/f38df3af9029.glb",
+   "bytes": 164592,
+   "sha256": "f38df3af90299f6c79daf3c5b1cf71e92031aceecf8c4a4d96e6d359254fb8c4"
   },
   {
    "slug": "circles-arm",
-   "path": "circles-arm/8ff4f4396b73.glb",
-   "bytes": 1455012,
-   "sha256": "8ff4f4396b73c187da4bd09b92fb24c143d984170bd923613186ff951300bf9d"
+   "path": "circles-arm/770e54bf4137.glb",
+   "bytes": 44788,
+   "sha256": "770e54bf4137c6b5915162814b451dfa89c50a940d389505e3ce03377eb773f6"
   },
   {
    "slug": "cossack-squat",
-   "path": "cossack-squat/9e49b5c64f3e.glb",
-   "bytes": 1457052,
-   "sha256": "9e49b5c64f3ebc3f6f961ceee77fc3f819d396c104b9d2be19d45c9304dbaa8a"
+   "path": "cossack-squat/1aef27ecf51d.glb",
+   "bytes": 93908,
+   "sha256": "1aef27ecf51d5f7ad7078c10062b68d509c105a73150961321940b190c522cef"
   },
   {
    "slug": "lying-crossed-legs-twist",
-   "path": "lying-crossed-legs-twist/4756650c0497.glb",
-   "bytes": 1464520,
-   "sha256": "4756650c049785e54c626d750331828952bfbb5962f455b3d8c175590982b049"
+   "path": "lying-crossed-legs-twist/1fda3bea101b.glb",
+   "bytes": 107652,
+   "sha256": "1fda3bea101b728f29036f84c4db5149b302dea884cb0491a7a87d9918445a88"
   },
   {
    "slug": "wide-stance-thoracic-rotation",
-   "path": "wide-stance-thoracic-rotation/3fc8a5e5fd24.glb",
-   "bytes": 1371616,
-   "sha256": "3fc8a5e5fd2406b0264062366dd77b0c538fa95faddde6079dc6f5734eeee697"
+   "path": "wide-stance-thoracic-rotation/9e2e8bd8557b.glb",
+   "bytes": 65888,
+   "sha256": "9e2e8bd8557b164014bb403b68ff1f1fcbd2bea54bd7584fe9b5799903f5bfed"
   },
   {
    "slug": "dumbbell-halo",
-   "path": "dumbbell-halo/0da617f44072.glb",
-   "bytes": 1479728,
-   "sha256": "0da617f440726e2cce8d9d79881e1e20b67935d0aed2cce682bd30994cfca380"
+   "path": "dumbbell-halo/aa185a74444b.glb",
+   "bytes": 71428,
+   "sha256": "aa185a74444b129cf294933cd057d90239ce8d5aa426d59a52e5180815352582"
   },
   {
    "slug": "standing-shoulders-full-flexion",
-   "path": "standing-shoulders-full-flexion/f7ae42382a84.glb",
-   "bytes": 1370128,
-   "sha256": "f7ae42382a84da8427cbec5c23bfd53fd4ee0a3d03571d808cf490094a429383"
+   "path": "standing-shoulders-full-flexion/190f0a318c60.glb",
+   "bytes": 53012,
+   "sha256": "190f0a318c60cea1682cae42ecacefe871f4312961cb1bfe30a8e5f8032b85ff"
   }
  ]
 }

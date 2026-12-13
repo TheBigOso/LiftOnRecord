@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextPictureFor, nextRank } from '@/exercises/top250';
@@ -148,7 +149,12 @@ export function GiveMeWorkoutCard() {
                     <View aria-hidden style={styles.picture}>
                       <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
                     </View>
-                  ) : null}
+                  ) : (
+                    // No still picture yet: a plain box of the same size keeps the names lined up.
+                    <View aria-hidden style={[styles.picture, styles.noPicture]} testID={`gmw-no-picture-${index}`}>
+                      <Icon name="workout" size={22} color={colors.textMuted} />
+                    </View>
+                  )}
                   <View style={styles.words}>
                     <Text numberOfLines={2} style={styles.name} testID={`gmw-name-${index}`}>
                       {item.name}
@@ -184,6 +190,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surfaceRaised, borderRadius: radius.md, padding: spacing.sm },
   picture: { width: 52, height: 52, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.surface },
   pictureImage: { width: '100%', height: '100%' },
+  noPicture: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line },
   words: { flex: 1, minWidth: 0, gap: 2 },
   name: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.text },
   swap: { flexShrink: 0 },

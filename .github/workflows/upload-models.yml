@@ -1,0 +1,45 @@
+# GYM-266 (issue 928 part A): puts every exercise's 3D model file in the exercise-models bucket in Supabase Storage.
+# Runs only when someone presses Run workflow. The real upload needs two repository secrets (Settings, Secrets and
+# variables, Actions):
+#   SUPABASE_URL         the project address, for example https://abcd.supabase.co
+#   SUPABASE_SECRET_KEY  the project's secret key (Supabase dashboard, Project Settings, API keys)
+# "Only check" (dry_run) needs neither secret: with no SUPABASE_URL it makes and checks every file and asks the bucket
+# nothing; with SUPABASE_URL set it also lists which files the bucket already has (read only). It never sends a file.
+# It makes each small file from the whole model in exports/, checks it against the size and sha256 the app expects,
+# and sends only the files the bucket does not have yet, so it is safe to run again. About 0.3 GB in all.
+name: Upload exercise models
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only check: make and check every file, send nothing (needs no secrets; lists what the bucket has if SUPABASE_URL is set)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: upload-models
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            exports
+            scripts/storage
+            gymbro/scripts/models
+            gymbro/src/data
+            gymbro/src/exercises
+            gymbro/assets/models/body
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Make, check and upload the model files
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node --experimental-strip-types --no-warnings scripts/storage/upload-models.mjs --exports exports ${{ inputs.dry_run && '--dry-run' || '' }}
