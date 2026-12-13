@@ -7412,6 +7412,9 @@ Ideas for later; explore before committing.
 - [x] GYM-249.2 skill:qa: scripts/check-saved-detail.py at phone, tablet and desktop; check-saved-search.py updated.
 - [ ] GYM-249.3 skill:postgres: a last done column on saved_workouts (waits on Ryan).
 
+GYM-285 to GYM-300 (tickets for the New items on the wire diagram, written 2026-12-12) are in docs/tickets/GYM-285-to-300-wire-diagram-new-items.md.
+
+GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-12-12) is in docs/tickets/GYM-301-model-hosting.md.
 ---
 
 ## GYM-280 Home: plan workouts on coming days in the week calendar, show the last two days, and put Home in a new order

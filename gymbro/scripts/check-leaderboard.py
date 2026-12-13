@@ -89,18 +89,22 @@ async def run(size, reps):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         for rep in range(reps):
-            # 1 Free: the locked card only, no numbers, Go Pro opens 2a
+            # 0 The default is everyone Pro (GYM-289): no locked card, the board opens
             await go(pg, '/leaderboard')
+            ok(not await has(pg, 'locked-card', wait=0), f'{size} default (everyone Pro): locked card shows')
+            ok(await has(pg, 'ranked-list'), f'{size} default (everyone Pro): no ranked list')
+            # 1 Free: the locked card only, no numbers, Go Pro opens 2a. Free is hidden for now, so the address says ?plan=free (#936).
+            await go(pg, '/leaderboard', '?plan=free')
             ok(await has(pg, 'locked-card'), f'{size} Free: no locked card')
             ok('Unlock with Pro to see the Leaderboard' in (await text(pg, 'locked-card') or ''), f'{size} Free: locked card heading')
             for tid in ('ranked-list', 'compare-section', 'time-section', 'class-section', 'privacy-section', 'summary', 'locked-done'):
                 ok(not await has(pg, tid, wait=0), f'{size} Free: {tid} shows on the locked page')
             ok(await tap(pg, 'locked-go-pro'), f'{size} Free: no Go Pro'); ok(await on(pg, '/go-pro'), f'{size} Free: Go Pro went to {await path(pg)}')
             # Free after a workout: Done goes Home
-            await go(pg, '/leaderboard', '?after=workout')
+            await go(pg, '/leaderboard', '?plan=free&after=workout')
             ok(await tap(pg, 'locked-done'), f'{size} Free after workout: no Done'); ok(await on(pg, '/'), f'{size} Free Done went to {await path(pg)}')
             # 7a on Free is locked too
-            await go(pg, '/weight-class')
+            await go(pg, '/weight-class', '?plan=free')
             ok(await has(pg, 'weight-class-locked', ROOT7A), f'{size} Free 7a not locked')
             ok(not await has(pg, 'wc-list', ROOT7A, wait=0), f'{size} Free 7a shows the class list')
 
@@ -341,7 +345,7 @@ async def run(size, reps):
                 ok(not await has(pg, 'bottom-bar', None, wait=0), 'phone 7a shows the bottom bar')
         for rw in (320, 360, 480, 600, 768, 1024, 1280, 1440):
             await pg.set_viewport_size({'width': rw, 'height': 800})
-            for q, extra in (('?plan=pro', None), ('?plan=pro', 'pick'), ('', None)):
+            for q, extra in (('?plan=pro', None), ('?plan=pro', 'pick'), ('?plan=free', None)):
                 await go(pg, '/leaderboard', q)
                 if extra:
                     await tap(pg, 'compare-barbell-bench-press'); await tap(pg, 'class-box')

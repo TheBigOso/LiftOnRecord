@@ -195,7 +195,8 @@ async def run(size, reps):
             ok(await attr(pg, S('world-ratio', 'screen-9'), 'aria-checked') == 'true', f'{size} Leaderboard ratio switch did not reach Profile')
 
             # 5 Locked card -> Go Pro?from= -> buy lands back; plan line
-            await go(pg, '/leaderboard')
+            # Everyone is Pro for now (GYM-289), so the locked card is the hidden Free plan: ?plan=free (#936).
+            await go(pg, '/leaderboard', '?plan=free')
             ok(await tap(pg, S('locked-go-pro', 'screen-7')), f'{size} no Go Pro on the locked Leaderboard')
             ok(await on(pg, '/go-pro') and 'from=%2Fleaderboard' in await search(pg) or 'from=/leaderboard' in await search(pg), f'{size} Go Pro not opened with from: {await search(pg)}')
             await tap(pg, S('plan-yearly', 'screen-2a'), 800)
@@ -258,7 +259,7 @@ async def run(size, reps):
             ok(await on(pg, '/profile') and 'part=privacy' in await search(pg), f'{size} Privacy line went to {await path(pg)}{await search(pg)}')
 
             # 9 Ryan 2026-12-08: Free gets the Undo too, from the strip Finish, and it goes away after about 8 seconds
-            await go(pg, '/', '?noAds=1')
+            await go(pg, '/', '?noAds=1&plan=free')
             await tap(pg, S('group-Chest', 'screen-3')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
