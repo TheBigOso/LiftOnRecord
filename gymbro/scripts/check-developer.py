@@ -244,11 +244,19 @@ async def run(size, reps):
             ok(await gone(pg, 'dev-give'), f'{size} owner switch off still shows Give')
 
             # 10 stand-in switches change the session the frame reads
+            # Everyone is Pro for now (GYM-289): the Pro switch became "Test: show the Free plan", off by default.
             await go(pg, '/developer')
-            await tap(pg, 'dev-switch-pro')
-            ok(await attr(pg, 'dev-switch-pro', 'aria-checked') == 'true', f'{size} pro switch')
+            ok('Test: show the Free plan' in (await text(pg, 'dev-switch-free-plan') or ''), f'{size} test switch label {await text(pg, "dev-switch-free-plan")!r}')
+            ok(await attr(pg, 'dev-switch-free-plan', 'aria-checked') == 'false', f'{size} test switch starts on (everyone should be Pro)')
             await pg.click('[data-testid="main-home"] >> visible=true'); await pg.wait_for_timeout(500)
-            ok(not await pg.is_visible('[data-testid="banner-ad"]'), f'{size} Pro still shows the banner ad')
+            ok(not await pg.is_visible('[data-testid="banner-ad"]'), f'{size} everyone-Pro default still shows the banner ad')
+            await go(pg, '/developer')
+            await tap(pg, 'dev-switch-free-plan')
+            ok(await attr(pg, 'dev-switch-free-plan', 'aria-checked') == 'true', f'{size} test Free switch')
+            await pg.click('[data-testid="main-home"] >> visible=true'); await pg.wait_for_timeout(500)
+            ok(await pg.is_visible('[data-testid="banner-ad"]'), f'{size} test Free switch on does not show the banner ad')
+            await go(pg, '/developer')
+            ok(await attr(pg, 'dev-switch-free-plan', 'aria-checked') == 'false', f'{size} test Free switch did not reset on reload')
             await go(pg, '/developer')
             await tap(pg, 'dev-switch-workout')
             ok(await attr(pg, 'dev-switch-workout', 'aria-checked') == 'true', f'{size} workout switch')

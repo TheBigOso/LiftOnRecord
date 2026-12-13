@@ -1,5 +1,7 @@
 -- Activity posts, kudos, progress photos and posted comparisons (GYM-20.1, GYM-171, GYM-175, GYM-205, GYM-207).
 -- People: A ...4301 (poster), B ...4302 (A's friend), C ...4303 (stranger), D ...4304 (A's friend, later blocked).
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-000000004301', 'a4300@example.com'),
   ('00000000-0000-0000-0000-000000004302', 'b4300@example.com'),
@@ -231,3 +233,7 @@ do $$ begin
   assert (select count(*) from public.kudos) = 0, 'and their kudos';
 end $$;
 reset role;
+
+-- GYM-289.1: this test does not roll back, so put the Pro-for-everyone switch back on for the tests after it.
+reset role;
+select public.service_set_pro_for_everyone(true);

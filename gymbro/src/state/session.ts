@@ -26,6 +26,8 @@ import { standInFavorites, standInHistory, type HistoryEntry } from '@/home/hist
 export type Session = {
   signedIn: boolean;
   plan: 'free' | 'pro';
+  /** True when a test address (?plan=free, ?plan=pro, ?proEnds=) chose the plan, so the Go Pro and ad screens open for that test (GYM-289). */
+  planPickedInTest: boolean;
   /** Which Pro plan: the Menu's plan line names it. Go Pro (GYM-75) sets it when buying. A test sets ?proPlan=yearly. */
   proPeriod: 'monthly' | 'yearly';
   isDeveloper: boolean;
@@ -113,6 +115,7 @@ function startingSession(): Session {
     signedIn: true,
     // Everyone gets Pro for now (GYM-94, GYM-278); the Free plan stays in the code for #936.
     plan: planFor('free'),
+    planPickedInTest: false,
     proPeriod: 'monthly',
     // Developer status comes from the server (GYM-77.1). Until then only test builds have it.
     isDeveloper: testBuild,
@@ -150,9 +153,15 @@ function startingSession(): Session {
     const query = new URLSearchParams(window.location.search);
     // With the server on, these facts belong to the server and the address cannot change them.
     if (!fromServer) {
-      if (query.get('plan') === 'pro') session.plan = 'pro';
+      if (query.get('plan') === 'pro') {
+        session.plan = 'pro';
+        session.planPickedInTest = true;
+      }
       // Free stays testable while everyone is Pro (#936).
-      if (query.get('plan') === 'free') session.plan = 'free';
+      if (query.get('plan') === 'free') {
+        session.plan = 'free';
+        session.planPickedInTest = true;
+      }
       if (query.get('proPlan') === 'yearly') session.proPeriod = 'yearly';
       if (query.get('developer') === '0') session.isDeveloper = false;
       if (query.get('signedOut') === '1') session.signedIn = false;
@@ -184,6 +193,7 @@ function startingSession(): Session {
     const lowest = process.env.EXPO_PUBLIC_TEST_BUILD === '1' || __DEV__ ? 0 : 1;
     if (!fromServer && proEndsText !== null && proEndsText !== '' && Number.isInteger(proEnds) && proEnds >= lowest && proEnds <= 14) {
       session.plan = 'pro';
+      session.planPickedInTest = true;
       session.proEndsInDays = proEnds;
     }
     const step = query.get('step');

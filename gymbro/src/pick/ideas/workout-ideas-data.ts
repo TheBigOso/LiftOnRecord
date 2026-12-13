@@ -4,7 +4,10 @@
  * the muscles, not weekdays (GYM-118); Push, Pull, Legs tags are a separate setting (#933).
  * Generated from the list in #909 by the GYM-909 build; edit here. A later change can serve this file from the CDN.
  * Relative imports only: unit tests compile this file.
+ * GYM-293.1 (#931): batches of more workouts live in their own files (workout-ideas-batch-1.ts) and are joined at the end.
  */
+
+import { batch1WorkoutIdeas } from './workout-ideas-batch-1';
 
 export type IdeaExercise = {
   id: string;
@@ -30,7 +33,8 @@ export type WorkoutIdea = {
   exercises: IdeaExercise[];
 };
 
-export const workoutIdeas: WorkoutIdea[] = [
+/** The first 36 (GYM-909). Kept as they were. */
+export const firstWorkoutIdeas: WorkoutIdea[] = [
   {
     id: "dumbbell-full-body-basics",
     name: "Dumbbell full body basics",
@@ -555,3 +559,6 @@ export const workoutIdeas: WorkoutIdea[] = [
     ],
   },
 ];
+
+/** All ready-made workouts: the first 36, then each later batch (GYM-293.1 added 40; more batches are not decided). */
+export const workoutIdeas: WorkoutIdea[] = [...firstWorkoutIdeas, ...batch1WorkoutIdeas];

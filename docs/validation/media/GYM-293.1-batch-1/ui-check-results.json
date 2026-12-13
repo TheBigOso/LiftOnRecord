@@ -1,0 +1,727 @@
+[
+ {
+  "check": "phone Show all expands to 76 rows",
+  "ok": true,
+  "detail": "76"
+ },
+ {
+  "check": "phone group Chest count",
+  "ok": true,
+  "detail": "got 32 want 32"
+ },
+ {
+  "check": "phone group Back count",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "phone group Shoulders count",
+  "ok": true,
+  "detail": "got 37 want 37"
+ },
+ {
+  "check": "phone group Arms count",
+  "ok": true,
+  "detail": "got 33 want 33"
+ },
+ {
+  "check": "phone group Legs count",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "phone group Glutes count",
+  "ok": true,
+  "detail": "got 29 want 29"
+ },
+ {
+  "check": "phone group Core count",
+  "ok": true,
+  "detail": "got 27 want 27"
+ },
+ {
+  "check": "phone minutes <= 20",
+  "ok": true,
+  "detail": "got 6 want 6"
+ },
+ {
+  "check": "phone minutes <= 30",
+  "ok": true,
+  "detail": "got 10 want 10"
+ },
+ {
+  "check": "phone minutes <= 45",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "phone equipment filters each return some, batch counted",
+  "ok": true,
+  "detail": "{1: 28, 2: 17, 3: 19, 4: 21}"
+ },
+ {
+  "check": "phone Core+Barbell+20min shows a no-match state or the right count",
+  "ok": true,
+  "detail": "none=True n=None"
+ },
+ {
+  "check": "phone Clear filters restores list",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "phone barbell-chest-and-triceps: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "phone barbell-chest-and-triceps: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "phone barbell-back-and-biceps: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone barbell-back-and-biceps: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone barbell-shoulders: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone barbell-shoulders: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone barbell-squats-and-lunges: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone barbell-squats-and-lunges: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone barbell-hinge-and-glutes: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone barbell-hinge-and-glutes: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone barbell-explosive-lifts: See exercises lists 6 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=6 want 6 raw=[]"
+ },
+ {
+  "check": "phone barbell-explosive-lifts: loads into a workout (6 exercises)",
+  "ok": true,
+  "detail": "bar=6 exercises in today namesfound=6/6"
+ },
+ {
+  "check": "phone ez-bar-arms-and-shoulders: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone ez-bar-arms-and-shoulders: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone landmine-strength-mix: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "phone landmine-strength-mix: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "phone dumbbell-chest-and-triceps: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone dumbbell-chest-and-triceps: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone dumbbell-back-and-rear-shoulders: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone dumbbell-back-and-rear-shoulders: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone dumbbell-shoulder-builder: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone dumbbell-shoulder-builder: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone dumbbell-arm-builder: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone dumbbell-arm-builder: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone dumbbell-thighs-and-calves: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone dumbbell-thighs-and-calves: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone dumbbell-hamstrings-and-glutes: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone dumbbell-hamstrings-and-glutes: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone cable-chest-and-triceps: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone cable-chest-and-triceps: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone cable-back-and-lats: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone cable-back-and-lats: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone cable-shoulders-and-rear-delts: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone cable-shoulders-and-rear-delts: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone cable-biceps-and-triceps: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone cable-biceps-and-triceps: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone cable-glutes-and-hips: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone cable-glutes-and-hips: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone cable-core-and-rotation: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone cable-core-and-rotation: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone machine-chest-and-shoulders: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "phone machine-chest-and-shoulders: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "phone machine-back-and-arms: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone machine-back-and-arms: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone machine-thighs-and-calves: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone machine-thighs-and-calves: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone machine-glutes-and-hips: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone machine-glutes-and-hips: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone smith-machine-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone smith-machine-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone floor-chest-and-triceps: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone floor-chest-and-triceps: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone bar-back-and-biceps: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "phone bar-back-and-biceps: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "phone hanging-core: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "phone hanging-core: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "phone floor-core: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone floor-core: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone bodyweight-thighs-and-calves: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone bodyweight-thighs-and-calves: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone bodyweight-glutes: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "phone bodyweight-glutes: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "phone chair-workout-low-impact: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone chair-workout-low-impact: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone suspension-trainer-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone suspension-trainer-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone resistance-band-full-body: See exercises lists 10 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=10 want 10 raw=[]"
+ },
+ {
+  "check": "phone resistance-band-full-body: loads into a workout (10 exercises)",
+  "ok": true,
+  "detail": "bar=10 exercises in today namesfound=10/10"
+ },
+ {
+  "check": "phone band-back-and-posture: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone band-back-and-posture: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone band-glutes-and-hips: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone band-glutes-and-hips: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone kettlebell-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone kettlebell-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone kettlebell-power: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "phone kettlebell-power: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "phone stability-ball-core-and-back: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "phone stability-ball-core-and-back: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "phone medicine-ball-power-and-core: See exercises lists 6 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=6 want 6 raw=[]"
+ },
+ {
+  "check": "phone medicine-ball-power-and-core: loads into a workout (6 exercises)",
+  "ok": true,
+  "detail": "bar=6 exercises in today namesfound=6/6"
+ },
+ {
+  "check": "phone errors none",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "tablet Show all expands to 76 rows",
+  "ok": true,
+  "detail": "76"
+ },
+ {
+  "check": "tablet group Chest count",
+  "ok": true,
+  "detail": "got 32 want 32"
+ },
+ {
+  "check": "tablet group Back count",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "tablet group Shoulders count",
+  "ok": true,
+  "detail": "got 37 want 37"
+ },
+ {
+  "check": "tablet group Arms count",
+  "ok": true,
+  "detail": "got 33 want 33"
+ },
+ {
+  "check": "tablet group Legs count",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "tablet group Glutes count",
+  "ok": true,
+  "detail": "got 29 want 29"
+ },
+ {
+  "check": "tablet group Core count",
+  "ok": true,
+  "detail": "got 27 want 27"
+ },
+ {
+  "check": "tablet minutes <= 20",
+  "ok": true,
+  "detail": "got 6 want 6"
+ },
+ {
+  "check": "tablet minutes <= 30",
+  "ok": true,
+  "detail": "got 10 want 10"
+ },
+ {
+  "check": "tablet minutes <= 45",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "tablet equipment filters each return some, batch counted",
+  "ok": true,
+  "detail": "{1: 28, 2: 17, 3: 19, 4: 21}"
+ },
+ {
+  "check": "tablet Core+Barbell+20min shows a no-match state or the right count",
+  "ok": true,
+  "detail": "none=True n=None"
+ },
+ {
+  "check": "tablet Clear filters restores list",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "tablet barbell-chest-and-triceps: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "tablet barbell-chest-and-triceps: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "tablet dumbbell-chest-and-triceps: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "tablet dumbbell-chest-and-triceps: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "tablet cable-shoulders-and-rear-delts: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "tablet cable-shoulders-and-rear-delts: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "tablet smith-machine-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "tablet smith-machine-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "tablet suspension-trainer-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "tablet suspension-trainer-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "tablet errors none",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "desktop Show all expands to 76 rows",
+  "ok": true,
+  "detail": "76"
+ },
+ {
+  "check": "desktop group Chest count",
+  "ok": true,
+  "detail": "got 32 want 32"
+ },
+ {
+  "check": "desktop group Back count",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "desktop group Shoulders count",
+  "ok": true,
+  "detail": "got 37 want 37"
+ },
+ {
+  "check": "desktop group Arms count",
+  "ok": true,
+  "detail": "got 33 want 33"
+ },
+ {
+  "check": "desktop group Legs count",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "desktop group Glutes count",
+  "ok": true,
+  "detail": "got 29 want 29"
+ },
+ {
+  "check": "desktop group Core count",
+  "ok": true,
+  "detail": "got 27 want 27"
+ },
+ {
+  "check": "desktop minutes <= 20",
+  "ok": true,
+  "detail": "got 6 want 6"
+ },
+ {
+  "check": "desktop minutes <= 30",
+  "ok": true,
+  "detail": "got 10 want 10"
+ },
+ {
+  "check": "desktop minutes <= 45",
+  "ok": true,
+  "detail": "got 39 want 39"
+ },
+ {
+  "check": "desktop equipment filters each return some, batch counted",
+  "ok": true,
+  "detail": "{1: 28, 2: 17, 3: 19, 4: 21}"
+ },
+ {
+  "check": "desktop Core+Barbell+20min shows a no-match state or the right count",
+  "ok": true,
+  "detail": "none=True n=None"
+ },
+ {
+  "check": "desktop Clear filters restores list",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "desktop barbell-chest-and-triceps: See exercises lists 7 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=7 want 7 raw=[]"
+ },
+ {
+  "check": "desktop barbell-chest-and-triceps: loads into a workout (7 exercises)",
+  "ok": true,
+  "detail": "bar=7 exercises in today namesfound=7/7"
+ },
+ {
+  "check": "desktop dumbbell-chest-and-triceps: See exercises lists 8 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=8 want 8 raw=[]"
+ },
+ {
+  "check": "desktop dumbbell-chest-and-triceps: loads into a workout (8 exercises)",
+  "ok": true,
+  "detail": "bar=8 exercises in today namesfound=8/8"
+ },
+ {
+  "check": "desktop cable-shoulders-and-rear-delts: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "desktop cable-shoulders-and-rear-delts: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "desktop smith-machine-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "desktop smith-machine-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "desktop suspension-trainer-full-body: See exercises lists 9 numbered, no raw ids, schemes shown",
+  "ok": true,
+  "detail": "rows=9 want 9 raw=[]"
+ },
+ {
+  "check": "desktop suspension-trainer-full-body: loads into a workout (9 exercises)",
+  "ok": true,
+  "detail": "bar=9 exercises in today namesfound=9/9"
+ },
+ {
+  "check": "desktop errors none",
+  "ok": true,
+  "detail": ""
+ }
+]

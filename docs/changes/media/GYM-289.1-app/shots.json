@@ -1,0 +1,97 @@
+{
+  "shots": [
+    {
+      "name": "go-pro-address",
+      "path": "/go-pro",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "name": "ad-address",
+      "path": "/ad",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "name": "go-pro-free-kept",
+      "path": "/go-pro?plan=free",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "name": "ad-free-kept",
+      "path": "/ad?plan=free",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "name": "menu-plan-line",
+      "path": "/menu",
+      "steps": [
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "name": "menu-free-kept",
+      "path": "/menu?plan=free",
+      "steps": [
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "name": "developer-switch-off",
+      "path": "/developer",
+      "steps": [
+        {
+          "waitFor": "dev-switch-free-plan"
+        },
+        {
+          "scroll": "dev-switches"
+        }
+      ]
+    },
+    {
+      "name": "developer-switch-flow",
+      "path": "/developer",
+      "record": true,
+      "steps": [
+        {
+          "waitFor": "dev-switch-free-plan"
+        },
+        {
+          "scroll": "dev-switches"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "dev-switch-free-plan"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-plan.py phone 1",
+    "python3 scripts/check-developer.py phone 1",
+    "python3 scripts/check-shell.py phone 1"
+  ]
+}
