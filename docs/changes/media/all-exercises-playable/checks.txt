@@ -1,2 +1,2 @@
 $ python3 scripts/check-model-source.py 3
-{"checks": 4, "runs": 3, "unit_tests_passed": 63, "failed": 0}
+{"checks": 4, "runs": 3, "unit_tests_passed": 69, "failed": 0}
