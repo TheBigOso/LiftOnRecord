@@ -2,6 +2,8 @@
 -- People: M ...4501 (me, Pro), F1 ...4502 (friend, leaderboards on), F2 ...4503 (friend, leaderboards off),
 -- W1 ...4504 (world, class, ratio, age on), W2 ...4505 (world on, the rest off), W3 ...4506 (world off),
 -- X ...4507 (world on, blocked by M), Z ...4508 (Free).
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 insert into auth.users (id, email)
 select ('00000000-0000-0000-0000-00000000450' || n)::uuid, 'u450' || n || '@example.com' from generate_series(1, 8) n;
 -- With the accounts stream present, plan and role rows point at a profile, so each person gets one.
@@ -177,3 +179,7 @@ do $$ begin
   assert (select count(*) from public.lift_reviews) = 0, 'nobody else sees held lifts';
 end $$;
 reset role;
+
+-- GYM-289.1: this test does not roll back, so put the Pro-for-everyone switch back on for the tests after it.
+reset role;
+select public.service_set_pro_for_everyone(true);
