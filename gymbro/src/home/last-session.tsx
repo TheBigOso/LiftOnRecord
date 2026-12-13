@@ -13,36 +13,63 @@ import { Button, TextLink } from '@/components/button';
 import { colors, radius, spacing, type } from '@/constants/theme';
 import { useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
+import { finishedUnit } from '@/state/remember';
 import { useSession } from '@/state/session';
+import { useTodayWorkout } from '@/state/today-workout';
+import { localDay, phoneLastSession, type LastSessionNumbers } from '@/sync/remember';
 
-import { whenDone, type HistoryEntry } from './history';
+import { entryWeight, whenDone, type HistoryEntry } from './history';
 
-/** The numbers of one workout day: sets, and weight moved (sets times reps times kilograms). */
-function day(entries: HistoryEntry[], daysAgo: number) {
+type Units = 'lb' | 'kg';
+
+/**
+ * The numbers of one workout day: sets, and weight moved (sets times reps times weight) in the person's own unit
+ * (Ryan, 2026-12-12: the card always said kilograms). Each weight is converted the way Home's lines are (entryWeight).
+ */
+function day(entries: HistoryEntry[], daysAgo: number, units: Units) {
   const items = entries.filter((entry) => entry.daysAgo === daysAgo);
   return {
     sets: items.reduce((sum, entry) => sum + entry.sets, 0),
-    kg: items.reduce((sum, entry) => sum + entry.sets * entry.reps * entry.kg, 0),
+    moved: Math.round(items.reduce((sum, entry) => sum + entry.sets * entry.reps * entryWeight(entry, units), 0) * 10) / 10,
   };
 }
 
-export function lastSessionNumbers(history: HistoryEntry[]) {
+export function lastSessionNumbers(history: HistoryEntry[], units: Units) {
   if (history.length === 0) return null;
   const days = [...new Set(history.map((entry) => entry.daysAgo))].sort((a, b) => a - b);
-  const last = day(history, days[0]);
-  const before = days.length > 1 ? day(history, days[1]) : null;
-  return { daysAgo: days[0], ...last, change: before ? last.kg - before.kg : null };
+  const last = day(history, days[0], units);
+  const before = days.length > 1 ? day(history, days[1], units) : null;
+  return { daysAgo: days[0], ...last, change: before ? Math.round((last.moved - before.moved) * 10) / 10 : null };
 }
 
-function kgText(kg: number): string {
-  return `${kg.toLocaleString('en-US')} kg`;
+const serverBuild = process.env.EXPO_PUBLIC_USE_SERVER === '1';
+
+/**
+ * The Last session numbers to show. With the server switch off they come from the workouts finished on this phone
+ * (checked sets only, compared with the previous real session), the same numbers as the calendar and Stats; the
+ * examples are used only until the first workout is finished. A server build reads its history, as before.
+ */
+export function useLastSessionNumbers(): LastSessionNumbers | null {
+  const session = useSession();
+  const today = useTodayWorkout();
+  if (!serverBuild) {
+    const phone = phoneLastSession(today.finished, finishedUnit, today.units, localDay());
+    if (phone) return phone;
+  }
+  return lastSessionNumbers(session.history, today.units);
+}
+
+/** "2,240 kg" or "4,960 lb". */
+export function movedText(moved: number, units: Units): string {
+  return `${moved.toLocaleString('en-US', { maximumFractionDigits: 1 })} ${units}`;
 }
 
 export function LastSession() {
   const session = useSession();
   const goTo = useGoTo();
   const openGoPro = useOpenGoPro();
-  const numbers = lastSessionNumbers(session.history);
+  const { units } = useTodayWorkout();
+  const numbers = useLastSessionNumbers();
   if (!numbers) return null;
 
   if (session.plan !== 'pro') {
@@ -66,12 +93,12 @@ export function LastSession() {
       </View>
       <Text style={type.small}>{whenDone(numbers.daysAgo)}</Text>
       <Text style={type.bodyBold} testID="last-session-numbers">
-        {numbers.sets} sets, {kgText(numbers.kg)} moved
+        {numbers.sets === 1 ? '1 set' : `${numbers.sets} sets`}, {movedText(numbers.moved, units)} moved
       </Text>
       {numbers.change !== null ? (
         <Text style={type.small} testID="last-session-change">
           {numbers.change >= 0 ? '+' : '-'}
-          {kgText(Math.abs(numbers.change))} from last time
+          {movedText(Math.abs(numbers.change), units)} from last time
         </Text>
       ) : null}
     </View>

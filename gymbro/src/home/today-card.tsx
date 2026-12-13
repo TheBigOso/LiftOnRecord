@@ -12,6 +12,7 @@ import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { openPickExercises } from '@/pick/enter';
+import { useSaveTrouble } from '@/state/remember';
 import { setSession, useSession } from '@/state/session';
 import { stopWorkout } from '@/workout/store';
 
@@ -46,9 +47,16 @@ export function TodayCard({ wide = false }: { wide?: boolean }) {
 
   // The sets already checked off are saved to Stats, then the workout ends (GYM-92.2).
   const stop = () => stopWorkout(session);
+  const saveTrouble = useSaveTrouble();
 
   return (
     <View style={styles.card} testID="today-card">
+      {saveTrouble ? (
+        // The phone's storage is not answering (GYM-257): say so plainly instead of losing changes silently.
+        <Text style={styles.trouble} testID="save-trouble" accessibilityRole="alert">
+          Can&apos;t save on this phone right now
+        </Text>
+      ) : null}
       <View style={styles.goalRow}>
         <View style={styles.goalTag}>
           <Text style={styles.goalText} testID="goal-tag">
@@ -169,6 +177,7 @@ export function TodayCard({ wide = false }: { wide?: boolean }) {
 }
 
 const styles = StyleSheet.create({
+  trouble: { ...type.small, color: colors.text, fontFamily: fonts.bodyBold },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,

@@ -194,3 +194,10 @@ export function useBodyWeight(units: Units, version = ''): number {
   if (!on) return convert(standInBodyWeightKg, 'kg', units);
   return latest ? convert(latest.weight, latest.unit, units) : 0;
 }
+
+// ---- on-phone memory (GYM-257) --------------------------------------------------------------------------------
+
+/** For src/state/remember.ts: told after every change, to save the notes and Save as a workout marks on the phone. */
+export function subscribeStats(listener: () => void): () => void {
+  return subscribe(listener);
+}

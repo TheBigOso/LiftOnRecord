@@ -13,6 +13,7 @@ import { exerciseById } from '@/pick/library';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
+import { useTodayWorkout } from '@/state/today-workout';
 
 import { savedTitle, useSaved } from '@/pick/saved/saved-store';
 
@@ -88,6 +89,8 @@ function toggleStar(starred: string[], id: string): string[] {
 
 export function Favorites() {
   const session = useSession();
+  // The person's own unit (lb or kg) for every weight on the line.
+  const { units } = useTodayWorkout();
   const open = useOpenExercise();
   const names = new Map(session.history.map((entry) => [entry.id, entry.name]));
   return (
@@ -107,7 +110,7 @@ export function Favorites() {
               key={id}
               testID={`fav-row-${id}`}
               name={name}
-              line={favoriteLine(session.history, id)}
+              line={favoriteLine(session.history, id, units)}
               starred
               starLabel={`Remove ${name} from Favorites`}
               starTestID={`fav-unstar-${id}`}
@@ -129,6 +132,8 @@ function groupsOf(id: string): string[] {
 
 export function RecentWorkouts() {
   const session = useSession();
+  // The person's own unit (lb or kg) for every weight on the line.
+  const { units } = useTodayWorkout();
   const open = useOpenExercise();
   const goTo = useGoTo();
   return (
@@ -158,7 +163,7 @@ export function RecentWorkouts() {
               key={entry.id}
               testID={`recent-row-${entry.id}`}
               name={entry.name}
-              line={`${whenDone(entry.daysAgo)}: ${setsText(entry)}`}
+              line={`${whenDone(entry.daysAgo)}: ${setsText(entry, units)}`}
               starred={starred}
               starLabel={starred ? `Remove ${entry.name} from Favorites` : `Add ${entry.name} to Favorites`}
               starTestID={`recent-star-${entry.id}`}

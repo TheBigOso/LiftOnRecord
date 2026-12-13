@@ -5,7 +5,7 @@
  * The server (GYM-10.1, GYM-65.2) replaces this with real queries on workout_sessions and set_logs.
  */
 
-import type { HistoryEntry } from '@/home/history';
+import { entryWeight, type HistoryEntry } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
@@ -133,14 +133,18 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     };
   });
 
-  const days = [...new Set(history.map((entry) => entry.daysAgo))].sort((a, b) => a - b);
+  // Lines made from this phone's own finished workouts (GYM-257) are those workouts again: they are in `finished`.
+  const lines = history.filter((entry) => !entry.onPhone);
+  const days = [...new Set(lines.map((entry) => entry.daysAgo))].sort((a, b) => a - b);
   const past: StatsWorkout[] = days.map((daysAgo) => {
-    const entries = history.filter((entry) => entry.daysAgo === daysAgo);
+    const entries = lines.filter((entry) => entry.daysAgo === daysAgo);
     const groups = [...new Set(entries.map((entry) => exerciseById(entry.id)?.group).filter((group): group is string => !!group))];
     const exercises = entries.map((entry) => ({
       id: entry.id,
       name: entry.name,
-      sets: Array.from({ length: entry.sets }, () => ({ weight: convert(entry.kg, 'kg', units), reps: entry.reps, done: true })),
+      // The same weight as Home's lines and Your workout (entryWeight: on the plates, or exactly as typed in this
+      // unit), so the calendar, Stats and Home never show one set two ways (validation of GYM-257.1: 154.3 lb vs 155 lb).
+      sets: Array.from({ length: entry.sets }, () => ({ weight: entryWeight(entry, units), reps: entry.reps, done: true })),
     }));
     return {
       key: `history-${daysAgo}`,
@@ -292,6 +296,15 @@ export type LeftOff = {
   /** The first set not checked off: where Pick up where you left off lands. */
   next: { exercise: StatsExercise; set: number };
 };
+
+/**
+ * Back to the workout and Pick up where you left off reopen a finished workout as the workout in progress. Only
+ * today's (Ryan, 2026-12-12): with the server switch off the phone keeps workouts from earlier days too, and
+ * reopening one of those would turn an old workout into today's.
+ */
+export function canReopen(workout: StatsWorkout | undefined): boolean {
+  return !!workout?.today && workout.daysAgo === 0;
+}
 
 export function leftOff(workout: StatsWorkout): LeftOff | null {
   let next: LeftOff['next'] | null = null;

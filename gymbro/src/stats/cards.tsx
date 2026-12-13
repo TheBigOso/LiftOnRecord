@@ -177,7 +177,8 @@ export function FinishUpCard({
   share: boolean;
   onNote: (text: string) => void;
   onShare: (next: boolean) => void;
-  onBack: () => void;
+  /** Left out for a workout from an earlier day: it cannot be reopened (canReopen). */
+  onBack?: () => void;
   savedAs: string | undefined;
   onSave: () => void;
 }) {
@@ -206,7 +207,7 @@ export function FinishUpCard({
         onChange={onShare}
         testID="stats-share"
       />
-      <Button label="Back to the workout" variant="secondary" testID="stats-back-to-workout" onPress={onBack} />
+      {onBack ? <Button label="Back to the workout" variant="secondary" testID="stats-back-to-workout" onPress={onBack} /> : null}
       <SaveButton savedAs={savedAs} onSave={onSave} />
     </Card>
   );
@@ -247,7 +248,8 @@ export function FreeSummary({
   time: string;
   savedAs: string | undefined;
   onSave: () => void;
-  onBack: () => void;
+  /** Left out for a workout from an earlier day: it cannot be reopened (canReopen). */
+  onBack?: () => void;
   onDone: () => void;
 }) {
   return (
@@ -264,7 +266,7 @@ export function FreeSummary({
         ]}
       />
       <SaveButton savedAs={savedAs} onSave={onSave} />
-      <Button label="Back to the workout" variant="secondary" testID="stats-back-to-workout" onPress={onBack} />
+      {onBack ? <Button label="Back to the workout" variant="secondary" testID="stats-back-to-workout" onPress={onBack} /> : null}
       <Button label="Done" variant="primary" testID="stats-free-done" onPress={onDone} />
     </Card>
   );

@@ -33,6 +33,7 @@ import { ShowFor } from './controls';
 import { dayKey } from './adapter';
 import {
   allWorkouts,
+  canReopen,
   dateFor,
   exerciseStats,
   inRange,
@@ -80,8 +81,10 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const fromFinish = from === 'finish' && !!shown?.today && !state.closed.includes(shown.key);
   const savedAs = shown ? state.savedAs[shown.key] : undefined;
   const save = () => shown && saveAsWorkout(shown, units);
+  // Only today's workout can be reopened (Ryan, 2026-12-12), not one from an earlier day kept on the phone.
+  const reopenable = canReopen(shown);
   const back = () => {
-    if (!shown?.today) return;
+    if (!shown?.today || !reopenable) return;
     reopenWorkout(shown.today, session.pickedExercises);
     // "Back to the workout" is a step back (GYM-248): the Workout screen's own back button then names where it came from.
     goBack(screens.workout.path);
@@ -186,7 +189,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               time={minutesText(total.minutes)}
               savedAs={savedAs}
               onSave={save}
-              onBack={back}
+              onBack={reopenable ? back : undefined}
               onDone={done}
             />
             {lockedStats}
@@ -207,7 +210,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     const stop = rangeStops[state.range];
     const rangeWord = state.range === 0 ? (shown.daysAgo === 0 ? 'Today' : 'That day') : stop.spoken;
     const range = inRange(workouts, shown.daysAgo, stop.days);
-    const left = shown.today ? leftOff(shown) : null;
+    const left = shown.today && reopenable ? leftOff(shown) : null;
     const exercise = view === 'total' ? undefined : shown.exercises.find((item) => item.id === view);
 
     let numbers: React.ReactNode;
@@ -324,7 +327,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             share={state.draftFor === shown.key ? state.draftShare : false}
             onNote={(text) => setStats({ draftFor: shown.key, draftNote: text, draftShare: state.draftFor === shown.key ? state.draftShare : false })}
             onShare={(next) => setStats({ draftFor: shown.key, draftShare: next, draftNote: state.draftFor === shown.key ? state.draftNote : '' })}
-            onBack={back}
+            onBack={reopenable ? back : undefined}
             savedAs={savedAs}
             onSave={save}
           />

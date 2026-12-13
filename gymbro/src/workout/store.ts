@@ -210,3 +210,22 @@ export function restoreRemoved(removed: Record<string, PlannedSet[]>) {
 export function clearRemoved(id: string) {
   if (current.removed[id]?.length) set({ removed: { ...current.removed, [id]: [] } });
 }
+
+// ---- on-phone memory (GYM-257) --------------------------------------------------------------------------------
+// With the server switch off, src/state/remember.ts saves this record on the phone after every change and puts
+// it back when the app opens. These are the only doors it uses.
+
+export type { WorkoutScreenState };
+
+export function getWorkoutScreenState(): WorkoutScreenState {
+  return current;
+}
+
+export function subscribeWorkoutScreenState(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/** Puts back the removed sets and swapped-out exercises of the workout in progress. */
+export function restoreWorkoutScreenState(state: WorkoutScreenState) {
+  set(state);
+}
