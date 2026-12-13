@@ -11,8 +11,10 @@ What it checks, at one screen size:
   3. Opened again with Storage cut off, it plays from the saved copy with no request.
   4. Not saved and no connection: "Not saved for offline yet" with the No connection message and Try again; back
      online, Try again plays it.
-  5. Storage answers 404 (the file is not uploaded yet): the "could not load" box with words and Try again, never
-     a blank page; once Storage has it, Try again plays it.
+  5. Storage answers 404 (the file is not uploaded yet): the "Model not ready yet" notice (not the "could not
+     load" box), with the status line hidden and Play, Front, Side, Back, 0.5x and 1x turned off; Storage's 400
+     "not_found" shows the same notice; once Storage has the file, Try again plays it and the controls come back.
+     Storage answers 500: the "could not load" box with the server words and Try again, then Try again plays it.
   6. One of the next 200 (top 250) plays from its small file with its own reviewed frame and muscles.
   7. The spot check: each listed exercise (default: the 28 in SPOT, lying, standing, machine, overhead, floor,
      hanging and more) loads, plays, and is drawn from Front, Side and Back. For exercises with no tall fixed
@@ -132,8 +134,11 @@ class Storage:
         self.requests.append(route.request.url)
         if self.mode == 'offline':
             return await route.abort('internetdisconnected')
-        if self.mode == 404:
-            return await route.fulfill(status=404, headers={'access-control-allow-origin': '*', 'content-type': 'application/json'}, body='{"statusCode":"404","error":"not_found","message":"Object not found"}')
+        if self.mode in (404, '400-not-found'):
+            status = 404 if self.mode == 404 else 400
+            return await route.fulfill(status=status, headers={'access-control-allow-origin': '*', 'content-type': 'application/json'}, body='{"statusCode":"404","error":"not_found","message":"Object not found"}')
+        if self.mode == 500:
+            return await route.fulfill(status=500, headers={'access-control-allow-origin': '*', 'content-type': 'application/json'}, body='{"statusCode":"500","error":"internal","message":"Internal Server Error"}')
         await route.continue_()
 
     def saw(self, response):
@@ -210,7 +215,7 @@ async def canvas_picture(pg):
 
 
 async def plays(pg, size, slug, label):
-    s = await wait_state(pg, ('paused', 'playing', 'error', 'offline'))
+    s = await wait_state(pg, ('paused', 'playing', 'error', 'offline', 'not-ready'))
     if not ok(s in ('paused', 'playing'), f'{size} {label}: {slug} player state {s!r}'):
         return False
     png = await canvas_picture(pg)
@@ -225,6 +230,55 @@ async def click(pg, testid):
     if el:
         await el.click()
     return bool(el)
+
+
+CONTROLS = ['model-play', 'model-angle-Front', 'model-angle-Side', 'model-angle-Back', 'model-speed-0.5x', 'model-speed-1x']
+
+
+async def control_states(pg):
+    """Each control's disabled state (aria-disabled on the web), by test id; None when it is not on the page."""
+    return await pg.evaluate("""([page, ids]) => Object.fromEntries(ids.map((id) => {
+        const els = [...document.querySelectorAll(page + ' [data-testid="' + id + '"]')].filter((e) => e.offsetParent !== null);
+        const e = els[els.length - 1];
+        return [id, e ? (e.getAttribute('aria-disabled') === 'true' || e.hasAttribute('disabled')) : null];
+    }))""", [PAGE, CONTROLS])
+
+
+async def not_ready(pg, size, slug, label, shots):
+    """The "Model not ready yet" notice, the controls off and the status line hidden; pressing a control does nothing."""
+    s = await wait_state(pg, ('offline', 'error', 'not-ready', 'paused', 'playing'))
+    ok(s == 'not-ready', f'{size} Storage {label}: state {s!r}')
+    box = await pg.query_selector(f'{PAGE} [data-testid="model-not-ready"]')
+    words = (await box.inner_text()) if box else ''
+    ok('Model not ready yet' in words and "isn't uploaded yet" in words and 'Try again' in words, f'{size} {label} not-ready words {words!r}')
+    ok('could not load' not in words and 'could not send' not in words, f'{size} {label} not-ready words sound like a server error: {words!r}')
+    ok(not await pg.query_selector(f'{PAGE} [data-testid="model-error-text"]'), f'{size} {label} the could-not-load box shows too')
+    status = await visible(pg, f'{PAGE} [data-testid="model-status"]')
+    ok(status is None, f'{size} {label} the status line still shows: {(await status.inner_text()) if status else ""!r}')
+    states = await control_states(pg)
+    ok(all(states[c] is True for c in CONTROLS), f'{size} {label} controls not all off: {states}')
+    # The notice's look: white title on black, an orange tag.
+    look = await pg.evaluate("""p => {
+        const t = document.querySelector(p + ' [data-testid="model-not-ready-title"]');
+        const tag = t && t.previousElementSibling;
+        return t ? { title: getComputedStyle(t).color, tag: tag ? getComputedStyle(tag).backgroundColor : '' } : null;
+    }""", PAGE)
+    ok(look and look['title'] == 'rgb(255, 255, 255)' and look['tag'] == 'rgb(255, 122, 26)', f'{size} {label} notice colours {look}')
+    # Pressing Play does nothing: still not ready, no canvas.
+    play = await visible(pg, f'{PAGE} [data-testid="model-play"]')
+    if play:
+        await play.click(force=True)
+        await pg.wait_for_timeout(300)
+    ok(await state(pg) == 'not-ready' and not await visible(pg, f'{PLAYER} canvas'), f'{size} {label} Play changed the not-ready player')
+    if shots:
+        await (await pg.query_selector(PLAYER)).scroll_into_view_if_needed()
+        await pg.screenshot(path=os.path.join(shots, f'not-ready-{size}.png'))
+
+
+async def controls_on(pg, size, slug):
+    states = await control_states(pg)
+    ok(all(states[c] is False for c in CONTROLS), f'{size} {slug}: controls not back on after it loaded: {states}')
+    ok(await visible(pg, f'{PAGE} [data-testid="model-status"]'), f'{size} {slug}: status line not back after it loaded')
 
 
 async def spot_check(pg, size, slug, note, tiles):
@@ -385,21 +439,45 @@ async def run(size, spot, sheet, shots, video):
         if ok(await click(pg, 'model-retry'), f'{size} no Try again'):
             await plays(pg, size, second, 'Try again')
 
-        # 5. Storage has no such file (not uploaded yet): words and Try again, then it plays once the file is there.
+        # 5. Storage has no such file (not uploaded yet): the "Model not ready yet" notice with the controls off, then
+        #    it plays once the file is there. A real server error (500) keeps the "could not load" box.
         third = 'band-wrist-deviation'
         storage.mode = 404
         await open_exercise(pg, third)
-        s = await wait_state(pg, ('offline', 'error', 'paused', 'playing'))
-        ok(s == 'error', f'{size} Storage 404: state {s!r}')
+        await not_ready(pg, size, third, '404', shots)
+        storage.mode = 'ok'
+        if ok(await click(pg, 'model-retry'), f'{size} no Try again on the not-ready notice'):
+            if await plays(pg, size, third, 'Try again after not ready'):
+                await controls_on(pg, size, third)
+
+        fourth = 'tip-toe-glute-bridge'
+        storage.mode = '400-not-found'
+        await open_exercise(pg, fourth)
+        await not_ready(pg, size, fourth, '400 not_found', None)
+        # Opening it again once the file is there plays it too (no stale answer kept by the browser).
+        storage.mode = 'ok'
+        await open_exercise(pg, 'razor-curl')
+        await plays(pg, size, 'razor-curl', 'between')
+        await open_exercise(pg, fourth)
+        if await plays(pg, size, fourth, 'reopen after not ready'):
+            await controls_on(pg, size, fourth)
+
+        fifth = 'barbell-standing-concentration-curl'
+        storage.mode = 500
+        await open_exercise(pg, fifth)
+        s = await wait_state(pg, ('offline', 'error', 'not-ready', 'paused', 'playing'))
+        ok(s == 'error', f'{size} Storage 500: state {s!r}')
         box = await pg.query_selector(f'{PAGE} [data-testid="model-error"]')
         words = (await box.inner_text()) if box else ''
-        ok('The 3D animation could not load' in words and 'could not send the 3D animation' in words and 'Try again' in words, f'{size} error words {words!r}')
+        ok('The 3D animation could not load' in words and 'could not send the 3D animation' in words and 'Try again' in words, f'{size} 500 error words {words!r}')
+        ok(not await pg.query_selector(f'{PAGE} [data-testid="model-not-ready"]'), f'{size} 500 shows the not-ready notice')
+        ok('Model not ready yet' not in words, f'{size} 500 words say not ready: {words!r}')
         if shots:
             await (await pg.query_selector(PLAYER)).scroll_into_view_if_needed()
             await pg.screenshot(path=os.path.join(shots, f'error-{size}.png'))
         storage.mode = 'ok'
         if ok(await click(pg, 'model-retry'), f'{size} no Try again on the error box'):
-            await plays(pg, size, third, 'Try again after an error')
+            await plays(pg, size, fifth, 'Try again after a server error')
 
         # 6. One of the next 200: its small file, its own reviewed frame and muscles.
         next_one = next(r for r in NEXT200 if r['slug'] == 'chest-dip')

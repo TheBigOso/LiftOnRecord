@@ -54,6 +54,11 @@ type Props = {
   onTime: (at: number) => void;
   /** The new turn in degrees when a drag ends (GYM-52.1); while dragging, the player turns the model by itself. */
   onTurn: (turn: number) => void;
+  /**
+   * Told true when Storage has no file for this exercise yet (the "Model not ready yet" notice), and false again when
+   * that no longer holds (Try again), so the panel can turn off its status line and controls meanwhile.
+   */
+  onNotReady?: (notReady: boolean) => void;
 };
 
 /**
@@ -283,10 +288,10 @@ function Scene({
   );
 }
 
-export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn }: Props) {
+export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn, onNotReady }: Props) {
   const [attempt, setAttempt] = useState(0);
   // The result of the newest load; a result for another model or an older attempt counts as still loading.
-  const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean }>({ key: '' });
+  const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean; notReady?: boolean }>({ key: '' });
   const [drawError, setDrawError] = useState('');
   // A download in progress for the newest attempt (none for a bundled or saved model).
   const [download, setDownload] = useState<{ key: string; progress: Progress } | null>(null);
@@ -294,6 +299,8 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
   const loaded = result.key === key ? (result.loaded ?? null) : null;
   const error = drawError || (result.key === key ? (result.error ?? '') : '');
   const offline = !drawError && result.key === key && Boolean(result.offline);
+  // Storage has no file for it yet (404 or not found): a plain notice, not the "could not load" box.
+  const notReady = !drawError && result.key === key && Boolean(result.notReady);
   const progress = download?.key === key ? download.progress : null;
   const [seek, setSeek] = useState({ at: 0, count: 0 });
   const [onScreen, setOnScreen] = useState(true);
@@ -419,12 +426,22 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
             key,
             error: problem.message || 'The model could not be loaded.',
             offline: problem instanceof ModelError && problem.kind === 'offline',
+            notReady: problem instanceof ModelError && problem.kind === 'not-ready',
           })
       );
     return () => {
       live = false;
     };
   }, [slug, key]);
+
+  // The panel turns its status line and controls off while the notice shows, and on again after Try again.
+  const tellNotReady = useRef(onNotReady);
+  useEffect(() => {
+    tellNotReady.current = onNotReady;
+  });
+  useEffect(() => {
+    tellNotReady.current?.(notReady);
+  }, [notReady]);
 
   // The model's GPU memory goes when another model (or Try again) replaces it, or the player closes.
   useEffect(() => (loaded ? () => disposeModel(loaded.scene) : undefined), [loaded]);
@@ -461,7 +478,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
     onTime(at);
   };
   const running = model.playing && onScreen && foreground && focused;
-  const state = error ? (offline ? 'offline' : 'error') : loaded ? (running ? 'playing' : 'paused') : progress ? 'downloading' : 'loading';
+  const state = error ? (notReady ? 'not-ready' : offline ? 'offline' : 'error') : loaded ? (running ? 'playing' : 'paused') : progress ? 'downloading' : 'loading';
   const percent = progress && progress.total > 0 ? Math.min(100, Math.floor((progress.received / progress.total) * 100)) : 0;
 
   return (
@@ -472,7 +489,20 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
       accessibilityRole="image"
       accessibilityLabel={`3D animation of ${name}, ${model.angle.toLowerCase()} view`}
       {...({ dataSet: { slug, state } } as object)}>
-      {error ? (
+      {notReady ? (
+        <View style={styles.cover} testID="model-not-ready">
+          <View style={styles.notReadyTag}>
+            <Text style={styles.notReadyTagText}>3D animation</Text>
+          </View>
+          <Text style={styles.coverTitle} testID="model-not-ready-title" accessibilityRole="header">
+            Model not ready yet
+          </Text>
+          <Text style={styles.notReadyText} testID="model-not-ready-text">
+            {error}
+          </Text>
+          <Button label="Try again" variant="secondary" testID="model-retry" onPress={() => setAttempt(attempt + 1)} />
+        </View>
+      ) : error ? (
         <View style={styles.cover} testID="model-error">
           <Text style={styles.coverTitle} testID={offline ? 'model-offline' : undefined}>
             {offline ? 'Not saved for offline yet' : 'The 3D animation could not load'}
@@ -553,6 +583,9 @@ const styles = StyleSheet.create({
     ...Platform.select({ web: { cursor: 'grab', touchAction: 'pan-y', userSelect: 'none' } as object, default: {} }),
   },
   cover: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.lg },
+  notReadyTag: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 8, paddingVertical: 2 },
+  notReadyTagText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  notReadyText: { fontFamily: fonts.body, fontSize: 15, color: colors.text, textAlign: 'center' },
   coverTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.text, textAlign: 'center' },
   center: { textAlign: 'center' },
   loadingTag: {

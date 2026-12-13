@@ -11,7 +11,7 @@
  */
 
 import { Image } from 'expo-image';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
@@ -60,6 +60,10 @@ export function ModelBox({
   const muscles = listed ? { main: listed.main, helping: listed.helpers } : workingMuscles(group);
   const still = later && slug ? pictureFor(slug) : undefined;
   const length = real ? real.frame.clipSeconds : clipLength;
+  // Storage has no file for this exercise yet (the player shows "Model not ready yet"): nothing to play, so the
+  // status line is hidden and Play, the angles and the speeds are turned off until Try again loads it.
+  const [notReadySlug, setNotReadySlug] = useState<string | null>(null);
+  const notReady = Boolean(real && slug && notReadySlug === slug);
   return (
     <View style={styles.wrap} testID="model-box">
       {real && slug ? (
@@ -78,6 +82,7 @@ export function ModelBox({
             model={model}
             onTime={(at) => onModel({ at })}
             onTurn={(turn) => onModel({ turn })}
+            onNotReady={(now) => setNotReadySlug((old) => (now ? slug : old === slug ? null : old))}
           />
         </Suspense>
       ) : later ? (
@@ -106,22 +111,25 @@ export function ModelBox({
         </View>
       </View>
       )}
+      {notReady ? null : (
       <Text style={type.small} testID="model-status" accessibilityLiveRegion="none">
         {model.angle} view, {real && turnText(model.turn) ? `${turnText(model.turn)}, ` : ''}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
       </Text>
+      )}
       <View style={styles.controls}>
         <Chip
-          label={model.playing ? 'Pause' : 'Play'}
-          accessibilityLabel={model.playing ? 'Pause the animation' : 'Play the animation'}
+          label={model.playing && !notReady ? 'Pause' : 'Play'}
+          accessibilityLabel={notReady ? 'Play, off until the 3D animation is uploaded' : model.playing ? 'Pause the animation' : 'Play the animation'}
           testID="model-play"
-          selected={model.playing}
+          selected={notReady ? false : model.playing}
+          disabled={notReady}
           onPress={() => onModel({ playing: !model.playing })}
         />
         {(['Front', 'Side', 'Back'] as const).map((angle) => (
-          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={model.angle === angle} onPress={() => onModel({ angle, turn: 0 })} />
+          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={!notReady && model.angle === angle} disabled={notReady} onPress={() => onModel({ angle, turn: 0 })} />
         ))}
         {(['0.5x', '1x'] as const).map((speed) => (
-          <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={model.speed === speed} onPress={() => onModel({ speed })} />
+          <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={!notReady && model.speed === speed} disabled={notReady} onPress={() => onModel({ speed })} />
         ))}
       </View>
       <Section title="Working muscles" testID="working-muscles">

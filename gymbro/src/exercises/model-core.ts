@@ -10,6 +10,9 @@
  *    then save it. A file that arrives broken (wrong size or sha256) is fetched once more; broken twice is an error.
  *    This is the same for the top 250 (the manifest) and for every other exercise (the library list, GYM-266).
  * 4. No connection and not saved: a clear error that says so, with Try again in the player.
+ * 5. Storage has no such file (404, or Storage's 400 "not_found"): the model is not uploaded yet. The player shows
+ *    the plain "Model not ready yet" notice with its controls off, not the "could not load" box, which is kept for
+ *    real server errors (5xx) and broken files. Try again, or opening it again, plays it once the file is there.
  */
 
 /** One model in src/data/model-manifest.json. */
@@ -21,7 +24,7 @@ export type ModelFile = { kind: 'module'; module: number } | { kind: 'uri'; uri:
 
 export type Progress = { received: number; total: number };
 
-export type ModelErrorKind = 'offline' | 'broken' | 'server' | 'missing' | 'not-set-up';
+export type ModelErrorKind = 'offline' | 'broken' | 'server' | 'not-ready' | 'missing' | 'not-set-up';
 
 export class ModelError extends Error {
   kind: ModelErrorKind;
@@ -43,11 +46,24 @@ export class BrokenDownload extends Error {
 /** A failed request that did reach the server (for example 404 or 500): not the same as having no connection. */
 export class ServerAnswer extends Error {
   status: number;
-  constructor(status: number) {
+  /** True when the server says the file is not there (the model is not uploaded yet), not that it is in trouble. */
+  notFound: boolean;
+  /** `said`: the server's answer or error text, when there is one, to tell Storage's 400 "not_found" from other 400s. */
+  constructor(status: number, said = '') {
     super(`The server answered ${status}.`);
     this.status = status;
+    this.notFound = isNotFound(status, said);
     this.name = 'ServerAnswer';
   }
+}
+
+/**
+ * True for an answer that means "no such file": 404, or a 400 whose words say not found (Supabase Storage answers a
+ * missing object with 400 and {"statusCode":"404","error":"not_found"} on some paths).
+ */
+export function isNotFound(status: number, said = ''): boolean {
+  if (status === 404) return true;
+  return status === 400 && /not[_ ]?found|"statusCode"\s*:\s*"?404/i.test(said);
 }
 
 /** The place models are saved: the document folder on phones, the browser's cache on the web. */
@@ -72,6 +88,7 @@ export const MESSAGES = {
   offline: 'No connection, and this exercise is not saved on this device yet. Connect to the internet and press Try again.',
   broken: 'The 3D animation arrived broken twice. Press Try again in a moment.',
   server: 'The server could not send the 3D animation right now. Press Try again in a moment.',
+  notReady: "This exercise's 3D animation isn't uploaded yet.",
   missing: 'This exercise has no 3D animation yet.',
   notSetUp: 'This build has no server address, so the 3D animation cannot be downloaded.',
 } as const;
@@ -131,7 +148,9 @@ export function createModelSource({ manifest, bundled, serverUrl, store, library
         return await store.download(url, entry, tell, signal, attempt > 0);
       } catch (problem) {
         if (problem instanceof BrokenDownload) continue;
-        if (problem instanceof ServerAnswer) throw new ModelError('server', MESSAGES.server);
+        if (problem instanceof ServerAnswer) {
+          throw problem.notFound ? new ModelError('not-ready', MESSAGES.notReady) : new ModelError('server', MESSAGES.server);
+        }
         if ((problem as { name?: string })?.name === 'AbortError') throw problem;
         throw new ModelError('offline', MESSAGES.offline);
       }

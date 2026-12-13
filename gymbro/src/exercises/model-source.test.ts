@@ -20,6 +20,7 @@ import {
   MESSAGES,
   ModelError,
   modelUrl,
+  isNotFound,
   ServerAnswer,
   sizeText,
   type Library,
@@ -48,7 +49,7 @@ const entry = (slug: string) => manifest.models.find((m) => m.slug === slug)!;
  * A store that keeps saved files in memory and downloads through a fake network. `answers` decides what each
  * request gets: the right file, a damaged one, no connection or an HTTP status.
  */
-type Answer = 'ok' | 'damaged' | 'short' | 'offline' | 404 | 500;
+type Answer = 'ok' | 'damaged' | 'short' | 'offline' | 404 | 500 | 503;
 function fakeStore(answers: Answer[] = []) {
   const saved = new Map<string, Buffer>();
   const requests: string[] = [];
@@ -171,10 +172,28 @@ test('offline message: not saved and no connection says so clearly; Try again wo
 });
 
 test('a server error is not called offline', async () => {
-  for (const status of [404, 500] as const) {
+  for (const status of [500, 503] as const) {
     const s = source(fakeStore([status]).store);
-    await assert.rejects(s.get('pull-up'), (e: unknown) => e instanceof ModelError && e.kind === 'server');
+    await assert.rejects(s.get('pull-up'), (e: unknown) => e instanceof ModelError && e.kind === 'server' && e.message === MESSAGES.server);
   }
+});
+
+test('a missing model (404) is "not ready yet", not a server error; once uploaded, Try again plays it', async () => {
+  const fake = fakeStore([404]);
+  const s = source(fake.store);
+  await assert.rejects(s.get('pull-up'), (e: unknown) => e instanceof ModelError && e.kind === 'not-ready' && e.message === MESSAGES.notReady);
+  assert.equal(fake.saved.size, 0);
+  assert.equal((await s.get('pull-up')).kind, 'uri');
+});
+
+test("not found: 404, and Storage's 400 that says not_found; other 400s stay server errors", () => {
+  assert.equal(isNotFound(404), true);
+  assert.equal(isNotFound(400, '{"statusCode":"404","error":"not_found","message":"Object not found"}'), true);
+  assert.equal(isNotFound(400, 'Object not found'), true);
+  assert.equal(isNotFound(400, '{"statusCode":"400","error":"InvalidRequest","message":"bad"}'), false);
+  assert.equal(isNotFound(500, 'not_found'), false);
+  assert.equal(new ServerAnswer(400, '{"error":"not_found"}').notFound, true);
+  assert.equal(new ServerAnswer(503).notFound, false);
 });
 
 test('a saved file of the wrong size is thrown away and downloaded again', async () => {
@@ -295,8 +314,9 @@ test('library: the same checks as the top 250: a damaged file is fetched once mo
   assert.equal((await withLibrary(damaged.store).get('jack-step')).kind, 'uri');
   assert.deepEqual(damaged.agains, [false, true]);
   await assert.rejects(withLibrary(fakeStore(['damaged', 'short']).store).get('jack-step'), kind('broken'));
-  // The bucket has no such file yet (not uploaded): a server answer, never "offline".
-  await assert.rejects(withLibrary(fakeStore([404]).store).get('jack-step'), kind('server'));
+  // The bucket has no such file yet (not uploaded): "not ready yet", never "offline" or a server error.
+  await assert.rejects(withLibrary(fakeStore([404]).store).get('jack-step'), kind('not-ready'));
+  await assert.rejects(withLibrary(fakeStore([500]).store).get('jack-step'), kind('server'));
   const offline = fakeStore();
   offline.goOffline();
   await assert.rejects(withLibrary(offline.store).get('jack-step'), kind('offline'));

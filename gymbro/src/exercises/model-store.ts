@@ -53,8 +53,9 @@ export const modelStore: ModelStore = {
     } catch (problem) {
       if (temp.exists) temp.delete();
       // expo-file-system puts the HTTP status in the message when the server answered with an error.
-      const status = Number(/\b([45]\d\d)\b/.exec(String((problem as Error)?.message ?? ''))?.[1] ?? 0);
-      if (status) throw new ServerAnswer(status);
+      const said = String((problem as Error)?.message ?? '');
+      const status = Number(/\b([45]\d\d)\b/.exec(said)?.[1] ?? 0);
+      if (status) throw new ServerAnswer(status, said);
       throw problem;
     }
     try {

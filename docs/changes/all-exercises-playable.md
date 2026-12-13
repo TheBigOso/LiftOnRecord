@@ -35,7 +35,7 @@
 
 1. In the Supabase dashboard open the project, Project Settings, API keys. Copy the project URL and the **secret** key.
 2. In GitHub open the repo, Settings, Secrets and variables, Actions, New repository secret. Add `SUPABASE_URL` (the project URL) and `SUPABASE_SECRET_KEY` (the secret key).
-3. After this PR is merged: Actions, **Upload exercise models**, Run workflow. Tick "Only check" first if you want a dry run that sends nothing. The real run takes about 15 to 30 minutes, makes the bucket if it is missing, uploads the 2,871 small files (0.26 GB) and checks each one. It can be run again at any time; it only sends what is missing.
+3. After this PR is merged: Actions, **Upload exercise models**, Run workflow. Tick "Only check" first if you want a dry run that sends nothing. "Only check" needs no secrets: without `SUPABASE_URL` it makes and checks every file only; with `SUPABASE_URL` it also lists which files the bucket already has. The real run takes about 15 to 30 minutes, makes the bucket if it is missing, uploads the 2,871 small files (0.26 GB) and checks each one. It can be run again at any time; it only sends what is missing.
 4. The app build needs `EXPO_PUBLIC_SUPABASE_URL` (as server builds already do). With no address the app plays only the bundled top 50, as before.
 
 The same script runs on a PC: `SUPABASE_URL=... SUPABASE_SECRET_KEY=... node --experimental-strip-types --no-warnings scripts/storage/upload-models.mjs` (add `--dry-run` to send nothing). The key is read from the environment only and is never printed or saved.
@@ -44,7 +44,7 @@ The same script runs on a PC: `SUPABASE_URL=... SUPABASE_SECRET_KEY=... node --e
 - **Every exercise has a model in the app's lists.** `gymbro/src/data/library-models.json` lists all 2,871 exercises with the size and sha256 of their file in the bucket and, for the 2,621 outside the top 250, the camera framing. `model-manifest.json` (the top 250) has the same form as before and now points at the small files too (364 MB became 21 MB).
 - **Small files, one shared body.** `gymbro/scripts/models/split.mjs` makes an exercise's small file from the whole model. The body is `gymbro/assets/models/body/studio-clay-body-fa92191f649e.bin` (1.1 MB, shipped with the app; its name holds its sha256). A small file is still a standard binary glTF: it names the body as a second buffer by file name, the way glTF allows.
 - **The player puts them together.** `gymbro/src/exercises/body-join.ts` joins a small file and the body into one ordinary, complete model in memory, and the loader reads that as it always has. Playing, the camera, drag to turn and the see-through parts are untouched. A whole model (the bundled top 50) passes through as it is. On phones the saved file is now read as bytes (expo-file-system) instead of by address.
-- **Same download, check and save path as the top 250** (`model-core.ts`): first open downloads from `<EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/exercise-models/<slug>/<sha12>.glb`, checks size and sha256, saves on the device, and plays with no network after that. Loading shows "Downloading the 3D animation, 45% of 0.1 MB"; no connection shows the existing "Not saved for offline yet" message with Try again; a file Storage cannot send shows "The 3D animation could not load" with the reason and Try again.
+- **Same download, check and save path as the top 250** (`model-core.ts`): first open downloads from `<EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/exercise-models/<slug>/<sha12>.glb`, checks size and sha256, saves on the device, and plays with no network after that. Loading shows "Downloading the 3D animation, 45% of 0.1 MB"; no connection shows the existing "Not saved for offline yet" message with Try again; a file that is not in Storage yet (404, or Storage's 400 "not_found") shows "Model not ready yet" with the controls off (see Fixes after validation); a real server error (5xx) or a broken file shows "The 3D animation could not load" with the reason and Try again.
 - **Camera framing for the 2,621.** `gymbro/scripts/library/frame.mjs` runs the rules that framed the top 250 (box around the whole movement from the body and what it moves, fixed equipment only near the body, Front, Side and Back worked out from the body, parts in front of the body drawn see-through) in plain Node, with no browser. It reproduces the top 250's stored frames exactly (250 of 250). One rule is new for the library: equipment that travels at least half a metre (a swung kettlebell, a pushed sled) stays in view for the whole clip (33 exercises). `gymbro/scripts/library/reviewed.json` holds choices made by hand in review (one so far: the sled in power-sled-pull-row).
 - **One script builds and checks everything:** `node scripts/make-library-models.mjs` (from gymbro/) reads every model from git with no checkout and no download, makes its small file, joins it, opens it, checks it and writes both lists. `--check` compares without writing, `--names` is the name check, `--verify` compares the top 250 with their reviewed frames.
 - **Upload:** `scripts/storage/upload-models.mjs` and the manual workflow `.github/workflows/upload-models.yml` (see above). `scripts/storage/upload-models.ps1` and `gymbro/scripts/make-model-manifest.py` are marked superseded and point to the new scripts.
@@ -65,7 +65,8 @@ Newly playable exercises (none of these is in the top 250), from the build that 
 | Cable Middle Fly (machine) | ![](media/all-exercises-playable/exercise-cable-middle-fly-phone.png) | ![](media/all-exercises-playable/exercise-cable-middle-fly-tablet.png) | ![](media/all-exercises-playable/exercise-cable-middle-fly-desktop.png) |
 | Downloading | ![](media/all-exercises-playable/loading-phone.png) | ![](media/all-exercises-playable/loading-tablet.png) | ![](media/all-exercises-playable/loading-desktop.png) |
 | No connection, not saved yet | ![](media/all-exercises-playable/offline-phone.png) | ![](media/all-exercises-playable/offline-tablet.png) | ![](media/all-exercises-playable/offline-desktop.png) |
-| Storage cannot send the file | ![](media/all-exercises-playable/error-phone.png) | ![](media/all-exercises-playable/error-tablet.png) | ![](media/all-exercises-playable/error-desktop.png) |
+| Not uploaded yet (Storage 404): "Model not ready yet", controls off | ![](media/all-exercises-playable/not-ready-phone.png) | ![](media/all-exercises-playable/not-ready-tablet.png) | ![](media/all-exercises-playable/not-ready-desktop.png) |
+| Storage cannot send the file (500) | ![](media/all-exercises-playable/error-phone.png) | ![](media/all-exercises-playable/error-tablet.png) | ![](media/all-exercises-playable/error-desktop.png) |
 
 The exercise list (rows with a still picture, then rows with the placeholder box):
 
@@ -107,8 +108,37 @@ Tablet and desktop: [spot-check-tablet.png](media/all-exercises-playable/spot-ch
 
 Not run here: a phone. Expo Go on a real iPhone or Android was not available. What is new on phones and still needs the Pixel try-out: reading the body from the app's files (expo-asset, a `.bin` file), reading a saved model as bytes (expo-file-system `File.arrayBuffer()`), and the join. The join itself is plain JavaScript with no libraries and is the same code the browser checks and the 2,871-model check ran.
 
+## Fixes after validation
+Rachel's report (`docs/validation/all-exercises-playable.md`, at fd4577f4) failed one item, F1, and noted the "Only check" run needed a secret. Both are fixed here. main was merged into the branch first (34 commits, no conflicts).
+
+**F1. A model that isn't in Storage now shows "Model not ready yet".**
+- Storage answering 404, or 400 with "not_found" in its answer (Storage uses both for a missing object), is now its own case, `not-ready` (`model-core.ts`, `isNotFound`). The player shows a plain notice on the black player: an orange "3D animation" tag, the white title **Model not ready yet**, the line "This exercise's 3D animation isn't uploaded yet." and Try again.
+- In that state the status line ("Front view, normal speed, paused at 0:00 of 0:06") is hidden, and Play, Front, Side, Back, 0.5x and 1x are turned off (dimmed, `aria-disabled`, pressing does nothing). They come back as soon as the model loads.
+- Real server errors (5xx) and broken files keep "The 3D animation could not load" box with its server words. No connection keeps "Not saved for offline yet" with the No connection message. Neither changed.
+- Try again, or opening the exercise again, plays it once the file is there. In the browser a kept 404 answer could stop that, so after a 404 or 400 the app asks once more past the browser cache.
+
+| | Phone (390 px) | Tablet (1024 px) | Desktop (1440 px) |
+|---|---|---|---|
+| Before, after, changed (before is Rachel's picture of Barbell Split Snatch, after is Band Wrist Deviation, so the names differ too) | ![](media/all-exercises-playable/before-after-not-ready-phone.png) | ![](media/all-exercises-playable/before-after-not-ready-tablet.png) | ![](media/all-exercises-playable/before-after-not-ready-desktop.png) |
+
+Changed areas alone: [phone](media/all-exercises-playable/changed-not-ready-phone.png), [tablet](media/all-exercises-playable/changed-not-ready-tablet.png), [desktop](media/all-exercises-playable/changed-not-ready-desktop.png). Recording (17 s, phone): [not-ready-try-again-phone.mp4](media/all-exercises-playable/not-ready-try-again-phone.mp4): Ring High Row with Storage answering 404, the notice, Play pressed (nothing happens), then the file is there, Try again, it plays, Side.
+
+**The "Only check" run needs no secrets now.** `scripts/storage/upload-models.mjs --dry-run` with no `SUPABASE_URL` makes and checks every file and asks the bucket nothing (it says so in its output). With `SUPABASE_URL` set it also lists what the bucket has, as before. A real run still needs both secrets and stops with exit 2 without them. The workflow's comments and its "Only check" text say this.
+
+Tests for these fixes:
+| Check | Result |
+|---|---|
+| `check-library-models.py` phone, tablet, desktop (`--spot 3`; the new steps: 404 shows the not-ready notice with the status line hidden and all 6 controls off, its colours, Play does nothing; Try again plays and the controls come back; 400 "not_found" shows the same notice and reopening plays it; 500 shows the could-not-load box, not the notice, and Try again plays; offline unchanged) | 158 checks at each size, 0 failed |
+| `check-model-storage.py` phone, tablet, desktop | 53 each, 0 failed |
+| `check-top250.py --storage` phone 12, tablet 6, desktop 6 | 155, 77, 77 checks, 0 failed |
+| `check-model-source.py 3` (2 new unit tests: 404 is not-ready and Try again works; what counts as not found) | 23 tests, 69 passed, 0 failed |
+| `upload-models.mjs --dry-run` with no SUPABASE_URL and no key (5 exercises) | exit 0, "Would upload: 5", no request made; a real run with no URL still exits 2; dry run against the stand-in still reports "Already there" |
+| `npx tsc --noEmit`, `npx eslint src/exercises src/workout` | clean |
+
+The spot check was cut to 3 exercises per size this time (the shared machine is busy); the spot-check code did not change and passed in full before and in Rachel's run.
+
 ## Validation
-Not validated yet. Rachel: `docs/validation/all-exercises-playable.md`.
+Not validated yet. First run (Rachel): 1 failure, F1, fixed above. Needs a new validation run: `docs/validation/all-exercises-playable.md`.
 
 ## Code diff in plain words
 The model source learns a second, lazily read list (the whole library) that uses the same bucket, checks and saved copies as the top 250. The player gets the bytes of a model from Storage, puts the shared body back with one small pure function, and hands the loader a normal model. A Node script makes the small files, the lists and the camera frames from the models in git and proves each joined file equals the original. A second script and a manual workflow upload the files. List rows get a placeholder box.
@@ -120,10 +150,11 @@ The model source learns a second, lazily read list (the whole library) that uses
 - `gymbro/src/exercises/library-models.ts` (new), `gymbro/src/data/library-models.json` (new, made by the script, 0.5 MB, read only when an exercise is opened).
 - `gymbro/src/data/model-manifest.json`: version 4, the top 250's small files.
 - `gymbro/src/exercises/model-core.ts`, `model-source.ts`: the library list beside the manifest. `top50.ts`: `modelFor` also finds library frames.
-- `gymbro/src/workout/model-player.tsx`: bytes, join, parse for models from Storage. `model-box.tsx`: an exercise with a model but no row of its own keeps the muscle list by group.
+- `gymbro/src/workout/model-player.tsx`: bytes, join, parse for models from Storage; the "Model not ready yet" notice. `model-box.tsx`: an exercise with a model but no row of its own keeps the muscle list by group; the status line and controls are off while the notice shows.
 - `gymbro/src/pick/exercise-step.tsx`, `give-me-workout-card.tsx`: the placeholder box.
 - `gymbro/src/exercises/model-source.test.ts`: 7 new unit tests (21 in all).
 - `gymbro/scripts/make-library-models.mjs`, `scripts/models/split.mjs`, `scripts/library/frame.mjs`, `scripts/library/reviewed.json` (new).
+- `gymbro/src/exercises/model-store.ts`, `model-store.web.ts` (after validation): pass Storage's words on so a 400 "not_found" counts as missing; the browser asks past its cache after a 404.
 - `gymbro/scripts/check-library-models.py` (new); `gymbro/scripts/storage-stand-in.py`: serves the small files for every exercise, in 8 KB pieces.
 - `scripts/storage/upload-models.mjs`, `.github/workflows/upload-models.yml` (new); `scripts/storage/upload-models.ps1`, `gymbro/scripts/make-model-manifest.py`: superseded, point to the new ones.
 - `docs/changes/all-exercises-playable.md`, `docs/changes/media/all-exercises-playable/`.
@@ -144,6 +175,7 @@ The model source learns a second, lazily read list (the whole library) that uses
 3. **Still pictures for all 2,871** (part of #928 part A): OK to render them on your PC as the next step?
 4. **Keeping travelling equipment in view** (33 exercises: kettlebell swings, sled pushes and drags). It makes the body smaller in the Side view of the long sled drags (the widest is 4.5 m). Keep, or frame the body and let the sled leave the picture?
 5. **Ticket:** this was done under GYM-266 and #928 part A, ahead of GYM-266's research sign-off, because of your message today. Tell Steve if the ticket should be split.
+6. **Controls in the other error boxes:** they are now off only in "Model not ready yet", as asked. In "could not load" and "Not saved for offline yet" they still show (Rachel's smaller finding 1). Turn them off there too? It would be a small follow-up.
 
 ## How to undo
 Revert this PR. Nothing was changed on the server (no bucket made, nothing uploaded, no migration pushed). If the upload workflow has been run, the files in the `exercise-models` bucket can be deleted from the Supabase dashboard.

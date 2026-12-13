@@ -94,8 +94,14 @@ export const modelStore: ModelStore = {
     // the same bytes.
     const refetch = refetchList();
     const skipCache = again || refetch.includes(entry.path);
-    const response = await fetch(url, { cache: skipCache ? 'reload' : 'force-cache', signal });
-    if (!response.ok) throw new ServerAnswer(response.status);
+    let response = await fetch(url, { cache: skipCache ? 'reload' : 'force-cache', signal });
+    // An error answer the browser kept (a 404 from before the file was uploaded) must not stop Try again: ask again.
+    if (!skipCache && (response.status === 404 || response.status === 400)) response = await fetch(url, { cache: 'reload', signal });
+    if (!response.ok) {
+      // Storage's words tell its 400 "not_found" (the file is not uploaded yet) from other 400s.
+      const said = response.status === 400 ? await response.text().catch(() => '') : '';
+      throw new ServerAnswer(response.status, said);
+    }
     const data = await readAll(response, entry.bytes, onProgress);
     checkFile(entry, data.byteLength, await sha256(data));
     if (refetch.includes(entry.path)) setRefetchList(refetch.filter((path) => path !== entry.path));

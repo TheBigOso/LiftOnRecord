@@ -14,7 +14,9 @@
 // does the same with the two values kept as repository secrets.
 //
 // Options:
-//   --dry-run        make and check every file and list what the bucket already has; needs no key, sends nothing
+//   --dry-run        make and check every file and list what the bucket already has; needs no key, sends nothing.
+//                    With no SUPABASE_URL either, it only makes and checks every file and asks the bucket nothing
+//                    (so the GitHub "Only check" run works before any secret is added)
 //   --exports DIR    read the whole models from DIR/<slug>.glb (a checkout of exports/); default: from git at the
 //                    commit in the list, with no checkout (git cat-file)
 //   --only a,b,c     only these exercises
@@ -49,7 +51,9 @@ const list = JSON.parse(fs.readFileSync(path.join(APP, 'src/data/library-models.
 const bucket = JSON.parse(fs.readFileSync(path.join(APP, 'src/data/model-manifest.json'), 'utf8')).bucket;
 const projectUrl = (process.env.SUPABASE_URL ?? process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
 const key = (process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim();
-if (!/^https?:\/\/[^/]+$/.test(projectUrl)) { console.error('Set SUPABASE_URL to the project address, for example https://abcd.supabase.co'); process.exit(2); }
+// A dry run with no project address only makes and checks the files; it does not ask the bucket what it has.
+const filesOnly = dryRun && projectUrl === '';
+if (!filesOnly && !/^https?:\/\/[^/]+$/.test(projectUrl)) { console.error('Set SUPABASE_URL to the project address, for example https://abcd.supabase.co'); process.exit(2); }
 if (!dryRun && !key) { console.error('Set SUPABASE_SECRET_KEY to the project\'s secret key (Supabase dashboard, Project Settings, API keys). Or add --dry-run.'); process.exit(2); }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -113,7 +117,7 @@ async function upload(file, bytes) {
 const slugs = Object.keys(list.models).filter((slug) => !only || only.includes(slug)).sort();
 const unknown = (only ?? []).filter((slug) => !list.models[slug]);
 if (unknown.length) { console.error(`not in the list: ${unknown.join(', ')}`); process.exit(2); }
-console.log(`${dryRun ? 'DRY RUN. ' : ''}${slugs.length} models for bucket ${bucket} at ${projectUrl}; whole models from ${exportsDir ?? `git at ${list.commit.slice(0, 8)}`}; body ${list.body}`);
+console.log(`${dryRun ? 'DRY RUN. ' : ''}${slugs.length} models for bucket ${bucket} at ${filesOnly ? '(no SUPABASE_URL: files are made and checked only, the bucket is not asked)' : projectUrl}; whole models from ${exportsDir ?? `git at ${list.commit.slice(0, 8)}`}; body ${list.body}`);
 if (!dryRun) {
   try {
     console.log(`Bucket ${bucket}: ${await ensureBucket()}`);
@@ -138,6 +142,7 @@ async function worker() {
       const small = splitModel(raw, body).bytes;
       if (small.length !== bytes || sha256(small) !== sha) throw new Error('the file made here is not the one in the list (the model changed since the list was made: run gymbro/scripts/make-library-models.mjs)');
       result.bytes += bytes;
+      if (filesOnly) { result.wouldUpload += 1; continue; }
       if (!force && (await sizeInBucket(file)) === bytes) { result.there += 1; continue; }
       if (dryRun) { result.wouldUpload += 1; continue; }
       await upload(file, small);
@@ -155,6 +160,7 @@ async function worker() {
 await Promise.all(Array.from({ length: jobs }, worker));
 
 const mb = (result.bytes / 1e6).toFixed(1);
+if (filesOnly) console.log('No SUPABASE_URL, so the bucket was not asked what it already has: "Would upload" counts every file that checked out.');
 console.log(`Checked and ${dryRun ? 'ready' : 'in the bucket'}: ${result.there + result.uploaded + result.wouldUpload} of ${slugs.length} (${mb} MB). Already there: ${result.there}. ${dryRun ? `Would upload: ${result.wouldUpload}` : `Uploaded now: ${result.uploaded}`}. Problems: ${result.problems.length}.`);
 for (const problem of result.problems.slice(0, 40)) console.log('PROBLEM:', problem);
 if (process.env.GITHUB_STEP_SUMMARY) {
