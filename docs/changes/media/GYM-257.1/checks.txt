@@ -1,10 +1,17 @@
 $ python3 scripts/check-remember.py unit 10
-{"part": "unit", "checks": 501, "unit_tests_passed": 490, "runs": 10, "failed": 0}
+{"part": "unit", "checks": 611, "unit_tests_passed": 600, "runs": 10, "failed": 0}
 $ python3 scripts/check-remember.py phone 1
-{"part": "browser", "size": "phone", "runs": 1, "checks": 115, "failed": 0}
+{"part": "browser", "size": "phone", "runs": 1, "checks": 162, "failed": 0}
 $ python3 scripts/check-remember.py tablet 1
-{"part": "browser", "size": "tablet", "runs": 1, "checks": 115, "failed": 0}
+{"part": "browser", "size": "tablet", "runs": 1, "checks": 162, "failed": 0}
 $ python3 scripts/check-remember.py desktop 1
-{"part": "browser", "size": "desktop", "runs": 1, "checks": 115, "failed": 0}
+{"part": "browser", "size": "desktop", "runs": 1, "checks": 162, "failed": 0}
 $ python3 scripts/check-sync.py
-{"checks": 748, "unit_tests_passed": 39, "runs": 1, "bundle_checked": false, "failed": 0}
+{"checks": 750, "unit_tests_passed": 39, "runs": 1, "bundle_checked": false, "failed": 0}
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 205,
+ "fails": []
+}
