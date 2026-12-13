@@ -53,7 +53,38 @@ With no tap at all, the day under the muscle groups reads 'Friday, December 11' 
 ```
 
 ## How it was tested
-RESULTS
+All of these were run on this branch's test build (`EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web`), served
+locally and driven with Playwright and Chrome, headless, on a sandbox clock of Saturday, December 12, 2026. Every
+browser run was held under the shared `/tmp/gym-heavy.lock`, one run per hold.
+
+| Check | Size | Runs asked | Runs done | Checks a run | Result |
+|---|---|---|---|---|---|
+| `scripts/check-calendar.py 10` (unit, five time zones) | none | 10 | 10 | 20 unit tests (200 in all) | PASS, 0 failures |
+| `scripts/check-calendar.py browser phone 3` (real touch events) | 390x844 | 3 | 3 | 184 | PASS, 0 failures |
+| `scripts/check-calendar.py browser tablet 3` (real touch events) | 820x1180 | 3 | 3 | 184 | PASS, 0 failures |
+| `scripts/check-calendar.py browser desktop 3` (real touch events) | 1440x900 | 3 | 3 | 184 | PASS, 0 failures |
+| `scripts/check-home.py phone 3` | 390x844 | 3 | 3 | 535 | PASS, 0 failures |
+| `scripts/check-home.py tablet 3` | 820x1180 | 3 | 3 | 540 | PASS, 0 failures |
+| `scripts/check-home.py desktop 3` | 1440x900 | 3 | 3 | 540 | PASS, 0 failures |
+
+- `npx tsc --noEmit`: clean.
+- `npx expo lint`: clean, no errors and no warnings.
+- `scripts/release/release-check.sh`: release export with no test flag, 389 web files, 64 bundles scanned, 0 hits.
+  RELEASE CHECK PASSED.
+- `design-source/wire-diagram/build/verify.py` after `build_data.py` and `build_html.py`: RESULT all checks passed
+  (38 screens and lanes, 1000 controls, 276 tickets, 899 GitHub issues).
+- The three Home weight lines read the same at all three sizes, which is what `check-home.py` now asks for:
+  "Yesterday: 4 sets of 8 at 154.3 lb", "7 sets, 4,937.6 lb moved", "+1,300.1 lb from last time".
+- Two of the new browser checks earned their keep while this was being built: they caught a mouse drag that ended
+  off the strip and so never paged the week, and then a plain mouse click on a day that stopped picking it once
+  pointer capture was used. Both are fixed.
+- Not done: the new browser checks were not run against main itself. The run queued for it lost its build to a
+  disk cleanup while it waited on the shared lock. The before screenshots and the numbers above were taken from
+  main's own build and show all four defects, so the before side is proven by those instead.
+- [x] Checked on: Chrome (headless, web export). Not checked: iPhone, Android, iPad or Android tablet hardware,
+  Edge, Safari, Firefox, Expo Go.
+- [ ] Acceptance items in GYM-280: four of the five can be ticked from this run; the fifth, planning a saved
+  workout, is left for Ryan (GYM-280.5).
 
 ## Code diff in plain words
 The gesture reading moved out of the component into two pure functions that can be tested without a browser, and
