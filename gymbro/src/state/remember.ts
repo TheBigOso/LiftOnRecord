@@ -274,16 +274,31 @@ function isStyle(key: string): key is StyleKey {
   return styles.some((style) => style.key === key);
 }
 
-/** Puts what was saved back into the stores. */
-function fill(saved: Loaded) {
+/**
+ * Puts what was saved back into the stores.
+ * `keep`: records the person already changed in this run while the phone's storage was slow to answer (see start):
+ * those keep what is on screen and are saved over the old copy. `runFinished`: workouts finished in this run before
+ * the storage answered; they are added to the saved ones, never in place of them.
+ */
+function fill(saved: Loaded, keep: ReadonlySet<SliceKey> = new Set(), runFinished: readonly FinishedWorkout[] = []) {
   baseHistory = getSession().history.filter((line) => !line.onPhone);
   if (saved.status !== 'loaded') return;
 
-  const finished: FinishedWorkout[] = saved.finished.map((workout: RememberedFinished) => {
+  const savedFinished: FinishedWorkout[] = saved.finished.map((workout: RememberedFinished) => {
     const { unit, ...plain } = workout;
     if (unit) unitByWorkout.set(plain.finishedAt, unit);
     return plain;
   });
+  const savedAt = new Set(savedFinished.map((workout) => workout.finishedAt));
+  const finished = [...savedFinished, ...runFinished.filter((workout) => !savedAt.has(workout.finishedAt))].sort((a, b) => b.finishedAt - a.finishedAt);
+
+  if (keep.has('today') || keep.has('session')) {
+    // The workout on screen is the person's newer one: only the finished list is joined.
+    if (finished.length > 0) setTodayWorkout({ finished });
+    fillRest(saved, keep);
+    if (finished.length > 0) showHistory(finished);
+    return;
+  }
 
   const today: Partial<TodayWorkout> = { ...(saved.today ?? {}) };
   if (finished.length > 0) today.finished = finished;
@@ -305,7 +320,7 @@ function fill(saved: Loaded) {
   }
   setTodayWorkout(today);
 
-  if (saved.workoutScreen && !plan.clearWorkout) restoreWorkoutScreenState(saved.workoutScreen);
+  if (saved.workoutScreen && !plan.clearWorkout && !keep.has('workout_screen')) restoreWorkoutScreenState(saved.workoutScreen);
 
   if (session) {
     workoutDay = plan.workoutInProgress || plan.unfinishedEarlier ? session.workoutDay : '';
@@ -323,17 +338,23 @@ function fill(saved: Loaded) {
     // Also sets how many are picked in each muscle group, which Home's Today card reads.
     setPicked(session.pickedExercises);
   }
-  returnToWorkout = plan.returnToWorkout;
+  // Only while the app opens: a late answer never moves the person to another screen.
+  if (stage === 'loading') returnToWorkout = plan.returnToWorkout;
 
-  if (saved.settings && isGoal(saved.settings.goal) && isStyle(saved.settings.style)) {
-    restoreWorkoutSettings({ goal: saved.settings.goal, style: saved.settings.style });
-    setSession({ goal: goalFor(saved.settings.goal).inline });
-  }
-  if (saved.stats) setStats(saved.stats);
-  if (saved.savedWorkouts) restoreSavedStore(saved.savedWorkouts);
+  fillRest(saved, keep);
   if (finished.length > 0) showHistory(finished);
   // Yesterday's picks clear, unless the workout they belong to is still open.
   clearPicksIfNewDay();
+}
+
+/** Workout settings, Stats notes and Saved workouts, each unless the person changed it in this run already. */
+function fillRest(saved: Loaded, keep: ReadonlySet<SliceKey>) {
+  if (!keep.has('settings') && saved.settings && isGoal(saved.settings.goal) && isStyle(saved.settings.style)) {
+    restoreWorkoutSettings({ goal: saved.settings.goal, style: saved.settings.style });
+    setSession({ goal: goalFor(saved.settings.goal).inline });
+  }
+  if (!keep.has('stats') && saved.stats) setStats(saved.stats);
+  if (!keep.has('saved_workouts') && saved.savedWorkouts) restoreSavedStore(saved.savedWorkouts);
 }
 
 // ---- a fresh start ----------------------------------------------------------------------------------------------------
@@ -411,24 +432,85 @@ export const canEraseOnPhone = process.env.EXPO_PUBLIC_USE_SERVER !== '1';
 /** The longest the splash waits for the phone's storage. Reading takes a few hundredths of a second. */
 const LOAD_LIMIT_MS = 5000;
 
-async function start() {
-  stage = 'loading';
+/**
+ * Test builds only: ?rememberDelay=7000 makes the storage answer that many milliseconds late, and ?rememberFail=1
+ * makes it never answer, so check-remember.py can prove the slow and the broken cases. Never in a release build.
+ */
+function testStorageTrouble(): { delay: number; fail: boolean } {
+  if (!testBuild || Platform.OS !== 'web' || typeof window === 'undefined') return { delay: 0, fail: false };
+  try {
+    const query = new URLSearchParams(window.location.search);
+    // ?rememberFail=1 holds for the tab, so a check can open another screen of the same broken run.
+    if (query.get('rememberFail') === '1') window.sessionStorage.setItem('gymbro.rememberFail', '1');
+    const fail = query.get('rememberFail') === '1' || window.sessionStorage.getItem('gymbro.rememberFail') === '1';
+    return { delay: Math.max(0, Number(query.get('rememberDelay')) || 0), fail };
+  } catch {
+    return { delay: 0, fail: false };
+  }
+}
+
+/** Opens the phone's storage and reads it. Never throws: a storage that cannot be opened never answers (null). */
+function openAndLoad(): { opened: PhoneMemory | null; loading: Promise<Loaded | null> } {
+  const trouble = testStorageTrouble();
+  if (trouble.fail) return { opened: null, loading: new Promise<null>(() => {}) };
   try {
     const opened = openPhoneMemory();
-    const found = await Promise.race([opened.load(), new Promise<null>((resolve) => setTimeout(() => resolve(null), LOAD_LIMIT_MS))]);
-    if (found === null) {
-      // The storage did not answer. The app opens anyway, in memory, and saves nothing this run, so whatever is on
-      // the phone is left as it is for the next open.
-      console.warn('[remember] the phone storage did not answer in time; nothing is read or saved this run');
-    } else {
-      memory = opened;
-      loaded = found;
-      for (const problem of found.problems) console.warn('[remember]', problem);
-      fill(found);
-    }
+    const read = opened.load();
+    const loading = trouble.delay > 0 ? new Promise<Loaded>((resolve) => setTimeout(() => void read.then(resolve), trouble.delay)) : read;
+    return { opened, loading };
   } catch (error) {
-    // Never stop the app from opening: it runs as before, in memory.
-    console.warn('[remember] could not read what was saved on this phone', error);
+    console.warn('[remember] could not open the storage on this phone', error);
+    return { opened: null, loading: Promise.resolve(null) };
+  }
+}
+
+/** A read still waiting for the storage after the app opened (see start). */
+let lateLoad: Promise<void> | null = null;
+
+/** The storage was read: from now on every change is saved. */
+function startSaving(opened: PhoneMemory, found: Loaded) {
+  memory = opened;
+  loaded = found;
+  for (const problem of found.problems) console.warn('[remember]', problem);
+}
+
+/**
+ * The storage answered after the app had already opened (it took longer than LOAD_LIMIT_MS). What was saved is put
+ * back, except the records the person changed meanwhile: those keep what is on screen and are saved, and workouts
+ * finished meanwhile are added to the saved ones. Nothing saved is written over without having been read first.
+ */
+function arrivedLate(opened: PhoneMemory, found: Loaded) {
+  startSaving(opened, found);
+  const keep = new Set<SliceKey>(slices.filter((slice) => !same(lastSaved.get(slice.key), slice.part())).map((slice) => slice.key));
+  const runFinished = getTodayWorkout().finished === lastFinished ? [] : getTodayWorkout().finished;
+  if (!erasing) fill(found, keep, runFinished);
+  // Saved from here on: the records kept from this run, and the workouts finished in it, are written now.
+  for (const slice of slices) if (!keep.has(slice.key)) lastSaved.set(slice.key, slice.part());
+  lastFinished = runFinished.length > 0 ? null : getTodayWorkout().finished;
+  lastPicks = picksNow();
+  setSaveTrouble(false);
+  changed();
+}
+
+async function start() {
+  stage = 'loading';
+  const { opened, loading } = openAndLoad();
+  const found = await Promise.race([loading, new Promise<'late'>((resolve) => setTimeout(() => resolve('late'), LOAD_LIMIT_MS))]);
+  if (found === 'late' && opened) {
+    // The storage did not answer in time. The app opens anyway and keeps asking in the background; nothing is saved
+    // until it answers, so whatever is on the phone is never written over unread. A small notice says so meanwhile.
+    console.warn('[remember] the phone storage did not answer in time; saving starts once it answers');
+    setSaveTrouble(true);
+    lateLoad = loading.then((late) => {
+      lateLoad = null;
+      if (late) arrivedLate(opened, late);
+    });
+  } else if (found && found !== 'late' && opened) {
+    startSaving(opened, found);
+    fill(found);
+  } else {
+    // The storage cannot be opened: the app runs in memory, as it did before, and says it cannot save.
+    setSaveTrouble(true);
   }
   // What is in the stores now is what is on the phone: only later changes are written. When yesterday's picks
   // were cleared on opening, the records holding them are not on the phone yet, so they are written once.
@@ -453,6 +535,31 @@ async function start() {
   stage = 'ready';
   if (clearedOnOpen) changed();
   readyListeners.forEach((listener) => listener());
+}
+
+// ---- when the phone cannot save ---------------------------------------------------------------------------------------
+
+let saveTrouble = false;
+const troubleListeners = new Set<() => void>();
+
+function setSaveTrouble(next: boolean) {
+  if (saveTrouble === next) return;
+  saveTrouble = next;
+  troubleListeners.forEach((listener) => listener());
+}
+
+/** True while this phone's storage is not answering, so nothing is being saved (Home shows a small notice). */
+export function useSaveTrouble(): boolean {
+  return useSyncExternalStore(
+    (listener) => {
+      troubleListeners.add(listener);
+      return () => {
+        troubleListeners.delete(listener);
+      };
+    },
+    () => saveTrouble,
+    () => false
+  );
 }
 
 if (wanted()) void start();

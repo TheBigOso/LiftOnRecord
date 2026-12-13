@@ -599,6 +599,36 @@ async def flow(run):
     ok(await text(pg, 'last-session-numbers') == '1 set, 1,350 lb moved', f"{s} T Last session after the second workout: {await text(pg, 'last-session-numbers')!r}")
     ok(await text(pg, 'last-session-change') == '-1,160 lb from last time', f"{s} T from last time: {await text(pg, 'last-session-change')!r}")
     await pg.close()
+
+    # -- U. A slow or broken storage never loses saved data silently (validation of GYM-257.1, risks 1 and 2) --------
+    # Slow: the storage answers 7 s late, after the app has opened (it waits at most 5 s).
+    pg = await run.open('/?rememberDelay=7000')
+    ok(await find(pg, 'group-Chest', 8000) is not None, f'{s} U the app did not open while the storage was slow')
+    ok(await find(pg, 'save-trouble', 2000) is not None and (await text(pg, 'save-trouble') or '').strip() == "Can't save on this phone right now", f"{s} U no notice while the storage was slow: {await text(pg, 'save-trouble', 300)!r}")
+    waiting = await pg.evaluate('JSON.parse(JSON.stringify(window.__remember.state()))')
+    ok(waiting['today']['finished'] == [], f"{s} U saved workouts were shown before the storage answered")
+    ok(await tap(pg, 'star-Arms'), f'{s} U could not star Arms while waiting')
+    await pg.wait_for_function('window.__remember.loaded() !== null', timeout=12000)
+    await pg.wait_for_timeout(600)
+    ok(await find(pg, 'save-trouble', 500) is None, f'{s} U the notice stayed after the storage answered')
+    late = await remembered(pg)
+    ok(len(late['today']['finished']) == 2, f"{s} U the saved workouts did not come back when the storage answered late: {len(late['today']['finished'])}")
+    ok('Arms' in late['session']['starredGroups'], f'{s} U the star set while waiting was lost: {late["session"]["starredGroups"]}')
+    ok(await text(pg, 'last-session-numbers') == '1 set, 1,350 lb moved', f"{s} U Last session after the late answer: {await text(pg, 'last-session-numbers')!r}")
+    await pg.close(); pg = await run.open('/')
+    again = await remembered(pg)
+    ok(len(again['today']['finished']) == 2 and 'Arms' in again['session']['starredGroups'], f"{s} U after the late answer, saving did not start or wrote over saved data: {len(again['today']['finished'])} {again['session']['starredGroups']}")
+    ok(await find(pg, 'save-trouble', 300) is None, f'{s} U the notice shows with a working storage')
+    await pg.close()
+    # Broken: the storage never answers. The notice stays, and nothing saved is touched.
+    pg = await run.open('/?rememberFail=1')
+    ok(await find(pg, 'group-Chest', 8000) is not None, f'{s} U the app did not open with a broken storage')
+    await pg.wait_for_timeout(1500)
+    ok(await find(pg, 'save-trouble', 500) is not None, f'{s} U no notice with a broken storage')
+    await pg.close()
+    pg = await run.open('/')
+    ok(len((await remembered(pg))['today']['finished']) == 2, f'{s} U the saved workouts were lost after the broken run')
+    await pg.close()
     await run.ctx.close()
 
     # -- L. The other check scripts keep their fresh start ------------------------------------------------------------
