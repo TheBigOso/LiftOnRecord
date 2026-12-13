@@ -1,0 +1,25 @@
+migrations ok, tests passed 45, failed 0
+
+# Worker
+test jobs::notices::tests::points_follow_the_ticket ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test cleanups_remove_old_removed_workouts_and_unconfirmed_accounts ... ok
+test f4_an_edit_that_lowers_a_weight_still_counts ... ok
+test f4_an_edit_within_the_limit_is_not_held ... ok
+test f4_editing_a_135_lb_set_to_400_lb_is_held ... ok
+test f4_new_400_lb_lift_after_a_135_lb_best_is_held ... ok
+test findable_hashes_follow_emails_and_phones ... ok
+test leaderboard_rows_follow_the_pro_rules_and_units ... ok
+test notices_skip_missed_points_retry_failures_and_drop_dead_tokens ... ok
+test pro_end_notices_go_out_once_at_30_14_and_3_days ... ok
+test pro_turns_off_at_the_end_of_the_paid_period ... ok
+test revenuecat_events_drive_the_plan_and_the_periods ... ok
+test revenuecat_purchase_before_the_profile_is_applied_when_sent_again ... ok
+test sets_are_stamped_by_when_they_were_lifted ... ok
+test suspicious_new_sets_are_held_for_review_once ... ok
+test the_scheduler_takes_every_job ... ok
+test two_stamp_runs_at_once_judge_each_new_set_once ... ok
+test warm_up_sets_are_never_held_or_the_previous_best ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
