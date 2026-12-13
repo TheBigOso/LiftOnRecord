@@ -76,8 +76,9 @@ async def run(size, reps):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         for rep in range(reps):
-            # 1 Free: only the locked card, and Go Pro opens the Go Pro screen (GYM-94)
-            await go(pg)
+            # 1 Free: only the locked card, and Go Pro opens the Go Pro screen (GYM-94).
+            # Everyone is Pro for now (GYM-289), so the hidden Free plan opens with ?plan=free (#936).
+            await go(pg, '?plan=free')
             ok(await shown(pg, 'coach-locked'), f'{size} Free: no locked card')
             ok(not await shown(pg, 'coach-input', 300) and not await shown(pg, 'coach-next', 300) and not await shown(pg, 'coach-panel', 300), f'{size} Free sees Pro parts')
             ok(await tap(pg, 'coach-go-pro') and await on(pg, '/go-pro'), f'{size} Go Pro went to {await path(pg)}')
@@ -230,7 +231,7 @@ async def run(size, reps):
             await typeinto(pg, 'how heavy?'); await tap(pg, 'coach-send')
             mm = await msgs(pg)
             ok(len(mm) == n + 2 and 'About Gorilla Row: how heavy?' in mm[-2]['text'] and 'Gorilla Row' in mm[-1]['text'], f'{size} about message {mm[-2:]}')
-            await go(pg, '?about=Gorilla%20Row')
+            await go(pg, '?plan=free&about=Gorilla%20Row')
             ok(await shown(pg, 'coach-locked') and not await shown(pg, 'coach-input', 300), f'{size} Free with about shows the box')
             # 8 Talk (stand-in)
             await go(pg, '?plan=pro')

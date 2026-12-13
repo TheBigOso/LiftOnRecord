@@ -24,6 +24,8 @@ async def msg(pg,t='sign-in-message'):
     return (await pg.inner_text(T(t))).strip()
 async def focused(pg):
     return await pg.evaluate("document.activeElement && document.activeElement.getAttribute('data-testid')")
+# Everyone is Pro for now (GYM-289), so the checks that expect the Free plan's ad open with FREE_Q, ?plan=free (#936).
+FREE_Q='?signedOut=1&plan=free'
 async def fresh(pg,base,q='?signedOut=1'):
     await pg.goto(base+'/sign-in'+q,wait_until='networkidle'); await pg.wait_for_selector(T('sign-in'),timeout=8000); await pg.wait_for_timeout(300)
 async def fill(pg,e=None,p=None):
@@ -63,7 +65,7 @@ async def run(size,reps,mode):
         pg=await b.new_page(viewport={'width':w,'height':h})
         errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
         for rep in range(reps):
-            await fresh(pg,base)
+            await fresh(pg,base,FREE_Q)
             # 1 every control is on the screen, nothing sideways
             for t in ['tagline','continue-apple','continue-google','continue-facebook','email','password','forgot-password','sign-in','create-account','email-link']:
                 ok(await pg.is_visible(T(t)+' >> visible=true'), f'{size} {t} not visible')
@@ -112,11 +114,13 @@ async def run(size,reps,mode):
             await fill(pg,'me@example.com','whatever'); await click(pg,'sign-in'); ok(await on(pg,'/ad'), f'{size} Free sign in went to {await pg.evaluate("location.pathname")}')
             # Pro goes to Home
             await fresh(pg,base,'?signedOut=1&plan=pro'); await fill(pg,'me@example.com','whatever'); await click(pg,'sign-in'); ok(await on(pg,'/'), f'{size} Pro sign in went to {await pg.evaluate("location.pathname")}')
+            # the default, with no plan in the address, is everyone Pro: sign in goes straight to Home, no ad (GYM-289.1)
+            await fresh(pg,base,'?signedOut=1'); await fill(pg,'me@example.com','whatever'); await click(pg,'sign-in'); ok(await on(pg,'/'), f'{size} default (everyone Pro) sign in went to {await pg.evaluate("location.pathname")}')
             # Enter in the password box signs in
-            await fresh(pg,base); await fill(pg,'me@example.com','whatever'); await pg.press(T('password'),'Enter'); ok(await on(pg,'/ad'), f'{size} Enter in password went to {await pg.evaluate("location.pathname")}')
+            await fresh(pg,base,FREE_Q); await fill(pg,'me@example.com','whatever'); await pg.press(T('password'),'Enter'); ok(await on(pg,'/ad'), f'{size} Enter in password went to {await pg.evaluate("location.pathname")}')
             await fresh(pg,base); await fill(pg,'me@example.com',''); await pg.press(T('email'),'Enter'); ok(await msg(pg)=='Enter your password.', f'{size} Enter in email with empty password {await msg(pg)!r}'); await pg.wait_for_timeout(200); ok(await focused(pg)=='password', f'{size} Enter in email focus {await focused(pg)}')
             await fresh(pg,base); await fill(pg,'bad',''); await pg.press(T('email'),'Enter'); await pg.wait_for_timeout(200); ok(await focused(pg)=='email', f'{size} Enter with a bad email left the cursor in {await focused(pg)}')
-            await fresh(pg,base); await fill(pg,'me@example.com','whatever'); await pg.press(T('email'),'Enter'); ok(await on(pg,'/ad'), f'{size} Enter in email went to {await pg.evaluate("location.pathname")}')
+            await fresh(pg,base,FREE_Q); await fill(pg,'me@example.com','whatever'); await pg.press(T('email'),'Enter'); ok(await on(pg,'/ad'), f'{size} Enter in email went to {await pg.evaluate("location.pathname")}')
             await fresh(pg,base); await fill(pg,'me@example.com',''); await pg.press(T('password'),'Enter'); ok(await msg(pg)=='Enter your password.', f'{size} Enter with empty password {await msg(pg)!r}')
             # 3 Forgot password opens its own step (GYM-228)
             await fresh(pg,base); await click(pg,'forgot-password')
@@ -206,7 +210,7 @@ async def run(size,reps,mode):
             ok(not await pg.is_visible(T('create-account-step')), f'{size} create step still showing after Back')
             await pg.wait_for_timeout(150); ok(await focused(pg)=='email', f'{size} focus after create Back on {await focused(pg)}')
             ok(await pg.input_value(T('email'))=='new2@example.com', f'{size} email not carried back from create: {await pg.input_value(T("email"))!r}')
-            await fill(pg,None,'x'); await click(pg,'sign-in'); ok(await on(pg,'/ad'), f'{size} short password refused on Sign in')
+            await fill(pg,None,'x'); await click(pg,'sign-in'); ok(await on(pg,'/'), f'{size} short password refused on Sign in (default, everyone Pro, goes Home)')
             # a fresh Create account with no email: the cursor starts in the email box
             await fresh(pg,base); await click(pg,'create-account'); await seen(pg,'signup-email'); await pg.wait_for_timeout(200)
             ok(await focused(pg)=='signup-email', f'{size} create focus with no email {await focused(pg)}')

@@ -28,9 +28,10 @@ export function equipmentKinds(idea: WorkoutIdea): EquipmentFilter[] {
   const text = idea.equipment.toLowerCase();
   const kinds: EquipmentFilter[] = [];
   if (text.includes('dumbbell')) kinds.push('Dumbbells');
-  if (text.includes('barbell')) kinds.push('Barbell');
+  if (['barbell', 'ez curl bar', 'trap bar'].some((word) => text.includes(word))) kinds.push('Barbell');
   if (text.includes('machine') || text.includes('cable')) kinds.push('Machines and cables');
-  const little = ['none', 'floor', 'chair', 'door', 'pull-up bar', 'dip bars'];
+  // Home kit counts as little: bands, a kettlebell, balls, a suspension trainer, rings (GYM-293.1).
+  const little = ['none', 'floor', 'chair', 'door', 'pull-up bar', 'dip bars', 'band', 'kettlebell', 'ball', 'suspension', 'rings'];
   const heavy = ['dumbbell', 'barbell', 'machine', 'cable', 'rack'];
   if (little.some((word) => text.includes(word)) && !heavy.some((word) => text.includes(word))) kinds.push('Little or none');
   return kinds;

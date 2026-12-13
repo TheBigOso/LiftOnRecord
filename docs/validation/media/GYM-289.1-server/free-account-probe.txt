@@ -1,0 +1,76 @@
+INSERT 0 1
+ act_as 
+ 
+
+ profile_made 
+ f
+
+ owner 
+ 
+
+=== Free account, switch state
+ switch | plan_row 
+--------+----------
+ t      | free
+
+ svc 
+ 
+
+ is_pro_on 
+ t
+
+ null_id | unknown_id 
+---------+------------
+ f       | f
+
+psql:/tmp/val1010_probe.sql:17: ERROR:  Say on or off
+HINT:  bad_switch
+CONTEXT:  PL/pgSQL function public.service_set_pro_for_everyone(boolean) line 4 at RAISE
+ service_set_pro_for_everyone 
+ f
+
+ is_pro_off 
+ f
+
+ service_set_pro_for_everyone 
+ t
+
+ act_as 
+ 
+
+=== signed-in person tries to flip / read the switch
+psql:/tmp/val1010_probe.sql:23: ERROR:  permission denied for function service_set_pro_for_everyone
+psql:/tmp/val1010_probe.sql:24: ERROR:  permission denied for table app_switches
+ pro_for_everyone 
+ t
+
+ owner 
+ 
+
+ act_as 
+ 
+
+ coach_on | lb_on 
+----------+-------
+ t        | t
+
+ svc 
+ 
+
+ service_set_pro_for_everyone 
+ f
+
+ act_as 
+ 
+
+ coach_off | lb_off 
+-----------+--------
+ f         | f
+
+ owner 
+ 
+
+ plan 
+ free
+
+ROLLBACK

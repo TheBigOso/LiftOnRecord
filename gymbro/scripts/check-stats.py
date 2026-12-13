@@ -93,6 +93,8 @@ async def on(pg, p, wait=3000):
 
 
 async def go(pg, q=''):
+    # Everyone is Pro for now (GYM-289), so an address that names no plan is checked as the hidden Free plan (#936).
+    if 'plan=' not in q and 'proEnds=' not in q: q = (q + '&' if q else '?') + 'plan=free'
     await pg.goto(BASE + '/stats' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 
@@ -118,6 +120,10 @@ async def run(size, reps):
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         desktop = w > 1024
         for rep in range(reps):
+            # 0 The default is everyone Pro (GYM-289): Stats opens with no locked card
+            await pg.goto(BASE + '/stats', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            ok(await absent(pg, 'stats-locked'), f'{size} default (everyone Pro): locked card shows')
+            ok(await shown(pg, 'stats-range'), f'{size} default (everyone Pro): no range buttons')
             # 1 Free from the menu: the locked card only, Go Pro opens Go Pro, back goes Home
             await go(pg)
             ok(await shown(pg, 'stats-locked'), f'{size} free: no locked card')
