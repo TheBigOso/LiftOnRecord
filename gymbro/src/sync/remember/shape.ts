@@ -42,6 +42,11 @@ export type RememberedSession = {
   unfinishedEarlier: boolean;
   /** The local day (YYYY-MM-DD) the workout in progress was started or last resumed on. Empty when none. */
   workoutDay: string;
+  /**
+   * The local day (YYYY-MM-DD) today's picks were last made or used on. Empty when unknown. On a later day they are
+   * cleared (picksExpired, Ryan 2026-12-12).
+   */
+  picksDay: string;
   showPplTags: boolean;
   plannedDays: Record<string, string[]>;
   coachOpened: boolean;
@@ -160,6 +165,7 @@ export function readSession(raw: unknown): RememberedSession | undefined {
     workoutInProgress: raw.workoutInProgress === true,
     unfinishedEarlier: raw.unfinishedEarlier === true,
     workoutDay: typeof raw.workoutDay === 'string' && DAY.test(raw.workoutDay) ? raw.workoutDay : '',
+    picksDay: typeof raw.picksDay === 'string' && DAY.test(raw.picksDay) ? raw.picksDay : '',
     showPplTags: raw.showPplTags === true,
     plannedDays: Object.fromEntries(Object.entries(readStringLists(raw.plannedDays)).filter(([day]) => DAY.test(day))),
     coachOpened: raw.coachOpened === true,
@@ -339,4 +345,19 @@ export function reopenPlan(input: {
   const day = input.workoutDay || (input.startedAt > 0 ? input.dayOf(input.startedAt) : '');
   const earlier = input.unfinishedEarlier || (day !== '' && day < input.today);
   return { workoutInProgress: !earlier, unfinishedEarlier: earlier, clearWorkout: false, returnToWorkout: !earlier };
+}
+
+// ---- a new day ----------------------------------------------------------------------------------------------------
+
+/**
+ * Ryan, 2026-12-12: "Clear picks each new day." True when today's picks (the ticked muscle groups, the picked
+ * exercises and their planned sets) were made on an earlier local day and should be cleared, so he picks again.
+ * History, last time's numbers, stars and settings are not picks and always stay.
+ *
+ * A workout that is still open (in progress, or from an earlier day and never finished) keeps its picks: Home's
+ * Unfinished workout card (Resume workout, Finish it now) decides what happens to it, never a silent wipe.
+ * An unknown day (empty: data saved before this rule) counts as an earlier day.
+ */
+export function picksExpired(input: { picksDay: string; today: string; workoutOpen: boolean }): boolean {
+  return !input.workoutOpen && input.picksDay < input.today;
 }

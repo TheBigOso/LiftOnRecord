@@ -25,6 +25,7 @@ export { mergeHistory, phoneHistory, type PhoneHistoryLine } from './history';
 export { PhoneMemory, type Loaded, type MemoryStatus } from './phone-memory';
 export {
   REMEMBER_VERSION,
+  picksExpired,
   reopenPlan,
   type Remembered,
   type RememberedFinished,

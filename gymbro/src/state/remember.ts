@@ -22,6 +22,12 @@
  * opens, and the root layout opens the Workout screen straight away. One started on an earlier day shows Home's
  * Unfinished workout card (Resume workout, Finish it now), the same rule the server build uses (GYM-93).
  *
+ * A new day (Ryan, 2026-12-12, "Clear picks each new day"): today's ticked muscle groups, picked exercises and
+ * their planned sets clear on a new local day, so he picks again. History, last time's numbers, stars and settings
+ * stay. A workout still open from an earlier day keeps its picks until Home's Unfinished workout card is answered:
+ * Resume workout makes them today's, Finish it now saves the checked sets and then clears them. Checked when the app
+ * opens, when it comes back to the front, and when an older unfinished workout is closed.
+ *
  * Server builds (EXPO_PUBLIC_USE_SERVER=1) are untouched: nothing here runs, and the sync engine keeps the local
  * store to itself.
  *
@@ -32,7 +38,7 @@
  */
 
 import { useSyncExternalStore } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import type { HistoryEntry } from '@/home/history';
 import { setPicked } from '@/pick/picks';
@@ -43,6 +49,7 @@ import {
   mergeHistory,
   openPhoneMemory,
   phoneHistory,
+  picksExpired,
   reopenPlan,
   type Loaded,
   type PhoneMemory,
@@ -94,6 +101,14 @@ let baseHistory: HistoryEntry[] = [];
 const unitByWorkout = new Map<number, Units>();
 /** The local day the workout in progress was started or last resumed on. */
 let workoutDay = '';
+/** The local day today's picks were last made or used on (Ryan, 2026-12-12: they clear on a new day). */
+let picksDay = '';
+/** What the picks were at the last save, to see whether a press changed them. */
+let lastPicks: unknown[] = [];
+/** A workout was open (in progress, or unfinished from an earlier day) at the last save. */
+let lastOpen = false;
+/** Yesterday's picks were cleared while the app opened: the cleared records are saved once it is ready. */
+let clearedOnOpen = false;
 
 function unitOf(workout: FinishedWorkout): Units {
   return unitByWorkout.get(workout.finishedAt) ?? getTodayWorkout().units;
@@ -111,6 +126,7 @@ function sessionPart() {
     workoutInProgress: s.workoutInProgress,
     unfinishedEarlier: s.unfinishedEarlier,
     workoutDay,
+    picksDay,
     showPplTags: s.showPplTags,
     plannedDays: s.plannedDays,
     coachOpened: s.coachOpened,
@@ -178,8 +194,23 @@ function flush() {
   flushAsked = false;
   if (!memory) return;
   const session = getSession();
+  const today = localDay();
+  const open = session.workoutInProgress || session.unfinishedEarlier;
+  // An older unfinished workout was just closed with Finish it now (it was never resumed today).
+  const closedOlder = lastOpen && !open && !lastInProgress;
+  const picks = picksNow();
+  const picksChanged = picks.some((value, index) => value !== lastPicks[index]);
+  if (closedOlder && picksExpired({ picksDay, today, workoutOpen: false })) {
+    // Its checked sets are saved; its picks were yesterday's, so they clear now (this press saves again after).
+    clearPicks();
+  } else if (session.workoutInProgress || lastInProgress || picksChanged) {
+    // Picked, changed or trained with today (finishing counts too): they are today's picks.
+    picksDay = today;
+  }
+  lastPicks = picksNow();
+  lastOpen = open;
   // The day a workout starts (or is resumed) is kept, so the next open can tell today's workout from an older one.
-  if (session.workoutInProgress && !lastInProgress) workoutDay = localDay();
+  if (session.workoutInProgress && !lastInProgress) workoutDay = today;
   if (!session.workoutInProgress && !session.unfinishedEarlier) workoutDay = '';
   lastInProgress = session.workoutInProgress;
 
@@ -199,6 +230,34 @@ function flush() {
     lastSaved.set(slice.key, part);
     memory.saveSlice(slice.key, part);
   }
+}
+
+/** Today's picks: the ticked groups, the picked exercises, their planned sets and the workout's name. */
+function picksNow(): unknown[] {
+  const today = getTodayWorkout();
+  const session = getSession();
+  return [session.selectedGroups, session.pickedExercises, today.sets, today.name, today.currentExercise];
+}
+
+/**
+ * Clears today's picks (Ryan, 2026-12-12: "Clear picks each new day"): the ticked muscle groups, the picked
+ * exercises and their planned sets, the workout's name and the open exercise. History, last time's numbers, stars,
+ * settings and saved workouts stay.
+ */
+function clearPicks() {
+  picksDay = localDay();
+  if (stage === 'loading') clearedOnOpen = true;
+  setPicked([]);
+  setSession({ selectedGroups: [], pickStep: 'groups', pickStepLeft: 'groups', addExercisesAsk: false });
+  setTodayWorkout({ sets: {}, name: '', currentExercise: '' });
+  restoreWorkoutScreenState({ removed: {}, swappedOut: [] });
+}
+
+/** On opening, or coming back to the front: yesterday's picks clear unless a workout is still open. */
+function clearPicksIfNewDay() {
+  const session = getSession();
+  const workoutOpen = session.workoutInProgress || session.unfinishedEarlier;
+  if (picksExpired({ picksDay, today: localDay(), workoutOpen })) clearPicks();
 }
 
 /** "Last time" for every exercise done on this phone, in front of the lines that were there before. */
@@ -250,6 +309,7 @@ function fill(saved: Loaded) {
 
   if (session) {
     workoutDay = plan.workoutInProgress || plan.unfinishedEarlier ? session.workoutDay : '';
+    picksDay = session.picksDay;
     setSession({
       selectedGroups: session.selectedGroups,
       starredGroups: session.starredGroups,
@@ -272,6 +332,8 @@ function fill(saved: Loaded) {
   if (saved.stats) setStats(saved.stats);
   if (saved.savedWorkouts) restoreSavedStore(saved.savedWorkouts);
   if (finished.length > 0) showHistory(finished);
+  // Yesterday's picks clear, unless the workout they belong to is still open.
+  clearPicksIfNewDay();
 }
 
 /** The longest the splash waits for the phone's storage. Reading takes a few hundredths of a second. */
@@ -296,18 +358,28 @@ async function start() {
     // Never stop the app from opening: it runs as before, in memory.
     console.warn('[remember] could not read what was saved on this phone', error);
   }
-  // What is in the stores now is what is on the phone: only later changes are written.
-  for (const slice of slices) lastSaved.set(slice.key, slice.part());
+  // What is in the stores now is what is on the phone: only later changes are written. When yesterday's picks
+  // were cleared on opening, the records holding them are not on the phone yet, so they are written once.
+  const clearedKeys: SliceKey[] = ['today', 'workout_screen', 'session'];
+  for (const slice of slices) if (!(clearedOnOpen && clearedKeys.includes(slice.key))) lastSaved.set(slice.key, slice.part());
   lastFinished = getTodayWorkout().finished;
   lastInProgress = getSession().workoutInProgress;
+  lastOpen = lastInProgress || getSession().unfinishedEarlier;
+  lastPicks = picksNow();
   if (lastInProgress && !workoutDay) workoutDay = localDay();
+  if (!picksDay) picksDay = localDay();
   subscribeSession(changed);
   subscribeTodayWorkout(changed);
   subscribeWorkoutScreenState(changed);
   subscribeWorkoutSettings(changed);
   subscribeStats(changed);
   subscribeSaved(changed);
+  // A phone often keeps the app in the background overnight: coming back to the front on a new day clears too.
+  AppState.addEventListener('change', (next) => {
+    if (next === 'active' && memory) clearPicksIfNewDay();
+  });
   stage = 'ready';
+  if (clearedOnOpen) changed();
   readyListeners.forEach((listener) => listener());
 }
 

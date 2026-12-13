@@ -26,7 +26,7 @@ import type { LocalStore, Row } from '../types';
 
 import { mergeHistory, phoneHistory } from './history';
 import { PhoneMemory } from './phone-memory';
-import { FINISHED_TABLE, REMEMBER_VERSION, STATE_TABLE, VERSION_KEY, migrate, readFinished, readSet, readToday, reopenPlan, type Stored } from './shape';
+import { FINISHED_TABLE, REMEMBER_VERSION, STATE_TABLE, VERSION_KEY, migrate, picksExpired, readFinished, readSession, readSet, readToday, reopenPlan, type Stored } from './shape';
 
 // ---- the three stores ---------------------------------------------------------------------------------------------
 
@@ -134,6 +134,7 @@ const sample = {
     workoutInProgress: true,
     unfinishedEarlier: false,
     workoutDay: '2026-12-12',
+    picksDay: '2026-12-12',
     showPplTags: true,
     plannedDays: { '2026-12-13': ['Legs'] },
     coachOpened: true,
@@ -693,4 +694,26 @@ test('a workout that is already in the finished list is not in progress any more
   assert.equal(reopen({ finishedStarts: [NOON - 5, undefined] }).clearWorkout, false);
   // With no start time there is nothing to compare.
   assert.equal(reopen({ startedAt: 0, finishedStarts: [undefined] }).clearWorkout, false);
+});
+
+// ---- a new day (Ryan, 2026-12-12: "Clear picks each new day") ------------------------------------------------------
+
+test('a new day: yesterday\'s picks clear, today\'s stay', () => {
+  assert.equal(picksExpired({ picksDay: '2026-12-11', today: '2026-12-12', workoutOpen: false }), true);
+  assert.equal(picksExpired({ picksDay: '2026-11-30', today: '2027-01-02', workoutOpen: false }), true);
+  assert.equal(picksExpired({ picksDay: '2026-12-12', today: '2026-12-12', workoutOpen: false }), false);
+  // The phone's clock moved back (travel, a manual change): picks from "tomorrow" are not cleared.
+  assert.equal(picksExpired({ picksDay: '2026-12-13', today: '2026-12-12', workoutOpen: false }), false);
+  // Saved before this rule (no day): counts as an earlier day.
+  assert.equal(picksExpired({ picksDay: '', today: '2026-12-12', workoutOpen: false }), true);
+});
+
+test('a new day: the picks of a workout still open (in progress, or the Unfinished workout card) are never wiped', () => {
+  assert.equal(picksExpired({ picksDay: '2026-12-11', today: '2026-12-12', workoutOpen: true }), false);
+  assert.equal(picksExpired({ picksDay: '', today: '2026-12-12', workoutOpen: true }), false);
+});
+
+test('a new day: the picks day is saved with the session and read back; a broken one reads as unknown', () => {
+  assert.equal(readSession({ picksDay: '2026-12-12' })?.picksDay, '2026-12-12');
+  for (const bad of [undefined, 20261212, '12/12/2026', '2026-12-12T08:00', null]) assert.equal(readSession({ picksDay: bad })?.picksDay, '');
 });

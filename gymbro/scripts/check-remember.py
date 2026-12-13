@@ -37,6 +37,8 @@ STATE_KEY = 'gymbro.sync.rows.phone_state'
 FINISHED_KEY = 'gymbro.sync.rows.phone_finished'
 META_KEY = 'gymbro.sync.meta'
 fails = []; checks = 0
+# Yesterday as YYYY-MM-DD in the browser's own time zone (a JavaScript function, for page.evaluate).
+YESTERDAY = "() => { const d = new Date(Date.now() - 86400000); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }"
 
 
 def ok(cond, msg):
@@ -390,6 +392,7 @@ async def flow(run):
       const day = new Date(Date.now() - 86400000);
       const pad = n => String(n).padStart(2, '0');
       table.session.body.workoutDay = `${{day.getFullYear()}}-${{pad(day.getMonth() + 1)}}-${{pad(day.getDate())}}`;
+      table.session.body.picksDay = table.session.body.workoutDay;
       table.today.body.startedAt -= 86400000;
       localStorage.setItem('{STATE_KEY}', JSON.stringify(table));
     }}""")
@@ -400,6 +403,8 @@ async def flow(run):
     late = await remembered(pg)
     ok(late['session']['unfinishedEarlier'] is True and late['session']['workoutInProgress'] is False, f"{s} I flags the next day: {late['session']}")
     ok(late['today']['sets'] == night['today']['sets'], f'{s} I the unfinished workout lost its sets')
+    # Ryan, 2026-12-12: picks clear each new day, but not the picks of a workout that is still open.
+    ok(late['session']['pickedExercises'] == night['session']['pickedExercises'] and late['session']['selectedGroups'] == night['session']['selectedGroups'], f"{s} I the unfinished workout's picks were cleared: {late['session']['pickedExercises']}")
     # Closed and opened again without answering: the card is still there.
     await pg.close(); pg = await run.open('/')
     ok(await find(pg, 'unfinished-card') is not None and await path(pg) == '/', f'{s} I the Unfinished workout card did not stay')
@@ -416,6 +421,46 @@ async def flow(run):
     saved_rows = await pg.evaluate(f"Object.keys(JSON.parse(localStorage.getItem('{FINISHED_KEY}')))")
     ok(len(saved_rows) == 2, f'{s} I finished workouts are not one row each: {saved_rows}')
 
+    # -- I2. A new day clears the picks (Ryan, 2026-12-12) ------------------------------------------------------------
+    await pg.goto(BASE + '/', wait_until='networkidle'); await pg.wait_for_timeout(700)
+    kept_before = await remembered(pg)
+    ok(kept_before['session']['pickedExercises'] != [] and kept_before['session']['picksDay'] == await pg.evaluate(YESTERDAY.replace('86400000', '0')), f"{s} I2 today's picks are not marked as today's: {kept_before['session']['picksDay']!r}")
+    await pg.evaluate(f"() => {{ const t = JSON.parse(localStorage.getItem('{STATE_KEY}')); t.session.body.picksDay = ({YESTERDAY})(); localStorage.setItem('{STATE_KEY}', JSON.stringify(t)); }}")
+    await pg.close(); pg = await run.open('/')
+    fresh = await remembered(pg)
+    ok(fresh['session']['selectedGroups'] == [] and fresh['session']['pickedExercises'] == [], f"{s} I2 yesterday's groups or picks did not clear: {fresh['session']['selectedGroups']} {fresh['session']['pickedExercises']}")
+    ok(fresh['today']['sets'] == {} and fresh['today']['name'] == '', f"{s} I2 yesterday's planned sets or name did not clear: {fresh['today']['sets']} {fresh['today']['name']!r}")
+    ok(await attr(pg, 'group-Chest', 'aria-checked') == 'false', f'{s} I2 Home still shows Chest ticked on a new day')
+    ok(len(fresh['today']['finished']) == 2, f"{s} I2 a new day lost finished workouts: {len(fresh['today']['finished'])}")
+    ok('Legs' in fresh['session']['starredGroups'] and INCLINE in fresh['session']['starredExercises'], f'{s} I2 a new day lost the stars')
+    ok(fresh['settings'] == {'goal': 'strength', 'style': 'pyramid'} and fresh['today']['units'] == 'lb', f"{s} I2 a new day lost the settings: {fresh['settings']} {fresh['today']['units']}")
+    history = {line['id']: line for line in fresh['history']}
+    ok(history.get(BENCH, {}).get('onPhone') is True, f"{s} I2 a new day lost last time's numbers: {history.get(BENCH)}")
+    # The clear is saved: opening again the same day does not bring yesterday's picks back.
+    await pg.close(); pg = await run.open('/')
+    again = await remembered(pg)
+    ok(again['session']['pickedExercises'] == [] and again['session']['picksDay'] == kept_before['session']['picksDay'], f"{s} I2 the cleared picks came back: {again['session']['pickedExercises']}")
+    # Finish it now on an older unfinished workout saves its checked sets, then clears its picks.
+    ok(await tap(pg, 'group-Chest') and await tap(pg, 'next-pick') and await on_path(pg, '/pick-exercises'), f'{s} I2 could not pick Chest again')
+    ok(await tap(pg, f'ex-pick-{BENCH}') and await tap(pg, 'lets-go') and await tap(pg, 'start-workout-pick') and await on_path(pg, '/workout'), f'{s} I2 could not start a third workout')
+    ok(await check_off(pg, 1), f'{s} I2 could not check off a set in the third workout')
+    await remembered(pg)
+    await pg.evaluate(f"""() => {{
+      const t = JSON.parse(localStorage.getItem('{STATE_KEY}'));
+      t.session.body.workoutDay = t.session.body.picksDay = ({YESTERDAY})();
+      t.today.body.startedAt -= 86400000;
+      localStorage.setItem('{STATE_KEY}', JSON.stringify(t));
+    }}""")
+    await pg.close(); pg = await run.open('/')
+    ok(await find(pg, 'unfinished-card') is not None, f'{s} I2 no Unfinished workout card for the third workout')
+    ok((await remembered(pg))['session']['pickedExercises'] == [BENCH], f'{s} I2 the open workout lost its picks on a new day')
+    ok(await tap(pg, 'unfinished-finish'), f'{s} I2 no Finish it now')
+    closed = await remembered(pg)
+    ok(len(closed['today']['finished']) == 3 and closed['session']['unfinishedEarlier'] is False, f"{s} I2 Finish it now did not save the older workout: {len(closed['today']['finished'])}")
+    ok(closed['session']['pickedExercises'] == [] and closed['session']['selectedGroups'] == [] and closed['today']['sets'] == {}, f"{s} I2 Finish it now left yesterday's picks: {closed['session']['pickedExercises']} {closed['session']['selectedGroups']}")
+    message = await text(pg, 'today-message', 1500)
+    ok(message is not None and 'Workout finished.' in message and 'saved' in message, f'{s} I2 the message after Finish it now: {message!r}')
+
     # -- J. Broken saved data never stops the app ---------------------------------------------------------------------
     good_finished = await pg.evaluate(f"localStorage.getItem('{FINISHED_KEY}')")
     await pg.evaluate(f"""() => localStorage.setItem('{STATE_KEY}', '{{"session":{{"id":"session","body":{{"pickedExercises":["barbell-be')""")
@@ -423,7 +468,7 @@ async def flow(run):
     ok(await find(pg, 'group-Chest') is not None, f'{s} J the app did not open with a cut-off record')
     info = await start_info(pg)
     broke = await remembered(pg)
-    ok(info['loaded']['status'] == 'loaded' and info['loaded']['finished'] == 2, f"{s} J the finished workouts were lost with the other record broken: {info['loaded']}")
+    ok(info['loaded']['status'] == 'loaded' and info['loaded']['finished'] == 3, f"{s} J the finished workouts were lost with the other record broken: {info['loaded']}")
     ok(broke['session']['pickedExercises'] == [] and broke['session']['selectedGroups'] == [], f'{s} J the broken record did not start fresh')
     for bad in ('not json at all', '{"a":', '[1,2,3]', 'null'):
         await pg.evaluate(f"""bad => {{ localStorage.setItem('{STATE_KEY}', bad); localStorage.setItem('{FINISHED_KEY}', bad); localStorage.setItem('{META_KEY}', bad); }}""", bad)
