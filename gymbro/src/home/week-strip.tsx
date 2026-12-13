@@ -179,11 +179,15 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
   useEffect(() => {
     pageNow.current = page;
   });
+  /** When the last swipe paged the week, so the click that ends a mouse drag does not also pick a day. */
+  const swipedAt = useRef(0);
   const endAt = (to: Point | null) => {
     const start = from.current;
     from.current = null;
     const step = swipeBetween(start, to);
-    if (step !== 0) pageNow.current(step);
+    if (step === 0) return;
+    swipedAt.current = Date.now();
+    pageNow.current(step);
   };
   const row = useRef<React.ComponentRef<typeof View>>(null);
   useEffect(() => {
@@ -194,21 +198,25 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
     const down = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
       from.current = pointOf(event);
-      // Hold the pointer, so the release is reported here even when the mouse has been dragged off the strip.
-      try {
-        node.setPointerCapture(event.pointerId);
-      } catch {
-        // Older browsers without pointer capture: the release is still caught when it happens over the strip.
+      // The release is listened for on the window, not on the strip, because a drag that ends off the strip is
+      // reported there. Pointer capture would do it too, but it would swallow the click that picks a day.
+      window.addEventListener('pointerup', (release) => endAt(pointOf(release)), { once: true });
+      window.addEventListener('pointercancel', () => {
+        from.current = null;
+      }, { once: true });
+    };
+    // A mouse drag ends in a click as well. The click that closes a swipe must not also pick a day.
+    const click = (event: MouseEvent) => {
+      if (Date.now() - swipedAt.current < 400) {
+        event.stopPropagation();
+        event.preventDefault();
       }
     };
-    const up = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse') endAt(pointOf(event));
-    };
     node.addEventListener('pointerdown', down);
-    node.addEventListener('pointerup', up);
+    node.addEventListener('click', click, true);
     return () => {
       node.removeEventListener('pointerdown', down);
-      node.removeEventListener('pointerup', up);
+      node.removeEventListener('click', click, true);
     };
   }, []);
 
