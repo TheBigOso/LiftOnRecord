@@ -378,12 +378,15 @@ let erasing = false;
 /**
  * Erase everything on this phone (Settings, Ryan 2026-12-12): removes the workouts, history, stars and settings
  * saved on this phone and puts every remembered store back to how a fresh install starts. The caller then opens
- * Home. Only with the server switch off (server builds keep their own local store). Resolves false when the
- * phone's storage could not be erased (the screens are fresh either way).
+ * Home. Only with the server switch off (server builds keep their own local store). Resolves false, and changes
+ * nothing, when the phone's storage could not be erased.
  */
 export async function eraseEverything(): Promise<boolean> {
   erasing = true;
   try {
+    // The storage first: when it cannot be emptied, nothing changes on screen either, and the caller says so.
+    const erased = await eraseStorage();
+    if (!erased) return false;
     const fresh = freshStart;
     unitByWorkout.clear();
     baseHistory = fresh.session.history.filter((line) => !line.onPhone);
@@ -408,7 +411,6 @@ export async function eraseEverything(): Promise<boolean> {
     restoreWorkoutSettings(fresh.settings);
     setStats(fresh.stats);
     restoreSavedStore(fresh.saved);
-    const erased = memory ? await memory.erase() : true;
     // The fresh start is not written back: the phone stays empty until the next change.
     for (const slice of slices) lastSaved.set(slice.key, slice.part());
     lastFinished = getTodayWorkout().finished;
@@ -419,6 +421,25 @@ export async function eraseEverything(): Promise<boolean> {
   } finally {
     erasing = false;
   }
+}
+
+/**
+ * Empties the phone's storage. True only when it really was emptied, or when this run never uses it (a test build
+ * driven by a test tool, where nothing is saved). A storage still waiting to answer gets a few more seconds; one that
+ * could not be opened is tried once more. Never says "erased" when nothing was (validation of GYM-257.1).
+ */
+async function eraseStorage(): Promise<boolean> {
+  if (stage === 'off') return true;
+  if (!memory && lateLoad) await Promise.race([lateLoad, new Promise((resolve) => setTimeout(resolve, LOAD_LIMIT_MS))]);
+  if (memory) return memory.erase();
+  if (lateLoad) return false;
+  const again = openAndLoad();
+  if (!again.opened) return false;
+  const found = await Promise.race([again.loading, new Promise<null>((resolve) => setTimeout(() => resolve(null), LOAD_LIMIT_MS))]);
+  if (!found) return false;
+  startSaving(again.opened, found);
+  setSaveTrouble(false);
+  return again.opened.erase();
 }
 
 /** The unit a finished workout's weights were typed in (Home's Last session card converts with it). */

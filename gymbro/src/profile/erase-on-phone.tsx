@@ -18,12 +18,14 @@ import { setSession } from '@/state/session';
 import { SmallButton } from './ui';
 
 export const ERASE_TITLE = 'Erase everything on this phone?';
+export const ERASE_FAILED = "Nothing was erased. This phone's storage isn't answering right now. Try again in a moment.";
 export const ERASE_TEXT = "This removes your workouts, history, stars and settings from this phone. It can't be undone.";
 
 export function EraseOnPhone() {
   const goTo = useGoTo();
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   if (!canEraseOnPhone) return null;
 
   const erase = async () => {
@@ -32,14 +34,27 @@ export function EraseOnPhone() {
     const erased = await eraseEverything();
     setAsking(false);
     setBusy(false);
-    setSession({
-      todayMessage: erased ? 'Everything on this phone is erased.' : "The app is back to a fresh start, but this phone's storage could not be erased. Try again.",
-    });
+    if (!erased) {
+      // Honest: nothing was erased and nothing changed, so the person stays here and can try again.
+      setFailed(true);
+      return;
+    }
+    setFailed(false);
+    setSession({ todayMessage: 'Everything on this phone is erased.' });
     goTo(screens.home.path);
   };
 
   if (!asking) {
-    return <SmallButton label="Erase everything on this phone" danger testID="erase-phone" onPress={() => setAsking(true)} />;
+    return (
+      <View style={styles.idle}>
+        <SmallButton label="Erase everything on this phone" danger testID="erase-phone" onPress={() => setAsking(true)} />
+        {failed ? (
+          <Text style={type.small} testID="erase-phone-failed" accessibilityRole="alert">
+            {ERASE_FAILED}
+          </Text>
+        ) : null}
+      </View>
+    );
   }
   return (
     <View style={styles.confirm} testID="erase-phone-confirm" role="alertdialog" aria-label={ERASE_TITLE}>
@@ -64,5 +79,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   equal: { flexDirection: 'row', gap: spacing.md },
+  idle: { gap: spacing.sm },
   equalButton: { flex: 1, minWidth: 0 },
 });
