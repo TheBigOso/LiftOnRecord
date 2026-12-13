@@ -1,0 +1,4 @@
+PASS phone menu line shows the full sentence {'text': 'Everything free while we test', 'cw': 237, 'sw': 237, 'ch': 19, 'sh': 19, 'lines': nan, 'lh': 'normal', 'clamp': '2', 'overflow': 'ellipsis', 'row': {'w': 295, 'h': 44, 'top': 76, 'bottom': 120}} overlaps []
+PASS tablet menu line shows the full sentence {'text': 'Everything free while we test', 'cw': 237, 'sw': 237, 'ch': 19, 'sh': 19, 'lines': nan, 'lh': 'normal', 'clamp': '2', 'overflow': 'ellipsis', 'row': {'w': 295, 'h': 44, 'top': 76, 'bottom': 120}} overlaps []
+PASS desktop menu line shows the full sentence {'text': 'Everything free while we test', 'cw': 181, 'sw': 181, 'ch': 38, 'sh': 38, 'lines': nan, 'lh': 'normal', 'clamp': '2', 'overflow': 'ellipsis', 'row': {'w': 239, 'h': 44, 'top': 72, 'bottom': 116}} overlaps []
+FAILED 0
