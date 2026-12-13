@@ -153,3 +153,77 @@ Do each on an iPhone and on the Android (Pixel):
 
 ## Verdict
 Not validated. The build tools, the lossless claim, playback of 30 new exercises at three sizes, Previous/Next, angles, speed, offline, the top 250 and the upload script all pass. One failure (F1): a model that isn't in Storage shows "The 3D animation could not load ... server could not send ... right now" instead of a "Model not ready yet" notice. This goes back to the builder. The `validated` label was not added.
+
+## Re-check (after "Fixes after validation")
+**Code checked:** `claude/all-exercises-playable` at 7f1bd2e4 (the fix, with main merged in). The head is now 272b7934, which only adds proof pictures from the App proof workflow (4 PNGs and `checks.txt`), so the code is the same. **Date:** 2026-12-12. **Validator:** Validator / Rachel, fresh context, did not build this change. **Result: VALIDATED on web.** F1 is fixed, nothing regressed, all checks below passed. iPhone and Android can't be run here and were not checked.
+
+Done in a new sparse worktree (no `exports/` checked out). Storage-mode test build: `EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_MODEL_SOURCE=storage EXPO_PUBLIC_SUPABASE_URL=http://localhost:8791 npx expo export -p web` (0 `.glb` files in the bundle, one `studio-clay-body-*.bin`), against `scripts/storage-stand-in.py --port 8791`. Sizes: phone 390x844, tablet 1024x768, desktop 1440x900. My script is saved as `media/all-exercises-playable/recheck/rachel-recheck.py.txt`.
+
+| Check | Phone | Tablet | Desktop |
+|---|---|---|---|
+| F1. Storage 404 (`{"statusCode":"404","error":"not_found",...}`) for Barbell Split Snatch | PASS | PASS | PASS |
+| F1. Storage 400 with "not_found" for Bird Dog Plank | PASS | PASS | PASS |
+| 500 for Dumbbell Split Jerk: could-not-load box, Try again plays | PASS | PASS | PASS |
+| Offline for Side Step Front Plank: No connection message, Try again plays | PASS | PASS | PASS |
+| My failure-state script, all 4 cases | 83 checks, 0 failed | 83, 0 | 83, 0 |
+| `check-library-models.py --slugs` (5 varied library exercises; includes the builder's 404/400/500/offline steps) | 156 checks, 0 failed | 156, 0 | 156, 0 |
+| `check-top250.py phone 20 --storage` | 20 of 20, 259 checks, 0 failed | | |
+| `check-model-storage.py phone` | 53 checks, 0 failed | | |
+| Upload script: dry run with no `SUPABASE_URL`, no request; real run without secrets stops; no secret printed | PASS | | |
+
+### F1: what I checked for 404 and for 400 "not_found", at each size
+- The player shows the orange "3D animation" tag, **Model not ready yet**, "This exercise's 3D animation isn't uploaded yet." and Try again. The "could not load" box is not shown.
+- The status line ("Front view, normal speed, paused at ...") is not on the page.
+- Play, Front, Side, Back, 0.5x and 1x all have `aria-disabled="true"`, none reads as selected, and they are drawn at 40 percent opacity (dimmed). Play's label says "Play, off until the 3D animation is uploaded".
+- I pressed all six. Nothing changed: the player stayed "not-ready", the six controls were the same, the status line stayed hidden. After the file loaded the status line still read "Front view, normal speed", so the presses on Side and 0.5x were not stored for later either.
+- Then the stand-in served the file and I pressed Try again. The model loaded (state "paused"), the status line came back, all six controls were on again (not disabled, full opacity), Play made it play, and Side and 0.5x worked ("Side view, half speed, playing at 0:02 of 0:06").
+- Requests: the app asked Storage twice on the 404/400 (the second ask goes past the browser cache, as the change document says), then once more on Try again, which got the file.
+- No console errors.
+
+![404, phone](media/all-exercises-playable/recheck/404-phone.png) ![404 then Try again, phone](media/all-exercises-playable/recheck/404-after-try-again-phone.png)
+
+| | Phone | Tablet | Desktop |
+|---|---|---|---|
+| 404 | [404-phone](media/all-exercises-playable/recheck/404-phone.png) | [404-tablet](media/all-exercises-playable/recheck/404-tablet.png) | [404-desktop](media/all-exercises-playable/recheck/404-desktop.png) |
+| 404, then Try again | [phone](media/all-exercises-playable/recheck/404-after-try-again-phone.png) | [tablet](media/all-exercises-playable/recheck/404-after-try-again-tablet.png) | [desktop](media/all-exercises-playable/recheck/404-after-try-again-desktop.png) |
+| 400 "not_found" | [400-phone](media/all-exercises-playable/recheck/400-phone.png) | [400-tablet](media/all-exercises-playable/recheck/400-tablet.png) | [400-desktop](media/all-exercises-playable/recheck/400-desktop.png) |
+| 400, then Try again | [phone](media/all-exercises-playable/recheck/400-after-try-again-phone.png) | [tablet](media/all-exercises-playable/recheck/400-after-try-again-tablet.png) | [desktop](media/all-exercises-playable/recheck/400-after-try-again-desktop.png) |
+| 500 | [500-phone](media/all-exercises-playable/recheck/500-phone.png) | [500-tablet](media/all-exercises-playable/recheck/500-tablet.png) | [500-desktop](media/all-exercises-playable/recheck/500-desktop.png) |
+| 500, then Try again | [phone](media/all-exercises-playable/recheck/500-after-try-again-phone.png) | [tablet](media/all-exercises-playable/recheck/500-after-try-again-tablet.png) | [desktop](media/all-exercises-playable/recheck/500-after-try-again-desktop.png) |
+| Offline | [offline-phone](media/all-exercises-playable/recheck/offline-phone.png) | [offline-tablet](media/all-exercises-playable/recheck/offline-tablet.png) | [offline-desktop](media/all-exercises-playable/recheck/offline-desktop.png) |
+| Offline, back online, Try again | [phone](media/all-exercises-playable/recheck/offline-after-try-again-phone.png) | [tablet](media/all-exercises-playable/recheck/offline-after-try-again-tablet.png) | [desktop](media/all-exercises-playable/recheck/offline-after-try-again-desktop.png) |
+
+### 500 and offline
+- 500: "The 3D animation could not load", "The server could not send the 3D animation right now. Press Try again in a moment." and Try again. No not-ready notice. Try again loaded it, Play played it, Side and 0.5x worked.
+- Offline: "Not saved for offline yet", "No connection, and this exercise is not saved on this device yet. Connect to the internet and press Try again." and Try again. Back online, Try again loaded and played it.
+- In these two states the status line and the controls are still on, as before (they were only asked to change for the not-ready notice). Same as smaller finding 1 in the first run, not a failure.
+
+### Regression
+- 5 varied library exercises, none in the top 250: lever-lying-chest-press-plate-loaded (lying, plate machine), cable-overhead-triceps-extension-sz-bar (cable, overhead), kettlebell-double-snatch (kettlebells), power-sled-drag (sled), band-resisted-chin-up (hanging, bands). `check-library-models.py --slugs` at each size: Storage was asked for each one's own `<slug>/<sha12>.glb`, each played and drew Front, Side and Back, 156 checks per size, 0 failed (11 files, 83 KB average, largest 109 KB). I looked at every tile of the three sheets: each shows its own movement and equipment (lying plate press, overhead cable extension, two kettlebells overhead, sled behind the body, chin-up with bands), whole body in view.
+- `check-top250.py phone 20 --storage`: 20 of 20, 259 checks, 0 failed. `check-model-storage.py phone`: 53 checks, 0 failed.
+
+![5 library exercises, phone](media/all-exercises-playable/recheck/regression-5-phone.png)
+
+Tablet and desktop sheets: [tablet](media/all-exercises-playable/recheck/regression-5-tablet.png), [desktop](media/all-exercises-playable/recheck/regression-5-desktop.png).
+
+### Upload script (`scripts/storage/upload-models.mjs --only` 5 exercises)
+To prove "no request", I ran the script with a small preload (`rachel-netlog.mjs.txt`) that logs and blocks every `fetch`, `http`/`https` request and socket. `SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` and `SUPABASE_SERVICE_ROLE_KEY` were removed from the environment unless set on purpose. A made-up key (`sb_secret_VALIDATOR...`) was used where a key was set.
+
+| Case | Exit | Output | Network calls |
+|---|---|---|---|
+| `--dry-run`, no URL, no key | 0 | "no SUPABASE_URL: files are made and checked only, the bucket is not asked"; "Checked and ready: 5 of 5. Would upload: 5. Problems: 0." | 0 |
+| `--dry-run`, no URL, made-up key set | 0 | same | 0 |
+| Real run, no URL, no key | 2 | "Set SUPABASE_URL to the project address ..." | 0 |
+| Real run, no URL, key set | 2 | same | 0 |
+| Real run, URL set, no key | 2 | "Set SUPABASE_SECRET_KEY ... Or add --dry-run." | 0 |
+| Check that the logger works: `--dry-run` with URL | | it caught the read-only HEAD to the public address | 1 (logged, blocked) |
+
+The made-up key appeared 0 times in any output. The workflow passes the two secrets through `env` only, and its "Only check" text now says no secrets are needed. A scan of the PR diff found no `sb_secret_...` value or JWT.
+
+### Not tested
+- **iPhone and Android: not run.** They can't be run here. The phone checks for Ryan in the first run still apply; step 10 ("open an exercise whose file isn't uploaded and check the 'Model not ready yet' notice shows") can now be done. Until Ryan runs the upload, every library exercise in a server build will show this notice.
+- The real Supabase project (the bucket doesn't exist yet).
+- `check-top250.py` at tablet and desktop and `check-model-storage.py` at tablet and desktop were not rerun (the task asked for phone; the builder reports them passing).
+
+### Verdict of the re-check
+**Validated (web).** F1 is fixed at all three sizes for both 404 and 400 "not_found", with the status line hidden and all six controls dimmed and inert, and Try again bringing everything back. 500 and offline are unchanged and recover. The library, top 250 and Storage checks pass. The upload dry run needs no secret and sends nothing. The `validated` label was added. iPhone and Android remain unchecked and are Ryan's phone checks.

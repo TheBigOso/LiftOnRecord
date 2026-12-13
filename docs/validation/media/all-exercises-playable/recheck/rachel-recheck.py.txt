@@ -1,0 +1,177 @@
+"""Re-check of F1 (PR #1018): Storage 404 / 400 not_found -> "Model not ready yet" with controls off; 500 -> could-not-load
+box; offline -> No connection. Recovery with Try again. Screenshots at one size.
+Usage: python3 recheck.py SIZE OUTDIR"""
+import asyncio, json, sys, os
+from playwright.async_api import async_playwright
+BASE, STORAGE = 'http://localhost:8792', 'http://localhost:8791'
+BUCKET = f'{STORAGE}/storage/v1/object/public/exercise-models/'
+SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+ARGS = ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+PAGE = '[data-testid="screen-5"]'
+APP = '/home/claude/wt/recheck-1018/gymbro'
+SORTED = json.load(open(f'{APP}/src/data/exercise-groups.json'))
+GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core']
+CASES = [('404', 'barbell-split-snatch'), ('400', 'bird-dog-plank'), ('500', 'dumbbell-split-jerk'), ('offline', 'side-step-front-plank')]
+CONTROLS = ['model-play', 'model-angle-Front', 'model-angle-Side', 'model-angle-Back', 'model-speed-0.5x', 'model-speed-1x']
+CORS = {'access-control-allow-origin': '*', 'content-type': 'application/json'}
+fails, checks, out = [], [0], {}
+
+
+def ok(cond, what):
+    checks[0] += 1
+    if not cond: fails.append(what)
+    return cond
+
+
+async def vis(pg, sel):
+    for e in reversed(await pg.query_selector_all(sel)):
+        if await e.is_visible(): return e
+    return None
+
+
+async def open_ex(pg, slug):
+    await pg.goto(BASE + f'/pick-exercises?selected={GROUPS[SORTED[slug][0]]}&step=exercises&noAds=1', wait_until='networkidle')
+    root = '[data-testid="screen-4"]'
+    await pg.wait_for_timeout(800)
+    for _ in range(120):
+        if await pg.query_selector(f'{root} [data-testid="ex-how-{slug}"]'): break
+        more = await vis(pg, f'{root} [data-testid="show-more"]')
+        if not more: break
+        await more.scroll_into_view_if_needed(); await more.click(); await pg.wait_for_timeout(120)
+    how = await vis(pg, f'{root} [data-testid="ex-how-{slug}"]')
+    await how.scroll_into_view_if_needed(); await how.click(); await pg.wait_for_timeout(500)
+
+
+async def state(pg):
+    return await pg.evaluate('s => { const e = document.querySelector(s); return e ? e.dataset.state : null; }', f'{PAGE} [data-testid="model-player"]')
+
+
+async def wait_state(pg, wanted, ms=40000):
+    t, s = 0, None
+    while t < ms:
+        s = await state(pg)
+        if s in wanted: return s
+        await pg.wait_for_timeout(150); t += 150
+    return s
+
+
+INFO = '''([page, ids]) => { const r = {};
+  for (const id of ids) { const e = document.querySelector(page + ' [data-testid="' + id + '"]');
+    if (!e) { r[id] = null; continue; }
+    let op = 1, n = e; while (n && n.nodeType === 1) { op *= parseFloat(getComputedStyle(n).opacity || '1'); n = n.parentElement; }
+    r[id] = { disabled: e.getAttribute('aria-disabled'), selected: e.getAttribute('aria-selected') || e.getAttribute('aria-checked') || e.getAttribute('aria-pressed'),
+      opacity: Math.round(op * 100) / 100, text: e.innerText, label: e.getAttribute('aria-label') }; }
+  const st = document.querySelector(page + ' [data-testid="model-status"]');
+  r.status = st ? { text: st.innerText, visible: !!(st.offsetWidth || st.offsetHeight) } : null;
+  for (const id of ['model-not-ready', 'model-not-ready-title', 'model-not-ready-text', 'model-error', 'model-error-text', 'model-offline', 'model-retry']) {
+    const e = document.querySelector(page + ' [data-testid="' + id + '"]'); r[id] = e ? e.innerText : null; }
+  return r; }'''
+
+
+async def info(pg):
+    return await pg.evaluate(INFO, [PAGE, CONTROLS])
+
+
+async def main(size, d):
+    w, h = SIZES[size]
+    async with async_playwright() as p:
+        b = await p.chromium.launch(channel='chrome', args=ARGS)
+        for case, slug in CASES:
+            ctx = await b.new_context(viewport={'width': w, 'height': h})
+            mode, seen = {'m': case}, []
+            console = []
+
+            async def handle(route):
+                seen.append((mode['m'], route.request.url))
+                m = mode['m']
+                if m == '404':
+                    return await route.fulfill(status=404, headers=CORS, body='{"statusCode":"404","error":"not_found","message":"Object not found"}')
+                if m == '400':
+                    return await route.fulfill(status=400, headers=CORS, body='{"statusCode":"404","error":"not_found","message":"Object not found"}')
+                if m == '500':
+                    return await route.fulfill(status=500, headers=CORS, body='{"statusCode":"500","error":"internal","message":"Internal Server Error"}')
+                if m == 'offline':
+                    return await route.abort('internetdisconnected')
+                await route.continue_()
+            await ctx.route(BUCKET + '**', handle)
+            pg = await ctx.new_page()
+            pg.on('console', lambda m: console.append(m.text) if m.type == 'error' else None)
+            await open_ex(pg, slug)
+            if case == 'offline': await ctx.set_offline(True)
+            s = await wait_state(pg, ('not-ready', 'error', 'offline', 'paused', 'playing'))
+            box = await vis(pg, f'{PAGE} [data-testid="model-player"]')
+            if box: await box.scroll_into_view_if_needed()
+            await pg.wait_for_timeout(400)
+            i1 = await info(pg)
+            await pg.screenshot(path=f'{d}/{case}-{size}.png')
+            tag = f'{size} {case} {slug}'
+            r = {'slug': slug, 'state': s, 'before': i1}
+            if case in ('404', '400'):
+                ok(s == 'not-ready', f'{tag}: state {s}, wanted not-ready')
+                ok(i1['model-not-ready-title'] == 'Model not ready yet', f'{tag}: title {i1["model-not-ready-title"]!r}')
+                ok(i1['model-not-ready-text'] == "This exercise's 3D animation isn't uploaded yet.", f'{tag}: text {i1["model-not-ready-text"]!r}')
+                ok(i1['model-retry'] == 'Try again', f'{tag}: retry {i1["model-retry"]!r}')
+                ok(i1['model-error'] is None, f'{tag}: could-not-load box also shown')
+                ok(i1['status'] is None or not i1['status']['visible'], f'{tag}: status line shown {i1["status"]}')
+                for c in CONTROLS:
+                    e = i1[c]
+                    ok(e is not None and e['disabled'] == 'true' and e['opacity'] < 0.8, f'{tag}: {c} not off {e}')
+                # press every control: nothing may happen
+                for c in CONTROLS:
+                    el = await vis(pg, f'{PAGE} [data-testid="{c}"]')
+                    if el:
+                        try: await el.click(timeout=3000, force=True)
+                        except Exception as ex: pass
+                    await pg.wait_for_timeout(150)
+                i2 = await info(pg)
+                ok(await state(pg) == 'not-ready', f'{tag}: state changed after pressing controls')
+                ok(all(i2[c] == i1[c] for c in CONTROLS), f'{tag}: controls changed after pressing {[(c, i1[c], i2[c]) for c in CONTROLS if i1[c] != i2[c]]}')
+                ok(i2['status'] is None or not i2['status']['visible'], f'{tag}: status line appeared after pressing')
+                r['after_presses'] = i2
+            elif case == '500':
+                ok(s == 'error', f'{tag}: state {s}, wanted error')
+                ok(i1['model-not-ready'] is None, f'{tag}: not-ready notice shown for 500')
+                ok(i1['model-error'] and 'could not load' in i1['model-error'], f'{tag}: error box {i1["model-error"]!r}')
+                ok(i1['model-retry'] == 'Try again', f'{tag}: retry {i1["model-retry"]!r}')
+            else:
+                ok(s == 'offline', f'{tag}: state {s}, wanted offline')
+                ok(i1['model-offline'] is not None and i1['model-not-ready'] is None, f'{tag}: offline title {i1["model-offline"]!r}')
+                ok(i1['model-error'] and 'No connection' in i1['model-error'], f'{tag}: No connection text missing {i1["model-error"]!r}')
+            # recover
+            mode['m'] = 'ok'
+            if case == 'offline': await ctx.set_offline(False)
+            retry = await vis(pg, f'{PAGE} [data-testid="model-retry"]')
+            if retry: await retry.click()
+            s2 = await wait_state(pg, ('paused', 'playing', 'error', 'offline', 'not-ready'))
+            await pg.wait_for_timeout(500)
+            i3 = await info(pg)
+            ok(s2 in ('paused', 'playing'), f'{tag}: after Try again state {s2}')
+            ok(i3['status'] and i3['status']['visible'], f'{tag}: status line not back {i3["status"]}')
+            for c in CONTROLS:
+                e = i3[c]
+                ok(e is not None and e['disabled'] != 'true' and e['opacity'] > 0.9, f'{tag}: {c} not back on {e}')
+            if case in ('404', '400'):
+                ok('Front view' in i3['status']['text'] and 'normal speed' in i3['status']['text'], f'{tag}: presses while off changed the angle/speed: {i3["status"]["text"]}')
+            # the controls work
+            play = await vis(pg, f'{PAGE} [data-testid="model-play"]')
+            await play.click(); await pg.wait_for_timeout(1500)
+            s3 = await state(pg)
+            ok(s3 == 'playing', f'{tag}: Play after recovery gives {s3}')
+            side = await vis(pg, f'{PAGE} [data-testid="model-angle-Side"]'); await side.click()
+            half = await vis(pg, f'{PAGE} [data-testid="model-speed-0.5x"]'); await half.click()
+            await pg.wait_for_timeout(400)
+            i4 = await info(pg)
+            ok('Side view' in i4['status']['text'] and 'half speed' in i4['status']['text'], f'{tag}: Side/0.5x after recovery: {i4["status"]["text"]}')
+            await pg.screenshot(path=f'{d}/{case}-after-try-again-{size}.png')
+            bad = [t for t in console if not any(x in t for x in ('THREE.Clock', 'GL Driver', 'GPU stall', 'ERR_INTERNET_DISCONNECTED', 'Failed to load resource', 'Failed to fetch'))]
+            ok(not bad, f'{tag}: console errors {bad[:3]}')
+            r.update({'after_try_again': s2, 'after_play': s3, 'status_after': i4['status']['text'], 'requests': len(seen), 'request_modes': [m for m, _ in seen]})
+            out[case] = r
+            await ctx.close()
+        await b.close()
+
+size, d = sys.argv[1], sys.argv[2]
+os.makedirs(d, exist_ok=True)
+asyncio.run(main(size, d))
+print(json.dumps({'size': size, 'checks': checks[0], 'failed': len(fails), 'failures': fails, 'cases': {k: {kk: vv for kk, vv in v.items() if kk not in ('before', 'after_presses')} for k, v in out.items()},
+                  'sample_before_404': out.get('404', {}).get('before')}, indent=1))
