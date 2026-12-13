@@ -519,9 +519,12 @@ async def flow(run):
     # -- M. Erase everything on this phone (Settings, Ryan 2026-12-12) ------------------------------------------------
     # Back to this app's version, so everything saved is read again first.
     await pg.evaluate(f"""() => {{ const meta = JSON.parse(localStorage.getItem('{META_KEY}')); meta['phone.version'] = '1'; localStorage.setItem('{META_KEY}', JSON.stringify(meta)); }}""")
-    await pg.close(); pg = await run.open('/profile')
+    await pg.close(); pg = await run.open('/')
+    ok(await tap(pg, 'star-Arms'), f'{s} M could not star Arms')
+    await remembered(pg)
+    await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(900)
     full = await remembered(pg)
-    ok(len(full['today']['finished']) == 3 and 'Legs' in full['session']['starredGroups'], f"{s} M the saved data did not come back before erasing: {len(full['today']['finished'])}")
+    ok(len(full['today']['finished']) == 3 and 'Arms' in full['session']['starredGroups'], f"{s} M the saved data did not come back before erasing: {len(full['today']['finished'])} {full['session']['starredGroups']}")
     ok(await tap(pg, 'erase-phone'), f'{s} M no Erase everything on this phone button in Settings')
     confirm = await text(pg, 'erase-phone-confirm')
     ok(confirm is not None and 'Erase everything on this phone?' in confirm and "This removes your workouts, history, stars and settings from this phone. It can't be undone." in confirm, f'{s} M the confirm wording: {confirm!r}')
