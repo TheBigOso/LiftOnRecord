@@ -638,6 +638,27 @@ test('last time: an exercise with no checked set in a workout falls back to the 
   assert.deepEqual(phoneHistory([], () => 'lb', localDay(NOON)), []);
 });
 
+test('Ryan, 2026-12-12: only checked-off sets count as last time\'s numbers; typed but unchecked sets never do', () => {
+  // Typed heavier and longer than what was done, but never checked off: only the two checked sets count.
+  const mixed = workout(NOON, [
+    { id: 'barbell-bench-press', name: 'Barbell Bench Press', sets: [set(185, 8, true), set(250, 12), set(190, 6, true), set(300, 1)] },
+    // Typed for every set, nothing checked off: no last time from this workout at all.
+    { id: 'push-up', name: 'Push-up', sets: [set(25, 30), set(25, 30)] },
+  ]);
+  const lines = phoneHistory([mixed], () => 'lb', localDay(NOON));
+  const bench = lines.find((line) => line.id === 'barbell-bench-press');
+  assert.deepEqual([bench?.sets, bench?.weight, bench?.reps], [2, 190, 6]);
+  assert.deepEqual(bench?.perSet, [
+    { weight: 185, unit: 'lb', reps: 8 },
+    { weight: 190, unit: 'lb', reps: 6 },
+  ]);
+  assert.equal(lines.some((line) => line.id === 'push-up'), false);
+  // A checked half set counts; an unchecked one after it does not.
+  const half = workout(NOON, [{ id: 'pull-up', name: 'Pull-up', sets: [set(0, 8, true), set(0, 4, true, true), set(0, 4, false, true)] }]);
+  const pullUp = phoneHistory([half], () => 'lb', localDay(NOON)).find((line) => line.id === 'pull-up');
+  assert.equal(pullUp?.sets, 1.5);
+});
+
 test('last time keeps the unit the workout was typed in', () => {
   const lines = phoneHistory([benchToday, benchLastWeek], (item) => (item === benchToday ? 'kg' : 'lb'), localDay(NOON));
   const bench = lines.find((line) => line.id === 'barbell-bench-press');
