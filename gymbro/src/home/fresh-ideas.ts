@@ -66,16 +66,9 @@ export function trainedGroups(
   return allowed.filter((group) => seen.has(group));
 }
 
-/**
- * The Equipment filter: "all" or one index in the equipment names (GYM-908), or the list of picked indexes when
- * several are picked at once (GYM-910), where an empty list lets every exercise through.
- */
-export type EquipmentFilter = string | readonly string[];
-
-/** Whether an exercise's equipment (its index in the equipment names) passes the filter. */
-export function matchesEquipment(equipment: number, filter: EquipmentFilter): boolean {
-  if (typeof filter === 'string') return filter === anyEquipment || String(equipment) === filter;
-  return filter.length === 0 || filter.includes(String(equipment));
+/** Whether an exercise's equipment (its index in the equipment names) passes the filter ("all" or an index). */
+export function matchesEquipment(equipment: number, filter: string): boolean {
+  return filter === anyEquipment || String(equipment) === filter;
 }
 
 /** Only the exercises never done. */
@@ -112,7 +105,7 @@ export function freshPool(
   candidates: readonly Candidate[],
   last: Map<string, number>,
   groups: readonly string[],
-  equipment: EquipmentFilter,
+  equipment: string,
   size: number = freshRowSize,
   commonBelow: number = 250
 ): FreshIdea[] {
@@ -137,7 +130,7 @@ export function freshIdeas(
   candidates: readonly Candidate[],
   last: Map<string, number>,
   groups: readonly string[],
-  equipment: EquipmentFilter,
+  equipment: string,
   seed: number,
   size: number = freshRowSize
 ): FreshIdea[] {
