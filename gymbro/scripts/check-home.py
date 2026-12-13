@@ -275,7 +275,7 @@ async def run(size, reps):
             # 12 Favorites and Recent workouts (slice 3A)
             await home(pg)
             ok(await shown(pg, 'favorites') and await shown(pg, 'recent-workouts'), f'{size} no Favorites or Recent workouts')
-            ok('Yesterday: 4 sets of 8 at 70 kg' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
+            ok('Yesterday: 4 sets of 8 at 155 lb' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
             ok('Not done in 9 days' in (await text(pg, 'fav-row-pull-up') or ''), f'{size} fav old line {await text(pg,"fav-row-pull-up")!r}')
             ok('Not done yet' in (await text(pg, 'fav-row-dumbbell-lateral-raise') or ''), f'{size} fav never line')
             ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')

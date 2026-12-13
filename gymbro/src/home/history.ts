@@ -56,19 +56,23 @@ export function whenDone(daysAgo: number): string {
   return `${daysAgo} days ago`;
 }
 
-/** "4 sets of 8 at 70 kg" or "3 sets of 15, bodyweight". */
-export function setsText(entry: HistoryEntry): string {
+/**
+ * "4 sets of 8 at 155 lb", "3 sets of 4 at 205 lb" or "3 sets of 15, bodyweight", in the person's own unit
+ * (Ryan, 2026-12-12: the line always said kilograms, "at 93 kg" for a 205 lb set). A weight typed in that unit
+ * shows exactly as typed; otherwise it is converted the same way Your workout converts last time (entryWeight).
+ */
+export function setsText(entry: HistoryEntry, units: 'lb' | 'kg'): string {
   const sets = `${entry.sets} ${entry.sets === 1 ? 'set' : 'sets'} of ${entry.reps}`;
-  return entry.kg > 0 ? `${sets} at ${entry.kg} kg` : `${sets}, bodyweight`;
+  return entry.kg > 0 || (entry.weight ?? 0) > 0 ? `${sets} at ${entryWeight(entry, units)} ${units}` : `${sets}, bodyweight`;
 }
 
 /**
  * The small line under a favorite: the last session when it was in the last 7 days,
  * "Not done in N days" when it was longer ago, "Not done yet" when never (GYM-143).
  */
-export function favoriteLine(history: HistoryEntry[], id: string): string {
+export function favoriteLine(history: HistoryEntry[], id: string, units: 'lb' | 'kg'): string {
   const entry = history.find((item) => item.id === id);
   if (!entry) return 'Not done yet';
   if (entry.daysAgo > 7) return `Not done in ${entry.daysAgo} days`;
-  return `${whenDone(entry.daysAgo)}: ${setsText(entry)}`;
+  return `${whenDone(entry.daysAgo)}: ${setsText(entry, units)}`;
 }

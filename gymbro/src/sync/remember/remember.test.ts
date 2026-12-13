@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 
-import type { HistoryEntry } from '../../home/history';
+import { favoriteLine, setsText, type HistoryEntry } from '../../home/history';
 import type { FinishedWorkout, PlannedSet } from '../../state/today-workout';
 import { localDay } from '../domain';
 import { KeyValueStore, type TextStorage } from '../store/kv-store';
@@ -733,6 +733,24 @@ test('the history the screens read: the phone\'s own lines first, examples only 
   const again = mergeHistory(phone, merged);
   assert.deepEqual(again.map((line) => line.id), merged.map((line) => line.id));
   assert.deepEqual(mergeHistory([], examples), examples);
+});
+
+test('Home\'s Recent workouts and Favorites lines use the person\'s own unit (Ryan, 2026-12-12 bug: "at 93 kg" for 205 lb)', () => {
+  const bench = phoneHistory([benchToday], () => 'lb', localDay(NOON)).find((line) => line.id === 'barbell-bench-press');
+  assert.ok(bench);
+  assert.equal(setsText(bench, 'lb'), '3 sets of 4 at 205 lb');
+  assert.equal(setsText(bench, 'kg'), '3 sets of 4 at 92.5 kg');
+  // Typed in kg, shown in kg exactly as typed.
+  const kgLine = phoneHistory([benchToday], () => 'kg', localDay(NOON)).find((line) => line.id === 'barbell-bench-press');
+  assert.ok(kgLine);
+  assert.equal(setsText(kgLine, 'kg'), '3 sets of 4 at 205 kg');
+  // The examples (kilograms only) in either unit, and bodyweight with no unit.
+  const example: HistoryEntry = { id: 'barbell-bench-press', name: 'Barbell Bench Press', daysAgo: 1, sets: 4, reps: 8, kg: 70 };
+  assert.equal(setsText(example, 'lb'), '4 sets of 8 at 155 lb');
+  assert.equal(setsText(example, 'kg'), '4 sets of 8 at 70 kg');
+  assert.equal(setsText({ ...example, kg: 0, sets: 3, reps: 15 }, 'lb'), '3 sets of 15, bodyweight');
+  assert.equal(favoriteLine([bench], 'barbell-bench-press', 'lb'), 'Today: 3 sets of 4 at 205 lb');
+  assert.equal(favoriteLine([example], 'barbell-bench-press', 'kg'), 'Yesterday: 4 sets of 8 at 70 kg');
 });
 
 // ---- coming back to a workout (GYM-258) -----------------------------------------------------------------------------
