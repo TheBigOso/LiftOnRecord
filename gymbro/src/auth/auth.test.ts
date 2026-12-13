@@ -7,6 +7,7 @@
  */
 
 import { planFor, PRO_FOR_EVERYONE } from '../plan/everyone-pro';
+import { everythingFreeLine, paidPlanScreensGoHome } from '../plan/hidden-plan-screens';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -604,5 +605,19 @@ test('everyone gets Pro for now: a Free account reads as Pro, and the switch kee
     assert.equal(free.plan, PRO_FOR_EVERYONE ? 'pro' : 'free');
     assert.equal(pro.plan, 'pro');
     assert.equal(planFor('pro'), 'pro');
+  }
+});
+
+test('/go-pro and /ad go Home while everyone is Pro; the test Free view and test-picked plans still open them (GYM-289.1)', () => {
+  for (let run = 0; run < 10; run++) {
+    // A normal account: Pro for everyone, so the paid-plan screens send the person Home.
+    assert.equal(paidPlanScreensGoHome({ plan: 'pro', planPickedInTest: false }), PRO_FOR_EVERYONE);
+    // The hidden Free plan in a test (?plan=free or the Developer panel test switch) keeps its screens.
+    assert.equal(paidPlanScreensGoHome({ plan: 'free', planPickedInTest: true }), false);
+    assert.equal(paidPlanScreensGoHome({ plan: 'free', planPickedInTest: false }), false);
+    // The Menu plan line uses the same rule, with Ryan's words (2026-12-12).
+    assert.equal(everythingFreeLine, 'Everything free while we test');
+    // A test that picks the paid plan on purpose (?plan=pro) can still look at the Pro view.
+    assert.equal(paidPlanScreensGoHome({ plan: 'pro', planPickedInTest: true }), false);
   }
 });

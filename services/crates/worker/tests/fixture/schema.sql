@@ -86,12 +86,39 @@ create table public.pro_end_notices (
   primary key (user_id, period_ends_at, days_before, channel)
 );
 
-create or replace function private.is_pro(uid uuid) returns boolean
+-- GYM-289.1: the Pro-for-everyone switch (migration 11600). Seeded OFF in this stand-in so the Free and Pro
+-- tests keep their meaning; the tests that are about the switch turn it on.
+create table private.app_switches (
+  name text primary key,
+  enabled boolean not null,
+  note text not null default '',
+  updated_at timestamptz not null default now()
+);
+insert into private.app_switches (name, enabled, note) values ('pro_for_everyone', false, 'test stand-in');
+create or replace function public.pro_for_everyone() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select s.enabled from private.app_switches s where s.name = 'pro_for_everyone'), false)
+$$;
+create or replace function public.service_set_pro_for_everyone(turn_on boolean) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  update private.app_switches set enabled = turn_on, updated_at = now() where name = 'pro_for_everyone';
+  return turn_on;
+end $$;
+create or replace function private.has_paid_pro(uid uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
   select coalesce((
     select e.plan = 'pro' and (e.ends_at is null or e.ends_at > now())
     from public.entitlements e where e.user_id = uid
   ), false)
+$$;
+create or replace function private.is_pro(uid uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select case
+    when uid is null then false
+    when public.pro_for_everyone() then exists (select 1 from public.profiles p where p.id = uid)
+    else private.has_paid_pro(uid)
+  end
 $$;
 
 create or replace function public.service_set_entitlement(

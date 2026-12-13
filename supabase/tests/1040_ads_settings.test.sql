@@ -1,6 +1,8 @@
 -- Accounts: the once-a-day ad record, workout settings, notification settings and push tokens
 -- (GYM-74.1, GYM-111, GYM-38.3, GYM-180, GYM-183). Rolls back at the end.
 \set ON_ERROR_STOP 1
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 \set A 'a4000000-0000-0000-0000-000000000001'
 \set B 'a4000000-0000-0000-0000-000000000002'
 

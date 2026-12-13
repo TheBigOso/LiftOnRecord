@@ -64,6 +64,8 @@ async def on(pg, p, wait=3000):
     return True
 
 async def go(pg, p, q=''):
+    # Everyone is Pro for now (GYM-289), so an address that names no plan is checked as the hidden Free plan (#936).
+    if 'plan=' not in q and 'proEnds=' not in q: q = (q + '&' if q else '?') + 'plan=free'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def small_targets(pg, root):
@@ -155,6 +157,11 @@ async def run(size, reps):
             await fill(pg, 'profile-name', 'Again')
             await tap(pg, 'save-name')
             ok('once every 30 days' in (await text(pg, 'name-message') or ''), f'{size} 30 day limit {await text(pg,"name-message")!r}')
+
+            # 3b The default is everyone Pro (GYM-289): Profile has the tag box with no plan in the address
+            await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            ok(await has(pg, 'tag-number'), f'{size} default (everyone Pro): no tag box')
+            ok(not await has(pg, 'locked-tag', wait=200), f'{size} default (everyone Pro): locked tag card shows')
 
             # 4 Pro: tag rules
             await go(pg, '/profile', '?plan=pro')

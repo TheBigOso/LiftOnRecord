@@ -249,6 +249,15 @@ async fn pro_user(pool: &PgPool, name: &str) -> Uuid {
     u
 }
 
+/// GYM-289.1: the server-side "everyone is Pro" switch (migration 11600). It starts on in every test database.
+async fn pro_for_everyone(pool: &PgPool, on: bool) {
+    sqlx::query("select public.service_set_pro_for_everyone($1)")
+        .bind(on)
+        .execute(pool)
+        .await
+        .unwrap();
+}
+
 fn fixture_reply() -> Value {
     let text = std::fs::read_to_string(repo_file(
         "services/crates/clients/tests/fixtures/claude_coach_reply.json",
@@ -412,6 +421,8 @@ async fn free_and_lapsed_users_get_402_with_no_claude_call_and_nothing_saved() {
         return;
     }
     let a = api("free").await;
+    // This test is about the Free plan, so the Pro-for-everyone switch (GYM-289.1) is off here.
+    pro_for_everyone(&a.pool, false).await;
     claude_ok(&a.claude, 0).await;
     let free = user(&a.pool, "Free Lifter").await;
     let (status, body) = a.send(free, message("hi")).await;
@@ -440,6 +451,47 @@ async fn free_and_lapsed_users_get_402_with_no_claude_call_and_nothing_saved() {
         );
         assert_eq!(used_today(&a.pool, u).await, 0);
     }
+}
+
+#[tokio::test]
+async fn free_account_gets_a_reply_while_everyone_is_pro_and_a_402_when_the_switch_is_off() {
+    if skip_db() {
+        return;
+    }
+    let a = api("everyone_pro").await;
+    // One Claude call is allowed: the one made while the switch is on. The 402 makes none.
+    claude_ok(&a.claude, 1).await;
+    let free = user(&a.pool, "Free Everyone").await; // never paid: the plan row says Free
+    let plan: String =
+        sqlx::query_scalar("select plan from public.entitlements where user_id = $1")
+            .bind(free)
+            .fetch_one(&a.pool)
+            .await
+            .unwrap();
+    assert_eq!(plan, "free");
+
+    // Switch on (the default): the Free account is counted as Pro, gets 30 messages a day.
+    let (status, body) = a.send(free, message("hi")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(body["messages_left"], 29);
+    assert_eq!(used_today(&a.pool, free).await, 1);
+    let plan: String =
+        sqlx::query_scalar("select plan from public.entitlements where user_id = $1")
+            .bind(free)
+            .fetch_one(&a.pool)
+            .await
+            .unwrap();
+    assert_eq!(
+        plan, "free",
+        "the plan row is never rewritten by the switch"
+    );
+
+    // Switch off: the very same account is refused again, no Claude call, nothing saved.
+    pro_for_everyone(&a.pool, false).await;
+    let (status, body) = a.send(free, message("hi again")).await;
+    assert_eq!(status, StatusCode::PAYMENT_REQUIRED, "{body}");
+    assert_eq!(body["error"]["code"], "needs_pro");
+    assert_eq!(used_today(&a.pool, free).await, 1);
 }
 
 #[tokio::test]

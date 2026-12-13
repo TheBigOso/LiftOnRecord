@@ -677,6 +677,70 @@ async fn leaderboard_rows_follow_the_pro_rules_and_units() {
     assert!(row(&pool, a, "squat", "7d").await.is_none());
 }
 
+#[tokio::test]
+async fn leaderboard_rows_count_free_accounts_while_everyone_is_pro_and_not_after() {
+    let (pool, _g) = fresh(DB).await;
+    let t = now();
+    // A Free account that never paid, with one lift. B pays, so the board is never empty.
+    let free = user(&pool, None).await;
+    let s = session(&pool, free, t - days(3)).await;
+    set(&pool, free, s, "bench", 100.0, "lb", 10.0, t - days(3)).await;
+    let paid = user(&pool, None).await;
+    go_pro(&pool, paid, t - days(30)).await;
+    let sp = session(&pool, paid, t - days(3)).await;
+    set(&pool, paid, sp, "bench", 200.0, "lb", 5.0, t - days(3)).await;
+    let switch = |on: bool| {
+        let pool = pool.clone();
+        async move {
+            sqlx::query("select public.service_set_pro_for_everyone($1)")
+                .bind(on)
+                .execute(&pool)
+                .await
+                .unwrap();
+        }
+    };
+
+    // Switch off (the stand-in's start): Free lifts are left out, as always.
+    ranks::run(&pool).await.unwrap();
+    assert!(row(&pool, free, "bench", "30d").await.is_none());
+    assert_eq!(
+        row(&pool, paid, "bench", "30d").await.unwrap().moved,
+        1000.0
+    );
+
+    // Switch on: the Free account is ranked on the lift it made while Free.
+    switch(true).await;
+    ranks::run(&pool).await.unwrap();
+    let r = row(&pool, free, "bench", "30d").await.unwrap();
+    assert_eq!((r.best_weight, r.moved), (100.0, 1000.0));
+    assert_eq!(
+        row(&pool, paid, "bench", "30d").await.unwrap().moved,
+        1000.0
+    );
+    let plan: String =
+        sqlx::query_scalar("select plan from public.entitlements where user_id = $1")
+            .bind(free)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!(plan, "free", "the plan row is not rewritten");
+
+    // Switch off again: back to exactly the old answer, nothing else changed or deleted.
+    switch(false).await;
+    ranks::run(&pool).await.unwrap();
+    assert!(row(&pool, free, "bench", "30d").await.is_none());
+    assert_eq!(
+        row(&pool, paid, "bench", "30d").await.unwrap().moved,
+        1000.0
+    );
+    let kept: i64 = sqlx::query_scalar("select count(*) from public.set_logs where user_id = $1")
+        .bind(free)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(kept, 1);
+}
+
 // ---------- GYM-117 expiry ----------
 
 #[tokio::test]

@@ -571,6 +571,16 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Everyone gets Pro for now. The Free plan is not deleted: its code, limits and paywall stay, and it is turned back on later (#936). (GYM-94)
 - Running the AI coach on each user's own Claude account (the hybrid coach) is a later project, kept in #926; the coach demo page is the reference.
 - AI coach spending alerts at $50, $80 and $95 go to Ryan only; users get no advance warning ("No, I don't want to warn users. That's for me." "You got to warn me though."). (#924)
+- Every feature marked New on the wire diagram gets a ticket, and each ticket has five parts: build, test, research, test again, then Ryan verifies (voice, 2026-12-12; GYM-285 to GYM-300).
+- Everyone gets every feature free for now so more people test the app; the paid plan stays behind its switch (PRO_FOR_EVERYONE) until there is a significant number of users, and is not deleted (voice, 2026-12-12; GYM-289, GYM-94, #920, #936).
+- While everyone gets every feature free, the Menu plan line reads "Everything free while we test" (chat, 2026-12-12; GYM-289).
+- Faster logging keeps the screen awake during a workout, with an on/off setting (chat, 2026-12-12; GYM-294, #916, PR #1000).
+- Edited or added past sessions count on the leaderboards; the 20 lb hold for review still applies (chat, 2026-12-12; GYM-288, #912, PR #1003).
+- Exercise models stay on Supabase Storage (not jsDelivr or GitHub), including the 2,621 not uploaded yet; shrink them to fit if possible, otherwise the Supabase Pro plan (chat, 2026-12-12).
+- Year calendar on Stats: the small day squares stay; the year view is for looking, and tapping a month opens the month view where days are full size and tappable (chat, 2026-12-12; GYM-913, PR #999, #1015).
+- Keep the screen awake holds for the whole workout in progress, with no time limit (chat, 2026-12-12; GYM-294, PR #1000, #1015).
+- Remembering on the phone: picked muscle groups and exercises clear each new day; last time's numbers come only from checked-off sets; the made-up examples stay until his own data arrives; an "Erase everything on this phone" button goes in Settings with a confirm step (chat, 2026-12-12; GYM-257, PR #1017).
+- Batch 3 approvals: Ryan approved logging upgrades (#916, #915, #917), finding exercises (#911, #907, #908) and history (#912, #913). He did not approve equipment types and My gym (#910, PR #1001), which is taken out of the batch and stays open for later (chat, 2026-12-12; PR #1015).
 
 ## 2026-12-12 (chat, after the batch 3 validation)
 - Year calendar on Stats (#999): "Keep small squares, make tapping a day optional." The year view is for looking; the small squares stay and are not tapped. Tapping a month name opens the month view (Workout history), where days are full size and tappable. The readability check treats the year squares as display, not as 44 px controls. (GYM-913, GYM-255)
