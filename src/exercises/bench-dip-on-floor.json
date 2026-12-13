@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36293792",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36293792/",
+          "title": "Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ?",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Bench dip directly assessed. Foot position unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36361276",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36361276/",
+          "title": "Fatigue Increases Muscle Activations but Does Not Change Maximal Joint Angles during the Bar Dip.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bar dips suspend both feet rather than supporting them on the floor.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=HnRmDHa7uGY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Bench Dip On Floor | Triceps Workout",
+          "channel": "Zi workout",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0326dy_-CzM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Triceps Bench Dips",
+          "channel": "LIVESTRONG",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/bench-dip-on-floor/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/bench-dips-on-floor/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1399/bench-dip-on-floor/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "second video is a general bench dip",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "bench-dip-on-floor",
     "name": "Bench Dip on Floor",
     "aliases": [

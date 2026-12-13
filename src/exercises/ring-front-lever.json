@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976936",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976936/",
+          "title": "A Systematic Review of Dynamic, Kinematic, and Muscle Activity during Gymnastic Still Rings Elements.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Still rings review lacks front lever detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40014850",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40014850/",
+          "title": "Electromyographic Analysis of the Support Scale in Gymnastics and Its Related Preconditioning Strengthening Exercises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Planche differs from hanging front lever.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=LYZlj45aQys",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Ring Front Lever Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_qNRNyI3qxM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Full Front Lever Tutorial on Gymnastic Rings",
+          "channel": "GMB Fitness (Praxis)",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/7514/ring-front-lever/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/ring-front-lever/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - still-rings strength/hold element EMG review and support-scale EMG in ring gymnasts; ring front lever not isolated; videos: second video is a full front lever tutorial on gymnastic rings",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ring-front-lever",
     "name": "Ring Front Lever",
     "aliases": [

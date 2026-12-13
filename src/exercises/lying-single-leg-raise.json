@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34455371",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34455371/",
+          "title": "Differential activation of psoas major and rectus femoris during active straight leg raise to end range.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in active straight leg raise to end-range hip flexion.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27065536",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065536/",
+          "title": "Comparison of muscular activities in the abdomen and lower limbs while performing sit-up and leg-raise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in supine leg raises and sit-ups.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Ka0eLyxsiJ8",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Single Leg Raise Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=u9DnLpY7fX8",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "LYING SINGLE LEG RAISES",
+          "channel": "EverStrong | Core Training Vevey",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lying-single-leg-raise/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/lying-alternating-leg-raise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3267/lying-single-leg-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a hip-flexor / abdominal EMG study of the active straight leg raise (same exercise); link 2 is a supine leg-raise vs sit-up EMG study (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lying-single-leg-raise",
     "name": "Lying Single Leg Raise",
     "aliases": [

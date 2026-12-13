@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23302754",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+          "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from machine reverse fly hand positions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22076101",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22076101/",
+          "title": "Scapular muscle activity from selected strengthening exercises performed at low and high intensities.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested one-arm rows and prone scapular drills.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=2S9juCSwxWw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bent over Dumbbell rear delt row",
+          "channel": "Brian Wirth",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=65gMtswVB1c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do：DUMBBELL REAR DELT ROW",
+          "channel": "Leap Fitness",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-rear-delt-row/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/dumbbell-rear-delt-row/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/dumbbell-rear-delt-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - reverse-fly hand-position EMG and scapular-exercise EMG (row); this rear-delt variant not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-rear-delt-row",
     "name": "Dumbbell Rear Delt Row",
     "aliases": [

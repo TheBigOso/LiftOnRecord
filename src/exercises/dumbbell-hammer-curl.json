@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Methods section 2.3 specifies a cable rope for neutral-grip curls instead of dumbbells.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42874306",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42874306/",
+          "title": "Inter-day ranking of biceps brachii sEMG amplitude during four arm curl exercises.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Hammer curls were a distinct condition. Abstract does not specify implement or posture.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8XLxfXROrTo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo 0:55",
+          "playbackNotes": "Upright two-arm dumbbell hammer curl with neutral grip and upper arms near torso. Both dumbbells curl toward shoulders and lower together by about 0:58.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO: Dumbbell Hammer Curl (BICEPS PEAK BUILDER!) || PERFECT FORM",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BRVDS6HVR9Q",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Perform HAMMER CURLS | Biceps Exercise Tutorial",
+          "channel": "Buff Dudes Workouts",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-hammer-curl/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/dumbbell-hammer-curl/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/dumbbell-hammer-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Yellow",
+        "notes": "studies: close variant / category - curl-grip studies (neutral grip)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps) and forearms",
     "secondaryBodyParts": [

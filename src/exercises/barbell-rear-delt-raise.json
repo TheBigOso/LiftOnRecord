@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41964926",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41964926/",
+          "title": "Biomechanical evaluation of posterior deltoid exercises and kinematic trajectory modeling.",
+          "journal": "Acta Bioeng Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bent-over dumbbell raises and rows compared with standing face pulls.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23302754",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+          "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Machine reverse fly differs from barbell rear-delt raise.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XagV4XfG9fo",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Rear Delt Row - Shoulder Exercise - Bodybuilding.com",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OMg8GlND-V4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Build Your Rear Delts with this Secret Barbell Movement",
+          "channel": "Mind Pump TV",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-rear-delt-raise/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/barbell-rear-delt-row/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/barbell-rear-delt-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - posterior-deltoid exercise studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-rear-delt-raise",
     "name": "Barbell Rear Delt Raise",
     "aliases": [

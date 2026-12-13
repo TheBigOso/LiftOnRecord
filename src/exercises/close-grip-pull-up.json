@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28011412",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
+          "title": "Electromyographic analysis of muscle activation during pull-up variations.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Grip rotations assessed without narrow width comparison.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32715526",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32715526/",
+          "title": "Avoiding high-risk rotator cuff loading: Muscle force during three pull-up techniques.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Front, wide and reverse grips studied without explicit close grip.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=j--ftfgTL5I",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "FreeFitnessVideos.com: Close Grip Pull Ups",
+          "channel": "Free Fitness Videos",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tgDl9PlA4-Q",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Close Grip Pull Up",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wuvSob97yZs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wide-Grip vs Close-Grip Pull-Ups: The Big Difference",
+          "channel": "FIT4EVER",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/close-grip-pull-up/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/close-grip-pull-up.html"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5479/close-grip-pull-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pull-up grip EMG and pull-up technique studies; close pronated-grip pull-up not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "close-grip-pull-up",
     "name": "Close Grip Pull-up",
     "aliases": [

@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23945760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23945760/",
+          "title": "Adductor longus activation during common hip exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested side-lying adduction, side lunges and squeezes.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "33477561",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
+          "title": "The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested loaded squat variations including front squats.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=QDzMPppGrWQ",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "3 sec down sumo squats",
+          "channel": "Gloria Clark",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Kdfb3Ljydvo",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "3 Seconds Sumo Squat Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - adductor longus EMG in hip exercises including sumo squats and side lunges and gluteal/thigh EMG in squat variations including sumo-stance back squats; 3 Sec Sumo Squat not isolated; videos: videos are titled 3 Seconds Sumo Squat and 3 sec down sumo squats",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "three-second-sumo-squat",
     "name": "3 Sec Sumo Squat",
     "aliases": [

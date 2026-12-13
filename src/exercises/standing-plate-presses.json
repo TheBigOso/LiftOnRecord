@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36026487",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36026487/",
+          "title": "Analysis of the Activation of Upper-Extremity Muscles During Various Chest Press Modalities.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Bench angles do not reproduce standing overhead plate trajectory.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31397215",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/",
+          "title": "Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chest pressing variations omit standing overhead plate press.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=VAz1NC8JkrY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Plate Presses",
+          "channel": "Jase Stuart - Better Body Academy",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=so1RnCcPlKY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "STANDING PLATE PRESS",
+          "channel": "The Project Academy",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/standing-plate-presses/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/standing-plate-presses-764"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/standing-plate-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (low), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - upper-extremity EMG in chest press modalities and bench press vs chest press machine prime-mover EMG (no plate-press study found); standing plate presses not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "standing-plate-press",
+              "standing-plate-presses"
+            ],
+            "confidence": "low",
+            "proposedName": null,
+            "reason": "Names differ only by the plural \"Presses\". The two rows have an identical study set and an identical video set (both videos shared). But the aliases disagree: 2664 says \"Standing plate front press\" / \"Plate chest press (standing)\", and 2665 says \"Standing plate overhead press\" / \"Plate shoulder press (standing)\"."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "standing-plate-presses",
     "name": "Standing Plate Presses",
     "aliases": [

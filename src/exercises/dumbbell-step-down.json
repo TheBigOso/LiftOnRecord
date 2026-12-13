@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "998748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/998748/",
+          "title": "EMG patterns and forces developed during step-down.",
+          "journal": "Am J Phys Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Stepping impact studied without controlled dumbbell loading.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19321910",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19321910/",
+          "title": "Relationships between knee valgus, hip-muscle strength, and hip-muscle recruitment during a single-limb step-down.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Step-down kinematics studied without confirmed dumbbell load.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=e6DaELMDCso",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Step-Down",
+          "channel": "WeStrive App",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0dYAu9OmhII",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Marines Force Fitness-Dumbbell Single Leg Step Down",
+          "channel": "U.S. Forces Fitness",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11733/dumbbell-step-down/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "videos: second video is a single-leg step-down",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-step-down",
     "name": "Dumbbell Step-down",
     "aliases": [

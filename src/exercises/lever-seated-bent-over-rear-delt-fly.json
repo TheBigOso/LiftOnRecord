@@ -4,6 +4,94 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23302754",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+          "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Reverse fly machine tested with neutral and pronated grips.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "24947920",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24947920/",
+          "title": "Analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Reverse pec deck, inclined pulldown and seated row compared.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=u1FppwwcC6U",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Seated Bent Over Rear Delt Fly Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7JRVCX3bkv8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Seated Reverse Fly Shoulders Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - reverse-fly machine hand-position EMG and reverse-pec-deck deltoid EMG; seated bent-over lever rear-delt fly not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-seated-bent-over-rear-delt-fly",
     "name": "Lever Seated Bent Over Rear Delt Fly",
     "aliases": [

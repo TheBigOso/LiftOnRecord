@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29768093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29768093/",
+          "title": "Alterations in kinematics and muscle activation patterns with the addition of a kipping action during a pull-up activity.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Kip pull-up omits transition and dip.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38288256",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38288256/",
+          "title": "Comparison of Muscle Activity During a Ring Muscle Up and a Bar Muscle Up.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Muscle-ups tested, kip unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=OCg3UXgzftc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kipping Bar Muscle-Up",
+          "channel": "CrossFit",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tLFSBckVWag",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "This exercise unlocked my muscle ups (kipping AND strict)",
+          "channel": "Anna Wishnowsky",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/kipping-muscle-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0558/kipping-muscle-up/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/kipping-muscle-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - kipping pull-up EMG / kinematics and bar vs ring muscle-up EMG; kipping bar muscle-up not isolated; videos: second video is a muscle-up kipping tutorial from another channel",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "kipping-muscle-up",
     "name": "Kipping Muscle Up",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28900560",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28900560/",
+          "title": "BUILDING A BETTER GLUTEAL BRIDGE: ELECTROMYOGRAPHIC ANALYSIS OF HIP MUSCLE ACTIVITY DURING MODIFIED SINGLE-LEG BRIDGES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested five single-leg bridge positions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "21975179",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21975179/",
+          "title": "Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested free barbell pullovers.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9UH-oaX1YbM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kettlebell Single Leg Glute Bridge Pullover Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4YNypio_a7M",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kettlebell Single Leg Bridge + Pullovers | Full Body Workout Warmup",
+          "channel": "Commit To Life Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/kettlebell-single-leg-glute-bridge-pullover/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3522/kettlebell-single-leg-glute-bridge-pullover/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/kettlebell-single-leg-glute-bridge-pullover/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - single-leg bridge EMG and pullover EMG; single-leg bridge with kettlebell pullover not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "kettlebell-single-leg-glute-bridge-pullover",
     "name": "Kettlebell Single Leg Glute Bridge Pullover",
     "aliases": [

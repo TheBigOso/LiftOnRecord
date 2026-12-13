@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41473027",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41473027/",
+          "title": "Biomechanical analyses of the handstand: a systematic review.",
+          "journal": "Front Sports Act Living",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Handstand biomechanics review. No kneeling push-up.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "43080813",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43080813/",
+          "title": "Upper Limb Neuromuscular Characteristics during a Press Handstand on Parallel Bars in Young (10-12 Years Old) and Adult Male Artistic Gymnasts.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from press-to-handstand on parallel bars.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Mv4tEwMX2_U",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kneeling Box Handstand Push up",
+          "channel": "Chalk Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BSu6FgFU4VU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kneeling Box Handstand Push Up",
+          "channel": "Edo Ervin",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10923/handstand-push-up-from-kneeling-position/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - handstand biomechanics review and press-handstand upper-limb EMG; handstand push-up variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "handstand-push-up-from-kneeling-position",
     "name": "Handstand Push-up from Kneeling Position",
     "aliases": [

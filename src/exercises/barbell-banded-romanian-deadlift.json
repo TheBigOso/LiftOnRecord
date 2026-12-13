@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31498223",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31498223/",
+          "title": "Muscle Activation Patterns During Variable Resistance Deadlift Training With and Without Elastic Bands.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Band-assisted deadlift, Romanian style unconfirmed; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30662500",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30662500/",
+          "title": "An electromyographic and kinetic comparison of conventional and Romanian deadlifts.",
+          "journal": "J Exerc Sci Fit",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Conventional versus Romanian deadlift; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bSYqD-PJGS8",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Barbell Romanian Deadlift (RDL) | Proper Technique for Targeting Glutes",
+          "channel": "Physique Development",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KF8j0fbXm10",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Resistance Banded Romanian Deadlift RDL",
+          "channel": "pressure progress",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-banded-romanian-deadlift/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4173/barbell-banded-romanian-deadlift/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-banded-romanian-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - variable-resistance deadlift and Romanian deadlift studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-banded-romanian-deadlift",
     "name": "Barbell Banded Romanian Deadlift",
     "aliases": [

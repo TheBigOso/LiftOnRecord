@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16095413",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/",
+          "title": "Comparison of muscle activation using various hand positions during the push-up exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Push-ups with different hand spacing; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19321909",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19321909/",
+          "title": "Hip-muscle activation during the lunge, single-leg squat, and step-up-and-over exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Lunge, step-up-and-over and single-leg squat; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=D5GZV9r75ZI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Push Up Lunge",
+          "channel": "TheWKOUT",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cvclhiYapvY",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lunge to Military Pushup Total Body Workout",
+          "channel": "Cardio & Weight Training Workout Videos",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lunge-push-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0611/lunge-push-up/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/lunge-push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up hand-position EMG and hip-muscle EMG in lunge exercises; lunge-to-push-up combination not isolated; videos: no video titled Lunge Push up found; first is a push-up lunge and second a lunge to military push-up",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lunge-push-up",
     "name": "Lunge Push up",
     "aliases": [

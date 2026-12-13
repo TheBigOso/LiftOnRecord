@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26625348",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26625348/",
+          "title": "Various shrug exercises can change scapular kinematics and scapular rotator muscle activities in subjects with scapular downward rotation syndrome.",
+          "journal": "Hum Mov Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Shrug variants used 30 degrees of shoulder abduction. Band setup unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31453932",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31453932/",
+          "title": "Characteristics of the Shrug Motion and Trapezius Muscle Activity During the Power Clean.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Shrug motion measured during loaded power cleans.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=M_MjF5Nm_h4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Shrug",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9xGqgGFAtiM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Shrug - Shoulder Exercise - Bodybuilding.com",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-decline-shrug/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shrug studies (decline not isolated); videos show standard barbell shrugs (decline not shown)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "barbell-decline-shrug",
     "name": "Barbell Decline Shrug",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33378740",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33378740/",
+          "title": "Electromyographic Analysis of Hip and Trunk Muscle Activity During Side Bridge Exercises in Subjects With Gluteus Medius Weakness.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in side bridges with knee flexion and abduction.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31816597",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31816597/",
+          "title": "Comparison of Trunk Muscle Activity During Modified Side-Bridge Exercises and Traditional Side Bridge Exercise.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested modified side bridges.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Bxq9DBOS-fE",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A STRAIGHT ARM SIDE PLANK | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yeOUmtKDkSY",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Straight Arm Side Plank",
+          "channel": "Jenny LaBaw",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/high-side-plank/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0714/side-plank-straight-arm/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip and trunk EMG in side-bridge exercises and trunk EMG in modified side-bridge exercises; straight-arm side plank not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "straight-arm-side-plank",
     "name": "Straight Arm Side Plank",
     "aliases": [

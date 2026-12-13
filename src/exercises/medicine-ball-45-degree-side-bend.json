@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34383772",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34383772/",
+          "title": "A self-oblique exercise that activates the coordinated activity of abdominal and hip muscles-A pilot study.",
+          "journal": "PLoS One",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Self-oblique hip and trunk exercise; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36523892",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36523892/",
+          "title": "Side-To-Side Difference in Electromyographic Activity of Abdominal Muscles during Asymmetric Exercises.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Oblique leg raise and sit-up twist among five drills; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5hkM8kK8qqY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "45 Degree Side Bend",
+          "channel": "Alec Blenis",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=V-k27645MTs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "45 Degree Side Bend",
+          "channel": "GFitProject",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10078/medicine-ball-45-degree-side-bend/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - self-oblique exercise abdominal/hip EMG and asymmetric abdominal-exercise EMG; medicine-ball 45-degree side bend not isolated; videos: videos show the 45-degree side bend; the medicine ball is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "medicine-ball-45-degree-side-bend",
     "name": "Medicine Ball 45 degree Side Bend",
     "aliases": [

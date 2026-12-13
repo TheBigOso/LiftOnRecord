@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28713459",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/",
+          "title": "The Effects of Bench Press Variations in Competitive Athletes on Muscle Activity and Performance.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bench presses by grip and bench angle; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28170449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28170449/",
+          "title": "A systematic review of surface electromyography analyses of the bench press movement task.",
+          "journal": "PLoS One",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell bench press EMG review; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=MRmfQd1duDA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "3 Board Bench Press - How to do Three Board Bench Press",
+          "channel": "WeightTrainingCom",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=bXE0tit9jrk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Equipment Demo - The Board Press",
+          "channel": "Rogue Fitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-bench-press-with-3-board/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4068/barbell-bench-press-with-3-board/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-bench-press-with-3-board/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bench press variation / EMG review (board press not isolated); videos show board press",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-bench-press-with-3-board",
     "name": "Barbell Bench Press with 3 board",
     "aliases": [

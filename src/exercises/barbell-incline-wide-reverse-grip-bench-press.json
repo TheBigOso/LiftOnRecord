@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16095407",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/",
+          "title": "The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested isometric flat pressing with varied grip width and rotation.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "33049982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/",
+          "title": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested bench pressing over five angles.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=CHU3WWlIf3o",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Reverse Grip Incline Bench Press | Chest Workout",
+          "channel": "Howcast",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vUbtOZ2NNtk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Incline Reverse Grip Bench | Chest | Strength and Conditioning Exercises",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-incline-wide-reverse-grip-bench-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1173/barbell-incline-wide-reverse-grip-bench-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-incline-wide-reverse-grip-bench-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - grip-orientation press EMG and bench-incline studies; videos show reverse-grip incline bench press",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "barbell-incline-wide-reverse-grip-bench-press",
     "name": "Barbell Incline Wide Reverse Grip Bench Press",
     "aliases": [

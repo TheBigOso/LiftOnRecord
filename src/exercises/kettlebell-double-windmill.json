@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30691756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30691756/",
+          "title": "A descriptive analysis of shoulder muscle activities during individual stages of the Turkish Get-Up exercise.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Turkish get-up omits windmill.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19826303",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19826303/",
+          "title": "Analysis of trunk muscle activity in the side medicine-ball throw.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Ball throw lacks loaded hinge.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=E6gpvI1pFnY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kettlebell Abs - Double Windmill",
+          "channel": "Mark Wildman",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rREEztcf02Q",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "DOUBLE KETTLEBELL TRAINING : WINDMILL - HIGH and LOW",
+          "channel": "Joe Daniels Kettlebell Muscle Gain",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/kettlebell-double-windmill/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0530/kettlebell-double-windmill/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/kettlebell-double-windmill/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (low)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Turkish get-up shoulder EMG and trunk-rotation EMG; double kettlebell windmill not isolated (no windmill study found in fresh PubMed searches)",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "kettlebell-advanced-windmill",
+              "kettlebell-double-windmill"
+            ],
+            "confidence": "low",
+            "proposedName": null,
+            "reason": "1715 aliases say \"Double kettlebell windmill\" and \"Two-bell kettlebell windmill\", which is also 1747's name. Both cite studies 30691756 and 19826303. \"Advanced\" could mean a harder progression."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "kettlebell-double-windmill",
     "name": "Kettlebell Double Windmill",
     "aliases": [

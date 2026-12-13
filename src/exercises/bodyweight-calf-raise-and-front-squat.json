@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37015022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37015022/",
+          "title": "Muscle Swelling of the Triceps Surae in Response to Straight-Leg and Bent-Leg Calf Raise Exercises in Young Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested straight- and bent-leg calf raises.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25630691",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25630691/",
+          "title": "Kinematic and EMG activities during front and back squat variations in maximum loads.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested loaded front and back squats.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=oQPftDZPA20",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Front Squat to Calf Raise",
+          "channel": "LIT Fitness and Nutrition Coaching",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1W0DlNuJbsc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat to Calf Raise Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10448/bodyweight-calf-raise-and-front-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - calf-raise and front-squat studies; combined move not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "bodyweight-calf-raise-and-front-squat",
     "name": "Bodyweight Calf Raise and Front Squat",
     "aliases": [

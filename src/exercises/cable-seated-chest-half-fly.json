@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33239937",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
+          "title": "A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell flyes and barbell bench press. Equipment differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "15903389",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15903389/",
+          "title": "Electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell flyes and free-weight presses. Range unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DxCy5qIpW_0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bottom Half Seated Cable Chest Flyes (2025)",
+          "channel": "Van Cleef - Trainer & Coach",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VuzxvBnYVoA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Seated Cable Pec Fly",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/10976/cable-seated-chest-half-fly/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - fly EMG studies (dumbbell fly vs bench press, upper-body exercises); this cable fly variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment, Shared video"
+      }
+    },
     "id": "cable-seated-chest-half-fly",
     "name": "Cable Seated Chest Half Fly",
     "aliases": [

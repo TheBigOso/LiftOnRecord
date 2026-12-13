@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40101273",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40101273/",
+          "title": "Comparison of scapular upward rotator activity among three different Y-raise exercises in healthy male individuals.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Three Y raise variants examined. Dumbbell and unilateral details unconfirmed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41327016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41327016/",
+          "title": "Comparison of scapular muscle activity during Y-raise exercise with isometric adduction in subjects with and without rounded shoulder posture.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Y raises with and without elastic adduction studied.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=J5XQWT116Xg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Incline Bench Single Arm Y Raise",
+          "channel": "Kyle Reinstadtler",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1Bt3L5khtrM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chest Supported Single Arm Dumbbell Y-Raise / Trap 3 - Prone - 35° - Incline - One-Arm - DB",
+          "channel": "Versus Performance Training",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-one-arm-y-elevation/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5002/dumbbell-one-arm-y-elevation/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/dumbbell-one-arm-y-elevation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Y-raise variation EMG studies (scapular upward rotators); one-arm Y elevation not isolated; videos: closest matches: incline-bench single-arm Y raise videos",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "dumbbell-one-arm-y-elevation",
     "name": "Dumbbell One Arm Y Elevation",
     "aliases": [

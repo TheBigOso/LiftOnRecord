@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28628370",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28628370/",
+          "title": "Multiple-joint exercises using elastic resistance bands vs. conventional resistance-training equipment: A cross-over study.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Elastic versus conventional lateral pulldown. Standing posture unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24662157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+          "title": "Effects of grip width on muscle strength and activation in the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pulldowns at three grip widths. Resistance differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=_po3Q37TxpI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Lat Pulldown",
+          "channel": "Alex Flint - BodyTorque Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8zv8Pray4-w",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lat Pulldown with Resistance Band",
+          "channel": "Neil & Linds - RWND Fit",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9144/resistance-band-standing-lat-pulldown/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resistance-band-standing-lat-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is elastic-band lateral pulldown vs cable machine (same exercise); link 2 is machine lat pull-down with three grip widths (close variant); videos: no 'standing' video found; videos are titled resistance band lat pulldown (the standing position is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-standing-lat-pulldown",
     "name": "Resistance Band Standing Lat Pulldown",
     "aliases": [

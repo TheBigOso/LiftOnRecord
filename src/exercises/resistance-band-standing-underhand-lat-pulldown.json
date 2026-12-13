@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20543740",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20543740/",
+          "title": "Grip width and forearm orientation effects on muscle activity during the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Anterior pulldowns varying grip orientation and width. Resistance differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28628370",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28628370/",
+          "title": "Multiple-joint exercises using elastic resistance bands vs. conventional resistance-training equipment: A cross-over study.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Elastic versus conventional lateral pulldown. Hand position unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=BqRFjcvL_6o",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Underhand grip band lat pulldown",
+          "channel": "Hart Athletics",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0GoSVQbEXvI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Supinated Grip Lat Pulldown With Resistance Band",
+          "channel": "Kyle Devlin",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-underhand-pulldown/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11638/resistance-band-standing-underhand-lat-pulldown/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/band-underhand-pulldown-6bl"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - machine lat pull-down with pronated vs supinated grips and elastic-band lateral pulldown; band underhand pulldown not isolated; videos: videos are titled underhand/supinated-grip band lat pulldown; the standing position is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-standing-underhand-lat-pulldown",
     "name": "Resistance Band Standing Underhand Lat Pulldown",
     "aliases": [

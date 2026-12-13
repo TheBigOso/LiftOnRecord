@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30405437",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30405437/",
+          "title": "Leg Press vs. Smith Machine: Quadriceps Activation and Overall Perceived Effort Profiles.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Leg press compared directly with Smith squats. Horizontal lever setup unspecified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "32605065",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32605065/",
+          "title": "Evaluation of the Lower Limb Muscles' Electromyographic Activity during the Leg Press Exercise and Its Variants: A Systematic Review.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review combines leg press variants. Horizontal lever results unconfirmed.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=LhemNFp8WbI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SINGLE LEG HORIZONTAL LEG PRESS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CYXc3zKTCfg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Horizontal Leg Press (Quad Bias)",
+          "channel": "Energise Coaching",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/2377/lever-horizontal-leg-press/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/lever-horizontal-leg-press--7xk"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg press studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-horizontal-leg-press",
     "name": "Lever Horizontal Leg Press",
     "aliases": [

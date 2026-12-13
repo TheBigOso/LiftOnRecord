@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Olympic weightlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41478028",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41478028/",
+          "title": "Functional data analysis of vertical barbell acceleration during the pull of the power clean.",
+          "journal": "J Biomech",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Power clean acceleration tracked. Block start unconfirmed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25689955",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25689955/",
+          "title": "Weightlifting pulling derivatives: rationale for implementation and application.",
+          "journal": "Sports Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Review specifically emphasizes pulls without a catch.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ztNOYTwnqjE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Power Clean from Blocks",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cDfsGAaOYRE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Olympic weightlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Power Clean from Blocks Above the Knee",
+          "channel": "Waxman's Gym",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1528/barbell-power-clean-from-blocks/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/barbell-power-clean-from-blocks-72t"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - power-clean pull and pulling-derivative studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-power-clean-from-blocks",
     "name": "Barbell Power Clean from Blocks",
     "aliases": [

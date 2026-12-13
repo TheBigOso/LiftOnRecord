@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24150552",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24150552/",
+          "title": "Effect of the shoulder position on the biceps brachii emg in different dumbbell curls.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Preacher curl lacks Zottman rotation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Fixed grips compared without alternating forearm rotation or preacher support.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=_jVMLrO-Pfw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Zottman Preacher Curl",
+          "channel": "Tyler English Fitness Coach",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pCQo4VJxmhI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Zottman Preacher Curl",
+          "channel": "OPEX Fitness",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2293/dumbbell-standing-zottman-preacher-curl/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/dumbbell-standing-zottman-preacher-curl-7v9"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - dumbbell curl EMG (standard, incline and preacher curls) and curl-handgrip EMG; standing Zottman preacher curl not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-standing-zottman-preacher-curl",
     "name": "Dumbbell Standing Zottman Preacher Curl",
     "aliases": [

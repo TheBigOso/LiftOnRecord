@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33049982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/",
+          "title": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Five bench angles included incline presses. A deliberate pause was unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25799093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25799093/",
+          "title": "Influence of bench angle on upper extremity muscular activation during bench press exercise.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Free barbell presses at 30 and 45 degrees directly cover incline pressing. Pause timing was unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Nrl-hp9Xkv4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Incline Bench Press Pause | Chest | Strength and Conditioning Exercises",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Hsp2XuOikjQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Close Grip Incline Bench Press Pause | Chest | Strength and Conditioning Exercises",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-pause-incline-bench-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5011/barbell-pause-incline-bench-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-pause-incline-bench-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - incline bench press studies (pause not studied); videos show incline pause bench variants (barbell incline pause, close-grip)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "barbell-pause-incline-bench-press",
     "name": "Barbell Pause Incline Bench Press",
     "aliases": [

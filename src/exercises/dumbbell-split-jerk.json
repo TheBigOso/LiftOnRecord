@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30924081",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30924081/",
+          "title": "Weightlifting Overhead Pressing Derivatives: A Review of the Literature.",
+          "journal": "Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Overhead lifting review covering front and back rack positions; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32150725",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32150725/",
+          "title": "Comparison of 1-Repetition-Maximum Performance Across 3 Weightlifting Overhead Pressing Exercises and Sport Groups.",
+          "journal": "Int J Sports Physiol Perform",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Maximal split jerk compared with push press and push jerk; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KpE5v62Qnbk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Dumbbell Split Jerk",
+          "channel": "CrossFit",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=r7TRD0Ksp6Y",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Dumbbell Split Jerk",
+          "channel": "TrainFTW",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11703/dumbbell-split-jerk/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - weightlifting overhead-pressing derivatives review and push press / push jerk / split jerk 1RM study (barbell); dumbbell split jerk not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-split-jerk",
     "name": "Dumbbell Split Jerk",
     "aliases": [

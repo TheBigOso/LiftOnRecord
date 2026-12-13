@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19197209",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/",
+          "title": "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bent-over row lacks support.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40513198",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40513198/",
+          "title": "Impact of different ranges of motion in the prone barbell row on muscle excitation.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone barbell row assessed, camber unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=MfXRJbccGKM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cambered Bar Lying Row Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c3EcyJQSoRs",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cambered Bar Lying Row Back Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cambered-bar-lying-row/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0248/cambered-bar-lying-row/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/cambered-bar-lying-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - rowing-exercise trunk and prone barbell row studies; cambered-bar lying row not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cambered-bar-lying-row",
     "name": "Cambered Bar Lying Row",
     "aliases": [

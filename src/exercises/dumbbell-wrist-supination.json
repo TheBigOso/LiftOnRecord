@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28759532",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28759532/",
+          "title": "Wrist Resistance Training Improves Motor Control and Strength.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in wrist training including supination.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "17375882",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17375882/",
+          "title": "Electromyographic study of the flexor muscles of the elbow articulation in weightlifting trained subjects.",
+          "journal": "Electromyogr Clin Neurophysiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from elbow flexor testing with isometric supinated holds.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=OVuQ4rJfFEE",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Wrist Supination & Pronation - Forearm Strength & Rehab @Ott_Physical_Therapy",
+          "channel": "Ott Physical Therapy",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Uihu_YNLDdI",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist pronation/supination strengthening with dumbbell",
+          "channel": "HQ Physical Therapy",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10038/dumbbell-wrist-supination/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - wrist-direction resistance-training study (incl. supination) and elbow-flexor EMG in supination vs pronation; dumbbell wrist supination not isolated; videos: both videos show dumbbell forearm pronation / supination",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-wrist-supination",
     "name": "Dumbbell Wrist Supination",
     "aliases": [

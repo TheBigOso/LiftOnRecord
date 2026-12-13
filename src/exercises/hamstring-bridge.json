@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30230042",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30230042/",
+          "title": "High-density electromyography activity in various hamstring exercises.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Straight-knee bridges, hip extension and curls. Knee angle match unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25671354",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25671354/",
+          "title": "Magnitudes of muscle activation of spine stabilizers, gluteals, and hamstrings during supine bridge to neutral position.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Stable and unstable supine bridges. Specific variation unconfirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=hNNkacZsNyc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hamstring Bridge Demo",
+          "channel": "SOMER JONES PT",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VQ1zvwW2WJk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hamstring Bridge Exercise - Tangelo Health",
+          "channel": "Tangelo - Seattle Chiropractor + Rehab",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7991/hamstring-bridge/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/hamstring-bridge/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a high-density EMG study of hamstring exercises including the straight-knee and bent-knee bridge (same heel bridge); link 2 is a stable / unstable supine-bridge EMG study (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "hamstring-bridge",
     "name": "Hamstring Bridge",
     "aliases": [

@@ -4,6 +4,113 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Curls including pronated, neutral and supinated grips; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42426831",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42426831/",
+          "title": "Effects of grip variation on biceps brachii and brachioradialis electromyographic activity during concentric and eccentric phases of the barbell curl exercise.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell curls without a pronated condition; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DP0UkbO3Hm0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Reverse grip Biceps Curl Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EoYWMB856cA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Reverse Curl",
+          "channel": "LivestrongWoman",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-biceps-curl-reverse/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0382/dumbbell-reverse-grip-biceps-curl/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/dumbbell-biceps-curl-reverse--7ez"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "True duplicate (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - curl-handgrip EMG (supinated, pronated, neutral) and grip-variation barbell curl EMG; reverse-grip dumbbell curl not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "True duplicate",
+            "ids": [
+              "dumbbell-revers-grip-biceps-curl",
+              "dumbbell-reverse-grip-biceps-curl"
+            ],
+            "confidence": "high",
+            "proposedName": null,
+            "reason": "Names differ only by the typo \"Revers\" vs \"Reverse\". Both list the aliases \"Dumbbell reverse curl\" and \"Overhand dumbbell curl\", and both cite studies 36976950 and 42426831."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-reverse-grip-biceps-curl",
     "name": "Dumbbell Reverse grip Biceps Curl",
     "aliases": [

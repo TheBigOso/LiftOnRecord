@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35599715",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35599715/",
+          "title": "Shoulder electromyography activity during push-up variations: a scoping review.",
+          "journal": "Shoulder Elbow",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Six push-up types reviewed without a pike condition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38116582",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38116582/",
+          "title": "Electromyography of scapular stabilizers in people without scapular dyskinesis during push-ups: a systematic review and meta-analysis.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Review focuses on unstable surfaces rather than pike posture.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=x7_I5SUAd00",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pike Pushup",
+          "channel": "LivestrongWoman",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QIZ6RXq72ZI",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pike Push Ups",
+          "channel": "Theory of Motion Exercise Library",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lIZ_C4VJnmc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Master the Pike Pushup (Tutorial + Progressions)",
+          "channel": "Chris Calisthenics",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/pike-push-up/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/pike-push-up/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/pike-push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up variation reviews; no pike-push-up-specific study found",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "pike-push-up",
     "name": "Pike Push-up",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28713459",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/",
+          "title": "The Effects of Bench Press Variations in Competitive Athletes on Muscle Activity and Performance.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bench press grips compared without pins.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28170449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28170449/",
+          "title": "A systematic review of surface electromyography analyses of the bench press movement task.",
+          "journal": "PLoS One",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Flat bench review lacks pin starts.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=SGS5-fTl4Bg",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Pin Bench Press Conventional grip Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=uIue67cL2S4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How-To: Pin Press Bench Press",
+          "channel": "Beast Strong Powerhouse",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7621/barbell-pin-bench-press-conventional-grip/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-pin-bench-press-conventional-grip/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bench variation studies (pin press not isolated); videos show pin press",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-pin-bench-press-conventional-grip",
     "name": "Barbell Pin Bench Press Conventional grip",
     "aliases": [

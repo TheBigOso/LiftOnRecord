@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35992501",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35992501/",
+          "title": "Differences Between Pullover and Pulldown Exercises on Maximal Isometric Force and Myoelectric Activity in Recreationally-Trained Men.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pullover tested isometrically without catch.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "8734893",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8734893/",
+          "title": "An electromyographic analysis of the shoulder during a medicine ball rehabilitation program.",
+          "journal": "Am J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Medicine ball throw lacks pullover catch.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=UkHqZ1DkkFk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Medicine Ball Pullover Pass",
+          "channel": "Strength Metrix",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AV0TzJR9_fE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Med Ball Pullover Throw",
+          "channel": "Block Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10595/medicine-ball-pullover-catch/"
+        },
+        {
+          "label": "Athlemove\nIndex",
+          "url": "https://athlemove.com/exercises/medicine-ball-pullover-catch"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pullover vs pulldown isometric force and EMG and overhead medicine-ball throw shoulder EMG; medicine-ball pullover catch not isolated; videos: videos are titled pullover pass and pullover throw rather than catch",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "medicine-ball-pullover-catch",
     "name": "Medicine Ball Pullover Catch",
     "aliases": [

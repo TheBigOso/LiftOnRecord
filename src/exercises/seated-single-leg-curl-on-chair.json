@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19417230",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19417230/",
+          "title": "Hamstring activation during lower body resistance training exercises.",
+          "journal": "Int J Sports Physiol Perform",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Seated leg curl included in six hamstring exercises. Unilateral setup unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24149748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24149748/",
+          "title": "Muscle activation during various hamstring exercises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Leg curl, good morning and Romanian deadlift compared at 85% maximum.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=I1-AX4zHbYs",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Seated Hamstring Curl | ACL Rehab Hamstring Exercise",
+          "channel": "John Kahl PT DPT SCS CSCS",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=O12vEgtY9pE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "SINGLE LEG SEATED HAMSTRING CURL",
+          "channel": "Coaching Practice",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10500/seated-single-leg-curl-on-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hamstring EMG during six lower-body exercises including the seated leg curl and hamstring EMG during leg curl, good morning, glute-ham raise and Romanian deadlift (machine leg curl); single-leg seated curl on a chair not isolated; videos: videos show single-leg seated hamstring curls; the chair is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-single-leg-curl-on-chair",
     "name": "Seated Single Leg Curl on Chair",
     "aliases": [

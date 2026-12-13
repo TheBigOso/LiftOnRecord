@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16095407",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/",
+          "title": "The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Grip comparison lacks incline detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20512064",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/",
+          "title": "An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Incline angles tested without reverse grip confirmed.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bxQqbnF30-8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reverse-Grip Incline Dumbbell Press by Jim Stoppani",
+          "channel": "Jim Stoppani, PhD",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DKNV8XNZJPU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reverse-Grip Press",
+          "channel": "Men's Health",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-incline-reverse-grip-30-degrees-bench-press/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/dumbbell-reverse-grip-30-degrees-incline-bench-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1214/dumbbell-incline-reverse-grip-30-degrees-bench-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - supinated / pronated grip bench-press EMG and bench-angle EMG studies; incline reverse-grip dumbbell press not isolated; videos: second video is a flat reverse-grip press (incline not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-incline-reverse-grip-30-degrees-bench-press",
     "name": "Dumbbell Incline Reverse Grip 30 Degrees Bench Press",
     "aliases": [

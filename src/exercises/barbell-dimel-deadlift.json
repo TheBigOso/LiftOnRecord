@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32107499",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32107499/",
+          "title": "Electromyographic activity in deadlift exercise and its variants. A systematic review.",
+          "journal": "PLoS One",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Review pooled deadlift EMG across variants without confirming this modification.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30662500",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30662500/",
+          "title": "An electromyographic and kinetic comparison of conventional and Romanian deadlifts.",
+          "journal": "J Exerc Sci Fit",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Conventional and Romanian deadlifts tested at 70% of Romanian maximum.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Rh6bPi5j0tI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Dimel Deadlift Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=UWTSNmulwJM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "elitefts™ - Teaching the Dimel Deadlift",
+          "channel": "Elitefts Archives",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-dimel-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - deadlift EMG review and Romanian/conventional deadlift studies (Dimel not isolated); videos show Dimel deadlift",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-dimel-deadlift",
     "name": "Barbell Dimel Deadlift",
     "aliases": [

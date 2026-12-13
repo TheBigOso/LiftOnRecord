@@ -4,6 +4,105 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25970493",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25970493/",
+          "title": "Effect of Traditional vs. Modified Bent-Knee Sit-Up on Abdominal and Hip Flexor Muscle Electromyographic Activity.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Two timed sit-up variations compared without an overhead press.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "12706604",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12706604/",
+          "title": "The sit-up: complex kinematics and muscle activity in voluntary axial movement.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Force-table sit-ups performed with arms folded across chest.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=GT4HWoa783k",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "GHD crunch",
+          "channel": "High Performance Muscle",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pMS2dU0FuPk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Movement Demo - GHD Sit Ups",
+          "channel": "Rogue Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/glute-ham-developer-crunch/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bent-knee sit-up EMG and sit-up kinematics / muscle-activity studies; glute-ham-developer sit-up not isolated; videos: first is a GHD crunch; second is a standard GHD sit-up demo",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "glute-ham-developer-crunch",
+              "glute-ham-sit-up"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Both aliases list \"GHD sit-up\" and \"Glute-ham developer sit-up\", and both cite studies 25970493 and 12706604."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "glute-ham-developer-crunch",
     "name": "Glute-Ham Developer crunch",
     "aliases": [

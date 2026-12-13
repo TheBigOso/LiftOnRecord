@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31816597",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31816597/",
+          "title": "Comparison of Trunk Muscle Activity During Modified Side-Bridge Exercises and Traditional Side Bridge Exercise.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Side bridges lack wall detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25771350",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771350/",
+          "title": "Quantification of Lumbar Stability During Wall Plank-and-Roll Activity Using Inertial Sensors.",
+          "journal": "PM R",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall plank roll differs from side hold.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=_KzvlZYwc_k",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Wall Plank",
+          "channel": "Campbell Clinic Orthopaedics",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Ogg2D8_n8ck",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Side Wall Planks",
+          "channel": "Dr Donald A Ozello DC, NSCA-CPT",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/side-wall-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk EMG in modified side-bridge exercises (including a wall variation) and lumbar stability during a wall plank-and-roll; side wall plank not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "side-wall-plank",
     "name": "Side Wall Plank",
     "aliases": [

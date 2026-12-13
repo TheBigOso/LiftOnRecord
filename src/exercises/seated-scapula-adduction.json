@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34911072",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34911072/",
+          "title": "Shoulder-Abduction Angle and Trapezius Muscle Activity During Scapular-Retraction Exercise.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Scapular retraction varied arm abduction. Seated position unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26409441",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26409441/",
+          "title": "Modifying the shoulder joint position during shrugging and retraction exercises alters the activation of the medial scapular muscles.",
+          "journal": "Man Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Shrugging and scapular retraction compared across joint positions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Et8iQC9F99c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sitting Scapular Adduction V1 Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hJffqKmfnfA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Scapular retraction (sitting)",
+          "channel": "Canadian Chiropractic Guideline Initiative (CCGI)",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trapezius EMG during elastic-resistance scapular retraction at different abduction angles and medial scapular muscle EMG in shrugging and retraction exercises; seated scapula adduction not isolated; videos: first video is the WORLDFITNESS sitting scapular adduction demo; second is a seated scapular retraction",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-scapula-adduction",
     "name": "Seated Scapula Adduction",
     "aliases": [

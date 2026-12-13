@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26214739",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26214739/",
+          "title": "A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyographic Activity in the Back Squat and Barbell Hip Thrust Exercises.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell hip thrust compared with back squat without Smith loading.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "33900255",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33900255/",
+          "title": "Hip and Knee Extensor Activation During the Hip Thrust and Rear-Foot-Elevated Split Squat in Trained Females.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Rear-foot elevated split squat and hip thrust compared at 80% maximum.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=zL8SoeaqjI0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Machine Hip Raise - Core Exercise",
+          "channel": "Body Inc.",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wlbjBFnKLsA",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Machine Hip Raise: Abs, Core Exercise Demo How-to",
+          "channel": "FitSW Fitness Software",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/smith-hip-raise/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/smith-hip-raise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0756/smith-hip-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal/hamstring EMG in the back squat vs barbell hip thrust and hip-thrust vs split-squat activation; Smith hip raise not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "smith-hip-raise",
     "name": "Smith Hip Raise",
     "aliases": [

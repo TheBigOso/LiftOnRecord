@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bilateral curls tested with varying hand positions. No specific band condition identified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42426831",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42426831/",
+          "title": "Effects of grip variation on biceps brachii and brachioradialis electromyographic activity during concentric and eccentric phases of the barbell curl exercise.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell curls varied handgrip. One-arm dumbbell rotation not established.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DrT8iG3G8uk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Standing Dumbbell Reverse Curl",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BV6wDyVOD0Q",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Seated Single Arm Dumbbell Reverse Curl",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check seated"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-standing-one-arm-reverse-curl/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/standing-one-arm-dumbbell-reverse-curl.html"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0425/dumbbell-standing-one-arm-reverse-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - curl-handgrip EMG (supinated, pronated, neutral) and grip-variation barbell curl EMG; this reverse curl variant not isolated; videos: second video is a seated single-arm reverse curl; first is a standing reverse curl (one-arm not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Video setup, Shared video"
+      }
+    },
     "id": "dumbbell-standing-one-arm-reverse-curl",
     "name": "Dumbbell Standing One Arm Reverse Curl",
     "aliases": [

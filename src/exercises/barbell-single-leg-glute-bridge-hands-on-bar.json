@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28900560",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28900560/",
+          "title": "BUILDING A BETTER GLUTEAL BRIDGE: ELECTROMYOGRAPHIC ANALYSIS OF HIP MUSCLE ACTIVITY DURING MODIFIED SINGLE-LEG BRIDGES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Five single-leg bridge positions. Added bar unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42578527",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42578527/",
+          "title": "Activation of the gluteus maximus and multifidus muscles in bridge and hip thrust exercise variations.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Five bridge and hip thrust variations. Single-leg bar condition unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=stD6J-Pvin4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Barbell Glute Bridge",
+          "channel": "Athlete Ready Global",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8wa7hMhS_XA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Single Leg Glute Bridge @ Bench",
+          "channel": "Tucker Performance Training",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bridge / hip-thrust EMG studies (single-leg not isolated); videos show single-leg barbell glute bridges",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-single-leg-glute-bridge-hands-on-bar",
     "name": "Barbell Single Leg Glute Bridge (hands on bar)",
     "aliases": [

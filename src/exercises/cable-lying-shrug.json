@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26625348",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26625348/",
+          "title": "Various shrug exercises can change scapular kinematics and scapular rotator muscle activities in subjects with scapular downward rotation syndrome.",
+          "journal": "Hum Mov Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Shrugs at 30 degrees shoulder abduction; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24342452",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24342452/",
+          "title": "Modifying a shrug exercise can facilitate the upward rotator muscles of the scapula.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standard and upward rotation shrugs; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lLNaX9aHJNA",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Cable Shrugs",
+          "channel": "Fit N Sync Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2zaT3WAgZi0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Side Shrug",
+          "channel": "Renaissance Periodization",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-lying-shrug/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/lying-cable-shrug.html"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4226/cable-lying-shrug/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shrug-variation scapular studies; this cable shrug/scapular move not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-lying-shrug",
     "name": "Cable Lying Shrug",
     "aliases": [

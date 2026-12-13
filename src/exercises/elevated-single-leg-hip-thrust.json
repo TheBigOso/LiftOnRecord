@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28900560",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28900560/",
+          "title": "BUILDING A BETTER GLUTEAL BRIDGE: ELECTROMYOGRAPHIC ANALYSIS OF HIP MUSCLE ACTIVITY DURING MODIFIED SINGLE-LEG BRIDGES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Five single-leg bridge conditions varied knee and leg positions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42578527",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42578527/",
+          "title": "Activation of the gluteus maximus and multifidus muscles in bridge and hip thrust exercise variations.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bridge and hip thrust panel included elevated feet and balance cushions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=l3eXg3vA4GU",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SHOULDERS AND FEET ELEVATED SINGLE LEG HIP THRUST | Exercise Demonstration Video",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DfDQyeeRR8k",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Elevated Hip Thrust",
+          "channel": "Asphodel Fitness, Strength & Conditioning",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/elevated-single-leg-hip-thrust/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/glute-bridge-one-leg-on-bench/"
+        },
+        {
+          "label": "Lyfta\nPage",
+          "url": "https://www.lyfta.app/exercise/glute-bridge-one-leg-on-bench-7a9"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - single-leg bridge EMG and bridge / hip-thrust variation EMG; foot-elevated single-leg version not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "elevated-single-leg-hip-thrust",
     "name": "Elevated Single Leg Hip Thrust",
     "aliases": [

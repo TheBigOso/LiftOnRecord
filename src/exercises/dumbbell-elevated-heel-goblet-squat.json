@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34341315",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34341315/",
+          "title": "Differences in Muscle Activity and Kinetics Between the Goblet Squat and Landmine Squat in Men and Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Goblet squats compared with landmine squats. Heel elevation unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41574199",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41574199/",
+          "title": "Mechanobiological and neuromuscular responses to foot-position variations during front and back squat exercises.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Elevated heels tested in front and back squats without goblet grip.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=CMH5QYN4saE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A HEELS ELEVATED DUMBBELL GOBLET SQUAT | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lmWPn5Q-TSE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Dumbbell Goblet Squat (Heels Elevated)",
+          "channel": "Fitness Lab",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10574/dumbbell-elevated-heel-goblet-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - goblet-squat EMG and foot-position squat studies; heels-elevated goblet squat not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-elevated-heel-goblet-squat",
     "name": "Dumbbell Elevated Heel Goblet Squat",
     "aliases": [

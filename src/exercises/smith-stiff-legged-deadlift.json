@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35162922",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35162922/",
+          "title": "An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Romanian, step and stiff-leg deadlifts. Smith guide unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "29143379",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29143379/",
+          "title": "Region-dependent hamstrings activity in Nordic hamstring exercise and stiff-leg deadlift defined with high-density electromyography.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Nordic curls and stiff-legged deadlifts. Smith guide unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=VROmqUkYHDI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Stiff Legged Deadlift Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gj59VjPrB0M",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Machine Stiff Legged Deadlifts",
+          "channel": "K2 Fitness",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/smith-stiff-legged-deadlift/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/smith-machine-stiff-leg-deadlift.html"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/smith-stiff-legged-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - posterior-chain EMG in Romanian, step-Romanian and stiff-leg deadlifts and hamstring EMG in the stiff-leg deadlift; Smith stiff-legged deadlift not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "smith-stiff-legged-deadlift",
     "name": "Smith Stiff Legged Deadlift",
     "aliases": [

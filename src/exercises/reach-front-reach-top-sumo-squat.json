@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33477561",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
+          "title": "The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sumo back squats and front squats. No reach confirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "10188748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/",
+          "title": "Stance width and bar load effects on leg muscle activity during the parallel squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested parallel squats at varied stances and loads.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=IWeqhfjBm24",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reach Front Reach Top Sumo Squat Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Q1naPbrWTxs",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sumo Squats with Overhead Arm Reach",
+          "channel": "Thrive with Izzy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal/thigh EMG in wide-stance (sumo) squats and stance-width leg EMG in the parallel squat; reach front/top arm reach not isolated; videos: second video is a sumo squat with overhead arm reach",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "reach-front-reach-top-sumo-squat",
     "name": "Reach Front Reach Top Sumo Squat",
     "aliases": [

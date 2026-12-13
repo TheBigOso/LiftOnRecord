@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23945760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23945760/",
+          "title": "Adductor longus activation during common hip exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sumo squats and side lunges as separate drills; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41143978",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41143978/",
+          "title": "The effect of heel elevation on rectus femoris and thoracolumbar extensor EMG activity during deep squatting-standing movement.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Deep squatting with elevated heels; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=0mY6JZj96GQ",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sumo Squat with heel raise",
+          "channel": "Rosie Jackson PT",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1uVAOiZnWOk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Calf Raise Sumo Squat With Heel Raise And Knees Front Back",
+          "channel": "Earn That Body",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8705/sumo-squat-with-heel-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - adductor longus EMG in hip exercises including sumo squats and side lunges and rectus femoris and back-extensor EMG in deep squats with heel elevation; Sumo Squat with Heel Raise not isolated; videos: second video is titled Calf Raise Sumo Squat With Heel Raise",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "sumo-squat-with-heel-raise",
     "name": "Sumo Squat with Heel Raise",
     "aliases": [

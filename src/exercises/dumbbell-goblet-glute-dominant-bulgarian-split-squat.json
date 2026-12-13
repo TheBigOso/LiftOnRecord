@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40867012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40867012/",
+          "title": "Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Bulgarian split squat trunk angle and support. Goblet load unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41392178",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41392178/",
+          "title": "Effects of rear-foot instability devices on lower-limb muscle activation during the Bulgarian split squat in male football players.",
+          "journal": "Sci Rep",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bodyweight Bulgarian split squats. Load differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=iANV_6_2N_o",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Goblet Bulgarian Split Squat (Exercise Library)",
+          "channel": "Horton Barbell",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=TiMG_HaJqkE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bulgarian Split Squats: Glute-Dominant vs Quad-Dominant | 3 Form Tips to Improve Muscle Imbalance",
+          "channel": "Dr. Jenny Ochoa",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Bulgarian split-squat EMG studies; goblet glute-dominant version not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-goblet-glute-dominant-bulgarian-split-squat",
     "name": "Dumbbell Goblet Glute Dominant Bulgarian Split Squat",
     "aliases": [

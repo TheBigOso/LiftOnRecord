@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31945738",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31945738/",
+          "title": "Myoelectric Responses of Lower-Body Muscles Performing Squat and Lunge Exercise Variations Adopting Visual Feedback With a Laser Sensor.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Squats and reverse lunges tested separately without pulses.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25968228",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25968228/",
+          "title": "Does the Dumbbell-Carrying Position Change the Muscle Activity in Split Squats and Walking Lunges?",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Walking lunges and split squats omit step-back pulse sequence.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xdnY1Z9tgdw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Exercise- Squat Step back",
+          "channel": "HowToExercise",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OXKOvVi-ZT4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Squat Pulse | Exercise Demo",
+          "channel": "OriGym",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9634/pulsing-squat-step-back/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - squat/lunge (incl. reverse lunge) EMG and split-squat/lunge EMG; pulsing squat step back not isolated; videos: no video titled pulsing squat step back; first is a squat step back and second a squat pulse",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "pulsing-squat-step-back",
     "name": "Pulsing Squat Step Back",
     "aliases": [

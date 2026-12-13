@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "39518756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39518756/",
+          "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises.",
+          "journal": "J Clin Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Straight leg raises and supine hip flexion. Seated alternation unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "12930172",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12930172/",
+          "title": "Electromyographic comparison of the upper and lower rectus abdominis during abdominal exercises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Curl-ups, leg lowering and reverse curls. No seated bar setup.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pcQo_lD1nVA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Alternating Leg Lifts",
+          "channel": "IMPACT-X Performance",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EnSadoaSIiQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Alternating Seated Leg Lifts",
+          "channel": "Chad Blair",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip-flexor and lower rectus abdominis studies (seated alternate leg raise not isolated); videos show seated alternating leg lifts",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-sitting-alternate-leg-raise",
     "name": "Barbell Sitting Alternate Leg Raise",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32446132",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32446132/",
+          "title": "Forearm electromyographic activity during the deadlift exercise is affected by grip type and sex.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Deadlift grip loads the forearms without roller winding.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20579907",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20579907/",
+          "title": "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial.",
+          "journal": "J Shoulder Elbow Surg",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Eccentric extensor rehab does not test winding a loaded roller.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=l_rlgnUTyLU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To PROPERLY Use A Wrist Roller For Freaky Forearms",
+          "channel": "PG.Coaching",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-lOFG0U_rlY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist Roller - Forearm Exercise - Bodybuilding.com",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/wrist-roller/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/wrist-roller/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/wrist-roller/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - no wrist-roller study found; forearm EMG and eccentric wrist-extensor trial",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "wrist-roller",
     "name": "Wrist Roller",
     "aliases": [

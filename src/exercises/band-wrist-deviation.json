@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37304875",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37304875/",
+          "title": "Exploring forearm muscle coordination and training applications of various grip positions during maximal isometric finger dead-hangs in rock climbers.",
+          "journal": "PeerJ",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Isometric finger hangs recruit forearm muscles without lateral wrist movement.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20579907",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20579907/",
+          "title": "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial.",
+          "journal": "J Shoulder Elbow Surg",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Wrist extensor rehab does not assess lateral deviation.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZY2LE0lri5c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Ulnar deviation band",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ixvtydE_2Po",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Strengthen wrist - 4 way wrist with band",
+          "channel": "Revival Performance Physical Therapy",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - forearm / wrist exercise studies (no wrist-deviation band study found); band exercise: studies are on the free-weight / cable / machine equivalent; videos show wrist ulnar/radial deviation with band",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-wrist-deviation",
     "name": "Band Wrist Deviation",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25111163",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25111163/",
+          "title": "Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Body saw and hanging straight leg raise assessed for trunk loading.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "9280023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9280023/",
+          "title": "An electromyographic comparison of abdominal muscle synergies during curl and double straight leg lowering exercises with control of the pelvic position.",
+          "journal": "Spine (Phila Pa 1976)",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Double straight-leg lowering compared with curl exercises.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=2BbiLRIJoQw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dragon Flag - Single Leg Negatives",
+          "channel": "Back To Roots Rehabilitation & Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=L39g-6Vnpr0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dragon Flag Negative",
+          "channel": "TEAM SOUL",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9322/lying-floor-single-leg-negative-dragon-flag/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/lying-floor-single-leg-negative-dragon-flag/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - body-saw / hanging-leg-raise EMG and curl vs double straight-leg-lowering EMG; single-leg negative dragon flag not isolated; videos: first video is a single-leg dragon flag negative; second a two-leg negative",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lying-floor-single-leg-negative-dragon-flag",
     "name": "Lying Floor Single Leg Negative Dragon Flag",
     "aliases": [

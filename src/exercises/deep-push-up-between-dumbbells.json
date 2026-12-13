@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24511343",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24511343/",
+          "title": "Electromyographic comparison of traditional and suspension push-ups.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Suspension differs from dumbbell supports.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30284496",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30284496/",
+          "title": "Kinetic analysis of push-up exercises: a systematic review with practical recommendations.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Push-up review lacks dumbbell deficit.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xYvRPJ4JG8s",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Build More Muscle with this Push Up Progression | DUMBBELL DEFICIT PUSH UP",
+          "channel": "Mike | J2FIT Strength & Conditioning",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xbCMLqLYjd4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Green Door Life - Dumbbell Deficit Push Up",
+          "channel": "The Green Door Life",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/dumbbell-deficit-push-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10455/deep-push-up-between-dumbbells/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up EMG and kinetics studies; deep push-up between dumbbells not isolated; videos: videos show dumbbell deficit push-ups",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "deep-push-up-between-dumbbells",
     "name": "Deep Push-up between Dumbbells",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19127183",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19127183/",
+          "title": "Cruciate ligament force during the wall squat and the one-leg squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall squat foot distance and single-leg squat. Toe angle unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41574199",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41574199/",
+          "title": "Mechanobiological and neuromuscular responses to foot-position variations during front and back squat exercises.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel and forefoot elevation during squats. No inward rotation.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xhbpQ80JiUQ",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Slides Sits",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=eoL2X-D31TQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Squat Slides",
+          "channel": "Dr. Andrew Martin - Chiropractor",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8772/knees-and-toes-point-in-squat-slide-wall/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - wall-squat cruciate-force study and squat foot-position EMG; toes-in / toes-out wall slide squat not isolated; videos: videos show wall slide squats; toes-in position not shown",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "knees-and-toes-point-in-squat-slide-wall",
     "name": "Knees and Toes Point In Squat Slide Wall",
     "aliases": [

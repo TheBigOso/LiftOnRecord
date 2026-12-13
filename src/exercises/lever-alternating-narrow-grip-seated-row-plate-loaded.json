@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26134664",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26134664/",
+          "title": "The Effect of Performing Bi- and Unilateral Row Exercises on Core Muscle Activation.",
+          "journal": "Int J Sports Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Seated cable, machine and bent-over rows tested alone.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "18076253",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18076253/",
+          "title": "Kinematics and kinetics of the seated row and implications for conditioning.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated row biomechanics analyzed. Handle and alternating sequence unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Oetp9u4_SJw",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Alternating Narrow Grip Seated Row plate loaded Back Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fT9C73rxuaw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Alternating Narrow Grip Seated Row plate loaded",
+          "channel": "CoachPlus",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/0571/lever-alternating-narrow-grip-seated-row-plate-loaded/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bi- / unilateral row EMG (incl. seated cable and machine row) and seated-row kinematics; alternating narrow-grip lever row not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-alternating-narrow-grip-seated-row-plate-loaded",
     "name": "Lever Alternating Narrow Grip Seated Row (plate loaded)",
     "aliases": [

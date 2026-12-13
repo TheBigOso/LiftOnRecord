@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24947920",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24947920/",
+          "title": "Analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Reverse pec deck, inclined pulldown and seated row compared.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "39593452",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39593452/",
+          "title": "Activation of the three deltoid muscle portions during common strengthening exercises: A systematic review.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Review covers deltoid activation across exercises without bench-specific confirmation.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lg-w7omPSkg",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Seated Rear Delt Row (plate loaded)",
+          "channel": "FITTR",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jdu1lGvJcAc",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Rear Delt Row (Lever)",
+          "channel": "Clinique Vitalise",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/11097/lever-seated-delt-row/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - deltoid EMG in seated row / reverse pec deck and deltoid-activation systematic review; lever seated delt row not isolated; videos: videos show seated rear-delt row machines",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "lever-seated-delt-row",
     "name": "Lever Seated Delt Row",
     "aliases": [

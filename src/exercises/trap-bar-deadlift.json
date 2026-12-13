@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "39705135",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39705135/",
+          "title": "A Biomechanical Comparison Between Conventional, Sumo, and Hex-Bar Deadlifts Among Resistance Trained Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Hex-bar deadlifts were tested for three-rep maximums alongside sumo and conventional pulls.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38816857",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38816857/",
+          "title": "Comparison of resistance training using barbell half squats and trap bar deadlifts on maximal strength, power performance, and lean mass in recreationally active females: an eight-week randomised trial.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Trap-bar deadlifts were directly trained twice weekly for eight weeks.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=TU2xZ7s4jus",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Trap Bar Deadlift",
+          "channel": "Alan Thrall (Untamed Strength)",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EsqwERaSTMI",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Trap Bar Deadlift *Build Strength And Size* | Form Check | Men's Health Muscle",
+          "channel": "Men’s Health Muscle",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/trap-bar-deadlift/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/trap-bar-deadlift"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/trap-bar-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - deadlift variant studies (hex bar)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "trap-bar-deadlift",
     "name": "Trap Bar Deadlift",
     "aliases": [

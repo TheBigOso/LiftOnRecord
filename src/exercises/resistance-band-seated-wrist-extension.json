@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20133444",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20133444/",
+          "title": "Muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Elastic wrist extension tested. Seated support unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36793573",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36793573/",
+          "title": "Flexor-Pronator Mass Training Exercises Selectively Activate Forearm Musculature.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Band deviation and pronation omit wrist extension.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=V_hB6gVx154",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist Extension with Resistance Band",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c2JIMZpTtoA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist Extension Exercise with Resistance Band",
+          "channel": "Meglio TV",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - 20133444 is wrist-extension EMG with elastic tubing vs dumbbells (same movement, elastic resistance); 36793573 tests elastic-band ulnar deviation and forearm pronation (flexor-pronator EMG), not wrist extension or flexion; seated band wrist extension not isolated; videos: videos are titled wrist extension with a resistance band; the seated position is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-seated-wrist-extension",
     "name": "Resistance Band Seated Wrist Extension",
     "aliases": [

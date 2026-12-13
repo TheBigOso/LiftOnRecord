@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28684196",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28684196/",
+          "title": "Force transmission through the wrist during performance of push-ups on a hyperextended and a neutral wrist.",
+          "journal": "J Hand Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Push-up wrist positions tested, full wrist sequence unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29157783",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29157783/",
+          "title": "Effect of Push-Up Position on Wrist Joint Pressures in the Intact Wrist and Following Scapholunate Interosseous Ligament Sectioning.",
+          "journal": "J Hand Surg Am",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Cadaveric loading differs from active wrist push-up.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=_a_tGFZsMJg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist Push up Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sZ6xJDBiqK8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist Push up Progression: Get Strong And Flexible Wrists!",
+          "channel": "Sid Paulson",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/6982/wrist-full-push-up/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/wrist-full-push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - wrist forces in push-ups on a hyperextended vs neutral wrist and wrist contact pressures in two push-up wrist positions (cadaver study); Wrist Full Push-up not isolated; videos: second video is a wrist push-up progression",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "wrist-full-push-up",
     "name": "Wrist Full Push-up",
     "aliases": [

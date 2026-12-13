@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24259864",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24259864/",
+          "title": "Surface EMG during the Push-up plus Exercise on a Stable Support or Swiss Ball: Scapular Stabilizer Muscle Exercise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Unstable push-up plus tested. Exercise ball unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31584855",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31584855/",
+          "title": "Serratus Anterior and Upper Trapezius Electromyographic Analysis of the Push-Up Plus Exercise: A Systematic Review and Meta-Analysis.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Review includes unstable push-up plus. Exact ball support uncertain.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=c1R8g6k5LBY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "3 Serratus Anterior Activation exercises",
+          "channel": "[P]rehab",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=w7o_MeXkaDw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Serratus Anterior Activation - Shoulder Corrective Exercise",
+          "channel": "The PT Initiative",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10129/exercise-ball-serratus-anterior-activation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up-plus serratus EMG on stable vs Swiss ball and push-up-plus serratus review; this ball serratus exercise not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "exercise-ball-serratus-anterior-activation",
     "name": "Exercise Ball Serratus Anterior Activation",
     "aliases": [

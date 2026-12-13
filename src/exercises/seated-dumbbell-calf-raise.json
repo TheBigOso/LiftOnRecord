@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33352879",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33352879/",
+          "title": "Multi- and Single-Joint Resistance Exercises Promote Similar Plantar Flexor Activation in Resistance Trained Men.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Calf raise versus leg press; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23016056",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23016056/",
+          "title": "Electromyographic analysis of the triceps surae muscle complex during achilles tendon rehabilitation program exercises.",
+          "journal": "Sports Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Achilles rehabilitation exercises including seated toe raises; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=M5Pb5C7PgPc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Dumbbell Calf Raise",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=71lLP3aglGQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Seated Dumbbell Calf Raise",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-seated-calf-raise/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1379/dumbbell-seated-calf-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - soleus and gastrocnemius EMG during leg press vs calf raise and triceps surae EMG across Achilles rehabilitation exercises (seated toe raise, single-leg heel raise); seated dumbbell calf raise not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-dumbbell-calf-raise",
     "name": "Seated Dumbbell Calf Raise",
     "aliases": [

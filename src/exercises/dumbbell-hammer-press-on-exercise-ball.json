@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "17194238",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17194238/",
+          "title": "Increased deltoid and abdominal muscle activity during Swiss ball bench press.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in Swiss ball versus bench pressing.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20300023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20300023/",
+          "title": "Muscle activation when performing the chest press and shoulder press on a stable bench vs. a Swiss ball.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in chest and shoulder pressing on a bench and Swiss ball.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uxgA5qEi2mc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Swiss Ball Dumbbell Chest Press",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=biX0qu4teJk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Exercise Ball Dumbbell Press | Chest Workout",
+          "channel": "Howcast",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9814/dumbbell-hammer-press-on-exercise-ball/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Swiss-ball bench-press and chest-press EMG studies; ball hammer press not isolated; videos: videos show stability-ball dumbbell chest presses (neutral grip not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-hammer-press-on-exercise-ball",
     "name": "Dumbbell Hammer Press on Exercise Ball",
     "aliases": [

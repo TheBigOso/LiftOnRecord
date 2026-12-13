@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26464884",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26464884/",
+          "title": "Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises.",
+          "journal": "J Sports Med (Hindawi Publ Corp)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Methods directly test 45-degree incline dumbbell presses. Neutral grip unclear.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36026487",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36026487/",
+          "title": "Analysis of the Activation of Upper-Extremity Muscles During Various Chest Press Modalities.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Incline dumbbell pressing directly tested. Neutral grip unspecified.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=IP4oeKh1Sd4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do the INCLINE DUMBBELL BENCH PRESS! | 2 Minute Tutorial",
+          "channel": "Max Euceda",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OC7Qs_SAO2E",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Incline Dumbbell Press Correctly",
+          "channel": "Jack Hanrahan Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-incline-hammer-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0321/dumbbell-incline-hammer-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/dumbbell-incline-hammer-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - dumbbell press studies; videos show incline dumbbell press (hammer grip not isolated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "incline-dumbbell-hammer-press",
     "name": "Incline Dumbbell Hammer Press",
     "aliases": [

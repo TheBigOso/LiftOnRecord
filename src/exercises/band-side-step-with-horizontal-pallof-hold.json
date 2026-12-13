@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40005429",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40005429/",
+          "title": "Effect of Body Position and Support Surface on the Postural Control Challenge During the Pallof Press Exercise: A Smartphone Accelerometer-Based Study.",
+          "journal": "Medicina (Kaunas)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pallof press varied support and posture without establishing this combined movement.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26161629",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26161629/",
+          "title": "Resisted Side Stepping: The Effect of Posture on Hip Abductor Muscle Activation.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Resisted side stepping studied without a concurrent Pallof hold.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=2fXGAbE3XKc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Side Step with Pallof Hold",
+          "channel": "Athlete Pathways",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yFJytDEabk8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pallof Press Side Step",
+          "channel": "Coach Ryan Patrick",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-side-step-with-horizontal-pallof-hold/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3776/band-side-step-with-horizontal-pallof-hold/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/resistance-band-side-step-with-horizontal-pallof-hold/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Pallof-press posture and resisted side-stepping studies; band exercise: studies are on the free-weight / cable / machine equivalent; videos show Pallof press with side step",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-side-step-with-horizontal-pallof-hold",
     "name": "Band Side Step with Horizontal Pallof Hold",
     "aliases": [

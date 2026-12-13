@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35819335",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+          "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Cable elbow extension overhead versus neutral; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29599855",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29599855/",
+          "title": "Muscle Activity in Upper-Body Single-Joint Resistance Exercises with Elastic Resistance Bands vs. Free Weights.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 1,
+          "status": "Replace source",
+          "rationale": "Elastic versus dumbbell fly and reverse fly; unrelated to target.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Yi_zNoIsNcc",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band Overhead Tricep Extension",
+          "channel": "FitnessBlender",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ioMF-2ErRLw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Overhead Triceps Extension",
+          "channel": "John Rusin",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-overhead-triceps-extension/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0914/band-overhead-triceps-extension/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/band-overhead-triceps-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - band exercise: studies are on the free-weight / cable / machine equivalent and elastic-vs-free-weight EMG comparisons",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-overhead-triceps-extension",
     "name": "Band overhead triceps extension",
     "aliases": [

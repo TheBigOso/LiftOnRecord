@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24662157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+          "title": "Effects of grip width on muscle strength and activation in the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pronated pulldowns at three widths; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "20543740",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20543740/",
+          "title": "Grip width and forearm orientation effects on muscle activity during the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Anterior pulldown with four grip configurations; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XtySZWMNw_s",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Neutral Grip Wide Pulldown V2 Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lueEJGjTuPQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wide-Grip Lat Pulldown | Back Exercise Guide",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-wide-neutral-grip-pulldown/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4217/cable-wide-neutral-grip-pulldown/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-wide-neutral-grip-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lat-pulldown grip studies; this cable grip variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-neutral-grip-wide-pulldown",
     "name": "Cable Neutral Grip Wide Pulldown",
     "aliases": [

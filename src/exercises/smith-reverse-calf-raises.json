@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23016056",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23016056/",
+          "title": "Electromyographic analysis of the triceps surae muscle complex during achilles tendon rehabilitation program exercises.",
+          "journal": "Sports Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single-leg heel raise differs from two-foot Smith raise.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "28950148",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28950148/",
+          "title": "The influence of foot position on lower leg muscle activity during a heel raise exercise measured with fine-wire and surface EMG.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel raise angles studied without guided bar confirmed.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=fKLk4Sd2zYU",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Reverse Calf Raises Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=y_HYoKh7LJA",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Smith Machine Reverse Calf Raises",
+          "channel": "My PT Hub",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/smith-reverse-calf-raises/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/smith-reverse-calf-raises/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0763/smith-reverse-calf-raises/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - triceps surae EMG across Achilles rehabilitation exercises and lower-leg EMG by foot position in the heel raise; Smith reverse calf raise not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "smith-reverse-calf-raises",
     "name": "Smith Reverse Calf Raises",
     "aliases": [

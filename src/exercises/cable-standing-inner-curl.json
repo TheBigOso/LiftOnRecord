@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36976950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+          "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy.",
+          "journal": "Sports (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bilateral grips tested without inner cable path.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "30013836",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+          "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl.",
+          "journal": "PeerJ",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell and dumbbell variants lack cable resistance.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lZw90PSa5VQ",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Standing Inner Curl Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=9sujIb3p72E",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Standing Inner Curl: Boost Your Bicep Strength with Perfect Form",
+          "channel": "Fitness & Workout",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-standing-inner-curl/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/wide-grip-cable-curl.html"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/0229/cable-standing-inner-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - curl hand-position (grip) studies; this cable curl grip variation not isolated; videos: second video is an exact-name 'Cable Standing Inner Curl' guide (longer, non-demo format)",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "cable-standing-inner-curl",
     "name": "Cable Standing Inner Curl",
     "aliases": [

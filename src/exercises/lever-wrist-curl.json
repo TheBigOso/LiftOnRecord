@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36793573",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36793573/",
+          "title": "Flexor-Pronator Mass Training Exercises Selectively Activate Forearm Musculature.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Band-resisted flexor and pronator work; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "28759532",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28759532/",
+          "title": "Wrist Resistance Training Improves Motor Control and Strength.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wrist resistance training across directions; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=rBre1vLQ9Rs",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "M1-WR-3 - Lever Wrist Curl",
+          "channel": "TYTAX",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LtPLAG9cuuU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wrist Curls Machine",
+          "channel": "Trifocus Fitness Academy",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/11203/lever-wrist-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - forearm flexor-pronator EMG during band-resisted strengthening exercises and wrist-direction resistance training study; lever wrist curl not isolated; videos: second video is a wrist curl machine, not specifically a lever machine",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-wrist-curl",
     "name": "Lever Wrist Curl",
     "aliases": [

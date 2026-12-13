@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38432822",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38432822/",
+          "title": "Electromyographic analysis of shoulder-complex muscles performing overhead presses with dumbbell, kettlebell, and bottom-up kettlebell.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell and kettlebell overhead press; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30924081",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30924081/",
+          "title": "Weightlifting Overhead Pressing Derivatives: A Review of the Literature.",
+          "journal": "Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Overhead lifting review covering front and back rack positions; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZkgY34xCpCk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Hanging Band Technique Overhead Press",
+          "channel": "The Barbell Physio",
+          "titleCheck": "Check added load"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-eZOyWjGvL0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Isolateral Hanging Band Overhead Press",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Check added load"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3186/barbell-military-press-with-hanging-band-technique/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - overhead-press studies (hanging-band technique not isolated); videos show hanging-band overhead press",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "barbell-military-press-with-hanging-band-technique",
     "name": "Barbell Military Press (with hanging band technique)",
     "aliases": [

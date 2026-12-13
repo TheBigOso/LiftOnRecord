@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38026855",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38026855/",
+          "title": "Effects of step lengths on biomechanical characteristics of lower extremity during split squat movement.",
+          "journal": "Front Bioeng Biotechnol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Split squat step lengths differ from semi-tandem balance stance.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27182408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27182408/",
+          "title": "Muscle Activity in Single- vs. Double-Leg Squats.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Split squat comparison lacks half-tandem stance confirmation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7Z-cxHFuj3o",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Semi Tandem Squat",
+          "channel": "Kaethe Boutelle",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PKQo0sFho5Q",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Weighted Semi Tandem Squat",
+          "channel": "Kaethe Boutelle",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10145/semitandem-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lower-limb biomechanics of split squats at different step lengths and muscle activity in split squats vs back squats; semitandem squat not isolated; videos: second video is titled Weighted Semi Tandem Squat",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "semitandem-squat",
     "name": "Semitandem Squat",
     "aliases": [

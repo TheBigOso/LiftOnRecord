@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35500965",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35500965/",
+          "title": "Hip abduction machine is better than free weights to target the gluteus medius while minimizing tensor fascia latae activation.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hip machine and side-lying abduction studied without a cable condition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "26387410",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26387410/",
+          "title": "Gluteus Medius Muscle Activities during Standing Hip Abduction Exercises in the Transverse Plane at Different Angles.",
+          "journal": "J Med Assoc Thai",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Standing hip abduction tested at seven angles. Cable resistance unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=z56ZXnUJPBo",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Cable Hip Abductions | Proper Form & Technique",
+          "channel": "Jack Cooper",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pvnR8CDb4BU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Cable Hip Abduction Exercise",
+          "channel": "LIVESTRONG",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip-abduction machine / standing abduction studies; videos show standing cable hip abduction",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "cable-hip-abduction",
     "name": "Cable Hip Abduction (standing, ankle strap)",
     "aliases": [

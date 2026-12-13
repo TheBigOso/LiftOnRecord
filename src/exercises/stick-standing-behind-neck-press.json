@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "11402510",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11402510/",
+          "title": "Electromyographic validation of the trapezius and serratus anterior muscles in military press exercises with open grip.",
+          "journal": "Electromyogr Clin Neurophysiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested standing and seated behind-neck presses.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35936912",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35936912/",
+          "title": "Front vs Back and Barbell vs Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Training.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested barbell and machine behind-neck presses.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=I2YjlTRdyRg",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Behind neck press standing with stick",
+          "channel": "Health by Science",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QOrIAbGFjx8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Behind-Neck Press",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9214/stick-standing-behind-neck-press/"
+        },
+        {
+          "label": "SisuLift\nIndex",
+          "url": "https://www.sisulift.app/en/exercises/stick-standing-behind-neck-press"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trapezius/serratus EMG in standing and sitting military presses behind the neck and front vs back barbell/machine overhead press EMG; standing stick behind-neck press not isolated; videos: second video is a standing behind-neck press (the stick is not stated)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "stick-standing-behind-neck-press",
     "name": "Stick Standing Behind Neck Press",
     "aliases": [

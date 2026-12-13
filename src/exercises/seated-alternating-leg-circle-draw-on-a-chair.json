@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34455371",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34455371/",
+          "title": "Differential activation of psoas major and rectus femoris during active straight leg raise to end range.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Straight leg raise to end-range hip flexion; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "39518756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39518756/",
+          "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises.",
+          "journal": "J Clin Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Iliopsoas rehabilitation exercise review; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bUkx3AgxSi4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated 🪑 Floating Leg Circles for Hip & Quad Strength",
+          "channel": "A Better Wei",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vhXSDJTOqEo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated single leg hip half circle #hipmobility #mobility #hipexercise #warmup #fitness",
+          "channel": "Be an athlete",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - psoas major/rectus femoris activation during an active straight leg raise to end range and a review of iliopsoas EMG in leg raise/lowering exercises; seated alternating leg circle draw not isolated; videos: no 'leg circle draw' video found; first is seated floating leg circles, second a seated single-leg hip half circle",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "seated-alternating-leg-circle-draw-on-a-chair",
     "name": "Seated Alternating Leg Circle Draw on a Chair",
     "aliases": [

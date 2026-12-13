@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27467123",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27467123/",
+          "title": "Impact of exercise selection on hamstring muscle activation.",
+          "journal": "Br J Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Leg curl included in hamstring EMG panel. Cable loading unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24149748",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24149748/",
+          "title": "Muscle activation during various hamstring exercises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Leg curl, good morning and Romanian deadlift compared at 85% maximum.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Y1dQUd6OKHk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Low Cable Single Leg Hamstring Curl: How To",
+          "channel": "Hammer Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SVvHypmWHLo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Single Leg Cable Hamstring Curl",
+          "channel": "OPEX Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/11276/cable-prone-single-leg-curl-version-3/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hamstring-exercise EMG studies; cable prone leg curl not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "cable-prone-single-leg-curl-version-3"
+            ],
+            "confidence": "medium",
+            "proposedName": "Cable Prone Single Leg Curl",
+            "reason": "Catalogue version tag in the display name. No version 1 (or version 2 for VERSION 3 rows) of this exercise exists elsewhere in the list."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "cable-prone-single-leg-curl-version-3",
     "name": "Cable Prone Single Leg Curl (VERSION 3)",
     "aliases": [

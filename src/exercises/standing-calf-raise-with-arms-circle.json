@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28950148",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28950148/",
+          "title": "The influence of foot position on lower leg muscle activity during a heel raise exercise measured with fine-wire and surface EMG.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Calf raises varied foot position without arm circles.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20581696",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20581696/",
+          "title": "Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Calf raises varied foot position without arm circles.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=kdL9d6QvHkc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "1 Calf Raises with Arm circles",
+          "channel": "Joeyhustle Surf Coach",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2YWWKfrOn4Q",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Fit for Calving -  calf raises and arm circles",
+          "channel": "Farmstrong",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9524/standing-calf-raise-with-arms-circle/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lower-leg EMG by foot position in the heel raise and gastrocnemius EMG in heel raises; standing calf raise with arm circles not isolated; videos: videos are titled calf raises with arm circles (second is a farm-fitness routine; standing is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "standing-calf-raise-with-arms-circle",
     "name": "Standing Calf Raise with Arms Circle",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32824894",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32824894/",
+          "title": "An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Frontal raise lacks confirmed unilateral neutral cable grip.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24947920",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24947920/",
+          "title": "Analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Deltoid study used pulling drills without front raises.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uHOOXJu-S84",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Single Arm Neutral Grip Front Raise Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=biMWsJslQtw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Cable Front Raise Neutral Grip",
+          "channel": "Kat Athletic",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-single-arm-neutral-grip-front-raise/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/5943/cable-single-arm-neutral-grip-front-raise/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-single-arm-neutral-grip-front-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lateral/front-raise and deltoid EMG studies; this cable raise variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-single-arm-neutral-grip-front-raise",
     "name": "Cable Single Arm Neutral Grip Front Raise",
     "aliases": [

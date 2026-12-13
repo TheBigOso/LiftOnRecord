@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28828073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28828073/",
+          "title": "Electromyographical Comparison of a Traditional, Suspension Device, and Towel Pull-Up.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Traditional, suspension and towel pull-ups; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28011412",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
+          "title": "Electromyographic analysis of muscle activation during pull-up variations.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pull-ups across four grips; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=k4dE56vtGu0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Assisted Ring One Arm Pull Up - Simple Steps !",
+          "channel": "Raheem Bogle",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PtRBmCHOjHw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Towel Assisted One Arm Pull-up",
+          "channel": "GLF",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/assisted-single-arm-pull-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - pull-up variation studies (one-arm / assisted not isolated); videos show ring- and towel-assisted one-arm pull-ups",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "assisted-single-arm-pull-up",
     "name": "Assisted Single Arm Pull-up",
     "aliases": [

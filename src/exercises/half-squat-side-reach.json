@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "7716623",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7716623/",
+          "title": "The effects of lateral trunk bending on muscle recruitments when resisting nonsagittally symmetric bending moments.",
+          "journal": "Spine (Phila Pa 1976)",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Static lateral trunk bending. No reaching.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "21095128",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21095128/",
+          "title": "Squat-to-reach task in older and young adults: kinematic and electromyographic analyses.",
+          "journal": "Gait Posture",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Squat-to-reach biomechanics. Direction unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=71BJMazmm1o",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Squat Side Reach Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KS3eEIgDERU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Squat Side Reach - Exercise with Beat ( EwB) - Women 3D Workouts",
+          "channel": "Women 3D Workouts",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/half-squat-side-reach/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5937/half-squat-side-reach/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/half-squat-side-reach/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lateral trunk bending EMG and squat-to-reach EMG; this half-squat reach / bend not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "half-squat-side-reach",
     "name": "Half Squat Side Reach",
     "aliases": [

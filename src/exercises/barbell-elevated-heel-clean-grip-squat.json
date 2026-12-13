@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35877352",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35877352/",
+          "title": "Effect of Heel Lift Insoles on Lower Extremity Muscle Activation and Joint Work during Barbell Squats.",
+          "journal": "Bioengineering (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel lift effects on barbell squat kinetics directly assessed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25630691",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25630691/",
+          "title": "Kinematic and EMG activities during front and back squat variations in maximum loads.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Maximal front and back squat trials. Heel elevation and hand placement unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=v8pbYvswJMY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Heel Elevated Barbell Front Squat (Clean Grip)",
+          "channel": "Andy Galloway",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=L-AuHd0J1wc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Front Squat (Heels Elevated, Clean Grip, With Pause) — Quick Technique Demo",
+          "channel": "Fitness By Physio",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9516/barbell-elevated-heel-clean-grip-squat/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-elevated-heel-clean-grip-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - heel-lift and front-squat studies; videos show heel-elevated clean-grip front squats",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-elevated-heel-clean-grip-squat",
     "name": "Barbell Elevated Heel Clean Grip Squat",
     "aliases": [

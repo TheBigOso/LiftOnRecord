@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34341315",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34341315/",
+          "title": "Differences in Muscle Activity and Kinetics Between the Goblet Squat and Landmine Squat in Men and Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Loaded goblet and landmine squat; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25630691",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25630691/",
+          "title": "Kinematic and EMG activities during front and back squat variations in maximum loads.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Front squat lacks landmine attachment.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=rEWpo3z6e3M",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Titan Linebacker Squat Attachment and Dual Landmine",
+          "channel": "Barrett Allen",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4F0iO9ZE_6g",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Emma on the Linebacker Leverage Squat Landmine Attachment",
+          "channel": "Gym Professor",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8691/landmine-squat-with-linebacker-attachment/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - goblet vs landmine squat EMG and front / back squat EMG; landmine squat with linebacker attachment not isolated; videos: videos show linebacker-attachment squats; one is a product / setup demo",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "landmine-squat-with-linebacker-attachment",
     "name": "Landmine Squat with Linebacker Attachment",
     "aliases": [

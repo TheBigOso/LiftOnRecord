@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38156065",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/",
+          "title": "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated calf raises at 90 degrees knee flexion differ from leg press setup.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "37015022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37015022/",
+          "title": "Muscle Swelling of the Triceps Surae in Response to Straight-Leg and Bent-Leg Calf Raise Exercises in Young Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Straight and bent-leg calf raises tested, seated lever press unconfirmed.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=JbyjNymZOt0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Seated Calf Raises",
+          "channel": "LIVESTRONG",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_LxQH4o7COk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Machine Seated Calf Raise",
+          "channel": "MyTraining App",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-seated-calf-press/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/2335/lever-seated-calf-press/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/lever-seated-calf-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - standing vs seated calf raise hypertrophy and calf-raise studies; videos show seated calf raise machines",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-seated-calf-press",
     "name": "Lever Seated Calf Press",
     "aliases": [

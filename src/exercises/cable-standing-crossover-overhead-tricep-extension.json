@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35819335",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+          "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Cable elbow extensions compared overhead and neutral positions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "28677940",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28677940/",
+          "title": "Effect of shoulder position on triceps brachii heads activity in dumbbell elbow extension exercises.",
+          "journal": "J Sports Med Phys Fitness",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell overhead extension lacks cable crossover.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=jioCqlKKrJc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A Standing High Pulley Overhead Cable Triceps Extension With Rope | Exercise Demo Video",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2AY4ne5t8ZY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dual Cable Crossover Overhead Tricep Extensions",
+          "channel": "The Fitness Life - Strength & Lifestyle Coaching",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-standing-crossover-overhead-tricep-extension/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/5528/cable-standing-crossover-overhead-tricep-extension/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-standing-crossover-overhead-tricep-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - overhead triceps-extension studies; this cable variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment, Shared video"
+      }
+    },
     "id": "cable-standing-crossover-overhead-tricep-extension",
     "name": "Cable Standing Crossover Overhead Tricep Extension",
     "aliases": [

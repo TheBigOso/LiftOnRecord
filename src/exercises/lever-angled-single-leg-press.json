@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32605065",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32605065/",
+          "title": "Evaluation of the Lower Limb Muscles' Electromyographic Activity during the Leg Press Exercise and Its Variants: A Systematic Review.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Systematic review covers leg press variants without isolating this machine setup.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "32447452",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32447452/",
+          "title": "Muscle activation during leg-press exercise with or without eccentric overload.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Leg press eccentric overload compared on a specialized machine.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9gWqRPBed2c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Seated Leg Press Machine",
+          "channel": "Travis Clay",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VFk3RzndUEc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How-To Use the \"Angled Leg Press\" Machine",
+          "channel": "Tri Cities Gold's Gym",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/9387/lever-angled-single-leg-press/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/lever-angled-single-leg-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg-press EMG systematic review and leg-press vastus lateralis EMG; angled single-leg lever press not isolated; videos: first video is a single-leg seated leg press machine and second an angled (two-leg) leg press machine",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "lever-angled-single-leg-press",
     "name": "Lever Angled Single Leg Press",
     "aliases": [

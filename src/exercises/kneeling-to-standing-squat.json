@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "1984249",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1984249/",
+          "title": "Electromyographic and cinematographic analysis of movement from a kneeling to a standing position in healthy 5- to 7-year-old children.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Children transitioning from kneeling to standing. Pediatric group.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "39465741",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39465741/",
+          "title": "The effect of squats on muscle activity in standing, kneeling, and half-kneeling positions: A cross-sectional study.",
+          "journal": "Medicine (Baltimore)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Kneeling and half-kneeling squats. No transition.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KV5Fg1GE-es",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Tall Kneeling to Stand Exercise",
+          "channel": "Body Basics",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5sP48cwKhis",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kneeling Squats",
+          "channel": "Move to Heal",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8533/kneeling-to-standing-squat/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/kneeling-to-standing-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - EMG of rising from kneeling through half-kneeling to stand (children) and kneeling / half-kneeling squat EMG; kneel-to-stand squat not isolated; videos: videos show a tall-kneeling-to-stand movement and a kneeling squat; kneeling to standing squat not shown exactly",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "kneeling-to-standing-squat",
     "name": "Kneeling to Standing Squat",
     "aliases": [

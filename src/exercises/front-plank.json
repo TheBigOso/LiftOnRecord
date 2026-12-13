@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27787465",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27787465/",
+          "title": "Influence of Scapular Position on the Core Musculature Activation in the Prone Plank Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone plank tested across four scapular and pelvic positions. Exact posture uncertain.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38217576",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38217576/",
+          "title": "Trunk muscle activation in prone plank exercises with different body tilts.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Conventional horizontal prone plank on floor tested separately. Elbow position unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pSHjTRCQxIw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Plank",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6LqqeBtFn9M",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do the perfect PLANK: technique and common mistakes",
+          "channel": "Get Exercise Confident",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/front-plank/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/front-plank/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "front-plank",
     "name": "Front Plank",
     "aliases": [

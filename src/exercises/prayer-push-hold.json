@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27693098",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27693098/",
+          "title": "Serratus anterior and trapezius muscle activity during knee push-up plus and knee-plus exercises performed on a stable, an unstable surface and during sling-suspension.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Scapular muscle activity assessed in kneeling push-up variants.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30594768",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30594768/",
+          "title": "Electromyographic activity of the serratus anterior and pectoralis major during isometric scapular protraction at different resistance intensities in subjects with and without a winged scapula.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated isometric shoulder protraction tested without palm compression.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Yv6lGr-D4Gw",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prayer Push Hold Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ZJudLT17nU0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prayer Push Hold Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7366/prayer-push-hold/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/prayer-push-hold/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - knee push-up plus serratus anterior/trapezius EMG and serratus anterior/pectoralis major EMG during isometric scapular protraction; prayer push hold not isolated; videos: both videos are WORLDFITNESS demos (different uploads)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "prayer-push-hold",
     "name": "Prayer Push Hold",
     "aliases": [

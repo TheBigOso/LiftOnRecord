@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40718776",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40718776/",
+          "title": "Effects of unstable training on muscle activation: a systematic review and meta-analysis of electromyographic studies.",
+          "journal": "PeerJ",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Unstable training meta-analysis; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24150552",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24150552/",
+          "title": "Effect of the shoulder position on the biceps brachii emg in different dumbbell curls.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell, preacher and incline curls; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5_u42ekpfiM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "BOSU Biceps Curl - V-Sit on Dome",
+          "channel": "BOSU",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Lk5rsN6xyvM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Biceps curl with V-Sit",
+          "channel": "Jason White",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1656/dumbbell-biceps-curl-v-sit-on-bosu-ball/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/dumbbell-biceps-curl-v-sit-on-bosu-ball-7fg"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - unstable-surface training EMG meta-analysis and dumbbell-curl EMG; Bosu V-sit curl not isolated; videos: second video is a V-sit biceps curl (Bosu not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [

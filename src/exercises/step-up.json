@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30347585",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30347585/",
+          "title": "Analysis of the ratios of medial-lateral and proximal-distal muscle activities surrounding the hip joint in the step-up and step-down positions.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Step-up position directly measured, but box height and step direction unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "21289449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21289449/",
+          "title": "Patellofemoral joint forces and stress during forward step-up, lateral step-up, and forward step-down exercises.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Forward step-up measured separately. Height individualized for 45 degrees of knee flexion.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=WCFCdxzFBa4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo ~1:15",
+          "playbackNotes": "Unloaded forward step-up. Sets lead foot on step at 0:51, drives up from about 1:15, both feet on step at 1:25, then steps down by about 1:33. Arms are relaxed at sides.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do the STEP UP: technique and common mistakes",
+          "channel": "Get Exercise Confident",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=elhu-WC1qk4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Proper Step Ups/Downs",
+          "channel": "[P]rehab",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/step-up/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/step-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "studies: close variant / category - step-up studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "step-up",
     "name": "Step-up",
     "aliases": [

@@ -4,6 +4,106 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [
+        "Cardio and endurance",
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37033564",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37033564/",
+          "title": "The 3-Minute Burpee Test: A Minimalistic Alternative to the Conventional Estimated Oxygen Uptake Test.",
+          "journal": "Cureus",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Three-minute burpee test. No kick.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35400227",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35400227/",
+          "title": "Burpee Interval Training Is Associated With a More Favorable Affective Valence and Psychological Response Than Traditional High Intensity Exercise.",
+          "journal": "Percept Mot Skills",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Burpee intervals. No kick.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Gy-gbqUoNMQ",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance",
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Kick Burpee Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1Ev51K37zzY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance",
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Kick Burpee Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3153/side-kick-burpee/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/side-kick-burpee/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - 3-minute burpee test vs estimated VO2max and burpee interval training vs sprint interval training responses (not EMG); side kick burpee not isolated; videos: both videos are WORLDFITNESS demos (different uploads)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "side-kick-burpee",
     "name": "Side Kick Burpee",
     "aliases": [

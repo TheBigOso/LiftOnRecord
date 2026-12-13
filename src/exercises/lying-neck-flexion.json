@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29332030",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29332030/",
+          "title": "What is a more effective method of cranio-cervical flexion exercises?",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Craniocervical flexion with position changes. Head lift unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19632880",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19632880/",
+          "title": "The effect of therapeutic exercise on activation of the deep cervical flexor muscles in people with chronic neck pain.",
+          "journal": "Man Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Craniocervical flexion and neck strengthening. Posture differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Cp2qPAsUAyk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Full Range Neck Flexion",
+          "channel": "Full Story Wellness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=eeOJnp2yPpM",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Neck Flexion and Rotation Strength Exercise in Lying | Physica Health",
+          "channel": "Physica Health",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10166/lying-neck-flexion/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/lying-neck-flexion-35"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - cranio-cervical flexion exercise methods and cranio-cervical flexion deep-cervical-flexor activation studies; lying neck flexion not isolated; videos: videos show unweighted lying neck flexion; the WORLDFITNESS versions found are weighted",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lying-neck-flexion",
     "name": "Lying Neck Flexion",
     "aliases": [

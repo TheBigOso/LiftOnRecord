@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "39699974",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39699974/",
+          "title": "The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Leg extensions studied at flexed hip angles without standing band setup.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36795130",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36795130/",
+          "title": "Hip flexion angle affects longitudinal muscle activity of the rectus femoris in leg extension exercise.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Machine leg extensions differ from standing band resistance.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=TVlDMU1e-24",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "HOW TO DO Standing Leg Extension with Resistance Bands",
+          "channel": "Bodylastics",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YvLneRU9BlA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Leg Extension",
+          "channel": "UCF Recreation and Wellness Center",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-standing-leg-extension/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/standing-leg-extension-with-resistance-band/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0926/band-standing-leg-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg-extension studies (band version not isolated); band exercise: studies are on the free-weight / cable / machine equivalent",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-standing-leg-extension",
     "name": "Band standing leg extension",
     "aliases": [

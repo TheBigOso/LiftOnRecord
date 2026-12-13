@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31557703",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31557703/",
+          "title": "Trunk muscle activity during trunk stabilizing exercise with isometric hip rotation using electromyography and ultrasound.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Supine hip rotation, crunch and straight leg raise. Static hip rotation.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22488230",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22488230/",
+          "title": "Reliability of thoracic spine rotation range-of-motion measurements in healthy adults.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Thoracic rotation measurement in seated and kneeling positions. Different posture and spinal region.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=NSZ6YAm9L2w",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bent Knee Lying Twist: Exercise Demo How-to",
+          "channel": "FitSW Fitness Software",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DUhzF_y5XDg",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying bent-knee oblique twist",
+          "channel": "FİTRİTİM",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/bent-knee-lying-twist/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0132/bent-knee-lying-twist/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/bent-knee-lying-twist/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk-rotation exercise and measurement studies; no study on this stretch found",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bent-knee-lying-twist",
     "name": "Bent-knee Lying Twist",
     "aliases": [

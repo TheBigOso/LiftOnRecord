@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34846021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34846021/",
+          "title": "Abdominal muscles activity during abdominal bracing and posterior pelvic tilt in women after natural birth and after caesarean delivery.",
+          "journal": "Acta Bioeng Biomech",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested posterior pelvic tilting and bracing.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38329074",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38329074/",
+          "title": "Effects of pelvic tilt control using visual biofeedback on gluteus maximus, multifidus, and hamstring activities during three different bridge exercises.",
+          "journal": "Physiother Theory Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested pelvic tilting in bridge exercises.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=aD1X1v09tdk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pelvic Tilts w Leg Extensions",
+          "channel": "Alchemy Sports Performance and Rehab",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=mkFB2cQxX6E",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Posterior Pelvic Tilt with Leg Extension",
+          "channel": "Sam McMullen",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9719/tilt-and-extend/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal EMG during abdominal bracing and posterior pelvic tilt in women after birth and gluteus maximus, multifidus and hamstring EMG in bridging with pelvic-tilt control; Tilt and Extend not isolated; videos: no 'Tilt and Extend' video found; videos are pelvic tilts with leg extension",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "tilt-and-extend",
     "name": "Tilt and Extend",
     "aliases": [

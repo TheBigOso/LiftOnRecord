@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21877146",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21877146/",
+          "title": "Muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Shoulder press assesses core stabilization without twist.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19826303",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19826303/",
+          "title": "Analysis of trunk muscle activity in the side medicine-ball throw.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Rotational throws and holds differ from half-kneeling twists.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=HSoGUjApuoI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "113 Half Kneeling Torso Twist",
+          "channel": "Kinetisense",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zh9-Ai8SYy4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "11  Half Kneeling Torso Twist   Spine Rotation Drill",
+          "channel": "DecaFit",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10566/half-kneeling-torso-twist/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core EMG during bilateral / unilateral, seated / standing exercises and side medicine-ball throw trunk EMG; half-kneeling torso twist not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "half-kneeling-torso-twist",
     "name": "Half Kneeling Torso Twist",
     "aliases": [

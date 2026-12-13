@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38714802",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38714802/",
+          "title": "Effects of static exercises on hip muscle fatigue and knee wobble assessed by surface electromyography and inertial measurement unit data.",
+          "journal": "Sci Rep",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Static wall sit fatigue. Load differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19127183",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19127183/",
+          "title": "Cruciate ligament force during the wall squat and the one-leg squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall squat foot distance and single-leg squat. No static loading protocol.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=vEmomeV2Zyo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Banded Wall Sit Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=om-kpJ4ezoA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Wall Sit",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Check added load"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/6558/dumbbell-banded-wall-sit/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/dumbbell-banded-wall-sit/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - wall-sit hip-muscle fatigue EMG and wall-squat studies; weighted / banded wall sit not isolated; videos: second video is a banded wall sit without a dumbbell",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "dumbbell-banded-wall-sit",
     "name": "Dumbbell Banded Wall Sit",
     "aliases": [

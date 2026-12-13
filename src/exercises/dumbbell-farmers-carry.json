@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Strongman",
+      "additionalCategories": [
+        "HYROX"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38665162",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38665162/",
+          "title": "The Quantification of Muscle Activation During the Loaded Carry Movement Pattern.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Farmer carry tested with two evenly loaded dumbbells.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31046953",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31046953/",
+          "title": "Trunk muscle activity among older and obese individuals during one-handed carrying.",
+          "journal": "Appl Ergon",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "One-handed carrying changes the load distribution versus bilateral carry.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=7mzKcADa46c",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Strongman",
+          "additionalCategories": [
+            "HYROX"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Farmer Carry Exercise Tutorial | Farmers Carry Compound Exercise",
+          "channel": "Lift With Michelle - Exercise Form Tutorials",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nqGfgIVteoM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Strongman",
+          "additionalCategories": [
+            "HYROX"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Farmer's Walk Dumbbell Tutorial - Discover the Benefits",
+          "channel": "Fit Father Project - Fitness For Busy Fathers",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-farmers-carry/"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/dumbbell-farmers-walk/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2917/dumbbell-farmers-carry/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - loaded carry and one-handed carry studies; second video shows a dumbbell farmer's walk",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-farmers-carry",
     "name": "Dumbbell Farmers Carry",
     "aliases": [

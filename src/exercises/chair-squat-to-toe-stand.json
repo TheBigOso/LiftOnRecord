@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28950148",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28950148/",
+          "title": "The influence of foot position on lower leg muscle activity during a heel raise exercise measured with fine-wire and surface EMG.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel raises varied foot position without a chair squat.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "37015022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37015022/",
+          "title": "Muscle Swelling of the Triceps Surae in Response to Straight-Leg and Bent-Leg Calf Raise Exercises in Young Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Straight and bent knee calf raises tested plantarflexion, unlike reverse raises.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=1W0DlNuJbsc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat to Calf Raise Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c0lwfRnexsA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat to Calf Raises Exercise Demo (Nourish & Thrive)",
+          "channel": "Candice Kelly | Wellness, Nutrition & HYROX",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8756/chair-squat-to-toe-stand/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - heel-raise EMG and calf-raise studies; chair squat to toe stand not isolated; videos: videos show squat-to-calf-raise (chair and toe stand not confirmed)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "chair-squat-to-toe-stand",
     "name": "Chair Squat to Toe Stand",
     "aliases": [

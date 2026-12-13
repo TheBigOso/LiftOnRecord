@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34027916",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34027916/",
+          "title": "Electromyographical Differences Between the Hyperextension and Reverse-Hyperextension.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested standard and reverse hyperextensions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "30946266",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30946266/",
+          "title": "Biomechanical Comparison of the Reverse Hyperextension Machine and the Hyperextension Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested reverse hyperextension machine versus standard extension.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=3IkZjbExL4Y",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Reverse Hyperextension",
+          "channel": "Gym visual",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SsyHXNhgJpE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Reverse Hyperextension plate loaded Hips Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/2748/lever-kneeling-reverse-hyperextension/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/lever-kneeling-reverse-hyperextension--87v"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hyperextension vs reverse-hyperextension EMG and reverse-hyperextension machine biomechanics; kneeling lever reverse hyper not isolated; videos: videos show lever reverse hyperextension machines; kneeling set-up not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-kneeling-reverse-hyperextension",
     "name": "Lever Kneeling Reverse Hyperextension",
     "aliases": [

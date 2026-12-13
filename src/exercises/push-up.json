@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "29324579",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29324579/",
+          "title": "Traditional Versus Suspended Push-up Muscle Activation in Athletes and Sedentary Women.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Traditional stable push-ups served as comparator for suspended push-ups.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "29809073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29809073/",
+          "title": "Muscle Activity Patterns do not Differ Between Push-Up and Bench Press Exercises.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Toe push-ups tested alongside knee variations at three hand positions.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=IODxDxX7oi4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo 0:21",
+          "playbackNotes": "Hands and toes on the same surface, feet fixed, straight body line. Chest comes down and arms straighten to finish by 0:26.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Perfect Push Up | Do it right!",
+          "channel": "Calisthenicmovement",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KEFQyLkDYtI",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo 0:13",
+          "playbackNotes": "Floor push-up on hands and toes. Straight body line, chest drops by 0:18 and returns to straight arms around 0:20.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pushup",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=WDIpL0pjun0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Push-Up | Proper Form & Technique | NASM",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/push-up/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/push-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "push-up",
     "name": "Push-up",
     "aliases": [

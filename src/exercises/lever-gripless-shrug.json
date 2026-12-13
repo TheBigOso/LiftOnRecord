@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "12774999",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/",
+          "title": "Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Shoulder horizontal extension with external rotation, shrugs and overhead raises. Hand position unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "26625348",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26625348/",
+          "title": "Various shrug exercises can change scapular kinematics and scapular rotator muscle activities in subjects with scapular downward rotation syndrome.",
+          "journal": "Hum Mov Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Three shrug styles at 30 degrees abduction. Gripless support unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=fUmJKuglXPc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Gripless Shrug",
+          "channel": "Gym visual",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0KtRVmFEsDA",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Gripless Shrug Back Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-gripless-shrug/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/0580/lever-gripless-shrug/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/lever-gripless-shrug/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trapezius EMG across exercises (incl. shrug) and shrug-variation scapular-muscle EMG; gripless lever shrug not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-gripless-shrug",
     "name": "Lever Gripless Shrug",
     "aliases": [

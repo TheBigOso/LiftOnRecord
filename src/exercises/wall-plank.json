@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25771350",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771350/",
+          "title": "Quantification of Lumbar Stability During Wall Plank-and-Roll Activity Using Inertial Sensors.",
+          "journal": "PM R",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall plank-and-roll tested rather than an isolated wall hold.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "41252651",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41252651/",
+          "title": "Acute blood pressure responses to plank and wall sit isometric exercise in adults.",
+          "journal": "J Hypertens",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Isometric plank and wall sit tested. Stance or deficit unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=T6HqqAuM3v0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Plank Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=T-bfBQXfL-I",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall Plank",
+          "channel": "Campbell Clinic Orthopaedics",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/wall-plank/"
+        },
+        {
+          "label": "Athlemove\nIndex",
+          "url": "https://athlemove.com/exercises/wall-plank"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lumbar stability during the wall plank-and-roll and blood-pressure responses to the plank and wall sit; Wall Plank not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "wall-plank",
     "name": "Wall Plank",
     "aliases": [

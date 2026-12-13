@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25475504",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25475504/",
+          "title": "Trunk muscle activation during different quadruped stabilization exercises in individuals with chronic low back pain.",
+          "journal": "Physiother Res Int",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Arm and leg raise stabilization drills. Posture differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28171779",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28171779/",
+          "title": "Trunk muscle activity during different variations of the supine plank exercise.",
+          "journal": "Musculoskelet Sci Pract",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bilateral and unilateral supine planks. Static test.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=BA3Bx8zQD-8",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Crab Twist Toe Touch Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4GDhN4uTpvg",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Crab Twist Toe Touch female Waist Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/crab-twist-toe-touch/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1468/crab-twist-toe-touch/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - quadruped stabilization and supine-plank (reverse-tabletop-like) trunk EMG studies; crab toe-touch variations not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "crab-twist-toe-touch",
     "name": "Crab Twist Toe Touch",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31523343",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31523343/",
+          "title": "Comparisons of Single Leg Squat Variations on Lower Limb Muscle Activation and Center of Pressure Alterations.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single-leg squat variation versus split squat; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32685673",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32685673/",
+          "title": "Kinematic and EMG Comparison Between Variations of Unilateral Squats Under Different Stabilities.",
+          "journal": "Sports Med Int Open",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Free and Smith machine single-leg squats; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=EoGiqnlIOvc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Exercise ball One leg Isometric Squat - Exercise Demonstration by Refined Body Fitness",
+          "channel": "Refined Body Fitness",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=r2hx6hLsMdI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "One Legged Gym Ball Wall Squat",
+          "channel": "Dr. Corey Finan, D.C., C.C.S.P.",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10020/stability-ball-isometric-single-leg-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - single-leg squat variation EMG and centre of pressure and kinematics/EMG in unilateral squats under different stabilities; stability-ball isometric single-leg squat not isolated; videos: second video is a one-legged gym ball wall squat (isometric is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "stability-ball-isometric-single-leg-squat",
     "name": "Stability Ball Isometric Single Leg Squat",
     "aliases": [

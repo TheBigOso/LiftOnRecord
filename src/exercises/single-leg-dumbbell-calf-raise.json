@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23016056",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23016056/",
+          "title": "Electromyographic analysis of the triceps surae muscle complex during achilles tendon rehabilitation program exercises.",
+          "journal": "Sports Health",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Single-leg heel raise assessed. Dumbbell resistance unclear.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28950148",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28950148/",
+          "title": "The influence of foot position on lower leg muscle activity during a heel raise exercise measured with fine-wire and surface EMG.",
+          "journal": "Phys Ther Sport",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel raise foot angles tested without confirmed unilateral dumbbell load.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uhLjADhUxFM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Dumbbell Calf Raise",
+          "channel": "LivestrongWoman",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hP6ntc92ASk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single-Leg Dumbbell Calf Raise",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-single-leg-calf-raise/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/standing-one-leg-calf-raise-with-dumbbell.html"
+        },
+        {
+          "label": "WTG\nPage",
+          "url": "https://weighttraining.guide/exercises/standing-dumbbell-one-leg-calf-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - triceps surae EMG across Achilles rehabilitation exercises including the single-leg heel raise and lower-leg EMG by foot position in the heel raise; single-leg dumbbell calf raise not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "single-leg-dumbbell-calf-raise",
     "name": "Single Leg Dumbbell Calf Raise",
     "aliases": [

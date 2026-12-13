@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "39518756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39518756/",
+          "title": "Hip Flexor Muscle Activation During Common Rehabilitation and Strength Exercises.",
+          "journal": "J Clin Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hip flexion review lacks exact lying band setup.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28447184",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28447184/",
+          "title": "Electromyographic evaluation of high-intensity elastic resistance exercises for lower extremity muscles during bed rest.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Bed exercises lack explicit bent-knee raise.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=W7rN9UluJz8",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Lying Bent Knee Raise Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sUnAiaDzJa8",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Lying Bent Knee Raise",
+          "channel": "Revive And ThriveMethod",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/6810/resistance-band-lying-bent-knee-raise/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/resistance-band-lying-bent-knee-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip-flexor activation review and elastic-resistance lower-limb EMG in bed exercises; lying bent-knee band raise not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-lying-bent-knee-raise",
     "name": "Resistance Band Lying Bent Knee Raise",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30274549",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30274549/",
+          "title": "Effect of exercise order with barbell and machine modalities on upper body volume load and myoelectric activity.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Military press in exercise order study; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "23096062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
+          "title": "Effects of body position and loading modality on muscle activity and strength in shoulder presses.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated and standing dumbbell and barbell shoulder presses; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Dlq_q3GgEeM",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Military Press plate loaded Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=j7jrUN7TTPY",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Military Press plate loaded shoulder Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/0587/lever-military-press-plate-loaded/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/lever-military-press-0d"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - military-press barbell vs Smith-machine EMG and seated / standing shoulder-press EMG; plate-loaded lever military press not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "lever-military-press-plate-loaded",
     "name": "Lever Military Press (plate loaded)",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25799093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25799093/",
+          "title": "Influence of bench angle on upper extremity muscular activation during bench press exercise.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Barbell presses at flat, incline and decline angles. Equipment differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        },
+        {
+          "slot": 2,
+          "pmid": "31397215",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/",
+          "title": "Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders.",
+          "journal": "Eur J Sport Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Chest press machine versus free-weight presses at three angles. Incline tested with free weights.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Both types named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=D45sO7jSebI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Leverage Incline Chest Press",
+          "channel": "My PT Hub",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ig0NyNlSce4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Incline Chest Press (Hammer Strength)",
+          "channel": "ScottHermanFitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/10669/lever-stack-seated-incline-chest-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bench-angle EMG (incl. incline) and free-weight bench vs chest-press machine EMG; seated incline stack press not isolated; videos: videos show a leverage incline chest press and a Hammer Strength incline press; neither confirmed as a stack machine",
+        "independentReview": "Pending",
+        "focus": "Study equipment"
+      }
+    },
     "id": "lever-stack-seated-incline-chest-press",
     "name": "Lever Stack Seated Incline Chest Press",
     "aliases": [

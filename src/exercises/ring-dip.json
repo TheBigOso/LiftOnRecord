@@ -4,6 +4,128 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36293792",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36293792/",
+          "title": "Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ?",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Ring dips directly measured alongside bar and bench.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "36361276",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36361276/",
+          "title": "Fatigue Increases Muscle Activations but Does Not Change Maximal Joint Angles during the Bar Dip.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bar dips lack ring instability.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8Hi9BMTw2kI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Ring Dip Demo",
+          "channel": "IronTribe",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rLFLal3vQww",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Ring Dip",
+          "channel": "Muscle & Strength",
+          "selection": "Guide embed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Vt0lO4jpIDo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The Ring Dip",
+          "channel": "CrossFit",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/ring-dips/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/ring-dip/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/ring-dip"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is bench, bar and ring dip kinematics and EMG (includes the ring dip; same exercise); link 2 is bar-dip kinematics and EMG under fatigue (close variant); videos: second video is titled The Ring Dip",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "ring-dip",
     "name": "Ring Dip",
     "aliases": [

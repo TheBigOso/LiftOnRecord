@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20133444",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20133444/",
+          "title": "Muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Elastic external rotation measured. Standing 90-degree setup unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28513278",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28513278/",
+          "title": "Infraspinatus Isolation During External Rotation Exercise at Varying Degrees of Abduction.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "External rotation at 90 degrees tested. Band apparatus unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=WsyoCFK6mzw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Standing External Rotation at 90 Degrees",
+          "channel": "MGHOrthopaedics",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=S3KOUQwWu0c",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Single Arm Shoulder External Rotation in Abduction with Resistance Anchored - HomeCEU",
+          "channel": "HomeCEU",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": "Resistance Band Standing 90 Degrees Shoulder External Rotation",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder external-rotation EMG with elastic tubing and infraspinatus EMG at varying abduction angles; standing 90-degree band external rotation not isolated; videos: videos are titled standing external rotation at 90 degrees / in abduction with a band",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "resistance-band-standing-90-degrees-shoulder-extrernal-rotation"
+            ],
+            "confidence": "high",
+            "proposedName": "Resistance Band Standing 90 Degrees Shoulder External Rotation",
+            "reason": "Typo \"Extrernal\" (should be \"External\"). The aliases say external rotation."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-standing-90-degrees-shoulder-extrernal-rotation",
     "name": "Resistance Band Standing 90 degrees Shoulder Extrernal Rotation",
     "aliases": [

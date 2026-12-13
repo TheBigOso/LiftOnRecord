@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34260617",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34260617/",
+          "title": "Kinematics and joints moments profile during straight arm press to handstand in male gymnasts.",
+          "journal": "PLoS One",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Straight-arm handstand press; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "35000554",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35000554/",
+          "title": "Real-time video and force analysis feedback system for learning strength skills on rings in men's artistic gymnastics.",
+          "journal": "Sports Biomech",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Ring gymnastics spotting measurement; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=LfyGMZh-Bz4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Tuck Back Lever Hold (Bar)",
+          "channel": "PowerMonkeyFitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3h3M2meeDZw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Tuck Back Lever | Tutorial & Progressions",
+          "channel": "Andrew Alinda",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/10885/back-lever-tuck/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gymnastics straight-arm / ring-skill studies (back lever not isolated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "back-lever-tuck",
     "name": "Back Lever Tuck",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38261765",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38261765/",
+          "title": "Comparative Electromyographic Study of Scapular Stabilizing Muscles During Five Main Rehabilitation Exercises.",
+          "journal": "Am J Phys Med Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Scapular drills lack combined face pull and Y raise.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "12774999",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/",
+          "title": "Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Trapezius drills lack confirmed face-pull-to-Y sequence.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=FsMTiHylkEQ",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Band Face Pull to Y-Press (seated)",
+          "channel": "EX Health & Fitness - Dr. Matt Eichler, D.C.",
+          "titleCheck": "Check seated"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ahqS92oWvcE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Face Pulls With Y-Raise - Split Stance",
+          "channel": "Team 639",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10726/band-standing-face-pull-to-y-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - scapular-stabilizer exercise EMG studies; band exercise: studies are on the free-weight / cable / machine equivalent; videos show band face pull to Y press / banded Y raise",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "band-standing-face-pull-to-y-raise",
     "name": "Band Standing Face Pull to Y Raise",
     "aliases": [

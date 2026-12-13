@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22190157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22190157/",
+          "title": "Influence of knee flexion angle and age on triceps surae muscle activity during heel raises.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel raises varied knee flexion without dual-ball setup.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "20581696",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20581696/",
+          "title": "Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Heel raises varied foot rotation without wall ball or knee squeeze.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lOE-sPrCrQg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Calf Raises with Stability Ball Against Wall - Personal Training Exercise of the Day",
+          "channel": "MassageNerd",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cmCS73Dur8Y",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Tennis Ball Calf Raise",
+          "channel": "Athletic Edge Performance",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3240/exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - heel-raise EMG (knee angle, foot position); wall-ball calf raise with knee squeeze not isolated; videos: second video is a tennis-ball calf raise without the wall and stability ball",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees",
     "name": "Exercise Ball on the Wall Calf Raise (tennis ball between knees)",
     "aliases": [

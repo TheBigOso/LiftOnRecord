@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26464884",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26464884/",
+          "title": "Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises.",
+          "journal": "J Sports Med (Hindawi Publ Corp)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Dumbbell bench, incline and shoulder presses compared. Grip modification unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "21289450",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21289450/",
+          "title": "Activation of selected shoulder muscles during unilateral wall and bench press tasks under submaximal isometric effort.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Unilateral isometric bench and wall pressing rather than dynamic floor presses.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=azO5heaGlQk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Dumbbell Floor Press",
+          "channel": "Degree Fitness Seaforth",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0S0pPgQXWNk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Dumbbell Floor Press",
+          "channel": "Functional Bodybuilding",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-single-arm-floor-press/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5093/dumbbell-single-arm-floor-press/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/dumbbell-single-arm-floor-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder EMG in dumbbell bench, incline and shoulder presses and shoulder-muscle EMG in unilateral wall and bench press tasks; single-arm floor press not isolated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "single-arm-dumbbell-floor-press",
     "name": "Single-arm Dumbbell Floor Press",
     "aliases": [

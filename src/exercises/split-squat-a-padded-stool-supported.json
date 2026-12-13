@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27182408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27182408/",
+          "title": "Muscle Activity in Single- vs. Double-Leg Squats.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested rear-foot elevated and regular split squats.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38026855",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38026855/",
+          "title": "Effects of step lengths on biomechanical characteristics of lower extremity during split squat movement.",
+          "journal": "Front Bioeng Biotechnol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested split squats at four stride lengths.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=wqmzV9vks5o",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Split Squat a padded stool Supported Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vUikQQsXCbg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Split Squat Supported",
+          "channel": "Rehab My Patient",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": "studies: close variant / category - muscle activity in back squat, rear-leg elevated split squat and split squat and lower-extremity biomechanics by step length in the split squat; padded-stool-supported split squat not isolated; videos: second video is a supported split squat (the padded stool is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "split-squat-a-padded-stool-supported",
     "name": "Split Squat, Padded Stool Supported",
     "aliases": [

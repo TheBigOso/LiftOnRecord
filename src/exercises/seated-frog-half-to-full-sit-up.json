@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18923563",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18923563/",
+          "title": "The effects of different sit- and curl-up positions on activation of abdominal and hip flexor musculature.",
+          "journal": "Appl Physiol Nutr Metab",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Sit-up positions lack frog progression.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29319600",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29319600/",
+          "title": "Abdominal Muscle Activation During Common Modifications of the Trunk Curl-up Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Curl-ups lack frog progression.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=B0hewFSHqSo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Frog Half to Full Sit up Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=WpmHAYhbfoI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Frog Sit Ups",
+          "channel": "My PT Hub",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - abdominal and hip-flexor EMG across sit-up/curl-up foot, knee and hand positions and abdominal EMG during curl-up modifications; seated frog half-to-full sit-up not isolated; videos: second video is titled Frog Sit Ups (the seated start is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-frog-half-to-full-sit-up",
     "name": "Seated Frog Half to Full Sit-up",
     "aliases": [

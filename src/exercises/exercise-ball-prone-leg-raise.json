@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25540706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25540706/",
+          "title": "Gluteal muscle activity during weightbearing and non-weightbearing exercise.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Prone hip extension directly measured without specified exercise ball.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "16762662",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16762662/",
+          "title": "Do exercise balls provide a training advantage for trunk extensor exercises? A biomechanical evaluation.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Ball extension loading lacks confirmed unilateral leg lift.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=I9Mqr-5mWsA",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Swissball Prone to Leg Lift",
+          "channel": "Evolve Progress Transform",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0oL6i_MyhcA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "iWorkout - Cardio - Swiss Ball Prone Leg Raise",
+          "channel": "Helmes Innovations",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/exercise-ball-prone-leg-raise/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1343/exercise-ball-prone-leg-raise/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/exercise-ball-prone-leg-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - gluteal EMG in weight-bearing and non-weight-bearing exercise and ball vs mat extension-exercise study; prone single-leg ball raise not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "exercise-ball-prone-leg-raise",
     "name": "Exercise Ball Prone Leg Raise",
     "aliases": [

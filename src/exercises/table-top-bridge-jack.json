@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37225173",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37225173/",
+          "title": "Effect of Bridge Exercise Duration on Lateral Abdominal Muscle Thickness and Gluteus Maximus Activation.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested bridge duration and abdominal thickness.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "40313161",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40313161/",
+          "title": "Comparison of gluteus maximus muscle activity according to three different foot heights from the ground during bridge exercise.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested bridges with three foot heights.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=jIsEf_ODeBU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Table Top Bridge Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=W__5Z37R_64",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Table Top Bridge",
+          "channel": "Premier Fitness Systems",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10057/table-top-bridge-jack/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - lateral abdominal thickness and gluteus maximus EMG over bridge duration and gluteus maximus, biceps femoris and multifidus EMG in bridges at three foot heights; Table Top Bridge Jack not isolated; videos: no 'table top bridge jack' video found; videos are table top bridges (the jack is not stated)",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "table-top-bridge-jack",
     "name": "Table Top Bridge Jack",
     "aliases": [

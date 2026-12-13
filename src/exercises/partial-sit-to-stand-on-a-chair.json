@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36924753",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36924753/",
+          "title": "Increased hip adductor activation during sit-to-stand improves muscle activation timing and rising-up mechanics in individuals with hemiparesis.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested sit-to-stand with and without ball squeeze.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25846323",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25846323/",
+          "title": "Kinematics and knee muscle activation during sit-to-stand movement in women with knee osteoarthritis.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested sit-to-stand in women with and without knee osteoarthritis.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sit to Stand",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lkcABFWXjjo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chair sit to stand",
+          "channel": "Peak Physio",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - sit-to-stand hip adductor activation after stroke and sit-to-stand knee/trunk EMG in knee osteoarthritis; partial sit-to-stand on a chair not isolated; videos: videos show a full sit-to-stand from a chair; the partial range is not stated",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "partial-sit-to-stand-on-a-chair",
     "name": "Partial Sit To Stand on a Chair",
     "aliases": [

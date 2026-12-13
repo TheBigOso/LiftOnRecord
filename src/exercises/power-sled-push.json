@@ -4,6 +4,110 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "HYROX",
+      "additionalCategories": [
+        "Cardio and endurance",
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31972825",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31972825/",
+          "title": "Sled-Push Load-Velocity Profiling and Implications for Sprint Training Prescription in Young Athletes.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Repeated resisted sled pushes tested at increasing loads.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28185808",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28185808/",
+          "title": "A sled push stimulus potentiates subsequent 20-m sprint performance.",
+          "journal": "J Sci Med Sport",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Loaded sprint-style sled pushes tested at two body-mass percentages.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=9XRRXaUpnLk",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "HYROX",
+          "additionalCategories": [
+            "Cardio and endurance",
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do The Sled Push The RIGHT Way! (AVOID MISTAKES!)",
+          "channel": "Mind Pump TV",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QaTrePoCT4g",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "HYROX",
+          "additionalCategories": [
+            "Cardio and endurance",
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "The ULTIMATE Sled Push/Pull Tutorial",
+          "channel": "Squat University",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/power-sled-push/"
+        },
+        {
+          "label": "StrengthLog\nPage",
+          "url": "https://www.strengthlog.com/sled-push/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/sled-push"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - sled push performance studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "power-sled-push",
     "name": "Power Sled Push",
     "aliases": [

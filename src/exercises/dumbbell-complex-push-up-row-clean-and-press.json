@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26618060",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26618060/",
+          "title": "CORE MUSCLE ACTIVITY DURING THE CLEAN AND JERK LIFT WITH BARBELL VERSUS SANDBAGS AND WATER BAGS.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Clean and jerk lacks push-up row.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29809073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29809073/",
+          "title": "Muscle Activity Patterns do not Differ Between Push-Up and Bench Press Exercises.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Push-ups omit clean and press.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=8RF4siT2bwE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell: Complex Push-Ups, Bent Over Row, OH Press",
+          "channel": "IMPACT-X Performance",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-2_eiF_B7JY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Row Push Up Clean Press - TheDailyHiit",
+          "channel": "BodyRock TV",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3886/dumbbell-complex-push-up-row-clean-and-press/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/dumbbell-complex-push-up-row-clean-and-press-8cz"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - clean-and-jerk trunk-muscle and push-up EMG studies; push-up / row / clean-and-press complex not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-complex-push-up-row-clean-and-press",
     "name": "Dumbbell Complex Push-up Row Clean and Press",
     "aliases": [

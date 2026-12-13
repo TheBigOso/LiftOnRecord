@@ -4,6 +4,135 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23945760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23945760/",
+          "title": "Adductor longus activation during common hip exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Adductor tests included side lunges and rotational squats without crossover lunges.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26418958",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26418958/",
+          "title": "Joint Kinetics and Kinematics During Common Lower Limb Rehabilitation Exercises.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Forward and reverse bodyweight lunges lack the weighted cross-behind step.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=yZobjDnsJ4w",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Dumbbell Curtsy Lunges",
+          "channel": "Fitness Lab",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=C6gq15ulRQU",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Curtsy Lunge",
+          "channel": "FITASTIC",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1MgFup8A_0c",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Curtsy Lunges The RIGHT Way",
+          "channel": "Mind Pump TV",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3NP9ZBFpbC8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Landmine Curtsy Lunge",
+          "channel": "ProForm Physical Therapy",
+          "titleCheck": "Landmine instead of dumbbell"
+        }
+      ],
+      "guides": [
+        {
+          "label": "ForgePR",
+          "url": "https://forgepr.app/exercises/dumbbell-curtsy-lunge/"
+        },
+        {
+          "label": "Curtsy guide",
+          "url": "https://www.klemix.com/en/klemy/exercises/curtsy-lunge-dumbbell"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "Video 2 uses a landmine. Both alternatives specify dumbbells and a curtsy lunge.",
+        "independentReview": "Pending",
+        "shortlistReason": "Video 2 uses a landmine. Both alternatives specify dumbbells and a curtsy lunge."
+      }
+    },
     "id": "dumbbell-curtsy-lunge",
     "name": "Dumbbell Curtsy Lunge",
     "aliases": [

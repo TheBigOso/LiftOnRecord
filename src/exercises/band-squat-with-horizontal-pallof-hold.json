@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40005429",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40005429/",
+          "title": "Effect of Body Position and Support Surface on the Postural Control Challenge During the Pallof Press Exercise: A Smartphone Accelerometer-Based Study.",
+          "journal": "Medicina (Kaunas)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pallof press varied support and posture without establishing this combined movement.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30676181",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30676181/",
+          "title": "Effect of Loading Devices on Muscle Activation in Squat and Lunge.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Five squat loads tested without horizontal anti-rotation hold.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=X04UPrnQWHM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat Pallof Press (Band)",
+          "channel": "E3 Rehab Exercise Library",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=JLbfl-vULjc",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Squat Pallof Press",
+          "channel": "TurnFit - Vancouver Personal Trainers",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-squat-with-horizontal-pallof-hold/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3774/band-squat-with-horizontal-pallof-hold/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/band-squat-with-horizontal-pallof-hold/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Pallof posture study and squat studies; band exercise: studies are on the free-weight / cable / machine equivalent; videos show squat Pallof press",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-squat-with-horizontal-pallof-hold",
     "name": "Band Squat with Horizontal Pallof Hold",
     "aliases": [

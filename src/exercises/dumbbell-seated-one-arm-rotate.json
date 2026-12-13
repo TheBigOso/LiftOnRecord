@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26740950",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26740950/",
+          "title": "Electromyographic Analysis of the Shoulder Girdle Musculature During External Rotation Exercises.",
+          "journal": "Orthop J Sports Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "External rotation exercises examined without confirming seated dumbbell position.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "37510418",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37510418/",
+          "title": "The Effects of Body Positions and Abduction Angles on Shoulder Muscle Activity Patterns during External Rotation Exercises.",
+          "journal": "Healthcare (Basel)",
+          "fitOutOf5": 1,
+          "status": "Replace source",
+          "rationale": "Shoulder external rotation differs from forearm pronation and supination.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=CZgpDbVSzkI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A SINGLE ARM SEATED DUMBBELL EXTERNAL ROTATION | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ynoa3c3paGI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "External Rotation - Seated - Arm to Side - DB - One-Arm | KILO Exercise Demo",
+          "channel": "KILO Strength Society Education",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-seated-one-arm-rotate/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0399/dumbbell-seated-one-arm-rotate/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/dumbbell-seated-one-arm-rotate/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - external-rotation exercise EMG (16 shoulder girdle muscles) and body-position / abduction-angle ER EMG; one-arm seated rotation not isolated; videos: videos are one-arm seated dumbbell external rotations",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-seated-one-arm-rotate",
     "name": "Dumbbell Seated One Arm Rotate",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37510418",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37510418/",
+          "title": "The Effects of Body Positions and Abduction Angles on Shoulder Muscle Activity Patterns during External Rotation Exercises.",
+          "journal": "Healthcare (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated external rotation omits internal component.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26491615",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26491615/",
+          "title": "ELECTROMYOGRAPHIC ANALYSIS OF SHOULDER GIRDLE MUSCLES DURING COMMON INTERNAL ROTATION EXERCISES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Internal rotation trials omit combined motion.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=QFnXM2ueUIE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shoulder Exercise - Internal / External Rotation of Rotator Cuff - Zion Physical Therapy Video",
+          "channel": "Zion Physical Therapy",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ERXJF_vA9CY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Shoulder External Rotation Demo",
+          "channel": "Connect Fit",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8724/seated-internal-and-external-shoulder-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder EMG during seated external-rotation exercises and shoulder girdle EMG during standing internal-rotation exercises; seated combined internal and external rotation not isolated; videos: first video covers internal/external rotation of the rotator cuff; second is a seated shoulder external rotation",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-internal-and-external-shoulder-rotation",
     "name": "Seated Internal and External Shoulder Rotation",
     "aliases": [

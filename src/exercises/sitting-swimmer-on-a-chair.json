@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25025322",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25025322/",
+          "title": "EMG study of erector spinae and multifidus in two isometric back extension exercises.",
+          "journal": "Aust J Physiother",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from isometric prone trunk and leg holds.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "10407931",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10407931/",
+          "title": "Toward a better prescription of the prone back extension exercise to strengthen the back muscles.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from table-supported prone back extensions.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=XoEzusx0kDQ",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Sitting Swimmer on a Chair Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PagXyY8BAjk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Chair Sitting Breaststroke",
+          "channel": "A Pocket Full of Exercise",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8197/sitting-swimmer-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - erector spinae/multifidus EMG in prone arch and back-extension holds and muscle activation in prone back extension; sitting swimmer on a chair not isolated; videos: no second 'sitting swimmer' video found; second is a chair sitting breaststroke",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "sitting-swimmer-on-a-chair",
     "name": "Sitting Swimmer on a Chair",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38340712",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38340712/",
+          "title": "An Investigation of the Sled-Push Exercise Using a Resisted Sled Machine in Apparently Healthy Older Adults: An Exploratory Study.",
+          "journal": "J Aging Phys Act",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "XPO sled push tested instead of Torque Tank hardware.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "31972825",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31972825/",
+          "title": "Sled-Push Load-Velocity Profiling and Implications for Sprint Training Prescription in Young Athletes.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested resisted sled push sprints.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xvfTSWZ2Jpo",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Torque TANK M1 Push Sled Full Body Workout",
+          "channel": "Torque Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VrxgUObhnUE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "TANK Push Sled Proper Form",
+          "channel": "Torque Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8702/torque-tank-push/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/torque-tank-push/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "videos: videos are Torque TANK push sled demos",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "torque-tank-push",
     "name": "Torque Tank Push",
     "aliases": [

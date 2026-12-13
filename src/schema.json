@@ -565,6 +565,56 @@
       },
       "additionalProperties": false
     },
+    "fit": {
+      "description": "Exercise match on the workbook's 1-5 scale. Null means unscored.",
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["primaryCategory", "additionalCategories", "studies", "videos", "guides", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "primaryCategory": { "type": "string", "minLength": 1 },
+        "additionalCategories": { "type": "array", "items": { "type": "string" } },
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pmid", "url", "title", "fitOutOf5", "status", "rationale"],
+            "properties": {
+              "pmid": { "type": "string", "pattern": "^[0-9]+$" },
+              "url": { "type": "string", "pattern": "^https://pubmed\\.ncbi\\.nlm\\.nih\\.gov/" },
+              "title": { "type": "string" },
+              "fitOutOf5": { "$ref": "#/$defs/fit" },
+              "rationale": { "type": "string" },
+              "status": { "type": "string" }
+            }
+          }
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "source", "primaryCategory", "fitOutOf5", "playbackVerdict"],
+            "properties": {
+              "url": { "type": "string", "pattern": "^https://" },
+              "source": { "type": "string" },
+              "primaryCategory": { "type": "string" },
+              "fitOutOf5": { "$ref": "#/$defs/fit" },
+              "replacementFitOutOf5": { "$ref": "#/$defs/fit" },
+              "playbackVerdict": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "guides": {
+          "type": "array",
+          "items": { "type": "object", "required": ["url", "label"] }
+        },
+        "review": { "type": "object" }
+      }
+    },
     "metadata": {
       "type": "object",
       "required": [
@@ -580,6 +630,7 @@
         "mistakes"
       ],
       "properties": {
+        "evidence": { "$ref": "#/$defs/evidence" },
         "id": {
           "type": "string",
           "pattern": "^[a-z0-9-]+$"

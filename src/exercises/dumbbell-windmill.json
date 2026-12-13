@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30691756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30691756/",
+          "title": "A descriptive analysis of shoulder muscle activities during individual stages of the Turkish Get-Up exercise.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Turkish get-up uses overhead stabilization during floor-to-standing transitions, not windmills.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32560185",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32560185/",
+          "title": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Broad core activation review gives no windmill-specific protocol in abstract.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5QXzPJ1zIQI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Windmills: For Core, Shoulders, and Overall Mobility",
+          "channel": "Greg Brookes",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=07O9TudA3Z8",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Dumbbell Windmill",
+          "channel": "SATS Nordic",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=J-VnpbOD5Jk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Kettlebell Windmill Challenge | Fit Squad 8-Week Challenge | Week 2",
+          "channel": "Bodybuilding.com",
+          "titleCheck": "Kettlebell instead of dumbbell"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-standing-windmill/"
+        },
+        {
+          "label": "FitnessProgramer",
+          "url": "https://fitnessprogramer.com/exercise/dumbbell-windmill/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/4901/dumbbell-standing-windmill/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Yellow",
+        "notes": "Video 2 is a kettlebell challenge. The replacement specifies the dumbbell windmill.",
+        "independentReview": "Pending",
+        "shortlistReason": "Video 2 is a kettlebell challenge. The replacement specifies the dumbbell windmill."
+      }
+    },
     "id": "dumbbell-windmill",
     "name": "Dumbbell Windmill",
     "aliases": [

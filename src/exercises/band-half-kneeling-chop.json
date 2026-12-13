@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34391272",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34391272/",
+          "title": "The influence of rotational movement exercise on the abdominal muscle thickness and trunk mobility - Randomized control trial.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Rotational training lacks half-kneeling band details.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "43092731",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43092731/",
+          "title": "A Load-Cell-Based Approach to Assess Maximal Anti-Rotation Break Force During the Cable Woodchop: Test-Retest Reliability and Postural Differences.",
+          "journal": "Sensors (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Cable woodchop tested for anti-rotation force rather than dynamic band repetitions.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=sCmzOGAmTnk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Kneeling Band Chop",
+          "channel": "Girls Gone Strong | Women's Health & Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Ci_BJkaQCd4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Half Kneeling Band Chop",
+          "channel": "The Active Life",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/band-half-kneeling-chop/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4573/band-half-kneeling-chop/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/band-half-kneeling-chop/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - rotational / chop anti-rotation studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "band-half-kneeling-chop",
     "name": "Band Half Kneeling Chop",
     "aliases": [

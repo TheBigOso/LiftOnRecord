@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "10407931",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10407931/",
+          "title": "Toward a better prescription of the prone back extension exercise to strengthen the back muscles.",
+          "journal": "Scand J Med Sci Sports",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seven exercises assessed for back muscle recruitment. Zercher hold unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19127180",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19127180/",
+          "title": "Pelvic stabilization and semisitting position increase the specificity of back exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Seated machine extensions varied pelvic restraint.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=o0YZQrLiuiw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Back Extension - 45 Degree Incline - Zercher",
+          "channel": "FEAK Strength Coaching Software",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3M6kVyETaKA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Back Raise – Zercher Style",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8991/barbell-zercher-back-extension/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-zercher-back-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - back-extension studies; Zercher hold not isolated; videos show Zercher-style back raise / 45-degree back extension",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-zercher-back-extension",
     "name": "Barbell Zercher Back Extension",
     "aliases": [

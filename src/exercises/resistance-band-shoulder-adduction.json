@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21091416",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21091416/",
+          "title": "The rotator cuff muscles are activated at low levels during shoulder adduction: an experimental study.",
+          "journal": "J Physiother",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Static adduction at multiple angles differs from dynamic band pulls.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24382333",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24382333/",
+          "title": "Electromyographic activity in the shoulder musculature during resistance training exercises of the ipsilateral upper limb while wearing a shoulder orthosis.",
+          "journal": "J Shoulder Elbow Surg",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Adduction against foam in orthosis differs from elastic movement.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ylRaMfAjvEc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Shoulder Adduction Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U24liHOWTnk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "ULS008 Resistance Band Shoulder Adduction (formerly UL10)",
+          "channel": "Leap Health",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-shoulder-adduction/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/6437/resistance-band-shoulder-adduction/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/resistance-band-shoulder-adduction/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - rotator cuff EMG during isometric shoulder adduction (same movement; isometric, no band) and shoulder EMG (incl. shoulder adduction against foam, orthosis study); band shoulder adduction not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-shoulder-adduction",
     "name": "Resistance Band Shoulder Adduction",
     "aliases": [

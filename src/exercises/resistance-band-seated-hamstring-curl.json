@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24398577",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24398577/",
+          "title": "Effectiveness of hamstring knee rehabilitation exercise performed in training machine vs. elastic resistance: electromyography evaluation study.",
+          "journal": "Am J Phys Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Hamstring rehabilitation tested under elastic and machine resistance. Seating unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "26558843",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26558843/",
+          "title": "Electromyographic Comparison of Elastic Resistance and Machine Exercises for High-Intensity Strength Training in Patients With Chronic Stroke.",
+          "journal": "Arch Phys Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Unilateral knee flexion and extension tested with bands and machines using dynamic repetitions.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=qnHjSFIjxFU",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Seated Hamstring Curls",
+          "channel": "Criston Smith",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gc8bR85DC2k",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Seated Hamstring Curl",
+          "channel": "Ambitious Athletics",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/resistance-band-seated-leg-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is hamstring curl EMG with TheraBand tubing vs machines (same exercise); link 2 is elastic vs machine knee flexion/extension EMG in stroke patients (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-seated-hamstring-curl",
     "name": "Resistance Band Seated Hamstring Curl",
     "aliases": [

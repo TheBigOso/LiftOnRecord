@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "12937449",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12937449/",
+          "title": "Neuromuscular Evaluation of Trunk-Training Exercises.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Two lateral trunk flexion exercises tested without specifying a towel and stool.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32369764",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32369764/",
+          "title": "Surface Electromyography of the Internal and External Oblique Muscles During Isometric Tasks Targeting the Lateral Trunk.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric lateral trunk tasks tested instead of moving side bends.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=1z8r4_VBEEE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Side Bend",
+          "channel": "Morris Brossette",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jKcHh78Y_JE",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do：SEATED SIDE BEND",
+          "channel": "Leap Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8452/seated-side-bend-with-a-towel-on-a-padded-stool/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - trunk EMG in flexion, extension and lateral-flexion exercises (side-lying lateral flexion) and internal/external oblique EMG in isometric lateral-trunk tasks; seated side bend with a towel on a padded stool not isolated; videos: videos are titled seated side bend; the towel and padded stool are not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-side-bend-with-a-towel-on-a-padded-stool",
     "name": "Seated Side Bend with a Towel on a Padded Stool",
     "aliases": [

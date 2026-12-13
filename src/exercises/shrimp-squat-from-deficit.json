@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30426818",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30426818/",
+          "title": "Single-Leg Squat Delicacies-The Position of the Nonstance Limb is an Important Consideration.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single-leg squat varying free leg position. No deficit.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27182408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27182408/",
+          "title": "Muscle Activity in Single- vs. Double-Leg Squats.",
+          "journal": "Int J Exerc Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Back and split squats including rear-leg elevation. Support differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=52qFFMdlPFA",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "shrimp squat from deficit (both hands catch the leg)",
+          "channel": "Tomáš Hrančík",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5i-h84fZkXo",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shrimp Squat Deficit",
+          "channel": "Higher Performance",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - single-leg squat mechanics with three non-stance leg positions and muscle activity in split squats vs back squats; shrimp squat from a deficit not isolated; videos: second video is titled Shrimp Squat Deficit",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "shrimp-squat-from-deficit",
     "name": "Shrimp Squat from Deficit",
     "aliases": [

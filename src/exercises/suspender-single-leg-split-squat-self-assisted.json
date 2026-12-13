@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31453938",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31453938/",
+          "title": "Comparison of Myoelectric Activity During a Suspension-Based and Traditional Split Squat.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Rear foot suspended rather than hands holding straps.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41392178",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41392178/",
+          "title": "Effects of rear-foot instability devices on lower-limb muscle activation during the Bulgarian split squat in male football players.",
+          "journal": "Sci Rep",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "TRX Bulgarian squat differs from hand-assisted grounded stance.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KypDSaax_Bw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Suspension Single Leg Squat",
+          "channel": "Get Strong with Emily",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=E3FZyX5NOoY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Assisted Single Leg Squat",
+          "channel": "Jenny LaBaw",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1099/suspension-single-leg-split-squat-self-assisted/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - EMG in suspension-based vs traditional split squats and lower-limb EMG in the Bulgarian split squat with rear-foot instability devices; Suspender Single Leg Split Squat (self assisted) not isolated; videos: no 'Suspender single leg split squat (self assisted)' video found; first is a suspension single-leg squat, second an assisted single-leg squat",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "suspender-single-leg-split-squat-self-assisted",
     "name": "Suspender Single Leg Split Squat (self assisted)",
     "aliases": [

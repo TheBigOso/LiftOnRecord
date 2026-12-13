@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28413116",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28413116/",
+          "title": "Trunk Muscle EMG During Intermediate Pilates Mat Exercises in Beginner Healthy and Chronic Low Back Pain Individuals.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Pilates dead bugs were included in mat EMG testing. Limb sequencing is unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42960974",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42960974/",
+          "title": "Task-specific abdominal muscle recruitment and relative activation onset during core stabilization exercises in adults with and without chronic low back pain.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Dead bug activation timing was tested alongside bird dog. Limb excursion is unspecified.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=o4GKiEoYClI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dead Bug Exercise For Core Stability  | Pursuit Physical Therapy",
+          "channel": "Pursuit Physical Therapy",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=GbSC02oU3To",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Dead Bug: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dead-bug/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/dead-bug"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/dead-bug/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core-stabilization / Pilates EMG studies that include dead bug",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dead-bug",
     "name": "Dead Bug",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37304875",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37304875/",
+          "title": "Exploring forearm muscle coordination and training applications of various grip positions during maximal isometric finger dead-hangs in rock climbers.",
+          "journal": "PeerJ",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Climbing hangs measure grip rather than wrist extension.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "15706076",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15706076/",
+          "title": "Comparison of electromyographic (EMG) activity of selected forearm muscles during low grade resistance therapeutic exercises in individuals diagnosed with lateral epicondylitis.",
+          "journal": "Work",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Therapy gripping drills lack pronated wrist curls.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=y--1qtSbnCk",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Palms Down Barbell Wrist Curl Over A Bench, Tutorials by Rao's Health Club",
+          "channel": "Rao's Health Club",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=G-1a98_UkpU",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Barbell Palms Down Wrist Curl Over A Bench Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-palms-down-wrist-curl-over-a-bench/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1411/barbell-palms-down-wrist-curl-over-a-bench/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-palms-down-wrist-curl-over-a-bench/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - forearm EMG studies; no wrist-curl-specific study found",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "barbell-palms-down-wrist-curl-over-a-bench",
     "name": "Barbell Palms Down Wrist Curl Over A Bench",
     "aliases": [

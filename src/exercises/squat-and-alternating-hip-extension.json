@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31356511",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31356511/",
+          "title": "Comparison Between Back Squat, Romanian Deadlift, and Barbell Hip Thrust for Leg and Hip Muscle Activities During Hip Extension.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested loaded squat, Romanian deadlift and hip thrust.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30746289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30746289/",
+          "title": "EXAMINATION OF GLUTEUS MAXIMUS ELECTROMYOGRAPHIC EXCITATION ASSOCIATED WITH DYNAMIC HIP EXTENSION DURING BODY WEIGHT EXERCISE: A SYSTEMATIC REVIEW.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested bodyweight hip extension review.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=wbULylTTwk4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat alt hip extension",
+          "channel": "Fitness Mama",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XM4efIMkh54",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat to Hip Extension   long HI HD",
+          "channel": "Blue Sky Fitness and Health Coaching",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9455/squat-and-alternating-hip-extension/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg/hip EMG in back squat, Romanian deadlift and hip thrust during hip extension and gluteus maximus EMG in bodyweight hip-extension exercises; squat with alternating hip extension not isolated; videos: videos are titled squat alt hip extension and squat to hip extension",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "squat-and-alternating-hip-extension",
     "name": "Squat and Alternating Hip Extension",
     "aliases": [

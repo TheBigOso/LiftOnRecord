@@ -4,6 +4,110 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "CrossFit",
+      "additionalCategories": [
+        "Cardio and endurance",
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "18438229",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18438229/",
+          "title": "Evaluation of plyometric intensity using electromyography.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Box jump tested without confirmed unilateral landing.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25087112",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25087112/",
+          "title": "Intensity rankings of plyometric exercises using joint power absorption.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Box jump tested without confirmed unilateral landing.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=R90qxlL-8X0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance",
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "2-1 Box Jump",
+          "channel": "Mike Boyle Strength & Conditioning",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wVRlGbRQ5ac",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "CrossFit",
+          "additionalCategories": [
+            "Cardio and endurance",
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "2 to 1 Box Jumps",
+          "channel": "Quinnipiac Strength and Conditioning",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/2-to-1-jump-box/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4208/2-to-1-jump-box/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/2-to-1-jump-box/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - motor-unit EMG in plyometric exercises including two-foot hops and box jumps and joint power absorption in plyometrics including the box jump up; 2 to 1 Jump Box not isolated; videos: videos are titled 2-1 Box Jump and 2 to 1 Box Jumps",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "two-to-one-jump-box",
     "name": "2 to 1 Jump Box",
     "aliases": [

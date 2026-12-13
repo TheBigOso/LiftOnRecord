@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "35599715",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35599715/",
+          "title": "Shoulder electromyography activity during push-up variations: a scoping review.",
+          "journal": "Shoulder Elbow",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Push-up review lacks deficit pike.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "16095413",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/",
+          "title": "Comparison of muscle activation using various hand positions during the push-up exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hand width trial omits pike.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=bahcS9pe7AU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Parallette Deficit Pike Push-Up with Feet Elevated",
+          "channel": "Connect Fit",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FuvNc6QXXXY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Deficit Feet Elevated Lean Pike Push Up (shoulders to bars) 12,5kg x3 @90,5kg",
+          "channel": "KubaTraining",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/elevanted-pike-push-up-from-deficit-with-parallettes/"
+        }
+      ],
+      "review": {
+        "proposedName": "Elevated Pike Push-up from Deficit with Parallettes",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up variation shoulder EMG review and push-up hand-position EMG; parallette pike push-up not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "elevanted-pike-push-up-from-deficit-with-parallettes"
+            ],
+            "confidence": "high",
+            "proposedName": "Elevated Pike Push-up from Deficit with Parallettes",
+            "reason": "Typo \"Elevanted\" (should be \"Elevated\"). The aliases use \"elevated\"."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "elevanted-pike-push-up-from-deficit-with-parallettes",
     "name": "Elevanted Pike Push-up from deficit with parallettes",
     "aliases": [

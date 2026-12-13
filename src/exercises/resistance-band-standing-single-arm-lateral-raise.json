@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "20133444",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20133444/",
+          "title": "Muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Tubing versus dumbbell lateral raise and external rotation. Single-arm setup unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32525452",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32525452/",
+          "title": "Analysis of Scapular Muscle EMG Activity During Elastic Resistance Oscillation Exercises From the Perspective of Different Arm Positions.",
+          "journal": "Sports Health",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Isometric band drills including 120-degree abduction. Static test.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=A5FDzXnUnJE",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Resistance Band Standing Single Arm Lateral Raise",
+          "channel": "Game Changer Performance",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=mQLKLbYqGBU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to | Resistance Band Single Arm Lateral Raises",
+          "channel": "OMNI Strength and Performance",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8362/resistance-band-standing-single-arm-lateral-raise/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is lateral raise with elastic tubing vs dumbbells (same exercise); link 2 is standing elastic-resistance exercise at 120 degrees of abduction (close variant); videos: second video is a band single-arm lateral raise (standing not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "resistance-band-standing-single-arm-lateral-raise",
     "name": "Resistance Band Standing Single Arm Lateral Raise",
     "aliases": [

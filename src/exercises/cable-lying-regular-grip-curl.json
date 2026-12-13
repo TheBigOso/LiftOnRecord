@@ -4,6 +4,114 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28129277",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28129277/",
+          "title": "Differences in Muscle Activation and Kinematics Between Cable-Based and Selectorized Weight Training.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested cable versus machine curls, chest and overhead presses.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "19387393",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19387393/",
+          "title": "Positioning during resistance elbow flexor exercise affects electromyographic activity, heart rate, and perceived exertion.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested seated preacher and standing curls.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=n9wrBT05k6Y",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Cable Curl - Biceps Exercise",
+          "channel": "MyTraining App",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=khyjpRPUEB0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Instructional Fitness - Lying Cable Curls",
+          "channel": "Instructionalfitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-lying-regular-grip-curl/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4350/cable-lying-regular-grip-curl/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/cable-lying-regular-grip-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - cable curl and curl-positioning studies; this cable curl variation not isolated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "cable-lying-bicep-curl",
+              "cable-lying-curl",
+              "cable-lying-regular-grip-curl"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Three rows for the lying cable curl. 810 and 824 share the alias \"Lying cable curl\", and all three share \"Supine cable bar curl\". All three cite studies 28129277 and 19387393, and video n9wrBT05k6Y is shared by all three. None of the three names says close grip."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "cable-lying-regular-grip-curl",
     "name": "Cable Lying Regular grip Curl",
     "aliases": [

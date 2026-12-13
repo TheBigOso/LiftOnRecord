@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30856100",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30856100/",
+          "title": "Which trunk exercise most effectively activates abdominal muscles? A comparative study of plank and isometric bilateral leg raise exercises.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Planks and bilateral leg raises assessed without seated rotation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "32560185",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32560185/",
+          "title": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Broad review of core muscle activity. No specific seated twist findings in the abstract.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DJQGX2J4IVw",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo Visible by 0:17",
+          "playbackNotes": "Feet-elevated Russian twist. Hands together and torso turning side to side with bent knees. Feet stay off the mat, while the app shows heels supported. Setup visible at 0:10.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do: RUSSIAN TWIST",
+          "channel": "Leap Fitness",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nhFynCkYtD4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:52",
+          "playbackNotes": "Heels-down Russian twist with arms extended. Heels remain on the mat and torso rotates in both directions. Hands travel in a flatter arc at chest height. The app bends the elbows and drops its clasped hands toward each hip. The video shows a feet-up progression later.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do the perfect Russian Twist and the most common mistakes",
+          "channel": "Get Exercise Confident",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/russian-twist/"
+        },
+        {
+          "label": "ACE\nPage",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/65/russian-twist/"
+        },
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/russian-twist.html"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Head tilts as the torso turns. The hand spacing and range need a closer look.",
+        "proposedCorrection": "Review neck position and hand spacing through both turns.",
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "studies: close variant / category - no Russian-twist-specific study found; core exercise reviews used",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "russian-twist",
     "name": "Russian Twist",
     "aliases": [

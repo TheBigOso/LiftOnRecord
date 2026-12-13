@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24259864",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24259864/",
+          "title": "Surface EMG during the Push-up plus Exercise on a Stable Support or Swiss Ball: Scapular Stabilizer Muscle Exercise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Scapular push-ups differ from standing palm compression.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38116582",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38116582/",
+          "title": "Electromyography of scapular stabilizers in people without scapular dyskinesis during push-ups: a systematic review and meta-analysis.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Unstable push-ups differ from prayer squeeze pulses.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=ermBeOV0ntc",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Pulsing Prayer Push Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=S3Tr7ZPdxlw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prayer Pulses",
+          "channel": "Premier Personal Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9708/pulsing-prayer-push/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - push-up plus on stable support or Swiss ball scapular EMG and a review of scapular-stabilizer EMG during push-ups; pulsing prayer push not isolated; videos: second video is titled Prayer Pulses",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "pulsing-prayer-push",
     "name": "Pulsing Prayer Push",
     "aliases": [

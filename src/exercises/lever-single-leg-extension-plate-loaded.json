@@ -4,6 +4,103 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36795130",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36795130/",
+          "title": "Hip flexion angle affects longitudinal muscle activity of the rectus femoris in leg extension exercise.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Machine knee extensions at three hip angles. Plate loading unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "38006325",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38006325/",
+          "title": "Hamstring-to-quadriceps activation ratio during lower-limb strengthening exercises.",
+          "journal": "Res Sports Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated knee extensions among five lifts. Single-arm setup unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=kIyW66nEC4Q",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Single Leg Extension plate loaded Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=uuH3fgkfPJ4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Plate Loaded Single Leg Extension",
+          "channel": "Dave DePew",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/5178/lever-single-leg-extension-plate-loaded/"
+        },
+        {
+          "label": "SisuLift\nIndex",
+          "url": "https://www.sisulift.app/en/exercises/lever-single-leg-extension-plate-loaded"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": "studies: close variant / category - leg-extension machine hip-angle muscle-activity study and hamstring-to-quadriceps EMG incl. seated knee extension; single-leg plate-loaded extension not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lever-single-leg-extension-plate-loaded",
     "name": "Lever Single Leg Extension (plate loaded)",
     "aliases": [

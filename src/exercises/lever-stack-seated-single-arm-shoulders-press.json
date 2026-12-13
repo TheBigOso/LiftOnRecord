@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42194886",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42194886/",
+          "title": "Effects of Mind-Muscle Connection on Muscle Activity During Machine-Based Shoulder Press in Untrained Individuals.",
+          "journal": "J Clin Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Machine shoulder press with attentional cues. Single-arm setup unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment named"
+        },
+        {
+          "slot": 2,
+          "pmid": "21877146",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21877146/",
+          "title": "Muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise.",
+          "journal": "Eur J Appl Physiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single and double-arm dumbbell shoulder presses. Equipment differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xSOws585wck",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To: Seated Single Arm Machine Shoulder Press",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=guRVBTLERH0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Arm Shoulder Press Machine",
+          "channel": "OPEX Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/11243/lever-stack-seated-single-arm-shoulders-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks, Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - machine shoulder-press EMG and seated / unilateral shoulder-press core EMG; seated single-arm stack press not isolated",
+        "independentReview": "Pending",
+        "focus": "Study equipment, Shared video"
+      }
+    },
     "id": "lever-stack-seated-single-arm-shoulders-press",
     "name": "Lever Stack Seated Single Arm Shoulders Press",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23575361",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23575361/",
+          "title": "The metabolic, hormonal, biochemical, and neuromuscular function responses to a backward sled drag training session.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Five sets of repeated backward sled drags directly examined.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "22468799",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22468799/",
+          "title": "Is there a low-back cost to hip-centric exercise? Quantifying the lumbar spine joint compression and shear forces during movements used to overload the hips.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Sled towing and band walking compared. Rearward direction unconfirmed.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=pvOtoorCvc0",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Power Sled Rear Drag V2 Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fqEGqJ8OQBY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Reverse Sled Drag – Build Bulletproof Knees & Quads",
+          "channel": "Train With Cuz",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "M&S\nPage",
+          "url": "https://www.muscleandstrength.com/exercises/reverse-sled-drag"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2906/power-sled-rear-drag/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a backward sled-drag training-session study (same exercise); link 2 is a sled-towing and band-walking low-back load/EMG study including backward trials (close variant); videos: second video is a reverse sled drag (not titled power sled)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "power-sled-rear-drag",
     "name": "Power Sled Rear Drag",
     "aliases": [

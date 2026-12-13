@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41257594",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41257594/",
+          "title": "The effect of chair-based exercise on physical functioning in postmenopausal women: a meta-analysis.",
+          "journal": "BMC Geriatr",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair-based programs lack explicit under-swing data.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42143500",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42143500/",
+          "title": "Chair-based versus standard home exercise programs in people with COPD: A randomized controlled trial.",
+          "journal": "Heart Lung",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair-based programs lack explicit under-swing data.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=LsTWt8LTyy4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Beginner Chair Workout Series: Gentle Arm Swings (as a Warmup Option)",
+          "channel": "Christina Fit and Balanced",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Tz9vYFNIvIg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Strength Workout // Total Body Exercises for Seniors & Beginners in a Chair",
+          "channel": "SeniorShape Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8653/seated-open-up-and-under-swing-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - chair-based exercise vs physical functioning in postmenopausal women (meta-analysis) and chair-based vs standard home exercise in COPD (effectiveness, not EMG); seated open-up and under swing not isolated; videos: no 'open-up and under swing' video found; first is a chair arm-swing warm-up, second a seated strength workout",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-open-up-and-under-swing-on-a-chair",
     "name": "Seated Open-up and Under Swing on a Chair",
     "aliases": [

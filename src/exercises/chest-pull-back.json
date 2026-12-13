@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "30660072",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30660072/",
+          "title": "Effects of scapular retraction/protraction position and scapular elevation on shoulder girdle muscle activity during glenohumeral abduction.",
+          "journal": "Hum Mov Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Scapular positioning varied during shoulder abduction rather than rows.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41465779",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41465779/",
+          "title": "Electromyographic Patterns of Scapular Muscles During Four Variations of Protraction-Retraction Exercises.",
+          "journal": "Life (Basel)",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Four protraction and retraction exercises compared.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lXWkmKYRezw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Active Chest Opener",
+          "channel": "DynamicYYC Movement Lab",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ouRhQE2iOI8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Shoulder Squeezes - Ask Doctor Jo",
+          "channel": "AskDoctorJo",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - scapular retraction EMG studies; standing elbow pull-back not isolated; videos: closest matches: scapular squeeze / active chest-opener videos",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "chest-pull-back",
     "name": "Chest Pull Back",
     "aliases": [

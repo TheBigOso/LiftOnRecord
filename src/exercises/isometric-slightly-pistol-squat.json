@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "28714757",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28714757/",
+          "title": "Comparative Effects of 4 Single-Leg Squat Exercises in Subjects With Gluteus Medius Weakness.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Four single-leg squat styles. Depth unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19127183",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19127183/",
+          "title": "Cruciate ligament force during the wall squat and the one-leg squat.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Wall squat foot distance and single-leg squat. Hold unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=oujmuO-q9ok",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single leg quarter squat hold ￼",
+          "channel": "Movement & Mindset",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YF3L6dLoR_k",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Quarter Squat - HomeCEU",
+          "channel": "HomeCEU",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10007/isometric-slightly-pistol-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - single-leg squat variation EMG and wall-squat / one-leg-squat cruciate-force study; shallow isometric pistol hold not isolated; videos: both videos show a single-leg quarter squat (shallow) hold; not labelled as a pistol squat",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "isometric-slightly-pistol-squat",
     "name": "Isometric Slightly Pistol Squat",
     "aliases": [

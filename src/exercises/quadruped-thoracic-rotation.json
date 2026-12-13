@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38902213",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38902213/",
+          "title": "Comparative Analysis of Thoracic Rotation Exercises: Range of Motion Improvement in Standing and Quadruped Variants.",
+          "journal": "Acta Med Okayama",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Quadruped thoracic rotation versus standing mobility. Direct exercise comparison.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "27302152",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27302152/",
+          "title": "Muscle Activation Among Supine, Prone, and Side Position Exercises With and Without a Swiss Ball.",
+          "journal": "Sports Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Prone, supine and side core exercises. No specific thoracic rotation.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=QWwiOHexU8I",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Quadruped Thoracic Rotation Movement Demo",
+          "channel": "The Active Life",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AzCghjjWt5k",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Quadruped Thoracic Rotation for Spine Mobility",
+          "channel": "Vive Health",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Athlemove\nIndex",
+          "url": "https://athlemove.com/exercises/quadruped-thoracic-rotation"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is a 2-week quadruped thoracic rotation exercise study (thoracic ROM improvement; same exercise); link 2 is core EMG for prone, supine and side exercises with and without a Swiss ball (close variant; does not study quadruped rotation)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "quadruped-thoracic-rotation",
     "name": "Quadruped Thoracic Rotation",
     "aliases": [

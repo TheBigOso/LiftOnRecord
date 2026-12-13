@@ -4,6 +4,114 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "23945760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23945760/",
+          "title": "Adductor longus activation during common hip exercises.",
+          "journal": "J Sport Rehabil",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Direct match in side-lying adduction, side lunges and squeezes.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41931009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41931009/",
+          "title": "Hip Adductor Muscle Forces during Strength Training and Rehabilitation Exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Direct exercise, setup details unclear in lying leg lifts and Copenhagen adduction.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=-X3sDsQ4QhI",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Lying Hip Adduction",
+          "channel": "Theory of Motion Exercise Library",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lhwT35sshrI",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Lying Hip Adduction",
+          "channel": "Baptist Health",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/side-lying-hip-adduction/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/side-lying-hip-adduction/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3667/side-lying-hip-adduction/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Likely duplicate (medium), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is adductor longus EMG across hip-adductor exercises including side-lying hip adduction (same exercise); link 2 is hip adductor muscle forces in eight exercises including the lying leg lift and Copenhagen adduction (close variant)",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Likely duplicate",
+            "ids": [
+              "bodyweight-side-lying-leg-adduction",
+              "lying-hip-adduction",
+              "side-lying-hip-adduction"
+            ],
+            "confidence": "medium",
+            "proposedName": null,
+            "reason": "Aliases overlap (\"Side-lying hip adduction\", \"Bottom leg raise\"). 2064 and 2470 share video lhwT35sshrI, and all three cite study 23945760."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "side-lying-hip-adduction",
     "name": "Side Lying Hip Adduction",
     "aliases": [

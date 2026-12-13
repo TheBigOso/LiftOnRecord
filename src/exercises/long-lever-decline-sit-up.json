@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "12706604",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12706604/",
+          "title": "The sit-up: complex kinematics and muscle activity in voluntary axial movement.",
+          "journal": "J Electromyogr Kinesiol",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Straight-leg sit-ups with arms crossed; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "23207881",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23207881/",
+          "title": "Abdominal and hip flexor muscle activity during 2 minutes of sit-ups and curl-ups.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Army sit-ups and four curl-ups; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=O9-3Bx-Kaho",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Long Lever Weighted Decline Sit Ups",
+          "channel": "B-Fit",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gFnEw7cIgto",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A DECLINE SIT UP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/long-lever-decline-sit-up/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/4906/long-lever-decline-sit-up/"
+        },
+        {
+          "label": "LiftManual\nPage",
+          "url": "https://liftmanual.com/long-lever-decline-sit-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - sit-up kinematics and muscle activity and sit-up / curl-up abdominal and hip-flexor EMG; long-lever decline sit-up not isolated; videos: second video is a standard decline sit-up, not the long-lever arm position",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "long-lever-decline-sit-up",
     "name": "Long Lever Decline Sit-up",
     "aliases": [

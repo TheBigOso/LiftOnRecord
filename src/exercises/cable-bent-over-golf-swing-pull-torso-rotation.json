@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "7670971",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7670971/",
+          "title": "Electromyographic analysis of the hip and knee during the golf swing.",
+          "journal": "Clin J Sport Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Indirect evidence from lower limb activity during golf swings.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "27806016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27806016/",
+          "title": "A Novel Method for Assessing Muscle Power During the Standing Cable Wood Chop Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested standing cable wood chops.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Equipment named"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=32cet_IS17Q",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Wide Stance Bent Over Torso Rotations",
+          "channel": "Golf Performance Training",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=d6bLN145YrU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bent-Over Cable Trunk Rotation",
+          "channel": "Sunday Swing Golf Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/9962/cable-bent-over-golf-swing-pull-torso-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - golf-swing and cable wood-chop studies; bent-over torso rotation not isolated; videos show bent-over cable trunk rotations",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-bent-over-golf-swing-pull-torso-rotation",
     "name": "Cable Bent Over Golf Swing Pull Torso Rotation",
     "aliases": [

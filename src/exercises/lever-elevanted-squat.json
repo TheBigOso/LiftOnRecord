@@ -4,6 +4,110 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19855308",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19855308/",
+          "title": "A comparison of free weight squat to Smith machine squat using electromyography.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Free-weight versus Smith squats. Equipment differs.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "28704312",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28704312/",
+          "title": "Trunk Muscle Activation in the Back and Hack Squat at the Same Relative Loads.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hack versus back squat. Elevation unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=TFC_FHbXTgg",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lever Elevanted Squat Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sgZ2Jyo_wNM",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "LEVERAGE SQUAT TUTORIAL",
+          "channel": "Simon Kingsley Dutton",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/lever-elevanted-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": "Lever Elevated Squat",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high), Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - free-weight vs Smith-machine squat EMG and back vs hack squat trunk EMG; elevated lever squat not isolated; videos: second video is a leverage squat machine tutorial; the elevated stance is not stated",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "lever-elevanted-squat"
+            ],
+            "confidence": "high",
+            "proposedName": "Lever Elevated Squat",
+            "reason": "Typo \"Elevanted\" (should be \"Elevated\"). The aliases use \"elevated\"."
+          }
+        ],
+        "focus": "Shared video"
+      }
+    },
     "id": "lever-elevanted-squat",
     "name": "Lever Elevanted Squat",
     "aliases": [

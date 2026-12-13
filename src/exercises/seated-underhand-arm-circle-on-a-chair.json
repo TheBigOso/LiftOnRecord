@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36860706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36860706/",
+          "title": "Effects of chair-based resistance band exercise on physical functioning, sleep quality, and depression of older adults in long-term care facilities: Systematic review and meta-analysis.",
+          "journal": "Int J Nurs Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Seated band programs lack specific underhand arm circle results.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41257594",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41257594/",
+          "title": "The effect of chair-based exercise on physical functioning in postmenopausal women: a meta-analysis.",
+          "journal": "BMC Geriatr",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair programs evaluated broadly without arm circle isolation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5R2aFtejVlE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "SEATED ARM CIRCLES | Exercise Guide | Safe Exercise for Osteoporosis",
+          "channel": "Bonestrong Labs",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2wg7oKObQlU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Arm Circles - EGOSCUE",
+          "channel": "The Setup - Golf Performance by Tiffany",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8655/seated-underhand-arm-circle-on-a-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - chair-based resistance-band exercise in older adults in long-term care and chair-based exercise vs physical functioning in postmenopausal women (effectiveness, not EMG); seated underhand arm circle not isolated; videos: videos are titled seated arm circles; the underhand grip is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-underhand-arm-circle-on-a-chair",
     "name": "Seated Underhand Arm Circle on a Chair",
     "aliases": [

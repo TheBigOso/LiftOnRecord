@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Strongman",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "31820223",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31820223/",
+          "title": "The Biomechanics and Applications of Strongman Exercises: a Systematic Review.",
+          "journal": "Sports Med Open",
+          "fitOutOf5": 1,
+          "status": "Replace source",
+          "rationale": "Strongman biomechanics review; unrelated to target.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19528856",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19528856/",
+          "title": "Comparison of different strongman events: trunk muscle activation and lumbar spine motion, load, and stiffness.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 1,
+          "status": "Replace source",
+          "rationale": "Strongman events including Atlas stone lift and suitcase carry; unrelated to target.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=OAjOA516kEI",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Strongman",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "27 Lb Strongman Crucifix Hold - OMEGA FORCE",
+          "channel": "Clint Poore - BUFFVILLE GYM",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=NL7qyvnrTe4",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Strongman",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Jason Strongman - crucifix hold with 25 per hand",
+          "channel": "jas321",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/strongman-crucifix-hold/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2717/strongman-crucifix-hold/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/strongman-crucifix-hold/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - a systematic review of strongman exercise biomechanics and trunk EMG and spine load in strongman events including the Atlas stone lift; StrongMan Crucifix Hold not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "strongman-crucifix-hold",
     "name": "StrongMan Crucifix Hold",
     "aliases": [

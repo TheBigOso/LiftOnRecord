@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27669189",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27669189/",
+          "title": "Maximal Strength Performance and Muscle Activation for the Bench Press and Triceps Extension Exercises Adopting Dumbbell, Barbell, and Machine Modalities Over Multiple Sets.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Smith machine, barbell and dumbbell presses followed by triceps extension. Specific variation unconfirmed.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "25713681",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25713681/",
+          "title": "Influence of exercise order on electromyographic activity during upper body resistance training.",
+          "journal": "J Hum Kinet",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Exercise order including lying triceps extensions. Grip and bar unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Ma_SNy-WjwU",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Close Grip Barbell Triceps Extension Behind The Head Exercise Guide and Video",
+          "channel": "Mohamed Attia",
+          "titleCheck": "Check barbell"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XPQziBbJVnI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+          "channel": "My PT Hub",
+          "titleCheck": "Check barbell"
+        }
+      ],
+      "guides": [
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/ez-bar-lying-close-grip-triceps-extension-behind-head/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1748/ez-bar-lying-close-grip-triceps-extension-behind-head/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - bench-press and triceps-extension EMG (dumbbell, barbell, machine) and lying-triceps-extension exercise-order EMG; this EZ-bar skullcrusher variant not isolated",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "ez-bar-lying-close-grip-triceps-extension-behind-head",
     "name": "EZ-Bar Lying Close Grip Triceps Extension behind Head",
     "aliases": [

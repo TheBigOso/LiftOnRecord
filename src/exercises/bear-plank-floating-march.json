@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25475504",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25475504/",
+          "title": "Trunk muscle activation during different quadruped stabilization exercises in individuals with chronic low back pain.",
+          "journal": "Physiother Res Int",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Quadruped leg lifts lack continuous hovering march.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24293787",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24293787/",
+          "title": "Is Abdominal Muscle Activity Different from Lumbar Muscle Activity during Four-Point Kneeling?",
+          "journal": "Iran J Med Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Kneeling stabilization lacks floating march sequence.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=sXZlqxlR2Sw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Marching Bear Plank",
+          "channel": "Next Level Physical Therapy",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lwP9YnahxgY",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bear Plank and Marching Bear Plank",
+          "channel": "Tony Irwin",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10315/bear-plank-floating-march/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - quadruped stabilization / four-point-kneeling studies; march variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "bear-plank-floating-march",
     "name": "Bear Plank Floating March",
     "aliases": [

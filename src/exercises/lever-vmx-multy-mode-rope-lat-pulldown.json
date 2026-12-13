@@ -4,6 +4,110 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "43129335",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43129335/",
+          "title": "Effects of Attachment Type on Phase-Specific Surface Electromyographic Amplitude During The Front Lat Pulldown: A Randomized Crossover Study.",
+          "journal": "J Sports Sci Med",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Front pulldown including rope attachment; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "24662157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+          "title": "Effects of grip width on muscle strength and activation in the lat pull-down.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Pronated pulldowns at three widths; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=kvaegAIVb4w",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Rope Lat Pulldown",
+          "channel": "Headstrong Fit",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VqSsnPSpHOU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Rope Lat Pulldown",
+          "channel": "OPEX Fitness",
+          "titleCheck": "Check cable"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/5326/lever-vmx-multy-mode-rope-lat-pulldown/"
+        }
+      ],
+      "review": {
+        "proposedName": "Lever VMX Multi Mode Rope Lat Pulldown",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - front lat-pulldown attachment-type EMG and lat pull-down grip-width EMG; VMX multi-mode rope lever pulldown not isolated; videos: no VMX multi-mode machine video found; videos are generic seated and cable rope lat pulldowns",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "lever-vmx-multy-mode-rope-lat-pulldown"
+            ],
+            "confidence": "high",
+            "proposedName": "Lever VMX Multi Mode Rope Lat Pulldown",
+            "reason": "Typo \"Multy\" (should be \"Multi\"). The alias is \"Multi-mode machine rope lat pulldown\"."
+          }
+        ],
+        "focus": "Video setup"
+      }
+    },
     "id": "lever-vmx-multy-mode-rope-lat-pulldown",
     "name": "Lever VMX Multy Mode Rope Lat Pulldown",
     "aliases": [

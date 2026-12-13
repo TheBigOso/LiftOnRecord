@@ -4,6 +4,120 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "38093908",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38093908/",
+          "title": "Effects of loading positions on the activation of trunk and hip muscles during flywheel and dumbbell single-leg Romanian deadlift exercises.",
+          "journal": "Front Physiol",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Single-leg Romanian deadlift with dumbbell measured on both loading sides.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "36918403",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36918403/",
+          "title": "Gluteal Muscle Forces during Hip-Focused Injury Prevention and Rehabilitation Exercises.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Loaded single-leg Romanian deadlift tested at 12RM. Implement unspecified.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=w4ykzsjsiD0",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A Single Leg Dumbbell Romanian Deadlift | Balance & Hamstring Tutorial",
+          "channel": "Emily Matt",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=TVUX-rX8xmE",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Single-Leg Romanian Deadlift - Back pain friendly and easy to modify!",
+          "channel": "Fitness 4 Back Pain",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SuNgD0x2U6U",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Single Leg Kettlebell Romanian Deadlift",
+          "channel": "Elliott Upton - Elements Online Coaching",
+          "titleCheck": "Kettlebell instead of dumbbell"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/dumbbell-single-leg-deadlift/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/9752/dumbbell-single-leg-romanian-deadlift/"
+        },
+        {
+          "label": "LiftManual",
+          "url": "https://liftmanual.com/dumbbell-single-leg-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Yellow",
+        "notes": "Video 1 uses a kettlebell. Both proposed titles explicitly name the single-leg dumbbell Romanian deadlift.",
+        "independentReview": "Pending",
+        "shortlistReason": "Video 1 uses a kettlebell. Both proposed titles explicitly name the single-leg dumbbell Romanian deadlift."
+      }
+    },
     "id": "single-leg-dumbbell-romanian-deadlift",
     "name": "Single-Leg Dumbbell Romanian Deadlift",
     "aliases": [

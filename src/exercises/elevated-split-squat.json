@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41392178",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41392178/",
+          "title": "Effects of rear-foot instability devices on lower-limb muscle activation during the Bulgarian split squat in male football players.",
+          "journal": "Sci Rep",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Bulgarian split squats tested with rear-foot instability devices.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "33900255",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33900255/",
+          "title": "Hip and Knee Extensor Activation During the Hip Thrust and Rear-Foot-Elevated Split Squat in Trained Females.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Rear-foot elevated split squat and hip thrust compared at 80% maximum.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=Nwf7ajam_Ss",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bulgarian Split Squat (Rear Foot Elevated)",
+          "channel": "the Good Athlete Project",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YJTQqHuGfQs",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bodyweight Rear-Foot Elevated Split Squat",
+          "channel": "The Pump Club",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/9315/elevated-split-squat/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/elevated-split-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is an EMG study of the bodyweight Bulgarian (rear-foot-elevated) split squat, stable-platform condition included (same exercise); link 2 is a loaded (80% 1RM) hip-thrust vs rear-foot-elevated split-squat EMG study (close variant); videos: videos show the bodyweight rear-foot-elevated (Bulgarian) split squat",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "elevated-split-squat",
     "name": "Elevated Split Squat",
     "aliases": [

@@ -4,6 +4,88 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26491615",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26491615/",
+          "title": "ELECTROMYOGRAPHIC ANALYSIS OF SHOULDER GIRDLE MUSCLES DURING COMMON INTERNAL ROTATION EXERCISES.",
+          "journal": "Int J Sports Phys Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Internal rotation EMG compared across shoulder positions. Load setup unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27889273",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27889273/",
+          "title": "Is subscapularis recruited in a similar manner during shoulder internal rotation exercises and belly press and lift off tests?",
+          "journal": "J Sci Med Sport",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Internal rotation tasks compared with belly press and lift-off tests.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=5KSlQEvzkc8",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Dumbbell Internal Rotation",
+          "channel": "Muscle Manuals",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FV4F6kqLCNg",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Standing Dumbbell Internal Rotation",
+          "channel": "ilovefitnessDOTCOM",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is an EMG study of standing shoulder internal rotation exercises (same exercise); link 2 is a subscapularis EMG study of internal-rotation exercises (close variant)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "dumbbell-standing-internal-rotation",
     "name": "Dumbbell Standing Internal Rotation",
     "aliases": [

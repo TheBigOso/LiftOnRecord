@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "19778980",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19778980/",
+          "title": "Comparison of gluteus medius muscle electromyographic activity during forward and lateral step-up exercises in older adults.",
+          "journal": "Phys Ther",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Lateral stepping tested separately from forward stepping.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "18796761",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18796761/",
+          "title": "EMG Comparison of Lateral Step-up and Stepping Machine Exercise.",
+          "journal": "J Orthop Sports Phys Ther",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Lateral step-up directly compared with stair exercise.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=G0U3CUPK55U",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do a Lateral Step-Up | Knee Exercises",
+          "channel": "Howcast",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BauxalC-ksI",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lateral Step Up",
+          "channel": "Momentum Physical Therapy and Performance Training",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lateral-step-up/"
+        },
+        {
+          "label": "FitnessProgramer\nIndex",
+          "url": "https://fitnessprogramer.com/exercise/lateral-step-up/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0566/lateral-step-up/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "lateral-step-up",
     "name": "Lateral Step-up",
     "aliases": [

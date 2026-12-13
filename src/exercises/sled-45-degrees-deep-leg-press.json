@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Specialized gym equipment",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "33238589",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33238589/",
+          "title": "Muscle Activation and Kinematic Analysis during the Inclined Leg Press Exercise in Young Females.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Inclined press varying foot rotation and stance; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "18545207",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18545207/",
+          "title": "Analysis of muscle activation during different leg press exercises at submaximum effort levels.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "45-degree leg press and high and low foot placement; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=q4W4_VJbKW0",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A 45 Degree Leg Press",
+          "channel": "PureGym",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jF3y35q3yh8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Specialized gym equipment",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "45 Degree Leg Press – Deep Range for Stronger Legs",
+          "channel": "Dixit patel",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10704/sled-45-degrees-deep-leg-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - muscle activation and kinematics in the inclined leg press and quadriceps/hamstring EMG in 45° leg press at 40% and 80% 1RM; deep-range 45° leg press not isolated; videos: videos are 45-degree leg presses; the second is titled deep range",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "sled-45-degrees-deep-leg-press",
     "name": "Sled 45 degrees Deep Leg Press",
     "aliases": [

@@ -4,6 +4,149 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [
+        "Specialized gym equipment"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "39699974",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39699974/",
+          "title": "The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Leg extension trial varied hip flexion. Machine details unspecified.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "41630124",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41630124/",
+          "title": "Hypertrophic Effects of Single- versus Multi-Joint Exercise: A Direct Comparison between Knee Extension and Leg Press.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Single-leg knee extension used in a within-person leg press comparison.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=xd9m2S_Rw4s",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Exact match",
+          "demoTime": "Demo ~0:30",
+          "playbackNotes": "Seated selectorized lever with front shin roller, back support and side grips. Both knees extend at 0:31 and bend again by about 0:33.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Leg Extension Machine Tutorial",
+          "channel": "Morgan, M.S., CPT, WFS, FNS",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oc2WyfmUuj0",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": "Labeled variation",
+          "demoTime": "Demo ~0:55",
+          "playbackNotes": "Plate-loaded leg extension with hands on thighs. Front shin pad and the seated bilateral extension and return match the motion. Back down around 1:02.",
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Gym basics: Leg extension & isolation machines for beginners w/ Prof. Keith Baar",
+          "channel": "UC Davis Health",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do A Leg Extension",
+          "channel": "PureGym",
+          "titleCheck": "Gear unclear"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=o90ocSBDJis",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [
+            "Specialized gym equipment"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do Leg Extensions with GREAT Technique (Grow Your Quads)",
+          "channel": "Physique Development",
+          "titleCheck": "Gear unclear"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/lever-leg-extension/"
+        },
+        {
+          "label": "Fitwill",
+          "url": "https://fitwill.app/exercise/0585/lever-leg-extension/"
+        },
+        {
+          "label": "PubMed\n39699974",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39699974/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Yellow",
+        "animationIssues": "Four views sampled from the manifest-matching GLB. Complete playback and in-app highlights are pending.",
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Yellow",
+        "notes": "The new titles name the machine. The paper investigates hip position in leg extensions. Verify the seat and shin pad.",
+        "independentReview": "Pending",
+        "shortlistReason": "The new titles name the machine. The paper investigates hip position in leg extensions. Verify the seat and shin pad."
+      }
+    },
     "id": "lever-leg-extension",
     "name": "Lever Leg Extension",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26357442",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26357442/",
+          "title": "Effect of various hand position widths on scapular stabilizing muscles during the push-up plus exercise in healthy people.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Push-up plus varied width without wall detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36081701",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36081701/",
+          "title": "Serratus anterior dysfunction examination: wall push-up or shoulder flexion resistance test?",
+          "journal": "JSES Int",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Wall push-up tested, width unclear.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=YWNj1-_XbTo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wide Push up wall Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8aeh4MwunJg",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Forearms to Wide Grip Wall Push up Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/2740/wide-push-up-wall/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - scapular EMG in the push-up plus at various hand widths and the wall push-up test vs a shoulder-flexion resistance test for serratus anterior dysfunction; Wide Push-up (wall) not isolated; videos: both videos are WORLDFITNESS demos (different uploads); the second is titled Forearms to Wide Grip Wall Push up",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "wide-push-up-wall",
     "name": "Wide Push-up (wall)",
     "aliases": [

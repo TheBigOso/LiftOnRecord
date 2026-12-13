@@ -4,6 +4,99 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Cardio and endurance",
+      "additionalCategories": [
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "25087112",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25087112/",
+          "title": "Intensity rankings of plyometric exercises using joint power absorption.",
+          "journal": "Clin Biomech (Bristol)",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Seven plyometric tasks included forward and backward jumps but no shuffle hops.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "27669448",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27669448/",
+          "title": "Knee Joint Loading during Single-Leg Forward Hopping.",
+          "journal": "Med Sci Sports Exerc",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hopping was compared with walking. Lateral shuffle pattern unconfirmed.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=x0L20jNMuDM",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Cardio and endurance",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do (Perform) Side To Side Hops Exercise For Beginners At Home",
+          "channel": "Whats Up Dude",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qXwaRdN55S8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Cardio and endurance",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do a Side Shuffle Hop",
+          "channel": "Get Strong with Emily",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/shuffle-hops/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hopping / plyometric studies (shuffle hop not isolated); videos show side-to-side hops and a side shuffle hop",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "shuffle-hops",
     "name": "Shuffle Hops",
     "aliases": [

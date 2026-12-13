@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27302152",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27302152/",
+          "title": "Muscle Activation Among Supine, Prone, and Side Position Exercises With and Without a Swiss Ball.",
+          "journal": "Sports Health",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Supine, prone and side exercises compared without confirming a ball twist.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28505963",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28505963/",
+          "title": "Trunk muscle activation levels during eight stabilization exercises used in the functional kinetics concept: A controlled laboratory study.",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Ball drills and prone rollouts lack plank hip rotation.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=AZzblfxqkhw",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Stability Ball: Prone Torso Twist",
+          "channel": "IMPACT-X Performance",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_yIPL3APtDw",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Swiss Ball Prone Torso Twist",
+          "channel": "ThriveTraining",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1707/prone-twist-on-stability-ball/"
+        },
+        {
+          "label": "Lyfta\nIndex",
+          "url": "https://www.lyfta.app/exercise/prone-twist-on-stability-ball-7gp"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - core EMG for prone, supine and side exercises with and without a Swiss ball and trunk EMG during stabilization exercises; prone twist on a stability ball not isolated; videos: videos are titled Swiss/stability-ball prone torso twist",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "prone-twist-on-stability-ball",
     "name": "Prone Twist On Stability Ball",
     "aliases": [

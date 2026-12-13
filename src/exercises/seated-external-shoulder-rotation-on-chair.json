@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Adaptive and accessible exercise",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37510418",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37510418/",
+          "title": "The Effects of Body Positions and Abduction Angles on Shoulder Muscle Activity Patterns during External Rotation Exercises.",
+          "journal": "Healthcare (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated external rotation with isokinetic dynamometer; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30197094",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30197094/",
+          "title": "Electromyographic analysis of infraspinatus and scapular muscles during external shoulder rotation with different weight loads and positions.",
+          "journal": "J Orthop Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Seated external rotation assessed isometrically.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=FqkbGYaz9aE",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Shoulder External Rotations",
+          "channel": "Onward Charlotte",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XbBnvhW7wm4",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Adaptive and accessible exercise",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated shoulder external rotation",
+          "channel": "The Exercise Therapist",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10493/seated-external-shoulder-rotation-on-chair/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - link 1 is shoulder EMG during seated external-rotation exercises at two abduction angles (same movement); link 2 is isometric seated external rotation with the shoulder adducted (close variant); videos: videos are titled seated shoulder external rotation; the chair is not stated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-external-shoulder-rotation-on-chair",
     "name": "Seated External Shoulder Rotation on Chair",
     "aliases": [

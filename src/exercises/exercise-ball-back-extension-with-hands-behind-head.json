@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "16762662",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16762662/",
+          "title": "Do exercise balls provide a training advantage for trunk extensor exercises? A biomechanical evaluation.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Trunk extensions on an exercise ball assessed. Exact limb configuration unclear.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "19229445",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19229445/",
+          "title": "Effect of pelvic stabilization and hip position on trunk extensor activity during back extension exercises on a Roman chair.",
+          "journal": "J Rehabil Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Roman chair extensions varied pelvic restraint rather than ball support.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=mNGRgzvS8KY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Exercise Ball Back Extension With Hands Behind Head - Exercise - Fitness Oefening - Fitsociety",
+          "channel": "FITsociety",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=W0e4-a0h-1k",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Exercise Ball Back Extension With Hands Behind Head Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/exercise-ball-back-extension-with-hands-behind-head/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1334/exercise-ball-back-extension-with-hands-behind-head/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/exercise-ball-back-extension-with-hands-behind-head/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - back-extension on exercise ball vs mat biomechanics / EMG and back-extension EMG with pelvic stabilization; this ball back-extension variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "exercise-ball-back-extension-with-hands-behind-head",
     "name": "Exercise Ball Back Extension With Hands Behind Head",
     "aliases": [

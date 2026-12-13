@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "21109058",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21109058/",
+          "title": "Electromyographic effect of mat Pilates exercise on the back muscle activity of healthy adult females.",
+          "journal": "J Manipulative Physiol Ther",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Mat Pilates swimming and single-leg kicks. Swimming tested on mat.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "24567680",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24567680/",
+          "title": "An Analysis of Muscle Activities of Healthy Women during Pilates Exercises in a Prone Position.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Prone Pilates back and hip exercises including SW. Full limb pattern unclear.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=BGgIGoCbMuo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to do the Swimmer Exercise with Krista Schultz",
+          "channel": "ENDURANCEWORKS",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=P_YdO_bLrwk",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prone Swimmers",
+          "channel": "The Active Life",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/swimmer/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/1612/swimmer/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/swimmer/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": null,
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "swimmer",
     "name": "Swimmer",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "42479348",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42479348/",
+          "title": "Effect of shoulder internal rotation exercise with electromyographic and ultrasonographic biofeedback in patients with painful and restricted hand-behind-back motion: a randomized-controlled trial.",
+          "journal": "J Med Ultrason (2001)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Internal rotation rehab for restricted hand-behind-back movement; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        },
+        {
+          "slot": 2,
+          "pmid": "34535383",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34535383/",
+          "title": "The influence of testing positions and resistance locations on muscle activities during shoulder internal rotation strength measurements in young healthy adults.",
+          "journal": "J Orthop Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Manual isometric belly-press and lift-off testing; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Equipment unclear"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=EgnYr3q6okw",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Shoulder Internal Rotation Demo",
+          "channel": "WORLDFITNESS.ONLINE",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YOc7DYcASNk",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Shoulder Internal Rotation",
+          "channel": "Trident Physical Therapy",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-shoulder-internal-rotation/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/cable-internal-shoulder-rotation/"
+        },
+        {
+          "label": "Fitwill\nPage",
+          "url": "https://fitwill.app/exercise/5088/cable-shoulder-internal-rotation/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - shoulder internal-rotation exercise studies; this cable internal-rotation variation not isolated",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "cable-shoulder-internal-rotation",
     "name": "Cable Shoulder Internal Rotation",
     "aliases": [

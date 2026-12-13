@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "34092590",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34092590/",
+          "title": "Is it appropriate to use external loads during side-lying hip abduction exercise for weakened gluteus medius?",
+          "journal": "J Back Musculoskelet Rehabil",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Side-lying hip abduction including unloaded trials.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Name in title"
+        },
+        {
+          "slot": 2,
+          "pmid": "33150402",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33150402/",
+          "title": "Effects of Log-Rolling Position on Hip-Abductor Muscle Activation During Side-Lying Hip-Abduction Exercise in Participants With Gluteus Medius Weakness.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Side-lying hip abduction with varying roll angles; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Name in title"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=RwH43Qdgcbo",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side-lying Abduction Exercises",
+          "channel": "EmergeOrtho-Triangle Region",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Rtbq-N1EJlQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Lying Hip Abduction Demonstration",
+          "channel": "Central Maine Healthcare",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/11047/lying-abduction/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Shared original video",
+        "status": "Gray",
+        "notes": "studies: close variant / category - side-lying hip-abduction EMG with external loads and log-rolling-position EMG; lying (floor) abduction not isolated; videos: first video is a side-lying abduction exercise demo; second is a lying hip abduction demonstration",
+        "independentReview": "Pending",
+        "focus": "Shared video"
+      }
+    },
     "id": "lying-abduction",
     "name": "Lying Abduction",
     "aliases": [

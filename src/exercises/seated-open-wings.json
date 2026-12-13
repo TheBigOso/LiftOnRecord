@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "41257594",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41257594/",
+          "title": "The effect of chair-based exercise on physical functioning in postmenopausal women: a meta-analysis.",
+          "journal": "BMC Geriatr",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair training programs lack wing exercise detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36860706",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36860706/",
+          "title": "Effects of chair-based resistance band exercise on physical functioning, sleep quality, and depression of older adults in long-term care facilities: Systematic review and meta-analysis.",
+          "journal": "Int J Nurs Sci",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Chair training programs lack wing exercise detail.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=mxC2uFU8Ssg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Open Wings",
+          "channel": "Liron Meyuhas - Topic",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=C7xoQVgETFA",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "5 MIN SEATED ARM WORKOUT - Midday Movement",
+          "channel": "MadFit",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8728/seated-open-wings/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - chair-based exercise vs physical functioning in postmenopausal women (meta-analysis) and chair-based resistance-band exercise in older adults in long-term care (effectiveness, not EMG); seated open wings not isolated; videos: no 'seated open wings' video found; first is titled Open Wings (seated not stated), second a seated arm workout",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "seated-open-wings",
     "name": "Seated Open Wings",
     "aliases": [

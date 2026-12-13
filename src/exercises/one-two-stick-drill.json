@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "15284604",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15284604/",
+          "title": "Rhythmic bilateral movement training modulates corticomotor excitability and enhances upper limb motricity poststroke: a pilot study.",
+          "journal": "J Clin Neurophysiol",
+          "fitOutOf5": 1,
+          "status": "Replace source",
+          "rationale": "Post-stroke bilateral wrist training. No footwork.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "28490642",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28490642/",
+          "title": "Split-arm swinging: the effect of arm swinging manipulation on interlimb coordination during walking.",
+          "journal": "J Neurophysiol",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Arm swing effects on treadmill walking. No lateral stick drill.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KloJpIAn1i4",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "1-2 Stick Drill",
+          "channel": "Restored Strength",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-h3H77c8qIg",
+          "source": "Catalog + Original",
+          "originalSlot": "2",
+          "catalogSlot": "2",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "1 2 Stick Drill",
+          "channel": "Coach Hos",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/1-2-stick-drill/"
+        },
+        {
+          "label": "FitnessProgramer\nPage",
+          "url": "https://fitnessprogramer.com/exercise/1-2-stick-drill/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5965/1-2-stick-drill/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - rhythmic bilateral movement training and split-arm-swing interlimb coordination; 1-2 stick drill not isolated (no study of the drill found); videos: titles match but neither video describes the drill; identity of the exercise not confirmed",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "one-two-stick-drill",
     "name": "1 2 Stick Drill",
     "aliases": [

@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "27465633",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27465633/",
+          "title": "Variable Resistance Training Promotes Greater Strength and Power Adaptations Than Traditional Resistance Training in Elite Youth Rugby League Players.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Bench press using 20% elastic band load.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41489687",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41489687/",
+          "title": "A Velocity-Based Approach to Variable Resistance Training in the Bench Press: Repetitions to Failure and Level of Effort.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Variable resistance bench press with two band configurations.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=a61kLN2k9z4",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Bench Press",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Check added load"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=S07KV0hOybQ",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Bench Press",
+          "channel": "[P]rehab",
+          "titleCheck": "Check added load"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/7620/barbell-banded-bench-press/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/barbell-banded-bench-press/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - variable-resistance (band) training studies, not bench-specific EMG",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "barbell-banded-bench-press",
     "name": "Barbell Banded Bench Press",
     "aliases": [

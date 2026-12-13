@@ -4,6 +4,104 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40867012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40867012/",
+          "title": "Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution.",
+          "journal": "BMC Sports Sci Med Rehabil",
+          "fitOutOf5": 4,
+          "status": "Direct evidence",
+          "rationale": "Bulgarian split squats varying support and trunk angle; exact setup unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "41392178",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41392178/",
+          "title": "Effects of rear-foot instability devices on lower-limb muscle activation during the Bulgarian split squat in male football players.",
+          "journal": "Sci Rep",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Bulgarian split squat with rear-foot instability; related variation.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=OESvYeYC-Fg",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Bulgarian split squat (glute focus)",
+          "channel": "Yonah Duniam",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yuLxFEqQ-K8",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Glutes Biased Bulgarian split-squat tips",
+          "channel": "ArielYu_Fit",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/dumbell-contralateral-glute-dominant-bulgarian-split-squat/"
+        }
+      ],
+      "review": {
+        "proposedName": "Dumbbell Contralateral Glute Dominant Bulgarian Split Squat",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - Bulgarian split-squat EMG studies; contralateral-loaded glute-dominant dumbbell version not isolated; videos: videos show a glute-focused Bulgarian split squat; the contralateral dumbbell loading is not shown",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "dumbell-contralateral-glute-dominant-bulgarian-split-squat"
+            ],
+            "confidence": "high",
+            "proposedName": "Dumbbell Contralateral Glute Dominant Bulgarian Split Squat",
+            "reason": "Typo \"Dumbell\" (should be \"Dumbbell\")."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "dumbell-contralateral-glute-dominant-bulgarian-split-squat",
     "name": "Dumbell Contralateral Glute Dominant Bulgarian Split Squat",
     "aliases": [

@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Powerlifting",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "26079737",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26079737/",
+          "title": "Acute Effects of Elastic Bands on Kinetic Characteristics During the Deadlift at Moderate and Heavy Loads.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Related protocol tested deadlifts with band resistance.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "33345180",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33345180/",
+          "title": "Acute Effects of Elastic Bands as Resistance or Assistance on EMG, Kinetics, and Kinematics During Deadlift in Resistance-Trained Men.",
+          "journal": "Front Sports Act Living",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "Direct match in deadlifts assisted by overhead bands.",
+          "reviewer": "Reviewer 6",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=N54G_U7Ab3M",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Barbell Deadlift (Rack Version) + (Set Up)[Glutes][Hamstrings][Quads][Lats][Traps]",
+          "channel": "Petroll Coaching",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sgXWJr3kpXw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Powerlifting",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Banded Deadlift",
+          "channel": "Testosterone Nation",
+          "titleCheck": "Check added load"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/barbell-band-assisted-deadlift/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/4841/barbell-band-assisted-deadlift/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/barbell-band-assisted-deadlift/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - elastic-band deadlift kinetics/EMG studies; videos show banded barbell deadlifts",
+        "independentReview": "Pending",
+        "focus": "Video setup"
+      }
+    },
     "id": "barbell-band-assisted-deadlift",
     "name": "Barbell Band Assisted Deadlift",
     "aliases": [

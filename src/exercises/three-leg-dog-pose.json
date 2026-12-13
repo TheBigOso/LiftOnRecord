@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "24731894",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24731894/",
+          "title": "Core muscle function during specific yoga poses.",
+          "journal": "Complement Ther Med",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Downward dog included among eleven poses without the raised-leg version.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29332740",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29332740/",
+          "title": "An electromyographic analysis of selected asana in experienced yogic practitioners.",
+          "journal": "J Bodyw Mov Ther",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Standard downward dog held for 15 seconds. No three-legged position identified.",
+          "reviewer": "Reviewer 2",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=PPUAjosakvY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "three legged dog - intermediate yoga poses",
+          "channel": "Yoga tutorial",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qR23JsdVt4E",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Three-Legged Dog Pose and Tail of the Dog Pose",
+          "channel": "Custom Pilates and Yoga",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/3-leg-dog-pose/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/5887/3-leg-dog-pose/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/3-leg-dog-pose/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - yoga pose EMG studies; no three-leg-dog-specific study",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "three-leg-dog-pose",
     "name": "3 Leg Dog Pose",
     "aliases": [

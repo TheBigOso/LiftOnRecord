@@ -4,6 +4,108 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Physical therapy and rehabilitation",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37405181",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37405181/",
+          "title": "Examination of hip function and muscle activity during clam exercise.",
+          "journal": "J Phys Ther Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Clam kinematics tested without seated wall support.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "42686152",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42686152/",
+          "title": "Variations in Gluteus Medius Activity During Clam Exercise: Differences Due to Hip Flexion Angle During Exercise and Maximum Passive Internal Rotation Range.",
+          "journal": "JOSPT Open",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Clam angles studied without wall-sit configuration.",
+          "reviewer": "Reviewer 4",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=eC16if2OqH8",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Wall sit/ squat clamshell",
+          "channel": "Conservative Orthopedics",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wEpteSBSPj0",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Physical therapy and rehabilitation",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Lying Clamshells Against Wall",
+          "channel": "Body Basics",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8769/clamshell-sit-agains-wall/"
+        },
+        {
+          "label": "SisuLift\nIndex",
+          "url": "https://www.sisulift.app/en/exercises/clamshell-sit-agains-wall"
+        }
+      ],
+      "review": {
+        "proposedName": "Clamshell Sit against Wall",
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Name problem (high)",
+        "status": "Gray",
+        "notes": "studies: close variant / category - clamshell EMG studies; seated wall clamshell not isolated; videos: first video shows a wall-sit clamshell; second shows side-lying clamshells against a wall",
+        "independentReview": "Pending",
+        "nameFindings": [
+          {
+            "type": "Name problem",
+            "ids": [
+              "clamshell-sit-agains-wall"
+            ],
+            "confidence": "high",
+            "proposedName": "Clamshell Sit against Wall",
+            "reason": "Typo \"agains\". The alias is \"Seated clamshell against the wall\"."
+          }
+        ],
+        "focus": "Check form"
+      }
+    },
     "id": "clamshell-sit-agains-wall",
     "name": "Clamshell Sit agains Wall",
     "aliases": [

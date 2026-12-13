@@ -4,6 +4,101 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "37639674",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37639674/",
+          "title": "Extremely Low-Volume Burpee Interval Training Equivalent to 8 Minutes Per Session Improves Vertical Jump Compared with Sprint Interval Training in Real-World Circumstances.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Burpee intervals studied, no-jump squat thrust unconfirmed.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "38397742",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38397742/",
+          "title": "Acute Antioxidant Response to Two Types of Exercises: 2000 M Run vs. Burpee Test.",
+          "journal": "Antioxidants (Basel)",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Burpee test compared with running, no-jump version unclear.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=F1kVWDpH6co",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat Thrusts Exercise — (HOW TO DO A SQUAT THRUST)",
+          "channel": "Fit Father Project - Fitness For Busy Fathers",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pwFi6tmVKyo",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Squat Thrusts Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/squat-thrust/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/3705/squat-thrust/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/squat-thrust/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - burpee interval-training and burpee response studies (effectiveness, not form)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "squat-thrust",
     "name": "Squat Thrust",
     "aliases": [

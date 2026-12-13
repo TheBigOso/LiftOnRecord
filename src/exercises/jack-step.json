@@ -4,6 +4,107 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Cardio and endurance",
+      "additionalCategories": [
+        "Calisthenics"
+      ],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "40297071",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40297071/",
+          "title": "Dynamic Warm-ups Play Pivotal Role in Athletic Performance and Injury Prevention.",
+          "journal": "Arthrosc Sports Med Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "General dynamic warm-up review, no isolated step jack findings.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "36264894",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36264894/",
+          "title": "Effects of the FIFA 11+ and a modified warm-up programme on injury prevention and performance improvement among youth male football players.",
+          "journal": "PLoS One",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Football warm-up programs assessed, no jack step outcome identified.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=uft6Ke3xFEY",
+          "source": "Catalog + Original",
+          "originalSlot": "1",
+          "catalogSlot": "1",
+          "primaryCategory": "Cardio and endurance",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "STEP JACK | 1 MINUTE EXERCISES FOR BEGINNERS",
+          "channel": "Run and Stretch",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=p75NmUtH9so",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Cardio and endurance",
+          "additionalCategories": [
+            "Calisthenics"
+          ],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How to Do：SIDE STEP JACKS",
+          "channel": "Leap Fitness",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/jack-step/"
+        },
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/0506/jack-step/"
+        },
+        {
+          "label": "LiftManual\nIndex",
+          "url": "https://liftmanual.com/jack-step/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - no jack-step-specific study found; dynamic warm-up reviews; videos show step jacks / side-step jacks",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "jack-step",
     "name": "Jack Step",
     "aliases": [

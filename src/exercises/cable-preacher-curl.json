@@ -4,6 +4,139 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Traditional bodybuilding",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "32823490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32823490/",
+          "title": "Placing Greater Torque at Shorter or Longer Muscle Lengths? Effects of Cable vs. Barbell Preacher Curl Training on Muscular Strength and Hypertrophy in Young Adults.",
+          "journal": "Int J Environ Res Public Health",
+          "fitOutOf5": 5,
+          "status": "Direct evidence",
+          "rationale": "A cable pulley preacher curl was directly compared against a barbell preacher curl over ten weeks.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Both types named"
+        },
+        {
+          "slot": 2,
+          "pmid": "42829982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42829982/",
+          "title": "Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training.",
+          "journal": "J Sports Sci",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Preacher curls were trained with dumbbells instead of a cable.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Free weight flagged"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=vruRZKgRzv0",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "1",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "How To Do Cable Preacher Curl | Exercise Demo",
+          "channel": "OriGym",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=P33oQtDURjs",
+          "source": "Catalog",
+          "originalSlot": null,
+          "catalogSlot": "2",
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Biceps Preacher Curl",
+          "channel": "Jase Stuart - Better Body Academy",
+          "selection": "Selected"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=00VQMt4Xsys",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Biceps Preacher Curl Alternative w/ Cables by Amin Shahry",
+          "channel": "PricePlow",
+          "titleCheck": "Name in title"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HssKSVyJ6EU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Traditional bodybuilding",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Cable Preacher Curls (Exercises.com.au)",
+          "channel": "Exercises.com.au",
+          "titleCheck": "Name in title"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LiftManual candidate",
+          "url": "https://liftmanual.com/cable-preacher-curl/"
+        },
+        {
+          "label": "WTG",
+          "url": "https://weighttraining.guide/exercises/cable-preacher-curl/"
+        },
+        {
+          "label": "PubMed\n32823490",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32823490/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Yellow",
+        "notes": "One original study actually tests a cable preacher curl against a barbell. Retain it and replace the dumbbell study with setup instructions.",
+        "independentReview": "Pending",
+        "shortlistReason": "One original study actually tests a cable preacher curl against a barbell. Retain it and replace the dumbbell study with setup instructions."
+      }
+    },
     "id": "cable-preacher-curl",
     "name": "Cable Preacher Curl",
     "aliases": [

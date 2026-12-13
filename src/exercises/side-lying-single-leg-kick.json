@@ -4,6 +4,97 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "22488226",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22488226/",
+          "title": "Hip muscle activity during 3 side-lying hip-strengthening exercises in distance runners.",
+          "journal": "J Athl Train",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Weighted hip abduction and clamshell; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "29740556",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29740556/",
+          "title": "Effects of abdominal hollowing and abdominal bracing during side-lying hip abduction on the lateral rotation and muscle activity of the pelvis.",
+          "journal": "J Exerc Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Side-lying hip abduction with bracing; indirect evidence only.",
+          "reviewer": "Reviewer 1",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=nG9JfDHJJlY",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "PA Archives | Pilates Exercise: Side Kick",
+          "channel": "Pilates Anytime",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=g9FtnmsIYgI",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Side Lying Hip Abduction",
+          "channel": "Baptist Health",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/8753/side-lying-single-leg-kick/"
+        },
+        {
+          "label": "GYMKC\nIndex",
+          "url": "https://gymkc.org/en/exercise/side-lying-single-leg-kick/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - hip-muscle EMG during side-lying hip abduction, abduction with rotation and clam and pelvic rotation/muscle activity in side-lying hip abduction with abdominal hollowing or bracing; side-lying single-leg kick not isolated; videos: no 'side lying single leg kick' video found; first is a Pilates side kick, second a side-lying hip abduction",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "side-lying-single-leg-kick",
     "name": "Side Lying Single Leg Kick",
     "aliases": [

@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "Calisthenics",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "36096478",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36096478/",
+          "title": "Effect of Load on Muscle Activity, Kinematics, and Force Production During the Reverse Hyperextension Exercise.",
+          "journal": "J Appl Biomech",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Reverse machine pendulum moves the legs rather than the torso.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "30946266",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30946266/",
+          "title": "Biomechanical Comparison of the Reverse Hyperextension Machine and the Hyperextension Exercise.",
+          "journal": "J Strength Cond Res",
+          "fitOutOf5": 3,
+          "status": "Check variant",
+          "rationale": "Hyperextension studied without a single-leg condition.",
+          "reviewer": "Reviewer 3",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=KTPABgPK5Kc",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "45-Degree Single-Leg Hyperextension",
+          "channel": "GFitProject",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_LYbYsJscdw",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "Calisthenics",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Prisoner Single-Leg 45-Degree Hyper",
+          "channel": "Glute Lab",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "LoadMuscle\nIndex",
+          "url": "https://loadmuscle.com/exercises/45-degree-one-leg-hyperextension-arms-in-front-of-chest"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "No duplicate flag",
+        "status": "Gray",
+        "notes": "studies: close variant / category - reverse-hyperextension and back-extension studies",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "45-degree-one-leg-hyperextension-arms-in-front-of-chest",
     "name": "45 Degree One Leg Hyperextension (arms in front of chest)",
     "aliases": [

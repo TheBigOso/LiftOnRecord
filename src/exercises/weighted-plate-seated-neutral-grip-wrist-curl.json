@@ -4,6 +4,93 @@
     "ref": "reprig-studio-clay-v2"
   },
   "exercise": {
+    "evidence": {
+      "primaryCategory": "General strength and conditioning",
+      "additionalCategories": [],
+      "studies": [
+        {
+          "slot": 1,
+          "pmid": "11552185",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11552185/",
+          "title": "Functional activation of the extensor carpi radialis muscles in humans.",
+          "journal": "Arch Phys Med Rehabil",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Isometric wrist extension and radial deviation. No wrist curl.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        },
+        {
+          "slot": 2,
+          "pmid": "7570586",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7570586/",
+          "title": "Electromyographic (EMG) study of the elbow flexors during supination and pronation of the forearm.",
+          "journal": "Tohoku J Exp Med",
+          "fitOutOf5": 2,
+          "status": "Weak link",
+          "rationale": "Elbow flexor activity in forearm rotation. Rotation rather than curl.",
+          "reviewer": "Reviewer 5",
+          "textCheck": "Check scope"
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=EETyh6Q1mDs",
+          "source": "Original",
+          "originalSlot": "1",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Seated Neutral Grip Wrist Curl",
+          "channel": "Tim Schachtner",
+          "titleCheck": "Check variation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HcDQPcuUlFU",
+          "source": "Original",
+          "originalSlot": "2",
+          "catalogSlot": null,
+          "primaryCategory": "General strength and conditioning",
+          "additionalCategories": [],
+          "tagStatus": "Provisional tags",
+          "playbackVerdict": null,
+          "demoTime": null,
+          "playbackNotes": null,
+          "fitOutOf5": null,
+          "replacementUrl": null,
+          "replacementFitOutOf5": null,
+          "visibility": null,
+          "title": "Dumbbell Seated Neutral Wrist Curl Forearms Exercise",
+          "channel": "Genemedics Health Institute",
+          "titleCheck": "Check variation"
+        }
+      ],
+      "guides": [
+        {
+          "label": "Fitwill\nIndex",
+          "url": "https://fitwill.app/exercise/10459/weighted-plate-seated-neutral-grip-wrist-curl/"
+        }
+      ],
+      "review": {
+        "proposedName": null,
+        "animationStatus": "Gray",
+        "animationIssues": null,
+        "proposedCorrection": null,
+        "duplicates": "Identical first GLB motion tracks",
+        "status": "Gray",
+        "notes": "studies: close variant / category - MRI activation of the wrist extensors in isometric radial deviation and extension and elbow-flexor EMG in forearm supination and pronation with and without a load; Weighted Plate Seated Neutral grip Wrist Curl not isolated; videos: second video is a dumbbell seated neutral wrist curl (the plate is not stated)",
+        "independentReview": "Pending",
+        "focus": "Check form"
+      }
+    },
     "id": "weighted-plate-seated-neutral-grip-wrist-curl",
     "name": "Weighted Plate Seated Neutral grip Wrist Curl",
     "aliases": [
