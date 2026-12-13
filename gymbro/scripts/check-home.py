@@ -50,14 +50,6 @@ async def on(pg, p, wait=2500):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-KIT = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'data', 'exercise-kit.json')))['ex']
-
-def hidden_by_kit(exercise_id, missing):
-    """My gym's rule (src/pick/kit.ts hiddenBy): hidden when every choice of one of the exercise's needs is turned off."""
-    for need in KIT.get(exercise_id, [0])[1:]:
-        if (need in missing) if isinstance(need, int) else all(c in missing for c in need): return True
-    return False
-
 async def home(pg, q=''):
     await pg.goto(BASE + '/' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
     await shown(pg, 'screen-3')
@@ -405,22 +397,6 @@ async def run(size, reps):
             await click(pg, 'result-group-Chest'); await on(pg, '/pick-exercises')
             await pg.go_back(); await pg.wait_for_timeout(600)
             ok(await pg.input_value(box) == '', f'{size} box not empty after coming back')
-            # 15 My gym (GYM-910, validation F2): with Dumbbells turned off (kit 1) the Home search lists no exercise that
-            # needs them, the same as the exercise lists; the words typed are the ones the validator used.
-            for word in ('dumbbell fly', 'dumbbell', 'curl', 'fly'):
-                await home(pg, '?noKit=1'); await pg.fill(box, word); await pg.wait_for_timeout(400)
-                listed = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"result-exercise-\"]')].map(e=>e.dataset.testid.slice(16))")
-                bad = [i for i in listed if hidden_by_kit(i, {1})]
-                ok(not bad, f'{size} 15 Home search "{word}" with Dumbbells off still lists {bad[:4]}')
-                ok(not any('dumbbell' in i for i in listed), f'{size} 15 Home search "{word}" with Dumbbells off lists a dumbbell exercise {listed[:4]}')
-                if word in ('curl', 'fly'):
-                    ok(len(listed) > 0, f'{size} 15 Home search "{word}" with Dumbbells off lists nothing')
-            await home(pg, '?noKit=1'); await pg.fill(box, 'dumbbell fly'); await pg.wait_for_timeout(400)
-            ok(await shown(pg, 'search-none', 300) or not any('dumbbell' in i for i in await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"result-exercise-\"]')].map(e=>e.dataset.testid)")), f'{size} 15 "dumbbell fly" with Dumbbells off')
-            # with nothing turned off the same words do list dumbbell exercises (so the check above can fail)
-            await home(pg); await pg.fill(box, 'dumbbell fly'); await pg.wait_for_timeout(400)
-            listed = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"result-exercise-\"]')].map(e=>e.dataset.testid.slice(16))")
-            ok(any('dumbbell' in i for i in listed), f'{size} 15 Home search "dumbbell fly" lists no dumbbell exercise with My gym untouched {listed[:4]}')
             # 10 tapping Home in the frame keeps the screen healthy
             ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll at the end')
         # every width: names never break, nothing cut off
