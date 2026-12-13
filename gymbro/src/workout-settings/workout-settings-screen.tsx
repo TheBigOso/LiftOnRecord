@@ -1,5 +1,5 @@
 /**
- * Screen 11, Workout settings (GYM-194, GYM-195, GYM-180, GYM-181, GYM-182, GYM-183, GYM-98).
+ * Screen 11, Workout settings (GYM-194, GYM-195, GYM-180, GYM-181, GYM-182, GYM-183, GYM-98, GYM-910).
  * One goal of five and one style of six. Save, Back and any other way of leaving save both.
  * The title and the Back button sit in the frame's top bar (src/shell/shell.tsx).
  */
@@ -17,6 +17,7 @@ import { setSession, useSession } from '@/state/session';
 
 import { goalFor, goals, styleFor, styles as workoutStyles } from './options';
 import { useReturn } from './came-from';
+import { MyGymSection } from './my-gym-section';
 import { pickGoal, pickStyle, saveWorkoutSettings, startEditing, useWorkoutSettings } from './store';
 
 /** On the web, Space and Enter pick a radio card the way a keyboard person expects. */
@@ -192,6 +193,9 @@ export function WorkoutSettingsScreen() {
               />
             </View>
           </View>
+
+          {/* My gym (GYM-910): optional kit list that hides exercises the person can't do. Changes right away. */}
+          <MyGymSection />
 
           {!wide && saveBlock}
         </View>

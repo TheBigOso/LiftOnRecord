@@ -1,8 +1,10 @@
 /**
- * Step 2 of Pick exercises, the exercise list (GYM-06, GYM-44, GYM-51, GYM-83, GYM-123, GYM-206).
+ * Step 2 of Pick exercises, the exercise list (GYM-06, GYM-44, GYM-51, GYM-83, GYM-123, GYM-206, GYM-910).
  * Tap a row to pick it for today, tap again to remove it. The star favorites it and never picks it.
  * The top 50 exercises (GYM-235) come first in their group, after starred ones, then the next 200 of the top 250 (GYM-240),
  * each with its still picture (GYM-237, GYM-242).
+ * Equipment (GYM-910): several types can be picked at once, and the list leaves out exercises that need kit the person
+ * turned off in My gym (Workout settings), with a line that says how many and links there.
  */
 
 import { Image } from 'expo-image';
@@ -19,8 +21,10 @@ import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 
-import { Dropdown } from './dropdown';
-import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
+import { Dropdown, MultiDropdown } from './dropdown';
+import { filterLabel, typesIn } from './kit';
+import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, hiddenCountIn, type Exercise } from './library';
+import { useMyGym } from './my-gym';
 import { togglePick, toggleStarred } from './picks';
 
 /** Top 50 exercises sort by their rank, then the next 200 of the top 250 (GYM-240) by theirs; every other exercise after them. */
@@ -105,21 +109,33 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
 export function ExerciseStep() {
   const session = useSession();
   const [group, setGroup] = useState('all');
-  const [equipment, setEquipment] = useState('all');
+  const [equipment, setEquipment] = useState<string[]>([]);
+  const myGym = useMyGym();
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
   const [shown, setShown] = useState(pageSize);
 
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
   const soon = session.selectedGroups.filter((name) => comingSoonNames.includes(name));
+  // The types the filter offers: those in today's list (My gym applied), plus any already picked so they can be unticked.
+  const base = useMemo(
+    () => exercisesIn(group === 'all' ? listable : [group]),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [group, listable, myGym]
+  );
+  const hiddenCount = useMemo(
+    () => hiddenCountIn(listable),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [listable, myGym]
+  );
   const filtered = useMemo(() => {
     let list: Exercise[];
     if (pickedOnly) {
       list = session.pickedExercises.map((id) => exerciseById(id)).filter((e): e is Exercise => Boolean(e));
     } else {
-      list = exercisesIn(group === 'all' ? listable : [group]);
+      list = base;
     }
-    if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
+    if (equipment.length > 0) list = list.filter((exercise) => equipment.includes(String(exercise.equipment)));
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
       // The top 250 first, most common first (the sort keeps the A to Z order of the rest), then starred ones above all.
@@ -128,13 +144,14 @@ export function ExerciseStep() {
       list = [...star, ...list.filter((exercise) => !session.starredExercises.includes(exercise.id))];
     }
     return list;
-  }, [group, equipment, starredOnly, pickedOnly, listable, session.pickedExercises, session.starredExercises]);
+  }, [base, equipment, starredOnly, pickedOnly, session.pickedExercises, session.starredExercises]);
 
   const groupOptions = [{ key: 'all', label: listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
-  const equipmentOptions = [
-    { key: 'all', label: 'All equipment' },
-    ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
-  ];
+  const pickedTypes = equipment.map(Number).sort((a, b) => a - b);
+  const equipmentOptions = typesIn([...base.map((exercise) => exercise.equipment), ...pickedTypes], equipmentNames).map((index) => ({
+    key: String(index),
+    label: equipmentNames[index],
+  }));
   const reset = (change: () => void) => {
     change();
     setShown(pageSize);
@@ -158,7 +175,15 @@ export function ExerciseStep() {
         {pickedOnly ? null : (
           <Dropdown label="Muscle group" testID="filter-group" options={groupOptions} value={group} onChange={(key) => reset(() => setGroup(key))} />
         )}
-        <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
+        <MultiDropdown
+          label="Equipment"
+          allLabel="All equipment"
+          summary={filterLabel(pickedTypes, equipmentNames)}
+          testID="filter-equipment"
+          options={equipmentOptions}
+          values={equipment}
+          onChange={(keys) => reset(() => setEquipment(keys))}
+        />
       </View>
       <View style={styles.filters}>
         <Pressable
@@ -186,6 +211,15 @@ export function ExerciseStep() {
         </View>
         <Text style={styles.switchText}>Starred only</Text>
       </Pressable>
+
+      {hiddenCount > 0 && !pickedOnly ? (
+        <View style={styles.myGym} testID="my-gym-note">
+          <Text style={[type.small, styles.myGymText]} testID="my-gym-hidden">
+            My gym hides {hiddenCount === 1 ? '1 exercise' : `${hiddenCount} exercises`} that need kit you turned off.
+          </Text>
+          <Button label="Change My gym" variant="quiet" testID="my-gym-change" style={styles.change} onPress={() => open(screens.workoutSettings.path)} />
+        </View>
+      ) : null}
 
       <BannerAd />
 
@@ -285,6 +319,19 @@ const styles = StyleSheet.create({
   knob: { width: 20, height: 20, borderRadius: 10, backgroundColor: colors.text },
   knobOn: { alignSelf: 'flex-end', backgroundColor: colors.onAccent },
   switchText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
+  myGym: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
+  },
+  myGymText: { flex: 1, minWidth: 180, color: colors.text },
   soon: { padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   none: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.textMuted, padding: spacing.md },
   list: { gap: spacing.sm },

@@ -16,6 +16,7 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { muscleGroups } from '@/home/groups';
 import { comingSoonNames, equipmentNames, type Exercise } from '@/pick/library';
+import { useMyGym } from '@/pick/my-gym';
 import { togglePick, toggleStarred } from '@/pick/picks';
 import { useGoBack } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -107,9 +108,12 @@ export function SearchSheet() {
   const [checked, setChecked] = useState<string[]>(() => (today.length > 0 ? today : [...muscleGroups]));
   const total = libraryCount().toLocaleString('en-US');
 
+  // My gym (GYM-910) hides exercises that need kit the person turned off; the list follows any change.
+  const myGym = useMyGym();
   const list = useMemo(
     () => sheetList(text, checked, session.starredExercises, session.history),
-    [text, checked, session.starredExercises, session.history]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [text, checked, session.starredExercises, session.history, myGym]
   );
   const nothing = list.starred.length + list.recent.length + list.rest.length === 0;
   // Cardio and Stretching have no moves yet: checked, they say so, as on the exercise list (Ryan, 2026-12-07).

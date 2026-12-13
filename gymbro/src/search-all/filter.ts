@@ -7,7 +7,7 @@
 
 import { muscleGroups } from '@/home/groups';
 import type { HistoryEntry } from '@/home/history';
-import { exercisesIn, type Exercise } from '@/pick/library';
+import { everyExerciseIn, exercisesIn, type Exercise } from '@/pick/library';
 
 type Entry = [id: string, name: string, aliases: string[]];
 
@@ -48,9 +48,9 @@ function searchText(): Map<string, string> {
   return index;
 }
 
-/** Every exercise in the library, A to Z. */
+/** Every exercise in the library, A to Z (My gym hides some from the list, never from the count or the search index). */
 export function libraryAll(): Exercise[] {
-  return exercisesIn(muscleGroups);
+  return everyExerciseIn(muscleGroups);
 }
 
 /** The real number of exercises in the library. It never changes with the search or the filter. */

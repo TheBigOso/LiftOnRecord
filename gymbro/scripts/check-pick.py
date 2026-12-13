@@ -57,6 +57,11 @@ async def boxes(pg): return len([1 for e in await pg.query_selector_all('[data-t
 
 async def rows(pg):
     return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>({id:e.dataset.testid.slice(8),label:e.getAttribute('aria-label'),checked:e.getAttribute('aria-checked'),text:e.innerText}))""")
+async def total_rows(pg):
+    # Rows shown plus the "Show more (N left)" count: the whole filtered list, not just the first page.
+    more = await inner(pg, 'show-more')
+    left = int(more.split('(')[1].split(' ')[0]) if more and '(' in more else 0
+    return len(await rows(pg)) + left
 async def tap(pg, tid):
     el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="{tid}"]')
     if not el: return False
@@ -201,17 +206,24 @@ async def run(size, reps):
             await tap(pg, 'filter-group'); await tap(pg, 'filter-group-Back')
             ok(all('Back' in x['label'] for x in await rows(pg)) and len(await rows(pg)) > 0, f'{size} group filter')
             await tap(pg, 'filter-group'); await tap(pg, 'filter-group-all')
-            # equipment filter
+            # equipment filter (GYM-910: several at once; the list stays open until Done or All equipment)
             await tap(pg, 'filter-equipment'); await tap(pg, 'filter-equipment-0')
             rr = await rows(pg)
             ok(len(rr) > 0 and all('Barbell' in x['label'] for x in rr), f'{size} equipment filter {len(rr)}')
+            n_bar = await total_rows(pg)
+            await tap(pg, 'filter-equipment-1')
+            rb = await rows(pg)
+            n_both = await total_rows(pg)
+            ok(n_both > n_bar and all(('Barbell' in x['label']) or ('Dumbbell' in x['label']) for x in rb), f'{size} two equipment picks {n_bar} then {n_both}')
+            ok(await attr(pg, 'filter-equipment-1', 'aria-checked') == 'true', f'{size} second equipment pick not ticked')
+            await tap(pg, 'filter-equipment-1')
             # starred only with equipment that matches nothing
             await tap(pg, 'starred-only')
             ok(await attr(pg, 'starred-only', 'aria-checked') == 'true', f'{size} starred only off')
             rs = await rows(pg)
-            await tap(pg, 'filter-equipment'); await tap(pg, 'filter-equipment-2')
+            await tap(pg, 'filter-equipment-0'); await tap(pg, 'filter-equipment-2')
             ok(await inner(pg, 'nothing-matches') == 'No exercises match these filters.', f'{size} nothing matches: {await inner(pg,"nothing-matches")!r}')
-            await tap(pg, 'filter-equipment'); await tap(pg, 'filter-equipment-all')
+            await tap(pg, 'filter-equipment-all')
             await tap(pg, 'starred-only')
             # picks survive filters, Lets go, Back, Clear
             ok(await inner(pg, 'picked-count') == '3 exercises picked', f'{size} picks lost by filters: {await inner(pg,"picked-count")!r}')
@@ -242,7 +254,8 @@ async def run(size, reps):
             await on(pg, '/pick-exercises'); await click(pg, 'step-exercises')
             ok(await inner(pg, 'picked-count') == '1 exercise picked', f'{size} pick lost after leaving: {await inner(pg,"picked-count")!r}')
             # banner ad shows on Free and not on Pro
-            await go(pg, '/pick-exercises', '?selected=Arms&step=exercises')
+            # Everyone is Pro on main for now (src/plan/everyone-pro.ts), so the Free plan is asked for in the address.
+            await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=free')
             ok(await shown(pg, 'banner-ad'), f'{size} no banner on Free')
             await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=pro')
             ok(not await pg.query_selector('[data-testid="screen-4"] [data-testid="banner-ad"]'), f'{size} banner on Pro')

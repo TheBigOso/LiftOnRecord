@@ -1,0 +1,9 @@
+$ python3 scripts/check-exercise-kit.py 10
+{"checks": 12, "runs": 10, "unit_tests_passed": 90, "failed": 0}
+$ python3 scripts/check-pick.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 87,
+ "fails": []
+}
