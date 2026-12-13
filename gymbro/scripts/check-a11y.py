@@ -58,7 +58,7 @@ SCREENS = [
     ('Workout settings', '/workout-settings'),
     ('History', '/history'),
     ('Menu', '/menu'),
-    ('Go Pro', '/go-pro'),
+    ('Go Pro', '/go-pro?plan=free'),  # everyone is Pro for now, so /go-pro alone goes Home (GYM-289.1)
     ('Progress photos', '/progress-photos'),
     ('Saved workout', '/saved-workout?id=saved-push-day'),
     ('Edit saved workout', '/saved-workout-edit?id=saved-push-day'),
