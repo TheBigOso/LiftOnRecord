@@ -76,6 +76,15 @@ export function trailChange(state: TrailState, screen: ScreenInfo | undefined, b
 }
 
 /**
+ * The Muscle group page (GYM-308) is a main place, so it has no back button of its own. In the Start workout flow
+ * (GYM-309: Workout screen, Muscle group page, Pick exercises, Your workout) it goes back one step, to the Workout
+ * screen the Start workout button is on. "Workout" is the name on that screen's main button.
+ */
+export function muscleGroupBack(startWorkoutFlow: boolean): BackTarget | undefined {
+  return startWorkoutFlow ? { label: 'Workout', path: screens.pickExercises.path } : undefined;
+}
+
+/**
  * Back on the exercise step of Pick exercises returns to the Muscle group page when the step was opened from it and
  * that page is the screen before Pick exercises on the trail (GYM-308, GYM-309). Otherwise it is the Muscle groups step.
  */

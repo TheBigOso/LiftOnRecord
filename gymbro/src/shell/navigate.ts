@@ -65,6 +65,11 @@ function move(path: string, fromPath: string) {
  */
 export function goBack(path: string, fromPath: string) {
   markMove('back');
+  if (screenForPath(fromPath)?.path === screens.muscleGroup.path && screenForPath(path)?.path === screens.pickExercises.path) {
+    // Back from the Muscle group page in the Start workout flow (GYM-309) lands on the Workout screen itself, the
+    // step the Start workout button is on, and the flow is over.
+    setSession({ startWorkoutFlow: false, pickStep: 'groups', pickStepLeft: 'groups' });
+  }
   const session = getSession();
   if (screenForPath(path)?.path === screens.pickExercises.path && session.pickStep !== session.pickStepLeft) {
     setSession({ pickStep: session.pickStepLeft });

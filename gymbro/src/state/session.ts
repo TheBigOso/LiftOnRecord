@@ -88,6 +88,11 @@ export type Session = {
   giveMeAsk: boolean;
   trail: string[];
   /**
+   * The Start workout button on Pick exercises opened the Muscle group page (GYM-309). While it is true that page
+   * has a back button to the Workout screen. Opening the page from its own main button clears it.
+   */
+  startWorkoutFlow: boolean;
+  /**
    * Where the exercise step of Pick exercises was opened from (GYM-308, GYM-309): its own Muscle groups step, or the
    * Muscle group page. Its Back button goes back there.
    */
@@ -154,6 +159,7 @@ function startingSession(): Session {
     coachOpened: false,
     giveMeAsk: false,
     trail: [],
+    startWorkoutFlow: false,
     exercisesFrom: 'groups',
     showPplTags: false,
     plannedDays: {},

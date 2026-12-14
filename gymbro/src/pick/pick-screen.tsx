@@ -9,9 +9,11 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
+import { Button } from '@/components/button';
 import { NextBar } from '@/home/next-bar';
 import { MuscleGroups } from '@/home/muscle-groups';
 import { SearchBox } from '@/home/search-box';
+import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 
@@ -37,6 +39,13 @@ export function PickScreen() {
     useCallback(() => () => setSession({ pickStepLeft: getSession().pickStep, pickStep: 'groups', searchText: '' }), [])
   );
 
+  // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then Your workout.
+  const goTo = useGoTo();
+  const startWorkout = () => {
+    setSession({ startWorkoutFlow: true });
+    goTo(screens.muscleGroup.path);
+  };
+
   const next = () => {
     if (session.selectedGroups.length === 0) {
       setAsked(true);
@@ -54,6 +63,7 @@ export function PickScreen() {
           {session.pickStep === 'groups' ? (
             <>
               {size === 'phone' ? <SearchBox /> : null}
+              <Button label="Start workout" variant="primary" testID="start-workout-flow" onPress={startWorkout} />
               <GiveMeWorkoutCard />
               <SavedWorkouts />
               <WorkoutIdeas />
