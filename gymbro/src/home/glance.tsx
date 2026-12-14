@@ -13,7 +13,7 @@
 import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, spacing, touchTarget, type } from '@/constants/theme';
 import { exerciseName, formatNumber, ranges } from '@/leaderboard/data';
 import { useLeaderboard, useMyPrivacy, useRanking } from '@/leaderboard/store';
 import { useGoTo } from '@/shell/navigate';
@@ -52,12 +52,13 @@ function GlanceCard({
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
       <View style={styles.head}>
-        <Text style={type.heading}>{title}</Text>
-        <Text style={[type.small, styles.note]} numberOfLines={1} testID={`${testID}-note`}>
-          {note}
-        </Text>
+        <Text style={[type.heading, styles.title]}>{title}</Text>
         <ForwardIcon />
       </View>
+      {/* On its own line, so a long exercise name is never cut on a phone. */}
+      <Text style={type.small} numberOfLines={2} testID={`${testID}-note`}>
+        {note}
+      </Text>
       {children}
     </Pressable>
   );
@@ -113,7 +114,7 @@ export function StatsGlance() {
       onPress={open}>
       <View style={styles.tiles}>
         {tiles.map((tile) => (
-          <View key={tile.key} style={styles.tile}>
+          <View key={tile.key} style={[styles.tile, tile.key === 'moved' && styles.tileWide]}>
             <Text style={type.label} numberOfLines={1}>
               {tile.label}
             </Text>
@@ -196,19 +197,11 @@ const styles = StyleSheet.create({
   card: { ...cardStyle, gap: spacing.sm, minHeight: touchTarget },
   pressed: { opacity: 0.7 },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  note: { flex: 1, minWidth: 0, textAlign: 'right' },
-  tiles: { flexDirection: 'row', gap: spacing.sm },
-  tile: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surfaceRaised,
-  },
+  title: { flex: 1, minWidth: 0 },
+  // Three plain columns, no boxes: the block stays small, and weight moved (the long number) gets twice the room.
+  tiles: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.xs },
+  tile: { flex: 1, minWidth: 0, gap: 2 },
+  tileWide: { flex: 2 },
   value: { fontFamily: fonts.displayBold, fontSize: 24, color: colors.text },
   mine: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.text },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 36 },

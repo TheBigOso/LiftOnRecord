@@ -12,8 +12,8 @@
  * The search box sits above everything on a phone (in the top bar on tablet and computer).
  */
 
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useFocusEffect, usePathname } from 'expo-router';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/constants/theme';
@@ -37,6 +37,12 @@ export default function Screen() {
   useFocusEffect(
     useCallback(() => () => setSession({ searchText: '', todayMessage: '' }), [])
   );
+  // A screen that opens over the tabs (Stats, Workout history) does not take Home's focus away, so the message is
+  // also cleared as soon as the address is another screen's.
+  const pathname = usePathname();
+  useEffect(() => {
+    if (pathname !== screens.home.path) setSession({ todayMessage: '' });
+  }, [pathname]);
   const [width, setWidth] = useState(0);
   const wide = size !== 'phone';
   const { twoColumns, threeColumns } = homeLayout(size, width);
