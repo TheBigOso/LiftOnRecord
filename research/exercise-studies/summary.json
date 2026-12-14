@@ -1,0 +1,41 @@
+{
+ "tabs": [
+  "Dashboard",
+  "Catalog",
+  "Name findings",
+  "Proposed exercises",
+  "Research",
+  "Variant review",
+  "Review rules",
+  "Video categories",
+  "Category guide",
+  "Shortlist",
+  "Findings",
+  "Candidates",
+  "New videos",
+  "Videos",
+  "Studies",
+  "Review progress",
+  "Variant media"
+ ],
+ "exercises": 2871,
+ "ratings": 5742,
+ "papers": 720,
+ "ratings_by_fit": {
+  "5": 144,
+  "4": 684,
+  "3": 3714,
+  "2": 1143,
+  "1": 57
+ },
+ "exercises_by_best_fit": {
+  "5": 116,
+  "4": 522,
+  "3": 1930,
+  "2": 297,
+  "1": 6
+ },
+ "exercises_where_both_papers_are_2_or_lower": 303,
+ "already_in_our_sources": 414,
+ "proposed_exercises": 20
+}
