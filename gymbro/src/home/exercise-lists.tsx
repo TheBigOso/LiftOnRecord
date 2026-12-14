@@ -1,9 +1,13 @@
 /**
  * Favorites, Recent workouts and Saved workouts on Home (GYM-86, GYM-14, GYM-87, GYM-143, GYM-05, GYM-254).
+ * GYM-305 (Ryan, 2026-12-14): they are the bottom of Home, in that order. Each lists three rows at most and has
+ * See all when it holds more: Favorites opens out in place (there is no Favorites screen), Recent workouts opens
+ * Workout history, Saved workouts opens the Saved workouts list. Each has its own empty line.
  * A row opens that exercise on the Workout screen. The star on a row stars or unstars it and never opens it.
  * A saved workout row opens the Saved workouts list on Pick exercises, where loading it asks first (GYM-125).
  */
 
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BodyPicture } from '@/body/body-picture-view';
@@ -17,7 +21,7 @@ import { useTodayWorkout } from '@/state/today-workout';
 
 import { savedTitle, useSaved } from '@/pick/saved/saved-store';
 
-import { savedLine, savedOnHomeRows } from './home-layout';
+import { hasMore, savedLine, savedOnHomeRows, shownRows } from './home-layout';
 
 import { favoriteLine, setsText, standInNames, whenDone } from './history';
 
@@ -92,18 +96,33 @@ export function Favorites() {
   const { units } = useTodayWorkout();
   const open = useOpenExercise();
   const names = new Map(session.history.map((entry) => [entry.id, entry.name]));
+  const [all, setAll] = useState(false);
+  const count = session.starredExercises.length;
   return (
     <View style={styles.section} testID="favorites">
-      <Text accessibilityRole="header" style={type.title}>
-        Favorites
-      </Text>
-      {session.starredExercises.length === 0 ? (
+      <View style={styles.headRow}>
+        <Text accessibilityRole="header" style={type.title}>
+          Favorites
+        </Text>
+        {hasMore(count) ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={all ? 'Show fewer favorites' : `See all ${count} favorites`}
+            accessibilityState={{ expanded: all }}
+            testID="favorites-all"
+            onPress={() => setAll(!all)}
+            style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
+            <Text style={styles.linkText}>{all ? 'Show fewer' : 'See all'}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+      {count === 0 ? (
         <Text style={type.small} testID="favorites-empty">
           Star an exercise and it stays here.
         </Text>
       ) : (
-        session.starredExercises.map((id) => {
-          const name = names.get(id) ?? standInNames[id] ?? id;
+        shownRows(session.starredExercises, all).map((id) => {
+          const name = names.get(id) ?? exerciseById(id)?.name ?? standInNames[id] ?? id;
           return (
             <Row
               key={id}
@@ -140,21 +159,23 @@ export function RecentWorkouts() {
         <Text accessibilityRole="header" style={type.title}>
           Recent workouts
         </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="All history"
-          testID="all-history"
-          onPress={() => goTo(screens.stats.path)}
-          style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
-          <Text style={styles.linkText}>All history</Text>
-        </Pressable>
+        {hasMore(session.history.length) ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="See all workouts in Workout history"
+            testID="recent-all"
+            onPress={() => goTo(screens.history.path)}
+            style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
+            <Text style={styles.linkText}>See all</Text>
+          </Pressable>
+        ) : null}
       </View>
       {session.history.length === 0 ? (
         <Text style={type.small} testID="recent-empty">
           Your workouts show up here once you finish your first one.
         </Text>
       ) : (
-        session.history.map((entry) => {
+        shownRows(session.history, false).map((entry) => {
           const starred = session.starredExercises.includes(entry.id);
           return (
             <Row
@@ -181,6 +202,7 @@ export function SavedOnHome() {
   const store = useSaved();
   const goTo = useGoTo();
   const rows = savedOnHomeRows(store);
+  const total = store.saved.length + (store.coachWorkout ? 1 : 0);
   // The Saved workouts list sits at the top of the muscle groups step of Pick exercises, like the menu line.
   const openList = () => {
     if (session.pickStep !== 'groups') setSession({ pickStep: 'groups' });
@@ -192,7 +214,7 @@ export function SavedOnHome() {
         <Text accessibilityRole="header" style={type.title}>
           Saved workouts
         </Text>
-        {rows.length > 0 ? (
+        {hasMore(total) ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="See all saved workouts"
@@ -235,7 +257,7 @@ export function SavedOnHome() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.sm },
-  headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: touchTarget },
   link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: spacing.sm },
   linkText: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
   row: {
