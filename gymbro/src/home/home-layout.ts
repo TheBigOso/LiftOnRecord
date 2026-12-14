@@ -13,14 +13,14 @@ export const besideTilesFrom = 1100;
 /** How many saved workouts Home lists; See all opens the full list. */
 export const savedOnHomeLimit = 3;
 
-export type HomeLayout = { twoColumns: boolean; besideTiles: boolean; tileColumns: number };
+export type HomeLayout = { twoColumns: boolean; besideTiles: boolean };
 
 /** How Home uses the width: `size` from useScreenSize, `width` the measured content width (0 before layout). */
 export function homeLayout(size: ScreenSize, width: number): HomeLayout {
   const wide = size !== 'phone';
   const twoColumns = wide && width >= twoColumnsFrom;
   const besideTiles = wide && width >= besideTilesFrom;
-  return { twoColumns, besideTiles, tileColumns: twoColumns ? 5 : wide ? 3 : 2 };
+  return { twoColumns, besideTiles };
 }
 
 export type HomeSections = { isNew: boolean; showFavorites: boolean; showSaved: boolean };

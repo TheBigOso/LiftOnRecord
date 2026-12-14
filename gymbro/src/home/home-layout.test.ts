@@ -31,22 +31,22 @@ function workout(id: string, exercises: number, groups: string[]) {
   };
 }
 
-test('phone: two tiles a row, one column, never beside the tiles', () => {
+test('phone: one column, never side by side', () => {
   for (let i = 0; i < REPS; i++) {
     for (const width of [0, 358, 640, 1400]) {
-      assert.deepEqual(homeLayout('phone', width), { twoColumns: false, besideTiles: false, tileColumns: 2 });
+      assert.deepEqual(homeLayout('phone', width), { twoColumns: false, besideTiles: false });
     }
   }
 });
 
-test('tablet and computer use the width: 3, then 5 tiles, then Recent beside the tiles', () => {
+test('tablet and computer use the width: two columns from 640, three from 1100', () => {
   for (let i = 0; i < REPS; i++) {
     for (const size of ['tablet', 'desktop'] as const) {
-      assert.deepEqual(homeLayout(size, 0), { twoColumns: false, besideTiles: false, tileColumns: 3 });
-      assert.deepEqual(homeLayout(size, twoColumnsFrom - 1), { twoColumns: false, besideTiles: false, tileColumns: 3 });
-      assert.deepEqual(homeLayout(size, twoColumnsFrom), { twoColumns: true, besideTiles: false, tileColumns: 5 });
-      assert.deepEqual(homeLayout(size, besideTilesFrom - 1), { twoColumns: true, besideTiles: false, tileColumns: 5 });
-      assert.deepEqual(homeLayout(size, besideTilesFrom), { twoColumns: true, besideTiles: true, tileColumns: 5 });
+      assert.deepEqual(homeLayout(size, 0), { twoColumns: false, besideTiles: false });
+      assert.deepEqual(homeLayout(size, twoColumnsFrom - 1), { twoColumns: false, besideTiles: false });
+      assert.deepEqual(homeLayout(size, twoColumnsFrom), { twoColumns: true, besideTiles: false });
+      assert.deepEqual(homeLayout(size, besideTilesFrom - 1), { twoColumns: true, besideTiles: false });
+      assert.deepEqual(homeLayout(size, besideTilesFrom), { twoColumns: true, besideTiles: true });
     }
     // The sizes the App proof check takes: tablet 1024 (content 960) and desktop 1440 (content past 1100).
     assert.equal(homeLayout('tablet', 960).besideTiles, false);

@@ -151,7 +151,7 @@ export function RecentWorkouts() {
       </View>
       {session.history.length === 0 ? (
         <Text style={type.small} testID="recent-empty">
-          Your workouts show up here once you finish your first one. Pick a muscle group above to start.
+          Your workouts show up here once you finish your first one.
         </Text>
       ) : (
         session.history.map((entry) => {

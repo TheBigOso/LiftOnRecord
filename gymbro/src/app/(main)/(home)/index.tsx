@@ -1,18 +1,15 @@
 /**
- * Screen 3, Home (GYM-05, GYM-280, GYM-254).
- * GYM-280 (Ryan, 2026-12-11) sets the order: the week calendar (with the last two days under it), the muscle groups,
- * then the picked day's workout ("Friday, December 11 · Shoulders, Chest"), then the Today card, favorites and
- * recents. The search box sits above everything on a phone (in the top bar on tablet and computer).
+ * Screen 3, Home (GYM-05, GYM-272, GYM-280, GYM-254), as Ryan set it again on 2026-12-14 (GYM-302 to GYM-306).
+ * GYM-302: the muscle group picker is off Home (the picker itself stays in src/home/muscle-groups.tsx for the
+ * Muscle group page and Pick exercises). Its Next bar, the first workout steps and Not trained lately went with it,
+ * because each of them only worked through the picker. Home has no Start workout button: starting by muscle group
+ * lives on the bottom bar's Muscle group button.
  *
- * GYM-254 works inside that order: the Today card carries the one main action (Start workout, or Resume and Stop
- * workout, GYM-92), sections are spaced by one bigger step so each reads as its own block, the banner ad comes after
- * the Today card, then Not trained lately (GYM-906), Favorites, Recent workouts and Saved workouts, then the small
- * Last session glance and the Pro ends card. A brand new person (no history) gets the first workout card in place of
- * the empty Recent list.
+ * The Today card stays only as the Resume card: while a workout is in progress, or one from an earlier day was
+ * left unfinished, it sits under the calendar with Resume and Stop or Finish (the Resume bar of the frame is
+ * hidden on Home because Home has its own Resume, GYM-92). At any other time it is not on Home.
  *
- * Wider screens use the width (GYM-254): from 640 wide the Today card puts its buttons beside its words, the tiles
- * take more columns and the lists sit in two columns; from 1100 wide the Today card sits beside the calendar, tiles
- * and day, and Favorites, Recent workouts and the rest share one row under them.
+ * The search box sits above everything on a phone (in the top bar on tablet and computer).
  */
 
 import { useFocusEffect } from 'expo-router';
@@ -20,16 +17,12 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { spacing } from '@/constants/theme';
-import { MuscleGroups } from '@/home/muscle-groups';
 import { BannerAd } from '@/home/banner-ad';
 import { Favorites, RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
 import { LastSession } from '@/home/last-session';
-import { NextBar } from '@/home/next-bar';
-import { NotTrainedCard } from '@/home/not-trained-card';
 import { ProEndsCard } from '@/home/pro-ends-card';
 import { SearchBox } from '@/home/search-box';
 import { TodayCard } from '@/home/today-card';
-import { WelcomeCard } from '@/home/welcome-card';
 import { PickedDay, useWeek, WeekStrip } from '@/home/week-strip';
 import { hasSavedWorkouts, homeLayout, homeSections } from '@/home/home-layout';
 import { useSaved } from '@/pick/saved/saved-store';
@@ -37,8 +30,6 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { setSession, useSession } from '@/state/session';
 import { screens } from '@/shell/routes';
 
-/** Room under the content for the Next bar that floats over the bottom of Home. */
-const nextBarRoom = 192;
 /** A little air over the day's card when Home scrolls to it, so its heading is not against the top edge. */
 const scrollGap = 12;
 /** The right column beside the calendar and tiles on a computer. */
@@ -48,13 +39,14 @@ export default function Screen() {
   const size = useScreenSize();
   const session = useSession();
   const saved = useSaved();
-  // Leaving Home empties the search box, so coming back shows the normal Home.
+  // Leaving Home empties the search box, so coming back shows the normal Home. It also clears Home's short
+  // message (what a stop saved, Workout settings saved): with the picker gone nothing else would clear it (GYM-302).
   useFocusEffect(
-    useCallback(() => () => setSession({ searchText: '' }), [])
+    useCallback(() => () => setSession({ searchText: '', todayMessage: '' }), [])
   );
   const [width, setWidth] = useState(0);
   const wide = size !== 'phone';
-  const { twoColumns, besideTiles, tileColumns } = homeLayout(size, width);
+  const { twoColumns, besideTiles } = homeLayout(size, width);
   const week = useWeek();
 
   // Ryan's order puts the day's card under the nine muscle group tiles, so on a phone it sits well below the fold:
@@ -79,7 +71,6 @@ export default function Screen() {
   const top = (
     <>
       <WeekStrip week={week} />
-      <MuscleGroups maxColumns={tileColumns} />
       <View
         testID="picked-day-slot"
         onLayout={(event) => {
@@ -91,7 +82,7 @@ export default function Screen() {
       </View>
     </>
   );
-  const recent = isNew ? <WelcomeCard /> : <RecentWorkouts />;
+  const recent = <RecentWorkouts />;
   const saves = showSaved ? <SavedOnHome /> : null;
   const favorites = showFavorites ? <Favorites /> : null;
   const glance = (
@@ -108,9 +99,8 @@ export default function Screen() {
         <View style={styles.row}>
           <View style={[styles.main, styles.section]}>{top}</View>
           <View style={[styles.side, styles.section]}>
-            <TodayCard />
+            <TodayCard resumeOnly />
             <BannerAd />
-            <NotTrainedCard />
           </View>
         </View>
         <View style={styles.row}>
@@ -128,9 +118,8 @@ export default function Screen() {
     body = (
       <>
         {top}
-        <TodayCard wide />
+        <TodayCard wide resumeOnly />
         <BannerAd />
-        <NotTrainedCard />
         {favorites}
         {recent}
         {saves}
@@ -141,9 +130,8 @@ export default function Screen() {
     body = (
       <>
         {top}
-        <TodayCard wide />
+        <TodayCard wide resumeOnly />
         <BannerAd />
-        <NotTrainedCard />
         <View style={styles.row}>
           <View style={styles.half}>
             {favorites ?? recent}
@@ -160,9 +148,8 @@ export default function Screen() {
     body = (
       <>
         {top}
-        <TodayCard />
+        <TodayCard resumeOnly />
         <BannerAd />
-        <NotTrainedCard />
         {favorites}
         {recent}
         {saves}
@@ -182,18 +169,14 @@ export default function Screen() {
           {body}
         </View>
       </ScrollView>
-      <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
-        {/* While something is typed in the search box, its results use the space the bar takes. */}
-        {session.searchText.trim() === '' ? <NextBar /> : null}
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  body: { padding: spacing.lg, paddingBottom: nextBarRoom },
-  bodyWide: { padding: spacing.xl, paddingBottom: nextBarRoom },
+  body: { padding: spacing.lg, paddingBottom: spacing.xxl },
+  bodyWide: { padding: spacing.xl, paddingBottom: spacing.xxl },
   // Sections are spaced by one step (32); things inside a section by smaller ones.
   stack: { gap: spacing.xxl },
   section: { gap: spacing.xxl },
@@ -202,6 +185,4 @@ const styles = StyleSheet.create({
   side: { width: sideWidth, flexShrink: 0 },
   half: { flex: 1, minWidth: 0, gap: spacing.xxl },
   third: { flex: 1, minWidth: 0, gap: spacing.xl },
-  barSlot: { position: 'absolute', left: spacing.lg, right: spacing.lg, bottom: spacing.lg },
-  barSlotWide: { left: spacing.xl, right: spacing.xl, bottom: spacing.xl },
 });
