@@ -43,7 +43,7 @@ export function PickScreen() {
       return;
     }
     setAsked(false);
-    setSession({ pickStep: 'exercises' });
+    setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
   };
 
   return (

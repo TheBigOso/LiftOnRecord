@@ -19,6 +19,7 @@ export default function MainLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}>
       <Tabs.Screen name="(home)" />
+      <Tabs.Screen name="(muscle)" />
       <Tabs.Screen name="(social)" />
       <Tabs.Screen name="(workout)" />
       <Tabs.Screen name="(leaderboard)" />

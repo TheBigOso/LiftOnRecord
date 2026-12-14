@@ -40,6 +40,12 @@ export function openAfterFinish(path: string) {
  */
 export function goTo(path: string, fromPath: string) {
   markMove('forward');
+  // Pick exercises opened on its Muscle groups step: Back on its exercise step returns to that step, not to the
+  // Muscle group page (GYM-308). The page's own Next sets the exercise step before it comes here.
+  if (screenForPath(path)?.path === screens.pickExercises.path) {
+    const session = getSession();
+    if (session.pickStep === 'groups' && session.exercisesFrom !== 'groups') setSession({ exercisesFrom: 'groups' });
+  }
   move(path, fromPath);
 }
 

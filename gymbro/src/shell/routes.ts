@@ -8,7 +8,11 @@ import type { Href } from 'expo-router';
 import type { IconName } from '@/components/icon';
 import { PRO_FREE_FOR_NOW } from '@/plan/everyone-pro';
 
-export type MainPlace = 'home' | 'social' | 'workout' | 'leaderboard' | 'coach';
+/**
+ * The places that keep their own history. Five of them have a main button (see mainButtons). Social kept its place
+ * when it left the bar for the Menu (GYM-307), so it still opens where the person left it.
+ */
+export type MainPlace = 'home' | 'muscle' | 'social' | 'workout' | 'leaderboard' | 'coach';
 
 /**
  * How the frame shows around a screen (GYM-02):
@@ -145,6 +149,9 @@ export const screens = {
     back: { label: 'Profile', path: '/profile' },
   },
   coach: { number: '10', name: 'AI coach', path: '/ai-coach', frame: 'full', place: 'coach' },
+  // The Muscle group page (GYM-308). Not on the wire diagram yet: 14 is a new number. Its back button shows only
+  // in the Start workout flow (GYM-309, muscleGroupBack in back-trail.ts), so it has no fixed back place here.
+  muscleGroup: { number: '14', name: 'Muscle group', path: '/muscle-group', frame: 'full', place: 'muscle' },
   workoutSettings: {
     number: '11',
     name: 'Workout settings',

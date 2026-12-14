@@ -87,6 +87,11 @@ export type Session = {
   /** Set by Home's Give me a workout button; Pick exercises makes the workout as it opens, then clears it (GYM-905). */
   giveMeAsk: boolean;
   trail: string[];
+  /**
+   * Where the exercise step of Pick exercises was opened from (GYM-308, GYM-309): its own Muscle groups step, or the
+   * Muscle group page. Its Back button goes back there.
+   */
+  exercisesFrom: 'groups' | 'muscle-group';
   /** Workout settings: show Push, Pull, Legs tags on workouts (GYM-933). Off by default; kept on sign out. */
   showPplTags: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
@@ -149,6 +154,7 @@ function startingSession(): Session {
     coachOpened: false,
     giveMeAsk: false,
     trail: [],
+    exercisesFrom: 'groups',
     showPplTags: false,
     plannedDays: {},
   };
