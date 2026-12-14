@@ -14,9 +14,10 @@ import asyncio,sys,json
 from playwright.async_api import async_playwright
 BASE=os.environ.get('GYM_BASE', 'http://localhost:8082')
 SIZES={'phone':(390,844),'tablet':(1024,768),'desktop':(1440,900)}
-SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','11':'/workout-settings','12':'/developer','13':'/menu'}
-MAIN={'home':'3','social':'8','workout':'4','leaderboard':'7','coach':'10'}
-LINES={'plan':'2a','exercises':'4','profile':'9','workout-settings':'11','saved-workouts':'4','coach':'10','friends':'8','stats':'6','settings':'9','privacy':'9','developer':'12','sign-out':'1'}
+SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','14':'/muscle-group','11':'/workout-settings','12':'/developer','13':'/menu'}
+# The five main buttons in Ryan's order (2026-12-14, GYM-307): Social left the bar and is a Menu line.
+MAIN={'home':'3','muscle':'14','workout':'4','leaderboard':'7','coach':'10'}
+LINES={'plan':'2a','exercises':'4','profile':'9','workout-settings':'11','saved-workouts':'4','coach':'10','social':'8','friends':'8','stats':'6','settings':'9','privacy':'9','developer':'12','sign-out':'1'}
 fails=[];checks=0
 def ok(c,msg):
     global checks; checks+=1
@@ -84,6 +85,12 @@ async def run(size,reps):
                     ok(await shows(pg,target), f'{size} from {n} main-{place} shows {await cur(pg)} not {target}')
                     sel=await pg.evaluate("""(t)=>[...document.querySelectorAll('[data-testid="'+t+'"]')].some(e=>e.getAttribute('aria-current')==='page')""",'main-'+place)
                     ok(sel, f'{size} main-{place} not highlighted after tap from {n}')
+            # the five buttons, left to right (top to bottom on the rail and the side menu), and no Social button (GYM-307)
+            await goto(pg,'/')
+            bar=await pg.evaluate("""(f)=>[...document.querySelectorAll('[data-testid="'+f+'"] [data-testid^="main-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return (x.top-y.top)||(x.left-y.left)}).map(e=>e.innerText.trim())""",frame)
+            if size=='phone': bar=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="bottom-bar"] [data-testid^="main-"]')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).map(e=>e.innerText.trim())""")
+            ok(bar==['Home','Muscle group','Workout','Leaderboard','AI coach'], f'{size} main buttons {bar}')
+            ok(not await vis(pg,'main-social'), f'{size} Social is still a main button')
             # 3 workout in progress
             await goto(pg,'/','?workout=1'); await click(pg,'main-workout'); ok(await shows(pg,'5'), f'{size} Workout with a workout in progress shows {await cur(pg)}')
             # 4 menu lines
@@ -100,7 +107,7 @@ async def run(size,reps):
             await goto(pg,'/', free=True)
             if size!='desktop': await click(pg,'menu-button')
             order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
-            want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
+            want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Social','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
             # The side menu lists every line too, AI coach included (GYM-252).
             ok(order==want, f'{size} menu order {order}')
             # menu open/close, identity, scrim
@@ -160,8 +167,8 @@ async def run(size,reps):
             await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'open-6')
             ok(await shows(pg,'6'), f'{size} flow to stats shows {await cur(pg)}')
             await pg.go_back(); await pg.wait_for_timeout(400); ok(await shows(pg,'5'), f'{size} browser back from stats shows {await cur(pg)}')
-            # place remembers: go to workout screen, switch to social, come back via... tab re-press goes to top
-            await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-social'); await click(pg,'main-workout')
+            # place remembers: go to workout screen, switch to the Leaderboard (Social left the bar, GYM-307), come back via... tab re-press goes to top
+            await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-leaderboard'); await click(pg,'main-workout')
             ok(await shows(pg,'4'), f'{size} Workout button after leaving shows {await cur(pg)}')
             # 6 signed out, sign out, sign in
             await goto(pg,'/stats','?signedOut=1',free=True); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
@@ -172,7 +179,7 @@ async def run(size,reps):
             await goto(pg,'/profile','?name=AVeryLongProfileNameThatGoesOnAndOnForever%231234')
             ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{size} sideways scroll with a long name')
             # 8 keyboard: Enter works on a main button and a menu line; covered parts are out of reach
-            await goto(pg,'/stats'); await pg.focus('[data-testid="main-social"] >> visible=true'); await pg.keyboard.press('Enter'); ok(await shows(pg,'8'), f'{size} Enter on Social shows {await cur(pg)}')
+            await goto(pg,'/stats'); await pg.focus('[data-testid="main-muscle"] >> visible=true'); await pg.keyboard.press('Enter'); ok(await shows(pg,'14'), f'{size} Enter on Muscle group shows {await cur(pg)}')
             await goto(pg,'/stats')
             if size!='desktop': await click(pg,'menu-button')
             await pg.focus('[data-testid="line-profile"] >> visible=true'); await pg.keyboard.press('Enter'); ok(await shows(pg,'9'), f'{size} Enter on the Profile line shows {await cur(pg)}')

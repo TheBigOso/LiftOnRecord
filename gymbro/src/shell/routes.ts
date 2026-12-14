@@ -201,10 +201,13 @@ export function href(path: string): Href {
 
 export type MainButton = { place: MainPlace; label: string; icon: IconName; path: string };
 
-/** The five main buttons, in the decided order (GYM-67, GYM-81). */
+/**
+ * The five main buttons, in the decided order (Ryan, 2026-12-14, GYM-307): Home, Muscle group, Workout, Leaderboard,
+ * AI coach. Social left the bar and is a Menu line. The bar, the rail and the side menu all draw this one list.
+ */
 export const mainButtons: MainButton[] = [
   { place: 'home', label: 'Home', icon: 'home', path: screens.home.path },
-  { place: 'social', label: 'Social', icon: 'social', path: screens.social.path },
+  { place: 'muscle', label: 'Muscle group', icon: 'list', path: screens.muscleGroup.path },
   { place: 'workout', label: 'Workout', icon: 'workout', path: screens.pickExercises.path },
   { place: 'leaderboard', label: 'Leaderboard', icon: 'trophy', path: screens.leaderboard.path },
   { place: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path },
@@ -245,6 +248,8 @@ export const menuLines: MenuLine[] = [
   },
   { key: 'saved-workouts', label: 'Saved workouts', icon: 'save', path: screens.pickExercises.path },
   { key: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path },
+  // Social left the bottom bar for the Menu (Ryan, 2026-12-14, GYM-307). It sits before Friends, so it is the line lit on Social.
+  { key: 'social', label: 'Social', icon: 'social', path: screens.social.path },
   { key: 'friends', label: 'Friends', icon: 'social', path: screens.social.path },
   { key: 'stats', label: 'Stats', icon: 'chart', path: screens.stats.path },
   // Settings and Privacy live in Profile (GYM-95): each opens at its own part, not the top of Profile (GYM-252).
@@ -285,7 +290,7 @@ function lineIsFor(line: MenuLine, screenPath: string, part: string | undefined)
 /**
  * The one control lit for the screen showing (GYM-252), so two never light up together.
  * With the main buttons in view (the computer side menu), a screen in one of the five main places lights
- * its main button and no menu line. Otherwise the first menu line for that screen and part is lit.
+ * its main button and no menu line (Social has no main button since GYM-307, so its line is lit). Otherwise the first menu line for that screen and part is lit.
  * Phone and tablet Menu: the main buttons are in the bar or the rail, so the Menu lights its own line.
  */
 export function activeNavKey(
@@ -295,7 +300,9 @@ export function activeNavKey(
   withMainButtons: boolean
 ): { main?: MainPlace; line?: string } {
   if (!screen) return {};
-  if (withMainButtons && screen.place) return { main: screen.place };
+  // Only a place with a main button lights one: Social has a place but no button (GYM-307), so its menu line is lit.
+  const place = screen.place;
+  if (withMainButtons && place && mainButtons.some((button) => button.place === place)) return { main: place };
   const line = lines.find((candidate) => !candidate.signsOut && lineIsFor(candidate, screen.path, part));
   return line ? { line: line.key } : {};
 }
