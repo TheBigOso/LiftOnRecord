@@ -4,9 +4,10 @@
  * orange dot, days still to come are grey. The arrows (or a swipe) page one week at a time, back as far as the
  * history goes and one week ahead. Tapping a day shows its workout; tapping the title opens the Workout history
  * calendar (mockup C).
- * GYM-280 (Ryan, 2026-12-11): today and days still to come can be tapped to plan muscle groups on them (an orange
- * ring marks a planned day), the last two days sit under the strip, and Home shows the picked day under the muscle
- * groups, so the strip's state lives in useWeek on Home.
+ * GYM-280 (Ryan, 2026-12-11): today and days still to come can be planned (an orange ring marks a planned day) and
+ * the last two days sit under the strip. The strip's state lives in useWeek on Home.
+ * GYM-303 (Ryan, 2026-12-14): Home no longer shows the picked day in a section under the calendar. The planned days
+ * (session.plannedDays, togglePlan) are kept.
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -39,7 +40,7 @@ import {
   weekTitle,
 } from './calendar';
 import { muscleGroups } from './groups';
-import { cardStyle, DayDetail, dayGroups, ForwardIcon, useWorkoutDays } from './day-workouts';
+import { cardStyle, dayGroups, ForwardIcon, useWorkoutDays } from './day-workouts';
 import { pointOf, swipeBetween, type Point } from './swipe';
 
 export type DayMark = 'dot' | 'fill';
@@ -128,10 +129,6 @@ export function useWeek() {
   // first day (a week ahead). Today comes first, so Home opens on today and not on yesterday (GYM-280 fix).
   const selected = selectedDay(days, keys, today, picked);
 
-  // Goes up on every tap that picks a day, so Home can bring the day's card into view (GYM-280 fix). It starts at
-  // 0, so a fresh Home never scrolls on its own.
-  const [picks, setPicks] = useState(0);
-
   const page = (step: number) => {
     const next = Math.min(planAheadWeeks, Math.max(earliest, offset + step));
     if (next === offset) return;
@@ -141,13 +138,11 @@ export function useWeek() {
   /** Picks the day tapped in the strip. */
   const pick = (key: string) => {
     setPicked(key);
-    setPicks((count) => count + 1);
   };
   /** Shows a day: pages to its week and picks it (the last two days under the strip). */
   const show = (key: string) => {
     setOffset(Math.min(planAheadWeeks, Math.max(earliest, weekOffsetOf(key, today))));
     setPicked(key);
-    setPicks((count) => count + 1);
   };
   const plan = session.plannedDays;
   const togglePlan = (key: string, group: string) => {
@@ -157,7 +152,7 @@ export function useWeek() {
     else delete rest[key];
     setSession({ plannedDays: rest });
   };
-  return { today, units, days, offset, earliest, keys, selected, plan, picks, pick, page, show, togglePlan };
+  return { today, units, days, offset, earliest, keys, selected, plan, pick, page, show, togglePlan };
 }
 
 export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<ViewStyle> }) {
@@ -313,21 +308,6 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
         })}
       </View>
     </View>
-  );
-}
-
-/** The day picked on the week strip: its workout, or, today and days to come, the muscle groups planned (GYM-280). */
-export function PickedDay({ week }: { week: WeekState }) {
-  const { today, units, days, selected, plan, togglePlan } = week;
-  return (
-    <DayDetail
-      day={selected}
-      today={today}
-      workouts={days.get(selected) ?? []}
-      units={units}
-      fullTitle
-      plan={canPlan(selected, today) ? { groups: plan[selected] ?? [], toggle: (group) => togglePlan(selected, group) } : undefined}
-    />
   );
 }
 
