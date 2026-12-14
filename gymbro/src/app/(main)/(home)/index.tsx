@@ -18,6 +18,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
+import { DaySheet } from '@/home/day-sheet';
 import { Favorites, RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
 import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
@@ -29,10 +30,9 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { setSession } from '@/state/session';
 import { screens } from '@/shell/routes';
 
-
 export default function Screen() {
   const size = useScreenSize();
-    // Leaving Home empties the search box, so coming back shows the normal Home. It also clears Home's short
+  // Leaving Home empties the search box, so coming back shows the normal Home. It also clears Home's short
   // message (what a stop saved, Workout settings saved): with the picker gone nothing else would clear it (GYM-302).
   useFocusEffect(
     useCallback(() => () => setSession({ searchText: '', todayMessage: '' }), [])
@@ -43,7 +43,8 @@ export default function Screen() {
   const week = useWeek();
 
   // GYM-303 (Ryan, 2026-12-14): the day section under the calendar is gone (the day name, "No workout yet" and
-  // the row of muscle groups). The planned days data and its code stay in useWeek.
+  // the row of muscle groups). The planned days data and its code stay in useWeek. GYM-306: a tapped day opens
+  // in a sheet over Home (DaySheet below), so the calendar keeps its place and look.
   const top = <WeekStrip week={week} />;
   // GYM-304 (Ryan, 2026-12-14): right under the calendar a small Stats block, then a small Leaderboards block.
   // Side by side from 640 wide, one under the other on a phone. Stats replaces the Last session glance.
@@ -114,6 +115,8 @@ export default function Screen() {
           {body}
         </View>
       </ScrollView>
+      {/* GYM-306: the day tapped on the calendar, in a sheet over Home. */}
+      <DaySheet week={week} />
     </View>
   );
 }

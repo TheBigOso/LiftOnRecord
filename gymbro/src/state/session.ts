@@ -91,6 +91,8 @@ export type Session = {
   showPplTags: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
+  /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
+  plannedSaved: Record<string, string>;
 };
 
 /** Test and development builds only: the address switches below and the stand-in developer status never reach a release build. */
@@ -151,6 +153,7 @@ function startingSession(): Session {
     trail: [],
     showPplTags: false,
     plannedDays: {},
+    plannedSaved: {},
   };
   if (fromServer) {
     // Signed out until the stored sign-in has been read (the root layout waits for that before drawing).
@@ -276,6 +279,7 @@ if (fromServer && live) {
         lastScreen: '',
         trail: [],
         plannedDays: {},
+        plannedSaved: {},
       });
     }
     if (snap.facts && (snap.facts !== lastFacts || userId !== lastUser)) Object.assign(change, snap.facts);
