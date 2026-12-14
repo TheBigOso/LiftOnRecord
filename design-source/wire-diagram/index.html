@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="f" id="allTickets">All tickets</button>
   </div>
 </header>
-<div class="note"><b>Updated 2026-12-14 for your review.</b> <b>Reworked for GYM-311:</b> the new app flow you set out on 2026-12-14 (GYM-302 to GYM-311) is drawn in. None of it is built yet. What it takes off a screen stays on the diagram, struck through and tagged Removed, and says what it did before; the <b>Removed</b> filter shows those. Older tickets that the new flow overrides keep their status and carry a note. GYM-285 to GYM-301 are not on the diagram yet. Every one of the 286 tickets here (GYM-00 to GYM-311) is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: 153 built, 85 partly, 7 on a branch, 20 not started. <span class="t nw">New</span> marks what was added or changed on the diagram on 2026-12-14; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div>
+<details class="note" id="note" open><summary><b>Updated 2026-12-14 for your review.</b> About this diagram and its colours</summary><div><b>Reworked for GYM-311:</b> the new app flow you set out on 2026-12-14 (GYM-302 to GYM-311) is drawn in. None of it is built yet. What it takes off a screen stays on the diagram, struck through and tagged Removed, and says what it did before; the <b>Removed</b> filter shows those. Older tickets that the new flow overrides keep their status and carry a note. GYM-285 to GYM-301 are not on the diagram yet. Every one of the 286 tickets here (GYM-00 to GYM-311) is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: 153 built, 85 partly, 7 on a branch, 20 not started. <span class="t nw">New</span> marks what was added or changed on the diagram on 2026-12-14; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>
 
 <style>
 .work{flex:1;min-height:0;display:flex}
@@ -111,6 +111,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stbox p{margin:3px 0!important}
 .stbox .big{font-weight:700}
 .tl b{font-family:inherit;font-size:10.5px;flex:none;margin-left:auto}
+.note summary{cursor:pointer}
+.note[open] summary{margin-bottom:4px}
+/* Narrow or short screens (a phone): the page itself scrolls, the top is kept short, and the diagram gets a full screen of height. */
+@media (max-width:700px),(max-height:560px){
+html,body{height:auto}
+body{display:block}
+.top{padding:8px 10px;gap:6px 12px}
+.top h1{font-size:15px}
+.top h1 small{display:block;margin:2px 0 0;font-size:11.5px}
+.counts{gap:4px 10px;font-size:12px}
+.tools{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#filters{display:flex;gap:6px;flex:none}
+.f{white-space:nowrap;flex:none}
+#q{flex:none;width:170px}
+.note{padding:6px 10px}
+.work{display:block}
+.board{height:100vh;height:100dvh}
+}
 </style>
 <div class="work">
   <main class="board" id="board" tabindex="0" aria-label="Wire diagram, scroll in both directions">
@@ -251,7 +269,7 @@ function allTickets(){const groups=[['built','Built on main, needs your check'],
 $('#sclose').onclick=()=>{$('#side').classList.remove('on');requestAnimationFrame(draw)};
 $('#allTickets').onclick=allTickets;$('#q').oninput=apply;addEventListener('resize',draw);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sclose').click()});
-fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
+fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);if(matchMedia('(max-width:700px),(max-height:950px)').matches){const nt=$('#note');if(nt)nt.open=false}build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
 </script>
 </body>
 </html>

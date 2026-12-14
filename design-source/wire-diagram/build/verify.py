@@ -70,12 +70,12 @@ if os.path.exists(rwp):
     check('new tickets on no control or lane', [i for i in added if not used[i]])
     check('new tickets that are not marked not started or open', [i for i in added if T[i]['status'] not in ('not_started', 'process_open')])
     gone = [(s, c) for s, _, c in ctls if c['state'] == 'to_remove' and c.get('added') == rw['day']]
-    print('     controls removed by the rework: %d | changed: %d | renamed everywhere: %d | new screens: %d | older tickets with a note: %d' % (
-        len(gone), len(rw['changed']), sum(x['expect'] for x in rw['relabel_everywhere']), len(rw['new_boards']), sum(1 for t in T.values() if t.get('rework_note'))))
+    print('     controls removed by the rework: %d | changed: %d | renamed everywhere: %d | new screens: %d | lines added after a match: %d | older tickets with a note: %d' % (
+        len(gone), len(rw['changed']), sum(x['expect'] for x in rw['relabel_everywhere']), len(rw['new_boards']), sum(x['expect'] for x in rw.get('add_after_everywhere', [])), sum(1 for t in T.values() if t.get('rework_note'))))
     check('rework removals missing from the diagram', [] if len(gone) == len(rw['removed']) else [(len(gone), len(rw['removed']))])
     check('removed controls that still lead somewhere or do not say what they did before', [(s['board'], c['label']) for s, c in gone if c['goes_to'] or ' Before: ' not in c['does'] or not c['does'].startswith('Removed on ')])
     for x in rw['relabel_everywhere']:
-        check('controls that still name the old wording "%s"' % x['find'], [(s['board'], c['label']) for s, _, c in ctls if x['find'] in c['label'] and c['state'] != 'to_remove'])
+        check('controls that still name the old wording "%s"' % x['find'], [(s['board'], c['label']) for s, _, c in ctls if x['find'] in c['label'] and x['replace'] not in c['label'] and c['state'] != 'to_remove' and re.search(x.get('only_if', ''), c['label'])])
         bar = [s['board'] for s, _, c in ctls if x['replace'] in c['label']]
         print('     controls that name "%s": %d on %d screens' % (x['replace'], len(bar), len(set(bar))))
     check('new screens that nothing leads to', [b['board'] for b in rw['new_boards'] if not any(c['goes_to'] == b['board'] for _, _, c in ctls)])

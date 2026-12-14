@@ -18,6 +18,7 @@ rework-<DAY>.json (see its "about" line) never deletes a control:
                       that removes it, and a first sentence that says why. What it did before is kept after "Before:".
   changed             a note goes in front of what the control did; new_label renames it and keeps the old name in the note.
   relabel_everywhere  one wording swap in the label of every control that has it, with the same note in front.
+  add_after_everywhere  a new control right after every control in the named section whose label matches.
   ticket_notes        a line shown on an older ticket (rework_note). The ticket's status is never changed here.
 """
 import json, collections, re, os
@@ -109,10 +110,21 @@ for x in RW['relabel_everywhere']:
     for s in S.values():
         for sec in s['sections']:
             for c in sec['controls']:
-                if x['find'] in c['label'] and c['state'] != 'to_remove':
-                    c['was_label'] = c['label']; c['label'] = c['label'].replace(x['find'], x['replace'])
+                if x['find'] in c['label'] and c['state'] != 'to_remove' and re.search(x.get('only_if', ''), c['label']):
+                    c.setdefault('was_label', c['label']); c['label'] = c['label'].replace(x['find'], x['replace'])
                     c['does'] = clean('%s Before 2026-12-14: %s' % (x['note'], c['does'])); touch(c, x['tickets']); n += 1
     assert n == x['expect'], ('rework: relabel_everywhere', x['find'], n, x['expect'])
+for x in RW.get('add_after_everywhere', []):
+    n = 0
+    for s in S.values():
+        for sec in s['sections']:
+            if sec['name'] != x['section']: continue
+            for i in range(len(sec['controls']) - 1, -1, -1):
+                m = re.match(x['match'], sec['controls'][i]['label'])
+                if m and sec['controls'][i]['state'] != 'to_remove':
+                    sec['controls'].insert(i + 1, {'label': clean(m.expand(x['label'])), 'kind': x['kind'], 'does': clean(x['does']), 'goes_to': x['goes_to'], 'tickets': [x['ticket']],
+                        'answers': [], 'status': 'covered', 'plan': 'both', 'state': 'to_add', 'added': RW['day']}); n += 1
+    assert n == x['expect'], ('rework: add_after_everywhere', x['match'], n, x['expect'])
 for x in RW['section_names']:
     hit = [sec for sec in S[x['board']]['sections'] if sec['name'] == x['from']]
     assert len(hit) == 1, x

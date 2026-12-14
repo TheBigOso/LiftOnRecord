@@ -7791,8 +7791,6 @@ GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-
 - [ ] GYM-255.4 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-255.5 Function review: go through each function review line and record the result.
 
----
-
 # The 2026-12-14 app flow (GYM-302 to GYM-311)
 
 Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, small Stats, small Leaderboards, then Favorites, Recent workouts and Saved workouts. The muscle groups get their own page and bottom button, Social moves into the menu, the Workout screen gets Start workout, and Social gets Coaches as Coming soon. None of it is built. Older tickets it overrides are listed in `docs/changes/GYM-311-wire-diagram.md` and carry a note on the wire diagram.
@@ -7869,25 +7867,26 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Storyboard step:** 3 Home, 6 Stats, 7 Leaderboard
 **Build**
 - Asked for by Ryan on 2026-12-14 (voice): "Stats and leaderboards. So stats goes first and then leaderboards." And: "the stats and leaderboards are going to be a small condensed version." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1025.
-- How to build it: right under the week calendar on Home, a small condensed Stats block, then a small condensed Leaderboards block. Tapping the Stats block opens the full Stats screen. Tapping the Leaderboards block opens the full Leaderboard screen.
-- Both read the data the full screens already read (Stats: GYM-10, GYM-144; Leaderboard: GYM-21, GYM-68). No new tables are asked for.
+- How to build it: right under the week calendar on Home, a small condensed Stats block, then a small condensed Leaderboards block.
+- The data comes from what the full screens already read (Stats: GYM-10, GYM-144; Leaderboard: GYM-21, GYM-68). No new tables are asked for.
 - This changes the Home order in GYM-254 and GYM-280. Those tickets keep their status and carry a note on the wire diagram.
 - Open point: Not settled yet, so none of these is built as a guess:
   - Which numbers go in the small Stats block.
   - What the small Leaderboards block shows.
+  - What tapping each block does. Ryan did not say that a tap opens the full Stats screen or the full Leaderboard screen.
   - Whether the Last session card stays on Home as well as the small Stats block.
   - What each block shows to a brand new person with no workouts, and with the server switched off.
 **Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
-- Every function tested 10 times: the Stats block shows; tapping it opens Stats; the Leaderboards block shows under it; tapping it opens the Leaderboard; Back from each returns to Home.
+- Every function tested 10 times: the Stats block shows under the calendar; the Leaderboards block shows under it; both show the right numbers once Ryan has said which; what a tap does, once Ryan has said.
 - Edge cases: no workouts yet, no friends, offline, a very long name or a very large number, Free and Pro.
 - Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
 **Function review** (each is checked before release, per GYM-80)
-- Small Stats block: opens the full Stats screen on tap.
-- Small Leaderboards block: opens the full Leaderboard screen on tap.
+- Small Stats block: drawn right under the calendar, in a small condensed form.
+- Small Leaderboards block: drawn under the small Stats block, in a small condensed form.
 - Order on Home: calendar, Stats, Leaderboards.
 **Acceptance**
 - [ ] Under the calendar, is there a small Stats block and then a small Leaderboards block?
-- [ ] Does tapping each one open its full screen?
+- [ ] Are both a small condensed version, not the full screens?
 - [ ] It holds on phone, tablet and web.
 - [ ] Nothing in this ticket ships to production until GYM-304.1 has passed.
 **Skill tasks**
@@ -8004,7 +8003,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
 **Storyboard step:** new screen: Muscle group (number 14 on the wire diagram, not settled)
 **Build**
-- Asked for by Ryan on 2026-12-14 (voice): "what we need to do is create a new page called muscle group. And that should put all our muscle groups in, like an explorer option." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1029.
+- Asked for by Ryan on 2026-12-14 (voice): "what we need to do is create a new page called muscle group." Then: "And that should put all our muscle groups in, in uh, like an explore, like uh, an explorer option." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1029.
 - How to build it: a new page titled Muscle group that shows all the muscle groups. It opens from the Muscle group button on the bottom bar (GYM-307) and from Start workout (GYM-309). Tapping a group leads to its exercises.
 - The groups are the ones the app already has. No new data is asked for.
 - This brings back a muscle group page that GYM-81 removed. GYM-81 keeps its status and carries a note on the wire diagram.

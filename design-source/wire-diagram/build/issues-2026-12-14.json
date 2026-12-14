@@ -898,14 +898,14 @@
 {"number": 991, "state": "OPEN", "createdAt": "2026-12-12T05:02:07Z", "title": "GYM-40 Check Cable Low Fly grip and replace high-to-low video"},
 {"number": 992, "state": "OPEN", "createdAt": "2026-12-12T05:02:11Z", "title": "GYM-40 Check lever low row chest contact and machine references"},
 {"number": 993, "state": "OPEN", "createdAt": "2026-12-12T05:06:10Z", "title": "GYM-39 Verify duplicate side-lying rotation entries and clarify Frog Crunch names"},
-{"number": 1023, "state": "OPEN", "title": "GYM-302 Home: remove the muscle group picker"},
-{"number": 1024, "state": "OPEN", "title": "GYM-303 Home: remove the day section under the calendar"},
-{"number": 1025, "state": "OPEN", "title": "GYM-304 Home: small Stats, then small Leaderboards, under the calendar"},
+{"number": 1023, "state": "OPEN", "title": "GYM-302 Home: remove the muscle group picker (it moves to its own bottom button)"},
+{"number": 1024, "state": "OPEN", "title": "GYM-303 Home: remove the day section under the calendar (No workout yet and the group list)"},
+{"number": 1025, "state": "OPEN", "title": "GYM-304 Home: small Stats, then small Leaderboards, right under the calendar"},
 {"number": 1026, "state": "OPEN", "title": "GYM-305 Home: Favorites, Recent workouts and Saved workouts at the bottom"},
 {"number": 1027, "state": "OPEN", "title": "GYM-306 Home calendar: tap a day to see old workouts and schedule new ones"},
-{"number": 1028, "state": "OPEN", "title": "GYM-307 Bottom bar: Home, Muscle group, Workout, Leaderboards, AI coach, and Social moves to the menu"},
-{"number": 1029, "state": "OPEN", "title": "GYM-308 New Muscle group page with all the muscle groups to explore"},
-{"number": 1030, "state": "OPEN", "title": "GYM-309 Workout: a Start workout button above Give me a workout"},
-{"number": 1031, "state": "OPEN", "title": "GYM-310 Social: Coaches, shown as Coming soon"},
-{"number": 1032, "state": "OPEN", "title": "GYM-311 Rework the wire diagram for the 2026-12-14 app flow"}
+{"number": 1028, "state": "OPEN", "title": "GYM-307 Bottom bar: Home, Muscle group, Workout, Leaderboards, AI coach"},
+{"number": 1029, "state": "OPEN", "title": "GYM-308 New page: Muscle group, all the muscle groups to explore"},
+{"number": 1030, "state": "OPEN", "title": "GYM-309 Workout screen: a Start workout button above Give me a workout"},
+{"number": 1031, "state": "OPEN", "title": "GYM-310 Social: add Coaches"},
+{"number": 1032, "state": "OPEN", "title": "GYM-311 Rework the wire diagram for the new app flow"}
 ]
