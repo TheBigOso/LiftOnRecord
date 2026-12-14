@@ -50,7 +50,7 @@ days still to come can be scheduled.
 | `gymbro/src/home/day-sheet.tsx` | New: the sheet for a tapped calendar day |
 | `gymbro/src/home/week-strip.tsx` | A tap opens the day; a saved workout counts as planned; `PickedDay` and the scroll counter removed |
 | `gymbro/src/home/exercise-lists.tsx` | Three rows, See all, empty wording |
-| `gymbro/src/home/home-layout.ts`, `home-layout.test.ts` | Layout rules for the new Home, list limits, the Leaderboards block's rows; unit tests rewritten (14 tests) |
+| `gymbro/src/home/home-layout.ts`, `home-layout.test.ts` | Layout rules for the new Home, list limits, the Leaderboards block's rows; unit tests rewritten (7 tests) |
 | `gymbro/src/home/today-card.tsx` | `resumeOnly`: only the Resume card on Home |
 | `gymbro/src/state/session.ts` | **Shared file, tiny change:** the `plannedSaved` field (its type, its empty start value, and emptied on sign out beside `plannedDays`) |
 | `gymbro/scripts/check-home.py` | Rewritten for the new Home (it tested the picker and the day section) |
@@ -60,7 +60,34 @@ days still to come can be scheduled.
 Not changed, on purpose: `gymbro/src/home/muscle-groups.tsx` (the shared picker), `next-bar.tsx`, `search-box.tsx`, `not-trained-card.tsx`, `welcome-card.tsx`, `last-session.tsx`, `day-workouts.tsx`, anything under `src/shell`, `src/workout`, `src/social`, `src/pick`, `src/athlete.js`, the wire diagram and `frontend-tickets.md`. `src/social/sheet.tsx` is imported, not edited.
 
 ## How it was tested
-CHECKS_PLACEHOLDER
+Web only, on a test build (`EXPO_PUBLIC_TEST_BUILD=1`, cache cleared) served on port 8301, in Chrome through Playwright.
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit` | 0 errors |
+| `npx eslint .` | 0 errors, 1 warning. The warning is in `gymbro/scripts/proof/shots.mjs`, is on main already, and is not from this branch |
+| `scripts/check-home-layout.py` (unit, 10 runs) | 7 tests, 70 passed, 0 failed |
+| `scripts/check-calendar.py` (unit, 10 runs, 5 time zones) | 200 passed, 0 failed |
+| `scripts/check-not-trained.py` (unit, 10 runs) | 40 passed, 0 failed |
+| `scripts/check-home.py phone 2` | 333 checks, 0 failed |
+| `scripts/check-home.py tablet 2` | 339 checks, 0 failed |
+| `scripts/check-home.py desktop 2` | 339 checks, 0 failed |
+| `scripts/check-a11y.py phone tablet desktop --only /` (the readability check, GYM-255: Home, Home with a workout in progress, Home with a day opened, Home with an unfinished workout) | 1,672 checks, 0 failed |
+| `scripts/check-calendar.py browser <size> 1` (real touch events) | phone 78 checks, tablet 78, desktop 78, 0 failed at each |
+| `scripts/release/release-check.sh` (release export, no test flag, scanned for test code and secrets) | 389 files exported, 64 scanned, 0 hits, passed |
+
+What `check-home.py` covers at each size: everything that left Home is gone (16 parts and 6 phrases); the order of the six
+sections and how they sit side by side; the Stats numbers against the stand-in history worked out by hand (3 workouts,
+13 sets, 10,294.1 lb); the Leaderboards block against the rows the Leaderboard screen itself shows; three rows per
+list, See all and Show fewer on Favorites, See all on Recent workouts, starring and opening rows; every empty line;
+the day sheet for yesterday, a rest day, today and next week (open, close by X, Done and Escape, focus back on the
+day, exercise row opens the Exercise page, plan and unplan groups and a saved workout, only one saved workout per
+day, the ring on the strip); the Resume card; the Free plan; the Pro ends card; the search box; and no sideways
+scroll or cut words at 12 widths from 360 to 1440.
+
+Two failures were found on the way and fixed: the Stats and Leaderboards blocks cut their words on a phone (the note
+now has its own line and Stats shows three plain columns), and Home's "Workout stopped" line had nothing left to
+clear it (it now clears when another screen opens).
 
 ## Screenshots
 Phone 390x844, tablet 820x1180, computer 1440x900. The Home pictures are the whole page (the window is grown to the content for the picture).
@@ -86,7 +113,21 @@ No before pictures, no highlighted visual diff and no screen recording were made
 - **Order of Home in the diagram:** week calendar, Stats, Leaderboards, Favorites, Recent workouts, Saved workouts.
 
 ## Not done
-NOTDONE_PLACEHOLDER
+**Runs owed** (the shared browser lock was busy; these were not run, or run fewer times than GYM-100 asks):
+- `check-home.py` 10 times at each of the three sizes. It ran 2 times at each.
+- `check-calendar.py browser` 10 times at each size. It ran once at each.
+- `check-a11y.py` over every screen. Only the four Home entries ran (`--only /`).
+- **Other checks that still expect the old Home and were neither updated nor run.** They start a flow by tapping a muscle group tile and Next on Home, or read Home's goal tag, Start workout, Last session or Not trained lately, so they will fail until they start from the Muscle group page (GYM-307) or are re-pointed: `check-shell.py` (lines 160 and 164), `check-back.py` (line 115), `check-workout-settings.py` (the goal tag and message on Home), `check-coach.py`, `check-joining.py`, `check-pick.py` (its Home steps), `check-finish.py`, `check-not-trained.py` browser part (the card on Home), `check-stats.py`, `check-today-plan.py`, `check-your-workout.py`, `check-saved-search.py`, `check-exercise-order.py`, `check-flow-sheets.py` and `scripts/e2e/check-e2e.py`. This is best done when this branch and gym-307-nav are put together.
+- A server build (`EXPO_PUBLIC_USE_SERVER=1`): the two blocks call the same server functions as the Stats and Leaderboard screens, but that path was not run in a browser here.
+- iPhone and Android. Only the web export was run.
+
+**Not built or not written:**
+- No before pictures, no highlighted visual diff and no screen recording.
+- Saved workouts' See all cannot show with the stand-in data (it holds at most three saved workouts); its rule is covered by the unit test only.
+- The plan for a day (`plannedDays`, `plannedSaved`) is not saved to the server and does nothing on the day itself (see Needs Ryan 10).
+- `frontend-tickets.md` has no sections for GYM-302 to GYM-306 yet and the wire diagram is not updated: GYM-311 owns both right now. What the diagram needs is listed above.
+- `docs/decisions.md` and CLAUDE.md still describe the old Home (seven tiles, Today card). Not edited here.
+- No GitHub issue was created, edited or closed. Nothing was pushed.
 
 ## How to undo
 `git revert` the commits of this branch, newest first. Nothing in the database, the server or the packages changed.

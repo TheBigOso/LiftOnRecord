@@ -257,6 +257,9 @@ async def browser_mode(size, reps):
             ok(await box('day-sheet') is not None and await close_sheet(), f'{size} a mouse click on Monday did not open its sheet, or it did not close')
             await mouse_drag('week-strip', 20, 0)
             ok(await text('week-title-text') == 'This week', f'{size} a 20 px mouse drag paged to {await text("week-title-text")!r}')
+            # A 20 px mouse drag ends as a click on the day under it, which opens that day's sheet (GYM-306): close it.
+            if await box('day-sheet') is not None:
+                ok(await close_sheet(), f'{size} the sheet opened by a small mouse drag did not close')
             await mouse_drag('week-strip', 160, 0)
             ok(await text('week-title-text') == 'Last week', f'{size} a mouse drag right gave {await text("week-title-text")!r}')
             await mouse_drag('week-strip', -160, 0)
