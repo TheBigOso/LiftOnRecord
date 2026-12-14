@@ -7793,6 +7793,349 @@ GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-
 
 ---
 
+# The 2026-12-14 app flow (GYM-302 to GYM-311)
+
+Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, small Stats, small Leaderboards, then Favorites, Recent workouts and Saved workouts. The muscle groups get their own page and bottom button, Social moves into the menu, the Workout screen gets Start workout, and Social gets Coaches as Coming soon. None of it is built. Older tickets it overrides are listed in `docs/changes/GYM-311-wire-diagram.md` and carry a note on the wire diagram.
+
+## GYM-302 Home: remove the muscle group picker
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "We need to remove the muscle groups." It moves to its own bottom button and page. Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1023.
+- How to build it: take the muscle group picker off Home: the nine tiles with their stars and pictures, Clear, the Next: pick your exercises bar, and the Resume or stop question that Next opens. Home no longer selects muscle groups. The picker's new home is the Muscle group page (GYM-308), opened from the bottom bar (GYM-307).
+- This overrides the Home tiles in GYM-05, GYM-67, GYM-81 and GYM-86, and the tile parts of GYM-92, GYM-118, GYM-119, GYM-236 and GYM-276. Those tickets keep their status and carry a note on the wire diagram.
+- Build together with GYM-308 so the muscle groups are never missing from the app.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - What the Today card says once "Pick your muscle groups below" no longer fits, and whether the card stays on Home.
+  - Whether the Not trained lately card, which lists muscle groups, stays on Home.
+  - Whether the Add exercises first? question is still needed with no tiles on Home.
+  - Where the banner ad sits, since GYM-42 placed it after the muscle groups.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Home opens with no muscle group tiles, no Clear, no Next bar; Home search still finds muscle groups and exercises; a workout in progress still shows Resume and Stop on Home.
+- Edge cases: a brand new person, a workout in progress, an unfinished workout from an earlier day, offline, Free and Pro.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Home screen: no muscle group picker is drawn at any size.
+- Nothing on Home still points at tiles "below".
+**Acceptance**
+- [ ] Is the muscle group picker gone from Home?
+- [ ] Can the muscle groups still be reached in one tap from the bottom bar (GYM-307, GYM-308)?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-302.1 has passed.
+**Skill tasks**
+- [ ] GYM-302.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-302.2 Function review: go through each function review line and record the result.
+- [ ] GYM-302.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-302.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-303 Home: remove the day section under the calendar
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "remove the Monday no workout yet chest, back, shoulders, arms, legs, glutes, core. We need to remove that." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1024.
+- How to build it: take the day section off Home. That is the block under the week calendar with the day name ("Monday"), the line "No workout yet", and the row Chest, Back, Shoulders, Arms, Legs, Glutes, Core (in the app today: `gymbro/src/home/day-workouts.tsx`, built under GYM-272 and GYM-280).
+- The week calendar itself stays (GYM-306).
+- This overrides the day section in GYM-272 and GYM-280. Those tickets keep their status and carry a note on the wire diagram.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - Where a tapped day's workout shows now (GYM-306 keeps the tap).
+  - Whether the two buttons for the last two days under the strip stay, and what they open.
+  - How a coming day is planned without the row of muscle group chips (GYM-306).
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Home shows no day name, no "No workout yet" line and no row of muscle group chips under the calendar, on today, a past day and a coming day.
+- Edge cases: a day with a workout, a rest day, a planned day, a brand new person, offline.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Home screen: nothing is drawn between the calendar and the small Stats block (GYM-304).
+**Acceptance**
+- [ ] Is the day section ("Monday", "No workout yet" and the muscle group row) gone from Home?
+- [ ] Is the calendar still at the top, looking the same?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-303.1 has passed.
+**Skill tasks**
+- [ ] GYM-303.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-303.2 Function review: go through each function review line and record the result.
+- [ ] GYM-303.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-303.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-304 Home: small Stats, then small Leaderboards, right under the calendar
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home, 6 Stats, 7 Leaderboard
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "Stats and leaderboards. So stats goes first and then leaderboards." And: "the stats and leaderboards are going to be a small condensed version." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1025.
+- How to build it: right under the week calendar on Home, a small condensed Stats block, then a small condensed Leaderboards block. Tapping the Stats block opens the full Stats screen. Tapping the Leaderboards block opens the full Leaderboard screen.
+- Both read the data the full screens already read (Stats: GYM-10, GYM-144; Leaderboard: GYM-21, GYM-68). No new tables are asked for.
+- This changes the Home order in GYM-254 and GYM-280. Those tickets keep their status and carry a note on the wire diagram.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - Which numbers go in the small Stats block.
+  - What the small Leaderboards block shows.
+  - Whether the Last session card stays on Home as well as the small Stats block.
+  - What each block shows to a brand new person with no workouts, and with the server switched off.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the Stats block shows; tapping it opens Stats; the Leaderboards block shows under it; tapping it opens the Leaderboard; Back from each returns to Home.
+- Edge cases: no workouts yet, no friends, offline, a very long name or a very large number, Free and Pro.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Small Stats block: opens the full Stats screen on tap.
+- Small Leaderboards block: opens the full Leaderboard screen on tap.
+- Order on Home: calendar, Stats, Leaderboards.
+**Acceptance**
+- [ ] Under the calendar, is there a small Stats block and then a small Leaderboards block?
+- [ ] Does tapping each one open its full screen?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-304.1 has passed.
+**Skill tasks**
+- [ ] GYM-304.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-304.2 Function review: go through each function review line and record the result.
+- [ ] GYM-304.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-304.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-305 Home: Favorites, Recent workouts and Saved workouts at the bottom
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "Favorites go at the bottom, recent workouts go at the bottom, save workouts go on the bottom." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1026.
+- How to build it: Favorites, Recent workouts and Saved workouts stay on Home and sit at the bottom, under the small Stats and Leaderboards blocks (GYM-304). What each row does is not changed: a favorite or recent row opens its exercise, a saved workout row opens the saved workout.
+- This changes the Home order in GYM-14, GYM-254 and GYM-280. Those tickets keep their status and carry a note on the wire diagram.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - The order of the three.
+  - How many items each one shows, and whether each has a See all link.
+  - What shows for a brand new person with none of the three.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: each of the three lists shows at the bottom of Home; a row in each opens what it opened before; unstar still works in Favorites.
+- Edge cases: none saved, one item, a very long name, many items, offline, Free and Pro.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Home order: the three lists come after the small Stats and Leaderboards blocks.
+- Each row opens the same place as before this ticket.
+**Acceptance**
+- [ ] Are Favorites, Recent workouts and Saved workouts at the bottom of Home?
+- [ ] Does each row still open what it did before?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-305.1 has passed.
+**Skill tasks**
+- [ ] GYM-305.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-305.2 Function review: go through each function review line and record the result.
+- [ ] GYM-305.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-305.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-306 Home calendar: tap a day to see old workouts and schedule new ones
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home, 3a Workout history
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "The calendar will allow you to click and show you old workouts and schedule new workouts." The calendar keeps its place and look at the top of Home. Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1027.
+- How to build it: the week calendar stays at the top of Home, looking as it does now (GYM-272). Tapping a day shows the workouts done that day. Tapping a day also lets a new workout be scheduled on it.
+- Finished workouts and planned days are already kept on the phone (GYM-272, GYM-280), so no new data is asked for until the open points are answered.
+- The day section that showed this under the calendar is removed by GYM-303, so the place where a day opens has to be chosen first.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - Where a calendar day's detail opens (on Home, on Workout history, in a sheet).
+  - What is picked when a new workout is scheduled: muscle groups as in GYM-280, a saved workout, or exercises.
+  - Whether this and the past workouts list in GYM-277 are one piece of work.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: tap a past day with a workout and see it; tap a rest day; tap today; tap a coming day and schedule a workout; take a scheduled workout off again; page back and forward a week.
+- Edge cases: a day with two workouts, a day far in the past, a coming day next week, offline, a brand new person.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Calendar tap: a past day shows its old workouts.
+- Calendar tap: a coming day can have a workout scheduled, and it is still there after closing the app.
+**Acceptance**
+- [ ] Does tapping a day on the calendar show the old workouts from that day?
+- [ ] Can a new workout be scheduled on a day from the calendar?
+- [ ] Is the calendar still at the top of Home, looking the same?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-306.1 has passed.
+**Skill tasks**
+- [ ] GYM-306.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-306.2 Function review: go through each function review line and record the result.
+- [ ] GYM-306.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-306.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-307 Bottom bar: Home, Muscle group, Workout, Leaderboards, AI coach, and Social moves into the menu
+**Layer:** 1 (Browse and play)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** every screen with the bottom bar, 13 Menu
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): the bottom bar, left to right, is Home, Muscle group, Workout, Leaderboards, AI coach. The label is "Muscle group", not "Explorer". Social comes off the bar: "it should just be a part of the expansion menu, just like profile, workout settings, saved workouts, friends, etc." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1028.
+- How to build it: the five main buttons in `gymbro/src/shell/routes.ts` become Home, Muscle group, Workout, Leaderboards, AI coach, on the phone bottom bar, the tablet rail and the computer side menu. It was Home, Social, Workout, Leaderboard, AI coach. Muscle group opens the Muscle group page (GYM-308).
+- Social becomes a line in the expanding menu, the same on phone, tablet and computer (GYM-252), and opens the Social screen.
+- This overrides the bar in GYM-02, GYM-67, GYM-81 and GYM-95. Those tickets keep their status and carry a note on the wire diagram.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - Whether the button label changes from Leaderboard, as the app says today, to Leaderboards, as Ryan said it.
+  - Where the Social line sits in the menu, and whether Social and Friends stay two lines (Friends already opens Social, GYM-188).
+  - The icon for Muscle group.
+  - Which button is lit while Social is showing, now that it is not one of the five.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: each of the five buttons opens its screen from every screen that shows the bar; the Social menu line opens Social on phone, tablet and computer; the right button or line is lit.
+- Edge cases: a workout in progress (Workout opens it), 320 and 360 wide phones (the longer Muscle group label still fits on one line, GYM-255), sheets that cover the bar, Free and Pro.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Main buttons: Home, Muscle group, Workout, Leaderboards, AI coach, in that order at every size.
+- Menu: a Social line that opens Social.
+- No Social button on the bar, rail or main buttons.
+**Acceptance**
+- [ ] Does the bottom bar read Home, Muscle group, Workout, Leaderboards, AI coach?
+- [ ] Is Social a line in the menu, and does it open Social?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-307.1 has passed.
+**Skill tasks**
+- [ ] GYM-307.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-307.2 Function review: go through each function review line and record the result.
+- [ ] GYM-307.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-307.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-308 New Muscle group page with all the muscle groups to explore
+**Layer:** 1 (Browse and play)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** new screen: Muscle group (number 14 on the wire diagram, not settled)
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "what we need to do is create a new page called muscle group. And that should put all our muscle groups in, like an explorer option." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1029.
+- How to build it: a new page titled Muscle group that shows all the muscle groups. It opens from the Muscle group button on the bottom bar (GYM-307) and from Start workout (GYM-309). Tapping a group leads to its exercises.
+- The groups are the ones the app already has. No new data is asked for.
+- This brings back a muscle group page that GYM-81 removed. GYM-81 keeps its status and carries a note on the wire diagram.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - What tapping a group does beyond leading to its exercises.
+  - Whether several groups can be picked at once, with Clear and Next, as on the old Home tiles (GYM-86).
+  - Whether the tiles carry the star (GYM-87), the group pictures (GYM-236) and the days since line (GYM-276).
+  - Whether Cardio and Stretching show here.
+  - Whether Pick exercises keeps its own muscle groups step.
+  - The screen number.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the page opens from the bottom bar; every muscle group shows; tapping a group leads to its exercises; Back returns to where the person came from.
+- Edge cases: a workout in progress, groups with no exercises yet, offline, a 320 wide phone, Free and Pro.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Muscle group page: lists every muscle group.
+- Group tap: leads to that group's exercises.
+**Acceptance**
+- [ ] Is there a page called Muscle group with all the muscle groups?
+- [ ] Does the Muscle group button on the bottom bar open it?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-308.1 has passed.
+**Skill tasks**
+- [ ] GYM-308.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-308.2 Function review: go through each function review line and record the result.
+- [ ] GYM-308.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-308.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-309 Workout: a Start workout button above Give me a workout
+**Layer:** 2 (Train and track)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises (the screen the Workout button opens), Muscle group
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): the Workout screen stays the same, plus a Start workout button above Give me a workout: "that's when you would go to a muscle group and then exercise and then your workout." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1030.
+- How to build it: on the screen the Workout button opens (Pick exercises, whose first step holds the Give me a workout card from GYM-274), add a Start workout button above Give me a workout. Everything else on the screen stays the same.
+- The path is: Start workout, then Muscle group (the page from GYM-308), then Exercise (pick exercises), then Your workout.
+- Picks, sets, reps and weights are kept along the path as they are today (GYM-83).
+- Open point: Not settled yet, so none of these is built as a guess:
+  - What Start workout reads while a workout is running.
+  - Whether Pick exercises keeps its own muscle groups step once Start workout goes through the Muscle group page.
+  - Where Back to muscle groups goes (GYM-281).
+  - Whether the Start workout and Give me a workout buttons on Home's Today card stay.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Start workout shows above Give me a workout; tapping it opens the Muscle group page; picking a group opens the exercises; picking exercises opens Your workout; Back at each step goes one step back with nothing lost.
+- Edge cases: a workout in progress, nothing picked, Give me a workout used first, offline, a saved workout loaded.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Start workout: opens the Muscle group page.
+- Path: Muscle group, then Exercise, then Your workout, with picks kept.
+- Give me a workout: unchanged.
+**Acceptance**
+- [ ] Is there a Start workout button above Give me a workout on the Workout screen?
+- [ ] Does it lead to Muscle group, then Exercise, then Your workout?
+- [ ] Is the rest of the Workout screen the same as before?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-309.1 has passed.
+**Skill tasks**
+- [ ] GYM-309.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-309.2 Function review: go through each function review line and record the result.
+- [ ] GYM-309.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-309.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-310 Social: Coaches, shown as Coming soon
+**Layer:** 4 (Social and AI)
+**Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 8 Social
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): Social gets Coaches, real people: "where people online can become a real life coach, where you can hire somebody." For now: "the coaches menu will be shown as coming soon." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1031.
+- How to build it: a Coaches entry inside Social, marked Coming soon. It opens nothing yet.
+- These are real people, not the AI coach (GYM-19, GYM-79). The wording must keep the two apart.
+- No tables, payments or messages are built in this ticket.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - Everything about hiring coaches: who can become a coach, how they are checked, what a person pays and how, what the app takes, messages between coach and person, reviews, and the rules for a paid service in the app stores.
+  - Where the Coaches entry sits inside Social.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the Coaches entry shows inside Social; it reads Coming soon; tapping it opens nothing and breaks nothing.
+- Edge cases: a person with no friends, offline, Free and Pro, a screen reader (the entry says it is coming soon).
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Coaches entry: shown in Social with the words Coming soon.
+- Tap: nothing opens.
+**Acceptance**
+- [ ] Does Social show Coaches marked Coming soon?
+- [ ] Does tapping it open nothing?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-310.1 has passed.
+**Skill tasks**
+- [ ] GYM-310.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-310.2 Function review: go through each function review line and record the result.
+- [ ] GYM-310.3 `skill:design`: the mockup at phone, tablet and desktop for Ryan's OK, with the open points answered first.
+- [ ] GYM-310.4 `skill:expo-app`: the build, with its check script and the wire diagram inputs updated.
+
+---
+
+## GYM-311 Rework the wire diagram for the 2026-12-14 app flow
+**Layer:** 0 (Foundation)
+**Skills:** `skill:research`, `skill:qa`
+**Storyboard step:** the wire diagram (`design-source/wire-diagram`)
+**Build**
+- Asked for by Ryan on 2026-12-14 (voice): "we're going to need to rework the wire diagram." Words in quotation marks come from the notes of what he said aloud and may not be word for word. GitHub issue #1032.
+- How to build it: through the generator inputs only, never by editing `data.json` or `index.html` by hand. `build/rework-2026-12-14.json` holds the change of flow; `build/ticket-status-2026-12-14.json` carries every earlier record forward unchanged and adds GYM-302 to GYM-311; `build/issues-2026-12-14.json` adds issues #1023 to #1032.
+- On the diagram: Home in the new order (GYM-302 to GYM-306), the new bottom bar on every screen that shows it and Social in the Menu (GYM-307), the new Muscle group page (GYM-308), Start workout with its path (GYM-309), Coaches as Coming soon in Social (GYM-310).
+- Nothing is deleted. A removed control stays on its screen, struck through and tagged Removed, and says why and what it did before. Older tickets that the flow overrides keep their status and get a note.
+- Change note: `docs/changes/GYM-311-wire-diagram.md`.
+- Open point: Not settled yet, so none of these is built as a guess:
+  - GYM-285 to GYM-301 (`docs/tickets/`) are not on the wire diagram. Adding them is not part of this ticket.
+  - The screen number of the Muscle group page (the diagram uses 14, the next free number).
+  - The diagram was not opened in a real browser in this run, and the published copy of the diagram was not updated.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: `build_data.py`, `build_html.py` and `verify.py` run clean; each of GYM-302 to GYM-311 sits on at least one control or lane; the bottom bar reads the same on every screen that shows it.
+- Edge cases: a rework entry that matches no control stops the build; a removed control keeps its ticket tags.
+- Formatting checked 10 times at phone (390x844), tablet (820x1180) and desktop (1440x900): nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- `verify.py` prints RESULT: all checks passed.
+- The Removed filter lists the controls taken off Home and the Social button.
+**Acceptance**
+- [ ] Does the diagram show Home as calendar, small Stats, small Leaderboards, then Favorites, Recent workouts and Saved workouts?
+- [ ] Does every bottom bar on the diagram read Home, Muscle group, Workout, Leaderboards, AI coach?
+- [ ] Can each of GYM-302 to GYM-311 be found on the diagram?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-311.1 has passed.
+**Skill tasks**
+- [ ] GYM-311.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-311.2 Function review: go through each function review line and record the result.
+- [ ] GYM-311.3 Open the page in a real browser at phone, tablet and desktop, and publish it for Ryan.
+
+---
 ## GYM-256 Signing in brings back everything you did before
 **Layer:** 2 (Train and track)
 **Skills:** `skill:auth`, `skill:expo-app`, `skill:postgres`, `skill:qa`

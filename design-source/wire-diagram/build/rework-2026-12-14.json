@@ -1,0 +1,410 @@
+{
+ "day": "2026-12-14",
+ "ticket": "GYM-311",
+ "about": "The new app flow Ryan set out by voice on 2026-12-14 (GYM-302 to GYM-311). build_data.py applies this file after the ticket controls are added. removed: the control stays on the diagram, struck through and tagged Removed, with why and what it did before. changed: a note is put in front of what the control did before. relabel_everywhere: the same wording swap on every screen. ticket_notes: a line shown on an older ticket that this flow overrides or changes; the ticket status is not touched. Nothing here is built in the app yet.",
+ "new_boards": [
+  {
+   "board": "MuscleGroup",
+   "number": "14",
+   "title": "Muscle group",
+   "after": "History",
+   "purpose": "New page, not built (GYM-308). Ryan, 2026-12-14: \"create a new page called muscle group. And that should put all our muscle groups in, like an explorer option.\" Opened from the second bottom button (GYM-307) and from Start workout (GYM-309). The screen number 14 is only the next free number."
+  }
+ ],
+ "purposes": {
+  "Home": "The first screen after sign in. New order asked for on 2026-12-14 and not built yet (GYM-302 to GYM-306): the week calendar at the top, a small Stats block, a small Leaderboards block, then Favorites, Recent workouts and Saved workouts at the bottom. The muscle group picker and the day section under the calendar come off Home.",
+  "Social": "Shows what friends have been doing, lets the user give kudos, and is the one place to find, add and manage friends. From 2026-12-14 (not built yet) it opens from a line in the Menu, not from the bottom bar (GYM-307), and gets a Coaches entry marked Coming soon (GYM-310)."
+ },
+ "section_names": [
+  {
+   "board": "Home",
+   "from": "Muscle groups",
+   "to": "Muscle groups (removed from Home, GYM-302)"
+  }
+ ],
+ "section_order": {
+  "Home": [
+   "Search and focus",
+   "Week calendar",
+   "Stats (small)",
+   "Leaderboards (small)",
+   "Today card",
+   "Banner ad",
+   "Not trained lately",
+   "Last session",
+   "Favorites",
+   "Recent workouts",
+   "Saved workouts",
+   "Muscle groups (removed from Home, GYM-302)"
+  ]
+ },
+ "removed": [
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Muscle group tiles (Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio, Stretching)",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Star on each muscle group tile",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Clear",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Next: pick your exercises",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Resume or stop question",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built. This question showed when Next was pressed on the picker."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Resume my workout",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built. This button was in the question that Next opened."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Stop it and pick new exercises",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built. This button was in the question that Next opened."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Cancel",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built. This button was in the question that Next opened."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Picture of the muscle group on each tile",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built. Not settled yet: whether the tiles on the Muscle group page use the same pictures (GYM-236)."
+  },
+  {
+   "board": "Home",
+   "section": "Muscle groups",
+   "label": "Days since you trained it, on each muscle group tile",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built. Not settled yet: whether this line moves to the tiles on the Muscle group page (GYM-276)."
+  },
+  {
+   "board": "Home",
+   "section": "Week calendar",
+   "label": "Tap a day: that day's workout, or Rest day",
+   "tickets": [
+    "GYM-303"
+   ],
+   "why": "Ryan, 2026-12-14: \"remove the Monday no workout yet chest, back, shoulders, arms, legs, glutes, core. We need to remove that.\" It is still in the app until that ticket is built. Tapping a day still shows old workouts under GYM-306; where that opens is not settled yet."
+  },
+  {
+   "board": "Home",
+   "section": "Week calendar",
+   "label": "Plan a coming day: muscle group chips",
+   "tickets": [
+    "GYM-303"
+   ],
+   "why": "Ryan, 2026-12-14: \"remove the Monday no workout yet chest, back, shoulders, arms, legs, glutes, core. We need to remove that.\" It is still in the app until that ticket is built. Scheduling a new workout on a day stays under GYM-306; how it is done is not settled yet."
+  },
+  {
+   "board": "Home",
+   "section": "Week calendar",
+   "label": "Home order",
+   "tickets": [
+    "GYM-302",
+    "GYM-303",
+    "GYM-304",
+    "GYM-305"
+   ],
+   "why": "Overridden by the Home order Ryan set on 2026-12-14 (see Home order from 2026-12-14). This older order from GYM-280 and GYM-254 is what the app shows until the new tickets are built."
+  },
+  {
+   "board": "Home",
+   "section": "Navigation",
+   "label": "Social",
+   "tickets": [
+    "GYM-307"
+   ],
+   "why": "Ryan, 2026-12-14: Social comes off the bottom bar and becomes a line in the expanding menu. Muscle group takes its place. It is still in the app until that ticket is built."
+  },
+  {
+   "board": "Board",
+   "section": "Navigation",
+   "label": "Social",
+   "tickets": [
+    "GYM-307"
+   ],
+   "why": "Ryan, 2026-12-14: Social comes off the bottom bar and becomes a line in the expanding menu. Muscle group takes its place. It is still in the app until that ticket is built."
+  },
+  {
+   "board": "Menu",
+   "section": "Home screen behind the menu",
+   "label": "Muscle group tiles (9) with a star on each",
+   "tickets": [
+    "GYM-302"
+   ],
+   "why": "Ryan, 2026-12-14: \"We need to remove the muscle groups.\" The picker moves to the Muscle group page (GYM-308). It is still in the app until that ticket is built."
+  }
+ ],
+ "changed": [
+  {
+   "board": "Home",
+   "section": "Week calendar",
+   "label": "This week card: seven days, a dot on each day you trained",
+   "note": "Stays as it is: Ryan, 2026-12-14, keeps the calendar in its place at the top with the same look (GYM-306).",
+   "tickets": [
+    "GYM-306"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Week calendar",
+   "label": "The last two days (two buttons under the strip)",
+   "note": "Touched by GYM-303: tapping one of these showed that day in the day section, which is removed. Not settled yet: whether these two buttons stay and what they open.",
+   "tickets": [
+    "GYM-303"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Today card: Build today's workout, or Your workout today",
+   "note": "Touched by GYM-302: the card tells the person to pick muscle groups below, and the picker is no longer on Home. Not settled yet: whether the Today card stays on Home and what it says.",
+   "tickets": [
+    "GYM-302"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Start workout",
+   "note": "Touched by GYM-302 and GYM-309: with no tiles on Home the Add exercises question has nothing to ask about, and Start workout is now asked for on the Workout screen. Not settled yet: whether this Home button stays.",
+   "tickets": [
+    "GYM-302"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Add exercises first? question",
+   "note": "Touched by GYM-302: this question is about muscle group tiles selected on Home, which are removed. Not settled yet: whether it is still needed.",
+   "tickets": [
+    "GYM-302"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Workout in progress card",
+   "note": "Touched by GYM-302: the card says the muscle groups are already selected below, and the picker is no longer on Home. Not settled yet: its new wording.",
+   "tickets": [
+    "GYM-302"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Start workout, or Resume and Stop workout",
+   "note": "Touched by the 2026-12-14 Home order: GYM-254 put this one main action at the top of Home, and the new order starts with the calendar, Stats and Leaderboards. Not settled yet: whether it stays on Home and where."
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Give me a workout (when nothing is picked yet)",
+   "note": "Touched by GYM-309: Start workout goes above Give me a workout on the Workout screen. Ryan did not mention this Home button. Not settled yet: whether it stays on Home."
+  },
+  {
+   "board": "Home",
+   "section": "Not trained lately",
+   "label": "Not trained lately card (GYM-276, issue #906)",
+   "note": "Touched by GYM-302: this card lists muscle groups on Home. Ryan did not mention it on 2026-12-14. Not settled yet: whether it stays on Home or moves to the Muscle group page."
+  },
+  {
+   "board": "Home",
+   "section": "Saved workouts",
+   "label": "Saved workout rows (up to three) and See all",
+   "note": "Stays, at the bottom of Home (GYM-305). Not settled yet: whether it still shows up to three.",
+   "tickets": [
+    "GYM-305"
+   ]
+  },
+  {
+   "board": "Home",
+   "section": "Last session",
+   "label": "Last session card",
+   "note": "Touched by GYM-304: a small Stats block now sits right under the calendar. Not settled yet: whether the Last session card stays on Home as well."
+  },
+  {
+   "board": "Home",
+   "section": "Navigation",
+   "label": "Leaderboard",
+   "note": "Ryan, 2026-12-14, named this button Leaderboards (GYM-307). The app says Leaderboard today. Not settled yet: whether the label changes.",
+   "tickets": [
+    "GYM-307"
+   ],
+   "new_label": "Leaderboards"
+  },
+  {
+   "board": "Board",
+   "section": "Navigation",
+   "label": "Leaderboard",
+   "note": "Ryan, 2026-12-14, named this button Leaderboards (GYM-307). The app says Leaderboard today. Not settled yet: whether the label changes.",
+   "tickets": [
+    "GYM-307"
+   ],
+   "new_label": "Leaderboards"
+  },
+  {
+   "board": "Menu",
+   "section": "Menu lines",
+   "label": "Friends",
+   "note": "Touched by GYM-307: Social gets its own menu line, and this Friends line already opens Social. Not settled yet: whether Social and Friends stay two lines.",
+   "tickets": [
+    "GYM-307"
+   ]
+  },
+  {
+   "board": "Menu",
+   "section": "Menu lines",
+   "label": "Lit line for the screen under the menu",
+   "note": "Touched by GYM-307: Social is lit as a menu line, no longer as a main button, and Muscle group is a main button that can be lit.",
+   "tickets": [
+    "GYM-307"
+   ]
+  },
+  {
+   "board": "Menu",
+   "section": "Computer side menu only",
+   "label": "AI coach",
+   "note": "Touched by GYM-307: the one menu from GYM-252 also gets the Social line, the same on phone, tablet and computer.",
+   "tickets": [
+    "GYM-307"
+   ]
+  },
+  {
+   "board": "Player",
+   "section": "Top bar and workout strip",
+   "label": "Back to muscle groups",
+   "note": "Touched by GYM-308 and GYM-309: muscle groups now have their own page. Not settled yet: whether this button opens the Muscle group page or the muscle group step of Pick exercises.",
+   "tickets": [
+    "GYM-308"
+   ]
+  },
+  {
+   "board": "Group",
+   "section": "Top of the muscle groups step",
+   "label": "Step switch (muscle groups, exercises, Your workout)",
+   "note": "Touched by GYM-309: Start workout goes to the Muscle group page first, then Exercise, then Your workout. Not settled yet: whether Pick exercises keeps its own muscle groups step.",
+   "tickets": [
+    "GYM-309"
+   ]
+  },
+  {
+   "board": "Group",
+   "section": "Pick muscle groups",
+   "label": "Muscle group tiles (Chest, Back, Shoulders, Arms, Legs, Glutes, Core)",
+   "note": "Touched by GYM-308: all the muscle groups now have their own page. Not settled yet: whether these tiles stay on Pick exercises as well.",
+   "tickets": [
+    "GYM-308"
+   ]
+  },
+  {
+   "board": "Group",
+   "section": "Pick muscle groups",
+   "label": "Picture of the muscle group on each tile",
+   "note": "Touched by GYM-308: not settled yet whether the tiles on the Muscle group page use these pictures and whether the tiles here stay.",
+   "tickets": [
+    "GYM-308"
+   ]
+  },
+  {
+   "board": "Group",
+   "section": "Workout ideas",
+   "label": "Give me a workout card (GYM-274, issue #905)",
+   "note": "Touched by GYM-309: a Start workout button goes above this card. The card itself stays the same.",
+   "tickets": [
+    "GYM-309"
+   ]
+  }
+ ],
+ "relabel_everywhere": [
+  {
+   "find": "Home, Social, Workout, Leaderboard, AI coach",
+   "replace": "Home, Muscle group, Workout, Leaderboards, AI coach",
+   "tickets": [
+    "GYM-307"
+   ],
+   "expect": 15,
+   "note": "Changed on 2026-12-14 by GYM-307, not built yet: the five main buttons were Home, Social, Workout, Leaderboard, AI coach. Muscle group takes the place of Social and opens the Muscle group page (GYM-308). Social opens from a Menu line. Ryan said Leaderboards; the app says Leaderboard today."
+  }
+ ],
+ "ticket_notes": {
+  "GYM-02": "The app shell built the five main buttons as Home, Social, Workout, Leaderboard, AI coach. GYM-307 changes them to Home, Muscle group, Workout, Leaderboards, AI coach and moves Social into the menu.",
+  "GYM-05": "Its Home layout (search, muscle group tiles, favorites, recent workouts, last session) is overridden: GYM-302 takes the tiles off Home and GYM-304 and GYM-305 set a new order.",
+  "GYM-14": "Its Home order for Favorites is overridden: GYM-305 puts Favorites at the bottom of Home with Recent workouts and Saved workouts. Stars on the Home muscle group tiles go with the tiles (GYM-302).",
+  "GYM-42": "It places a banner ad on Home after the muscle groups. GYM-302 takes the muscle groups off Home, so that place is not settled yet.",
+  "GYM-49": "Its checklist names an older bottom bar. The bar changes again under GYM-307.",
+  "GYM-67": "Its bottom bar (Home, Social, Workout, Leaderboard, Coach) is overridden by GYM-307: Muscle group takes the place of Social. It also says Home keeps its muscle group tiles, which GYM-302 removes.",
+  "GYM-69": "The new Muscle group page (GYM-308) needs a screen number. The diagram uses 14 only because it is the next free number.",
+  "GYM-72": "It describes the bottom bar as Home, Social, Workout, Leaderboard, Coach. The bar changes under GYM-307; the Finish workout button itself is not touched.",
+  "GYM-81": "It removed the separate muscle group page and kept Social in the five buttons. GYM-308 brings a Muscle group page back and GYM-307 swaps Social for it. It also has the Home tiles open Pick exercises, and GYM-302 removes those tiles.",
+  "GYM-86": "Its Home picker (tap a tile to select, Clear, Next: pick your exercises) is removed from Home by GYM-302. Not settled yet: how much of it the Muscle group page keeps (GYM-308).",
+  "GYM-92": "It shows the workout in progress with its muscle groups already selected on Home and a question on Next. GYM-302 removes the Home picker, so that part is not settled yet.",
+  "GYM-93": "It describes Home with muscle groups selected or not. GYM-302 removes the muscle groups from Home.",
+  "GYM-95": "The five main buttons it places on every screen change under GYM-307, and Social becomes a menu line.",
+  "GYM-118": "Its Today card says \"Pick your muscle groups below\", and GYM-302 takes the muscle groups off Home. GYM-309 asks for Start workout on the Workout screen. Not settled yet: whether the Today card stays on Home.",
+  "GYM-119": "Its question shows when muscle group tiles are selected on Home. GYM-302 removes those tiles, so whether the question is still needed is not settled yet.",
+  "GYM-188": "It named the menu line for the Social page Friends. GYM-307 adds a Social line to the menu. Not settled yet: whether Social and Friends stay two lines.",
+  "GYM-236": "The muscle group pictures are built on the Home tiles and the Pick exercises tiles. GYM-302 takes the tiles off Home; the muscle groups now live on the Muscle group page (GYM-308). Not settled yet: whether that page uses the same pictures.",
+  "GYM-252": "The one menu gets a new Social line on phone, tablet and computer (GYM-307), and the five main buttons under it change. The lit line rule now has to cover Social as a menu line and Muscle group as a main button.",
+  "GYM-254": "Its Home order (one main action, then the tiles, then your workouts, then a small stats glance) is overridden by the 2026-12-14 order: calendar, small Stats, small Leaderboards, then Favorites, Recent workouts and Saved workouts (GYM-302 to GYM-305). Saved workouts on Home stays.",
+  "GYM-255": "Its check that the bottom bar labels fit on one line at 360 wide has to be run again with the longer Muscle group label (GYM-307).",
+  "GYM-272": "The week calendar stays at the top of Home with the same look (GYM-306). The day section under it, which showed the tapped day or Rest day, is removed by GYM-303. Its place above the muscle group tiles no longer applies (GYM-302).",
+  "GYM-274": "GYM-309 puts a Start workout button above Give me a workout on the Workout screen. Not settled yet: whether the Give me a workout button on Home stays.",
+  "GYM-276": "It asked for a days since line on the Home muscle group tiles and built the Not trained lately card on Home. GYM-302 takes the tiles off Home; they now live on the Muscle group page (GYM-308). Not settled yet: whether the line and the card move there.",
+  "GYM-277": "Close to GYM-306, which asks for a tap on a calendar day to show old workouts. Not settled yet: whether the two are one piece of work.",
+  "GYM-280": "Its Home order (calendar, then muscle groups, then the day's workout) is overridden by the 2026-12-14 order (GYM-302 to GYM-305). The day section with the muscle group chips for planning a day is removed by GYM-303. Planning a day stays as an ask under GYM-306, in a place not settled yet.",
+  "GYM-281": "Back to muscle groups opens the muscle group step of Pick exercises. Muscle groups now have their own page (GYM-308), and Start workout goes through it (GYM-309). Not settled yet: where this button goes."
+ }
+}
