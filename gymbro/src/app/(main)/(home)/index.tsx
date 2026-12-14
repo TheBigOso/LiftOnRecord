@@ -19,119 +19,89 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
 import { Favorites, RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
-import { LastSession } from '@/home/last-session';
+import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
 import { SearchBox } from '@/home/search-box';
 import { TodayCard } from '@/home/today-card';
 import { useWeek, WeekStrip } from '@/home/week-strip';
-import { hasSavedWorkouts, homeLayout, homeSections } from '@/home/home-layout';
-import { useSaved } from '@/pick/saved/saved-store';
+import { homeLayout } from '@/home/home-layout';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { setSession, useSession } from '@/state/session';
+import { setSession } from '@/state/session';
 import { screens } from '@/shell/routes';
 
-/** The right column beside the calendar and tiles on a computer. */
-const sideWidth = 400;
 
 export default function Screen() {
   const size = useScreenSize();
-  const session = useSession();
-  const saved = useSaved();
-  // Leaving Home empties the search box, so coming back shows the normal Home. It also clears Home's short
+    // Leaving Home empties the search box, so coming back shows the normal Home. It also clears Home's short
   // message (what a stop saved, Workout settings saved): with the picker gone nothing else would clear it (GYM-302).
   useFocusEffect(
     useCallback(() => () => setSession({ searchText: '', todayMessage: '' }), [])
   );
   const [width, setWidth] = useState(0);
   const wide = size !== 'phone';
-  const { twoColumns, besideTiles } = homeLayout(size, width);
+  const { twoColumns, threeColumns } = homeLayout(size, width);
   const week = useWeek();
-
-  // A brand new person: no history, so no recent workouts, no last session and (usually) nothing starred or saved.
-  const { isNew, showFavorites, showSaved } = homeSections(
-    session.history.length,
-    session.starredExercises.length,
-    hasSavedWorkouts(saved)
-  );
 
   // GYM-303 (Ryan, 2026-12-14): the day section under the calendar is gone (the day name, "No workout yet" and
   // the row of muscle groups). The planned days data and its code stay in useWeek.
   const top = <WeekStrip week={week} />;
-  const recent = <RecentWorkouts />;
-  const saves = showSaved ? <SavedOnHome /> : null;
-  const favorites = showFavorites ? <Favorites /> : null;
-  const glance = (
+  // GYM-304 (Ryan, 2026-12-14): right under the calendar a small Stats block, then a small Leaderboards block.
+  // Side by side from 640 wide, one under the other on a phone. Stats replaces the Last session glance.
+  const glances = (
+    <View style={twoColumns ? styles.row : styles.section} testID="home-glances">
+      <View style={twoColumns ? styles.part : undefined}>
+        <StatsGlance />
+      </View>
+      <View style={twoColumns ? styles.part : undefined}>
+        <LeaderboardGlance />
+      </View>
+    </View>
+  );
+  // GYM-305 (Ryan, 2026-12-14): Favorites, Recent workouts and Saved workouts go at the bottom, in the order he
+  // said them. All three always show, each with its own empty line, so the order never changes from person to
+  // person. Three columns on a computer, Favorites beside Recent workouts on a tablet, one column on a phone.
+  let lists: ReactNode;
+  if (threeColumns) {
+    lists = (
+      <View style={styles.row} testID="home-lists">
+        <View style={styles.part}><Favorites /></View>
+        <View style={styles.part}><RecentWorkouts /></View>
+        <View style={styles.part}><SavedOnHome /></View>
+      </View>
+    );
+  } else if (twoColumns) {
+    lists = (
+      <View style={styles.section} testID="home-lists">
+        <View style={styles.row}>
+          <View style={styles.part}><Favorites /></View>
+          <View style={styles.part}><RecentWorkouts /></View>
+        </View>
+        <SavedOnHome />
+      </View>
+    );
+  } else {
+    lists = (
+      <View style={styles.section} testID="home-lists">
+        <Favorites />
+        <RecentWorkouts />
+        <SavedOnHome />
+      </View>
+    );
+  }
+
+  // The order, top to bottom: week calendar, small Stats, small Leaderboards, Favorites, Recent workouts, Saved
+  // workouts. The Resume card only shows while there is a workout to resume. The banner ad (Free plan only) and
+  // the Pro ends card (a cancelled Pro's last 14 days) are notices about the plan, so they come after everything.
+  const body = (
     <>
-      <LastSession />
+      {top}
+      <TodayCard wide={twoColumns} resumeOnly />
+      {glances}
+      {lists}
+      <BannerAd />
       <ProEndsCard />
     </>
   );
-
-  let body: ReactNode;
-  if (besideTiles) {
-    body = (
-      <>
-        <View style={styles.row}>
-          <View style={[styles.main, styles.section]}>{top}</View>
-          <View style={[styles.side, styles.section]}>
-            <TodayCard resumeOnly />
-            <BannerAd />
-          </View>
-        </View>
-        <View style={styles.row}>
-          {favorites ? <View style={styles.third}>{favorites}</View> : null}
-          <View style={styles.third}>{recent}</View>
-          <View style={styles.third}>
-            {saves}
-            {glance}
-          </View>
-        </View>
-      </>
-    );
-  } else if (twoColumns && isNew) {
-    // A new person: the first workout card takes the full width, so no half-empty row.
-    body = (
-      <>
-        {top}
-        <TodayCard wide resumeOnly />
-        <BannerAd />
-        {favorites}
-        {recent}
-        {saves}
-        {glance}
-      </>
-    );
-  } else if (twoColumns) {
-    body = (
-      <>
-        {top}
-        <TodayCard wide resumeOnly />
-        <BannerAd />
-        <View style={styles.row}>
-          <View style={styles.half}>
-            {favorites ?? recent}
-            {saves}
-          </View>
-          <View style={styles.half}>
-            {favorites ? recent : null}
-            {glance}
-          </View>
-        </View>
-      </>
-    );
-  } else {
-    body = (
-      <>
-        {top}
-        <TodayCard resumeOnly />
-        <BannerAd />
-        {favorites}
-        {recent}
-        {saves}
-        {glance}
-      </>
-    );
-  }
 
   return (
     <View
@@ -156,8 +126,5 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.xxl },
   section: { gap: spacing.xxl },
   row: { flexDirection: 'row', gap: spacing.xl, alignItems: 'flex-start' },
-  main: { flex: 1, minWidth: 0 },
-  side: { width: sideWidth, flexShrink: 0 },
-  half: { flex: 1, minWidth: 0, gap: spacing.xxl },
-  third: { flex: 1, minWidth: 0, gap: spacing.xl },
+  part: { flex: 1, minWidth: 0 },
 });
