@@ -335,7 +335,8 @@ async def later_steps(a, b, state, size):
             await a.tap('find-me')
         on = await until(lambda: sql("select let_people_find_me from sharing_settings where user_id = :'a0'", a.id) == 't', 10)
         ok(on, 'Let people find me did not reach the server')
-        await b.tap('main-social')
+        # Social is a Menu line since it left the main buttons (GYM-307).
+        await b.menu('social')
         await b.pg.fill(T('friend-search'), a.tag)
         ok(await b.seen(f'search-result-{a.id}', 10), f'search for {a.tag} did not find the first person')
         await b.tap(f'request-{a.id}')
