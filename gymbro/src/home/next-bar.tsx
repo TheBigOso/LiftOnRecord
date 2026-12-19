@@ -14,8 +14,11 @@ import { openPickExercises } from '@/pick/enter';
 import { setSession, useSession } from '@/state/session';
 import { stopWorkout } from '@/workout/store';
 
-/** On Home the bar opens Pick exercises. On Pick exercises (`onPick`) it moves to the exercise step instead. */
-export function NextBar({ onPick }: { onPick?: () => void }) {
+/**
+ * On Home the bar opens Pick exercises. On Pick exercises (`onPick`) it moves to the exercise step instead.
+ * `canOpen` is asked before Pick exercises opens; false keeps the person where they are (the Muscle group page, GYM-308).
+ */
+export function NextBar({ onPick, canOpen }: { onPick?: () => void; canOpen?: () => boolean }) {
   const session = useSession();
   const goTo = useGoTo();
   const asking = !onPick && session.resumeOrStopAsk && session.workoutInProgress;
@@ -26,6 +29,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
       onPick();
       return;
     }
+    if (canOpen && !canOpen()) return;
     if (session.workoutInProgress) {
       setSession({ resumeOrStopAsk: true });
       return;

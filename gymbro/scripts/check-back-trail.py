@@ -36,6 +36,7 @@ def compile_to(out):
         'compilerOptions': {
             'target': 'es2022', 'module': 'nodenext', 'moduleResolution': 'nodenext', 'rootDir': SRC, 'outDir': out,
             'noCheck': True, 'isolatedModules': True, 'skipLibCheck': True, 'esModuleInterop': True,
+            'paths': {'@/*': [os.path.join(SRC, '*')]},
         },
         'files': [os.path.join(SRC, t) for t in TESTS],
     }
@@ -45,7 +46,31 @@ def compile_to(out):
     tsc = os.path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc')
     r = subprocess.run(['node', tsc, '-p', path], capture_output=True, text=True, cwd=ROOT)
     ok(r.returncode == 0, 'compile failed: ' + r.stdout[-2000:] + r.stderr[-2000:])
+    if r.returncode == 0:
+        unalias(out)
     return r.returncode == 0
+
+
+def unalias(out):
+    """require("@/a/b") becomes require("../a/b"), relative to each compiled file (node does not know the alias).
+    routes.ts imports @/plan/everyone-pro since GYM-278, which this check could not load until GYM-307 added this."""
+    for folder, _, names in os.walk(out):
+        for name in names:
+            if not name.endswith('.js'):
+                continue
+            path = os.path.join(folder, name)
+            with open(path) as f:
+                text = f.read()
+
+            def swap(m):
+                target = os.path.join(out, m.group(2))
+                rel = os.path.relpath(target, folder).replace(os.sep, '/')
+                return f'{m.group(1)}{rel if rel.startswith(".") else "./" + rel}{m.group(3)}'
+
+            changed = re.sub(r'(require\(["\'])@/([^"\']+)(["\']\))', swap, text)
+            if changed != text:
+                with open(path, 'w') as f:
+                    f.write(changed)
 
 
 def run_tests(out, times):

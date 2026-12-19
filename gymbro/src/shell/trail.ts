@@ -19,8 +19,8 @@ import { useEffect, useRef } from 'react';
 
 import { getSession, setSession, useSession } from '@/state/session';
 
-import { backTargetFor, trailChange, type BackTarget, type Move } from './back-trail';
-import { screenForPath, type ScreenInfo } from './routes';
+import { backTargetFor, muscleGroupBack, trailChange, type BackTarget, type Move } from './back-trail';
+import { screenForPath, screens, type ScreenInfo } from './routes';
 
 export { backTargetFor, nextTrail, pickStepNames, type BackTarget, type Move } from './back-trail';
 
@@ -55,6 +55,8 @@ export function useTrailKeeper() {
 
 /** The back button of `screen`: where it goes and what it says (see backTargetFor in back-trail.ts). */
 export function useBackTarget(screen: ScreenInfo | undefined): BackTarget | undefined {
-  const { trail, pickStepLeft } = useSession();
+  const { trail, pickStepLeft, startWorkoutFlow } = useSession();
+  // The Muscle group page has a back button only in the Start workout flow (GYM-309).
+  if (screen?.path === screens.muscleGroup.path) return muscleGroupBack(startWorkoutFlow);
   return backTargetFor(screen, trail, pickStepLeft);
 }

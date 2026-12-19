@@ -30,7 +30,8 @@ export function StepSwitch() {
             accessibilityState={{ selected: on }}
             aria-selected={on}
             testID={`step-${step.key}`}
-            onPress={() => setSession({ pickStep: step.key })}
+            // Leaving the Muscle groups step by the switch: Back on the exercise step returns to it (GYM-308).
+            onPress={() => setSession(pickStep === 'groups' ? { pickStep: step.key, exercisesFrom: 'groups' } : { pickStep: step.key })}
             style={({ pressed }) => [styles.tab, on && styles.tabOn, pressed && styles.pressed]}>
             <Text numberOfLines={1} style={[styles.number, on && styles.textOn]}>
               {index + 1}

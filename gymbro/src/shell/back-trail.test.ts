@@ -7,8 +7,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { backTargetFor, longest, nextTrail, pickStepNames, trailChange } from './back-trail';
-import { screens, type ScreenInfo } from './routes';
+import { backTargetFor, exercisesBackToMuscleGroup, longest, muscleGroupBack, nextTrail, pickStepNames, trailChange } from './back-trail';
+import { activeNavKey, mainButtons, menuLines, screens, type ScreenInfo } from './routes';
 
 const s = screens as Record<string, ScreenInfo>;
 const P = {
@@ -19,6 +19,7 @@ const P = {
   leaderboard: s.leaderboard.path,
   profile: s.profile.path,
   social: s.social.path,
+  muscle: s.muscleGroup.path,
 };
 const state = (trail: string[], pickStep: 'groups' | 'exercises' | 'workout' = 'groups', pickStepLeft: 'groups' | 'exercises' | 'workout' = 'groups') => ({
   trail,
@@ -109,7 +110,7 @@ test('a fresh load or a link with no history shows the screen’s own parent, na
 });
 
 test('main places have no back button', () => {
-  for (const key of ['home', 'pickExercises', 'leaderboard', 'social', 'coach']) {
+  for (const key of ['home', 'muscleGroup', 'pickExercises', 'leaderboard', 'social', 'coach']) {
     assert.equal(backTargetFor(s[key], [P.home, P.stats, s[key].path], 'groups'), undefined, key);
   }
 });
@@ -137,4 +138,39 @@ test('the Developer panel’s "came from" skips the Menu and the panel itself', 
   assert.equal(trailChange(state([P.social]), s.menu, s.social, 'forward').lastScreen, undefined);
   assert.equal(trailChange(state([P.social]), s.developer, s.menu, 'forward').lastScreen, undefined);
   assert.equal(trailChange(state([P.social]), s.stats, s.social, 'forward').lastScreen, P.stats);
+});
+
+test('the five main buttons, in Ryan’s order: Home, Muscle group, Workout, Leaderboard, AI coach (GYM-307)', () => {
+  assert.deepEqual(mainButtons.map((button) => button.label), ['Home', 'Muscle group', 'Workout', 'Leaderboard', 'AI coach']);
+  assert.deepEqual(mainButtons.map((button) => button.path), [P.home, P.muscle, P.pick, P.leaderboard, s.coach.path]);
+  assert.equal(mainButtons.some((button) => button.label === 'Social'), false, 'Social is off the bar');
+});
+
+test('Social is a Menu line beside Friends, and it is the one control lit on Social at every size (GYM-307)', () => {
+  const keys = menuLines.map((line) => line.key);
+  assert.equal(menuLines.find((line) => line.key === 'social')?.path, P.social);
+  assert.equal(menuLines.find((line) => line.key === 'social')?.label, 'Social');
+  assert.equal(keys.indexOf('social') + 1, keys.indexOf('friends'), 'Social sits just before Friends');
+  // The computer side menu shows the main buttons too: Social has none now, so its line is lit, not a button.
+  assert.deepEqual(activeNavKey(s.social, undefined, menuLines, true), { line: 'social' });
+  assert.deepEqual(activeNavKey(s.social, undefined, menuLines, false), { line: 'social' });
+  assert.deepEqual(activeNavKey(s.muscleGroup, undefined, menuLines, true), { main: 'muscle' });
+  assert.deepEqual(activeNavKey(s.muscleGroup, undefined, menuLines, false), {}, 'no menu line for the Muscle group page');
+});
+
+test('the Muscle group page goes back to the Workout screen only in the Start workout flow (GYM-309)', () => {
+  assert.deepEqual(muscleGroupBack(true), { label: 'Workout', path: P.pick });
+  assert.equal(muscleGroupBack(false), undefined, 'opened from its main button it is a main place: no back button');
+});
+
+test('Back on the exercise step returns to the Muscle group page only when it was opened from it (GYM-308, GYM-309)', () => {
+  // Start workout: Workout screen, Muscle group page, then Next opens Pick exercises.
+  const trail = walk([[P.pick, 'forward'], [P.muscle, 'forward'], [P.pick, 'forward']]);
+  assert.deepEqual(trail, [P.muscle, P.pick]);
+  assert.equal(exercisesBackToMuscleGroup('muscle-group', trail), true);
+  assert.equal(exercisesBackToMuscleGroup('groups', trail), false, 'opened from its own Muscle groups step');
+  assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.muscle, P.home, P.pick]), false, 'opened from Home');
+  assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.pick]), false, 'a fresh load');
+  // Going back to the page cuts the trail, so Back never loops.
+  assert.deepEqual(nextTrail(trail, P.muscle, 'back'), [P.muscle]);
 });
