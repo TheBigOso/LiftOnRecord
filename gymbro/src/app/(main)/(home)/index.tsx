@@ -27,6 +27,7 @@ import { TodayCard } from '@/home/today-card';
 import { useWeek, WeekStrip } from '@/home/week-strip';
 import { homeLayout } from '@/home/home-layout';
 import { useScreenSize } from '@/hooks/use-screen-size';
+import { areaHidden } from '@/slim/slim-loop';
 import { setSession } from '@/state/session';
 import { screens } from '@/shell/routes';
 
@@ -54,7 +55,15 @@ export default function Screen() {
   const top = <WeekStrip week={week} />;
   // GYM-304 (Ryan, 2026-12-14): right under the calendar a small Stats block, then a small Leaderboards block.
   // Side by side from 640 wide, one under the other on a phone. Stats replaces the Last session glance.
-  const glances = (
+  // GYM-314 (Ryan, 2026-12-19, "no leaderboard"): the Leaderboards block is off, so Stats takes the whole width
+  // and no empty column is left. Nothing is deleted: one line in src/slim/slim-loop.ts brings the block back
+  // beside Stats exactly as GYM-304 built it.
+  const leaderboardOff = areaHidden('leaderboard');
+  const glances = leaderboardOff ? (
+    <View style={styles.section} testID="home-glances">
+      <StatsGlance />
+    </View>
+  ) : (
     <View style={twoColumns ? styles.row : styles.section} testID="home-glances">
       <View style={twoColumns ? styles.part : undefined}>
         <StatsGlance />

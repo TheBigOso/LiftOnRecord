@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { areaHidden } from '@/slim/slim-loop';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import { Toggle } from './controls';
@@ -128,7 +129,8 @@ export function ScoreCard({ moved, bestLift, bodyWeight, units, rangeWord }: { m
       <Text accessibilityRole="header" style={type.heading}>
         Overall weight score
       </Text>
-      <Text style={type.small}>{rangeWord}. The same two numbers rank you on the Leaderboard.</Text>
+      {/* The slim app (GYM-314) hides the Leaderboard, so the line does not point at a screen nobody can open. */}
+      <Text style={type.small}>{areaHidden('leaderboard') ? `${rangeWord}.` : `${rangeWord}. The same two numbers rank you on the Leaderboard.`}</Text>
       <View style={styles.cells}>
         <View style={styles.scoreCell} testID="stats-score-moved" accessible accessibilityLabel={`Weight moved: ${weightText(moved, units)}`}>
           <Text style={type.label}>Weight moved</Text>
@@ -261,7 +263,11 @@ export function NothingLoggedCard({ onBack, onClose }: { onBack: () => void; onC
       <Text accessibilityRole="header" style={type.title}>
         Nothing logged yet
       </Text>
-      <Text style={type.body}>No sets were checked off, so this workout does not count toward your stats or the Leaderboard.</Text>
+      <Text style={type.body}>
+        {areaHidden('leaderboard')
+          ? 'No sets were checked off, so this workout does not count toward your stats.'
+          : 'No sets were checked off, so this workout does not count toward your stats or the Leaderboard.'}
+      </Text>
       <Button label="Back to the workout" variant="primary" testID="stats-back-to-workout" onPress={onBack} />
       <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
     </Card>
@@ -308,13 +314,17 @@ export function FinishUpCard({
         style={styles.note}
       />
       <Text style={type.small}>Only you can see this note, even when the workout is shared.</Text>
-      <Toggle
-        label="Share to friends' activity"
-        hint="Friends see the exercises and set counts, no weights."
-        value={share}
-        onChange={onShare}
-        testID="stats-share"
-      />
+      {/* The slim app (GYM-314) hides Social, so there is no friends' activity to share to. "Share this workout"
+          below sends a link out of the app and stays. One line in src/slim/slim-loop.ts brings the toggle back. */}
+      {areaHidden('social') ? null : (
+        <Toggle
+          label="Share to friends' activity"
+          hint="Friends see the exercises and set counts, no weights."
+          value={share}
+          onChange={onShare}
+          testID="stats-share"
+        />
+      )}
       {save}
       <Button label="Share this workout" variant="secondary" testID="stats-share-now" onPress={onShareNow} />
       {shareMessage ? (

@@ -7,6 +7,7 @@ import type { Href } from 'expo-router';
 
 import type { IconName } from '@/components/icon';
 import { PRO_FREE_FOR_NOW } from '@/plan/everyone-pro';
+import { mainPlaceHidden, menuLineHidden } from '@/slim/slim-loop';
 
 /**
  * The places that keep their own history. Five of them have a main button (see mainButtons). Social kept its place
@@ -202,16 +203,23 @@ export function href(path: string): Href {
 export type MainButton = { place: MainPlace; label: string; icon: IconName; path: string };
 
 /**
- * The five main buttons, in the decided order (Ryan, 2026-12-14, GYM-307): Home, Muscle group, Workout, Leaderboard,
- * AI coach. Social left the bar and is a Menu line. The bar, the rail and the side menu all draw this one list.
+ * Every main button Ryan decided on 2026-12-14 (GYM-307): Home, Muscle group, Workout, Leaderboard, AI coach.
+ * Social left the bar and is a Menu line. This list is kept whole and is not deleted: GYM-314 switches the
+ * Leaderboard and AI coach buttons off, and one line in src/slim/slim-loop.ts brings either of them back.
  */
-export const mainButtons: MainButton[] = [
+export const allMainButtons: MainButton[] = [
   { place: 'home', label: 'Home', icon: 'home', path: screens.home.path },
   { place: 'muscle', label: 'Muscle group', icon: 'list', path: screens.muscleGroup.path },
   { place: 'workout', label: 'Workout', icon: 'workout', path: screens.pickExercises.path },
   { place: 'leaderboard', label: 'Leaderboard', icon: 'trophy', path: screens.leaderboard.path },
   { place: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path },
 ];
+
+/**
+ * The main buttons in the bar today. While the slim switch is on (GYM-314) that is three: Home, Muscle group,
+ * Workout. The bar, the rail and the side menu all draw this one list.
+ */
+export const mainButtons: MainButton[] = allMainButtons.filter((button) => !mainPlaceHidden(button.place));
 
 /** Where the Workout button goes: Pick exercises, or the workout in progress (GYM-81). */
 export function pathForMainButton(button: MainButton, workoutInProgress: boolean): string {
@@ -233,10 +241,11 @@ export type MenuLine = {
 };
 
 /**
- * The Menu lines, in the decided order (GYM-95, GYM-188, GYM-190). The phone Menu, the tablet Menu and the
- * computer side menu all draw this one list, every line, in this order (GYM-02, GYM-252).
+ * Every Menu line, in the decided order (GYM-95, GYM-188, GYM-190). The phone Menu, the tablet Menu and the
+ * computer side menu all draw one list, every line, in this order (GYM-02, GYM-252). This list is kept whole
+ * and is not deleted; what is shown today is `menuLines` below.
  */
-export const menuLines: MenuLine[] = [
+export const allMenuLines: MenuLine[] = [
   { key: 'plan', label: 'Go Pro', icon: 'star', path: screens.goPro.path, planLine: true },
   { key: 'exercises', label: 'Exercises', icon: 'list', path: screens.pickExercises.path },
   { key: 'profile', label: 'Profile', icon: 'user', path: screens.profile.path },
@@ -264,6 +273,13 @@ export const menuLines: MenuLine[] = [
   },
   { key: 'sign-out', label: 'Sign out', icon: 'out', path: screens.signIn.path, signsOut: true },
 ];
+
+/**
+ * The Menu lines shown today. While the slim switch is on (GYM-314) the plan line, AI coach, Social, Friends and
+ * the Developer panel are off. Nothing is deleted: `allMenuLines` above keeps every line, and one line in
+ * src/slim/slim-loop.ts brings an area's line back.
+ */
+export const menuLines: MenuLine[] = allMenuLines.filter((line) => !menuLineHidden(line.key));
 
 /** What the plan line reads. The Pro wording is not decided (GYM-187); "Pro" is a stand-in. */
 /**

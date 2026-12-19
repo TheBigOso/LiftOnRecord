@@ -14,6 +14,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
+import { areaHidden } from '@/slim/slim-loop';
 import { WorkoutSettingsSavedNote } from '@/workout-settings/saved-note';
 
 import { BodyCard } from './body-card';
@@ -67,21 +68,28 @@ export function ProfileScreen() {
     }, [part])
   );
 
+  // The slim app (GYM-314, Ryan, 2026-12-19): progress photos are off, and so are the sharing cards, because
+  // what they share (friends, the world ranking, contacts) is off with Social and the Leaderboard. Nothing is
+  // deleted: one line each in src/slim/slim-loop.ts brings the card and the sharing part back where they were.
+  const photosOff = areaHidden('progressPhotos');
+  const sharingOff = areaHidden('social');
   const left = (
     <>
       <NameCard onShowQr={() => setQr(true)} />
       <DetailsCard />
       <BodyCard />
-      <PhotosCard />
+      {photosOff ? null : <PhotosCard />}
     </>
   );
   const right = (
     <>
-      <View ref={privacyRef} style={styles.part} testID="profile-privacy-part">
-        <FriendsCard />
-        <WorldCard />
-        <ContactsCard />
-      </View>
+      {sharingOff ? null : (
+        <View ref={privacyRef} style={styles.part} testID="profile-privacy-part">
+          <FriendsCard />
+          <WorldCard />
+          <ContactsCard />
+        </View>
+      )}
       <View ref={settingsRef} testID="profile-settings-part">
         <SettingsCard />
       </View>

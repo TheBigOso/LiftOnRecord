@@ -47,6 +47,7 @@ import { TextField, type TextFieldHandle } from '@/components/text-field';
 import { colors, fonts, spacing, textSize, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { href, screens } from '@/shell/routes';
+import { areaHidden } from '@/slim/slim-loop';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
 
 // The flag is read in place in each require condition below, not through serverBuild from @/server/gate: the
@@ -103,13 +104,18 @@ function useAuthSnapshot(): AuthSnapshot | null {
   );
 }
 
-/** Where a person goes once they are through every step (GYM-97): Home on Pro or on a no-ads day, else the ad. */
+/**
+ * Where a person goes once they are through every step (GYM-97): Home on Pro or on a no-ads day, else the ad.
+ * The slim app (GYM-314) hides the Developer panel and the ad screen, so sign in lands on Home. Nothing is
+ * deleted: one line in src/slim/slim-loop.ts brings either landing back.
+ */
 function goOnward(session: Session, toDeveloper: boolean) {
-  if (toDeveloper && session.isDeveloper) {
+  if (toDeveloper && session.isDeveloper && !areaHidden('developer')) {
     router.replace(href(screens.developer.path));
     return;
   }
-  router.replace(href(session.plan === 'pro' || session.noAdsToday ? screens.home.path : screens.ad.path));
+  const home = areaHidden('ads') || session.plan === 'pro' || session.noAdsToday;
+  router.replace(href(home ? screens.home.path : screens.ad.path));
 }
 
 type Step = 'sign-in' | 'create-account' | 'forgot-password' | 'profile-name' | 'mfa' | 'new-password';
@@ -450,7 +456,8 @@ function SignInForm({
   /** Where a person goes after any successful sign in (GYM-97). */
   const afterSignIn = () => {
     setSession({ signedIn: true });
-    router.replace(href(plan === 'pro' ? screens.home.path : screens.ad.path));
+    // The slim app (GYM-314) hides the ad screen, so this lands on Home.
+    router.replace(href(areaHidden('ads') || plan === 'pro' ? screens.home.path : screens.ad.path));
   };
 
   const checkEmailAndPassword = (): boolean => {

@@ -15,6 +15,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { setPicked } from '@/pick/picks';
+import { areaHidden } from '@/slim/slim-loop';
 import { useAuth } from '@/server/auth';
 import { setSession, type Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type PlannedSet } from '@/state/today-workout';
@@ -167,7 +168,8 @@ function starting(): SavedStore {
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const query = new URLSearchParams(window.location.search);
     if (query.get('saved') === '0') store.saved = [];
-    if (query.get('coach') === '1') store.coachWorkout = standInCoachWorkout;
+    // The slim app (GYM-314) hides the AI coach, so the coach row never fills, not even for a test picture.
+    if (query.get('coach') === '1' && !areaHidden('coach')) store.coachWorkout = standInCoachWorkout;
     if (query.get('removed') === '0') store.removed = [];
   }
   return store;
@@ -214,7 +216,7 @@ export function refreshSaved(userId: string, force = false): Promise<void> {
       coachServerId = loaded.coachId;
       refreshedFor = userId;
       refreshedAt = Date.now();
-      update({ saved: loaded.saved, coachWorkout: loaded.coach, removed: loaded.removed ?? current.removed });
+      update({ saved: loaded.saved, coachWorkout: areaHidden('coach') ? null : loaded.coach, removed: loaded.removed ?? current.removed });
     } catch (error) {
       console.warn('Saved workouts could not be read from the server', error);
     } finally {
@@ -258,13 +260,15 @@ export function convertWeight(weight: number, from: 'lb' | 'kg', to: 'lb' | 'kg'
 
 /** Accepting a coach workout replaces the one before it; null removes the row (GYM-177). */
 export function setCoachWorkout(workout: SavedWorkout | null) {
-  update({ coachWorkout: workout ? { ...workout, id: 'coach' } : null });
+  // With the AI coach hidden (GYM-314) nothing can be accepted from it, so the row stays empty.
+  const kept = areaHidden('coach') ? null : workout;
+  update({ coachWorkout: kept ? { ...kept, id: 'coach' } : null });
   if (!live?.serverOn()) return;
   // The coach row is changed in place on the server (same id), so the one coach row rule always holds.
-  if (workout) {
+  if (kept) {
     const serverId = coachServerId ?? live.newId();
     coachServerId = serverId;
-    void live.writeSaved(workout, { isCoach: true, serverId });
+    void live.writeSaved(kept, { isCoach: true, serverId });
   } else if (coachServerId) {
     void live.removeSaved(coachServerId);
     coachServerId = null;
