@@ -111,8 +111,9 @@ async def back_is(pg, size, where, want_label, want_path, then=None, name=None):
 
 
 async def to_exercise_list(pg):
-    await go(pg, '/', '?plan=pro')
-    await tap(pg, S('group-Chest', 'screen-3')); await tap(pg, S('next-pick'))
+    # Home has no muscle group picker since GYM-302: pick the group on the Muscle group page (GYM-308).
+    await go(pg, '/muscle-group', '?plan=pro')
+    await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick'))
     await on(pg, '/pick-exercises')
     return await shown(pg, S('pick-exercises-step', 'screen-4'))
 

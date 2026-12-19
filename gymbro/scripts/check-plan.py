@@ -62,10 +62,17 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off. Nothing here was deleted, so every page below is
+# opened with ?slim=off, which puts that switch aside in a test build: everything this check was written for is
+# still checked, ready for the day one line in src/slim/slim-loop.ts brings an area back. scripts/check-slim.py
+# checks the other side of it: that none of the hidden areas is reachable while the switch is on.
+SLIM_OFF = 'slim=off'
+
 async def go(pg, p, q='', free=False):
     # Everyone is Pro for now (GYM-278, GYM-289), so a page opens as a live account reads today.
     # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
+    if SLIM_OFF not in p + q: q += ('&' if '?' in p + q else '?') + SLIM_OFF
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def home_shown(pg):

@@ -99,7 +99,12 @@ async def on(pg, p, wait=3000):
     return await path(pg) == p
 
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off. Nothing here was deleted, so every page below
+# opens with ?slim=off, which puts that switch aside in a test build: everything this check was written for is
+# still checked, ready for the day one line in src/slim/slim-loop.ts brings an area back. scripts/check-slim.py
+# checks the other side of it: that none of the hidden areas is reachable while the switch is on.
 async def go(pg, p, q=''):
+    if 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
     await pg.goto(BASE + p + q, wait_until='networkidle')
     await pg.wait_for_timeout(900)
 

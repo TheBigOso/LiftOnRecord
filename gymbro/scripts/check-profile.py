@@ -63,10 +63,15 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def go(pg, p, q='', free=False):
+# The slim app (Ryan, 2026-12-19, GYM-314) hides Progress photos, the QR code, the three sharing cards, the
+# Leaderboard sort and the friend notices, and sends /progress-photos and /developer Home. Nothing here was
+# deleted, so every page below opens with ?slim=off, which puts that switch aside in a test build and keeps every
+# check in this file alive. Section "slim" below checks the slim app's own Profile, where none of it shows.
+async def go(pg, p, q='', free=False, slim_off=True):
     # Everyone is Pro for now (GYM-278, GYM-289), so a page opens as a live account reads today.
     # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
+    if slim_off and 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def small_targets(pg, root):
@@ -159,8 +164,22 @@ async def run(size, reps):
             await tap(pg, 'save-name')
             ok('once every 30 days' in (await text(pg, 'name-message') or ''), f'{size} 30 day limit {await text(pg,"name-message")!r}')
 
+            # 3a The slim app (GYM-314): Profile keeps its name, details, body, settings, notices, sign-in,
+            # security, suggestions and delete account, and loses Progress photos, the QR code, the three sharing
+            # cards, the Leaderboard sort and the three friend notices. /progress-photos opens Home.
+            await go(pg, '/profile', slim_off=False)
+            for t in ('card-photos', 'show-qr', 'card-friends', 'card-world', 'card-contacts', 'profile-privacy-part',
+                      'leaderboard-sort-weight', 'notice-friendRequest', 'notice-requestAccepted', 'notice-friendRecord',
+                      'open-9a', 'open-12'):
+                ok(not await has(pg, t, wait=250), f'{size} the slim app still shows {t} in Profile')
+            for t in ('card-name', 'card-details', 'card-body', 'card-settings', 'card-notices', 'card-sign-in', 'card-security', 'card-suggestions'):
+                ok(await has(pg, t), f'{size} the slim app lost {t} from Profile')
+            ok(await has(pg, 'notice-commentReplies'), f'{size} the slim app lost the comment replies notice')
+            await go(pg, '/progress-photos', slim_off=False)
+            ok(await path(pg) == '/', f'{size} the slim app opened /progress-photos at {await path(pg)}')
+
             # 3b The default is everyone Pro (GYM-289): Profile has the tag box with no plan in the address
-            await pg.goto(BASE + '/profile', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            await pg.goto(BASE + '/profile?slim=off', wait_until='networkidle'); await pg.wait_for_timeout(700)
             ok(await has(pg, 'tag-number'), f'{size} default (everyone Pro): no tag box')
             ok(not await has(pg, 'locked-tag', wait=200), f'{size} default (everyone Pro): locked tag card shows')
 

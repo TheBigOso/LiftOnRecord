@@ -185,11 +185,19 @@ async def run(size, reps, shots):
             ok(await path(pg) == '/', f'{size} the browser back went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar after the browser back')
 
-            # 6 Done opens the Leaderboard, not Home (GYM-73, GYM-145)
+            # 6 Done goes Home (GYM-73, GYM-145, GYM-314). It opened the Leaderboard until the slim app hid it,
+            # which would have been a dead end; the button now reads plain "Done". With ?slim=off it opens the
+            # Leaderboard again, so GYM-78's next step after a workout is kept, not deleted.
             await start(pg, '?selected=Chest&step=exercises&noAds=1')
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await text(pg, 'stats-done', S) == 'Done', f'{size} the Done button reads {await text(pg, "stats-done", S)!r}')
             await tap(pg, 'stats-done', S)
-            ok(await on(pg, '/leaderboard'), f'{size} Done went to {await path(pg)}')
+            ok(await on(pg, '/'), f'{size} Done went to {await path(pg)}, not Home')
+            ok(not await resume_bar(pg), f'{size} Resume bar on Home after Done')
+            await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off')
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            await tap(pg, 'stats-done', S)
+            ok(await on(pg, '/leaderboard'), f'{size} with ?slim=off Done went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar on the Leaderboard after Done')
 
             # 7 Nothing logged: a plain message with a way back, and nothing counted
@@ -210,7 +218,7 @@ async def run(size, reps, shots):
             await tap(pg, 'stats-back-to-workout', S)
             ok(await on(pg, '/workout') and await shown(pg, 'strip-finish', W), f'{size} Back to the workout did not continue it')
 
-            # 8 Free (test builds only, #936): the short summary with the name box, Done to the Leaderboard
+            # 8 Free (test builds only, #936): the short summary with the name box, Done goes Home (GYM-314)
             await start(pg, '?selected=Chest&step=exercises&noAds=1&plan=free')
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
             ok(await shown(pg, 'stats-free-summary', S), f'{size} no Free summary')
@@ -221,7 +229,11 @@ async def run(size, reps, shots):
             if shots and rep == 0:
                 await pg.screenshot(path=os.path.join(shots, f'{size}-4-summary-free.png'), full_page=True)
             await tap(pg, 'stats-free-done', S)
-            ok(await on(pg, '/leaderboard'), f'{size} Free Done went to {await path(pg)}')
+            ok(await on(pg, '/'), f'{size} Free Done went to {await path(pg)}, not Home')
+            await start(pg, '?selected=Chest&step=exercises&noAds=1&plan=free&slim=off')
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            await tap(pg, 'stats-free-done', S)
+            ok(await on(pg, '/leaderboard'), f'{size} with ?slim=off Free Done went to {await path(pg)}')
         ok(not errs, f'{size} page errors: {errs[:3]}')
         await b.close()
 

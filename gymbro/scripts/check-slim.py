@@ -347,10 +347,12 @@ async def run(size, reps):
             ok(not await shown(pg, S('card-contacts', 'screen-9'), 300), f'{size} 8 the contacts card is still in Profile')
             ok(await shown(pg, S('card-body', 'screen-9')) or await shown(pg, S('screen-9')), f'{size} 8 Profile itself did not open')
 
-            # 9 nothing was deleted: ?slim=off opens every hidden screen again in a test build
+            # 9 nothing was deleted: ?slim=off opens every hidden screen again in a test build.
+            # The ad and Go Pro are also hidden by GYM-289 (everyone is Pro), so they need its own escape hatch too.
             for p, area in HIDDEN:
-                await go(pg, p, '?slim=off')
-                ok(await path(pg) == p, f'{size} 9 {p} ({area}) is gone, not hidden: ?slim=off opened {await path(pg)}')
+                q = '?slim=off&plan=free' if area in ('ads', 'pro') else '?slim=off'
+                await go(pg, p, q)
+                ok(await path(pg) == p, f'{size} 9 {p} ({area}) is gone, not hidden: {q} opened {await path(pg)}')
 
         ok(not errs, f'{size} 10 console errors {errs[:3]}')
         await b.close()

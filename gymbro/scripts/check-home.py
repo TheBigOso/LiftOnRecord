@@ -60,13 +60,21 @@ async def on(pg, p, wait=2500):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
-async def home(pg, q=''):
+async def home(pg, q='', slim_off=False):
+    # The slim app (Ryan, 2026-12-19, GYM-314) hides the Leaderboards block, the banner ad and the Pro card.
+    # Nothing is deleted: slim_off=True puts that switch aside for this page (test builds only), so everything
+    # GYM-304 and GYM-111 built is still checked, ready for when an area comes back.
+    if slim_off and 'slim=' not in q: q += ('&' if '?' in q else '?') + 'slim=off'
     await pg.goto(BASE + '/' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
     await shown(pg, 'screen-3')
 
 GONE = ['muscle-groups', 'group-Chest', 'next-bar', 'next-pick', 'groups-count', 'picked-day-slot', 'day-detail', 'day-plan',
         'today-card', 'start-workout', 'home-give-me-workout', 'goal-tag', 'not-trained', 'home-welcome', 'last-session', 'last-session-locked']
-ORDER = ['week-strip', 'home-stats', 'home-leaderboard', 'favorites', 'recent-workouts', 'home-saved']
+# The sections Home shows in the slim app (GYM-314), and the whole GYM-304 order with ?slim=off.
+ORDER = ['week-strip', 'home-stats', 'favorites', 'recent-workouts', 'home-saved']
+FULL_ORDER = ['week-strip', 'home-stats', 'home-leaderboard', 'favorites', 'recent-workouts', 'home-saved']
+# Hidden on Home while the slim app is on (GYM-314). Their code stays and ?slim=off brings each one back.
+SLIM_GONE = ['home-leaderboard', 'home-leaderboard-note', 'banner-ad', 'remove-ads', 'pro-ends-card', 'home-saved-coach']
 BOX = """(t)=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]}"""
 
 async def box(pg, tid): return await pg.evaluate(BOX, tid)
@@ -106,12 +114,35 @@ async def run(size, reps):
             page_text = await pg.evaluate("()=>document.querySelector('[data-testid=\"screen-3\"]').innerText")
             for words in ('Start workout', 'No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout'):
                 ok(words not in page_text, f'{size} Home still says {words!r}')
+            # The slim order: week calendar, Stats, Favorites, Recent workouts, Saved workouts (GYM-314).
             boxes = [await box(pg, tid) for tid in ORDER]
             ok(all(boxes), f'{size} a section is missing: {dict(zip(ORDER, boxes))}')
             if all(boxes):
                 for i in range(len(ORDER) - 1):
                     ok(before(boxes[i], boxes[i + 1]), f'{size} {ORDER[i]} is not before {ORDER[i + 1]}: {boxes[i]} {boxes[i + 1]}')
                 # the calendar is the first thing on Home (under the search box on a phone), full width
+                ok(boxes[0][1] < boxes[1][1], f'{size} the calendar is not above Stats')
+                ok(boxes[1][1] + boxes[1][3] <= boxes[2][1] + 1, f'{size} Favorites is not under Stats')
+                if size == 'phone':
+                    tops = [bx[1] for bx in boxes]
+                    ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
+                else:
+                    ok(abs(boxes[2][1] - boxes[3][1]) < 4 and boxes[2][0] < boxes[3][0], f'{size} Favorites is not beside Recent workouts: {boxes[2]} {boxes[3]}')
+                    if size == 'desktop':
+                        ok(abs(boxes[3][1] - boxes[4][1]) < 4 and boxes[3][0] < boxes[4][0], f'{size} Saved workouts is not beside Recent workouts: {boxes[3]} {boxes[4]}')
+                    else:
+                        ok(boxes[4][1] > boxes[3][1] + 40, f'{size} Saved workouts is not under the two lists: {boxes[3]} {boxes[4]}')
+            ok(await no_sideways(pg), f'{size} sideways scroll')
+            ok(await shown(pg, 'recent-days') and await shown(pg, 'week-summary') and await shown(pg, 'week-title'), f'{size} the calendar lost a part')
+
+            # 1b GYM-304, GYM-305 with the slim switch put aside: the whole six-section order is still built,
+            # with Stats beside Leaderboards. Nothing was deleted when GYM-314 switched the block off.
+            await home(pg, '?noAds=1', slim_off=True)
+            boxes = [await box(pg, tid) for tid in FULL_ORDER]
+            ok(all(boxes), f'{size} with ?slim=off a section is missing: {dict(zip(FULL_ORDER, boxes))}')
+            if all(boxes):
+                for i in range(len(FULL_ORDER) - 1):
+                    ok(before(boxes[i], boxes[i + 1]), f'{size} with ?slim=off {FULL_ORDER[i]} is not before {FULL_ORDER[i + 1]}')
                 ok(boxes[0][1] < boxes[1][1] and boxes[0][1] < boxes[2][1], f'{size} the calendar is not above Stats and Leaderboards')
                 ok(boxes[2][1] + boxes[2][3] <= boxes[3][1] + 1, f'{size} Favorites is not under Leaderboards')
                 if size == 'phone':
@@ -119,14 +150,9 @@ async def run(size, reps):
                     ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
                 else:
                     ok(abs(boxes[1][1] - boxes[2][1]) < 4 and boxes[1][0] < boxes[2][0], f'{size} Stats is not beside Leaderboards: {boxes[1]} {boxes[2]}')
-                    ok(abs(boxes[3][1] - boxes[4][1]) < 4 and boxes[3][0] < boxes[4][0], f'{size} Favorites is not beside Recent workouts: {boxes[3]} {boxes[4]}')
-                    if size == 'desktop':
-                        ok(abs(boxes[4][1] - boxes[5][1]) < 4 and boxes[4][0] < boxes[5][0], f'{size} Saved workouts is not beside Recent workouts: {boxes[4]} {boxes[5]}')
-                    else:
-                        ok(boxes[5][1] > boxes[4][1] + 40, f'{size} Saved workouts is not under the two lists: {boxes[4]} {boxes[5]}')
                     ok(abs(boxes[1][2] - boxes[2][2]) <= 2, f'{size} Stats and Leaderboards are not the same width: {boxes[1][2]} {boxes[2][2]}')
-            ok(await no_sideways(pg), f'{size} sideways scroll')
-            ok(await shown(pg, 'recent-days') and await shown(pg, 'week-summary') and await shown(pg, 'week-title'), f'{size} the calendar lost a part')
+            ok(await no_sideways(pg), f'{size} sideways scroll with ?slim=off')
+            await home(pg, '?noAds=1')
 
             # 2 GYM-304 the small Stats block: last 7 days of the stand-in history, worked out by hand:
             # days 1, 3 and 5 = 3 workouts; 4+3+3+3 = 13 sets; 4x8x154.3 + 3x5x242.5 + 3x10x57.3 = 10,294.1 lb
@@ -145,8 +171,18 @@ async def run(size, reps):
             await pg.focus('[data-testid="home-stats"]'); await pg.keyboard.press('Enter')
             ok(await on(pg, '/stats'), f'{size} Enter on the Stats block went to {await path(pg)}')
 
-            # 3 GYM-304 the small Leaderboards block: your rank and the top three, the same as the Leaderboard screen
+            # 3a GYM-314: the Leaderboards block, the banner ad and the Pro card are off Home, and the small Stats
+            # block takes the whole row where the Leaderboards block sat.
+            await home(pg, '?plan=free&proEnds=9')
+            for gone in SLIM_GONE:
+                ok(not await shown(pg, gone, 300), f'{size} {gone} is still on Home in the slim app')
             await home(pg, '?noAds=1')
+            glances = await box(pg, 'home-glances'); stats_box = await box(pg, 'home-stats')
+            ok(glances and stats_box and stats_box[2] >= glances[2] - 2, f'{size} the Stats block does not fill the glances row: {stats_box} in {glances}')
+
+            # 3 GYM-304 the small Leaderboards block: your rank and the top three, the same as the Leaderboard screen
+            # (with ?slim=off: the block is switched off, not deleted)
+            await home(pg, '?noAds=1', slim_off=True)
             ok(await text(pg, 'home-leaderboard-note') == 'Friends · All exercises · 90 days', f'{size} leaderboard note {await text(pg,"home-leaderboard-note")!r}')
             mine = await text(pg, 'home-leaderboard-mine') or ''
             rows = [await text(pg, f'home-leaderboard-row-{i}') for i in range(3)]
@@ -200,7 +236,12 @@ async def run(size, reps):
             ok(not await shown(pg, 'home-saved-all', 0), f'{size} See all on two saved workouts')
             await click(pg, 'home-saved-saved-push-day')
             ok(await on(pg, '/pick-exercises') and await shown(pg, 'saved-workouts'), f'{size} saved row went to {await path(pg)} without the list')
+            # The AI coach is hidden (GYM-314), so its saved row never fills, not even with ?coach=1.
             await home(pg, '?noAds=1&coach=1')
+            saved_rows = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"home-saved-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid)")
+            ok(saved_rows == ['home-saved-saved-push-day', 'home-saved-saved-back-legs'], f'{size} saved rows with the coach hidden {saved_rows}')
+            # Nothing is deleted: with the switch put aside the coach row is first again (GYM-177, GYM-305).
+            await home(pg, '?noAds=1&coach=1', slim_off=True)
             saved_rows = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"home-saved-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid)")
             ok(saved_rows == ['home-saved-coach', 'home-saved-saved-push-day', 'home-saved-saved-back-legs'], f'{size} saved rows with the coach workout {saved_rows}')
 
@@ -307,7 +348,8 @@ async def run(size, reps):
             await click(pg, 'stop-workout')
             ok(not await shown(pg, 'workout-in-progress', 300) and await path(pg) == '/', f'{size} Stop left the in-progress card')
             ok(await text(pg, 'today-message') == 'Workout stopped. No sets were checked off, so nothing was saved.', f'{size} stop message {await text(pg,"today-message")!r}')
-            await click(pg, 'home-leaderboard'); await on(pg, '/leaderboard')
+            # Leave Home by a main button the slim app still has, then come back.
+            await click(pg, 'main-muscle'); await on(pg, '/muscle-group')
             await click(pg, 'main-home')
             ok(await on(pg, '/') and await shown(pg, 'home-stats') and not await shown(pg, 'today-card', 300), f'{size} the stop message stayed after leaving Home ({await path(pg)})')
             await home(pg, '?unfinished=1&noAds=1')
@@ -318,8 +360,10 @@ async def run(size, reps):
             await click(pg, 'unfinished-resume')
             ok(await on(pg, '/workout'), f'{size} Unfinished Resume went to {await path(pg)}')
 
-            # 10 the Free plan: no numbers in either block, the banner ad after the lists; the Pro ends card
-            await home(pg, '?plan=free')
+            # 10 the Free plan: no numbers in either block, the banner ad after the lists; the Pro ends card.
+            # The slim app hides the ad and the Pro card (GYM-314), so this asks for ?slim=off: GYM-111 and
+            # GYM-199 are kept and still checked, and 3a above checks that none of it shows in the slim app.
+            await home(pg, '?plan=free', slim_off=True)
             ok(await text(pg, 'home-stats-locked') == 'Stats are part of Pro.' and not await shown(pg, 'home-stats-moved', 0), f'{size} Free Stats block not locked')
             ok(await text(pg, 'home-leaderboard-locked') == 'The Leaderboard is part of Pro.' and not await shown(pg, 'home-leaderboard-row-0', 0), f'{size} Free Leaderboards block not locked')
             ok(not any(ch.isdigit() for ch in (await text(pg, 'home-stats') or '') + (await text(pg, 'home-leaderboard') or '')), f'{size} a locked block shows numbers')
@@ -327,9 +371,9 @@ async def run(size, reps):
             ok(ad and sv and ad[1] >= sv[1] + sv[3] - 1, f'{size} the banner ad is not after the lists: {ad} {sv}')
             await click(pg, 'remove-ads')
             ok(await on(pg, '/go-pro'), f'{size} Remove ads went to {await path(pg)}')
-            await home(pg, '?plan=pro')
+            await home(pg, '?plan=pro', slim_off=True)
             ok(not await shown(pg, 'banner-ad', 300), f'{size} banner ad shown to Pro')
-            await home(pg, '?proEnds=9')
+            await home(pg, '?proEnds=9', slim_off=True)
             d = datetime.date.today() + datetime.timedelta(days=9)
             want = f'Pro ends on {d.day} {d.strftime("%B")}. 9 days left.'
             ok(await text(pg, 'pro-ends-text') == want, f'{size} Pro ends text {await text(pg,"pro-ends-text")!r} want {want!r}')

@@ -60,7 +60,18 @@ async def on(pg, p, wait=2500):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches this area off. Nothing here was deleted, so every page
+# below is opened with ?slim=off, which puts that switch aside in a test build: the whole area is still checked,
+# ready for the day one line in src/slim/slim-loop.ts brings it back. scripts/check-slim.py checks the other
+# side of it: that none of this is reachable while the switch is on.
+SLIM_OFF = 'slim=off'
+
+
+def with_slim(p, q):
+    return q if SLIM_OFF in p + q else q + ('&' if '?' in p + q else '?') + SLIM_OFF
+
 async def go(pg, q=''):
+    q = with_slim('/ai-coach', q)
     await pg.goto(BASE + '/ai-coach' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def typeinto(pg, words):

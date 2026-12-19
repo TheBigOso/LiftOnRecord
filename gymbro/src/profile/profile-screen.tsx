@@ -14,7 +14,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
-import { areaHidden } from '@/slim/slim-loop';
+import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
 import { WorkoutSettingsSavedNote } from '@/workout-settings/saved-note';
 
 import { BodyCard } from './body-card';
@@ -125,7 +125,11 @@ export function ProfileScreen() {
         )}
         {testBuild ? (
           <View style={styles.testButtons}>
-            {(['progressPhotos', 'workoutSettings', 'developer'] as const).map((key) => (
+            {/* Test builds only. The slim app (GYM-314) hides Progress photos and the Developer panel, so their
+                buttons go too: a hidden screen must not be reachable by any control, in any build. */}
+            {(['progressPhotos', 'workoutSettings', 'developer'] as const)
+              .filter((key) => !hiddenAreaForPath(screens[key].path))
+              .map((key) => (
               <PlaceholderButton
                 key={key}
                 label={`Open ${screens[key].number} ${screens[key].name}`}
