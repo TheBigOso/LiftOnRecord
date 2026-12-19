@@ -1,12 +1,23 @@
-"""Checks Home slices 1 to 3B (GYM-05) and the Home order (GYM-280, GYM-254) in a real browser: the goal tag, the Today card, the nine muscle group tiles, the search box, Favorites, Recent workouts, the banner ad, Last session, the Pro ends card and the Unfinished workout card.
+"""Checks the new Home (Ryan, 2026-12-14: GYM-302, GYM-303, GYM-304, GYM-305, GYM-306) in a real browser.
+
+The order, top to bottom: week calendar, small Stats, small Leaderboards, Favorites, Recent workouts, Saved workouts.
+- GYM-302: the muscle group picker, its Next bar and every Start workout button are off Home.
+- GYM-303: the day section under the calendar is off Home.
+- GYM-304: the small Stats block (last 7 days) and the small Leaderboards block (your rank, the top three); each opens
+  its full screen, and the Leaderboards block agrees with the Leaderboard screen.
+- GYM-305: Favorites, Recent workouts and Saved workouts: three rows each, See all, empty lines.
+- GYM-306: tapping a calendar day opens it in a sheet: a day gone by shows its workouts, today and days still to
+  come can be scheduled with a saved workout plus muscle groups.
+Also what Home kept: the search box, the Resume card (workout in progress, unfinished workout), the banner ad on
+Free and the Pro ends card.
 
 Build a TEST build and serve it first:
-    EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web && node node_modules/expo/bin/cli serve --port 8082
+    EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear && node node_modules/expo/bin/cli serve --port 8301
 Then run, once per size, with how many times to repeat:
-    python3 scripts/check-home.py phone 5
-    python3 scripts/check-home.py tablet 5
-    python3 scripts/check-home.py desktop 5
-Prints the number of checks and every failure.
+    GYM_BASE=http://localhost:8301 python3 scripts/check-home.py phone 10
+    GYM_BASE=http://localhost:8301 python3 scripts/check-home.py tablet 10
+    GYM_BASE=http://localhost:8301 python3 scripts/check-home.py desktop 10
+Prints the number of checks and every failure; exits 1 when anything failed.
 """
 import os
 import asyncio, sys, json, datetime
@@ -53,10 +64,31 @@ async def home(pg, q=''):
     await pg.goto(BASE + '/' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
     await shown(pg, 'screen-3')
 
-async def checked(pg, g): return await pg.get_attribute(f'[data-testid="group-{g}"]', 'aria-checked')
+GONE = ['muscle-groups', 'group-Chest', 'next-bar', 'next-pick', 'groups-count', 'picked-day-slot', 'day-detail', 'day-plan',
+        'today-card', 'start-workout', 'home-give-me-workout', 'goal-tag', 'not-trained', 'home-welcome', 'last-session', 'last-session-locked']
+ORDER = ['week-strip', 'home-stats', 'home-leaderboard', 'favorites', 'recent-workouts', 'home-saved']
+BOX = """(t)=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]}"""
 
-async def order(pg):
-    return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="group-"]')].map(e=>e.dataset.testid.slice(6))""")
+async def box(pg, tid): return await pg.evaluate(BOX, tid)
+async def attr(pg, tid, name):
+    for e in await pg.query_selector_all(f'[data-testid="{tid}"]'):
+        if await e.is_visible(): return await e.get_attribute(name)
+    return None
+async def no_sideways(pg): return not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1')
+
+def before(a, b):
+    """a comes before b: above it, or to its left on the same row."""
+    return a[1] + a[3] <= b[1] + 1 or (abs(a[1] - b[1]) < 40 and a[0] + a[2] <= b[0] + 1)
+
+async def close_sheet(pg, how='day-sheet-close-x'):
+    if how == 'escape':
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
+    else:
+        await click(pg, how)
+    waited = 0
+    while await shown(pg, 'day-sheet', 0) and waited < 2000:
+        await pg.wait_for_timeout(120); waited += 120
+    return not await shown(pg, 'day-sheet', 0)
 
 async def run(size, reps):
     w, h = SIZES[size]
@@ -66,353 +98,273 @@ async def run(size, reps):
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
-        # GYM-254: wider screens use the width, so tablet and computer take up to five tiles a row.
-        cols = 2 if size in ('phone', 'narrow') else 5
         for rep in range(reps):
-            # 1 the screen: goal tag, Change, nine tiles in the starred-first order
-            await home(pg)
-            ok(await text(pg, 'goal-tag') == 'Your goal: muscle size', f'{size} goal tag {await text(pg,"goal-tag")!r}')
-            ok(await order(pg) == GROUPS, f'{size} tile order {await order(pg)}')
-            ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} count {await text(pg,"groups-count")!r}')
-            ok(await shown(pg, 'next-pick'), f'{size} no Next button')
-            ok(not await shown(pg, 'start-workout', 300), f'{size} Start workout showing with nothing picked')
-            ok(not await shown(pg, 'workout-in-progress', 300), f'{size} in-progress card showing')
-            # tiles per row and no sideways scroll
-            xs = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="group-"]')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})""")
-            row0 = [x for x in xs if x[1] == xs[0][1]]
-            ok(len(row0) == cols, f'{size} {len(row0)} tiles in the first row, expected {cols}')
-            ok(all(x[2] >= 100 for x in xs), f'{size} a tile is narrower than 100: {min(x[2] for x in xs)}')
-            ok(all(x[3] >= 44 for x in xs), f'{size} a tile is shorter than 44')
-            ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll')
-            # 2 select, unselect, several, Clear
-            await click(pg, 'group-Legs')
-            ok(await checked(pg, 'Legs') == 'true', f'{size} Legs not selected')
-            ok(await text(pg, 'groups-count') == '1 muscle group picked', f'{size} count after one {await text(pg,"groups-count")!r}')
-            ok(await path(pg) == '/', f'{size} a tile opened {await path(pg)}')
-            await click(pg, 'group-Core'); await click(pg, 'group-Chest')
-            ok(await text(pg, 'groups-count') == '3 muscle groups picked', f'{size} count after three {await text(pg,"groups-count")!r}')
-            ok('Legs' in (await text(pg, 'groups-list') or '') and 'Core' in (await text(pg, 'groups-list') or ''), f'{size} list {await text(pg,"groups-list")!r}')
-            await click(pg, 'group-Legs')
-            ok(await checked(pg, 'Legs') == 'false', f'{size} Legs not unselected')
-            await click(pg, 'clear-groups')
-            ok(all([await checked(pg, g) == 'false' for g in GROUPS]), f'{size} Clear left something selected')
-            ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} count after Clear')
-            # 3 star: moves to the top, does not select, unstar puts it back
-            await click(pg, 'star-Legs')
-            o = await order(pg)
-            ok(o[:3] == ['Chest', 'Back', 'Legs'], f'{size} starred Legs order {o}')
-            ok(await checked(pg, 'Legs') == 'false', f'{size} star selected the tile')
-            ok(await path(pg) == '/', f'{size} star opened {await path(pg)}')
-            await click(pg, 'star-Chest')
-            o = await order(pg)
-            ok(o[:2] == ['Back', 'Legs'] and o[2] == 'Chest', f'{size} unstarred Chest order {o}')
-            await click(pg, 'star-Legs'); await click(pg, 'star-Chest')
-            ok(await order(pg) == GROUPS, f'{size} order after restoring {await order(pg)}')
-            # 4 keyboard: a tile is a checkbox that Space toggles
-            await pg.focus('[data-testid="group-Arms"]'); await pg.keyboard.press('Space'); await pg.wait_for_timeout(250)
-            ok(await checked(pg, 'Arms') == 'true', f'{size} Space did not select Arms')
-            await pg.keyboard.press('Space'); await pg.wait_for_timeout(250)
-            ok(await checked(pg, 'Arms') == 'false', f'{size} Space did not unselect Arms')
-            await pg.focus('[data-testid="group-Arms"]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(250)
-            ok(await checked(pg, 'Arms') == 'true', f'{size} Enter did not select Arms: {await checked(pg,"Arms")}')
-            await pg.keyboard.press('Enter'); await pg.wait_for_timeout(250)
-            ok(await checked(pg, 'Arms') == 'false', f'{size} Enter did not unselect Arms')
-            # 5 Next opens Pick exercises and the picks stay when coming back
-            await click(pg, 'group-Back'); await click(pg, 'next-pick')
-            ok(await on(pg, '/pick-exercises'), f'{size} Next went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(700)
-            ok(await on(pg, '/'), f'{size} Back did not return Home: {await path(pg)}')
-            ok(await checked(pg, 'Back') == 'true', f'{size} the pick was lost coming back')
-            # 6 Change opens Workout settings
-            await click(pg, 'goal-change')
-            ok(await on(pg, '/workout-settings'), f'{size} Change went to {await path(pg)}')
-            # 7 Start workout: shows with picks, starts straight away when nothing is missing
-            await home(pg, '?picked=Chest:2,Back:1&selected=Chest')
-            ok(await shown(pg, 'start-workout'), f'{size} no Start workout with picks')
-            await click(pg, 'start-workout')
-            ok(await on(pg, '/workout'), f'{size} Start workout went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(700)
-            ok(await shown(pg, 'workout-in-progress'), f'{size} no in-progress card after starting')
-            ok(not await shown(pg, 'start-workout', 300), f'{size} Start workout still showing during a workout')
-            # 8 a selected group with nothing picked asks first
-            await home(pg, '?picked=Chest:2&selected=Legs')
-            await click(pg, 'start-workout')
-            q = await text(pg, 'add-exercises-ask') or ''
-            ok('Add exercises first?' in q and 'You selected Legs. Add exercises for it before you start?' in q, f'{size} question text {q!r}')
-            ok(not await shown(pg, 'start-workout', 300), f'{size} Start workout showing under the question')
-            await click(pg, 'ask-cancel')
-            ok(not await shown(pg, 'add-exercises-ask', 300), f'{size} Cancel left the question')
-            ok(await shown(pg, 'start-workout'), f'{size} Cancel did not bring Start workout back')
-            ok(await path(pg) == '/' and not await shown(pg, 'workout-in-progress', 200), f'{size} Cancel started something')
-            await click(pg, 'start-workout'); await click(pg, 'ask-add-exercises')
-            ok(await on(pg, '/pick-exercises'), f'{size} Add exercises went to {await path(pg)}')
-            ok(True, '')
-            await home(pg, '?picked=Chest:2&selected=Legs')
-            await click(pg, 'start-workout'); await click(pg, 'ask-start-now')
-            ok(await on(pg, '/workout'), f'{size} Start now went to {await path(pg)}')
-            await home(pg, '?picked=Chest:2&selected=Legs,Core')
-            await click(pg, 'start-workout')
-            q = await text(pg, 'add-exercises-ask') or ''
-            ok('You selected Legs and Core. Add exercises for them before you start?' in q, f'{size} two groups question {q!r}')
-            await home(pg, '?picked=Chest:2&selected=Chest,Legs')
-            await click(pg, 'start-workout')
-            q = await text(pg, 'add-exercises-ask') or ''
-            ok('You selected Legs.' in q and 'Chest' not in q.split('Add exercises for')[0].replace('Add exercises first?', ''), f'{size} only the missing group named: {q!r}')
-            # 8b the question follows the selection, and survives a resize
-            await home(pg, '?picked=Chest:2&selected=Legs')
-            await click(pg, 'start-workout'); ok(await shown(pg, 'add-exercises-ask'), f'{size} question did not open')
-            await click(pg, 'group-Legs')
-            ok(not await shown(pg, 'add-exercises-ask', 300), f'{size} question stayed after unselecting the missing group')
-            ok(await shown(pg, 'start-workout'), f'{size} Start workout not back after unselecting')
-            await click(pg, 'group-Legs'); await click(pg, 'start-workout')
-            for (rw, rh) in ((1100, 800), (390, 844), (700, 900), (w, h)):
-                await pg.set_viewport_size({'width': rw, 'height': rh}); await pg.wait_for_timeout(500)
-                ok(await shown(pg, 'add-exercises-ask'), f'{size} question lost at {rw} wide')
-            # 8b2 after the question closed, selecting a missing group again does not reopen it
-            await home(pg, '?picked=Chest:2&selected=Legs,Glutes')
-            await click(pg, 'start-workout'); await click(pg, 'group-Legs'); await click(pg, 'group-Glutes')
-            await click(pg, 'group-Legs')
-            ok(not await shown(pg, 'add-exercises-ask', 300), f'{size} question reopened without pressing Start')
-            # 8c Cardio and Stretching only: no question, the plan starts, a line says why
-            await home(pg, '?picked=Chest:2&selected=Cardio')
-            await click(pg, 'start-workout')
-            ok(await on(pg, '/workout'), f'{size} Cardio only start went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(700)
-            ok(await text(pg, 'today-message') == 'Cardio and Stretching are coming soon.', f'{size} cardio line {await text(pg,"today-message")!r}')
-            await home(pg, '?picked=Chest:2&selected=Legs,Cardio')
-            await click(pg, 'start-workout')
-            q = await text(pg, 'add-exercises-ask') or ''
-            ok('You selected Legs. Add exercises for it' in q, f'{size} mixed question {q!r}')
-            # 8d with picks the card says Your workout today and the count
-            await home(pg, '?picked=Chest:2,Back:1')
-            ok('Your workout today' in (await text(pg, 'today-card') or ''), f'{size} card heading with picks')
-            ok(await text(pg, 'today-sub') == 'Chest and Back: 3 exercises', f'{size} card summary {await text(pg,"today-sub")!r}')
-            # 8e a stopped message does not stay under the next workout card
-            await home(pg, '?workout=1')
-            await click(pg, 'stop-workout'); ok((await text(pg, 'today-message') or '').startswith('Workout stopped.'), f'{size} stop line')
-            await click(pg, 'group-Chest')
-            ok(not (await text(pg, 'today-message')), f'{size} stop line stayed after the next tap: {await text(pg,"today-message")!r}')
-            # 9 workout in progress: Resume, Stop with its message, Next question
-            await home(pg, '?workout=1')
-            ok(await shown(pg, 'workout-in-progress'), f'{size} no in-progress card with ?workout=1')
-            ok('Workout in progress' in (await text(pg, 'workout-in-progress') or ''), f'{size} in-progress words')
-            await click(pg, 'resume-workout')
-            ok(await on(pg, '/workout'), f'{size} Resume went to {await path(pg)}')
-            await home(pg, '?workout=1')
-            await click(pg, 'stop-workout')
-            ok(not await shown(pg, 'workout-in-progress', 300), f'{size} Stop left the in-progress card')
-            ok(await text(pg, 'today-message') == 'Workout stopped. No sets were checked off, so nothing was saved.', f'{size} stop message {await text(pg,"today-message")!r}')
-            ok(await path(pg) == '/', f'{size} Stop moved to {await path(pg)}')
-            await home(pg, '?workout=1&selected=Back')
-            await click(pg, 'next-pick')
-            ok(await shown(pg, 'resume-or-stop-ask'), f'{size} no resume or stop question')
-            ok(await path(pg) == '/', f'{size} Next opened a screen during a workout')
-            await click(pg, 'ask-resume-cancel')
-            ok(not await shown(pg, 'resume-or-stop-ask', 300) and await shown(pg, 'next-pick'), f'{size} question Cancel')
-            ok(await shown(pg, 'workout-in-progress'), f'{size} question Cancel stopped the workout')
-            await click(pg, 'next-pick'); await click(pg, 'ask-resume')
-            ok(await on(pg, '/workout'), f'{size} Resume my workout went to {await path(pg)}')
-            await home(pg, '?workout=1&selected=Back')
-            await click(pg, 'next-pick'); await click(pg, 'ask-stop')
-            ok(await on(pg, '/pick-exercises'), f'{size} Stop it and pick went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(700)
-            ok(not await shown(pg, 'workout-in-progress', 400), f'{size} workout still going after Stop it')
-            ok(await checked(pg, 'Back') == 'true', f'{size} selection lost after Stop it')
-            # 9b GYM-92.2: Stop workout saves the sets already checked off to Stats (and only those)
-            await pg.goto(BASE + '/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=pro', wait_until='networkidle'); await pg.wait_for_timeout(700)
-            await click(pg, 'ex-pick-barbell-bench-press'); await click(pg, 'step-workout'); await click(pg, 'open-5')
-            ok(await on(pg, '/workout'), f'{size} 9b did not reach the Workout screen: {await path(pg)}')
-            await click(pg, 'workout-start')
-            await click(pg, 'set-1'); await click(pg, 'set-done-1'); await click(pg, 'set-2'); await click(pg, 'set-done-2')
-            await click(pg, 'main-home'); ok(await on(pg, '/'), f'{size} 9b Home button went to {await path(pg)}')
-            ok(await shown(pg, 'workout-in-progress'), f'{size} 9b no in-progress card after checking sets')
-            ok(await checked(pg, 'Chest') == 'true', f'{size} 9b Chest not selected during the workout')
-            await click(pg, 'stop-workout')
-            ok(await text(pg, 'today-message') == 'Workout stopped. 2 checked sets saved to Stats.', f'{size} 9b stop message {await text(pg,"today-message")!r}')
-            ok(not await shown(pg, 'workout-in-progress', 300) and not await shown(pg, 'resume-bar', 300), f'{size} 9b workout still going after Stop')
-            ok(await checked(pg, 'Chest') == 'true', f'{size} 9b Chest not kept selected after Stop')
-            await click(pg, 'see-stats'); ok(await on(pg, '/stats'), f'{size} 9b See stats went to {await path(pg)}')
-            row = await pg.get_attribute('[data-testid="stats-row-barbell-bench-press"]', 'aria-label') or ''
-            ok(row.startswith('Barbell Bench Press. 2 sets.'), f'{size} 9b Stats row after Stop {row!r}')
-            ok('Exercises today' in (await text(pg, 'stats-table') or ''), f'{size} 9b Stats is not showing today\'s stopped workout')
-            # 11 search (slice 2): results as you type, groups first, then exercises
-            await home(pg)
-            box = '[data-testid="home-search"]'
-            ok(await shown(pg, 'home-search'), f'{size} no search box')
-            ok(await pg.get_attribute(box, 'aria-label') == 'Search muscle groups and exercises', f'{size} search label')
-            ok(not await shown(pg, 'search-results', 300), f'{size} results shown before typing')
-            await pg.fill(box, 'che'); await pg.wait_for_timeout(300)
-            ok(await shown(pg, 'result-group-Chest'), f'{size} Chest not found for che')
-            await pg.fill(box, 'curl'); await pg.wait_for_timeout(300)
-            kinds = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"result-\"]')].map(e=>e.dataset.testid.split('-')[1])")
-            ok('exercise' in kinds, f'{size} no exercise for curl')
-            ok(kinds == sorted(kinds, key=lambda k: 0 if k == 'group' else 1), f'{size} groups not first {kinds[:4]}')
-            await pg.fill(box, 'zzqxj'); await pg.wait_for_timeout(300)
-            ok(await text(pg, 'search-none') == 'Nothing found', f'{size} nothing-found {await text(pg,"search-none")!r}')
-            await click(pg, 'search-clear')
-            ok(not await shown(pg, 'search-results', 300), f'{size} Clear left results')
-            for g in GROUPS:
-                await pg.fill(box, g.lower()); await pg.wait_for_timeout(200)
-                ok(await shown(pg, f'result-group-{g}', 800), f'{size} group {g} not findable')
-            # a group result adds to the groups already picked and opens Pick exercises
-            await home(pg, '?selected=Legs')
-            await pg.fill(box, 'shoulders'); await click(pg, 'result-group-Shoulders')
-            ok(await on(pg, '/pick-exercises'), f'{size} group result went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(700)
-            ok(await checked(pg, 'Legs') == 'true' and await checked(pg, 'Shoulders') == 'true', f'{size} group result replaced picks')
-            # today's picks and a workout in progress are kept
-            await home(pg, '?workout=1&picked=Chest:2&selected=Chest')
-            await pg.fill(box, 'back'); await click(pg, 'result-group-Back')
-            await pg.go_back(); await pg.wait_for_timeout(700)
-            ok(await shown(pg, 'workout-in-progress'), f'{size} search stopped the workout')
-            ok(await checked(pg, 'Chest') == 'true' and await checked(pg, 'Back') == 'true', f'{size} workout selection lost')
-            # an exercise result opens the Workout screen
-            await home(pg)
-            await pg.fill(box, 'curl')
-            ex = await pg.query_selector('[data-testid^="result-exercise-"]')
-            await ex.click(); await pg.wait_for_timeout(400)
-            ok(await on(pg, '/workout'), f'{size} exercise result went to {await path(pg)}')
-            # 12 Favorites and Recent workouts (slice 3A)
-            await home(pg)
-            ok(await shown(pg, 'favorites') and await shown(pg, 'recent-workouts'), f'{size} no Favorites or Recent workouts')
+            # 1 GYM-302, GYM-303: what is off Home, and Ryan's order
+            await home(pg, '?noAds=1')
+            for tid in GONE:
+                ok(not await shown(pg, tid, 0), f'{size} {tid} is still on Home')
+            page_text = await pg.evaluate("()=>document.querySelector('[data-testid=\"screen-3\"]').innerText")
+            for words in ('Start workout', 'No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout'):
+                ok(words not in page_text, f'{size} Home still says {words!r}')
+            boxes = [await box(pg, tid) for tid in ORDER]
+            ok(all(boxes), f'{size} a section is missing: {dict(zip(ORDER, boxes))}')
+            if all(boxes):
+                for i in range(len(ORDER) - 1):
+                    ok(before(boxes[i], boxes[i + 1]), f'{size} {ORDER[i]} is not before {ORDER[i + 1]}: {boxes[i]} {boxes[i + 1]}')
+                # the calendar is the first thing on Home (under the search box on a phone), full width
+                ok(boxes[0][1] < boxes[1][1] and boxes[0][1] < boxes[2][1], f'{size} the calendar is not above Stats and Leaderboards')
+                ok(boxes[2][1] + boxes[2][3] <= boxes[3][1] + 1, f'{size} Favorites is not under Leaderboards')
+                if size == 'phone':
+                    tops = [bx[1] for bx in boxes]
+                    ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
+                else:
+                    ok(abs(boxes[1][1] - boxes[2][1]) < 4 and boxes[1][0] < boxes[2][0], f'{size} Stats is not beside Leaderboards: {boxes[1]} {boxes[2]}')
+                    ok(abs(boxes[3][1] - boxes[4][1]) < 4 and boxes[3][0] < boxes[4][0], f'{size} Favorites is not beside Recent workouts: {boxes[3]} {boxes[4]}')
+                    if size == 'desktop':
+                        ok(abs(boxes[4][1] - boxes[5][1]) < 4 and boxes[4][0] < boxes[5][0], f'{size} Saved workouts is not beside Recent workouts: {boxes[4]} {boxes[5]}')
+                    else:
+                        ok(boxes[5][1] > boxes[4][1] + 40, f'{size} Saved workouts is not under the two lists: {boxes[4]} {boxes[5]}')
+                    ok(abs(boxes[1][2] - boxes[2][2]) <= 2, f'{size} Stats and Leaderboards are not the same width: {boxes[1][2]} {boxes[2][2]}')
+            ok(await no_sideways(pg), f'{size} sideways scroll')
+            ok(await shown(pg, 'recent-days') and await shown(pg, 'week-summary') and await shown(pg, 'week-title'), f'{size} the calendar lost a part')
+
+            # 2 GYM-304 the small Stats block: last 7 days of the stand-in history, worked out by hand:
+            # days 1, 3 and 5 = 3 workouts; 4+3+3+3 = 13 sets; 4x8x154.3 + 3x5x242.5 + 3x10x57.3 = 10,294.1 lb
+            ok(await text(pg, 'home-stats-note') == 'Last 7 days', f'{size} stats note {await text(pg,"home-stats-note")!r}')
+            ok(await text(pg, 'home-stats-workouts') == '3', f'{size} stats workouts {await text(pg,"home-stats-workouts")!r}')
+            ok(await text(pg, 'home-stats-sets') == '13', f'{size} stats sets {await text(pg,"home-stats-sets")!r}')
+            ok(await text(pg, 'home-stats-moved') == '10,294.1 lb', f'{size} stats moved {await text(pg,"home-stats-moved")!r}')
+            label = await attr(pg, 'home-stats', 'aria-label') or ''
+            ok(label.startswith('Stats, last 7 days. Workouts: 3. Weight moved: 10,294.1 lb. Sets done: 13.') and label.endswith('Open Stats'), f'{size} stats label {label!r}')
+            ok(await attr(pg, 'home-stats', 'role') == 'button', f'{size} the Stats block is not a button')
+            sb = await box(pg, 'home-stats')
+            ok(sb and sb[3] >= 44 and sb[3] <= 260, f'{size} the Stats block is not small: {sb}')
+            await click(pg, 'home-stats')
+            ok(await on(pg, '/stats'), f'{size} the Stats block went to {await path(pg)}')
+            await home(pg, '?noAds=1')
+            await pg.focus('[data-testid="home-stats"]'); await pg.keyboard.press('Enter')
+            ok(await on(pg, '/stats'), f'{size} Enter on the Stats block went to {await path(pg)}')
+
+            # 3 GYM-304 the small Leaderboards block: your rank and the top three, the same as the Leaderboard screen
+            await home(pg, '?noAds=1')
+            ok(await text(pg, 'home-leaderboard-note') == 'Friends · All exercises · 90 days', f'{size} leaderboard note {await text(pg,"home-leaderboard-note")!r}')
+            mine = await text(pg, 'home-leaderboard-mine') or ''
+            rows = [await text(pg, f'home-leaderboard-row-{i}') for i in range(3)]
+            ok(all(rows) and not await shown(pg, 'home-leaderboard-row-3', 0), f'{size} not exactly three leaderboard rows: {rows}')
+            lb = await box(pg, 'home-leaderboard')
+            ok(lb and lb[3] >= 44 and lb[3] <= 320, f'{size} the Leaderboards block is not small: {lb}')
+            ok(await attr(pg, 'home-leaderboard', 'role') == 'button', f'{size} the Leaderboards block is not a button')
+            await click(pg, 'home-leaderboard')
+            ok(await on(pg, '/leaderboard'), f'{size} the Leaderboards block went to {await path(pg)}')
+            await shown(pg, 'ranked-list')
+            full = await pg.evaluate("""()=>{const list=[...document.querySelectorAll('[data-testid="ranked-list"]')].find(x=>x.offsetParent);if(!list)return null;
+              const rows=[...list.querySelectorAll('[data-testid^="rank-row-"]')].map(r=>({me:r.dataset.testid==='rank-row-me',rank:r.querySelector('[data-testid="rank-number"]').innerText.trim(),name:r.querySelector('[data-testid="rank-name"]').innerText.trim(),moved:r.querySelector('[data-testid="rank-moved"]').innerText.trim()}));return rows}""")
+            ok(full and len(full) >= 3, f'{size} could not read the Leaderboard screen: {full}')
+            if full:
+                me = next((r for r in full if r['me']), None)
+                ok(me is not None and mine == f'You are number {me["rank"]} of {len(full)}', f'{size} Home says {mine!r}, the Leaderboard has you at {me and me["rank"]} of {len(full)}')
+                for i in range(3):
+                    row = (rows[i] or '').replace('\n', ' ')
+                    ok(row.startswith(full[i]['rank']) and full[i]['name'] in row and f'{full[i]["moved"]} lb' in row, f'{size} Home row {i} {row!r} is not the Leaderboard row {full[i]}')
+
+            # 4 GYM-305 the three lists: three rows each, See all, rows still open and star
+            await home(pg, '?noAds=1')
+            recent = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"recent-row-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid.slice(11))")
+            ok(recent == ['barbell-bench-press', 'push-up', 'barbell-deadlift'], f'{size} Recent workouts rows {recent}')
             ok('Yesterday: 4 sets of 8 at 154.3 lb' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
-            ok('Not done in 9 days' in (await text(pg, 'fav-row-pull-up') or ''), f'{size} fav old line {await text(pg,"fav-row-pull-up")!r}')
             ok('Not done yet' in (await text(pg, 'fav-row-dumbbell-lateral-raise') or ''), f'{size} fav never line')
             ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')
-            ok(await shown(pg, 'recent-row-barbell-full-squat'), f'{size} last recent row missing')
+            favs = "()=>[...document.querySelectorAll('[data-testid^=\"fav-row-\"]')].filter(e=>e.offsetParent).length"
+            ok(await pg.evaluate(favs) == 3 and not await shown(pg, 'favorites-all', 0), f'{size} three favorites should show with no See all')
+            await click(pg, 'recent-star-push-up'); await click(pg, 'recent-star-barbell-deadlift')
+            ok(await path(pg) == '/', f'{size} a star opened {await path(pg)}')
+            ok(await pg.evaluate(favs) == 3 and await text(pg, 'favorites-all') == 'See all', f'{size} five favorites: {await pg.evaluate(favs)} rows, link {await text(pg,"favorites-all")!r}')
+            ok(await attr(pg, 'favorites-all', 'aria-label') == 'See all 5 favorites', f'{size} See all label {await attr(pg,"favorites-all","aria-label")!r}')
+            await click(pg, 'favorites-all')
+            ok(await pg.evaluate(favs) == 5 and await text(pg, 'favorites-all') == 'Show fewer' and await path(pg) == '/', f'{size} See all favorites did not open out')
+            await click(pg, 'favorites-all')
+            ok(await pg.evaluate(favs) == 3, f'{size} Show fewer left {await pg.evaluate(favs)} favorites')
             await click(pg, 'fav-unstar-pull-up')
             ok(not await shown(pg, 'fav-row-pull-up', 300) and await path(pg) == '/', f'{size} unstar left the row or opened {await path(pg)}')
-            ok(await shown(pg, 'recent-row-pull-up'), f'{size} unstar removed it from Recent')
-            await click(pg, 'recent-star-pull-up')
-            ok(await shown(pg, 'fav-row-pull-up') and await path(pg) == '/', f'{size} recent star did not add the favorite or opened {await path(pg)}')
             await click(pg, 'recent-row-push-up')
             ok(await on(pg, '/workout'), f'{size} recent row went to {await path(pg)}')
-            await home(pg); await click(pg, 'fav-row-barbell-bench-press')
+            await home(pg, '?noAds=1'); await click(pg, 'fav-row-barbell-bench-press')
             ok(await on(pg, '/workout'), f'{size} favorite row went to {await path(pg)}')
-            await home(pg); await click(pg, 'all-history')
-            ok(await on(pg, '/stats'), f'{size} All history went to {await path(pg)}')
-            await home(pg, '?history=0')
-            # GYM-254: a brand new person gets one first workout card instead of empty boxes
-            ok(await shown(pg, 'home-welcome') and await shown(pg, 'recent-empty'), f'{size} no first workout card for a new person')
-            ok('Your first workout' in (await text(pg, 'home-welcome') or ''), f'{size} first workout card words {await text(pg,"home-welcome")!r}')
-            ok(not await shown(pg, 'favorites', 300) and not await shown(pg, 'recent-workouts', 300), f'{size} new person sees empty Favorites or Recent workouts boxes')
-            ok(await shown(pg, 'home-saved'), f'{size} new person with saved workouts does not see them')
-            ok(await shown(pg, 'group-Chest'), f'{size} new person lost the tiles')
-            await home(pg, '?history=0&saved=0')
-            ok(await shown(pg, 'home-welcome') and not await shown(pg, 'home-saved', 300), f'{size} new person with nothing saved sees an empty Saved box')
-            ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll for a new person')
-            # GYM-254: Saved workouts on Home open the Saved workouts list on Pick exercises
-            await home(pg)
-            ok(await shown(pg, 'home-saved') and 'Push day' in (await text(pg, 'home-saved-saved-push-day') or ''), f'{size} no Push day on Home')
+            await home(pg, '?noAds=1')
+            ok(await text(pg, 'recent-all') == 'See all', f'{size} no See all on Recent workouts')
+            await click(pg, 'recent-all')
+            ok(await on(pg, '/history'), f'{size} Recent workouts See all went to {await path(pg)}')
+            await home(pg, '?noAds=1')
+            ok('Push day' in (await text(pg, 'home-saved-saved-push-day') or ''), f'{size} no Push day on Home')
             ok('3 exercises: Back, Legs, Glutes' in (await text(pg, 'home-saved-saved-back-legs') or ''), f'{size} saved line {await text(pg,"home-saved-saved-back-legs")!r}')
+            ok(not await shown(pg, 'home-saved-all', 0), f'{size} See all on two saved workouts')
             await click(pg, 'home-saved-saved-push-day')
             ok(await on(pg, '/pick-exercises') and await shown(pg, 'saved-workouts'), f'{size} saved row went to {await path(pg)} without the list')
-            await home(pg); await click(pg, 'home-saved-all')
-            ok(await on(pg, '/pick-exercises') and await shown(pg, 'saved-workouts'), f'{size} See all went to {await path(pg)}')
-            await home(pg, '?saved=0')
-            ok(await shown(pg, 'home-saved-empty') and not await shown(pg, 'home-saved-all', 200), f'{size} no empty Saved line')
-            # GYM-280 order (Ryan, 2026-12-11) with GYM-254 inside it: calendar, tiles, the picked day, Today card,
-            # then Favorites before Recent workouts, then the Last session glance. Orange only on what can be tapped.
-            await home(pg, '?plan=pro')
-            box_of = "(t)=>{const e=[...document.querySelectorAll('[data-testid=\"'+t+'\"]')].find(x=>x.offsetParent);if(!e)return null;const r=e.getBoundingClientRect();return [r.left,r.top,r.width]}"
-            ws = await pg.evaluate(box_of, 'week-strip'); mg = await pg.evaluate(box_of, 'muscle-groups')
-            dd = await pg.evaluate(box_of, 'day-detail'); tc = await pg.evaluate(box_of, 'today-card')
-            fv = await pg.evaluate(box_of, 'favorites')
-            rw_ = await pg.evaluate(box_of, 'recent-workouts'); ls_ = await pg.evaluate(box_of, 'last-session')
-            ok(ws and mg and ws[1] < mg[1], f'{size} calendar not above the tiles {ws} {mg}')
-            ok(mg and dd and mg[1] < dd[1], f'{size} picked day not under the tiles {mg} {dd}')
-            if size == 'desktop':
-                ok(tc and mg and tc[0] > mg[0] + mg[2] - 1, f'{size} Today card not beside the calendar and tiles {tc} {mg}')
+            await home(pg, '?noAds=1&coach=1')
+            saved_rows = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"home-saved-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid)")
+            ok(saved_rows == ['home-saved-coach', 'home-saved-saved-push-day', 'home-saved-saved-back-legs'], f'{size} saved rows with the coach workout {saved_rows}')
+
+            # 5 the empty lines: a brand new person, and nothing saved
+            await home(pg, '?history=0&saved=0&noAds=1')
+            boxes = [await box(pg, tid) for tid in ORDER]
+            ok(all(boxes), f'{size} a new person lost a section: {dict(zip(ORDER, boxes))}')
+            ok(await text(pg, 'home-stats-empty') == 'No workouts yet. Finish your first workout to see your numbers here.', f'{size} stats empty {await text(pg,"home-stats-empty")!r}')
+            ok(not await shown(pg, 'home-stats-moved', 0), f'{size} a new person sees stats numbers')
+            ok(await text(pg, 'favorites-empty') == 'Star an exercise and it stays here.', f'{size} favorites empty {await text(pg,"favorites-empty")!r}')
+            ok(await text(pg, 'recent-empty') == 'Your workouts show up here once you finish your first one.', f'{size} recent empty {await text(pg,"recent-empty")!r}')
+            ok(await text(pg, 'home-saved-empty') == 'Finish a workout and tap Save as a workout to keep it here.', f'{size} saved empty {await text(pg,"home-saved-empty")!r}')
+            ok(not await shown(pg, 'recent-all', 0) and not await shown(pg, 'favorites-all', 0) and not await shown(pg, 'home-saved-all', 0), f'{size} See all on an empty list')
+            ok(await no_sideways(pg), f'{size} sideways scroll for a new person')
+            await click(pg, 'home-stats')
+            ok(await on(pg, '/stats'), f'{size} the empty Stats block went to {await path(pg)}')
+
+            # 6 GYM-306 the calendar: a day gone by shows the workouts done on it
+            await home(pg, '?noAds=1')
+            now = await pg.evaluate('()=>{const d=new Date();return [d.getDay()]}')
+            today_index = (now[0] + 6) % 7
+            ok(not await shown(pg, 'day-sheet', 0), f'{size} the day sheet is open before any tap')
+            ok(await attr(pg, f'week-day-{today_index}', 'aria-selected') == 'true', f'{size} today is not the day marked')
+            await click(pg, 'recent-day-0')
+            ok(await shown(pg, 'day-sheet'), f'{size} yesterday did not open the sheet')
+            ok(await attr(pg, 'day-sheet', 'aria-label') == 'Workouts that day' and await attr(pg, 'day-sheet', 'role') == 'dialog', f'{size} sheet name {await attr(pg,"day-sheet","aria-label")!r}')
+            title = await text(pg, 'day-detail-title') or ''
+            ok(title.startswith('Yesterday') or ',' in title, f'{size} day title {title!r}')
+            ok(await shown(pg, 'day-exercise-barbell-bench-press') and await shown(pg, 'day-exercise-push-up'), f'{size} yesterday is missing its exercises')
+            ok('4,937.6 lb' in (await text(pg, 'day-total-0') or ''), f'{size} yesterday total {await text(pg,"day-total-0")!r}')
+            ok(not await shown(pg, 'day-saved', 0) and not await shown(pg, 'day-plan', 0), f'{size} a day gone by can be scheduled')
+            sheet = await box(pg, 'day-sheet')
+            if size == 'phone':
+                ok(sheet and sheet[2] >= w - 2, f'{size} the sheet does not fill the phone: {sheet}')
             else:
-                ok(tc and dd and tc[1] > dd[1], f'{size} Today card not under the picked day {tc} {dd}')
-            ok(rw_ and dd and rw_[1] > dd[1], f'{size} Recent workouts not under the picked day {rw_} {dd}')
-            if fv and rw_:
-                ok(fv[1] < rw_[1] or (fv[0] < rw_[0] and abs(fv[1] - rw_[1]) < 40), f'{size} Favorites not before Recent workouts {fv} {rw_}')
-            ok(ls_ and rw_ and ls_[1] >= rw_[1], f'{size} Last session not after the lists {ls_} {rw_}')
-            bg = await pg.evaluate("()=>getComputedStyle(document.querySelector('[data-testid=\"goal-tag\"]').parentElement).backgroundColor")
-            ok(bg in ('rgba(0, 0, 0, 0)', 'transparent'), f'{size} goal tag is coloured {bg}')
-            cnt = await pg.evaluate("()=>getComputedStyle(document.querySelector('[data-testid=\"groups-count\"]')).color")
-            ok(cnt == 'rgb(255, 255, 255)', f'{size} groups count colour {cnt}')
-            ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll with lists')
-            # 13 slice 3B: banner ad, Last session, Pro ends card, Unfinished workout card
-            # Everyone reads as Pro for now (GYM-94, #936), so the Free checks ask for Free.
+                ok(sheet and sheet[2] <= 560 and abs((sheet[0] + sheet[2] / 2) - w / 2) < 4, f'{size} the sheet is not a pop-up in the middle: {sheet}')
+            ok(await close_sheet(pg), f'{size} the X did not close the sheet')
+            ok(await path(pg) == '/' and await shown(pg, 'week-strip'), f'{size} closing the sheet left Home')
+            await click(pg, 'recent-day-0'); await click(pg, 'day-exercise-barbell-bench-press')
+            ok(await on(pg, '/workout') and not await shown(pg, 'day-sheet', 0), f'{size} an exercise in the sheet went to {await path(pg)} or left the sheet open')
+            await home(pg, '?noAds=1')
+            await click(pg, 'recent-day-1')
+            ok(await text(pg, 'day-rest') == 'Rest day', f'{size} two days ago says {await text(pg,"day-rest")!r}')
+            ok(await close_sheet(pg, 'escape'), f'{size} Escape did not close the sheet')
+
+            # 7 GYM-306 today: schedule a saved workout plus muscle groups
+            # (the last two days buttons page the strip to their week, as before, so start from a fresh Home)
+            await home(pg, '?noAds=1')
+            await click(pg, f'week-day-{today_index}')
+            ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} today sheet name {await attr(pg,"day-sheet","aria-label")!r}')
+            ok(await shown(pg, 'day-plan') and await shown(pg, 'day-saved'), f'{size} today cannot be scheduled')
+            ok(not await shown(pg, f'week-day-{today_index}-planned', 0), f'{size} today is marked planned before planning')
+            await click(pg, 'plan-group-legs'); await click(pg, 'plan-group-back')
+            ok(await attr(pg, 'plan-group-legs', 'aria-pressed') == 'true' and await attr(pg, 'plan-group-chest', 'aria-pressed') == 'false', f'{size} planning Legs did not take')
+            ok((await text(pg, 'day-detail-title') or '').endswith('Back and Legs'), f'{size} planned title {await text(pg,"day-detail-title")!r}')
+            ok(await attr(pg, 'day-saved-saved-push-day', 'aria-checked') == 'false', f'{size} a saved workout is planned before any tap')
+            await click(pg, 'day-saved-saved-push-day')
+            ok(await attr(pg, 'day-saved-saved-push-day', 'aria-checked') == 'true', f'{size} Push day not planned')
+            await click(pg, 'day-saved-saved-back-legs')
+            ok(await attr(pg, 'day-saved-saved-back-legs', 'aria-checked') == 'true' and await attr(pg, 'day-saved-saved-push-day', 'aria-checked') == 'false', f'{size} a day holds more than one saved workout')
+            ok((await text(pg, 'day-saved-hint') or '').startswith('Planned.'), f'{size} saved hint {await text(pg,"day-saved-hint")!r}')
+            ok(await close_sheet(pg, 'day-sheet-done'), f'{size} Done did not close the sheet')
+            ok(await shown(pg, f'week-day-{today_index}-planned'), f'{size} the planned day has no ring')
+            ok('workout planned' in (await attr(pg, f'week-day-{today_index}', 'aria-label') or ''), f'{size} planned day label {await attr(pg, f"week-day-{today_index}", "aria-label")!r}')
+            await click(pg, f'week-day-{today_index}')
+            ok(await attr(pg, 'day-saved-saved-back-legs', 'aria-checked') == 'true' and await attr(pg, 'plan-group-back', 'aria-pressed') == 'true', f'{size} the plan was lost on reopening')
+            await click(pg, 'day-saved-saved-back-legs'); await click(pg, 'plan-group-legs'); await click(pg, 'plan-group-back')
+            ok(await attr(pg, 'day-saved-saved-back-legs', 'aria-checked') == 'false', f'{size} tapping the planned workout again did not take it off')
+            await close_sheet(pg)
+            ok(not await shown(pg, f'week-day-{today_index}-planned', 300), f'{size} the ring stayed after the plan was taken off')
+            # a saved workout alone marks the day; the keyboard works in the sheet
+            await click(pg, f'week-day-{today_index}')
+            await pg.focus('[data-testid="day-saved-saved-push-day"]'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
+            ok(await attr(pg, 'day-saved-saved-push-day', 'aria-checked') == 'true', f'{size} Enter did not plan Push day')
+            await close_sheet(pg, 'escape')
+            ok(await shown(pg, f'week-day-{today_index}-planned'), f'{size} a saved workout alone does not mark the day')
+            focus = await pg.evaluate("document.activeElement&&document.activeElement.dataset.testid")
+            ok(focus == f'week-day-{today_index}', f'{size} focus after the sheet closed is on {focus!r}')
+
+            # 8 GYM-306 a day still to come, and a person with nothing saved
+            await click(pg, 'week-next')
+            ok(await text(pg, 'week-title-text') == 'Next week', f'{size} next week title {await text(pg,"week-title-text")!r}')
+            await click(pg, 'week-day-2')
+            ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout' and await shown(pg, 'day-plan'), f'{size} a day to come cannot be scheduled')
+            ok(await attr(pg, 'day-saved-saved-push-day', 'aria-checked') == 'false', f'{size} next week took today\'s plan')
+            await click(pg, 'plan-group-chest'); await click(pg, 'day-saved-saved-push-day')
+            await close_sheet(pg)
+            ok(await shown(pg, 'week-day-2-planned') and await text(pg, 'week-title-text') == 'Next week', f'{size} next week Wednesday not marked planned')
+            await home(pg, '?saved=0&noAds=1')
+            await click(pg, f'week-day-{today_index}')
+            ok((await text(pg, 'day-saved-empty') or '').startswith('You have no saved workouts yet.'), f'{size} no saved workouts line {await text(pg,"day-saved-empty")!r}')
+            ok(await shown(pg, 'plan-group-chest'), f'{size} muscle groups missing with nothing saved')
+            await close_sheet(pg)
+
+            # 9 the Resume card: only while there is a workout to resume, under the calendar
+            await home(pg, '?workout=1&noAds=1')
+            ok(await shown(pg, 'workout-in-progress') and not await shown(pg, 'goal-tag', 0) and not await shown(pg, 'start-workout', 0), f'{size} Resume card with a workout in progress')
+            tc = await box(pg, 'today-card'); ws = await box(pg, 'week-strip'); st = await box(pg, 'home-stats')
+            ok(tc and ws and st and ws[1] < tc[1] < st[1], f'{size} the Resume card is not between the calendar and Stats: {ws} {tc} {st}')
+            ok('picked' not in (await text(pg, 'workout-in-progress') or ''), f'{size} the Resume card still talks about picked groups')
+            await click(pg, 'resume-workout')
+            ok(await on(pg, '/workout'), f'{size} Resume went to {await path(pg)}')
+            await home(pg, '?workout=1&noAds=1')
+            await click(pg, 'stop-workout')
+            ok(not await shown(pg, 'workout-in-progress', 300) and await path(pg) == '/', f'{size} Stop left the in-progress card')
+            ok(await text(pg, 'today-message') == 'Workout stopped. No sets were checked off, so nothing was saved.', f'{size} stop message {await text(pg,"today-message")!r}')
+            await click(pg, 'home-leaderboard'); await on(pg, '/leaderboard')
+            await click(pg, 'main-home')
+            ok(await on(pg, '/') and await shown(pg, 'home-stats') and not await shown(pg, 'today-card', 300), f'{size} the stop message stayed after leaving Home ({await path(pg)})')
+            await home(pg, '?unfinished=1&noAds=1')
+            ok(await shown(pg, 'unfinished-card'), f'{size} no Unfinished workout card')
+            await click(pg, 'unfinished-finish')
+            ok(not await shown(pg, 'unfinished-card', 300) and not await shown(pg, 'start-workout', 0), f'{size} Finish it now left the card or brought a Start button')
+            await home(pg, '?unfinished=1&noAds=1')
+            await click(pg, 'unfinished-resume')
+            ok(await on(pg, '/workout'), f'{size} Unfinished Resume went to {await path(pg)}')
+
+            # 10 the Free plan: no numbers in either block, the banner ad after the lists; the Pro ends card
             await home(pg, '?plan=free')
-            ok(await shown(pg, 'banner-ad') and 'Ad' in (await text(pg, 'banner-ad') or ''), f'{size} no banner ad on Free')
+            ok(await text(pg, 'home-stats-locked') == 'Stats are part of Pro.' and not await shown(pg, 'home-stats-moved', 0), f'{size} Free Stats block not locked')
+            ok(await text(pg, 'home-leaderboard-locked') == 'The Leaderboard is part of Pro.' and not await shown(pg, 'home-leaderboard-row-0', 0), f'{size} Free Leaderboards block not locked')
+            ok(not any(ch.isdigit() for ch in (await text(pg, 'home-stats') or '') + (await text(pg, 'home-leaderboard') or '')), f'{size} a locked block shows numbers')
+            ad = await box(pg, 'banner-ad'); sv = await box(pg, 'home-saved')
+            ok(ad and sv and ad[1] >= sv[1] + sv[3] - 1, f'{size} the banner ad is not after the lists: {ad} {sv}')
             await click(pg, 'remove-ads')
             ok(await on(pg, '/go-pro'), f'{size} Remove ads went to {await path(pg)}')
             await home(pg, '?plan=pro')
             ok(not await shown(pg, 'banner-ad', 300), f'{size} banner ad shown to Pro')
-            await home(pg, '?noAds=1')
-            ok(not await shown(pg, 'banner-ad', 300), f'{size} banner ad on the first day')
-            await home(pg, '?plan=free')
-            ok(await shown(pg, 'last-session-locked') and not await shown(pg, 'last-session-numbers', 200) and not await shown(pg, 'see-stats', 200), f'{size} Free Last session not locked')
-            ok(not any(ch.isdigit() for ch in (await text(pg, 'last-session-locked') or '')), f'{size} locked card shows numbers')
-            await click(pg, 'last-session-go-pro')
-            ok(await on(pg, '/go-pro'), f'{size} locked Go Pro went to {await path(pg)}')
-            await home(pg, '?plan=pro')
-            # GYM-280 fix: Home shows weights in the person's own unit, so these are lb like the day's card above.
-            ok(await text(pg, 'last-session-numbers') == '7 sets, 4,937.6 lb moved', f'{size} last session numbers {await text(pg,"last-session-numbers")!r}')
-            ok(await text(pg, 'last-session-change') == '+1,300.1 lb from last time', f'{size} last session change {await text(pg,"last-session-change")!r}')
-            await click(pg, 'see-stats')
-            ok(await on(pg, '/stats'), f'{size} See stats went to {await path(pg)}')
-            await home(pg, '?history=0')
-            ok(not await shown(pg, 'last-session-locked', 300) and not await shown(pg, 'last-session', 300), f'{size} new person sees Last session')
-            await home(pg)
-            ok(not await shown(pg, 'pro-ends-card', 300), f'{size} Pro ends card without a cancelled Pro')
-            await home(pg, '?plan=pro')
-            ok(not await shown(pg, 'pro-ends-card', 300), f'{size} Pro ends card on a normal Pro')
             await home(pg, '?proEnds=9')
             d = datetime.date.today() + datetime.timedelta(days=9)
             want = f'Pro ends on {d.day} {d.strftime("%B")}. 9 days left.'
             ok(await text(pg, 'pro-ends-text') == want, f'{size} Pro ends text {await text(pg,"pro-ends-text")!r} want {want!r}')
-            await click(pg, 'keep-pro')
-            ok(await path(pg) == '/' and await shown(pg, 'keep-pro-note'), f'{size} Keep Pro went to {await path(pg)}')
-            await home(pg, '?proEnds=1')
-            ok('1 day left' in (await text(pg, 'pro-ends-text') or ''), f'{size} one day wording {await text(pg,"pro-ends-text")!r}')
-            ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll with cards')
-            await home(pg, '?unfinished=1')
-            ok(await shown(pg, 'unfinished-card') and not await shown(pg, 'start-workout', 200), f'{size} no Unfinished workout card')
-            ok(await shown(pg, 'goal-tag'), f'{size} Unfinished card lost the goal tag')
-            await click(pg, 'unfinished-finish')
-            ok(not await shown(pg, 'unfinished-card', 300) and 'Build' in (await text(pg, 'today-card') or ''), f'{size} Finish it now did not bring back Build today')
-            await home(pg, '?unfinished=1')
-            await click(pg, 'unfinished-resume')
-            ok(await on(pg, '/workout'), f'{size} Unfinished Resume went to {await path(pg)}')
-            await home(pg, '?unfinished=1&workout=1')
-            ok(await shown(pg, 'workout-in-progress') and not await shown(pg, 'unfinished-card', 200), f'{size} both cards at once')
-            # 14 small fixes: Escape, leaving Home clears the box, title never wraps, results fit a short window
-            await home(pg)
-            await pg.fill(box, 'che'); await pg.focus(box); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
-            ok(not await shown(pg, 'search-results', 300) and await pg.input_value(box) == '', f'{size} Escape did not empty the box')
-            await pg.fill(box, 'che'); await click(pg, 'search-clear')
-            ok(await pg.evaluate("document.activeElement&&document.activeElement.dataset.testid")=='home-search', f'{size} focus not back in the box after Clear')
-            await pg.fill(box, 'che')
-            await pg.goto(BASE + '/', wait_until='networkidle')
-            await shown(pg, 'screen-3')
-            await pg.fill(box, 'che')
-            await click(pg, 'result-group-Chest'); await on(pg, '/pick-exercises')
+            pe = await box(pg, 'pro-ends-card'); sv = await box(pg, 'home-saved')
+            ok(pe and sv and pe[1] >= sv[1] + sv[3] - 1, f'{size} the Pro ends card is not after the lists')
+
+            # 11 the search box stays: exercises open, a group opens Pick exercises
+            await home(pg, '?noAds=1')
+            sbox = '[data-testid="home-search"]'
+            ok(await shown(pg, 'home-search'), f'{size} no search box')
+            await pg.fill(sbox, 'che'); await pg.wait_for_timeout(300)
+            ok(await shown(pg, 'result-group-Chest'), f'{size} Chest not found for che')
+            await click(pg, 'result-group-Chest')
+            ok(await on(pg, '/pick-exercises'), f'{size} a group result went to {await path(pg)}')
             await pg.go_back(); await pg.wait_for_timeout(600)
-            ok(await pg.input_value(box) == '', f'{size} box not empty after coming back')
-            # 10 tapping Home in the frame keeps the screen healthy
-            ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll at the end')
-        # every width: names never break, nothing cut off
-        for rw in (600, 640, 700, 740, 768, 820, 900, 1000, 1024, 1040, 1100, 1280, 1440):
-            await pg.set_viewport_size({'width': rw, 'height': 800}); await home(pg, '?selected=Stretching')
-            m = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="group-"]')].map(e=>{const r=e.getBoundingClientRect();const t=e.querySelector('div,span')||e;const lh=[...e.querySelectorAll('*')].filter(x=>x.children.length==0&&x.textContent.trim().length>2).map(x=>x.getBoundingClientRect().height);return [Math.round(r.width),Math.max(0,...lh)]})""")
-            ok(all(x[0] >= 100 for x in m), f'{size} at {rw} a tile is only {min(x[0] for x in m)} wide')
-            ok(all(x[1] < 34 for x in m), f'{size} at {rw} a tile name wraps (height {max(x[1] for x in m)})')
-            ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} at {rw} sideways scroll')
-        if size in ('tablet', 'desktop'):
-            for rw in (600, 605, 609, 700):
-                await pg.set_viewport_size({'width': rw, 'height': 800}); await home(pg)
-                t = await pg.evaluate("()=>{const e=document.querySelector('[role=heading]');return e?e.getBoundingClientRect().height:0}")
-                ok(t < 40, f'{size} at {rw} the Home title wraps (height {t})')
-            await pg.set_viewport_size({'width': w, 'height': 500}); await home(pg)
-            await pg.fill('[data-testid="home-search"]', 'curl'); await pg.wait_for_timeout(400)
-            bottom = await pg.evaluate("()=>{const e=document.querySelector('[data-testid=\"search-results\"]');const r=e.getBoundingClientRect();return [r.bottom,innerHeight]}")
-            ok(bottom[0] <= bottom[1], f'{size} results run past a short window {bottom}')
+            ok(await pg.input_value(sbox) == '', f'{size} box not empty after coming back')
+            await pg.fill(sbox, 'curl')
+            ex = await pg.query_selector('[data-testid^="result-exercise-"]')
+            await ex.click(); await pg.wait_for_timeout(400)
+            ok(await on(pg, '/workout'), f'{size} exercise result went to {await path(pg)}')
+        # every width: nothing cut off, the order holds, and the sheet fits
+        for rw in (360, 390, 600, 640, 700, 768, 820, 900, 1024, 1100, 1280, 1440):
+            await pg.set_viewport_size({'width': rw, 'height': 800}); await home(pg, '?noAds=1')
+            ok(await no_sideways(pg), f'{size} at {rw} sideways scroll')
+            boxes = [await box(pg, tid) for tid in ORDER]
+            ok(all(boxes) and all(before(boxes[i], boxes[i + 1]) for i in range(len(ORDER) - 1)), f'{size} at {rw} the order broke: {boxes}')
+            cut = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid=\"home-stats\"] *,[data-testid=\"home-leaderboard\"] *')].filter(e=>e.children.length===0&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)")
+            ok(not cut, f'{size} at {rw} a block cuts its words: {cut[:3]}')
+            await click(pg, 'recent-day-0')
+            sheet = await box(pg, 'day-sheet')
+            ok(sheet and sheet[0] >= 0 and sheet[0] + sheet[2] <= rw + 1, f'{size} at {rw} the sheet runs off the window: {sheet}')
+            await close_sheet(pg)
         ok(not errs, f'{size} errors: {errs[:3]}')
         await b.close()
     print(json.dumps({'size': size, 'reps': reps, 'checks': checks, 'fails': fails}, indent=1))
+    sys.exit(1 if fails else 0)
 
 asyncio.run(run(sys.argv[1], int(sys.argv[2])))
