@@ -510,14 +510,14 @@ test('OAuth on the web hands the page to Supabase; on phones the returned code i
   const opened: string[] = [];
   const phone = harness({
     native: true,
-    redirectUrl: () => 'gymbro://sign-in',
+    redirectUrl: () => 'musclepicker://sign-in',
     openAuthSession: async (url, redirect) => {
       opened.push(`${url} ${redirect}`);
-      return { type: 'success', url: 'gymbro://sign-in?code=good-code' };
+      return { type: 'success', url: 'musclepicker://sign-in?code=good-code' };
     },
   });
   assert.deepEqual(await phone.auth.continueWith('apple'), { ok: true });
-  assert.deepEqual(opened, ['https://auth.example/authorize?provider=apple gymbro://sign-in']);
+  assert.deepEqual(opened, ['https://auth.example/authorize?provider=apple musclepicker://sign-in']);
   assert.ok(phone.fake.calls.includes('exchangeCodeForSession good-code'));
   assert.equal(phone.auth.getSnapshot().stage, 'needs-profile');
 

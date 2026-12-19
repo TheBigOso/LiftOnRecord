@@ -245,7 +245,7 @@ export default function SignInScreen() {
     goOnward(getSession(), params.step === 'mfa');
   }, [ready, session.signedIn, params.step]);
 
-  // Phones: an email link or Apple, Google or Facebook came back to gymbro://sign-in?code=... (the web page
+  // Phones: an email link or Apple, Google or Facebook came back to musclepicker://sign-in?code=... (the web page
   // finishes this by itself).
   useEffect(() => {
     if (!auth || Platform.OS === 'web' || typeof params.code !== 'string' || !params.code) return;
