@@ -119,8 +119,10 @@ async def run(size, reps):
             # leaderboard card
             await tap(pg, 'leaderboard-card')
             ok(await on(pg, '/leaderboard'), f'{size} leaderboard card went to {await path(pg)}')
-            # a Free person has no posted comparison of their own (posting is Pro only)
-            await go(pg, '/social')
+            # a Free person has no posted comparison of their own (posting is Pro only). Everyone reads as Pro
+            # since GYM-289, so this one asks for the hidden Free plan on purpose (#936); without it the check
+            # was reading a Pro account and failing on main.
+            await go(pg, '/social', '?plan=free')
             ok(not await shown(pg, 'post-p2', wait=300) and await ids(pg, 'post-name-') == ['p1', 'p3', 'p4', 'p5', 'p6'], f'{size} Free sees own photo post {await ids(pg,"post-name-")}')
             # keyboard: Enter and Space work on every link-like control
             e = await find(pg, 'post-name-p1'); await e.focus(); await pg.keyboard.press('Enter')

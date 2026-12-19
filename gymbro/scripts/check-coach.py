@@ -74,6 +74,21 @@ async def go(pg, q=''):
     q = with_slim('/ai-coach', q)
     await pg.goto(BASE + '/ai-coach' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
+async def today_count(pg):
+    """How many exercises are picked for today, without losing what the coach has said.
+
+    Home's Today card (today-sub) went with the muscle group picker (GYM-302), so this reads the same thing
+    where it still shows: the Your workout step of Pick exercises. It walks there by the main buttons, never by
+    a fresh page load, so the conversation on the coach screen is still there when the check goes back.
+    """
+    await tap(pg, 'main-workout', scoped=False)
+    await pg.wait_for_timeout(500)
+    if not await shown(pg, 'pick-workout-step', wait=500):
+        await tap(pg, 'step-workout', scoped=False)
+        await pg.wait_for_timeout(500)
+    return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="yw-card-"]')].filter(e=>e.getBoundingClientRect().height>0&&!e.dataset.testid.startsWith('yw-card-toggle-')).length""")
+
+
 async def typeinto(pg, words):
     e = await el(pg, 'coach-input'); await e.click(); await pg.keyboard.press('End'); await pg.keyboard.type(words); await pg.wait_for_timeout(150)
 
@@ -154,22 +169,21 @@ async def run(size, reps):
             ct = await text(pg, 'coach-critique') or ''
             ok('What went well' in ct.title() or 'WHAT WENT WELL' in ct.upper(), f'{size} critique {ct[:60]!r}')
             ok('Not medical advice' in ct, f'{size} critique has no not medical advice line')
-            # 5 Add to today's workout and Undo (GYM-196), measured on Home's Today card
+            # 5 Add to today's workout and Undo (GYM-196), measured on the Your workout step (GYM-302 took Home's Today card off)
             await go(pg, '?plan=pro&noAds=1')
-            await tap(pg, 'main-home', scoped=False); await on(pg, '/')
-            before = await text(pg, 'today-sub', scoped=False)
+            before = await today_count(pg)
             await tap(pg, 'main-coach', scoped=False); await on(pg, '/ai-coach')
             ok(await tap(pg, 'coach-add-2'), f'{size} no Add to today\'s workout')
             ok('Added 3 exercises' in (await text(pg, 'coach-added-2') or ''), f'{size} added notice {await text(pg,"coach-added-2")!r}')
-            await tap(pg, 'main-home', scoped=False); await on(pg, '/')
-            after = await text(pg, 'today-sub', scoped=False)
-            ok(after != before and '3 exercises' in (after or ''), f'{size} Today card after add {after!r} (before {before!r})')
+            after = await today_count(pg)
+            ok(after == before + 3, f'{size} picked exercises after add {after} (before {before})')
             await tap(pg, 'main-coach', scoped=False); await on(pg, '/ai-coach')
             ok(await shown(pg, 'coach-added-2'), f'{size} add notice lost after leaving')
             ok(await tap(pg, 'coach-undo-add-2'), f'{size} no Undo on add')
             ok(await shown(pg, 'coach-add-2'), f'{size} Add button not back after Undo')
-            await tap(pg, 'main-home', scoped=False); await on(pg, '/')
-            ok(await text(pg, 'today-sub', scoped=False) == before, f'{size} Undo left {await text(pg,"today-sub",scoped=False)!r}')
+            undone = await today_count(pg)
+            ok(undone == before, f'{size} Undo left {undone} picked, not {before}')
+            await tap(pg, 'main-coach', scoped=False); await on(pg, '/ai-coach')
             # no duplicates: a second answer with the same exercises adds nothing (GYM-196)
             await go(pg, '?plan=pro&noAds=1')
             await tap(pg, 'coach-add-2')
@@ -184,8 +198,8 @@ async def run(size, reps):
             ok("Update today's sets" in (await text(pg, f'coach-update-{hid}') or ''), f'{size} update label {await text(pg, f"coach-update-{hid}")!r}')
             await tap(pg, f'coach-update-{hid}')
             ok('Updated today\'s sets for Dumbbell Front Squat' in (await text(pg, f'coach-updated-{hid}') or ''), f'{size} update notice {await text(pg, f"coach-updated-{hid}")!r}')
-            await tap(pg, 'main-home', scoped=False); await on(pg, '/')
-            ok(': 3 exercises' in (await text(pg, 'today-sub', scoped=False) or ''), f'{size} update added an exercise: {await text(pg,"today-sub",scoped=False)!r}')
+            picked = await today_count(pg)
+            ok(picked == 3, f'{size} update added an exercise: {picked} picked')
             await tap(pg, 'main-coach', scoped=False); await on(pg, '/ai-coach')
             await typeinto(pg, 'heavier again'); await tap(pg, 'coach-send')
             hid2 = (await msgs(pg))[-1]['id']
@@ -204,8 +218,9 @@ async def run(size, reps):
             ok('Added 1 exercise' in (await text(pg, f'coach-added-{sid2}') or ''), f'{size} swap add {await text(pg, f"coach-added-{sid2}")!r}')
             # undo of the first add leaves the later one alone
             await tap(pg, 'coach-undo-add-2')
-            await tap(pg, 'main-home', scoped=False); await on(pg, '/')
-            ok(': 1 exercise' in (await text(pg, 'today-sub', scoped=False) or ''), f'{size} after undo of the first add {await text(pg,"today-sub",scoped=False)!r}')
+            left = await today_count(pg)
+            ok(left == 1, f'{size} after undo of the first add {left} picked')
+            await tap(pg, 'main-coach', scoped=False); await on(pg, '/ai-coach')
             await tap(pg, 'main-coach', scoped=False); await on(pg, '/ai-coach')
             # suggestion card opens the exercise on the Workout screen
             ok(await tap(pg, 'coach-card-sit-up') and await on(pg, '/workout'), f'{size} card went to {await path(pg)}')

@@ -78,16 +78,18 @@ async def layout(pg, label, root=S):
 
 
 async def start(pg, query, picks=2, log=True, weight='900'):
-    """Picks exercises, starts the workout from Home, and checks off set 1 of the first exercise (heavy, for a record)."""
+    """Picks exercises, starts the workout, and checks off set 1 of the first exercise (heavy, for a record).
+
+    Home lost its Start workout button with the muscle group picker (GYM-302), so the workout starts where it
+    starts today: Your workout on Pick exercises, the last step of the loop before the Exercise page.
+    """
     await pg.goto(BASE + '/pick-exercises' + query, wait_until='networkidle'); await pg.wait_for_timeout(700)
     ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
     ids = ids[:picks]
     for i in ids:
         await tap(pg, f'ex-pick-{i}', P)
-    await tap(pg, 'main-home'); await on(pg, '/')
-    for e in reversed(await pg.query_selector_all('[data-testid="start-workout"]')):
-        if await e.is_visible():
-            await e.click(); break
+    await tap(pg, 'lets-go', P)
+    await tap(pg, 'start-workout-pick', P)
     await pg.wait_for_timeout(500)
     ok(await on(pg, '/workout'), f'start did not open the Workout screen: {await path(pg)}')
     if log:
