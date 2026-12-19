@@ -103,7 +103,7 @@ counts today's exercises on the Your workout step; `check-pick`, `check-back` an
 Home's picker and now press it on the Muscle group page. `check-social` asked for "a Free person" without naming
 a plan, so since GYM-289 it was reading a Pro account and failing on main; it now asks for Free.
 
-### Counts (one run per size, this export: test build, cache cleared, port 8321, Chrome through Playwright)
+### Counts (this export: test build, cache cleared, port 8321, Chrome through Playwright)
 | Check | Size | Checks | Failed |
 |---|---|---|---|
 | `npx tsc --noEmit` | whole app | 0 errors | 0 |
@@ -112,14 +112,14 @@ a plan, so since GYM-289 it was reading a Pro account and failing on main; it no
 | `scripts/check-back-trail.py 10` | unit, 10 runs | 221 checks, 210 tests passed | 0 |
 | `scripts/check-home-layout.py 10` | unit, 10 runs | 70 tests passed | 0 |
 | `scripts/check-calendar.py 10` | unit, 10 runs | 200 tests passed | 0 |
-| `scripts/check-slim.py` | phone | 751 | 0 |
-| `scripts/check-slim.py` | tablet | 751 | 0 |
-| `scripts/check-slim.py` | desktop | 820 | 0 |
+| `scripts/check-slim.py`, 3 runs | phone | 751 + 1,501 | 0 |
+| `scripts/check-slim.py`, 3 runs | tablet | 751 + 1,501 | 0 |
+| `scripts/check-slim.py`, 3 runs | desktop | 820 + 1,639 | 0 |
 | `scripts/check-shell.py` | phone / tablet / desktop | 354 / 348 / 281 | 0 / 0 / 0 |
 | `scripts/check-home.py` | phone / tablet / desktop | 208 / 210 / 210 | 0 / 0 / 0 |
 | `scripts/check-nav.py` | phone | 148 | 0 |
 | `scripts/check-menu.py 1` | all three sizes | 209 | 0 |
-| `scripts/check-finish.py` | phone | 66 | 0 |
+| `scripts/check-finish.py` | phone / tablet / desktop | 66 / 66 / 66 | 0 / 0 / 0 |
 | `scripts/check-stats.py` | phone | 201 | 0 |
 | `scripts/check-profile.py` | phone | 323 | 0 |
 | `scripts/check-pick.py` | phone | 88 | 0 |
@@ -212,9 +212,10 @@ main could not be built beside this branch.
 ## Runs owed
 GYM-100 asks for 10 runs of every check at each of the three sizes. The shared browser lock and the time this run
 had allowed one run per size for the main checks and one run at phone for the rest. Owed:
-- `check-slim.py`: 9 more runs at each of phone, tablet and desktop.
+- `check-slim.py`: 3 runs done at each of phone, tablet and desktop; 7 more owed at each.
 - `check-shell.py` and `check-home.py`: 9 more runs at each size.
-- `check-nav.py`, `check-menu.py`, `check-finish.py`, `check-stats.py`, `check-profile.py`, `check-pick.py`,
+- `check-finish.py`: one run done at each of the three sizes; 9 more owed at each.
+- `check-nav.py`, `check-menu.py`, `check-stats.py`, `check-profile.py`, `check-pick.py`,
   `check-workout.py`, `check-back.py`, `check-your-workout.py`, `check-flow-sheets.py`, `check-leaderboard.py`,
   `check-social.py`, `check-coach.py`, `check-saved-detail.py`: tablet and desktop at all, and 9 more runs at
   each size.
