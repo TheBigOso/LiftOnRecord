@@ -48,7 +48,7 @@ Read this before doing anything in this repo. It records what Ryan (TheBigOso, t
 - **Future:** a 360° walkaround video of someone doing a new exercise becomes a draft Studio clay animation for Ryan to review.
 
 ## Decisions already made (don't reopen without asking)
-- **App name: MusclePicker** (musclepicker.com, registered 2026-12-19; GYM-313). The player screen is called the **Exercise** page; don't use "RepRig" for it. RepRig stays the name of the 3D rig and player inside the project. The Expo app still lives in the `gymbro/` folder: that folder name is internal and was left alone on purpose.
+- **App name: MusclePicker** (musclepicker.com, registered 2026-12-19; GYM-313). The player screen is called the **Exercise** page; don't use "RepRig" for it. RepRig stays the name of the 3D rig and player inside the project. The repo is **TheBigOso/MusclePicker** (renamed from TheBigOso/gym on 2026-12-19; the old address still redirects). The Expo app still lives in the `gymbro/` folder: that folder name is internal and was left alone on purpose.
 - **Stack (Ryan, 2026-12-03, GYM-100):** Rust for backend services, React Native + Expo for the app, TypeScript for the app and edge functions, Postgres on Supabase for data.
 - **Backend:** Postgres on Supabase (Auth, Storage, edge functions, cron). Row-level security on every table. JSONB only for genuinely loose fields.
 - **App:** one codebase with React Native + Expo (Expo Router), exported to the web. The Expo app lives in the `gymbro/` folder; Rust services go in `services/` when the first one is built.
