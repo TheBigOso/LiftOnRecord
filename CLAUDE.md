@@ -1,4 +1,4 @@
-# CLAUDE.md: gym app
+# CLAUDE.md: MusclePicker (gym app)
 
 Read this before doing anything in this repo. It records what Ryan (TheBigOso, the owner) wants, the decisions already made, and the rules every build run follows. If a request conflicts with this file, ask Ryan before acting.
 
@@ -13,7 +13,7 @@ Read this before doing anything in this repo. It records what Ryan (TheBigOso, t
 - **Animation library lessons:** `skills.md`, `memory.md` (from building the exercise library).
 
 ## What we're building
-A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exercise animations** on the light-gray **Studio clay** character, with the working muscles highlighted. The library is the main thing that sets this app apart; competitors claim 400 to 1,600 exercises and none show working muscles on a 3D body.
+**MusclePicker** (musclepicker.com), a gym and fitness app built around Ryan's own library of **2,871+ custom 3D exercise animations** on the light-gray **Studio clay** character, with the working muscles highlighted. The library is the main thing that sets this app apart; competitors claim 400 to 1,600 exercises and none show working muscles on a 3D body.
 
 ### The flow (storyboard steps)
 1. **Sign in:** email and password, magic link, and OAuth sign-in with Apple, Facebook and Google. Optional two-factor authentication (authenticator app, phone backup); required for admin accounts.
@@ -48,6 +48,7 @@ A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exer
 - **Future:** a 360° walkaround video of someone doing a new exercise becomes a draft Studio clay animation for Ryan to review.
 
 ## Decisions already made (don't reopen without asking)
+- **App name: MusclePicker** (musclepicker.com, registered 2026-12-19; GYM-313). The player screen is called the **Exercise** page; don't use "RepRig" for it. RepRig stays the name of the 3D rig and player inside the project. The Expo app still lives in the `gymbro/` folder: that folder name is internal and was left alone on purpose.
 - **Stack (Ryan, 2026-12-03, GYM-100):** Rust for backend services, React Native + Expo for the app, TypeScript for the app and edge functions, Postgres on Supabase for data.
 - **Backend:** Postgres on Supabase (Auth, Storage, edge functions, cron). Row-level security on every table. JSONB only for genuinely loose fields.
 - **App:** one codebase with React Native + Expo (Expo Router), exported to the web. The Expo app lives in the `gymbro/` folder; Rust services go in `services/` when the first one is built.
@@ -165,7 +166,6 @@ Skills that don't exist yet are created in GYM-24 under `.claude/skills/`. Resea
 - He often adds ideas mid-conversation by voice; capture each one as a ticket or sub-task and update the storyboard.
 
 ## Open questions
-- App name (not chosen yet). The player screen is now called the **Exercise** page; don't use "RepRig" for it.
 - Pricing and free-tier limits.
 - Which of the 12 research ideas to approve (`research/idea-tickets.md`).
 - Whether to support phones older than iOS 16 / Android 8 (would need lighter animations).

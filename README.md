@@ -1,4 +1,6 @@
-# gym — RepRig exercise animation pipeline
+# MusclePicker (musclepicker.com)
+
+The gym app, plus the RepRig exercise animation pipeline it is built on.
 
 Data-driven 3D exercise animations for the gym app. One shared rig, one JSON module per exercise, a solver that turns coaching targets into joint angles, a Three.js player, and glTF export so every exercise can live inside a 3D scene (Unity, Unreal, Blender, three.js, model-viewer).
 
@@ -61,7 +63,7 @@ Centimetres and degrees in JSON; meters in glTF. Rig axes: +X forward (head dire
 
 Muscle glow strength follows illustrative activation curves, not EMG data.
 
-## gymbro app stack (decided by Ryan on 2026-12-03, GYM-100)
+## App stack (decided by Ryan on 2026-12-03, GYM-100)
 
 | Part | Choice | Where |
 |---|---|---|
