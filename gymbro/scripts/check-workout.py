@@ -66,7 +66,12 @@ async def on(pg, p, wait=2500):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
+# The slim app (Ryan, 2026-12-19, GYM-314) hides the AI coach, the banner ad and the Go Pro screen. Nothing was
+# deleted, so the pages below open with ?slim=off, which puts that switch aside in a test build and keeps the
+# Ask the coach sheet and the locked cards checked. scripts/check-slim.py checks the other side: that the
+# Exercise page shows no Ask the coach link and no banner while the switch is on.
 async def go(pg, p, q_=''):
+    if 'slim=' not in p + q_: q_ += ('&' if '?' in p + q_ else '?') + 'slim=off'
     await pg.goto(BASE + p + q_, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1&plan=free'):
@@ -88,11 +93,17 @@ async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1&plan=fr
     return ids
 
 async def start_from_home(pg):
-    """Home's Start workout opens the Workout screen with a workout in progress (Home stays mounted, so click its own button)."""
-    await tap(pg, 'main-home', root=False); await on(pg, '/')
-    for e in reversed(await pg.query_selector_all('[data-testid="start-workout"]')):
-        if await e.is_visible(): await e.click(); break
-    await pg.wait_for_timeout(400)
+    """Starts the workout the way the app starts one today.
+
+    Home's Start workout button went with the muscle group picker (GYM-302). The workout now starts on the
+    Your workout step of Pick exercises, so this walks there by the main buttons, without a page load.
+    """
+    await tap(pg, 'main-workout', root=False); await on(pg, '/pick-exercises')
+    for tid in ('step-workout', 'start-workout-pick'):
+        for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
+            if await e.is_visible():
+                await e.click(); break
+        await pg.wait_for_timeout(400)
     return await on(pg, '/workout')
 
 async def rows_text(pg):
