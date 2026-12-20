@@ -25,7 +25,10 @@ async def msg(pg,t='sign-in-message'):
 async def focused(pg):
     return await pg.evaluate("document.activeElement && document.activeElement.getAttribute('data-testid')")
 # Everyone is Pro for now (GYM-289), so the checks that expect the Free plan's ad open with FREE_Q, ?plan=free (#936).
-FREE_Q='?signedOut=1&plan=free'
+# The slim app (GYM-314) also hides the ad screen, so sign in lands on Home; ?slim=off puts that switch aside for
+# the page, the way every other check of a hidden area does, so the Free plan's ad landing is still checked and
+# nothing was deleted. Test and development builds only: ?slim=off does not exist in a release build.
+FREE_Q='?signedOut=1&plan=free&slim=off'
 async def fresh(pg,base,q='?signedOut=1'):
     await pg.goto(base+'/sign-in'+q,wait_until='networkidle'); await pg.wait_for_selector(T('sign-in'),timeout=8000); await pg.wait_for_timeout(300)
 async def fill(pg,e=None,p=None):

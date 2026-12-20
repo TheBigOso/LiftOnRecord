@@ -120,24 +120,27 @@ async def run(size, reps):
             for words in ('No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout'):
                 ok(words not in page_text, f'{size} Home still says {words!r}')
             ok('Start workout' in page_text, f'{size} Home has no Start workout button (GYM-97)')
-            # The slim order: week calendar, Stats, Favorites, Recent workouts, Saved workouts (GYM-314).
+            # The slim order: week calendar, Start workout, Stats, Favorites, Recent workouts, Saved workouts
+            # (GYM-314, with GYM-97's button). Sections are read by name, so adding one does not shift the rest.
             boxes = [await box(pg, tid) for tid in ORDER]
             ok(all(boxes), f'{size} a section is missing: {dict(zip(ORDER, boxes))}')
             if all(boxes):
+                at = dict(zip(ORDER, boxes))
                 for i in range(len(ORDER) - 1):
                     ok(before(boxes[i], boxes[i + 1]), f'{size} {ORDER[i]} is not before {ORDER[i + 1]}: {boxes[i]} {boxes[i + 1]}')
                 # the calendar is the first thing on Home (under the search box on a phone), full width
-                ok(boxes[0][1] < boxes[1][1], f'{size} the calendar is not above Stats')
-                ok(boxes[1][1] + boxes[1][3] <= boxes[2][1] + 1, f'{size} Favorites is not under Stats')
+                ok(at['week-strip'][1] < at['home-stats'][1], f'{size} the calendar is not above Stats')
+                ok(at['home-stats'][1] + at['home-stats'][3] <= at['favorites'][1] + 1, f'{size} Favorites is not under Stats')
                 if size == 'phone':
                     tops = [bx[1] for bx in boxes]
                     ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
                 else:
-                    ok(abs(boxes[2][1] - boxes[3][1]) < 4 and boxes[2][0] < boxes[3][0], f'{size} Favorites is not beside Recent workouts: {boxes[2]} {boxes[3]}')
+                    fav, recent, saved = at['favorites'], at['recent-workouts'], at['home-saved']
+                    ok(abs(fav[1] - recent[1]) < 4 and fav[0] < recent[0], f'{size} Favorites is not beside Recent workouts: {fav} {recent}')
                     if size == 'desktop':
-                        ok(abs(boxes[3][1] - boxes[4][1]) < 4 and boxes[3][0] < boxes[4][0], f'{size} Saved workouts is not beside Recent workouts: {boxes[3]} {boxes[4]}')
+                        ok(abs(recent[1] - saved[1]) < 4 and recent[0] < saved[0], f'{size} Saved workouts is not beside Recent workouts: {recent} {saved}')
                     else:
-                        ok(boxes[4][1] > boxes[3][1] + 40, f'{size} Saved workouts is not under the two lists: {boxes[3]} {boxes[4]}')
+                        ok(saved[1] > recent[1] + 40, f'{size} Saved workouts is not under the two lists: {recent} {saved}')
             ok(await no_sideways(pg), f'{size} sideways scroll')
             ok(await shown(pg, 'recent-days') and await shown(pg, 'week-summary') and await shown(pg, 'week-title'), f'{size} the calendar lost a part')
 
@@ -174,16 +177,18 @@ async def run(size, reps):
             boxes = [await box(pg, tid) for tid in FULL_ORDER]
             ok(all(boxes), f'{size} with ?slim=off a section is missing: {dict(zip(FULL_ORDER, boxes))}')
             if all(boxes):
+                at = dict(zip(FULL_ORDER, boxes))
+                stats, board = at['home-stats'], at['home-leaderboard']
                 for i in range(len(FULL_ORDER) - 1):
                     ok(before(boxes[i], boxes[i + 1]), f'{size} with ?slim=off {FULL_ORDER[i]} is not before {FULL_ORDER[i + 1]}')
-                ok(boxes[0][1] < boxes[1][1] and boxes[0][1] < boxes[2][1], f'{size} the calendar is not above Stats and Leaderboards')
-                ok(boxes[2][1] + boxes[2][3] <= boxes[3][1] + 1, f'{size} Favorites is not under Leaderboards')
+                ok(at['week-strip'][1] < stats[1] and at['week-strip'][1] < board[1], f'{size} the calendar is not above Stats and Leaderboards')
+                ok(board[1] + board[3] <= at['favorites'][1] + 1, f'{size} Favorites is not under Leaderboards')
                 if size == 'phone':
                     tops = [bx[1] for bx in boxes]
                     ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
                 else:
-                    ok(abs(boxes[1][1] - boxes[2][1]) < 4 and boxes[1][0] < boxes[2][0], f'{size} Stats is not beside Leaderboards: {boxes[1]} {boxes[2]}')
-                    ok(abs(boxes[1][2] - boxes[2][2]) <= 2, f'{size} Stats and Leaderboards are not the same width: {boxes[1][2]} {boxes[2][2]}')
+                    ok(abs(stats[1] - board[1]) < 4 and stats[0] < board[0], f'{size} Stats is not beside Leaderboards: {stats} {board}')
+                    ok(abs(stats[2] - board[2]) <= 2, f'{size} Stats and Leaderboards are not the same width: {stats[2]} {board[2]}')
             ok(await no_sideways(pg), f'{size} sideways scroll with ?slim=off')
             await home(pg, '?noAds=1')
 

@@ -16,9 +16,17 @@ network and no browser. Everything here can be proved from the source and from n
 5. The switches are written down. .env.example names both, with no value (no secret is ever committed).
 6. Home's Start workout button (GYM-97) and the MusclePicker wordmark (GYM-313 missed it) are in the source.
    scripts/check-home.py and scripts/check-shell.py prove them on screen in a browser.
+7. With --bundle DIR, a web export built with the SIGN-IN SWITCH ON: supabase-js is in it (sign-in really is
+   wired), and the server adapters of the other fifteen areas are not, because each loads behind the literal
+   EXPO_PUBLIC_USE_SERVER test which the build folds to false. Make the export first:
+       env -u EXPO_PUBLIC_USE_SERVER EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_USE_SERVER_AUTH=1 \
+         EXPO_PUBLIC_SUPABASE_URL=... EXPO_PUBLIC_SUPABASE_ANON_KEY=... npx expo export -p web --clear
+   Without --bundle this step is skipped and the summary says bundle_checked false.
+   (scripts/check-sync.py --bundle DIR is the other half: an export with BOTH switches off has no supabase
+   at all. Both are worth running, on their own exports.)
 
 Run from gymbro/:
-    python3 scripts/check-sign-in-switch.py [times]
+    python3 scripts/check-sign-in-switch.py [times] [--bundle DIR]
 `times` repeats the unit test run (default 1). Prints the number of checks and every failure.
 """
 import json, os, re, shutil, subprocess, sys, tempfile
@@ -252,15 +260,58 @@ def home_button_and_wordmark():
     ok('>gymbro</Text>' not in sign_in, 'the Sign in screen still shows the old name')
 
 
+# ---- 7 the sign-in-on bundle --------------------------------------------------------------------------------
+
+# Words that appear ONLY inside a server adapter the sign-in switch must not wake. None of them is in
+# src/sync/rules.ts or in a stand-in store, so finding one means that adapter was bundled.
+ADAPTER_ONLY = {
+    'activity_posts': 'src/social/server.ts',
+    'profile_cards': 'src/social/server.ts, src/developer/server.ts, src/leaderboard/server.ts',
+    'coach_busy': 'src/coach/server.ts, src/developer/server.ts',
+}
+
+
+def sign_in_bundle(folder):
+    """A web export built with the sign-in switch ON: supabase is in it, the other fifteen adapters are not."""
+    client = os.path.join(folder, 'client')
+    base = client if os.path.isdir(client) else folder
+    if not os.path.isdir(base):
+        ok(False, f'bundle folder {base} does not exist')
+        return False
+    text = []
+    for dirpath, _, names in os.walk(base):
+        for name in names:
+            if name.endswith('.js'):
+                text.append(open(os.path.join(dirpath, name), encoding='utf-8', errors='replace').read())
+    ok(bool(text), f'bundle folder {base} has no .js files')
+    if not text:
+        return False
+    whole = '\n'.join(text)
+    ok('supabase' in whole, 'the sign-in switch is on but supabase-js is not in the bundle: sign-in is not wired')
+    # The build must have folded both switch names away, or a require it should have dropped is still live.
+    for name in ('EXPO_PUBLIC_USE_SERVER', 'EXPO_PUBLIC_USE_SERVER_AUTH'):
+        ok(name not in whole,
+           f'{name} is still read at run time in the bundle: add it to build-tools/inline-test-flag.js, '
+           'or the branches behind it are never folded away')
+    for word, where in ADAPTER_ONLY.items():
+        ok(word not in whole, f'"{word}" is in the bundle, so {where} was loaded with only the sign-in switch on')
+    return True
+
+
 def main():
-    times = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    times = int(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 1
+    bundle = None
+    if '--bundle' in sys.argv:
+        bundle = sys.argv[sys.argv.index('--bundle') + 1]
     unit = unit_tests(times)
     switch_is_narrow()
     return_address()
     wording()
     env_example()
     home_button_and_wordmark()
-    print(json.dumps({'checks': checks, 'unit_tests_passed': unit, 'runs': times, 'failed': len(fails)}))
+    checked = sign_in_bundle(bundle) if bundle else False
+    print(json.dumps({'checks': checks, 'unit_tests_passed': unit, 'runs': times,
+                      'bundle_checked': checked, 'failed': len(fails)}))
     for f in fails:
         print('FAIL:', f)
     sys.exit(1 if fails else 0)

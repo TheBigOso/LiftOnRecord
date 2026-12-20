@@ -7790,3 +7790,40 @@ GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-
 - [x] GYM-255.3 `skill:qa`: scripts/check-a11y.py with a before and an after report, and screenshots at phone, tablet and desktop.
 - [ ] GYM-255.4 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-255.5 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-256 Signing in brings back everything you did before
+**Layer:** 2 (Train and track)
+**Skills:** `skill:auth`, `skill:expo-app`, `skill:postgres`, `skill:qa`
+**Storyboard step:** 1 Sign in, then 3 Home
+**Build**
+- Asked for by Ryan (GitHub issue 889, part of the GYM-261 back end group): when a person signs in, on any phone or the web, the app loads their own data from the server and shows it straight away. Past workouts and logged sets, saved workouts, favorites, stats, profile, workout settings, and a workout in progress with Resume. The person stays signed in between opens until they sign out. While loading, screens show a loading state, not empty boxes. If the server cannot be reached, the app shows what is saved on the phone and says it is offline. The wording for that notice is already decided: "You are offline. Showing what is saved on this phone." (`design-source/wire-diagram/data.json`, Search and focus screen).
+- Restated by Ryan on 2026-12-19 (voice) as the first step of the loop he wants to use today: "logging in then going to home pressing start workout and select the muscle group and then workouts." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- **Part A, staying signed in. Built on `gym-97-real-login` (2026-12-19, GYM-97).** The sign-in switch `EXPO_PUBLIC_USE_SERVER_AUTH` (`gymbro/src/server/sign-in-switch.ts`) makes signing in real on its own. supabase-js keeps the session in AsyncStorage on a phone and in the browser's own storage on the web (`gymbro/src/server/client.ts`), `gymbro/src/auth/server.ts` reads it back at start, and the root layout holds the splash until it has (`useAuthReady`, `gymbro/src/app/_layout.tsx`), so nobody is sent to Sign in by mistake. Signing out clears the stored session and the local store. Not proved against the live project yet: see the change note at `docs/changes/GYM-97-real-login/`.
+- **Part B, bringing the data back. Not built.** Each of past workouts, logged sets, saved workouts, favorites, stats, profile and workout settings reads from its own area, and every one of those areas is behind `EXPO_PUBLIC_USE_SERVER`, which the sign-in switch deliberately leaves off because most of them are not ready. Part B is turning them on one at a time, each with its own loading state and its own check, after GYM-315 (saving on the device).
+- The restore path goes to Supabase directly through supabase-js, not through the Rust service. Only the AI coach, the Developer panel, plans and payments, and Delete account use the Rust api (`gymbro/src/server/api.ts`), so Part B can be proved with Supabase alone while the Rust service is still unlaunched.
+- Open point: the order the areas come back in, and whether any of them may show an empty list rather than a loading state on a slow connection. Ryan has not chosen either.
+- Open point: what happens to work done while signed out on the same device, once somebody signs in. Nothing decided.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: create an account; sign in with email and password; sign out; open the app again while signed in and land where you were, not on Sign in; open the app again after signing out and land on Sign in; sign in on a second device and see the same data; lose the signal while signed in and see what is on the phone with the offline notice; sign in while offline.
+- Each of these comes back after signing in, 10 times each: past workouts, logged sets, saved workouts, favorites, stats, profile, workout settings, and a workout in progress with Resume.
+- Edge cases: a brand new account with nothing to bring back; an account with a workout in progress left on another device; the session expiring while the app is closed; the app killed in the middle of signing in; confirm email on, so the account cannot sign in until the link is tapped; a slow connection, where the loading state must show and never an empty box.
+- Formatting checked 10 times at phone, tablet and desktop: the loading states and the offline notice fit, nothing is cut off, and the splash does not flash before the stored sign-in has been read.
+**Function review** (each is checked before release, per GYM-80)
+- Signing in on a new device brings back past workouts, logged sets, saved workouts, favorites, stats, profile and workout settings.
+- A workout in progress comes back with Resume.
+- Closing and opening the app keeps the person signed in; signing out does not.
+- With no signal, the app shows what is on the phone and says "You are offline. Showing what is saved on this phone."
+- Nothing shows an empty box while it is still loading.
+**Acceptance**
+- [ ] Sign in on a phone you have never used and everything you did before is there.
+- [ ] Close the app and open it again: still signed in, still where you were.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-256.1 has passed.
+**Skill tasks**
+- [x] GYM-256.A `skill:auth`: staying signed in across a restart, behind the sign-in switch (done on `gym-97-real-login`, 2026-12-19; live project not yet proved).
+- [ ] GYM-256.B `skill:expo-app`: bring each area's data back after signing in, one area at a time, each with its loading state.
+- [ ] GYM-256.C `skill:expo-app`: the offline notice with the agreed wording.
+- [ ] GYM-256.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-256.2 Function review: go through each function review line and record the result.
