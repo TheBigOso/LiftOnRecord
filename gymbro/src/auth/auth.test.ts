@@ -17,6 +17,7 @@ import {
   createAuthServer,
   dbErrorMessage,
   factsFrom,
+  linkProblemMessage,
   proEndsInDays,
   stageFor,
   type AuthClient,
@@ -526,6 +527,59 @@ test('OAuth on the web hands the page to Supabase; on phones the returned code i
 
   const cancelled = harness({ native: true, openAuthSession: async () => ({ type: 'cancel' }) });
   assert.deepEqual(await cancelled.auth.continueWith('google'), { ok: true, note: '' });
+});
+
+test('GYM-109: a link or provider that comes back with a problem says it in our words, never the server\'s', () => {
+  for (let run = 0; run < 10; run++) {
+    // Nothing wrong in the address: nothing to say.
+    assert.equal(linkProblemMessage(null, null, null), null);
+    assert.equal(linkProblemMessage('', '', ''), null);
+    // Backed out of Apple, Google or Facebook: no message and no error colour (GYM-109).
+    assert.equal(linkProblemMessage('access_denied', null, null), null);
+    assert.equal(linkProblemMessage('access_denied', '', ''), null);
+    // An email link that ran out of its hour, or was already used (GYM-107).
+    assert.equal(
+      linkProblemMessage('access_denied', 'otp_expired', 'Email+link+is+invalid+or+has+expired'),
+      authMessages.linkExpired,
+    );
+    assert.equal(linkProblemMessage(null, null, 'Email link is invalid or has expired'), authMessages.linkExpired);
+    // Opened on another phone or browser than the one that asked for it.
+    assert.equal(linkProblemMessage(null, 'bad_code_verifier', null), authMessages.linkWrongDevice);
+    assert.equal(linkProblemMessage(null, 'flow_state_not_found', null), authMessages.linkWrongDevice);
+    // Limits.
+    assert.equal(linkProblemMessage(null, 'over_email_send_rate_limit', null), authMessages.emailRateLimit);
+    assert.equal(linkProblemMessage(null, 'over_request_rate_limit', null), authMessages.tooMany);
+    // Anything else is the one plain fallback, never the server's own sentence.
+    const raw = 'Unable to exchange external code: 4%2F0AX4XfWi_rawServerText';
+    assert.equal(linkProblemMessage('server_error', 'unexpected_failure', raw), authMessages.generic);
+    assert.equal(linkProblemMessage('server_error', null, raw), authMessages.generic);
+  }
+  // Not one message this screen can show repeats the server's words back.
+  const shown = [authMessages.linkExpired, authMessages.linkWrongDevice, authMessages.generic];
+  for (const text of shown) {
+    assert.ok(text.length > 0 && text.length < 80, `${text} is a short plain message`);
+    assert.ok(!/[%+]|http|code|verifier|token/i.test(text), `${text} has no server wording in it`);
+  }
+});
+
+test('GYM-109: a phone link that comes back refused shows a plain message, and a cancel shows none', async () => {
+  // The address an expired email link returns to on a phone.
+  const expired = harness({
+    native: true,
+    openAuthSession: async () => ({
+      type: 'success',
+      url: 'musclepicker://sign-in?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired',
+    }),
+  });
+  assert.deepEqual(await expired.auth.continueWith('apple'), { ok: false, message: authMessages.linkExpired, code: undefined });
+  assert.ok(!expired.fake.calls.some((c) => c.startsWith('exchangeCodeForSession')), 'nothing is exchanged');
+
+  // Backed out at the provider: the address says access_denied and nothing more, so the screen says nothing.
+  const backedOut = harness({
+    native: true,
+    openAuthSession: async () => ({ type: 'success', url: 'musclepicker://sign-in?error=access_denied' }),
+  });
+  assert.deepEqual(await backedOut.auth.continueWith('google'), { ok: true, note: '' });
 });
 
 test('a stale or foreign link code says to open it on the same device', async () => {

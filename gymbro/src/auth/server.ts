@@ -67,6 +67,10 @@ export const authMessages = {
   tagTaken: 'That name and number is taken. Pick a different number.',
   signInFirst: 'Sign in first.',
   providerOff: (name: string) => `Continue with ${name} is not set up yet. Use your email for now.`,
+  /** An email link that ran out of time or was already used (GYM-107: links last an hour and work once). */
+  linkExpired: 'That link has expired or was already used. Ask for a new one.',
+  /** A link opened on another phone or browser than the one that asked for it (PKCE keeps the verifier there). */
+  linkWrongDevice: 'Open the link on the same phone or browser you asked for it on.',
   generic: 'Something went wrong. Try again.',
 } as const;
 
@@ -166,6 +170,35 @@ export function authErrorMessage(error: NonNullable<AuthError>, sendsEmail = fal
   if (code === 'provider_disabled' || code === 'oauth_provider_not_supported') return authMessages.generic;
   if (code === 'weak_password') return 'That password is too easy to guess. Pick a longer one.';
   if (code === 'same_password') return 'Pick a password you have not used before.';
+  return authMessages.generic;
+}
+
+/**
+ * The return address of an email link, a reset link or a provider carries the server's own words in
+ * error_description. GYM-109 says the person never sees raw server text, so this turns that address into one of
+ * the plain messages above, or into null when there is nothing to say.
+ *
+ * null means say nothing: backing out of Apple, Google or Facebook returns access_denied with no error_code, and
+ * GYM-109 is plain that a person who backs out sees no message and no error colour.
+ */
+export function linkProblemMessage(
+  error: string | null | undefined,
+  errorCode: string | null | undefined,
+  description: string | null | undefined,
+): string | null {
+  const code = (errorCode ?? '').trim().toLowerCase();
+  const said = (description ?? '').replace(/\+/g, ' ').trim().toLowerCase();
+  const kind = (error ?? '').trim().toLowerCase();
+  if (!code && !said && !kind) return null;
+  if (code === 'otp_expired' || /expired|already been used|invalid or has expired/.test(said)) {
+    return authMessages.linkExpired;
+  }
+  if (code === 'bad_code_verifier' || code === 'flow_state_not_found') return authMessages.linkWrongDevice;
+  if (code === 'provider_disabled' || code === 'signup_disabled') return authMessages.generic;
+  if (code === 'over_email_send_rate_limit') return authMessages.emailRateLimit;
+  if (code === 'over_request_rate_limit') return authMessages.tooMany;
+  // Backed out at the provider: access_denied on its own, with nothing more said about why.
+  if (kind === 'access_denied' && !code) return null;
   return authMessages.generic;
 }
 
@@ -482,7 +515,7 @@ export function createAuthServer(parts: AuthParts) {
           const { data } = await client.auth.getSession();
           if (data.session) return { ok: true };
           return fail(error.code === 'bad_code_verifier' || error.code === 'flow_state_not_found'
-            ? 'Open the link on the same phone or browser you asked for it on.'
+            ? authMessages.linkWrongDevice
             : authErrorMessage(error), error.code);
         }
         await refresh();
@@ -598,8 +631,11 @@ export function createAuthServer(parts: AuthParts) {
   async function finishFromUrl(client: AuthClient, url: string): Promise<Outcome> {
     const query = url.includes('?') ? url.slice(url.indexOf('?') + 1).split('#')[0] : '';
     const params = new URLSearchParams(query);
-    const problem = params.get('error_description');
-    if (problem) return fail(problem.replace(/\+/g, ' '));
+    // GYM-109: the address's own words never reach the screen. null is a person who backed out: say nothing.
+    if (params.get('error') || params.get('error_code') || params.get('error_description')) {
+      const problem = linkProblemMessage(params.get('error'), params.get('error_code'), params.get('error_description'));
+      return problem === null ? { ok: true, note: '' } : fail(problem);
+    }
     const code = params.get('code');
     if (!code) return fail(authMessages.generic);
     const { error } = await client.auth.exchangeCodeForSession(code);
@@ -615,11 +651,14 @@ export type AuthServer = ReturnType<typeof createAuthServer>;
 
 let instance: AuthServer | null = null;
 
-/** True when this build talks to the server at run time (switch on and the address and key set). */
+/**
+ * True when this build signs in against the server at run time: the whole server switch, or the sign-in switch
+ * alone (GYM-97, src/server/sign-in-switch.ts), with the address and the key set either way.
+ */
 export function serverOn(): boolean {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { isServerOn } = require('../server/switch') as typeof import('../server/switch');
-  return isServerOn();
+  const { signInServerOn } = require('../server/sign-in-switch') as typeof import('../server/sign-in-switch');
+  return signInServerOn();
 }
 
 /** The app's auth server with the real client, sync store and browser. Loaded on first use. */

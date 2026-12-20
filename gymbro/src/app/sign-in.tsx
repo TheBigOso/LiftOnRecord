@@ -77,14 +77,20 @@ const quickLogin: { email: string; password: string } | null =
     ? { email: process.env.EXPO_PUBLIC_QUICK_LOGIN_EMAIL, password: process.env.EXPO_PUBLIC_QUICK_LOGIN_PASSWORD }
     : null;
 
-// Server builds only: the auth adapter and the two server-only steps. With the switch off the minifier drops these
-// lines with everything behind them, so the bundle has no server code (check-sync.py step 4).
+// Server and sign-in builds: the auth adapter and the two server-only steps. With both switches off the minifier
+// drops these lines with everything behind them, so the bundle has no server code (check-sync.py step 4).
+// Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
+// EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone (src/server/sign-in-switch.ts). With both empty the build
+// folds the condition to false and the adapter, supabase-js with it, is not in the bundle.
 /* eslint-disable @typescript-eslint/no-require-imports */
-const live: typeof import('@/auth/server') | null = process.env.EXPO_PUBLIC_USE_SERVER === '1' ? require('@/auth/server') : null;
-const MfaStep: typeof import('@/auth/mfa').MfaStep | null = process.env.EXPO_PUBLIC_USE_SERVER === '1' ? require('@/auth/mfa').MfaStep : null;
-const NewPasswordStep: typeof import('@/auth/new-password').NewPasswordStep | null = process.env.EXPO_PUBLIC_USE_SERVER === '1'
-  ? require('@/auth/new-password').NewPasswordStep
-  : null;
+const live: typeof import('@/auth/server') | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1' ? require('@/auth/server') : null;
+const MfaStep: typeof import('@/auth/mfa').MfaStep | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1' ? require('@/auth/mfa').MfaStep : null;
+const NewPasswordStep: typeof import('@/auth/new-password').NewPasswordStep | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'
+    ? require('@/auth/new-password').NewPasswordStep
+    : null;
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 type AuthServer = import('@/auth/server').AuthServer;
@@ -150,6 +156,12 @@ function leaveStepEntry() {
   router.setParams({ step: undefined });
 }
 
+/** One value of an address parameter, or null (expo-router gives an array when a name is repeated). */
+function one(value: string | string[] | undefined): string | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return typeof value === 'string' ? value : null;
+}
+
 /** The step the server says this person is on, or null for the sign-in form. */
 function serverStep(snap: AuthSnapshot | null): Step | null {
   if (!snap || snap.auth.status !== 'signed-in') return null;
@@ -167,9 +179,17 @@ export default function SignInScreen() {
   const wide = size !== 'phone';
   const snap = useAuthSnapshot();
   const session = useSession();
-  const params = useLocalSearchParams<{ step?: string; code?: string; error_description?: string }>();
+  const params = useLocalSearchParams<{
+    step?: string;
+    code?: string;
+    error?: string;
+    error_code?: string;
+    error_description?: string;
+  }>();
+  // GYM-109: a link or a provider that came back with a problem says it in our own plain words, never in the
+  // server's. linkProblemMessage gives null for a person who backed out, and then nothing is shown at all.
   const [linkMessage, setLinkMessage] = useState<string | null>(
-    auth && typeof params.error_description === 'string' ? params.error_description : null
+    auth && live ? live.linkProblemMessage(one(params.error), one(params.error_code), one(params.error_description)) : null
   );
   // One email for every step, so what was typed on one is there on the next (GYM-227, GYM-228).
   const [email, setEmail] = useState('');
@@ -325,7 +345,7 @@ export default function SignInScreen() {
     return (
       <View style={[styles.screen, styles.wideRow]} testID="screen-1">
         <View style={[styles.hero, { width: heroWidth }, compactHero && styles.heroCompact]}>
-          <Text style={styles.wordmark}>gymbro</Text>
+          <Text style={styles.wordmark}>MusclePicker</Text>
           <View style={styles.heroText}>
             <Text
               accessibilityRole="header"
@@ -355,7 +375,7 @@ export default function SignInScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.scrollBody, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <View style={styles.phoneHead}>
-          <Text style={[styles.wordmark, { fontSize: 44 }]}>gymbro</Text>
+          <Text style={[styles.wordmark, { fontSize: 44 }]}>MusclePicker</Text>
           <Text accessibilityRole="header" style={styles.phoneTagline} testID="tagline">
             {taglinePhone}
           </Text>

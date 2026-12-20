@@ -22,10 +22,14 @@ export type AuthState =
   | { status: 'signed-out' }
   | { status: 'signed-in'; userId: string; email: string | null; aal: 'aal1' | 'aal2' };
 
-const live: typeof import('../auth/server') | null = process.env.EXPO_PUBLIC_USE_SERVER === '1'
-  ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-    require('../auth/server')
-  : null;
+// Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
+// EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone (src/server/sign-in-switch.ts). With both empty the build
+// folds the condition to false and the adapter, supabase-js with it, is not in the bundle.
+const live: typeof import('../auth/server') | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('../auth/server')
+    : null;
 
 const SIGNED_OUT: AuthState = { status: 'signed-out' };
 

@@ -108,11 +108,15 @@ export type Session = {
 /** Test and development builds only: the address switches below and the stand-in developer status never reach a release build. */
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
-/** The auth adapter in a server build, else null (with the switch off it is not in the bundle at all). */
-const live: typeof import('@/auth/server') | null = process.env.EXPO_PUBLIC_USE_SERVER === '1'
-  ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-    require('@/auth/server')
-  : null;
+/** The auth adapter in a server or sign-in build, else null (with both switches off it is not in the bundle). */
+// Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
+// EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone (src/server/sign-in-switch.ts). With both empty the build
+// folds the condition to false and the adapter, supabase-js with it, is not in the bundle.
+const live: typeof import('@/auth/server') | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('@/auth/server')
+    : null;
 /** True when this build talks to the server at run time (switch on, address and key set). */
 const fromServer = live !== null && live.serverOn();
 

@@ -2,8 +2,13 @@
  * Screen 3, Home (GYM-05, GYM-272, GYM-280, GYM-254), as Ryan set it again on 2026-12-14 (GYM-302 to GYM-306).
  * GYM-302: the muscle group picker is off Home (the picker itself stays in src/home/muscle-groups.tsx for the
  * Muscle group page and Pick exercises). Its Next bar, the first workout steps and Not trained lately went with it,
- * because each of them only worked through the picker. Home has no Start workout button: starting by muscle group
- * lives on the bottom bar's Muscle group button.
+ * because each of them only worked through the picker.
+ *
+ * GYM-97 (Ryan, 2026-12-19): Home has a Start workout button again, at the top under the week calendar. Ryan said
+ * his loop twice in the same words: "logging in then going to home pressing start workout and select the muscle
+ * group and then workouts." It walks the same three steps as the Start workout button on the Workout screen
+ * (src/pick/pick-screen.tsx): the Muscle group page, then Pick exercises, then Your workout. The picker itself is
+ * still not on Home; the button only opens the page that holds it.
  *
  * The Today card stays only as the Resume card: while a workout is in progress, or one from an earlier day was
  * left unfinished, it sits under the calendar with Resume and Stop or Finish (the Resume bar of the frame is
@@ -16,6 +21,7 @@ import { useFocusEffect, usePathname } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
 import { DaySheet } from '@/home/day-sheet';
@@ -27,6 +33,7 @@ import { TodayCard } from '@/home/today-card';
 import { useWeek, WeekStrip } from '@/home/week-strip';
 import { homeLayout } from '@/home/home-layout';
 import { useScreenSize } from '@/hooks/use-screen-size';
+import { useGoTo } from '@/shell/navigate';
 import { areaHidden } from '@/slim/slim-loop';
 import { setSession } from '@/state/session';
 import { screens } from '@/shell/routes';
@@ -48,6 +55,19 @@ export default function Screen() {
   const wide = size !== 'phone';
   const { twoColumns, threeColumns } = homeLayout(size, width);
   const week = useWeek();
+
+  // Start workout (Ryan, 2026-12-19, GYM-97): the Muscle group page, then Pick exercises, then Your workout, the
+  // same three steps the Workout screen's own Start workout walks (src/pick/pick-screen.tsx).
+  //
+  // One difference, on purpose: that button also sets `startWorkoutFlow`, which gives the Muscle group page a
+  // "Back to Workout" chip returning to the Workout screen (GYM-309). Started from Home, that chip would send the
+  // person to a screen they were never on, so Home clears the flag instead. The Muscle group page then behaves as
+  // it does from the bottom bar's own Muscle group button: no back chip, and Home one tap away on the bar.
+  const goTo = useGoTo();
+  const startWorkout = () => {
+    setSession({ startWorkoutFlow: false });
+    goTo(screens.muscleGroup.path);
+  };
 
   // GYM-303 (Ryan, 2026-12-14): the day section under the calendar is gone (the day name, "No workout yet" and
   // the row of muscle groups). The planned days data and its code stay in useWeek. GYM-306: a tapped day opens
@@ -105,12 +125,13 @@ export default function Screen() {
     );
   }
 
-  // The order, top to bottom: week calendar, small Stats, small Leaderboards, Favorites, Recent workouts, Saved
-  // workouts. The Resume card only shows while there is a workout to resume. The banner ad (Free plan only) and
+  // The order, top to bottom: week calendar, Start workout, small Stats, small Leaderboards, Favorites, Recent
+  // workouts, Saved workouts. The Resume card only shows while there is a workout to resume. The banner ad (Free plan only) and
   // the Pro ends card (a cancelled Pro's last 14 days) are notices about the plan, so they come after everything.
   const body = (
     <>
       {top}
+      <Button label="Start workout" variant="primary" testID="home-start-workout" onPress={startWorkout} />
       <TodayCard wide={twoColumns} resumeOnly />
       {glances}
       {lists}

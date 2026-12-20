@@ -1,7 +1,10 @@
 """Checks the new Home (Ryan, 2026-12-14: GYM-302, GYM-303, GYM-304, GYM-305, GYM-306) in a real browser.
 
-The order, top to bottom: week calendar, small Stats, small Leaderboards, Favorites, Recent workouts, Saved workouts.
-- GYM-302: the muscle group picker, its Next bar and every Start workout button are off Home.
+The order, top to bottom: week calendar, Start workout (GYM-97), small Stats, small Leaderboards, Favorites,
+Recent workouts, Saved workouts.
+- GYM-302: the muscle group picker and its Next bar are off Home.
+- GYM-97 (Ryan, 2026-12-19): a Start workout button sits under the week calendar and walks the same three
+  steps as the Workout screen's own: the Muscle group page, then Pick exercises, then Your workout.
 - GYM-303: the day section under the calendar is off Home.
 - GYM-304: the small Stats block (last 7 days) and the small Leaderboards block (your rank, the top three); each opens
   its full screen, and the Leaderboards block agrees with the Leaderboard screen.
@@ -71,8 +74,9 @@ async def home(pg, q='', slim_off=False):
 GONE = ['muscle-groups', 'group-Chest', 'next-bar', 'next-pick', 'groups-count', 'picked-day-slot', 'day-detail', 'day-plan',
         'today-card', 'start-workout', 'home-give-me-workout', 'goal-tag', 'not-trained', 'home-welcome', 'last-session', 'last-session-locked']
 # The sections Home shows in the slim app (GYM-314), and the whole GYM-304 order with ?slim=off.
-ORDER = ['week-strip', 'home-stats', 'favorites', 'recent-workouts', 'home-saved']
-FULL_ORDER = ['week-strip', 'home-stats', 'home-leaderboard', 'favorites', 'recent-workouts', 'home-saved']
+# GYM-97 (Ryan, 2026-12-19) put a Start workout button back on Home, right under the week calendar.
+ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'favorites', 'recent-workouts', 'home-saved']
+FULL_ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-leaderboard', 'favorites', 'recent-workouts', 'home-saved']
 # Hidden on Home while the slim app is on (GYM-314). Their code stays and ?slim=off brings each one back.
 SLIM_GONE = ['home-leaderboard', 'home-leaderboard-note', 'banner-ad', 'remove-ads', 'pro-ends-card', 'home-saved-coach']
 BOX = """(t)=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]}"""
@@ -112,8 +116,10 @@ async def run(size, reps):
             for tid in GONE:
                 ok(not await shown(pg, tid, 0), f'{size} {tid} is still on Home')
             page_text = await pg.evaluate("()=>document.querySelector('[data-testid=\"screen-3\"]').innerText")
-            for words in ('Start workout', 'No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout'):
+            # GYM-302 took the picker off Home; GYM-97 put only the Start workout button back, not the picker.
+            for words in ('No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout'):
                 ok(words not in page_text, f'{size} Home still says {words!r}')
+            ok('Start workout' in page_text, f'{size} Home has no Start workout button (GYM-97)')
             # The slim order: week calendar, Stats, Favorites, Recent workouts, Saved workouts (GYM-314).
             boxes = [await box(pg, tid) for tid in ORDER]
             ok(all(boxes), f'{size} a section is missing: {dict(zip(ORDER, boxes))}')
@@ -134,6 +140,33 @@ async def run(size, reps):
                         ok(boxes[4][1] > boxes[3][1] + 40, f'{size} Saved workouts is not under the two lists: {boxes[3]} {boxes[4]}')
             ok(await no_sideways(pg), f'{size} sideways scroll')
             ok(await shown(pg, 'recent-days') and await shown(pg, 'week-summary') and await shown(pg, 'week-title'), f'{size} the calendar lost a part')
+
+            # 1c GYM-97 (Ryan, 2026-12-19): Home's Start workout walks the same three steps as the Workout
+            # screen's own Start workout: the Muscle group page, then Pick exercises, then Your workout.
+            start_box = await box(pg, 'home-start-workout')
+            week_box = await box(pg, 'week-strip')
+            ok(bool(start_box), f'{size} no Start workout button on Home')
+            if start_box and week_box:
+                ok(start_box[1] >= week_box[1] + week_box[3] - 1, f'{size} Start workout is not under the week calendar')
+                ok(start_box[3] >= 44, f'{size} Start workout is too short to tap: {start_box[3]}')
+                ok(start_box[2] >= week_box[2] - 2, f'{size} Start workout does not fill the width: {start_box} {week_box}')
+            # Black bold text on the orange button, like every other primary button.
+            tone = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="home-start-workout"]')].find(x=>x.offsetParent);
+              if(!e)return null;const t=e.querySelector('div,span,p')||e;const s=getComputedStyle(e),ts=getComputedStyle(t);
+              return {back:s.backgroundColor,color:ts.color,weight:ts.fontWeight,family:ts.fontFamily}}""")
+            ok(tone is not None, f'{size} Start workout has no style to read')
+            if tone:
+                ok(tone['color'] in ('rgb(0, 0, 0)', 'rgba(0, 0, 0, 1)'), f"{size} Start workout text is not black: {tone['color']}")
+                ok(tone['back'] not in ('rgba(0, 0, 0, 0)', 'rgb(0, 0, 0)'), f"{size} Start workout has no orange behind it: {tone['back']}")
+                ok('Bold' in tone['family'] or int(tone['weight'] or 400) >= 600, f"{size} Start workout text is not bold: {tone}")
+            await click(pg, 'home-start-workout')
+            await pg.wait_for_timeout(600)
+            ok(await shown(pg, 'screen-14'), f'{size} Start workout did not open the Muscle group page')
+            ok('/muscle-group' in pg.url, f'{size} Start workout went to {pg.url}')
+            # No "Back to Workout" chip: the person came from Home, not from the Workout screen (GYM-309).
+            back_label = await attr(pg, 'back-button', 'aria-label')
+            ok(back_label != 'Back to Workout', f'{size} the Muscle group page offers to go back to a screen the person was never on')
+            await home(pg, '?noAds=1')
 
             # 1b GYM-304, GYM-305 with the slim switch put aside: the whole six-section order is still built,
             # with Stats beside Leaderboards. Nothing was deleted when GYM-314 switched the block off.
