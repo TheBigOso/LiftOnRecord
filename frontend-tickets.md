@@ -7827,3 +7827,38 @@ GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-
 - [ ] GYM-256.C `skill:expo-app`: the offline notice with the agreed wording.
 - [ ] GYM-256.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-256.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-315 Keep the whole loop on the device, so closing the app loses nothing
+**Layer:** 2 (Train and track)
+**Skills:** `skill:offline-sync`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 1 Home (the week calendar), 5 the Exercise page, 6 the summary
+**Build**
+- Asked for by Ryan on 2026-12-19 (voice), as the loop he wants to use today: "select the exercise set the reps and weights and then going exercise to exercise till the workout is done then pressing finish and it showing up in my calendar history." And on 2026-12-20 (voice), on where it is kept: "I thought it was on the cloud and the phone." Both are wanted; the phone comes first. Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1036.
+- The whole loop lives in three stores in memory: `gymbro/src/state/today-workout.ts` (the sets, reps, weights, the standard, the finished workouts), the loop fields of `gymbro/src/state/session.ts` (a workout in progress, today's picks, the planned days) and `gymbro/src/pick/saved/saved-store.ts` (the saved workouts, the removed ones, "Last done"). Closing the app loses all three. `getSync()` gives nothing while `EXPO_PUBLIC_USE_SERVER` is off, so the device store is never opened.
+- How to build it: one narrow switch in the shape GYM-289, GYM-314 and GYM-97 already use (`gymbro/src/save/save-on-device.ts`), and one piece of wiring (`gymbro/src/save/saved-loop.ts`) that reads the three stores back from the device at start and writes them again after every change. The device store is the one the sync engine already uses (`gymbro/src/sync/store/local-store.ts`): expo-sqlite on a phone, the browser's localStorage on the web. It is opened in its own area, so signing out of a server build cannot empty it. No account, no network and no server are needed, and no screen changes.
+- A version marker is written with the copy (`savedSchema` in `gymbro/src/save/saved-shape.ts`), so a later change migrates rather than wipes. A copy this build cannot read is left where it is, never deleted.
+- Open point: what happens to work saved on the device when the same person signs in later. Built to keep it on the device and never delete it; whether it is merged into the account is GYM-256 part B and Ryan has not chosen.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times, each one by closing the app and opening it again: a finished workout on its day in the Home calendar with the right exercises, sets, reps and weights; a workout in progress with its checked sets; the standard sets and reps; a planned day; a planned saved workout; the saved workouts list; "Last done"; and the switch off giving a fresh app.
+- Edge cases: nothing saved yet; a copy written by a newer build; a copy belonging to another account on the same device; a half-written copy; a browser that gives no storage (a private window); a device that will not hold the whole copy; a day change between saving and opening again, so the workout must land on the day it was finished on and not on today.
+- Formatting checked 10 times at phone, tablet and desktop: the splash does not flash before the copy has been read, and the day card, the sets card and the planned chips are unchanged.
+**Function review** (each is checked before release, per GYM-80)
+- Finish a workout, close the app, open it again: the workout is on its day in the calendar with the same sets, reps and weights.
+- Leave a workout half done, close the app, open it again: the checked sets are still checked and Home offers to carry it on.
+- Plan a coming day, close the app, open it again: the day is still planned.
+- Signing out of a sign-in-only build does not throw the work saved on the device away.
+- Turning `EXPO_PUBLIC_USE_SERVER` on behaves exactly as it did before this ticket.
+- Nothing but the loop is written to the device.
+**Acceptance**
+- [ ] Ryan can finish a workout, close the app, open it again and see it in his calendar history with the right weights.
+- [ ] A workout left half done comes back half done.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-315.1 has passed.
+**Skill tasks**
+- [x] GYM-315.0 `skill:offline-sync`: the switch, the shape with its version marker and the wiring, on branch `gym-315-save-on-device` (change note `docs/changes/GYM-315-save-on-device/`).
+- [ ] GYM-315.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above, on web, iPhone and Android.
+- [ ] GYM-315.2 Function review: go through each function review line and record the result.
+- [ ] GYM-315.3 `skill:offline-sync`: prove it on a real iPhone and a real Android (expo-sqlite), which the sandbox cannot do.

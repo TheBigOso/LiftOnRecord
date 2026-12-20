@@ -11,6 +11,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { colors } from '@/constants/theme';
+import { startSavedLoop, useSavedLoopReady } from '@/save/saved-loop';
 import { useAuthReady } from '@/server/auth';
 import { FrameCoverProvider } from '@/shell/frame-cover';
 import { Shell } from '@/shell/shell';
@@ -30,6 +31,10 @@ const navigationTheme = {
 // The splash stays up until the fonts are in, so no screen is ever drawn in the wrong typeface.
 SplashScreen.preventAutoHideAsync();
 
+// Reads the loop back from the device (GYM-315) before the first screen is drawn. With the switch off, or with
+// the wide server switch on, this does nothing and the app is unchanged.
+startSavedLoop();
+
 export default function RootLayout() {
   // The names here are the family names used in src/constants/theme.ts.
   const [fontsLoaded, fontError] = useFonts({
@@ -45,7 +50,10 @@ export default function RootLayout() {
   // Auth gate (server builds): the splash also waits for the stored sign-in to be read, so a signed-in person is
   // never sent to Sign in for a moment at start. Always ready with the switch off.
   const authReady = useAuthReady();
-  const settled = fontsSettled && authReady;
+  // The splash also waits for the loop saved on the device (GYM-315), so Home is never drawn with yesterday's
+  // numbers missing and then filled in a moment later.
+  const savedReady = useSavedLoopReady();
+  const settled = fontsSettled && authReady && savedReady;
 
   useEffect(() => {
     if (settled) SplashScreen.hideAsync();

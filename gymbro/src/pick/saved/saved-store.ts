@@ -245,6 +245,22 @@ export function getSaved(): SavedStore {
   return current;
 }
 
+/**
+ * Told after every change to this store, for code outside React. src/save/saved-loop.ts (GYM-315) uses it to
+ * write the saved workouts, the removed ones and "Last done" to the device again. Returns the unsubscribe.
+ */
+export function subscribeSaved(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/**
+ * Puts the copy read back from the device into this store at start (GYM-315). Only the three fields that are the
+ * person's own data: `asking`, `loaded` and `viewing` are about the screen and are left as they are.
+ */
+export function hydrateSaved(part: Pick<SavedStore, 'saved' | 'removed' | 'lastDone'>) {
+  update({ saved: part.saved, removed: part.removed, lastDone: part.lastDone });
+}
+
 export function setSavedAsking(asking: boolean) {
   if (current.asking !== asking) update({ asking });
 }
