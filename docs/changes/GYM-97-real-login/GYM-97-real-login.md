@@ -252,11 +252,11 @@ setting; each check is named with the one it ran against.
 | `scripts/check-sign-in-switch.py --bundle dist` | switch on | | 774 | 0 |
 | `scripts/check-sync.py 10 --bundle dist` | both off | | 1,183 (390 unit tests) | 0 |
 | `scripts/check-auth-server.py 10` | node | | 423 (400 unit tests) | 0 |
-| `scripts/check-home.py 10` | both off | phone / tablet / desktop | see below | 0 |
-| `scripts/check-sign-in.py 10` | both off | phone / tablet / desktop | see below | 0 |
+| `scripts/check-home.py 10` | both off | phone / tablet / desktop | 1,769 / 1,789 / 1,789 | 0 / 0 / 0 |
+| `scripts/check-sign-in.py 10` | both off | phone / tablet / desktop | 1,971 / 1,981 / 1,981 | 0 / 0 / 0 |
 | `scripts/check-sign-in-on.py 10` | switch on | phone / tablet / desktop | 111 / 111 / 111 | 0 / 0 / 0 |
-| `scripts/check-shell.py` | both off | desktop | 281 | 0 |
-| `scripts/check-slim.py` | both off | phone | 755 | 0 |
+| `scripts/check-shell.py`, 1 run | both off | phone / tablet / desktop | 354 / 348 / 281 | 0 / 0 / 0 |
+| `scripts/check-slim.py`, 1 run | both off | phone / tablet / desktop | 755 / 755 / 824 | 0 / 0 / 0 |
 
 **The known unit failures.** The base commit `e2fda0e6` gives 391 tests with 5 failures on the same runner; this
 branch gives 400 with the same 5 and no others. The nine extra are the seven for the switch and the two for
@@ -265,6 +265,12 @@ GYM-314 already recorded: `pick/your-workout/numbers.test.ts` (it loads a `.webp
 require), one test in `pick/ideas/workout-ideas.test.ts`, and three in `exercises/top250.test.ts`,
 `exercises/top50.test.ts` and `workout/why-it-works.test.ts` that read library files. **This branch adds no new
 failure.**
+
+**Runs still owed.** `scripts/check-shell.py` and `scripts/check-slim.py` were run once per size, not the ten
+GYM-100 asks for. Both are regression checks here rather than checks of this change: the only thing this batch
+alters on either is the wordmark's text, and both find it by its test id, not by what it says. The ten runs per
+size are still owed on both and should be done before this reaches Ryan. Every other check in the table above
+was run the full ten times per size.
 
 ## Pictures
 
