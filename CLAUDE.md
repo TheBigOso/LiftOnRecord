@@ -14,7 +14,7 @@ This file loads into every session, so it holds only what every session needs. K
   - Tickets, proof, validation, order of work: `docs/guide/process.md`
   - Specialists and the skills each lane loads: `docs/guide/team.md`
   - Authoring exercise animations: `skills.md`, then `memory.md`
-- **Search, never read whole:** `frontend-tickets.md` (about 265,000 tokens; `grep -n "^## GYM-xx"`, then read that section), `docs/decisions.md` (about 26,000; grep the GYM number), `dispatch-prompts.md`.
+- **Search, never read whole:** `frontend-tickets.md` (roughly 180,000 to 265,000 tokens; `grep -n "^## GYM-xx"`, then read that section), `backlog-tickets.md` (backlog tickets, split out in PR 1058; open only if Ryan asks about one), `docs/decisions.md` (about 26,000; grep the GYM number), `dispatch-prompts.md`.
 - **Skip:** `docs/changes/`, `docs/validation/`, `docs/reviews/`, `docs/batches/` are dated records. Open one only for the ticket you are on.
 - **Blocked in `.claude/settings.json`:** big data and generated files. Use a script that prints only the rows you need. If a job must edit one, ask Ryan before lifting the block.
 - **GitHub issues:** leave out the backlog (`-label:backlog`). Open issues may already be built, so check the comments and the code first.
