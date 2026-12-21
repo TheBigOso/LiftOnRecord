@@ -24,6 +24,7 @@ import {
   type AuthParts,
   type AuthSnapshot,
 } from './server';
+import { CONFIRMED_PAGE, confirmReturnAddress } from './return-address';
 import { NOT_CONFIRMED } from './rules';
 
 type Row = Record<string, unknown>;
@@ -45,6 +46,8 @@ class FakeSupabase {
   totpCode = '123456';
   calls: string[] = [];
   listener: ((event: string, session: Session | null) => void) | null = null;
+  /** The return address each sign up asked for (GYM-319), kept apart from calls so older tests read the same. */
+  signUpReturns: (string | undefined)[] = [];
   nameTaken = new Set<string>();
 
   addUser(email: string, password: string, id = `user-${this.users.size + 1}`) {
@@ -94,8 +97,9 @@ class FakeSupabase {
           self.start(email);
           return { data: { session: self.session }, error: null };
         },
-        async signUp({ email, password }: { email: string; password: string }) {
+        async signUp({ email, password, options }: { email: string; password: string; options?: { emailRedirectTo?: string } }) {
           self.calls.push('signUp');
+          self.signUpReturns.push(options?.emailRedirectTo);
           await self.net(null);
           if (self.users.has(email)) {
             // With email confirm on, Supabase hides that the email is taken: no error, a user with no identities.
@@ -254,6 +258,7 @@ function harness(options: Partial<AuthParts> = {}): Harness {
     client: () => client,
     native: false,
     redirectUrl: () => 'https://gymbro.example/sign-in',
+    confirmUrl: () => 'https://gymbro.example/sign-in',
     openAuthSession: async () => ({ type: 'cancel' }),
     flushLocal: async () => {
       local.flushed++;
@@ -781,5 +786,52 @@ test('/go-pro and /ad go Home while everyone is Pro; the test Free view and test
     assert.equal(paidPlanScreensGoHome({ plan: 'pro', planPickedInTest: true, paidPro: false }), false);
     // A Pro that really was bought keeps its own screens, so it can be restored and cancelled (this batch).
     assert.equal(paidPlanScreensGoHome({ plan: 'pro', planPickedInTest: false, paidPro: true }), false);
+  }
+});
+
+test('GYM-319: the confirmation email, first and resent, returns to the landing page on a phone', async () => {
+  for (let run = 0; run < 10; run++) {
+    const { fake, auth } = harness({
+      native: true,
+      redirectUrl: () => 'musclepicker://sign-in',
+      confirmUrl: () => confirmReturnAddress({ native: true, webOrigin: null }),
+    });
+    fake.confirmEmails = true;
+    assert.deepEqual(await auth.signUp(' new@example.com ', 'a good password 1!'), { ok: true, note: authMessages.confirmEmail });
+    assert.deepEqual(fake.signUpReturns, [CONFIRMED_PAGE]);
+    assert.deepEqual(await auth.resendConfirmation('new@example.com'), { ok: true });
+    assert.ok(fake.calls.includes(`resend signup new@example.com ${CONFIRMED_PAGE}`));
+    // Not changed in this ticket: the sign-in link and the reset still come back to the app itself.
+    await auth.sendPasswordReset('new@example.com');
+    assert.ok(fake.calls.includes('resetPasswordForEmail new@example.com musclepicker://sign-in'));
+  }
+});
+
+test('GYM-319: on the web the confirmation email returns to the page\'s own /sign-in', async () => {
+  for (let run = 0; run < 10; run++) {
+    const { fake, auth } = harness({
+      redirectUrl: () => 'http://localhost:8081/sign-in',
+      confirmUrl: () => confirmReturnAddress({ native: false, webOrigin: 'http://localhost:8081' }),
+    });
+    fake.confirmEmails = true;
+    await auth.signUp('new@example.com', 'a good password 1!');
+    assert.deepEqual(fake.signUpReturns, ['http://localhost:8081/sign-in']);
+    await auth.resendConfirmation('new@example.com');
+    assert.ok(fake.calls.includes('resend signup new@example.com http://localhost:8081/sign-in'));
+  }
+});
+
+test('GYM-319: the landing page button hands the code back and the app finishes the sign in', async () => {
+  for (let run = 0; run < 10; run++) {
+    // The same phone that signed up: musclepicker://sign-in?code=good-code is exchanged and the person is in.
+    const same = harness({ native: true });
+    same.fake.addUser('new@example.com', 'a good password 1!');
+    assert.deepEqual(await same.auth.exchangeCode('good-code'), { ok: true });
+    assert.equal(same.auth.getSnapshot().auth.status, 'signed-in');
+    // Another phone: the code cannot be exchanged there (PKCE), and nobody is signed in by it.
+    const other = harness({ native: true });
+    const answer = await other.auth.exchangeCode('code-from-another-phone');
+    assert.deepEqual(answer, { ok: false, message: authMessages.linkWrongDevice, code: 'flow_state_not_found' });
+    assert.equal(other.auth.getSnapshot().auth.status === 'signed-in', false);
   }
 });

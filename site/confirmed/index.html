@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0A0A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Email confirmed | MusclePicker</title>
+<!--
+  MusclePicker: the page the confirm sign up email returns to (GYM-319).
+  Served at https://musclepicker.com/confirmed. One file, no build step, nothing loaded from anywhere else,
+  no trackers, no cookies. See site/README.md in the repo for where it goes and the one Supabase setting.
+
+  Every word is in the page already. The script only picks which block shows and puts the code from the
+  address on the button, so a browser with scripts off still reads the plain message and has a working button.
+-->
+<style>
+  :root { --black: #0A0A0A; --panel: #161616; --line: #2A2A2A; --white: #FFFFFF; --grey: #B8B8B8; --orange: #FF7A1A; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--black); color: var(--white);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px; line-height: 1.5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 20px;
+  }
+  main { width: 100%; max-width: 460px; }
+  .name {
+    font-family: "Space Grotesk", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 28px;
+  }
+  .name span { color: var(--orange); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; }
+  .mark {
+    width: 52px; height: 52px; border-radius: 26px; background: var(--orange); color: #000;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; margin-bottom: 18px;
+  }
+  h1 {
+    font-family: "Space Grotesk", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 28px; line-height: 1.2; font-weight: 700; margin: 0 0 12px;
+  }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 18px; }
+  .quiet { color: var(--grey); font-size: 15px; }
+  h2 { font-size: 16px; font-weight: 700; margin: 18px 0 4px; }
+  .button {
+    display: block; width: 100%; margin: 22px 0 18px; padding: 16px 20px; min-height: 56px;
+    background: var(--orange); color: #000; font-size: 18px; font-weight: 800; text-align: center;
+    text-decoration: none; border-radius: 12px; border: 0;
+  }
+  .button:hover { background: #FF8C38; }
+  .button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  a.plain { color: var(--orange); }
+  a.plain:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; border-radius: 2px; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  footer { margin-top: 22px; text-align: center; color: var(--grey); font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="name">Muscle<span>Picker</span></p>
+
+  <div class="panel">
+    <!-- Normal arrival: the email is confirmed. -->
+    <section id="state-confirmed">
+      <div class="mark" aria-hidden="true">&#10003;</div>
+      <h1>Your email is confirmed.</h1>
+      <p class="lead">Open MusclePicker and sign in.</p>
+    </section>
+
+    <!-- The link was already used. -->
+    <section id="state-used" hidden>
+      <div class="mark" aria-hidden="true">!</div>
+      <h1>This link was already used.</h1>
+      <p class="lead">Your email is probably confirmed already. Open MusclePicker and sign in with your email and password.</p>
+      <p>If the app says to confirm your email first, press <strong>Send the confirmation again</strong> there and use the new email.</p>
+    </section>
+
+    <!-- The link is too old. -->
+    <section id="state-old" hidden>
+      <div class="mark" aria-hidden="true">!</div>
+      <h1>This link is too old.</h1>
+      <p class="lead">Confirmation links only work for a short time. Open MusclePicker, sign in with your email and password, and press <strong>Send the confirmation again</strong>.</p>
+      <p>Then use the link in the new email.</p>
+    </section>
+
+    <!-- Too old or already used: the server gives one answer for both. -->
+    <section id="state-either" hidden>
+      <div class="mark" aria-hidden="true">!</div>
+      <h1>This link no longer works.</h1>
+      <p class="lead">A confirmation link works once, and only for a short time.</p>
+      <h2>Tapped it once already?</h2>
+      <p>Your email is probably confirmed. Open MusclePicker and sign in with your email and password.</p>
+      <h2>First time, and it is an old email?</h2>
+      <p>Open MusclePicker and sign in. When it says to confirm your email, press <strong>Send the confirmation again</strong> and use the new email.</p>
+    </section>
+
+    <!-- Any other problem. -->
+    <section id="state-problem" hidden>
+      <div class="mark" aria-hidden="true">!</div>
+      <h1>This link did not work.</h1>
+      <p class="lead">Open MusclePicker and sign in with your email and password.</p>
+      <p>If the app says to confirm your email first, press <strong>Send the confirmation again</strong> there and use the new email.</p>
+    </section>
+
+    <a class="button" id="open-app" href="musclepicker://sign-in">Open MusclePicker</a>
+
+    <p class="quiet" id="other-device">Reading this on a computer, or on a phone without the app? There is nothing more to do here. Pick up the phone that has MusclePicker, open the app and sign in with your email and password.</p>
+    <p class="quiet">If the button does nothing, MusclePicker is not on this device.</p>
+  </div>
+
+  <footer>Need help? <a class="plain" href="mailto:support@musclepicker.com">support@musclepicker.com</a></footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var APP_LINK = 'musclepicker://sign-in';
+
+  function read(text) {
+    try { return new URLSearchParams(text.replace(/^[?#]/, '')); } catch (e) { return new URLSearchParams(''); }
+  }
+  var query = read(window.location.search);
+  var fragment = read(window.location.hash);
+  function either(name) { return (query.get(name) || fragment.get(name) || '').trim(); }
+
+  var error = either('error').toLowerCase();
+  var code = either('error_code').toLowerCase();
+  var said = either('error_description').replace(/\+/g, ' ').toLowerCase();
+
+  // Which block shows. The server's own words are only matched, never printed.
+  var state = 'confirmed';
+  if (error || code || said) {
+    var used = /already (been )?(used|confirmed)|already_(used|confirmed)/.test(said + ' ' + code);
+    var old = /expired/.test(said + ' ' + code);
+    var oneAnswerForBoth = /invalid or has expired/.test(said) || (code === 'otp_expired' && !used && !/expired/.test(said));
+    if (used) state = 'used';
+    else if (oneAnswerForBoth) state = 'either';
+    else if (old) state = 'old';
+    else state = 'problem';
+  }
+
+  var titles = {
+    confirmed: 'Email confirmed | MusclePicker',
+    used: 'Link already used | MusclePicker',
+    old: 'Link too old | MusclePicker',
+    either: 'Link no longer works | MusclePicker',
+    problem: 'Link did not work | MusclePicker'
+  };
+  var names = ['confirmed', 'used', 'old', 'either', 'problem'];
+  for (var i = 0; i < names.length; i++) {
+    var block = document.getElementById('state-' + names[i]);
+    if (block) block.hidden = names[i] !== state;
+  }
+  document.title = titles[state];
+
+  // The button. On a normal arrival it carries the code and anything else the link came with, so the app on
+  // this same phone can finish signing in. The address always starts with the app's own link: nothing in the
+  // query can point the button anywhere else. After a problem it opens the app plainly.
+  var button = document.getElementById('open-app');
+  if (button) {
+    var link = APP_LINK;
+    if (state === 'confirmed') {
+      var pass = new URLSearchParams('');
+      query.forEach(function (value, name) { pass.append(name, value); });
+      pass.set('from', 'confirmed');
+      link = APP_LINK + '?' + pass.toString();
+    }
+    button.setAttribute('href', link);
+  }
+})();
+</script>
+</body>
+</html>

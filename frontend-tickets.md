@@ -8276,6 +8276,45 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 
 ---
 
+## GYM-319 The confirmation link lands on a page that says what to do, on any device
+**Layer:** 0 (Foundation)
+**Skills:** `skill:auth`, `skill:devops`, `skill:qa`
+**Storyboard step:** 1 Sign in (the email that takes the person back to it)
+**Build**
+- Asked for by Ryan on 2026-12-20 (voice), as part of keeping confirmation on: "i want to confirm the email that way i know its you and i dont have to deal with people saying someone took my email." And on 2026-12-20 (chat), after clicking the link in his own confirmation email on his computer: "when I click the button, it says untitled and it doesn't go anywhere. It just sits there." Words in quotation marks from voice come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1040, which asks for "Sensible behaviour when the app is not installed: the browser page should say what to do." One of the email confirmation group, GYM-316 to GYM-322.
+- What happened: the link confirmed the account, then Supabase sent the browser to `musclepicker://sign-in`. A computer has no MusclePicker app, so Chrome sat on a blank tab titled "Untitled". Signing up on a phone and reading email on another device is the normal case.
+- How to build it, the page: `site/confirmed/index.html`, one static file served at https://musclepicker.com/confirmed. It says "Your email is confirmed. Open MusclePicker and sign in." with an Open MusclePicker button to `musclepicker://sign-in` that carries the `code` and the rest of the query, plus `from=confirmed`. When the address carries `error`, `error_code` or `error_description` (after the `?` or after the `#`) it says in plain words that the link no longer works and how to get a new email. Nothing redirects by itself, so the words are always there. `site/README.md` has Ryan's steps.
+- How to build it, the app: `gymbro/src/auth/return-address.ts` holds the one constant `CONFIRMED_PAGE` and `confirmReturnAddress()`. `gymbro/src/auth/server.ts` gets a `confirmUrl` part, used by `signUp` and `resendConfirmation` only. On a phone it is the landing page; on the web it stays the page's own origin at `/sign-in`. The sign-in link, the reset password email and Apple, Google and Facebook keep `redirectUrl` as it was.
+- The code in the link can only be exchanged on the phone that signed up (PKCE). On every other device the page tells the person to sign in with their password, which works because the email is confirmed by then.
+- Open point: the reset password email and the sign-in link email still return to `musclepicker://sign-in` on phones and leave a computer on the same blank tab. They need their own page wording ("open this on the phone you asked from"), so they are not changed here. Ryan decides whether that is a new ticket.
+- Open point: in Expo Go the button cannot open the app, because Expo Go does not answer to `musclepicker://`. The person signs in with the password instead.
+- Left for GYM-320, in the app itself: when the button hands over a code on a phone that did not sign up, the Sign in screen says "Open the link on the same phone or browser you asked for it on." After a confirmation that is the wrong advice: it should say the email is confirmed and to sign in. The page marks its link with `from=confirmed` so the app can tell. GYM-320 also owns the app's own words for an expired link and the resend from there.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the return address on a phone; the return address on the web; sign up and the resend both using it; the reset and the sign-in link unchanged; the page on a plain arrival; with a code; with an expired link in the query; with the same in the fragment; already used; too old; another problem; the button carrying the query; the app exchanging the code.
+- Edge cases: scripts off; a query that tries to point the button elsewhere or put markup in the page; a token in the fragment; a second phone; Expo Go; a computer; the page reloaded.
+- Formatting checked 10 times at phone, tablet and desktop: the words and the button on the first screen, nothing cut off, nothing sideways, black bold lettering on the orange, keyboard focus visible.
+**Function review** (each is checked before release, per GYM-80)
+- Sign up on a phone, open the email on a computer, click the link: the page says the email is confirmed.
+- Sign in on the phone with the password straight after: it works.
+- Open the email on the phone that signed up and tap Open MusclePicker: the app opens signed in.
+- Click the same link a second time: the page says the link no longer works and what to do.
+- Sign up in the web app at localhost: the link returns to the web app's own Sign in.
+- The page asks for nothing outside itself and prints none of the server's words.
+**Acceptance**
+- [ ] Ryan clicks the confirmation link on his computer and reads "Your email is confirmed." instead of a blank tab.
+- [ ] The same link opened on the phone that signed up gets him into the app.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-319.1 has passed.
+**Skill tasks**
+- [x] GYM-319.0 `skill:auth`: the page, the return address and the checks, on branch `gym-319-confirmed-page` (change note `docs/changes/GYM-319-confirmed-page/`).
+- [ ] GYM-319.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above, on web, iPhone and Android.
+- [ ] GYM-319.2 Function review: go through each function review line and record the result.
+- [ ] GYM-319.3 Ryan: attach musclepicker.com to hosting at Hostinger, upload the page, add `https://musclepicker.com/confirmed` to Supabase's Redirect URLs (`site/README.md`).
+- [ ] GYM-319.4 `skill:auth`: prove it against the live project and on a real Pixel, which the sandbox cannot do.
+
+---
+
 ## GYM-321 Make the confirmation email look and read like MusclePicker
 **Layer:** 0 (Foundation)
 **Skills:** `skill:auth`, `skill:devops`, `skill:qa`
