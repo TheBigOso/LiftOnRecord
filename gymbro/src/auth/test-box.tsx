@@ -12,11 +12,17 @@ export function TestBox({
   onNewSession,
   onCurrentSession,
   onWrongPassword,
+  onNotConfirmed,
+  onCheckEmail,
 }: {
   onNewSession: () => void;
   onCurrentSession: () => void;
   /** Shows what a wrong email or password looks like, with the email and password typed above (GYM-108). */
   onWrongPassword?: () => void;
+  /** Shows what an email that was never confirmed looks like on sign in, with its resend button (GYM-316). */
+  onNotConfirmed?: () => void;
+  /** Opens Check your email for the address typed above, with no account made (GYM-317). */
+  onCheckEmail?: () => void;
 }) {
   return (
     <View style={styles.box} testID="test-box">
@@ -29,6 +35,26 @@ export function TestBox({
         <>
           <Button label="Sign in with a wrong password (test only)" variant="test" testID="test-wrong-password" onPress={onWrongPassword} />
           <Text style={type.small}>Wrong password: shows the message for a wrong email or password, as the server would.</Text>
+        </>
+      ) : null}
+      {onNotConfirmed ? (
+        <>
+          <Button
+            label="Sign in with an unconfirmed email (test only)"
+            variant="test"
+            testID="test-not-confirmed"
+            onPress={onNotConfirmed}
+          />
+          <Text style={type.small}>
+            Unconfirmed: shows the message the server gives when the email was never confirmed, with the button
+            that sends the confirmation again.
+          </Text>
+        </>
+      ) : null}
+      {onCheckEmail ? (
+        <>
+          <Button label="Check your email screen (test only)" variant="test" testID="test-check-email" onPress={onCheckEmail} />
+          <Text style={type.small}>Check your email: the screen a new account lands on, for the address typed above.</Text>
         </>
       ) : null}
     </View>

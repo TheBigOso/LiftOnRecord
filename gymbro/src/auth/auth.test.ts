@@ -24,6 +24,7 @@ import {
   type AuthParts,
   type AuthSnapshot,
 } from './server';
+import { NOT_CONFIRMED } from './rules';
 
 type Row = Record<string, unknown>;
 type Session = { access_token: string; user: { id: string; email: string } };
@@ -113,6 +114,16 @@ class FakeSupabase {
         async signInWithOtp({ email, options }: { email: string; options?: { emailRedirectTo?: string } }) {
           self.calls.push(`signInWithOtp ${email} ${options?.emailRedirectTo}`);
           await self.net(null);
+          if (self.linkWait > 0) {
+            const message = `For security purposes, you can only request this after ${self.linkWait} seconds.`;
+            return { error: { message, code: 'over_email_send_rate_limit', status: 429 } };
+          }
+          return { error: self.limit() };
+        },
+        async resend({ type, email, options }: { type: string; email: string; options?: { emailRedirectTo?: string } }) {
+          self.calls.push(`resend ${type} ${email} ${options?.emailRedirectTo}`);
+          await self.net(null);
+          // The same per-address wait Auth puts on every email it sends (max_frequency, GYM-107).
           if (self.linkWait > 0) {
             const message = `For security purposes, you can only request this after ${self.linkWait} seconds.`;
             return { error: { message, code: 'over_email_send_rate_limit', status: 429 } };
@@ -649,6 +660,77 @@ test('a second sign-in link inside the 20 second wait: the server refusal reads 
   });
   fake.emailLimited = false;
   assert.deepEqual(await auth.sendSignInLink('a@example.com'), { ok: true });
+});
+
+test('an unconfirmed email cannot sign in, and the message is the one the screen keeps (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  fake.confirmEmails = true;
+  // Every function 10 times (GYM-100).
+  for (let run = 0; run < 10; run++) {
+    const email = `new${run}@example.com`;
+    assert.deepEqual(await auth.signUp(email, 'a long password 1!'), { ok: true, note: authMessages.confirmEmail });
+    const refused = await auth.signIn(email, 'a long password 1!');
+    assert.equal(refused.ok, false);
+    assert.equal(!refused.ok && refused.message, authMessages.notConfirmed);
+    // The screen shows its resend button on this code, so the code must come back with the message.
+    assert.equal(!refused.ok && refused.code, 'email_not_confirmed');
+  }
+  // The screen and the stand-in read the same words from src/auth/rules.ts, with no server adapter in the bundle.
+  assert.equal(authMessages.notConfirmed, NOT_CONFIRMED);
+  assert.equal(authMessages.notConfirmed, 'Confirm your email first: tap the link we sent you.');
+});
+
+test('send the confirmation again: the trimmed address, the return address, and nothing else sent (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  for (let run = 0; run < 10; run++) {
+    fake.calls = [];
+    assert.deepEqual(await auth.resendConfirmation('  Pat@Example.com '), { ok: true });
+    assert.deepEqual(fake.calls, ['resend signup Pat@Example.com https://gymbro.example/sign-in']);
+  }
+});
+
+test('send the confirmation again inside the wait: the seconds come back so the button counts them down (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  fake.linkWait = 17;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), {
+    ok: false,
+    message: 'Wait 17 seconds, then ask for another link.',
+    code: 'over_email_send_rate_limit',
+    retryAfter: 17,
+  });
+  fake.linkWait = 1;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), {
+    ok: false,
+    message: 'Wait 1 second, then ask for another link.',
+    code: 'over_email_send_rate_limit',
+    retryAfter: 1,
+  });
+  fake.linkWait = 0;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), { ok: true });
+});
+
+test('send the confirmation again when the server refuses: the email limit, no signal, and anything else (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  // The hourly email limit has no seconds in it, so it keeps its own plain message.
+  fake.emailLimited = true;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), {
+    ok: false,
+    message: authMessages.emailRateLimit,
+    code: 'over_email_send_rate_limit',
+  });
+  fake.emailLimited = false;
+  // No signal: the plain offline message, never a dump of the error.
+  fake.offline = true;
+  const off = await auth.resendConfirmation('a@example.com');
+  assert.equal(off.ok, false);
+  assert.equal(!off.ok && off.message, authMessages.offline);
+  fake.offline = false;
+  // Anything the app has no words for says the one plain generic line, and never the server's own text
+  // (GYM-109). Nothing in the answer says whether that address has an account.
+  const odd = authErrorMessage({ message: 'User already confirmed', code: 'something_new', status: 422 }, true);
+  assert.equal(odd, authMessages.generic);
+  assert.equal(odd, 'Something went wrong. Try again.');
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), { ok: true });
 });
 
 test('everyone gets Pro for now: a Free account reads as Pro, and the switch keeps Free in the code (GYM-278)', () => {

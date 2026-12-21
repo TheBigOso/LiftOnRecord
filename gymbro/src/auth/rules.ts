@@ -3,6 +3,13 @@
  * The server repeats the password rule and the name rules when it exists, so these are only the first line.
  */
 
+/**
+ * The server's words when the account exists but its email was never confirmed (GYM-316). It lives here, in the
+ * file with no imports, so the Sign in screen and the stand-in can both use it without pulling in the server
+ * adapter; src/auth/server.ts re-exports it as authMessages.notConfirmed.
+ */
+export const NOT_CONFIRMED = 'Confirm your email first: tap the link we sent you.';
+
 export const messages = {
   emailFirst: 'Enter your email first.',
   badEmail: 'Enter a correct email address.',
@@ -10,6 +17,8 @@ export const messages = {
   tickAge: 'Tick the box to say you are 13 or older.',
   passwordLinkSent: 'Check your email for a link to set a new password.',
   signInLinkSent: 'Check your email for a sign-in link.',
+  /** After "Send the confirmation again" on Sign in and on Check your email (GYM-316, GYM-317). */
+  confirmSent: 'Check your email for the confirmation link.',
   standInNote: ' (Stand-in: no email is sent in this build.)',
   /** The password rule in one line, under the password box on Create account and Set a new password (GYM-101). */
   passwordRuleHint: 'At least 12 characters, with a letter, a number and a symbol.',

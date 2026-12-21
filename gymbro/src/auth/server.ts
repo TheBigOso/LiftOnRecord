@@ -24,6 +24,7 @@ import { planFor } from '../plan/everyone-pro';
 import type { AuthState } from '../server/auth';
 import type { Session as AppSession } from '../state/session';
 import { linkWaitMessage, serverWaitSeconds } from './link-wait';
+import { NOT_CONFIRMED } from './rules';
 
 export type Provider = 'apple' | 'google' | 'facebook';
 export type Stage = 'loading' | 'signed-out' | 'needs-profile' | 'needs-two-factor' | 'ready';
@@ -56,7 +57,8 @@ export const authMessages = {
   wrongLogin: 'Email or password is not right.',
   offline: 'No connection. Check your signal and try again.',
   confirmEmail: 'Check your email to confirm your account.',
-  notConfirmed: 'Confirm your email first: tap the link we sent you.',
+  /** Kept in src/auth/rules.ts so the screen and the stand-in can read it without the server adapter (GYM-316). */
+  notConfirmed: NOT_CONFIRMED,
   exists: 'An account with this email already exists. Sign in, or reset your password if you forgot it.',
   tooMany: 'Too many tries. Wait a minute and try again.',
   /** Supabase's over_email_send_rate_limit (429) on anything that sends an email (GYM-227, GYM-228). */
@@ -94,6 +96,8 @@ export type AuthClient = {
       error: AuthError;
     }>;
     signInWithOtp(c: { email: string; options?: { emailRedirectTo?: string; shouldCreateUser?: boolean } }): Promise<{ error: AuthError }>;
+    /** Sends a confirm sign up email again (GYM-316). Supabase: auth.resend({ type: 'signup', email }). */
+    resend(c: { type: 'signup'; email: string; options?: { emailRedirectTo?: string } }): Promise<{ error: AuthError }>;
     resetPasswordForEmail(email: string, options?: { redirectTo?: string }): Promise<{ error: AuthError }>;
     signInWithOAuth(c: { provider: Provider; options?: { redirectTo?: string; skipBrowserRedirect?: boolean } }): Promise<{
       data: { url: string | null };
@@ -456,6 +460,29 @@ export function createAuthServer(parts: AuthParts) {
         });
         if (error) {
           // The 20 second wait between links to one address (GYM-107): a plain message with the seconds left.
+          const wait = serverWaitSeconds(error.message);
+          if (wait !== null) return { ok: false, message: linkWaitMessage(wait), code: error.code, retryAfter: wait };
+          return fail(authErrorMessage(error, true), error.code);
+        }
+        return { ok: true };
+      }),
+
+    /**
+     * Sends the confirm sign up email again (GYM-316, GYM-317), to the person who never got the first one.
+     * The same return address as Create account, so the link lands back on Sign in.
+     *
+     * The 20 second wait between two emails to one address (GYM-107) holds here as well, and the server holds it
+     * too: when it refuses with its own seconds the answer carries them, so the button counts those down instead
+     * of the app's own 20. A refusal with no seconds is said in our plain words, never the server's (GYM-109).
+     */
+    resendConfirmation: (email: string) =>
+      guard(async (client) => {
+        const { error } = await client.auth.resend({
+          type: 'signup',
+          email: email.trim(),
+          options: { emailRedirectTo: parts.redirectUrl() },
+        });
+        if (error) {
           const wait = serverWaitSeconds(error.message);
           if (wait !== null) return { ok: false, message: linkWaitMessage(wait), code: error.code, retryAfter: wait };
           return fail(authErrorMessage(error, true), error.code);
