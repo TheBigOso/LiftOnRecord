@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gymbro wire diagram</title><meta name="claude:search" content="A wire diagram of every screen in a gym app, laid out in lanes, with each button tagged by the tickets that build it. Tags are coloured by build status, and filters show what is built, partly built, on a branch, not started or new. A back end lane lists the server parts each screen needs. Also called a screen map, flow map or feature tracker.">
+<title>MusclePicker wire diagram</title><meta name="claude:search" content="A wire diagram of every screen in MusclePicker, a gym app, laid out in lanes, with each button tagged by the tickets that build it. Tags are coloured by build status, and filters show what is built, partly built, on a branch, not started or new. A back end lane lists the server parts each screen needs. Also called a screen map, flow map or feature tracker.">
 <style>
 /* Plan: a drafting sheet. Cool paper, ink lines, one orange for tickets (the app's accent), red only for "no ticket". */
 :root{--paper:#eef1f4;--sheet:#fbfcfd;--ink:#16202b;--soft:#5b6876;--line:#c3ccd6;--tick:#c2410c;--tickbg:#fff1e6;--new:#0f5fa8;--newbg:#e6f1fb;--bad:#b42318;--badbg:#fdecea;--add:#17703f;--addbg:#e5f5ec;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .note b{color:var(--new)}
 </style>
 <header class="top">
-  <h1>gymbro wire diagram <small id="stamp"></small></h1>
+  <h1>MusclePicker wire diagram <small id="stamp"></small></h1>
   <div class="counts" id="counts" aria-live="polite"></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Find a feature or ticket" aria-label="Find a feature or ticket">
@@ -41,7 +41,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="f" id="allTickets">All tickets</button>
   </div>
 </header>
-<details class="note" id="note" open><summary><b>Updated 2026-12-14 for your review.</b> About this diagram and its colours</summary><div><b>Reworked for GYM-311:</b> the new app flow you set out on 2026-12-14 (GYM-302 to GYM-311) is drawn in. None of it is built yet. What it takes off a screen stays on the diagram, struck through and tagged Removed, and says what it did before; the <b>Removed</b> filter shows those. Older tickets that the new flow overrides keep their status and carry a note. GYM-285 to GYM-301 are not on the diagram yet. Every one of the 286 tickets here (GYM-00 to GYM-311) is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: 153 built, 85 partly, 7 on a branch, 20 not started. <span class="t nw">New</span> marks what was added or changed on the diagram on 2026-12-14; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>
+<details class="note" id="note" open><summary><b>Updated 2026-12-20 for your review.</b> About this diagram and its colours</summary><div><b>Up to date for GYM-323:</b> the app flow you set out on 2026-12-14 (GYM-302 to GYM-311) is built and merged, and so are GYM-312 to GYM-322. The app is called MusclePicker (GYM-313). GYM-323 also marks what <b>GYM-314</b> took off the live app: 9 areas are faded and tagged <span class="t hid">Hidden</span>. Hidden is not Removed. Nothing was deleted, every hidden screen is still in the code behind one switch, its tickets stay open, and the <b>Hidden by GYM-314</b> filter shows them all. What the 2026-12-14 flow genuinely took off a screen is still struck through and tagged Removed, under the <b>Removed</b> filter. GYM-285 to GYM-301 are not on the diagram yet. Every one of the 297 tickets here (GYM-00 to GYM-322) is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: 167 built, 88 partly, 7 on a branch, 14 not started. <span class="t nw">New</span> marks what was added or changed on the diagram on 2026-12-20; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>
+<div class="arch"><b>The full flow before the slim down is kept.</b> Archived on 2026-12-20: the whole app flow as this diagram showed it on 2026-12-14, before GYM-314 slimmed the app down. Open <a href="archive/2026-12-20-full-flow/index.html">archive/2026-12-20-full-flow/index.html</a>, which needs no build step. Nothing hidden was deleted.</div>
 
 <style>
 .work{flex:1;min-height:0;display:flex}
@@ -101,6 +102,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .t.cs-not_started{color:var(--soft);border-color:var(--soft);border-style:dashed}
 .t.nd{font-family:inherit;font-size:10.5px;color:var(--ink);border-color:var(--line);background:var(--paper)}
 .t.nw{font-family:inherit;font-size:10.5px;font-weight:700;color:#fff;background:var(--new);border-color:var(--new)}
+/* Hidden by the slim switch (GYM-314). It must not read like Removed: no line through the name, the
+   wording and the arrow stay, and the board and its features are faded with a solid grey tag. */
+.ctl.st-hidden{border-style:dashed;border-color:var(--soft);opacity:.68}
+.ctl.st-hidden .nm{color:var(--soft)}
+.ctl.st-hidden.open{opacity:1}
+.t.hid{font-family:inherit;font-size:10.5px;font-weight:700;color:var(--sheet);background:var(--soft);border-color:var(--soft)}
+.scr.hid{border-style:dashed;opacity:.74}
+.scr.hid:hover,.scr.hid.sel{opacity:1}
+.scr.hid > header .num{border-style:dashed}
+.scr.hid > header h3{color:var(--soft)}
+.hidwhy{font-size:11.5px;color:var(--soft);padding:0 12px 6px}
+.arch{background:var(--sheet);border-bottom:1px solid var(--line);padding:6px 16px;font-size:13px}
+.arch a{color:var(--new)}
 .scr.be{border-style:dashed;width:340px}
 .scr.be .num{border-style:dashed}
 .key{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
@@ -170,12 +184,12 @@ body{display:block}
 </div>
 
 <script>
-const REPO='https://github.com/TheBigOso/gym';
+const REPO='https://github.com/TheBigOso/MusclePicker';
 const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','History','MuscleGroup','Group','Picker','SavedDetail','SavedEdit','Player','Stats']],['Ranking and friends',['Board','WeightClass','Social','Consent']],['You and your coach',['Profile','Photos','Coach','Routine']],['Around the app',['Menu','Dev']]];
 const SPINE=[['Main','AdVideo'],['AdVideo','Paywall'],['AdVideo','Home'],['Home','Group'],['Group','Picker'],['Group','Player'],['Player','Stats'],['Stats','Board'],['Board','WeightClass'],['Social','Consent'],['Profile','Photos'],['Coach','Group'],['Routine','Home'],['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit'],['Home','History'],['History','Player'],['MuscleGroup','Group']];
 const KIND={button:'btn',link:'link',input:'box',switch:'sw',tile:'tile',list:'list',card:'card',text:'text',sheet:'sheet',part:'part',message:'msg',notice:'note'};
 const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, don\'t build yet',now:'Now',needs_ok:'Planned, needs your approval',decided:'Decided',approved:'Approved, planned',built:'Built on main, needs your check',talk:'Waiting for your answer',old:'Old issue'};
-const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['to_remove','Removed'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
+const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['hidden','Hidden by GYM-314'],['to_remove','Removed'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
 let NEWDAY=null;
 const TS={built:'Built on main, needs your check',partly:'Partly built',branch:'Built only on an unmerged branch',not_started:'Not started',process_done:'Done (process, not a feature)',process_open:'Open (process, not a feature)',merged_into_other:'Folded into another ticket'};
 const CS={built:'Built, check it',partly:'Partly built',branch:'On a branch',not_started:'Not started'};
@@ -202,12 +216,12 @@ function match(c){const a=agg(c),t=tk(c);switch(filter){case 'all':return true;c
 function build(){
   const lanes=$('#lanes');lanes.textContent='';let n=0,counts={};for(const [k] of FILTERS)counts[k]=0;
   for(const [name,boards] of LANES){const lane=el('section','lane');lane.append(el('h2',null,name));const row=el('div','row');lane.append(row);
-    for(const b of boards){const d=S[b];if(!d)continue;const card=el('article','scr'+(/^(BE|PR)-/.test(b)?' be':''));card.id='s-'+b;
+    for(const b of boards){const d=S[b];if(!d)continue;const card=el('article','scr'+(/^(BE|PR)-/.test(b)?' be':'')+(d.hidden?' hid':''));card.id='s-'+b;
       const hd=el('header');hd.tabIndex=0;hd.setAttribute('role','button');hd.title='Show where this screen leads';
       const total=d.sections.reduce((a,s)=>a+s.controls.length,0);
-      hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));
+      hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));if(d.hidden)hd.append(el('span','t hid','Hidden by '+d.hidden.tickets.join(', ')));
       hd.onclick=()=>pick(b);hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b)}};
-      card.append(hd,el('div','purpose',d.purpose));
+      card.append(hd,el('div','purpose',d.purpose));if(d.hidden)card.append(el('div','hidwhy','Hidden on '+d.hidden.day+': '+d.hidden.title+'. '+d.hidden.why+' Nothing was deleted: the screen is still in the code, behind one switch, and its tickets stay open.'));
       d.sections.forEach((s,si)=>{const sec=el('div','sec');const h=el('h4',null,s.name);const nav=/^navigation/i.test(s.name);
         const body=el('div');if(nav){body.hidden=true;const tg=el('button',null,'show '+s.controls.length);tg.onclick=()=>{body.hidden=!body.hidden;tg.textContent=body.hidden?'show '+s.controls.length:'hide';draw()};h.append(tg)}
         sec.append(h,body);
@@ -219,6 +233,7 @@ function build(){
           const tags=el('div','tags');
           for(const t of c.tickets||[]){const x=el('button','t g ts-'+(T[t]?T[t].status:'none'),t);x.title=T[t]?TS[T[t].status]:'Missing ticket';x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}
           if(c.added&&c.added===NEWDAY)tags.append(el('span','t nw','New'));
+          if(c.state==='hidden')tags.append(el('span','t hid','Hidden by GYM-314, still in the code'));
           {const a=agg(c);if(a&&c.kind!=='part')tags.append(el('span','t cs cs-'+a,CS[a]))}
           {const nd=needOf(c);if(nd&&nd!=='works on the phone alone')tags.append(el('span','t nd',nd[0].toUpperCase()+nd.slice(1)))}
           for(const u of c.uses||[]){if(!S[u])continue;const g=el('button','t go','used by '+S[u].number+' '+S[u].title);g.onclick=()=>jump(u);tags.append(g)}
