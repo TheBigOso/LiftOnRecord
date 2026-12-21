@@ -56,6 +56,32 @@ for p in ['data.json', 'index.html'] + ['build/' + os.path.basename(x) for x in 
     if any(ch in s for ch in '\u2014\u2013\u00a7'): fails.append('dash ' + p); print('FAIL em dash, en dash or section symbol in', p)
 print('ok   no em dash, en dash or section symbol in the outputs' if not any(f.startswith('dash') for f in fails) else '')
 
+# a rework of the app flow (GYM-311): rework-<DAY>.json, when the stamp's day has one
+rwp = os.path.join(HERE, 'rework-%s.json' % meta['new_day'])
+if os.path.exists(rwp):
+    rw = json.load(open(rwp, encoding='utf-8'))
+    days = sorted(os.path.basename(x)[14:24] for x in glob.glob(os.path.join(HERE, 'ticket-status-*.json')))
+    prev = days[days.index(meta['new_day']) - 1]
+    old = json.load(open(os.path.join(HERE, 'ticket-status-%s.json' % prev), encoding='utf-8'))
+    new = {r['id']: r for r in json.load(open(os.path.join(HERE, 'ticket-status-%s.json' % meta['new_day']), encoding='utf-8'))}
+    check('ticket records from %s not carried forward unchanged' % prev, [r['id'] for r in old if new.get(r['id']) != r])
+    added = sorted(set(new) - {r['id'] for r in old}, key=num)
+    print('     tickets added on %s: %d (%s to %s)' % (meta['new_day'], len(added), added[0], added[-1]))
+    check('new tickets on no control or lane', [i for i in added if not used[i]])
+    check('new tickets that are not marked not started or open', [i for i in added if T[i]['status'] not in ('not_started', 'process_open')])
+    gone = [(s, c) for s, _, c in ctls if c['state'] == 'to_remove' and c.get('added') == rw['day']]
+    print('     controls removed by the rework: %d | changed: %d | renamed everywhere: %d | new screens: %d | lines added after a match: %d | older tickets with a note: %d' % (
+        len(gone), len(rw['changed']), sum(x['expect'] for x in rw['relabel_everywhere']), len(rw['new_boards']), sum(x['expect'] for x in rw.get('add_after_everywhere', [])), sum(1 for t in T.values() if t.get('rework_note'))))
+    check('rework removals missing from the diagram', [] if len(gone) == len(rw['removed']) else [(len(gone), len(rw['removed']))])
+    check('removed controls that still lead somewhere or do not say what they did before', [(s['board'], c['label']) for s, c in gone if c['goes_to'] or ' Before: ' not in c['does'] or not c['does'].startswith('Removed on ')])
+    for x in rw['relabel_everywhere']:
+        check('controls that still name the old wording "%s"' % x['find'], [(s['board'], c['label']) for s, _, c in ctls if x['find'] in c['label'] and x['replace'] not in c['label'] and c['state'] != 'to_remove' and re.search(x.get('only_if', ''), c['label'])])
+        bar = [s['board'] for s, _, c in ctls if x['replace'] in c['label']]
+        print('     controls that name "%s": %d on %d screens' % (x['replace'], len(bar), len(set(bar))))
+    check('new screens that nothing leads to', [b['board'] for b in rw['new_boards'] if not any(c['goes_to'] == b['board'] for _, _, c in ctls)])
+    check('new screens with no controls', [b['board'] for b in rw['new_boards'] if not sum(len(sec['controls']) for sec in S[b['board']]['sections'])])
+    check('older tickets whose status the rework changed', [i for i in rw['ticket_notes'] if T[i]['status'] != {r['id']: r for r in old}[i]['status']])
+
 st = collections.Counter(t['status'] for t in T.values())
 print('status counts:', ', '.join('%s %d' % (k, st[k]) for k in ['built', 'partly', 'branch', 'not_started', 'process_done', 'process_open', 'merged_into_other']), '| total', sum(st.values()))
 print('controls changed or added on', meta['new_day'] + ':', sum(1 for _, _, c in ctls if c.get('added') == meta['new_day']))

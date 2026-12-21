@@ -6,7 +6,7 @@ import json, os, collections
 HERE=os.path.dirname(os.path.abspath(__file__))
 h=open(os.path.join(HERE,'base-index.html'),encoding='utf-8').read()
 DATA=json.load(open(os.path.join(HERE,'..','data.json'),encoding='utf-8'))
-META=DATA[0]; DAY=META['new_day']
+META=DATA[0]; DAY=META['new_day']; RW=META.get('rework')
 TICKETS=[x for x in DATA if x['type']=='ticket']
 NT=len(TICKETS); CNT=collections.Counter(t['status'] for t in TICKETS)
 NUMS=sorted(int(t['id'][4:]) for t in TICKETS)
@@ -35,17 +35,35 @@ css='''
 .stbox p{margin:3px 0!important}
 .stbox .big{font-weight:700}
 .tl b{font-family:inherit;font-size:10.5px;flex:none;margin-left:auto}
+.note summary{cursor:pointer}
+.note[open] summary{margin-bottom:4px}
+/* Narrow or short screens (a phone): the page itself scrolls, the top is kept short, and the diagram gets a full screen of height. */
+@media (max-width:700px),(max-height:560px){
+html,body{height:auto}
+body{display:block}
+.top{padding:8px 10px;gap:6px 12px}
+.top h1{font-size:15px}
+.top h1 small{display:block;margin:2px 0 0;font-size:11.5px}
+.counts{gap:4px 10px;font-size:12px}
+.tools{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#filters{display:flex;gap:6px;flex:none}
+.f{white-space:nowrap;flex:none}
+#q{flex:none;width:170px}
+.note{padding:6px 10px}
+.work{display:block}
+.board{height:100vh;height:100dvh}
+}
 </style>
 <div class="work">'''
 rep('</style>\n<div class="work">',css)
 rep('<div class="note">Every feature carries its ticket. <b>Orange</b> tags are tickets in the repo; GYM-101 to GYM-198 are the tickets made from your answers on 2026-12-05. Click any tag to read the ticket. Click a feature to see what it does. Click a screen name to see where it leads.</div>',
- '<div class="note"><b>Updated '+DAY+' for your review.</b> Every one of the '+str(NT)+' tickets (GYM-'+('%02d'%NUMS[0])+' to GYM-'+str(NUMS[-1])+') is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: '+str(CNT['built']+CNT['process_done'])+' built, '+str(CNT['partly'])+' partly, '+str(CNT['branch'])+' on a branch, '+str(CNT['not_started'])+' not started. <span class="t nw">New</span> marks what was added or changed on the diagram on '+DAY+'; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div>')
+ '<details class="note" id="note" open><summary><b>Updated '+DAY+' for your review.</b> About this diagram and its colours</summary><div>'+('<b>Reworked for '+RW['ticket']+':</b> the new app flow you set out on '+RW['day']+' ('+RW['new_tickets']+') is drawn in. None of it is built yet. What it takes off a screen stays on the diagram, struck through and tagged Removed, and says what it did before; the <b>Removed</b> filter shows those. Older tickets that the new flow overrides keep their status and carry a note. '+RW['not_on_diagram']+' are not on the diagram yet. ' if RW else '')+'Every one of the '+str(NT)+' tickets here (GYM-'+('%02d'%NUMS[0])+' to GYM-'+str(NUMS[-1])+') is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: '+str(CNT['built']+CNT['process_done'])+' built, '+str(CNT['partly'])+' partly, '+str(CNT['branch'])+' on a branch, '+str(CNT['not_started'])+' not started. <span class="t nw">New</span> marks what was added or changed on the diagram on '+DAY+'; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>')
 rep("const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','Group','Picker','Player','Stats']]",
-    "const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','History','Group','Picker','SavedDetail','SavedEdit','Player','Stats']]")
-rep("['Menu','Profile']];","['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit'],['Home','History'],['History','Player']];")
+    "const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','History','MuscleGroup','Group','Picker','SavedDetail','SavedEdit','Player','Stats']]")
+rep("['Menu','Profile']];","['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit'],['Home','History'],['History','Player'],['MuscleGroup','Group']];")
 rep("text:'text',sheet:'sheet'};","text:'text',sheet:'sheet',part:'part',message:'msg',notice:'note'};")
 rep("const FILTERS=[['all','All'],['missing','No ticket'],['partly','Ticket needs more'],['draft','Changed by your answers'],['to_add','To add'],['to_remove','Removed'],['later','Later'],['pro','Pro only']];",
-"""const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
+"""const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['to_remove','Removed'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
 let NEWDAY=null;
 const TS={built:'Built on main, needs your check',partly:'Partly built',branch:'Built only on an unmerged branch',not_started:'Not started',process_done:'Done (process, not a feature)',process_open:'Open (process, not a feature)',merged_into_other:'Folded into another ticket'};
 const CS={built:'Built, check it',partly:'Partly built',branch:'On a branch',not_started:'Not started'};
@@ -77,7 +95,7 @@ rep("if((m=line.match(/^\\s*- \\[( |x)\\] (.*)/))){if(!ul){out+='<ul>';ul=true}o
     "if((m=line.match(/^\\s*- \\[( |x)\\] (.*)/))){if(!ul){out+='<ul>';ul=true}out+='<li class=\"cb'+(m[1]==='x'?' on':'')+'\">'+inl(m[2])+'</li>';continue}")
 rep("""  show(id,t.title,false,'<p><a href="'+REPO+'/issues?q=is%3Aissue+%22'+id+'%22" target="_blank" rel="noopener">Open '+id+' on GitHub</a></p><h5 id="uh"></h5><div id="ub"></div>'+md(t.body));""",
 """  const gh=t.issue?'<a href="'+REPO+'/issues/'+t.issue+'" target="_blank" rel="noopener">GitHub issue #'+t.issue+'</a> ('+t.issue_state+(t.sub_issues?', plus '+t.sub_issues+' sub-task issues':'')+')':'<b>No GitHub issue yet.</b>'+(t.text_only_on_branch?' The ticket text is only on the branch '+esc(t.text_only_on_branch)+'.':' The ticket text is on main.');
-  const sbox='<div class="stbox"><p class="big"><span class="t g ts-'+t.status+'">'+esc(TS[t.status]||t.status)+'</span></p>'+(t.parts?'<p>'+esc(t.parts)+'</p>':'')+'<p>'+esc(t.evidence||'')+'</p>'+(t.branch?'<p>Branch: <code>'+esc(t.branch)+'</code></p>':'')+(t.switched_on===false?'<p>Not switched on yet: it only works with the server switch on, or behind a build flag that is off.</p>':'')+(t.needs&&t.needs!=='none'?'<p>Back end: '+esc(t.needs)+'</p>':'')+'<p>'+esc(COST[t.running_cost]||'')+(t.cost_note?': '+esc(t.cost_note):'')+'</p>'+(t.core?'<p>Core: serves browsing exercises for ideas or tracking workouts.</p>':'')+'<p>'+gh+'</p></div>';
+  const sbox='<div class="stbox"><p class="big"><span class="t g ts-'+t.status+'">'+esc(TS[t.status]||t.status)+'</span></p>'+(t.parts?'<p>'+esc(t.parts)+'</p>':'')+'<p>'+esc(t.evidence||'')+'</p>'+(t.rework_note?'<p><b>Changed by the new app flow of '+esc(NEWDAY||'')+':</b> '+esc(t.rework_note)+'</p>':'')+(t.branch?'<p>Branch: <code>'+esc(t.branch)+'</code></p>':'')+(t.switched_on===false?'<p>Not switched on yet: it only works with the server switch on, or behind a build flag that is off.</p>':'')+(t.needs&&t.needs!=='none'?'<p>Back end: '+esc(t.needs)+'</p>':'')+'<p>'+esc(COST[t.running_cost]||'')+(t.cost_note?': '+esc(t.cost_note):'')+'</p>'+(t.core?'<p>Core: serves browsing exercises for ideas or tracking workouts.</p>':'')+'<p>'+gh+'</p></div>';
   show(id,t.title,false,sbox+'<h5 id="uh"></h5><div id="ub"></div>'+md(t.body));""")
 rep("""function allTickets(){show('All tickets','Every ticket, and whether it is on the diagram',false,'<p>Tickets with no screen are foundation, data, testing or back end work, so they have no button to sit on.</p><h5>On the diagram</h5><div id="ta"></div><h5>Not tied to a screen</h5><div id="tb"></div><h5>Drafted from your answers</h5><div id="tc"></div>');
   const ids=Object.keys(T).sort((a,b)=>+a.slice(4)-+b.slice(4));for(const id of ids){const n=(USES[id]||[]).length;const b=el('button','tl');b.append(el('i',null,id),el('span',null,T[id].title));if(n){const e=el('em',null,n+'x');b.append(e)}b.onclick=()=>ticket(id);$(n?'#ta':'#tb').append(b)}""",
@@ -86,7 +104,7 @@ rep("""function allTickets(){show('All tickets','Every ticket, and whether it is
   const ids=Object.keys(T).sort((a,b)=>+a.slice(4)-+b.slice(4));const nn={};for(const id of ids){const t=T[id];const n=(USES[id]||[]).length;const b=el('button','tl');const i=el('i',null,id);b.append(i,el('span',null,t.title));if(!t.issue)b.append(el('b',null,'no issue'));if(n){const e=el('em',null,n+'x');b.append(e)}b.onclick=()=>ticket(id);const g=$('#g-'+t.status);if(g){g.append(b);nn[t.status]=(nn[t.status]||0)+1}}
   for(const [k] of groups)$('#n-'+k).textContent=nn[k]||0;""")
 rep("fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta')$('#stamp').textContent=r.stamp}build()})",
-    "fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);build()})")
+    "fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);if(matchMedia('(max-width:700px),(max-height:950px)').matches){const nt=$('#note');if(nt)nt.open=false}build()})")
 rep("const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, not first build'};","const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, don\\'t build yet',now:'Now',needs_ok:'Planned, needs your approval',decided:'Decided',approved:'Approved, planned',built:'Built on main, needs your check',talk:'Waiting for your answer',old:'Old issue'};")
 rep(".ctl.st-to_add{border-style:dashed;border-color:var(--add)}",".ctl.st-to_add{border-style:dashed;border-color:var(--add)}.ctl.st-now .t.st{color:#0A0A0A;background:#FF7A1A;border-color:#FF7A1A;font-weight:700}.ctl.st-built .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}")
 rep('<title>gymbro wire diagram</title>','<title>gymbro wire diagram</title><meta name="claude:search" content="A wire diagram of every screen in a gym app, laid out in lanes, with each button tagged by the tickets that build it. Tags are coloured by build status, and filters show what is built, partly built, on a branch, not started or new. A back end lane lists the server parts each screen needs. Also called a screen map, flow map or feature tracker.">')

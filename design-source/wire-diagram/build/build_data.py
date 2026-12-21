@@ -6,18 +6,31 @@ Inputs, all in this folder or the repo:
   future.json                      the Future and decisions lane
   issues-<DAY>.json                GitHub issues (number, title, state), for the issue link on each ticket
   tickets-extra.json               ticket text that is not in frontend-tickets.md on main (branch only or issue only)
+  rework-<DAY>.json                a change of app flow (GYM-311): new screens, controls removed or changed, and notes on older tickets
   ../../../frontend-tickets.md     ticket text for everything else
 Do not edit data.json by hand: change an input and run this again, then build_html.py and verify.py.
+
+A control in new_controls goes at the end of its section, or right before or after another control when it has
+"before" or "after" with that control's label.
+
+rework-<DAY>.json (see its "about" line) never deletes a control:
+  removed             the control gets state to_remove (the page strikes it through and tags it Removed), the day, the ticket
+                      that removes it, and a first sentence that says why. What it did before is kept after "Before:".
+  changed             a note goes in front of what the control did; new_label renames it and keeps the old name in the note.
+  relabel_everywhere  one wording swap in the label of every control that has it, with the same note in front.
+  add_after_everywhere  a new control right after every control in the named section whose label matches.
+  ticket_notes        a line shown on an older ticket (rework_note). The ticket's status is never changed here.
 """
 import json, collections, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-DAY = '2026-12-12'
+DAY = '2026-12-14'
 load = lambda name: json.load(open(os.path.join(HERE, name), encoding='utf-8'))
 clean = lambda s: (s or '').replace('\u2014', ', ').replace('\u2013', ' to ').replace('\u00a7', 'section ')
 num = lambda i: int(i[4:])
 
 R = {r['id']: r for r in load('ticket-status-%s.json' % DAY)}
+RW = load('rework-%s.json' % DAY)
 
 # ticket text: frontend-tickets.md on main first, then the extra file
 T = {}
@@ -38,7 +51,8 @@ for i in sorted(load('issues-%s.json' % DAY), key=lambda i: i['number']):
     if m and m.group(1) in IDX:
         IDX[m.group(1)].append({'n': i['number'], 'state': i['state'].lower(), 'sub': bool(m.group(2))})
 
-out = [{'type': 'meta', 'stamp': 'tickets as of %s, GYM-00 to GYM-284 and every GitHub issue, checked against main' % DAY, 'new_day': DAY}]
+out = [{'type': 'meta', 'stamp': 'tickets as of %s, reworked for %s: the new app flow, GYM-302 to GYM-311. GYM-00 to GYM-284 are as checked against main on 2026-12-12. GYM-285 to GYM-301 are not on the diagram yet' % (DAY, RW['ticket']), 'new_day': DAY,
+        'rework': {'ticket': RW['ticket'], 'day': RW['day'], 'new_tickets': 'GYM-302 to GYM-311', 'not_on_diagram': 'GYM-285 to GYM-301'}}]
 screens = load('base-screens.json')
 S = {s['board']: s for s in screens}
 S['History'] = {'type': 'screen', 'board': 'History', 'number': '3a', 'title': 'Workout history', 'purpose': 'Opens from the This week title on Home: a calendar of the days you trained at 2 weeks, Month or Year, with totals, the tapped day\'s workout and sessions per muscle group (GYM-272, on main).', 'sections': []}
@@ -48,6 +62,10 @@ order = [s['board'] for s in screens]
 order.insert(order.index('Home') + 1, 'History')
 order.insert(order.index('Picker') + 1, 'SavedDetail')
 order.insert(order.index('SavedDetail') + 1, 'SavedEdit')
+for nb in RW['new_boards']:
+    assert nb['board'] not in S and nb['number'] not in {x['number'] for x in S.values()}, nb['board']
+    S[nb['board']] = {'type': 'screen', 'board': nb['board'], 'number': nb['number'], 'title': nb['title'], 'purpose': nb['purpose'], 'sections': []}
+    order.insert(order.index(nb['after']) + 1, nb['board'])
 added = 0
 for r in sorted(R.values(), key=lambda r: num(r['id'])):
     for c in r.get('new_controls') or []:
@@ -57,15 +75,67 @@ for r in sorted(R.values(), key=lambda r: num(r['id'])):
             sec = {'name': clean(c['section']), 'controls': []}
             nav = [i for i, x in enumerate(s['sections']) if re.match('navigation', x['name'], re.I)]
             s['sections'].insert(nav[0] if nav else len(s['sections']), sec)
-        sec['controls'].append({'label': clean(c['label']), 'kind': c.get('kind') or 'text', 'does': clean(c['does']), 'goes_to': c.get('goes_to'),
+        at = len(sec['controls'])
+        for key, step in (('before', 0), ('after', 1)):
+            if c.get(key):
+                hit = [i for i, x in enumerate(sec['controls']) if x['label'] == c[key]]
+                assert len(hit) == 1, (r['id'], key, c[key], len(hit))
+                at = hit[0] + step
+        sec['controls'].insert(at, {'label': clean(c['label']), 'kind': c.get('kind') or 'text', 'does': clean(c['does']), 'goes_to': c.get('goes_to'),
             'tickets': c['tickets'] if 'tickets' in c else [r['id']], 'answers': [], 'status': 'covered', 'plan': c.get('plan') or 'both', 'state': c.get('state') or 'to_add', 'added': c.get('added') or '2026-12-11'})
         added += 1
-# Section order where the app now differs from the mockup: Home (GYM-280, GYM-254) and the Exercise page (GYM-283).
+# The rework file: nothing is deleted. Removed controls stay, struck through, and say what they did before.
+def find(board, section, label):
+    hit = [c for sec in S[board]['sections'] if sec['name'] == section for c in sec['controls'] if c['label'] == label]
+    assert len(hit) == 1, ('rework: wanted one control, found %d' % len(hit), board, section, label)
+    return hit[0]
+def touch(c, tickets):
+    c['tickets'] = c['tickets'] + [t for t in tickets or [] if t not in c['tickets']]
+    c['added'] = RW['day']
+for x in RW['removed']:
+    c = find(x['board'], x['section'], x['label'])
+    assert c['state'] != 'to_remove', x
+    gone = ' It opened %s %s.' % (S[c['goes_to']]['number'], S[c['goes_to']]['title']) if c['goes_to'] else ''
+    c['does'] = clean('Removed on %s by %s, not built yet. %s%s Before: %s' % (RW['day'], (', '.join(x['tickets'][:-1]) + ' and ' + x['tickets'][-1] if len(x['tickets']) > 1 else x['tickets'][0]), x['why'], gone, c['does']))
+    c['was_state'], c['was_goes_to'], c['state'], c['goes_to'] = c['state'], c['goes_to'], 'to_remove', None
+    touch(c, x['tickets'])
+for x in RW['changed']:
+    c = find(x['board'], x['section'], x['label'])
+    was = ''
+    if x.get('new_label'): was = ' The name on the diagram was %s.' % c['label']; c['was_label'] = c['label']; c['label'] = clean(x['new_label'])
+    c['does'] = clean('%s%s Before 2026-12-14: %s' % (x['note'], was, c['does']))
+    touch(c, x.get('tickets'))
+for x in RW['relabel_everywhere']:
+    n = 0
+    for s in S.values():
+        for sec in s['sections']:
+            for c in sec['controls']:
+                if x['find'] in c['label'] and c['state'] != 'to_remove' and re.search(x.get('only_if', ''), c['label']):
+                    c.setdefault('was_label', c['label']); c['label'] = c['label'].replace(x['find'], x['replace'])
+                    c['does'] = clean('%s Before 2026-12-14: %s' % (x['note'], c['does'])); touch(c, x['tickets']); n += 1
+    assert n == x['expect'], ('rework: relabel_everywhere', x['find'], n, x['expect'])
+for x in RW.get('add_after_everywhere', []):
+    n = 0
+    for s in S.values():
+        for sec in s['sections']:
+            if sec['name'] != x['section']: continue
+            for i in range(len(sec['controls']) - 1, -1, -1):
+                m = re.match(x['match'], sec['controls'][i]['label'])
+                if m and sec['controls'][i]['state'] != 'to_remove':
+                    sec['controls'].insert(i + 1, {'label': clean(m.expand(x['label'])), 'kind': x['kind'], 'does': clean(x['does']), 'goes_to': x['goes_to'], 'tickets': [x['ticket']],
+                        'answers': [], 'status': 'covered', 'plan': 'both', 'state': 'to_add', 'added': RW['day']}); n += 1
+    assert n == x['expect'], ('rework: add_after_everywhere', x['match'], n, x['expect'])
+for x in RW['section_names']:
+    hit = [sec for sec in S[x['board']]['sections'] if sec['name'] == x['from']]
+    assert len(hit) == 1, x
+    hit[0]['name'] = clean(x['to'])
+for b, text in RW['purposes'].items(): S[b]['purpose'] = clean(text)
+# Section order where the app now differs from the mockup: Home (the rework file, GYM-302 to GYM-306; before that GYM-280 and GYM-254) and the Exercise page (GYM-283).
 SECTION_ORDER = {
-    'Home': ['Search and focus', 'Week calendar', 'Muscle groups', 'Today card', 'Banner ad', 'Not trained lately', 'Favorites', 'Recent workouts', 'Saved workouts', 'Last session'],
     'Player': ['Top bar and workout strip', 'Top of the screen', 'Sets and reps', 'Records', 'Picked for today and How to do it', '3D model and working muscles', 'Animation', 'Why it works and Your stats'],
     'History': ['Top bar', 'Calendar', 'Planned, not built'],
 }
+SECTION_ORDER.update(RW['section_order'])
 for b, names in SECTION_ORDER.items():
     have = [x['name'] for x in S[b]['sections']]
     assert all(n in have for n in names), (b, [n for n in names if n not in have])
@@ -97,7 +167,7 @@ for p in BE:
         if grp: secs.append({'name': name, 'controls': [{'label': title[r['id']][:110], 'kind': 'part', 'does': clean(r['evidence']), 'goes_to': None, 'tickets': [r['id']], 'answers': [], 'status': 'covered', 'plan': 'both', 'state': 'backend', 'uses': [x for x in r.get('screens', []) if x in S]} for r in grp]})
     S[b] = {'type': 'screen', 'board': b, 'number': 'B' + str(len(be_boards)), 'title': p, 'purpose': BEP[p], 'sections': secs}
 # process lane
-PR = {'Planning and tickets': ['GYM-00', 'GYM-24', 'GYM-29', 'GYM-30', 'GYM-31', 'GYM-32', 'GYM-69', 'GYM-99', 'GYM-100', 'GYM-154', 'GYM-155', 'GYM-156', 'GYM-211', 'GYM-212', 'GYM-261', 'GYM-271'],
+PR = {'Planning and tickets': ['GYM-00', 'GYM-24', 'GYM-29', 'GYM-30', 'GYM-31', 'GYM-32', 'GYM-69', 'GYM-99', 'GYM-100', 'GYM-154', 'GYM-155', 'GYM-156', 'GYM-211', 'GYM-212', 'GYM-261', 'GYM-271', 'GYM-311'],
     'Testing and checks': ['GYM-28', 'GYM-41', 'GYM-49', 'GYM-59', 'GYM-80', 'GYM-217', 'GYM-220', 'GYM-222', 'GYM-263'],
     'Research and the exercise library': ['GYM-23', 'GYM-37', 'GYM-64', 'GYM-193', 'GYM-239', 'GYM-242', 'GYM-259']}
 PRP = {'Planning and tickets': 'How the work is planned: tickets, the project manager, decisions and reviews. Not a feature on a screen.',
@@ -125,6 +195,8 @@ for t in T:
       'issue': own['n'] if own else None, 'issue_state': own['state'] if own else None, 'sub_issues': sum(1 for x in IDX[t['id']] if x['sub']),
       'other_issues': [x['n'] for x in par if x is not own],
       'text_only_on_branch': t.get('only_branch'), 'new': num(t['id']) >= 199})
+    if t['id'] in RW['ticket_notes']: out[-1]['rework_note'] = clean(RW['ticket_notes'][t['id']])
+assert set(RW['ticket_notes']) <= {t['id'] for t in T}, set(RW['ticket_notes']) - {t['id'] for t in T}
 json.dump(out, open(os.path.join(HERE, '..', 'data.json'), 'w', encoding='utf-8'), separators=(',', ':'))
 # quick checks (verify.py does the full set)
 tix = {x['id'] for x in out if x['type'] == 'ticket'}; used = collections.Counter(); badref = []
