@@ -611,3 +611,16 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-20 (the repo name, and what stays out of it)
 - The repo is renamed from TheBigOso/MusclePicker to **TheBigOso/LiftOnRecord**, to match the app (GYM-324). GitHub redirects the old address, so clones, remotes and issue numbers are unchanged. Ryan: "we need to change git".
 - `/videos/` and `/_handoff/` are ignored. GitHub Desktop was offering 3,625 files for a commit, which were those two folders counted file by file. The videos are the Lyfta reference files whose pages say "© 2026 Lyfta. All Rights Reserved", so they stay on Ryan's PC and never enter this public repo; research/reference-videos/ holds an index instead. `_handoff/` is only how bundles move between the cloud session and his PC. (GYM-325)
+
+## 2026-12-20 (the two dead ends on the way in)
+- **A wrong address is fixable, and nothing is deleted (GYM-318).** Check your email gained a **Change the
+  address** link that reopens Create account with the address filled in and the cursor in the Email box. The
+  account made at the mistyped address is left exactly as it is: deleting an unconfirmed user needs the secret
+  key, which never goes in the app, and a mistyped address may belong to a real person. How long an unconfirmed
+  account should live before a clean-up is still open, and is server work.
+- **A dead link names both ways forward and never says which happened (GYM-320).** "That link has expired or
+  was already used. Sign in, or ask for a new one.", with the resend button under it. Supabase returns
+  `otp_expired` for an expired link, a used link and an expired password-reset link alike, so the app cannot
+  tell them apart, and asking the server would let anyone learn which addresses have confirmed accounts, which
+  GYM-97 forbids. The person knows which one they did, so the message names both and they pick. A resend to an
+  address that is already confirmed is answered exactly as a sent one, so that answer leaks nothing either.

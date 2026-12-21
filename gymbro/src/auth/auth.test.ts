@@ -17,6 +17,7 @@ import {
   createAuthServer,
   dbErrorMessage,
   factsFrom,
+  linkNeedsNewOne,
   linkProblemMessage,
   proEndsInDays,
   stageFor,
@@ -40,6 +41,8 @@ class FakeSupabase {
   emailLimited = false;
   /** Supabase's wait between emails to one address (max_frequency, GYM-107): seconds left, 0 for none. */
   linkWait = 0;
+  /** Supabase turning a resend down because that address is confirmed already (GYM-320). */
+  confirmedAlready = false;
   tables: Record<string, Map<string, Row>> = { profiles: new Map(), entitlements: new Map(), account_roles: new Map() };
   adStatus: Row = { show_video_ad: true, show_banners: true, is_pro: false };
   factors: { id: string; factor_type: string; status: string }[] = [];
@@ -132,7 +135,13 @@ class FakeSupabase {
             const message = `For security purposes, you can only request this after ${self.linkWait} seconds.`;
             return { error: { message, code: 'over_email_send_rate_limit', status: 429 } };
           }
-          return { error: self.limit() };
+          // The limits come first, as on the real server: a rate-limited call never reaches the account state.
+          const limited = self.limit();
+          if (limited) return { error: limited };
+          if (self.confirmedAlready) {
+            return { error: { message: 'User already confirmed', code: 'user_already_confirmed', status: 422 } };
+          }
+          return { error: null };
         },
         async resetPasswordForEmail(email: string, options?: { redirectTo?: string }) {
           self.calls.push(`resetPasswordForEmail ${email} ${options?.redirectTo}`);
@@ -833,5 +842,59 @@ test('GYM-319: the landing page button hands the code back and the app finishes 
     const answer = await other.auth.exchangeCode('code-from-another-phone');
     assert.deepEqual(answer, { ok: false, message: authMessages.linkWrongDevice, code: 'flow_state_not_found' });
     assert.equal(other.auth.getSnapshot().auth.status === 'signed-in', false);
+  }
+});
+
+
+test('GYM-320: a link that ran out or was already used says both ways forward, and only that kind of link does', () => {
+  for (let run = 0; run < 10; run++) {
+    // Both next steps are in the words, because the person knows which one they did and the server must not say.
+    assert.match(authMessages.linkExpired, /expired or was already used/);
+    assert.match(authMessages.linkExpired, /sign in/i, 'the way out for a link that was simply used already');
+    assert.match(authMessages.linkExpired, /ask for a new one/i, 'the way out for a link that ran out of time');
+
+    // Supabase's own code for it, and the wording it uses when there is no code.
+    assert.equal(linkNeedsNewOne(null, 'otp_expired', null), true);
+    assert.equal(linkNeedsNewOne('access_denied', 'otp_expired', 'Email+link+is+invalid+or+has+expired'), true);
+    assert.equal(linkNeedsNewOne(null, null, 'Email link has already been used'), true);
+
+    // Nothing else: a new link would not help with any of these, so the button stays away.
+    assert.equal(linkNeedsNewOne(null, null, null), false);
+    assert.equal(linkNeedsNewOne('access_denied', null, null), false, 'backed out of a provider');
+    assert.equal(linkNeedsNewOne(null, 'bad_code_verifier', null), false, 'opened on another phone');
+    assert.equal(linkNeedsNewOne(null, 'flow_state_not_found', null), false);
+    assert.equal(linkNeedsNewOne(null, 'provider_disabled', null), false);
+    assert.equal(linkNeedsNewOne(null, 'over_email_send_rate_limit', null), false);
+    assert.equal(linkNeedsNewOne(null, 'something_the_app_has_no_words_for', null), false);
+  }
+});
+
+test('GYM-320: a resend to an address that is confirmed already answers exactly like a sent one', async () => {
+  for (let run = 0; run < 10; run++) {
+    const { fake, auth } = harness();
+    const sent = await auth.resendConfirmation('nobody@example.com');
+
+    // The same address, now confirmed on the server. The person asking cannot tell the two apart, so nobody can
+    // sit on this screen and learn which emails have accounts (GYM-97, GYM-109).
+    fake.confirmedAlready = true;
+    const confirmed = await auth.resendConfirmation('nobody@example.com');
+    assert.deepEqual(confirmed, sent);
+    assert.deepEqual(confirmed, { ok: true });
+    assert.equal(JSON.stringify(confirmed).toLowerCase().includes('confirmed'), false);
+
+    // The wait and the email limit still come through, confirmed address or not: only the already-confirmed
+    // refusal is quietened, and it is the last thing the server looks at.
+    fake.linkWait = 9;
+    const waiting = await auth.resendConfirmation('nobody@example.com');
+    assert.equal(waiting.ok, false);
+    assert.equal(!waiting.ok && waiting.retryAfter, 9);
+    fake.linkWait = 0;
+    fake.emailLimited = true;
+    for (const confirmedAlready of [true, false]) {
+      fake.confirmedAlready = confirmedAlready;
+      const limited = await auth.resendConfirmation('nobody@example.com');
+      assert.equal(limited.ok, false);
+      assert.equal(!limited.ok && limited.message, authMessages.emailRateLimit);
+    }
   }
 });

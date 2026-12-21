@@ -70,8 +70,15 @@ export const authMessages = {
   tagTaken: 'That name and number is taken. Pick a different number.',
   signInFirst: 'Sign in first.',
   providerOff: (name: string) => `Continue with ${name} is not set up yet. Use your email for now.`,
-  /** An email link that ran out of time or was already used (GYM-107: links last an hour and work once). */
-  linkExpired: 'That link has expired or was already used. Ask for a new one.',
+  /**
+   * An email link that ran out of time or was already used (GYM-107: links last an hour and work once).
+   * The words carry both ways forward (GYM-320), because the person knows which they did and the server must
+   * not say. The address Supabase returns cannot tell a used confirm link from an expired reset one, and asking
+   * the server "is this address confirmed?" would let anyone learn which emails have accounts, which GYM-97 and
+   * GYM-109 are plain about never doing. So the message names both and the person picks: "Send the confirmation
+   * again" sits under it, "Forgot password?" beside it, and Sign in is right there.
+   */
+  linkExpired: 'That link has expired or was already used. Sign in, or ask for a new one.',
   /** A link opened on another phone or browser than the one that asked for it (PKCE keeps the verifier there). */
   linkWrongDevice: 'Open the link on the same phone or browser you asked for it on.',
   generic: 'Something went wrong. Try again.',
@@ -210,6 +217,30 @@ export function linkProblemMessage(
   // Backed out at the provider: access_denied on its own, with nothing more said about why.
   if (kind === 'access_denied' && !code) return null;
   return authMessages.generic;
+}
+
+/**
+ * The server turning a resend down because that address is already confirmed. Supabase has said this with more
+ * than one code over the versions, so its words are checked too. Never shown to anyone: the one caller answers
+ * the same way it answers a sent email (GYM-320).
+ */
+function alreadyConfirmedRefusal(error: NonNullable<AuthError>): boolean {
+  const code = error.code ?? '';
+  return code === 'email_already_confirmed' || code === 'user_already_confirmed' || /already confirmed/i.test(error.message ?? '');
+}
+
+/**
+ * True when a returned link failed because it ran out of time or was already used (GYM-320). The Sign in screen
+ * asks this so it can put "Send the confirmation again" under the message, instead of leaving the person on a
+ * dead end. Every other link problem (backed out of a provider, wrong device, a disabled provider) answers false,
+ * because a new link would not help with any of those.
+ */
+export function linkNeedsNewOne(
+  error: string | null | undefined,
+  errorCode: string | null | undefined,
+  description: string | null | undefined,
+): boolean {
+  return linkProblemMessage(error, errorCode, description) === authMessages.linkExpired;
 }
 
 /** A database function's refusal in plain words. The functions raise with a hint naming the reason (migration 1080). */
@@ -491,6 +522,10 @@ export function createAuthServer(parts: AuthParts) {
         if (error) {
           const wait = serverWaitSeconds(error.message);
           if (wait !== null) return { ok: false, message: linkWaitMessage(wait), code: error.code, retryAfter: wait };
+          // The address is already confirmed, so there is nothing to send and nothing wrong (GYM-320). It answers
+          // exactly as a sent one does: a person who sees a different answer here learns whether that address has
+          // an account, and GYM-97 keeps that from being learnable anywhere on this screen.
+          if (alreadyConfirmedRefusal(error)) return { ok: true };
           return fail(authErrorMessage(error, true), error.code);
         }
         return { ok: true };
