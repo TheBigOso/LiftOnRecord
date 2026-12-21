@@ -1,0 +1,5534 @@
+[
+ {
+  "createdAt": "2026-11-26T17:24:09Z",
+  "number": 1,
+  "state": "CLOSED",
+  "title": "[1/10 fetch] 1 2 Stick Drill: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:11Z",
+  "number": 2,
+  "state": "OPEN",
+  "title": "[1/10 video] 1 2 Stick Drill: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:12Z",
+  "number": 3,
+  "state": "CLOSED",
+  "title": "[1/10 research] 1 2 Stick Drill: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:14Z",
+  "number": 4,
+  "state": "CLOSED",
+  "title": "[1/10 integrate] 1 2 Stick Drill: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:16Z",
+  "number": 5,
+  "state": "CLOSED",
+  "title": "[1/10 verify] 1 2 Stick Drill: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:28Z",
+  "number": 6,
+  "state": "CLOSED",
+  "title": "[2/10 fetch] 1 to 2 Jump Box: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:30Z",
+  "number": 7,
+  "state": "OPEN",
+  "title": "[2/10 video] 1 to 2 Jump Box: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:32Z",
+  "number": 8,
+  "state": "CLOSED",
+  "title": "[2/10 research] 1 to 2 Jump Box: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:34Z",
+  "number": 9,
+  "state": "CLOSED",
+  "title": "[2/10 integrate] 1 to 2 Jump Box: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:36Z",
+  "number": 10,
+  "state": "CLOSED",
+  "title": "[2/10 verify] 1 to 2 Jump Box: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:48Z",
+  "number": 11,
+  "state": "CLOSED",
+  "title": "[3/10 fetch] 123 Back Drill: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:49Z",
+  "number": 12,
+  "state": "OPEN",
+  "title": "[3/10 video] 123 Back Drill: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:51Z",
+  "number": 13,
+  "state": "CLOSED",
+  "title": "[3/10 research] 123 Back Drill: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:53Z",
+  "number": 14,
+  "state": "CLOSED",
+  "title": "[3/10 integrate] 123 Back Drill: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:24:55Z",
+  "number": 15,
+  "state": "CLOSED",
+  "title": "[3/10 verify] 123 Back Drill: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:08Z",
+  "number": 16,
+  "state": "CLOSED",
+  "title": "[4/10 fetch] 2 to 1 Jump Box: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:09Z",
+  "number": 17,
+  "state": "OPEN",
+  "title": "[4/10 video] 2 to 1 Jump Box: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:11Z",
+  "number": 18,
+  "state": "CLOSED",
+  "title": "[4/10 research] 2 to 1 Jump Box: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:13Z",
+  "number": 19,
+  "state": "CLOSED",
+  "title": "[4/10 integrate] 2 to 1 Jump Box: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:15Z",
+  "number": 20,
+  "state": "CLOSED",
+  "title": "[4/10 verify] 2 to 1 Jump Box: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:28Z",
+  "number": 21,
+  "state": "CLOSED",
+  "title": "[5/10 fetch] 3/4 Sit-up: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:30Z",
+  "number": 22,
+  "state": "OPEN",
+  "title": "[5/10 video] 3/4 Sit-up: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:32Z",
+  "number": 23,
+  "state": "CLOSED",
+  "title": "[5/10 research] 3/4 Sit-up: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:34Z",
+  "number": 24,
+  "state": "CLOSED",
+  "title": "[5/10 integrate] 3/4 Sit-up: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:36Z",
+  "number": 25,
+  "state": "CLOSED",
+  "title": "[5/10 verify] 3/4 Sit-up: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:50Z",
+  "number": 26,
+  "state": "CLOSED",
+  "title": "[6/10 fetch] 3 Leg Chaturanga Pose: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:51Z",
+  "number": 27,
+  "state": "OPEN",
+  "title": "[6/10 video] 3 Leg Chaturanga Pose: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:53Z",
+  "number": 28,
+  "state": "CLOSED",
+  "title": "[6/10 research] 3 Leg Chaturanga Pose: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:55Z",
+  "number": 29,
+  "state": "CLOSED",
+  "title": "[6/10 integrate] 3 Leg Chaturanga Pose: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:25:57Z",
+  "number": 30,
+  "state": "CLOSED",
+  "title": "[6/10 verify] 3 Leg Chaturanga Pose: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:09Z",
+  "number": 31,
+  "state": "CLOSED",
+  "title": "[7/10 fetch] 3 Leg Dog Pose: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:11Z",
+  "number": 32,
+  "state": "OPEN",
+  "title": "[7/10 video] 3 Leg Dog Pose: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:13Z",
+  "number": 33,
+  "state": "CLOSED",
+  "title": "[7/10 research] 3 Leg Dog Pose: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:15Z",
+  "number": 34,
+  "state": "CLOSED",
+  "title": "[7/10 integrate] 3 Leg Dog Pose: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:18Z",
+  "number": 35,
+  "state": "CLOSED",
+  "title": "[7/10 verify] 3 Leg Dog Pose: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:31Z",
+  "number": 36,
+  "state": "CLOSED",
+  "title": "[8/10 fetch] 3 Point Standing Hops: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:33Z",
+  "number": 37,
+  "state": "OPEN",
+  "title": "[8/10 video] 3 Point Standing Hops: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:34Z",
+  "number": 38,
+  "state": "CLOSED",
+  "title": "[8/10 research] 3 Point Standing Hops: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:36Z",
+  "number": 39,
+  "state": "CLOSED",
+  "title": "[8/10 integrate] 3 Point Standing Hops: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:38Z",
+  "number": 40,
+  "state": "CLOSED",
+  "title": "[8/10 verify] 3 Point Standing Hops: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:51Z",
+  "number": 41,
+  "state": "CLOSED",
+  "title": "[9/10 fetch] 3 Sec Sumo Squat: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:53Z",
+  "number": 42,
+  "state": "OPEN",
+  "title": "[9/10 video] 3 Sec Sumo Squat: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:55Z",
+  "number": 43,
+  "state": "CLOSED",
+  "title": "[9/10 research] 3 Sec Sumo Squat: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:57Z",
+  "number": 44,
+  "state": "CLOSED",
+  "title": "[9/10 integrate] 3 Sec Sumo Squat: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:26:58Z",
+  "number": 45,
+  "state": "CLOSED",
+  "title": "[9/10 verify] 3 Sec Sumo Squat: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:27:11Z",
+  "number": 46,
+  "state": "CLOSED",
+  "title": "[10/10 fetch] 4 Cone Single Foot Lateral Hops: Fetch reference"
+ },
+ {
+  "createdAt": "2026-11-26T17:27:12Z",
+  "number": 47,
+  "state": "OPEN",
+  "title": "[10/10 video] 4 Cone Single Foot Lateral Hops: Find YouTube demos"
+ },
+ {
+  "createdAt": "2026-11-26T17:27:26Z",
+  "number": 48,
+  "state": "CLOSED",
+  "title": "[10/10 integrate] 4 Cone Single Foot Lateral Hops: Build into the pipeline"
+ },
+ {
+  "createdAt": "2026-11-26T17:27:28Z",
+  "number": 49,
+  "state": "CLOSED",
+  "title": "[10/10 verify] 4 Cone Single Foot Lateral Hops: Verify animation, videos and research"
+ },
+ {
+  "createdAt": "2026-11-26T17:28:15Z",
+  "number": 50,
+  "state": "CLOSED",
+  "title": "[10/10 research] 4 Cone Single Foot Lateral Hops: Research studies and clinical sources"
+ },
+ {
+  "createdAt": "2026-11-26T17:53:30Z",
+  "number": 51,
+  "state": "CLOSED",
+  "title": "[platform 1] Props in the player and schema (box, cones, sticks)"
+ },
+ {
+  "createdAt": "2026-11-26T17:53:32Z",
+  "number": 52,
+  "state": "CLOSED",
+  "title": "[platform 2] Planted feet, jumps and travel"
+ },
+ {
+  "createdAt": "2026-11-26T17:53:34Z",
+  "number": 53,
+  "state": "CLOSED",
+  "title": "[platform 3] Starting-pose helpers beyond all fours"
+ },
+ {
+  "createdAt": "2026-11-26T17:53:36Z",
+  "number": 54,
+  "state": "CLOSED",
+  "title": "[platform 4] Both-sides (bilateral) exercises"
+ },
+ {
+  "createdAt": "2026-11-26T17:53:38Z",
+  "number": 55,
+  "state": "CLOSED",
+  "title": "[platform 5] GitHub Action: validate and verify every pull request"
+ },
+ {
+  "createdAt": "2026-11-26T17:53:40Z",
+  "number": 56,
+  "state": "CLOSED",
+  "title": "[platform 6] Safety and contraindication notes in metadata"
+ },
+ {
+  "createdAt": "2026-11-26T17:55:16Z",
+  "number": 57,
+  "state": "OPEN",
+  "title": "[release 9] Smaller files: one body mesh, small animation files"
+ },
+ {
+  "createdAt": "2026-11-26T17:55:17Z",
+  "number": 58,
+  "state": "OPEN",
+  "title": "[release 8] Export manifest and thumbnails for the app"
+ },
+ {
+  "createdAt": "2026-11-26T17:55:19Z",
+  "number": 59,
+  "state": "OPEN",
+  "title": "[release 7] Player library view for 12+ exercises"
+ },
+ {
+  "createdAt": "2026-11-26T17:55:21Z",
+  "number": 60,
+  "state": "OPEN",
+  "title": "[release 10] Rights and sourcing check"
+ },
+ {
+  "createdAt": "2026-11-26T17:55:22Z",
+  "number": 61,
+  "state": "OPEN",
+  "title": "[release 12] Ryan sign-off checklist"
+ },
+ {
+  "createdAt": "2026-11-26T17:55:24Z",
+  "number": 62,
+  "state": "CLOSED",
+  "title": "[release 11] Release Batch 1"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:26Z",
+  "number": 74,
+  "state": "CLOSED",
+  "title": "Player: camera framing crops heads in standing and jumping views"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:28Z",
+  "number": 75,
+  "state": "OPEN",
+  "title": "Verify: catch foot slide during IK blend at takeoff and landing"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:29Z",
+  "number": 76,
+  "state": "OPEN",
+  "title": "Player: draw jointAngle guides and every path guide"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:30Z",
+  "number": 77,
+  "state": "OPEN",
+  "title": "Verify: measures limited to one leg, one phase, or a minimum"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:32Z",
+  "number": 78,
+  "state": "OPEN",
+  "title": "1 to 2 Jump Box: polish step-down and pre-contact speed bump"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:33Z",
+  "number": 79,
+  "state": "OPEN",
+  "title": "2 to 1 Jump Box: smaller step-down lift; dip arm flare"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:35Z",
+  "number": 80,
+  "state": "OPEN",
+  "title": "3/4 Sit-up: muscle role and citation fixes"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:36Z",
+  "number": 81,
+  "state": "OPEN",
+  "title": "3 Leg Chaturanga Pose: forearm angle and citations"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:37Z",
+  "number": 82,
+  "state": "OPEN",
+  "title": "3 Leg Dog Pose: research.md corrections"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:39Z",
+  "number": 83,
+  "state": "OPEN",
+  "title": "3 Sec Sumo Squat: hip abduction and doc numbers"
+ },
+ {
+  "createdAt": "2026-11-26T23:15:40Z",
+  "number": 84,
+  "state": "OPEN",
+  "title": "1 2 Stick Drill: confirm exercise name and refresh docs"
+ },
+ {
+  "createdAt": "2026-11-26T23:16:09Z",
+  "number": 85,
+  "state": "OPEN",
+  "title": "Player: phase labels and cues should follow the left/right switch"
+ },
+ {
+  "createdAt": "2026-11-26T23:16:10Z",
+  "number": 86,
+  "state": "OPEN",
+  "title": "123 Back Drill: on-screen scale note and docs fixes"
+ },
+ {
+  "createdAt": "2026-11-26T23:16:12Z",
+  "number": 87,
+  "state": "OPEN",
+  "title": "3 Point Standing Hops: cue wording and video titles"
+ },
+ {
+  "createdAt": "2026-11-26T23:16:13Z",
+  "number": 88,
+  "state": "OPEN",
+  "title": "4 Cone Single Foot Lateral Hops: clearance wording and pelvis rise"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:22Z",
+  "number": 104,
+  "state": "OPEN",
+  "title": "GYM-30 Step 1: update Claude and every Claude plugin"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:27Z",
+  "number": 105,
+  "state": "OPEN",
+  "title": "GYM-30.1 [devops] Update Claude Code and the Claude desktop app; note the versions"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:31Z",
+  "number": 106,
+  "state": "OPEN",
+  "title": "GYM-30.2 [devops] Refresh all plugin marketplaces and update every installed plugin; remove ones this projec"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:36Z",
+  "number": 107,
+  "state": "OPEN",
+  "title": "GYM-30.3 [devops] Write `docs/tooling.md` with each plugin, old and new version, and why it's kept"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:41Z",
+  "number": 108,
+  "state": "OPEN",
+  "title": "GYM-00 Step 2: create the GitHub issues"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:46Z",
+  "number": 109,
+  "state": "OPEN",
+  "title": "GYM-00.1 [devops] Run create-issues.sh: create the layer and skill labels, milestones, and every ticket and "
+ },
+ {
+  "createdAt": "2026-11-30T19:38:52Z",
+  "number": 110,
+  "state": "OPEN",
+  "title": "GYM-00.2 [devops] Create a GitHub Project board with columns Backlog, Ready, In progress, Review, Done, grou"
+ },
+ {
+  "createdAt": "2026-11-30T19:38:57Z",
+  "number": 111,
+  "state": "OPEN",
+  "title": "GYM-31 Step 3: update the tickets"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:02Z",
+  "number": 112,
+  "state": "OPEN",
+  "title": "GYM-31.1 [research] Cross-check the tickets against `docs/decisions.md` and CLAUDE.md; list gaps and extras fo"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:06Z",
+  "number": 113,
+  "state": "OPEN",
+  "title": "GYM-31.2 [research] Tighten any sub-task that isn't specific enough to build from: one lane, one deliverable, "
+ },
+ {
+  "createdAt": "2026-11-30T19:39:11Z",
+  "number": 114,
+  "state": "OPEN",
+  "title": "GYM-31.3 [devops] Sync GitHub issues, labels and milestones to the updated file, and report the differences"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:15Z",
+  "number": 115,
+  "state": "OPEN",
+  "title": "GYM-38 Workout settings and weekly focus switch"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:20Z",
+  "number": 116,
+  "state": "OPEN",
+  "title": "GYM-38.1 [design] Mock up Workout settings and the Workout tab focus switch at phone, tablet and desktop; re"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:25Z",
+  "number": 117,
+  "state": "OPEN",
+  "title": "GYM-38.2 [design] Update the storyboard flow, menu and ticket table to match (before GYM-32)"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:29Z",
+  "number": 118,
+  "state": "OPEN",
+  "title": "GYM-38.3 [postgres] `workout_settings` table (goal, style, weekly focus, when it was set), row-level security,"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:34Z",
+  "number": 119,
+  "state": "OPEN",
+  "title": "GYM-38.4 [expo-app] Workout settings screen in Profile and the \u2630 menu, with the goal and style choices"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:38Z",
+  "number": 120,
+  "state": "OPEN",
+  "title": "GYM-38.5 [expo-app] This week's focus switch at the top of the Workout tab, and the \"Set your workout focus\" c"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:43Z",
+  "number": 121,
+  "state": "OPEN",
+  "title": "GYM-38.6 [qa] Tests at 390, 1024 and 1440 px: no routine question at sign-in, settings save and sync, th"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:48Z",
+  "number": 122,
+  "state": "OPEN",
+  "title": "GYM-32 Step 5: review and approve the flow and mockups before building"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:52Z",
+  "number": 123,
+  "state": "OPEN",
+  "title": "GYM-32.1 [research] Write a one-page walkthrough of the storyboard and mockups with the open questions for Rya"
+ },
+ {
+  "createdAt": "2026-11-30T19:39:57Z",
+  "number": 124,
+  "state": "OPEN",
+  "title": "GYM-32.2 [design] Apply Ryan's changes to the mockups canvas and storyboard"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:02Z",
+  "number": 125,
+  "state": "OPEN",
+  "title": "GYM-32.3 [research] Record Ryan's sign-off in `docs/decisions.md` and tell Steve building is unlocked"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:07Z",
+  "number": 126,
+  "state": "OPEN",
+  "title": "GYM-24 Set up the skills before any build work"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:11Z",
+  "number": 127,
+  "state": "OPEN",
+  "title": "GYM-24.1 [devops] Install the official Supabase plugin (`claude plugin install supabase@claude-plugins-offic"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:16Z",
+  "number": 128,
+  "state": "OPEN",
+  "title": "GYM-24.2 [devops] Install Expo's official Claude Code plugin (`/plugin install expo@claude-plugins-official`"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:22Z",
+  "number": 129,
+  "state": "OPEN",
+  "title": "GYM-24.3 [research] Evaluate community React Three Fiber / three.js skills; keep the best as reference and wri"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:26Z",
+  "number": 130,
+  "state": "OPEN",
+  "title": "GYM-24.4 [research] Write the `gym-domain` skill: exercise naming rules, the seven everyday groups, muscle map"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:30Z",
+  "number": 131,
+  "state": "OPEN",
+  "title": "GYM-24.5 [research] Write the `offline-sync` skill: content versioning, media cache limits, local SQLite, sync"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:35Z",
+  "number": 132,
+  "state": "OPEN",
+  "title": "GYM-24.6 [research] Write the `ai-features` skill: Claude API calls only from Supabase edge functions, prompt "
+ },
+ {
+  "createdAt": "2026-11-30T19:40:39Z",
+  "number": 133,
+  "state": "OPEN",
+  "title": "GYM-24.7 [research] Write the `qa` skill: unit tests, Maestro mobile end-to-end, Playwright for Chrome and Edg"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:44Z",
+  "number": 134,
+  "state": "OPEN",
+  "title": "GYM-24.8 [research] Write the `charts` and `device` skills (react-native-svg charts; contacts, camera, share s"
+ },
+ {
+  "createdAt": "2026-11-30T19:40:50Z",
+  "number": 135,
+  "state": "OPEN",
+  "title": "GYM-24.9 [devops] Add a skill routing table to CLAUDE.md: for each `skill:` label, which skills to load and "
+ },
+ {
+  "createdAt": "2026-11-30T19:40:56Z",
+  "number": 136,
+  "state": "OPEN",
+  "title": "GYM-24.10 [devops] Install the UI skills from `docs/skills-shortlist.md`: Anthropic Frontend Design, Vercel `"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:00Z",
+  "number": 137,
+  "state": "OPEN",
+  "title": "GYM-24.11 [devops] Install the validation and security tools: Microsoft Playwright CLI skill and Playwright M"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:05Z",
+  "number": 138,
+  "state": "OPEN",
+  "title": "GYM-24.12 [devops] Install the research plugins: Firecrawl and Exa (both official), plus Anthropic's built-in"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:09Z",
+  "number": 139,
+  "state": "OPEN",
+  "title": "GYM-24.13 [research] Write our own `exercise-science` skill grounded in data: free-exercise-db (public domain) "
+ },
+ {
+  "createdAt": "2026-11-30T19:41:14Z",
+  "number": 140,
+  "state": "OPEN",
+  "title": "GYM-24.14 [devops] Set Steve up: install the official GitHub, code-review and pr-review-toolkit plugins; revi"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:18Z",
+  "number": 141,
+  "state": "OPEN",
+  "title": "GYM-24.15 [devops] Install Sentry (plugin and `sentry-react-native-sdk` skill) and Anthropic's doc-coauthorin"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:23Z",
+  "number": 142,
+  "state": "OPEN",
+  "title": "GYM-24.16 [research] Review CloudAI-X threejs-skills (animation, loaders, react-three-fiber, asset-pipeline, pe"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:28Z",
+  "number": 143,
+  "state": "OPEN",
+  "title": "GYM-24.18 [devops] Finalise the named specialist agents in `.claude/agents/` (one per lane, plus Steve, Nancy"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:32Z",
+  "number": 144,
+  "state": "OPEN",
+  "title": "GYM-24.17 [research] Review the app-store-compliance skill for Apple privacy labels and Google Play data safety"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:37Z",
+  "number": 145,
+  "state": "OPEN",
+  "title": "GYM-29 Steve, the project manager"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:41Z",
+  "number": 146,
+  "state": "OPEN",
+  "title": "GYM-29.1 [research] Review `docs/decisions.md` against CLAUDE.md, the tickets and the research files; add anyt"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:46Z",
+  "number": 147,
+  "state": "OPEN",
+  "title": "GYM-29.2 [devops] Finalise `.claude/agents/steve.md` and add Steve to the CLAUDE.md routing and review order"
+ },
+ {
+  "createdAt": "2026-11-30T19:41:51Z",
+  "number": 148,
+  "state": "OPEN",
+  "title": "GYM-29.3 [devops] Add Steve's review step to the pull request flow: runs on every `validated` pull request, "
+ },
+ {
+  "createdAt": "2026-11-30T19:41:56Z",
+  "number": 149,
+  "state": "OPEN",
+  "title": "GYM-29.4 [devops] The ask-Ryan flow: `Steve asks:` issue template with checkboxes, mention for push notifica"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:01Z",
+  "number": 150,
+  "state": "OPEN",
+  "title": "GYM-29.5 [devops] Branch protection: merging needs `validated`, `steve-approved` and Ryan's approval"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:06Z",
+  "number": 151,
+  "state": "OPEN",
+  "title": "GYM-29.6 [qa] Test Steve with three pull requests: one on plan, one off plan, one with a guardrail broke"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:11Z",
+  "number": 152,
+  "state": "OPEN",
+  "title": "GYM-01 Postgres data model (Supabase)"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:16Z",
+  "number": 153,
+  "state": "OPEN",
+  "title": "GYM-01.1 [postgres] Create the Supabase project, `supabase/migrations` folder and local dev setup (`supabase s"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:20Z",
+  "number": 154,
+  "state": "OPEN",
+  "title": "GYM-01.2 [postgres] Migration: core tables `users`, `workout_settings`, `workout_sessions`, `set_logs`"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:25Z",
+  "number": 155,
+  "state": "OPEN",
+  "title": "GYM-01.3 [postgres] Migration: profile tables `body_weight_logs`, `progress_photos`"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:31Z",
+  "number": 156,
+  "state": "OPEN",
+  "title": "GYM-01.4 [postgres] Migration: social and feedback tables `friendships`, `sharing_settings`, `challenges`, `ch"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:36Z",
+  "number": 157,
+  "state": "OPEN",
+  "title": "GYM-01.5 [postgres] Row-level security policies for every table, with pgTAP tests for own-rows, public comment"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:41Z",
+  "number": 158,
+  "state": "OPEN",
+  "title": "GYM-01.6 [postgres] Indexes on (user_id, exercise_id, created_at) and SQL views for stats"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:45Z",
+  "number": 159,
+  "state": "OPEN",
+  "title": "GYM-01.7 [postgres] Seed script that imports the exercise catalog from the library into an `exercises` table"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:50Z",
+  "number": 160,
+  "state": "OPEN",
+  "title": "GYM-22 One app on every device (do right after GYM-01)"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:54Z",
+  "number": 161,
+  "state": "OPEN",
+  "title": "GYM-22.1 [expo-app] Create the Expo app (TypeScript, Expo Router) with web export enabled; record the stack ch"
+ },
+ {
+  "createdAt": "2026-11-30T19:42:59Z",
+  "number": 162,
+  "state": "OPEN",
+  "title": "GYM-22.2 [design] Design tokens from the mockups: colours (black, white, bright orange), Space Grotesk and I"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:03Z",
+  "number": 163,
+  "state": "OPEN",
+  "title": "GYM-22.3 [expo-app] Responsive layout hook with phone, tablet and desktop breakpoints, plus two-pane layout pr"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:09Z",
+  "number": 164,
+  "state": "OPEN",
+  "title": "GYM-22.4 [devops] CI: EAS builds for iOS and Android plus a web build on every pull request"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:14Z",
+  "number": 165,
+  "state": "OPEN",
+  "title": "GYM-22.5 [qa] Device test matrix file and a Playwright smoke test on Chrome and Edge"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:18Z",
+  "number": 166,
+  "state": "OPEN",
+  "title": "GYM-28 Independent validation and a daily full-app walkthrough"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:23Z",
+  "number": 167,
+  "state": "OPEN",
+  "title": "GYM-28.1 [qa] Visual diff setup: Playwright screenshot comparison producing before, after and highlighte"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:28Z",
+  "number": 168,
+  "state": "OPEN",
+  "title": "GYM-28.2 [qa] Write `docs/validation-checklist.md` (what the validator must try for buttons, links, vide"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:32Z",
+  "number": 169,
+  "state": "OPEN",
+  "title": "GYM-28.3 [devops] Require the `validated` label and a passing validation check before review or merge (branc"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:37Z",
+  "number": 170,
+  "state": "OPEN",
+  "title": "GYM-28.4 [qa] Web walkthrough crawler: visits every route, clicks every button and link, fails on errors"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:41Z",
+  "number": 171,
+  "state": "OPEN",
+  "title": "GYM-28.5 [qa] Phone walkthrough flows in Maestro for iPhone and Android: sign in, browse, player, log se"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:45Z",
+  "number": 172,
+  "state": "OPEN",
+  "title": "GYM-28.6 [qa] Media check: every preview and player video loads; a rotating daily sample plays in the ap"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:50Z",
+  "number": 173,
+  "state": "OPEN",
+  "title": "GYM-28.7 [qa] Documentation check: every link in docs/ and in-app help resolves"
+ },
+ {
+  "createdAt": "2026-11-30T19:43:54Z",
+  "number": 174,
+  "state": "OPEN",
+  "title": "GYM-28.8 [ai] Daily AI coach check with scripted questions and checks on library-only answers, sets and "
+ },
+ {
+  "createdAt": "2026-11-30T19:43:59Z",
+  "number": 175,
+  "state": "OPEN",
+  "title": "GYM-28.9 [qa] Daily comments and suggestion-box check with a test account, including admin reply notific"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:04Z",
+  "number": 176,
+  "state": "OPEN",
+  "title": "GYM-28.10 [qa] Selections check: every chip, star, switch, picker and filter changes state and stays chan"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:08Z",
+  "number": 177,
+  "state": "OPEN",
+  "title": "GYM-28.11 [devops] Schedule the daily run (GitHub Actions cron plus phone simulators), send the daily report,"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:13Z",
+  "number": 178,
+  "state": "OPEN",
+  "title": "GYM-23 Research other fitness apps and bring back ideas"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:17Z",
+  "number": 179,
+  "state": "OPEN",
+  "title": "GYM-23.1 [research] Round 2 of competitor research at the end of February 2027, adding one more animated exerc"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:22Z",
+  "number": 180,
+  "state": "OPEN",
+  "title": "GYM-37 Daily team meetup: ideas, storyboards and deeper research"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:26Z",
+  "number": 181,
+  "state": "OPEN",
+  "title": "GYM-37.1 [devops] Schedule the daily meetup and the daily summary to Ryan"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:31Z",
+  "number": 182,
+  "state": "OPEN",
+  "title": "GYM-37.2 [research] Set up `docs/research-backlog.md` (topics, sources covered, what's next) and the site-rule"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:36Z",
+  "number": 183,
+  "state": "OPEN",
+  "title": "GYM-37.3 [research] Meeting notes template (`docs/meetings/`) and idea format: who it helps, effort, source, s"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:40Z",
+  "number": 184,
+  "state": "OPEN",
+  "title": "GYM-37.4 [design] An \"Ideas\" area on the storyboard for daily sketches"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:45Z",
+  "number": 185,
+  "state": "OPEN",
+  "title": "GYM-37.5 [devops] Turn ideas into `needs-approval` issues automatically, folding duplicates into existing ti"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:49Z",
+  "number": 186,
+  "state": "OPEN",
+  "title": "GYM-02 App shell: the bottom bar, the tablet rail, the computer side menu, the Menu and the routes"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:54Z",
+  "number": 187,
+  "state": "CLOSED",
+  "title": "GYM-02.1 [expo-app] Top bar with the three-bar and profile buttons, and the slide-in Menu in the decided order"
+ },
+ {
+  "createdAt": "2026-11-30T19:44:59Z",
+  "number": 188,
+  "state": "CLOSED",
+  "title": "GYM-02.2 [expo-app] Five main buttons (Home, Social, Workout, Leaderboard, AI coach) as bottom bar, rail and side menu"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:04Z",
+  "number": 189,
+  "state": "CLOSED",
+  "title": "GYM-02.3 [expo-app] Routes and placeholder screens for all 18 screens, back buttons, and covering or hiding the frame"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:08Z",
+  "number": 190,
+  "state": "OPEN",
+  "title": "GYM-02.4 [qa] Follow-up validation: every screen, main button, menu line and back, 10 times at three sizes"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:13Z",
+  "number": 191,
+  "state": "OPEN",
+  "title": "GYM-18 Exercises from your server, with offline downloads"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:19Z",
+  "number": 192,
+  "state": "OPEN",
+  "title": "GYM-18.1 [postgres] Versioned exercise catalog RPC that returns only changes since a given version"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:23Z",
+  "number": 193,
+  "state": "OPEN",
+  "title": "GYM-18.2 [offline-sync] Upload pipeline: each animation exported in preview (<300 KB) and player sizes to Supabase"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:28Z",
+  "number": 194,
+  "state": "OPEN",
+  "title": "GYM-18.3 [offline-sync] Launch-time catalog version check and delta download"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:33Z",
+  "number": 195,
+  "state": "OPEN",
+  "title": "GYM-18.4 [offline-sync] Media cache with a size limit (default 500 MB), oldest removed first"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:39Z",
+  "number": 196,
+  "state": "OPEN",
+  "title": "GYM-18.5 [offline-sync] Download manager for a muscle group, favorites and My next workout, with size shown first "
+ },
+ {
+  "createdAt": "2026-11-30T19:45:44Z",
+  "number": 197,
+  "state": "OPEN",
+  "title": "GYM-18.6 [offline-sync] Offline write queue for sets, comments and suggestions that syncs without duplicates"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:49Z",
+  "number": 198,
+  "state": "OPEN",
+  "title": "GYM-18.7 [expo-app] Offline badge, greyed-out undownloaded exercises, and Settings \u2192 Storage screen"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:54Z",
+  "number": 199,
+  "state": "OPEN",
+  "title": "GYM-18.8 [qa] Airplane-mode end-to-end test: downloaded group plays and logs, then syncs"
+ },
+ {
+  "createdAt": "2026-11-30T19:45:58Z",
+  "number": 200,
+  "state": "OPEN",
+  "title": "GYM-05 Home endless scroll"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:03Z",
+  "number": 201,
+  "state": "OPEN",
+  "title": "GYM-05.1 [expo-app] Home scroll layout: search bar, muscle group tiles, favorites, recent workouts, last-sessi"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:08Z",
+  "number": 202,
+  "state": "OPEN",
+  "title": "GYM-05.2 [expo-app] Seven muscle group tiles in a responsive grid (2 per row on phones, 3 to 4 on tablets)"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:13Z",
+  "number": 203,
+  "state": "OPEN",
+  "title": "GYM-05.3 [postgres] Queries for recent workouts and the last-session snapshot (switch on in layer 2)"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:18Z",
+  "number": 204,
+  "state": "OPEN",
+  "title": "GYM-05.4 [expo-app] Recent workout and stats cards linking to the player and Stats"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:22Z",
+  "number": 205,
+  "state": "OPEN",
+  "title": "GYM-06 Muscle group exercise list"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:27Z",
+  "number": 206,
+  "state": "OPEN",
+  "title": "GYM-06.1 [gym-domain] `muscle-groups.json` mapping every library exercise to exactly one of the seven groups, pl"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:32Z",
+  "number": 207,
+  "state": "OPEN",
+  "title": "GYM-06.2 [expo-app] Muscle group list screen with equipment filter chips and lazy-loaded rows"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:36Z",
+  "number": 208,
+  "state": "OPEN",
+  "title": "GYM-06.3 [3d-player] Generate a looping WebP preview for every exercise from its animation"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:40Z",
+  "number": 209,
+  "state": "OPEN",
+  "title": "GYM-07 Exercise page (the player)"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:45Z",
+  "number": 210,
+  "state": "OPEN",
+  "title": "GYM-07.1 [3d-player] Load the Studio clay GLB model and play an exercise animation on iOS, Android and web"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:50Z",
+  "number": 211,
+  "state": "OPEN",
+  "title": "GYM-07.2 [3d-player] Muscle highlight materials driven by each exercise's muscle data"
+ },
+ {
+  "createdAt": "2026-11-30T19:46:55Z",
+  "number": 212,
+  "state": "OPEN",
+  "title": "GYM-07.3 [3d-player] Front, Side and Back camera buttons and 0.5\u00d7/1\u00d7 speed"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:00Z",
+  "number": 213,
+  "state": "OPEN",
+  "title": "GYM-07.4 [expo-app] Player screen layout per the mockup, top to bottom: model panel, muscle chips, last note, "
+ },
+ {
+  "createdAt": "2026-11-30T19:47:05Z",
+  "number": 214,
+  "state": "OPEN",
+  "title": "GYM-07.5 [qa] Frame-rate check: 30+ fps on the oldest supported iPhone and Android"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:10Z",
+  "number": 215,
+  "state": "OPEN",
+  "title": "GYM-13 Search bar on Home"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:15Z",
+  "number": 216,
+  "state": "OPEN",
+  "title": "GYM-13.1 [postgres] Search RPC using trigram matching plus a nicknames table (pecs \u2192 Chest, lats \u2192 Back, \u00e2"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:19Z",
+  "number": 217,
+  "state": "OPEN",
+  "title": "GYM-13.2 [expo-app] Pinned search bar with Muscle groups and Exercises result sections"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:24Z",
+  "number": 218,
+  "state": "OPEN",
+  "title": "GYM-13.3 [offline-sync] Offline search over the cached catalog"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:29Z",
+  "number": 219,
+  "state": "OPEN",
+  "title": "GYM-35 Exercise guide: step-by-step instructions and the science behind it"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:33Z",
+  "number": 220,
+  "state": "OPEN",
+  "title": "GYM-35.1 [postgres] Tables for exercise steps (with animation timestamps), mistakes, safety cues, evidence sum"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:38Z",
+  "number": 221,
+  "state": "OPEN",
+  "title": "GYM-35.2 [gym-domain] Write step-by-step instructions, mistakes and safety cues, batch by batch, matched to each"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:42Z",
+  "number": 222,
+  "state": "OPEN",
+  "title": "GYM-35.3 [research] Find peer-reviewed sources per exercise (PubMed, Cochrane, ACSM, NSCA) and record title, a"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:47Z",
+  "number": 223,
+  "state": "OPEN",
+  "title": "GYM-35.4 [ai] Draft plain-words \"Why it works\" summaries strictly from the found sources, flagging any e"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:52Z",
+  "number": 224,
+  "state": "OPEN",
+  "title": "GYM-35.5 [qa] Citation check: every link opens and matches the claim; hand-check a random sample of 50 p"
+ },
+ {
+  "createdAt": "2026-11-30T19:47:57Z",
+  "number": 225,
+  "state": "OPEN",
+  "title": "GYM-35.6 [expo-app] \"How to do it\" steps synced to the animation, and the \"Why it works\" section with tappable"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:02Z",
+  "number": 226,
+  "state": "OPEN",
+  "title": "GYM-03 Sign in"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:07Z",
+  "number": 227,
+  "state": "OPEN",
+  "title": "GYM-03.1 [auth] Supabase email and password sign-in plus magic link"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:12Z",
+  "number": 228,
+  "state": "OPEN",
+  "title": "GYM-03.2 [auth] Sign in with Apple on iOS, Android and web"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:16Z",
+  "number": 229,
+  "state": "OPEN",
+  "title": "GYM-03.3 [auth] Facebook Login: Meta developer app, `public_profile`, `email`, `user_friends`, and the Met"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:21Z",
+  "number": 230,
+  "state": "OPEN",
+  "title": "GYM-03.4 [auth] Link accounts that share an email instead of creating duplicates"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:25Z",
+  "number": 231,
+  "state": "OPEN",
+  "title": "GYM-03.5 [expo-app] Sign-in screen per the mockup"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:30Z",
+  "number": 232,
+  "state": "OPEN",
+  "title": "GYM-03.6 [expo-app] First-login flow: pick a profile name and #tag number, then straight to Home (no routine q"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:35Z",
+  "number": 233,
+  "state": "OPEN",
+  "title": "GYM-03.7 [auth] OAuth 2.0 with PKCE for Apple, Facebook and Google through Supabase Auth, including the re"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:40Z",
+  "number": 234,
+  "state": "OPEN",
+  "title": "GYM-03.8 [auth] Two-factor authentication: authenticator-app codes (Supabase Auth MFA) with a phone backup"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:44Z",
+  "number": 235,
+  "state": "OPEN",
+  "title": "GYM-03.9 [expo-app] Security screen in Profile: turn 2FA on or off, scan the QR code, enter a code, manage bac"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:49Z",
+  "number": 236,
+  "state": "OPEN",
+  "title": "GYM-03.10 [qa] Login security tests: OAuth flows, 2FA challenge, admin without 2FA blocked, sign-out on a"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:53Z",
+  "number": 237,
+  "state": "OPEN",
+  "title": "GYM-11 Profile screen"
+ },
+ {
+  "createdAt": "2026-11-30T19:48:58Z",
+  "number": 238,
+  "state": "OPEN",
+  "title": "GYM-11.1 [expo-app] Profile form: profile name and #tag number picker (live availability check for the pair), "
+ },
+ {
+  "createdAt": "2026-11-30T19:49:04Z",
+  "number": 239,
+  "state": "OPEN",
+  "title": "GYM-11.6 [postgres] `profile_name` (citext) + `tag_number` with a unique index on the pair, format checks, res"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:09Z",
+  "number": 240,
+  "state": "OPEN",
+  "title": "GYM-11.2 [device] Profile photo from camera or library with circular crop"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:14Z",
+  "number": 241,
+  "state": "OPEN",
+  "title": "GYM-11.3 [postgres] Avatar storage bucket and policies"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:18Z",
+  "number": 242,
+  "state": "OPEN",
+  "title": "GYM-11.4 [postgres] Body weight log table writes and an RPC for the trend"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:23Z",
+  "number": 243,
+  "state": "OPEN",
+  "title": "GYM-11.5 [charts] Body weight trend chart"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:28Z",
+  "number": 244,
+  "state": "OPEN",
+  "title": "GYM-08 Set logging"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:33Z",
+  "number": 245,
+  "state": "OPEN",
+  "title": "GYM-08.1 [expo-app] Set logging rows: weight and reps prefilled from last session (the app remembers previous "
+ },
+ {
+  "createdAt": "2026-11-30T19:49:37Z",
+  "number": 246,
+  "state": "OPEN",
+  "title": "GYM-08.2 [postgres] Write `set_logs` and a `get_last_session(user, exercise)` RPC"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:42Z",
+  "number": 247,
+  "state": "OPEN",
+  "title": "GYM-08.3 [offline-sync] Queue sets logged offline"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:47Z",
+  "number": 248,
+  "state": "OPEN",
+  "title": "GYM-09 Routine sequencer (next exercise)"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:52Z",
+  "number": 249,
+  "state": "OPEN",
+  "title": "GYM-09.1 [gym-domain] Classify every exercise as push, pull, legs or core"
+ },
+ {
+  "createdAt": "2026-11-30T19:49:58Z",
+  "number": 250,
+  "state": "OPEN",
+  "title": "GYM-09.2 [expo-app] Sequencer module with unit tests: every goal and style, push-pull-legs alternation, pyrami"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:02Z",
+  "number": 251,
+  "state": "OPEN",
+  "title": "GYM-09.3 [expo-app] Smooth transition from finishing an exercise to the next one in the player"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:07Z",
+  "number": 252,
+  "state": "OPEN",
+  "title": "GYM-10 Stats and progress"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:12Z",
+  "number": 253,
+  "state": "OPEN",
+  "title": "GYM-10.1 [postgres] Stats views: per-set comparison with the previous session and personal records"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:17Z",
+  "number": 254,
+  "state": "OPEN",
+  "title": "GYM-10.2 [charts] Grouped bar chart: today vs last session per set"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:22Z",
+  "number": 255,
+  "state": "OPEN",
+  "title": "GYM-10.3 [expo-app] Stats screen with exercise chips, set table and Where you left off"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:27Z",
+  "number": 256,
+  "state": "OPEN",
+  "title": "GYM-33 Exercise stats by week, month, quarter and year"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:32Z",
+  "number": 257,
+  "state": "OPEN",
+  "title": "GYM-33.1 [postgres] SQL views for per-exercise totals by week, month, quarter and year (top weight, sessions, "
+ },
+ {
+  "createdAt": "2026-11-30T19:50:37Z",
+  "number": 258,
+  "state": "OPEN",
+  "title": "GYM-33.2 [charts] Period bar chart with labels and the latest period highlighted in orange"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:42Z",
+  "number": 259,
+  "state": "OPEN",
+  "title": "GYM-33.3 [expo-app] Week \u00b7 Month \u00b7 Quarter \u00b7 Year tabs on the Stats page"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:47Z",
+  "number": 260,
+  "state": "OPEN",
+  "title": "GYM-33.4 [expo-app] Your stats card at the bottom of the player, linking to the Stats page"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:51Z",
+  "number": 261,
+  "state": "OPEN",
+  "title": "GYM-33.5 [postgres] Overall weight score views for 30 days, 90 days, 180 days, 270 days, 1 year, 2 years, 5 ye"
+ },
+ {
+  "createdAt": "2026-11-30T19:50:56Z",
+  "number": 262,
+  "state": "OPEN",
+  "title": "GYM-33.6 [charts] Overall weight score panel with a range picker (30 days to all time)"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:01Z",
+  "number": 263,
+  "state": "OPEN",
+  "title": "GYM-33.7 [research] Stats benchmark: list every stat Hevy, Strong, Fitbod, JEFIT, MuscleWiki and Strava show ("
+ },
+ {
+  "createdAt": "2026-11-30T19:51:05Z",
+  "number": 264,
+  "state": "OPEN",
+  "title": "GYM-14 Favorites (stars)"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:10Z",
+  "number": 265,
+  "state": "OPEN",
+  "title": "GYM-14.1 [postgres] `favorites` table and ordering queries"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:16Z",
+  "number": 266,
+  "state": "OPEN",
+  "title": "GYM-14.2 [expo-app] Star toggles on tiles, rows, search results and the player, reordering immediately"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:20Z",
+  "number": 267,
+  "state": "OPEN",
+  "title": "GYM-16 Suggestion box on every exercise"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:25Z",
+  "number": 268,
+  "state": "OPEN",
+  "title": "GYM-16.1 [postgres] `exercise_feedback` table with a one-per-category-per-day limit"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:30Z",
+  "number": 269,
+  "state": "OPEN",
+  "title": "GYM-16.2 [expo-app] Suggestion box UI under the comments: categories, details, Mark the moment, Send"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:35Z",
+  "number": 270,
+  "state": "OPEN",
+  "title": "GYM-16.3 [expo-app] My suggestions list in Profile showing replies and status"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:40Z",
+  "number": 271,
+  "state": "OPEN",
+  "title": "GYM-16.4 [postgres] Notifications to the admin on submit and to the user on reply or status change"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:45Z",
+  "number": 272,
+  "state": "OPEN",
+  "title": "GYM-17 Daily AI feedback report"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:49Z",
+  "number": 273,
+  "state": "OPEN",
+  "title": "GYM-17.1 [ai] Daily edge function on a Supabase cron schedule that collects new feedback and groups it b"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:53Z",
+  "number": 274,
+  "state": "OPEN",
+  "title": "GYM-17.2 [ai] Prompt and output format: verdict, recommended fix, paste-ready prompt and drafted reply p"
+ },
+ {
+  "createdAt": "2026-11-30T19:51:58Z",
+  "number": 275,
+  "state": "OPEN",
+  "title": "GYM-17.3 [expo-app] Web admin view to mark items fixed or dismissed and send replies"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:03Z",
+  "number": 276,
+  "state": "OPEN",
+  "title": "GYM-15 Open comments on every exercise"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:07Z",
+  "number": 277,
+  "state": "OPEN",
+  "title": "GYM-15.1 [postgres] Comments, likes and reports tables with row-level security"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:12Z",
+  "number": 278,
+  "state": "OPEN",
+  "title": "GYM-15.2 [expo-app] Comment thread UI: post, sort, like, edit, delete, report"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:17Z",
+  "number": 279,
+  "state": "OPEN",
+  "title": "GYM-15.3 [postgres] Profanity filter on insert and admin notification on report"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:24Z",
+  "number": 280,
+  "state": "OPEN",
+  "title": "GYM-15.4 [expo-app] Admin reply with the App team badge"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:30Z",
+  "number": 281,
+  "state": "OPEN",
+  "title": "GYM-12 Progress photo tracker"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:35Z",
+  "number": 282,
+  "state": "OPEN",
+  "title": "GYM-12.1 [device] Capture or pick progress photos"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:40Z",
+  "number": 283,
+  "state": "OPEN",
+  "title": "GYM-12.2 [postgres] Private storage bucket for progress photos"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:45Z",
+  "number": 284,
+  "state": "OPEN",
+  "title": "GYM-12.3 [expo-app] Timeline grid and side-by-side compare view"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:49Z",
+  "number": 285,
+  "state": "OPEN",
+  "title": "GYM-20 Friends and opt-in stat sharing"
+ },
+ {
+  "createdAt": "2026-11-30T19:52:55Z",
+  "number": 286,
+  "state": "OPEN",
+  "title": "GYM-20.1 [postgres] Friendships, sharing settings and row-level security on shared data"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:00Z",
+  "number": 287,
+  "state": "OPEN",
+  "title": "GYM-20.2 [expo-app] Friends screens and the three consent screens using the exact copy"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:05Z",
+  "number": 288,
+  "state": "OPEN",
+  "title": "GYM-20.3 [device] Contacts permission on tap and on-device hashing of phone numbers and emails"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:10Z",
+  "number": 289,
+  "state": "OPEN",
+  "title": "GYM-20.4 [postgres] Hash-match RPC that returns matching users who allow being found"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:15Z",
+  "number": 290,
+  "state": "OPEN",
+  "title": "GYM-20.5 [auth] Fetch Facebook friends who use the app"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:20Z",
+  "number": 291,
+  "state": "OPEN",
+  "title": "GYM-20.6 [device] Invite link through the share sheet"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:25Z",
+  "number": 292,
+  "state": "OPEN",
+  "title": "GYM-20.7 [qa] API-level privacy tests: non-friends and switched-off categories return nothing"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:30Z",
+  "number": 293,
+  "state": "OPEN",
+  "title": "GYM-21 Competitions with friends"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:35Z",
+  "number": 294,
+  "state": "OPEN",
+  "title": "GYM-21.1 [postgres] Leaderboard views and challenge tables, including total weight moved (weight \u00d7 reps \u00d7 se"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:40Z",
+  "number": 295,
+  "state": "OPEN",
+  "title": "GYM-21.2 [expo-app] Leaderboard and challenge screens per the mockup, with Total weight moved and Strength rat"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:45Z",
+  "number": 296,
+  "state": "OPEN",
+  "title": "GYM-21.3 [postgres] No-cheating checks: the 20 lb rule (lift more than 20 lb over previous best), out-of-range"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:49Z",
+  "number": 297,
+  "state": "OPEN",
+  "title": "GYM-21.6 [expo-app] \"Pending review\" label on held entries, optional video proof upload, and an admin review q"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:54Z",
+  "number": 298,
+  "state": "OPEN",
+  "title": "GYM-21.4 [postgres] World ranking: opt-in setting, per-exercise and overall boards for every time range (30 da"
+ },
+ {
+  "createdAt": "2026-11-30T19:53:59Z",
+  "number": 299,
+  "state": "OPEN",
+  "title": "GYM-21.5 [expo-app] Friends / World switch on the leaderboard, with filters and a Report button on top-100 ent"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:04Z",
+  "number": 300,
+  "state": "OPEN",
+  "title": "GYM-19 AI coach"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:09Z",
+  "number": 301,
+  "state": "OPEN",
+  "title": "GYM-19.1 [ai] Coach edge function that reads the user's routine, logs, favorites and body weight, with a"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:14Z",
+  "number": 302,
+  "state": "OPEN",
+  "title": "GYM-19.2 [ai] Coach prompts: library-only exercises, 48-hour muscle rest rule, safety response"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:18Z",
+  "number": 303,
+  "state": "OPEN",
+  "title": "GYM-19.3 [expo-app] Chat screen per the mockup with exercise cards"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:23Z",
+  "number": 304,
+  "state": "OPEN",
+  "title": "GYM-19.4 [device] Hold-to-talk voice input and read-aloud replies"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:28Z",
+  "number": 305,
+  "state": "OPEN",
+  "title": "GYM-19.5 [expo-app] Apply to workout fills the player's sets and reps"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:33Z",
+  "number": 306,
+  "state": "OPEN",
+  "title": "GYM-25 Share workouts, routines and rep schemes"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:38Z",
+  "number": 307,
+  "state": "OPEN",
+  "title": "GYM-25.1 [postgres] `shared_items` table (workout, routine, rep scheme), share links, save counts and copies"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:42Z",
+  "number": 308,
+  "state": "OPEN",
+  "title": "GYM-25.2 [expo-app] Share and Save to my workouts screens, including the preview"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:47Z",
+  "number": 309,
+  "state": "OPEN",
+  "title": "GYM-25.3 [device] Share sheet, QR code and deep links that open the app or the web version"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:51Z",
+  "number": 310,
+  "state": "OPEN",
+  "title": "GYM-26 User form videos and YouTube links on each exercise"
+ },
+ {
+  "createdAt": "2026-11-30T19:54:56Z",
+  "number": 311,
+  "state": "OPEN",
+  "title": "GYM-26.1 [postgres] `exercise_videos` table, storage bucket, likes and reports"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:01Z",
+  "number": 312,
+  "state": "OPEN",
+  "title": "GYM-26.2 [device] Record or pick a video, trim to 60 seconds and compress on the phone"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:06Z",
+  "number": 313,
+  "state": "OPEN",
+  "title": "GYM-26.3 [expo-app] Videos row in the player with YouTube embed, upload flow and the public notice"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:11Z",
+  "number": 314,
+  "state": "OPEN",
+  "title": "GYM-36 Stretching and mobility"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:15Z",
+  "number": 315,
+  "state": "OPEN",
+  "title": "GYM-36.1 [gym-domain] Stretch catalog by body area, including the library's existing stretches, plus warm-up and"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:19Z",
+  "number": 316,
+  "state": "OPEN",
+  "title": "GYM-36.2 [postgres] Stretch logs (hold time, sides), routines, and stretching stats views for every time range"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:25Z",
+  "number": 317,
+  "state": "OPEN",
+  "title": "GYM-36.3 [expo-app] Stretching tile, stretch Exercise page with hold timer and sides, routines, and \"Stretch w"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:30Z",
+  "number": 318,
+  "state": "OPEN",
+  "title": "GYM-36.4 [3d-player] Studio clay animations for any stretches not yet in the library"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:35Z",
+  "number": 319,
+  "state": "OPEN",
+  "title": "GYM-36.5 [charts] Stretching minutes and sessions in stats"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:41Z",
+  "number": 320,
+  "state": "OPEN",
+  "title": "GYM-34 Cardio: running, StairMaster, bikes and more"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:46Z",
+  "number": 321,
+  "state": "OPEN",
+  "title": "GYM-34.1 [gym-domain] Cardio catalog: activities, which fields each one logs, calorie estimates, and plausible p"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:53Z",
+  "number": 322,
+  "state": "OPEN",
+  "title": "GYM-34.2 [postgres] `cardio_logs` table, best-time and distance views for every time range, and cardio leaderb"
+ },
+ {
+  "createdAt": "2026-11-30T19:55:59Z",
+  "number": 323,
+  "state": "OPEN",
+  "title": "GYM-34.3 [expo-app] Cardio Exercise page: timer, manual entry, per-activity fields, and the Cardio tile on Hom"
+ },
+ {
+  "createdAt": "2026-11-30T19:56:04Z",
+  "number": 324,
+  "state": "OPEN",
+  "title": "GYM-34.4 [device] GPS tracking for outdoor runs and rides with a clear permission screen; optional Apple Hea"
+ },
+ {
+  "createdAt": "2026-11-30T20:00:48Z",
+  "number": 326,
+  "state": "OPEN",
+  "title": "GYM-34.5 [charts] Cardio stats: best times, distance totals and pace trends"
+ },
+ {
+  "createdAt": "2026-11-30T20:00:53Z",
+  "number": 327,
+  "state": "OPEN",
+  "title": "GYM-34.6 [postgres] Cardio no-cheating checks: impossible paces, more than 10% faster than previous best, held"
+ },
+ {
+  "createdAt": "2026-11-30T20:00:57Z",
+  "number": 328,
+  "state": "OPEN",
+  "title": "GYM-34.7 [3d-player] Studio clay animations for each cardio machine"
+ },
+ {
+  "createdAt": "2026-11-30T20:01:02Z",
+  "number": 329,
+  "state": "OPEN",
+  "title": "GYM-34.8 [qa] Cardio tests: logging offline, GPS on both phones, stats accuracy, held entries"
+ },
+ {
+  "createdAt": "2026-11-30T20:01:26Z",
+  "number": 330,
+  "state": "OPEN",
+  "title": "GYM-27 360\u00b0 walkaround video turns into a new exercise (future)"
+ },
+ {
+  "createdAt": "2026-11-30T20:01:28Z",
+  "number": 331,
+  "state": "OPEN",
+  "title": "GYM-27.1 [research] Feasibility: compare pose-estimation and video-to-3D tools on 5 test walkaround videos, wi"
+ },
+ {
+  "createdAt": "2026-11-30T20:01:31Z",
+  "number": 332,
+  "state": "OPEN",
+  "title": "GYM-27.2 [ai] Pipeline prototype: video \u2192 pose \u2192 duplicate check against the library \u2192 draft name "
+ },
+ {
+  "createdAt": "2026-11-30T20:01:34Z",
+  "number": 333,
+  "state": "OPEN",
+  "title": "GYM-27.3 [3d-player] Retarget an estimated pose onto the Studio clay rig as a draft animation for admin review"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:03Z",
+  "number": 334,
+  "state": "OPEN",
+  "title": "GYM-39 Research links for every exercise: studies, journals and websites"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:07Z",
+  "number": 335,
+  "state": "OPEN",
+  "title": "GYM-39.1 [postgres] `exercise_sources` table: exercise, kind (study or website), title, authors or site, year,"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:12Z",
+  "number": 336,
+  "state": "OPEN",
+  "title": "GYM-39.2 [research] Search method and quality rules: which databases and sites to search, name and alias match"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:16Z",
+  "number": 337,
+  "state": "OPEN",
+  "title": "GYM-39.3 [research] Find studies and journal articles for every exercise, batch by batch with 20 helpers, and "
+ },
+ {
+  "createdAt": "2026-11-30T23:30:21Z",
+  "number": 338,
+  "state": "OPEN",
+  "title": "GYM-39.4 [research] Find articles and websites on the benefits of every exercise, batch by batch with 20 helpe"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:25Z",
+  "number": 339,
+  "state": "OPEN",
+  "title": "GYM-39.5 [qa] Open and check every link, hand-check 50 per batch, and add a weekly dead-link check"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:30Z",
+  "number": 340,
+  "state": "OPEN",
+  "title": "GYM-39.6 [expo-app] \"Why it works\" section with the Studies and journals and Articles and websites lists, per "
+ },
+ {
+  "createdAt": "2026-11-30T23:30:35Z",
+  "number": 341,
+  "state": "OPEN",
+  "title": "GYM-40 YouTube videos for every exercise: find and match"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:40Z",
+  "number": 342,
+  "state": "OPEN",
+  "title": "GYM-40.1 [postgres] `exercise_youtube_videos` table: exercise, link, title, channel, length, start time, match"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:45Z",
+  "number": 343,
+  "state": "OPEN",
+  "title": "GYM-40.2 [research] YouTube search method: the YouTube Data API, search by standard name and other names, how "
+ },
+ {
+  "createdAt": "2026-11-30T23:30:50Z",
+  "number": 344,
+  "state": "OPEN",
+  "title": "GYM-40.3 [research] Search YouTube for every exercise, batch by batch with 20 helpers, and record every candid"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:54Z",
+  "number": 345,
+  "state": "OPEN",
+  "title": "GYM-40.4 [gym-domain] Match candidates to each exercise (exact, variation, not a match) by equipment, position a"
+ },
+ {
+  "createdAt": "2026-11-30T23:30:59Z",
+  "number": 346,
+  "state": "OPEN",
+  "title": "GYM-40.5 [expo-app] \"Watch it done\" section per the mockup: one large player and a list of more videos, playin"
+ },
+ {
+  "createdAt": "2026-11-30T23:31:04Z",
+  "number": 347,
+  "state": "OPEN",
+  "title": "GYM-40.6 [expo-app] \"Add a YouTube link\" box and the admin list to add, reorder and remove videos per exercise"
+ },
+ {
+  "createdAt": "2026-11-30T23:31:08Z",
+  "number": 348,
+  "state": "OPEN",
+  "title": "GYM-40.7 [qa] Hand-check 50 matched videos per batch, test playback on iPhone, Android and web, and add "
+ },
+ {
+  "createdAt": "2026-11-30T23:42:15Z",
+  "number": 349,
+  "state": "OPEN",
+  "title": "GYM-42 Free plan with ads, and the paid Pro plan"
+ },
+ {
+  "createdAt": "2026-11-30T23:42:20Z",
+  "number": 350,
+  "state": "OPEN",
+  "title": "GYM-42.1 [research] Compare ad networks for Expo (iPhone, Android, web), store and privacy rules for ads in a "
+ },
+ {
+  "createdAt": "2026-11-30T23:42:25Z",
+  "number": 351,
+  "state": "OPEN",
+  "title": "GYM-42.2 [postgres] Plan and entitlement tables (free or Pro, source store, renewal date) and the once-a-day v"
+ },
+ {
+  "createdAt": "2026-11-30T23:42:29Z",
+  "number": 352,
+  "state": "OPEN",
+  "title": "GYM-42.3 [auth] Server-side check of Pro status and purchase receipts, so the plan cannot be faked on the "
+ },
+ {
+  "createdAt": "2026-11-30T23:42:34Z",
+  "number": 353,
+  "state": "OPEN",
+  "title": "GYM-42.4 [devops] Store products, subscription setup for App Store, Google Play and web checkout, and the ad"
+ },
+ {
+  "createdAt": "2026-11-30T23:42:39Z",
+  "number": 354,
+  "state": "OPEN",
+  "title": "GYM-42.5 [expo-app] Banner ad component and its three spots (Home, exercise list, Exercise page), hidden for P"
+ },
+ {
+  "createdAt": "2026-11-30T23:42:43Z",
+  "number": 355,
+  "state": "OPEN",
+  "title": "GYM-42.6 [expo-app] The once-a-day video ad screen before the first workout, with the skip countdown and \"Go P"
+ },
+ {
+  "createdAt": "2026-11-30T23:42:48Z",
+  "number": 356,
+  "state": "OPEN",
+  "title": "GYM-42.7 [expo-app] Go Pro screen, purchase and restore flow, and the locked cards on Stats and Leaderboards"
+ },
+ {
+  "createdAt": "2026-11-30T23:42:53Z",
+  "number": 357,
+  "state": "OPEN",
+  "title": "GYM-42.8 [qa] Test free and Pro on iPhone, Android and web: ad frequency, no ads mid-workout, purchase, "
+ },
+ {
+  "createdAt": "2026-11-30T23:42:58Z",
+  "number": 358,
+  "state": "OPEN",
+  "title": "GYM-41 Recurring app walkthrough from different perspectives (future)"
+ },
+ {
+  "createdAt": "2026-11-30T23:43:03Z",
+  "number": 359,
+  "state": "OPEN",
+  "title": "GYM-41.1 [qa] Write the journey list and the five reviewer briefs (coder, new gym-goer, doctor, physical"
+ },
+ {
+  "createdAt": "2026-11-30T23:43:08Z",
+  "number": 360,
+  "state": "OPEN",
+  "title": "GYM-41.2 [devops] Scheduled task that runs the five reviewers against the latest build, with the daily, week"
+ },
+ {
+  "createdAt": "2026-11-30T23:43:13Z",
+  "number": 361,
+  "state": "OPEN",
+  "title": "GYM-41.3 [research] Competitor comparison step: walk the same journeys in other fitness apps and note what the"
+ },
+ {
+  "createdAt": "2026-11-30T23:43:17Z",
+  "number": 362,
+  "state": "OPEN",
+  "title": "GYM-41.4 [qa] Merge step: one report ranked by agreement, tracked against earlier findings, with idea ti"
+ },
+ {
+  "createdAt": "2026-12-01T01:06:33Z",
+  "number": 363,
+  "state": "CLOSED",
+  "title": "GYM-42 Free plan with ads, and the paid Pro plan"
+ },
+ {
+  "createdAt": "2026-12-01T01:06:38Z",
+  "number": 364,
+  "state": "CLOSED",
+  "title": "GYM-42.1 [research] Compare ad networks for Expo (iPhone, Android, web), store and privacy rules for ads in a "
+ },
+ {
+  "createdAt": "2026-12-01T01:06:44Z",
+  "number": 365,
+  "state": "CLOSED",
+  "title": "GYM-42.2 [postgres] Plan and entitlement tables (free or Pro, source store, renewal date) and the once-a-day v"
+ },
+ {
+  "createdAt": "2026-12-01T01:06:48Z",
+  "number": 366,
+  "state": "CLOSED",
+  "title": "GYM-42.3 [auth] Server-side check of Pro status and purchase receipts, so the plan cannot be faked on the "
+ },
+ {
+  "createdAt": "2026-12-01T01:06:53Z",
+  "number": 367,
+  "state": "CLOSED",
+  "title": "GYM-42.4 [devops] Store products, subscription setup for App Store, Google Play and web checkout, and the ad"
+ },
+ {
+  "createdAt": "2026-12-01T01:06:58Z",
+  "number": 368,
+  "state": "CLOSED",
+  "title": "GYM-42.5 [expo-app] Banner ad component and its three spots (Home, exercise list, Exercise page), hidden for P"
+ },
+ {
+  "createdAt": "2026-12-01T01:07:03Z",
+  "number": 369,
+  "state": "CLOSED",
+  "title": "GYM-42.6 [expo-app] The once-a-day video ad screen before the first workout, with the skip countdown and \"Go P"
+ },
+ {
+  "createdAt": "2026-12-01T01:07:08Z",
+  "number": 370,
+  "state": "CLOSED",
+  "title": "GYM-42.7 [expo-app] Go Pro screen, purchase and restore flow, and the locked cards on Stats and Leaderboards"
+ },
+ {
+  "createdAt": "2026-12-01T01:07:13Z",
+  "number": 371,
+  "state": "CLOSED",
+  "title": "GYM-42.8 [qa] Test free and Pro on iPhone, Android and web: ad frequency, no ads mid-workout, purchase, "
+ },
+ {
+  "createdAt": "2026-12-01T01:08:21Z",
+  "number": 372,
+  "state": "OPEN",
+  "title": "GYM-43 Developer panel (hidden, developer status)"
+ },
+ {
+  "createdAt": "2026-12-01T01:08:25Z",
+  "number": 373,
+  "state": "OPEN",
+  "title": "GYM-43.1 [postgres] Developer status on accounts (owner can give and remove it) and a server check that blocks the developer endpoints for everyone else"
+ },
+ {
+  "createdAt": "2026-12-01T01:08:30Z",
+  "number": 374,
+  "state": "OPEN",
+  "title": "GYM-43.2 [expo-app] Developer panel screen per the mockup: Talk to Claude, Add a ticket, Recent tickets, and t"
+ },
+ {
+  "createdAt": "2026-12-01T01:08:34Z",
+  "number": 375,
+  "state": "OPEN",
+  "title": "GYM-43.3 [devops] Server function that creates the ticket (GitHub issue plus the entry in `frontend-tickets."
+ },
+ {
+  "createdAt": "2026-12-01T01:08:39Z",
+  "number": 376,
+  "state": "OPEN",
+  "title": "GYM-43.4 [qa] Test that a normal account cannot see or reach the panel and that created tickets land cor"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:08Z",
+  "number": 377,
+  "state": "OPEN",
+  "title": "GYM-44 Group for the day and Picked for today"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:12Z",
+  "number": 378,
+  "state": "OPEN",
+  "title": "GYM-44.1 [postgres] Tables for today's groups and today's picked exercises per user per day, with the day roll"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:16Z",
+  "number": 379,
+  "state": "OPEN",
+  "title": "GYM-44.2 [offline-sync] Keep today's groups and picks on the device and sync them, so they survive no reception an"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:21Z",
+  "number": 380,
+  "state": "OPEN",
+  "title": "GYM-44.3 [expo-app] Exercises tab tiles with one or two selections, the Today bar with Clear, and the tailored"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:25Z",
+  "number": 381,
+  "state": "OPEN",
+  "title": "GYM-44.4 [expo-app] Picked for today strip on the Exercise page with Now, Edit and Add more exercises, and the"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:29Z",
+  "number": 382,
+  "state": "OPEN",
+  "title": "GYM-44.5 [qa] Follow-up validation: pick, unpick, add more, change groups, restart, go offline and roll "
+ },
+ {
+  "createdAt": "2026-12-01T01:14:34Z",
+  "number": 383,
+  "state": "OPEN",
+  "title": "GYM-48 Workout flow fixes from the 2026-11-30 review"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:39Z",
+  "number": 384,
+  "state": "OPEN",
+  "title": "GYM-48.1 [expo-app] Workout strip with Previous, Skip and Finish, and the Workout done summary screen"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:43Z",
+  "number": 385,
+  "state": "OPEN",
+  "title": "GYM-48.2 [expo-app] Resume bar on every screen while a workout is in progress"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:48Z",
+  "number": 386,
+  "state": "OPEN",
+  "title": "GYM-48.3 [expo-app] Labelled back buttons that return to the screen the user came from, and jump chips on the "
+ },
+ {
+  "createdAt": "2026-12-01T01:14:52Z",
+  "number": 387,
+  "state": "OPEN",
+  "title": "GYM-48.4 [qa] Follow-up validation: walk the five reviewer journeys from docs/reviews/2026-11-30-flow-re"
+ },
+ {
+  "createdAt": "2026-12-01T01:14:57Z",
+  "number": 388,
+  "state": "OPEN",
+  "title": "GYM-45 Easier, harder and similar exercises"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:02Z",
+  "number": 389,
+  "state": "OPEN",
+  "title": "GYM-45.1 [gym-domain] Rules and data file for easier, harder and similar exercises across the whole library, bui"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:07Z",
+  "number": 390,
+  "state": "OPEN",
+  "title": "GYM-45.2 [expo-app] Easier and harder versions and Similar exercises sections on the Exercise page per the moc"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:11Z",
+  "number": 391,
+  "state": "OPEN",
+  "title": "GYM-45.3 [qa] Follow-up validation: check a sample from every muscle group that the easier one is really"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:16Z",
+  "number": 392,
+  "state": "OPEN",
+  "title": "GYM-46 Leaderboard privacy switches"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:20Z",
+  "number": 393,
+  "state": "OPEN",
+  "title": "GYM-46.1 [postgres] Three sharing settings per user, off by default, enforced in the leaderboard views and row"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:25Z",
+  "number": 394,
+  "state": "OPEN",
+  "title": "GYM-46.2 [expo-app] The three switches under the ranking and in Profile, the \"only you see this row\" label, an"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:29Z",
+  "number": 395,
+  "state": "OPEN",
+  "title": "GYM-46.3 [qa] Follow-up validation: with two test accounts, check every combination of the three switche"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:34Z",
+  "number": 396,
+  "state": "OPEN",
+  "title": "GYM-47 AI coach: talk and video form check"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:38Z",
+  "number": 397,
+  "state": "OPEN",
+  "title": "GYM-47.1 [research] Compare speech and video form-analysis options for Expo: accuracy, cost per use, video len"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:46Z",
+  "number": 398,
+  "state": "OPEN",
+  "title": "GYM-47.2 [ai] Coach video analysis: send the clip, return feedback with timestamps, compare with the pre"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:51Z",
+  "number": 399,
+  "state": "OPEN",
+  "title": "GYM-47.3 [expo-app] Talk button, Add a video (record or choose), the consent screen, the video message and the"
+ },
+ {
+  "createdAt": "2026-12-01T01:15:56Z",
+  "number": 400,
+  "state": "OPEN",
+  "title": "GYM-47.4 [qa] Follow-up validation: test talk and video on iPhone, Android and web with good-form and ba"
+ },
+ {
+  "createdAt": "2026-12-01T01:16:00Z",
+  "number": 401,
+  "state": "OPEN",
+  "title": "GYM-49 Validation pass for the 2026-11-30 decisions"
+ },
+ {
+  "createdAt": "2026-12-01T01:16:05Z",
+  "number": 402,
+  "state": "OPEN",
+  "title": "GYM-49.1 [qa] Navigation: the bottom bar floats while scrolling and has Home, Social, Workout, Exercises"
+ },
+ {
+  "createdAt": "2026-12-01T01:16:09Z",
+  "number": 403,
+  "state": "OPEN",
+  "title": "GYM-49.2 [qa] Sets and reps: tap a set to open it, plus and minus change weight by 5 lb and reps by 1, a"
+ },
+ {
+  "createdAt": "2026-12-01T01:16:13Z",
+  "number": 404,
+  "state": "OPEN",
+  "title": "GYM-49.3 [qa] Leaderboard: Friends and World, pick any exercise, the ten time ranges on the slider from "
+ },
+ {
+  "createdAt": "2026-12-01T01:16:18Z",
+  "number": 405,
+  "state": "OPEN",
+  "title": "GYM-49.4 [qa] Exercise page: Watch it done videos play in the app, Why it works links open, and the page"
+ },
+ {
+  "createdAt": "2026-12-01T01:16:23Z",
+  "number": 406,
+  "state": "OPEN",
+  "title": "GYM-49.5 [qa] Free and Pro: one video ad a day before the first workout, banner ads only in their three "
+ },
+ {
+  "createdAt": "2026-12-01T01:16:27Z",
+  "number": 407,
+  "state": "OPEN",
+  "title": "GYM-49.6 [qa] Developer panel: hidden for normal accounts, visible with developer status, and tickets ar"
+ },
+ {
+  "createdAt": "2026-12-01T01:37:55Z",
+  "number": 408,
+  "state": "OPEN",
+  "title": "GYM-50 Bring your own AI account for photos and videos (future idea)"
+ },
+ {
+  "createdAt": "2026-12-01T01:38:00Z",
+  "number": 409,
+  "state": "OPEN",
+  "title": "GYM-50.1 [research] What each provider (Claude, ChatGPT, Grok) allows: connecting a user's own account or key "
+ },
+ {
+  "createdAt": "2026-12-01T01:38:05Z",
+  "number": 410,
+  "state": "OPEN",
+  "title": "GYM-50.2 [auth] Design sketch for connecting a user's own AI key safely, compared with on-device and own-c"
+ },
+ {
+  "createdAt": "2026-12-01T01:38:10Z",
+  "number": 411,
+  "state": "OPEN",
+  "title": "GYM-50.3 [ai] Prompt design for photo comparison and video form checks that works across the providers"
+ },
+ {
+  "createdAt": "2026-12-01T01:38:15Z",
+  "number": 412,
+  "state": "OPEN",
+  "title": "GYM-50.4 [qa] Follow-up validation, if built: a connected account receives the media, our servers keep n"
+ },
+ {
+  "createdAt": "2026-12-01T01:38:20Z",
+  "number": 413,
+  "state": "OPEN",
+  "title": "GYM-12.4 [ai] Compare today's photo with the previous one and describe the change by body area"
+ },
+ {
+  "createdAt": "2026-12-01T01:38:26Z",
+  "number": 414,
+  "state": "OPEN",
+  "title": "GYM-12.5 [qa] Follow-up validation: private by default, opt-in posting, sensible comparison, real deletion"
+ },
+ {
+  "createdAt": "2026-12-01T20:48:45Z",
+  "number": 415,
+  "state": "OPEN",
+  "title": "GYM-51 Workout pick flow improvements (2026-12-01 walkthrough)"
+ },
+ {
+  "createdAt": "2026-12-01T20:48:50Z",
+  "number": 416,
+  "state": "OPEN",
+  "title": "GYM-51.1 [expo-app] Stars that favorite a muscle group or exercise and move it to the top at once, kept separa"
+ },
+ {
+  "createdAt": "2026-12-01T20:48:55Z",
+  "number": 417,
+  "state": "OPEN",
+  "title": "GYM-51.2 [expo-app] Muscle group and Equipment drop-downs with Picked only and the no-matches message; no scro"
+ },
+ {
+  "createdAt": "2026-12-01T20:49:00Z",
+  "number": 418,
+  "state": "OPEN",
+  "title": "GYM-51.3 [expo-app] Big number tiles for sets, reps and weight with a tap-to-open minus and plus row, one open at a time across all exercises, and the optional workout name box"
+ },
+ {
+  "createdAt": "2026-12-01T20:49:05Z",
+  "number": 419,
+  "state": "OPEN",
+  "title": "GYM-51.4 [expo-app] Repeat a recent workout: the last 10 workouts under the muscle group tiles, and the loaded"
+ },
+ {
+  "createdAt": "2026-12-01T20:49:10Z",
+  "number": 420,
+  "state": "OPEN",
+  "title": "GYM-51.5 [postgres] Save every finished workout as a plan (groups, exercises in order, sets, reps, weight), sa"
+ },
+ {
+  "createdAt": "2026-12-01T20:49:15Z",
+  "number": 421,
+  "state": "OPEN",
+  "title": "GYM-51.6 [qa] Follow-up validation: test all four improvements on a small phone, a large phone, tablet a"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:19Z",
+  "number": 422,
+  "state": "OPEN",
+  "title": "GYM-53 Download 3D models ahead of time for favorites and today's picks"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:23Z",
+  "number": 423,
+  "state": "OPEN",
+  "title": "GYM-53.1 [offline-sync] Background download list fed by favorites, today's picks and repeated workouts, in the ord"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:28Z",
+  "number": 424,
+  "state": "OPEN",
+  "title": "GYM-53.2 [offline-sync] Low-priority downloading, at most two at a time, that resumes after a break, never downloa"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:33Z",
+  "number": 425,
+  "state": "OPEN",
+  "title": "GYM-53.3 [expo-app] Check mark on downloaded exercises and instant Next and Previous on the Exercise page when"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:37Z",
+  "number": 426,
+  "state": "OPEN",
+  "title": "GYM-53.4 [qa] Follow-up validation: measure that picking, scrolling and playback do not slow down while "
+ },
+ {
+  "createdAt": "2026-12-02T03:40:42Z",
+  "number": 427,
+  "state": "OPEN",
+  "title": "GYM-54 Bring in all the 3D models"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:47Z",
+  "number": 428,
+  "state": "OPEN",
+  "title": "GYM-54.1 [3d-player] Size test: shared character plus per-exercise movement versus compressing each file, with "
+ },
+ {
+  "createdAt": "2026-12-02T03:40:52Z",
+  "number": 429,
+  "state": "OPEN",
+  "title": "GYM-54.2 [offline-sync] Batch upload of all models to Supabase Storage behind the CDN, safe to rerun"
+ },
+ {
+  "createdAt": "2026-12-02T03:40:57Z",
+  "number": 430,
+  "state": "OPEN",
+  "title": "GYM-54.3 [postgres] Catalog columns for model file, length, still image and version, filled for every exercise"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:01Z",
+  "number": 431,
+  "state": "OPEN",
+  "title": "GYM-54.4 [3d-player] Automatic check of every model (loads, one animation, clean loop, in view from three angle"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:05Z",
+  "number": 432,
+  "state": "OPEN",
+  "title": "GYM-54.5 [gym-domain] Match every model to its exercise by the existing names, with a list of any that do not ma"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:10Z",
+  "number": 433,
+  "state": "OPEN",
+  "title": "GYM-54.6 [qa] Follow-up validation: open a sample of 100 exercises across all seven groups on iPhone, An"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:14Z",
+  "number": 434,
+  "state": "OPEN",
+  "title": "GYM-52 Exercise page: moving 3D model, Previous and Next (2026-12-01 walkthrough)"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:19Z",
+  "number": 435,
+  "state": "OPEN",
+  "title": "GYM-52.1 [3d-player] Play, pause, repeat, drag to turn 360, with the still image, loading message and try-again"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:23Z",
+  "number": 436,
+  "state": "OPEN",
+  "title": "GYM-52.2 [expo-app] Workout strip with the count only, Previous and Next in a circle, and Finish to the workou"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:29Z",
+  "number": 437,
+  "state": "OPEN",
+  "title": "GYM-52.3 [expo-app] Previous and Next change the whole Exercise page to the new exercise and keep the camera a"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:34Z",
+  "number": 438,
+  "state": "OPEN",
+  "title": "GYM-52.4 [expo-app] Black page to the edges in phone full-screen view, on iPhone and Android"
+ },
+ {
+  "createdAt": "2026-12-02T03:41:40Z",
+  "number": 439,
+  "state": "OPEN",
+  "title": "GYM-52.5 [qa] Follow-up validation: test every item above on a small phone, a large phone, tablet and we"
+ },
+ {
+  "createdAt": "2026-12-02T04:00:42Z",
+  "number": 440,
+  "state": "OPEN",
+  "title": "GYM-55 Sets and reps tailored to each exercise in the workout"
+ },
+ {
+  "createdAt": "2026-12-02T04:00:47Z",
+  "number": 441,
+  "state": "OPEN",
+  "title": "GYM-55.1 [expo-app] Sets and reps section that belongs to the exercise on screen and changes with Next, Previo"
+ },
+ {
+  "createdAt": "2026-12-02T04:00:53Z",
+  "number": 442,
+  "state": "OPEN",
+  "title": "GYM-55.2 [expo-app] Starting numbers per exercise from Your workout, then last time, then the workout focus; b"
+ },
+ {
+  "createdAt": "2026-12-02T04:01:01Z",
+  "number": 443,
+  "state": "OPEN",
+  "title": "GYM-55.3 [postgres] Store planned and logged sets, rest and notes per exercise per workout, and a query for la"
+ },
+ {
+  "createdAt": "2026-12-02T04:01:05Z",
+  "number": 444,
+  "state": "OPEN",
+  "title": "GYM-55.4 [offline-sync] Keep each exercise's in-progress sets and notes on the device while switching, offline and"
+ },
+ {
+  "createdAt": "2026-12-02T04:01:10Z",
+  "number": 445,
+  "state": "OPEN",
+  "title": "GYM-55.5 [qa] Follow-up validation: a four-exercise workout with different sets for each; switch every w"
+ },
+ {
+  "createdAt": "2026-12-02T04:47:54Z",
+  "number": 446,
+  "state": "OPEN",
+  "title": "GYM-56 YouTube built into the Exercise page, with thumbnails and two creators per exercise"
+ },
+ {
+  "createdAt": "2026-12-02T04:47:59Z",
+  "number": 447,
+  "state": "OPEN",
+  "title": "GYM-56.1 [expo-app] \"Watch it done\" cards with the YouTube thumbnail, play button, title and channel, the plai"
+ },
+ {
+  "createdAt": "2026-12-02T04:48:04Z",
+  "number": 448,
+  "state": "OPEN",
+  "title": "GYM-56.2 [expo-app] Videos change with the exercise on Next, Previous and a tap in Picked for today"
+ },
+ {
+  "createdAt": "2026-12-02T04:48:08Z",
+  "number": 449,
+  "state": "OPEN",
+  "title": "GYM-56.3 [postgres] Add the YouTube video id and thumbnail link to the exercise video table, and a rule or che"
+ },
+ {
+  "createdAt": "2026-12-02T04:48:12Z",
+  "number": 450,
+  "state": "OPEN",
+  "title": "GYM-56.4 [research] Watch the eight test videos, confirm or replace each, and apply the two-different-creators"
+ },
+ {
+  "createdAt": "2026-12-02T04:48:17Z",
+  "number": 451,
+  "state": "OPEN",
+  "title": "GYM-56.5 [qa] Follow-up validation: on iPhone, Android and web, check every test video's thumbnail is th"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:28Z",
+  "number": 452,
+  "state": "OPEN",
+  "title": "GYM-57 How to do it, collapsed, under the exercise tiles"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:32Z",
+  "number": 453,
+  "state": "OPEN",
+  "title": "GYM-57.1 [expo-app] Collapsed \"How to do it\" bar under the exercise tiles and above Sets and reps, that expand"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:37Z",
+  "number": 454,
+  "state": "OPEN",
+  "title": "GYM-57.2 [expo-app] Steps change with the exercise, and the \"How to\" jump chip scrolls to the bar and opens it"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:42Z",
+  "number": 455,
+  "state": "OPEN",
+  "title": "GYM-57.3 [qa] Follow-up validation: on a small phone, a large phone, tablet and web, check the place, cl"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:47Z",
+  "number": 456,
+  "state": "OPEN",
+  "title": "GYM-58 Cited references for the four demo exercises"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:51Z",
+  "number": 457,
+  "state": "OPEN",
+  "title": "GYM-58.1 [research] Read the six sources in full, search again for studies of the four exact exercises, and co"
+ },
+ {
+  "createdAt": "2026-12-02T04:54:56Z",
+  "number": 458,
+  "state": "OPEN",
+  "title": "GYM-58.2 [gym-domain] Check each plain-words summary line by line against its sources and arrange the expert rev"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:01Z",
+  "number": 459,
+  "state": "OPEN",
+  "title": "GYM-58.3 [postgres] Store the sources and summaries for the four exercises using the GYM-39 fields"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:07Z",
+  "number": 460,
+  "state": "OPEN",
+  "title": "GYM-58.4 [expo-app] \"Why it works\" with the summary, the how-close line and the two source lists, changing wit"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:13Z",
+  "number": 461,
+  "state": "OPEN",
+  "title": "GYM-58.5 [qa] Follow-up validation: open every link on iPhone, Android and web, confirm each goes to the"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:17Z",
+  "number": 462,
+  "state": "OPEN",
+  "title": "GYM-59 Missed-ticket review as part of the build"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:22Z",
+  "number": 463,
+  "state": "OPEN",
+  "title": "GYM-59.1 [research] Review method and report template: what to read, how to match a decision to a ticket, and "
+ },
+ {
+  "createdAt": "2026-12-02T04:55:27Z",
+  "number": 464,
+  "state": "OPEN",
+  "title": "GYM-59.2 [devops] Script that checks every decisions line names an existing ticket or \"no ticket needed\", ru"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:31Z",
+  "number": 465,
+  "state": "OPEN",
+  "title": "GYM-59.3 [research] Run the review before building starts and add the missing ticket references to the decisio"
+ },
+ {
+  "createdAt": "2026-12-02T04:55:35Z",
+  "number": 466,
+  "state": "OPEN",
+  "title": "GYM-59.4 [qa] Follow-up validation: add a test decision with no ticket and confirm the next review catch"
+ },
+ {
+  "createdAt": "2026-12-02T05:13:48Z",
+  "number": 467,
+  "state": "OPEN",
+  "title": "GYM-60 Exercise page order: why it works under sets and reps, comments at the very bottom"
+ },
+ {
+  "createdAt": "2026-12-02T05:13:52Z",
+  "number": 468,
+  "state": "OPEN",
+  "title": "GYM-60.1 [design] Update the Exercise page mockups and the storyboard notes to this order at all three sizes"
+ },
+ {
+  "createdAt": "2026-12-02T05:13:57Z",
+  "number": 469,
+  "state": "OPEN",
+  "title": "GYM-60.2 [expo-app] Build the Exercise page sections in this order on phone, tablet and desktop, with the jump"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:02Z",
+  "number": 470,
+  "state": "OPEN",
+  "title": "GYM-60.3 [qa] Follow-up validation: check the order section by section on a small phone, a large phone, "
+ },
+ {
+  "createdAt": "2026-12-02T05:14:07Z",
+  "number": 471,
+  "state": "OPEN",
+  "title": "GYM-62 Easier, harder and similar exercises that can be selected"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:12Z",
+  "number": 472,
+  "state": "OPEN",
+  "title": "GYM-62.1 [expo-app] Selectable easier, harder and similar cards, one selected at a time, with the Swap and Add"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:16Z",
+  "number": 473,
+  "state": "OPEN",
+  "title": "GYM-62.2 [expo-app] Swap and Add change today's workout, the Picked for today strip, the count and the Exercis"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:20Z",
+  "number": 474,
+  "state": "OPEN",
+  "title": "GYM-62.3 [postgres] Record swaps and adds in the workout so logged sets are kept and the summary is right"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:25Z",
+  "number": 475,
+  "state": "OPEN",
+  "title": "GYM-62.4 [gym-domain] Easier, harder and similar lists for the four demo exercises, checked against the GYM-45 r"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:29Z",
+  "number": 476,
+  "state": "OPEN",
+  "title": "GYM-62.5 [qa] Follow-up validation: select, swap and add on each of the four demo exercises on phone, ta"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:34Z",
+  "number": 477,
+  "state": "OPEN",
+  "title": "GYM-61 Live stats for the current exercise, with the time slider"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:39Z",
+  "number": 478,
+  "state": "OPEN",
+  "title": "GYM-61.1 [postgres] Per-exercise stats query for any of the ten ranges: best set, estimated one-rep max, sessi"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:44Z",
+  "number": 479,
+  "state": "OPEN",
+  "title": "GYM-61.2 [charts] Bar chart with today's bar highlighted and labels that fit each range, plus the not-enough"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:48Z",
+  "number": 480,
+  "state": "OPEN",
+  "title": "GYM-61.3 [expo-app] Your stats section with the comparison line, the time slider (slide or tap) and the three "
+ },
+ {
+  "createdAt": "2026-12-02T05:14:53Z",
+  "number": 481,
+  "state": "OPEN",
+  "title": "GYM-61.4 [expo-app] The same per-exercise stats on the Workout done screen"
+ },
+ {
+  "createdAt": "2026-12-02T05:14:58Z",
+  "number": 482,
+  "state": "OPEN",
+  "title": "GYM-61.5 [offline-sync] Stats computed on the device from local sets when offline, matching the server after sync"
+ },
+ {
+  "createdAt": "2026-12-02T05:15:03Z",
+  "number": 483,
+  "state": "OPEN",
+  "title": "GYM-61.6 [qa] Follow-up validation: log a workout across the four demo exercises, check every range agai"
+ },
+ {
+  "createdAt": "2026-12-02T05:15:08Z",
+  "number": 484,
+  "state": "OPEN",
+  "title": "GYM-63 Comments that work: add a comment on an exercise"
+ },
+ {
+  "createdAt": "2026-12-02T05:15:12Z",
+  "number": 485,
+  "state": "OPEN",
+  "title": "GYM-63.1 [expo-app] Add-a-comment box that posts at once to the top of the exercise's list, with the count, th"
+ },
+ {
+  "createdAt": "2026-12-02T05:15:17Z",
+  "number": 486,
+  "state": "OPEN",
+  "title": "GYM-63.2 [postgres] Save comments and likes per exercise with the right access rules, and return them newest f"
+ },
+ {
+  "createdAt": "2026-12-02T05:15:21Z",
+  "number": 487,
+  "state": "OPEN",
+  "title": "GYM-63.3 [offline-sync] Comment written offline shows as Sending and posts once on reconnect"
+ },
+ {
+  "createdAt": "2026-12-02T05:15:26Z",
+  "number": 488,
+  "state": "OPEN",
+  "title": "GYM-63.4 [qa] Follow-up validation: post, like and switch exercises on iPhone, Android and web with two "
+ },
+ {
+  "createdAt": "2026-12-02T05:51:48Z",
+  "number": 489,
+  "state": "OPEN",
+  "title": "GYM-64 Review ACSM as our main reference source (later in the project)"
+ },
+ {
+  "createdAt": "2026-12-02T05:51:53Z",
+  "number": 490,
+  "state": "OPEN",
+  "title": "GYM-64.1 [research] Review what ACSM publishes, what applies to the app, the linking and quoting rules, and wr"
+ },
+ {
+  "createdAt": "2026-12-02T05:51:57Z",
+  "number": 491,
+  "state": "OPEN",
+  "title": "GYM-64.2 [gym-domain] Count how many library exercises have an ACSM source for the exact exercise, the closest m"
+ },
+ {
+  "createdAt": "2026-12-02T05:52:02Z",
+  "number": 492,
+  "state": "OPEN",
+  "title": "GYM-64.3 [research] Collect the physical therapist's feedback on a sample of summaries and update the `acsm-re"
+ },
+ {
+  "createdAt": "2026-12-02T05:52:07Z",
+  "number": 493,
+  "state": "OPEN",
+  "title": "GYM-64.4 [qa] Follow-up validation: reopen every ACSM reference used in the app and confirm each loads a"
+ },
+ {
+  "createdAt": "2026-12-02T15:22:13Z",
+  "number": 494,
+  "state": "OPEN",
+  "title": "GYM-65 Stats page: total workout or one exercise from a drop-down, with the time slider"
+ },
+ {
+  "createdAt": "2026-12-02T15:22:18Z",
+  "number": 495,
+  "state": "OPEN",
+  "title": "GYM-65.1 [design] Update the Stats mockups and storyboard notes: drop-down, slider, total workout first, at "
+ },
+ {
+  "createdAt": "2026-12-02T15:22:23Z",
+  "number": 496,
+  "state": "OPEN",
+  "title": "GYM-65.2 [postgres] Total-workout stats query (weight moved, workouts, sets, time, per-part chart) for any of "
+ },
+ {
+  "createdAt": "2026-12-02T15:22:29Z",
+  "number": 497,
+  "state": "OPEN",
+  "title": "GYM-65.3 [expo-app] \"Show stats for\" drop-down and the shared time slider at the top of the Stats page, drivin"
+ },
+ {
+  "createdAt": "2026-12-02T15:22:34Z",
+  "number": 498,
+  "state": "OPEN",
+  "title": "GYM-65.4 [charts] Charts for total workout and for one exercise at each of the eleven ranges, with labels th"
+ },
+ {
+  "createdAt": "2026-12-02T15:22:40Z",
+  "number": 499,
+  "state": "OPEN",
+  "title": "GYM-65.5 [expo-app] Use the same eleven-stop slider on the Exercise page stats and the leaderboard"
+ },
+ {
+  "createdAt": "2026-12-02T15:22:45Z",
+  "number": 500,
+  "state": "OPEN",
+  "title": "GYM-65.6 [qa] Follow-up validation: check Total workout and each exercise at all eleven ranges against h"
+ },
+ {
+  "createdAt": "2026-12-02T15:42:59Z",
+  "number": 501,
+  "state": "OPEN",
+  "title": "GYM-66 Profile page: every control works, with a function review"
+ },
+ {
+  "createdAt": "2026-12-02T15:43:05Z",
+  "number": 502,
+  "state": "OPEN",
+  "title": "GYM-66.1 [expo-app] Editable profile name, tag number, private details, height, units and body weight with Sav"
+ },
+ {
+  "createdAt": "2026-12-02T15:43:10Z",
+  "number": 503,
+  "state": "OPEN",
+  "title": "GYM-66.2 [postgres] Save and load the profile fields and weigh-ins with the right access rules, including the "
+ },
+ {
+  "createdAt": "2026-12-02T15:43:15Z",
+  "number": 504,
+  "state": "OPEN",
+  "title": "GYM-66.3 [device] Add a progress photo from the camera or library, and remove one"
+ },
+ {
+  "createdAt": "2026-12-02T15:43:20Z",
+  "number": 505,
+  "state": "OPEN",
+  "title": "GYM-66.4 [expo-app] Working friend and world switches, and the Preview what friends see panel"
+ },
+ {
+  "createdAt": "2026-12-02T15:43:26Z",
+  "number": 506,
+  "state": "OPEN",
+  "title": "GYM-66.5 [auth] Sign out, Disconnect Facebook, email change confirmation, and two-factor sign-in removed f"
+ },
+ {
+  "createdAt": "2026-12-02T15:43:31Z",
+  "number": 507,
+  "state": "OPEN",
+  "title": "GYM-66.6 [expo-app] Page bottom spacing so My suggestions and the last section are never cut off"
+ },
+ {
+  "createdAt": "2026-12-02T15:43:37Z",
+  "number": 508,
+  "state": "OPEN",
+  "title": "GYM-66.7 [qa] Function review and follow-up validation: list every control on the Profile page, check ea"
+ },
+ {
+  "createdAt": "2026-12-02T16:35:33Z",
+  "number": 509,
+  "state": "OPEN",
+  "title": "GYM-67 Bottom bar: Leaderboard replaces Exercises"
+ },
+ {
+  "createdAt": "2026-12-02T16:35:38Z",
+  "number": 510,
+  "state": "OPEN",
+  "title": "GYM-67.1 [design] Update the mockups, storyboard notes and navigation notes: five buttons with Leaderboard, "
+ },
+ {
+  "createdAt": "2026-12-02T16:35:43Z",
+  "number": 511,
+  "state": "OPEN",
+  "title": "GYM-67.2 [expo-app] Bottom bar and side menu with Home, Social, Workout, Leaderboard, Coach, and the Workout b"
+ },
+ {
+  "createdAt": "2026-12-02T16:35:47Z",
+  "number": 512,
+  "state": "OPEN",
+  "title": "GYM-67.3 [expo-app] Leaderboard as its own page with the picker and weight class sheets, and the Leaderboard c"
+ },
+ {
+  "createdAt": "2026-12-02T16:35:54Z",
+  "number": 513,
+  "state": "OPEN",
+  "title": "GYM-67.4 [expo-app] \"Pick today's exercises\" on the Workout page and an Exercises line in the menu"
+ },
+ {
+  "createdAt": "2026-12-02T16:35:59Z",
+  "number": 514,
+  "state": "OPEN",
+  "title": "GYM-67.5 [qa] Follow-up validation: on a small phone, a large phone, tablet and web, check the bar on ev"
+ },
+ {
+  "createdAt": "2026-12-02T16:54:28Z",
+  "number": 515,
+  "state": "OPEN",
+  "title": "GYM-68 Leaderboard page: every control works, with a function review"
+ },
+ {
+  "createdAt": "2026-12-02T16:54:33Z",
+  "number": 516,
+  "state": "OPEN",
+  "title": "GYM-68.1 [postgres] Ranking query for any exercise or all exercises, friends or world, any set of weight class"
+ },
+ {
+  "createdAt": "2026-12-02T16:54:37Z",
+  "number": 517,
+  "state": "OPEN",
+  "title": "GYM-68.2 [expo-app] Friends and World, Compare on buttons, and the exercise picker with search that adds and s"
+ },
+ {
+  "createdAt": "2026-12-02T16:54:42Z",
+  "number": 518,
+  "state": "OPEN",
+  "title": "GYM-68.3 [expo-app] Time slider, weight class chooser with several classes, Clear weight class, and the plain-"
+ },
+ {
+  "createdAt": "2026-12-02T16:54:47Z",
+  "number": 519,
+  "state": "OPEN",
+  "title": "GYM-68.4 [expo-app] Ranked list with the user's row highlighted, the private-ratio dash, the nothing-to-show m"
+ },
+ {
+  "createdAt": "2026-12-02T16:54:52Z",
+  "number": 520,
+  "state": "OPEN",
+  "title": "GYM-68.5 [qa] Function review and follow-up validation: list every control on the Leaderboard page, chec"
+ },
+ {
+  "createdAt": "2026-12-02T17:10:56Z",
+  "number": 521,
+  "state": "OPEN",
+  "title": "GYM-69 Screen order: the ten main screens are numbered 1 to 10"
+ },
+ {
+  "createdAt": "2026-12-02T17:11:01Z",
+  "number": 522,
+  "state": "OPEN",
+  "title": "GYM-69.1 [expo-app] Use the 1 to 10 order and names for the app's routes and in the storyboard, and update any"
+ },
+ {
+  "createdAt": "2026-12-02T17:11:05Z",
+  "number": 523,
+  "state": "OPEN",
+  "title": "GYM-69.2 [qa] Follow-up validation: check the mockup list, the storyboard and the tickets all show the s"
+ },
+ {
+  "createdAt": "2026-12-02T17:49:56Z",
+  "number": 524,
+  "state": "OPEN",
+  "title": "GYM-70 Pick exercises: a \"Search all exercises\" button that opens the whole library"
+ },
+ {
+  "createdAt": "2026-12-02T17:50:01Z",
+  "number": 525,
+  "state": "OPEN",
+  "title": "GYM-70.1 [postgres] Library search by name and muscle group, with the user's starred and recent exercises firs"
+ },
+ {
+  "createdAt": "2026-12-02T17:50:05Z",
+  "number": 526,
+  "state": "OPEN",
+  "title": "GYM-70.2 [expo-app] \"Search all exercises\" button and the search sheet: search bar, muscle group buttons, long"
+ },
+ {
+  "createdAt": "2026-12-02T17:50:10Z",
+  "number": 527,
+  "state": "OPEN",
+  "title": "GYM-70.3 [expo-app] Move Download for offline below the ad on Pick exercises"
+ },
+ {
+  "createdAt": "2026-12-02T17:50:14Z",
+  "number": 528,
+  "state": "OPEN",
+  "title": "GYM-70.4 [qa] Follow-up validation: on phone, tablet and web, open the sheet from Pick exercises, search"
+ },
+ {
+  "createdAt": "2026-12-02T20:35:50Z",
+  "number": 529,
+  "state": "OPEN",
+  "title": "GYM-71 Weight class screen (6a): tick any class, Select all, and a clear Confirm"
+ },
+ {
+  "createdAt": "2026-12-02T20:35:55Z",
+  "number": 530,
+  "state": "OPEN",
+  "title": "GYM-71.1 [postgres] Save the user's ticked and starred weight classes"
+ },
+ {
+  "createdAt": "2026-12-02T20:35:59Z",
+  "number": 531,
+  "state": "OPEN",
+  "title": "GYM-71.2 [expo-app] Weight class screen: full list opening at the user's class, tick and untick, Select all, C"
+ },
+ {
+  "createdAt": "2026-12-02T20:36:04Z",
+  "number": 532,
+  "state": "OPEN",
+  "title": "GYM-71.3 [expo-app] \"Open the full weight class list\" on the Leaderboard, and carrying the confirmed classes b"
+ },
+ {
+  "createdAt": "2026-12-02T20:36:08Z",
+  "number": 533,
+  "state": "OPEN",
+  "title": "GYM-71.4 [qa] Follow-up validation: on phone, tablet and web, open 6a from the Leaderboard, tick several"
+ },
+ {
+  "createdAt": "2026-12-02T22:55:00Z",
+  "number": 534,
+  "state": "OPEN",
+  "title": "GYM-72 Workout screen: a big floating \"Finish workout\" button that is always ready"
+ },
+ {
+  "createdAt": "2026-12-02T22:55:06Z",
+  "number": 535,
+  "state": "OPEN",
+  "title": "GYM-72.1 [expo-app] Floating Finish workout button on the Workout screen, pinned above the bottom bar on phone"
+ },
+ {
+  "createdAt": "2026-12-02T22:55:13Z",
+  "number": 536,
+  "state": "OPEN",
+  "title": "GYM-72.2 [expo-app] Finishing early: save logged sets, leave out the rest, open the summary, and allow going b"
+ },
+ {
+  "createdAt": "2026-12-02T22:55:18Z",
+  "number": 537,
+  "state": "OPEN",
+  "title": "GYM-72.3 [qa] Follow-up validation: on phone, tablet and web, check the button is always visible while s"
+ },
+ {
+  "createdAt": "2026-12-02T23:44:01Z",
+  "number": 538,
+  "state": "OPEN",
+  "title": "GYM-73 Workout done: a floating Done button that opens the Leaderboard"
+ },
+ {
+  "createdAt": "2026-12-02T23:44:05Z",
+  "number": 539,
+  "state": "OPEN",
+  "title": "GYM-73.1 [expo-app] Floating \"Done: see how you compare\" button on Workout done, pinned above the bottom bar o"
+ },
+ {
+  "createdAt": "2026-12-02T23:44:10Z",
+  "number": 540,
+  "state": "OPEN",
+  "title": "GYM-73.2 [qa] Follow-up validation: on phone, tablet and web, finish a workout, check Done stays visible"
+ },
+ {
+  "createdAt": "2026-12-02T23:52:35Z",
+  "number": 541,
+  "state": "OPEN",
+  "title": "GYM-74 Free plan ad is step 2: right after sign-in, once a day, gone when you pay"
+ },
+ {
+  "createdAt": "2026-12-02T23:52:40Z",
+  "number": 542,
+  "state": "OPEN",
+  "title": "GYM-74.1 [postgres] Record per account and day that the video ad was shown, using the user's time zone, and ex"
+ },
+ {
+  "createdAt": "2026-12-02T23:52:44Z",
+  "number": 543,
+  "state": "OPEN",
+  "title": "GYM-74.2 [expo-app] Show the video ad between sign-in and Home on the free plan, once a day, with skip, Go Pro"
+ },
+ {
+  "createdAt": "2026-12-02T23:52:49Z",
+  "number": 544,
+  "state": "OPEN",
+  "title": "GYM-74.3 [qa] Follow-up validation: on phone, tablet and web, check the ad shows once on the first sign-"
+ },
+ {
+  "createdAt": "2026-12-03T00:26:47Z",
+  "number": 545,
+  "state": "OPEN",
+  "title": "GYM-75 Go Pro page is step 2a: opens from the ad, and you choose your subscription"
+ },
+ {
+  "createdAt": "2026-12-03T00:26:52Z",
+  "number": 546,
+  "state": "OPEN",
+  "title": "GYM-75.1 [postgres] Store the account's plan (Free, Pro monthly, Pro yearly), when it renews, and where it was"
+ },
+ {
+  "createdAt": "2026-12-03T00:26:56Z",
+  "number": 547,
+  "state": "OPEN",
+  "title": "GYM-75.2 [expo-app] Go Pro page with the Yearly or Monthly choice, purchase through the App Store, Google Play"
+ },
+ {
+  "createdAt": "2026-12-03T00:27:01Z",
+  "number": 548,
+  "state": "OPEN",
+  "title": "GYM-75.3 [qa] Follow-up validation: on phone, tablet and web, open the page from the ad, choose each sub"
+ },
+ {
+  "createdAt": "2026-12-03T00:41:34Z",
+  "number": 549,
+  "state": "OPEN",
+  "title": "GYM-76 Workout done is merged into Stats (6): Finish lands on Stats"
+ },
+ {
+  "createdAt": "2026-12-03T00:41:39Z",
+  "number": 550,
+  "state": "OPEN",
+  "title": "GYM-76.1 [expo-app] Remove the Workout done screen and point every Finish at Stats for the workout just done"
+ },
+ {
+  "createdAt": "2026-12-03T00:41:44Z",
+  "number": 551,
+  "state": "OPEN",
+  "title": "GYM-76.2 [expo-app] Finish-up card (note, share, Back to the workout, Save as a workout) and the floating Done"
+ },
+ {
+  "createdAt": "2026-12-03T00:41:48Z",
+  "number": 552,
+  "state": "OPEN",
+  "title": "GYM-76.3 [qa] Follow-up validation: on phone, tablet and web, finish a workout from each Finish button, "
+ },
+ {
+  "createdAt": "2026-12-03T00:45:58Z",
+  "number": 553,
+  "state": "OPEN",
+  "title": "GYM-77 Developer panel is step 12: every function works and is verified in production"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:03Z",
+  "number": 554,
+  "state": "OPEN",
+  "title": "GYM-77.1 [postgres] Access: developer status on the account, enforced on the server; verify in production that"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:08Z",
+  "number": 555,
+  "state": "OPEN",
+  "title": "GYM-77.2 [expo-app] Talk to Claude: send a message and get a drafted ticket back; verify in production with a "
+ },
+ {
+  "createdAt": "2026-12-03T00:46:12Z",
+  "number": 556,
+  "state": "OPEN",
+  "title": "GYM-77.3 [expo-app] Approve: create the ticket and the GitHub issue from a draft; verify in production that bo"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:17Z",
+  "number": 557,
+  "state": "OPEN",
+  "title": "GYM-77.4 [expo-app] Edit first: move the draft into the form; verify in production that the edited text is wha"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:21Z",
+  "number": 558,
+  "state": "OPEN",
+  "title": "GYM-77.5 [expo-app] Add a ticket: title, description, kind, empty-title message, confirmation; verify in produ"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:26Z",
+  "number": 559,
+  "state": "OPEN",
+  "title": "GYM-77.6 [expo-app] Attach the screen: screenshot and screen name on the ticket when on, nothing when off; ver"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:31Z",
+  "number": 560,
+  "state": "OPEN",
+  "title": "GYM-77.7 [expo-app] Recent tickets: newest first with status, new ticket shown at once; verify in production a"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:36Z",
+  "number": 561,
+  "state": "OPEN",
+  "title": "GYM-77.8 [postgres] Remove developer status, never from the owner; verify in production that the removed accou"
+ },
+ {
+  "createdAt": "2026-12-03T00:46:41Z",
+  "number": 562,
+  "state": "OPEN",
+  "title": "GYM-77.9 [postgres] Give developer status to a friend, owner only; verify in production that the friend gains "
+ },
+ {
+  "createdAt": "2026-12-03T00:46:45Z",
+  "number": 563,
+  "state": "OPEN",
+  "title": "GYM-77.10 [qa] Follow-up validation: confirm all nine production checks are written in `docs/reviews/`, r"
+ },
+ {
+  "createdAt": "2026-12-03T01:43:08Z",
+  "number": 564,
+  "state": "OPEN",
+  "title": "GYM-78 Leaderboard after a workout: Finish or Ask AI for a critique, and a back button"
+ },
+ {
+  "createdAt": "2026-12-03T01:43:12Z",
+  "number": 565,
+  "state": "OPEN",
+  "title": "GYM-78.1 [expo-app] Leaderboard after a workout: no Resume bar, floating Finish and Ask AI for a critique, bac"
+ },
+ {
+  "createdAt": "2026-12-03T01:43:16Z",
+  "number": 566,
+  "state": "OPEN",
+  "title": "GYM-78.2 [ai] Critique of the workout just done and a proposed next workout, with accept, change and sav"
+ },
+ {
+  "createdAt": "2026-12-03T01:43:21Z",
+  "number": 567,
+  "state": "OPEN",
+  "title": "GYM-78.3 [expo-app] AI coach screen opened from the Leaderboard shows the critique and the proposed workout, a"
+ },
+ {
+  "createdAt": "2026-12-03T01:43:27Z",
+  "number": 568,
+  "state": "OPEN",
+  "title": "GYM-78.4 [qa] Follow-up validation: on phone, tablet and web, finish a workout, reach the Leaderboard, c"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:03Z",
+  "number": 569,
+  "state": "OPEN",
+  "title": "GYM-79 AI coach: the name everywhere, and every button on the page works"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:07Z",
+  "number": 570,
+  "state": "OPEN",
+  "title": "GYM-79.1 [expo-app] Rename to \"AI coach\" in the bottom bar, side navigation, titles, message box and buttons"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:12Z",
+  "number": 571,
+  "state": "OPEN",
+  "title": "GYM-79.2 [ai] Quick questions and typed messages answered from the user's logs, routine and favorites"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:17Z",
+  "number": 572,
+  "state": "OPEN",
+  "title": "GYM-79.3 [device] Talk: microphone permission, listening state, and speech to text into the message box"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:22Z",
+  "number": 573,
+  "state": "OPEN",
+  "title": "GYM-79.4 [device] Add a video: picker or camera, limits, upload, and the form-check reply"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:26Z",
+  "number": 574,
+  "state": "OPEN",
+  "title": "GYM-79.5 [expo-app] Add to today's workout from an answer, with undo"
+ },
+ {
+  "createdAt": "2026-12-03T01:58:31Z",
+  "number": 575,
+  "state": "OPEN",
+  "title": "GYM-79.6 [qa] Function review and follow-up validation: list every control on the AI coach page, check e"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:12Z",
+  "number": 576,
+  "state": "OPEN",
+  "title": "GYM-80 Release gate: nothing goes to production until its check has passed"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:17Z",
+  "number": 577,
+  "state": "OPEN",
+  "title": "GYM-80.1 [devops] Release step that checks every ticket in the release has a closed, validated check task, s"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:22Z",
+  "number": 578,
+  "state": "OPEN",
+  "title": "GYM-80.2 [devops] Make create-issues.sh and the missed-ticket review warn on a ticket with no check task"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:27Z",
+  "number": 579,
+  "state": "OPEN",
+  "title": "GYM-80.3 [qa] Production recheck after each release, written into the release file"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:31Z",
+  "number": 580,
+  "state": "OPEN",
+  "title": "GYM-80.4 [qa] Follow-up validation: try to release a ticket with an open check task and confirm it is st"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:40Z",
+  "number": 581,
+  "state": "OPEN",
+  "title": "GYM-01.8 [qa] Follow-up validation: check every function in this ticket (Postgres data model (Supabase))"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:45Z",
+  "number": 582,
+  "state": "OPEN",
+  "title": "GYM-05.5 [qa] Follow-up validation: check every function in this ticket (Home endless scroll) works on p"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:49Z",
+  "number": 583,
+  "state": "OPEN",
+  "title": "GYM-06.4 [qa] Follow-up validation: check every function in this ticket (Muscle group exercise list) wor"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:53Z",
+  "number": 584,
+  "state": "OPEN",
+  "title": "GYM-08.4 [qa] Follow-up validation: check every function in this ticket (Set logging) works on phone, ta"
+ },
+ {
+  "createdAt": "2026-12-03T02:02:57Z",
+  "number": 585,
+  "state": "OPEN",
+  "title": "GYM-09.4 [qa] Follow-up validation: check every function in this ticket (Routine sequencer (next exercis"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:02Z",
+  "number": 586,
+  "state": "OPEN",
+  "title": "GYM-10.4 [qa] Follow-up validation: check every function in this ticket (Stats and progress) works on ph"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:06Z",
+  "number": 587,
+  "state": "OPEN",
+  "title": "GYM-11.7 [qa] Follow-up validation: check every function in this ticket (Profile screen) works on phone,"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:10Z",
+  "number": 588,
+  "state": "OPEN",
+  "title": "GYM-13.4 [qa] Follow-up validation: check every function in this ticket (Search bar on Home) works on ph"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:14Z",
+  "number": 589,
+  "state": "OPEN",
+  "title": "GYM-14.3 [qa] Follow-up validation: check every function in this ticket (Favorites (stars)) works on pho"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:19Z",
+  "number": 590,
+  "state": "OPEN",
+  "title": "GYM-15.5 [qa] Follow-up validation: check every function in this ticket (Open comments on every exercise"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:23Z",
+  "number": 591,
+  "state": "OPEN",
+  "title": "GYM-16.5 [qa] Follow-up validation: check every function in this ticket (Suggestion box on every exercis"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:27Z",
+  "number": 592,
+  "state": "OPEN",
+  "title": "GYM-17.4 [qa] Follow-up validation: check every function in this ticket (Daily AI feedback report) works"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:31Z",
+  "number": 593,
+  "state": "OPEN",
+  "title": "GYM-19.6 [qa] Follow-up validation: check every function in this ticket (AI coach) works on phone, table"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:36Z",
+  "number": 594,
+  "state": "OPEN",
+  "title": "GYM-21.7 [qa] Follow-up validation: check every function in this ticket (Competitions with friends) work"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:40Z",
+  "number": 595,
+  "state": "OPEN",
+  "title": "GYM-25.4 [qa] Follow-up validation: check every function in this ticket (Share workouts, routines and re"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:44Z",
+  "number": 596,
+  "state": "OPEN",
+  "title": "GYM-26.4 [qa] Follow-up validation: check every function in this ticket (User form videos and YouTube li"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:49Z",
+  "number": 597,
+  "state": "OPEN",
+  "title": "GYM-27.4 [qa] Follow-up validation: check every function in this ticket (360\u00b0 walkaround video turns int"
+ },
+ {
+  "createdAt": "2026-12-03T02:03:53Z",
+  "number": 598,
+  "state": "OPEN",
+  "title": "GYM-33.8 [qa] Follow-up validation: check every function in this ticket (Exercise stats by week, month, "
+ },
+ {
+  "createdAt": "2026-12-03T02:03:57Z",
+  "number": 599,
+  "state": "OPEN",
+  "title": "GYM-36.6 [qa] Follow-up validation: check every function in this ticket (Stretching and mobility) works "
+ },
+ {
+  "createdAt": "2026-12-03T02:42:42Z",
+  "number": 600,
+  "state": "OPEN",
+  "title": "GYM-81 Fewer screens: Workout tab, separate muscle group page and Repeat a recent workout removed"
+ },
+ {
+  "createdAt": "2026-12-03T02:42:46Z",
+  "number": 601,
+  "state": "OPEN",
+  "title": "GYM-81.1 [expo-app] Remove the three pages from the routes and point the Workout button, Home and the menu at "
+ },
+ {
+  "createdAt": "2026-12-03T02:42:51Z",
+  "number": 602,
+  "state": "OPEN",
+  "title": "GYM-81.2 [expo-app] Apply Ryan's answers on weekly focus, repeat a recent workout and saved workouts"
+ },
+ {
+  "createdAt": "2026-12-03T02:42:55Z",
+  "number": 603,
+  "state": "OPEN",
+  "title": "GYM-81.3 [qa] Follow-up validation: on phone, tablet and web, tap every button on every screen and confi"
+ },
+ {
+  "createdAt": "2026-12-03T05:07:57Z",
+  "number": 604,
+  "state": "OPEN",
+  "title": "GYM-82 Free plan ad: 12 second countdown placeholder and a test-only Skip button"
+ },
+ {
+  "createdAt": "2026-12-03T05:08:02Z",
+  "number": 605,
+  "state": "OPEN",
+  "title": "GYM-82.1 [expo-app] Ad placeholder: \"This would be an ad\", 12 second countdown with progress bar, Home opens a"
+ },
+ {
+  "createdAt": "2026-12-03T05:08:07Z",
+  "number": 606,
+  "state": "OPEN",
+  "title": "GYM-82.2 [expo-app] \"Skip (test only)\" button, built only into test and developer builds"
+ },
+ {
+  "createdAt": "2026-12-03T05:08:12Z",
+  "number": 607,
+  "state": "OPEN",
+  "title": "GYM-82.3 [devops] Before go-live: remove the test Skip button, and make the release step fail if it is still"
+ },
+ {
+  "createdAt": "2026-12-03T05:08:16Z",
+  "number": 608,
+  "state": "OPEN",
+  "title": "GYM-82.4 [qa] Follow-up validation: time the countdown, check Home opens at 0, check Skip works in a tes"
+ },
+ {
+  "createdAt": "2026-12-03T05:12:04Z",
+  "number": 609,
+  "state": "OPEN",
+  "title": "GYM-83 Picks and numbers are remembered, back button says Exercises, every muscle group lists its exercises"
+ },
+ {
+  "createdAt": "2026-12-03T05:12:08Z",
+  "number": 610,
+  "state": "OPEN",
+  "title": "GYM-83.1 [postgres] Save today's picked exercises and their sets, reps and weight to the account as they chang"
+ },
+ {
+  "createdAt": "2026-12-03T05:12:12Z",
+  "number": 611,
+  "state": "OPEN",
+  "title": "GYM-83.2 [expo-app] Restore picks and numbers on every route back to Pick exercises, keep them when muscle gro"
+ },
+ {
+  "createdAt": "2026-12-03T05:12:17Z",
+  "number": 612,
+  "state": "OPEN",
+  "title": "GYM-83.3 [expo-app] Workout back button reads \"Exercises\""
+ },
+ {
+  "createdAt": "2026-12-03T05:12:21Z",
+  "number": 613,
+  "state": "OPEN",
+  "title": "GYM-83.4 [expo-app] Pick exercises lists the exercises for every muscle group picked, with a clear message if "
+ },
+ {
+  "createdAt": "2026-12-03T05:12:26Z",
+  "number": 614,
+  "state": "OPEN",
+  "title": "GYM-83.5 [qa] Follow-up validation: pick exercises and change their numbers, leave by each route and com"
+ },
+ {
+  "createdAt": "2026-12-03T05:17:59Z",
+  "number": 615,
+  "state": "OPEN",
+  "title": "GYM-84 Your stats chart: bars for pounds with a line for reps on top"
+ },
+ {
+  "createdAt": "2026-12-03T05:18:04Z",
+  "number": 616,
+  "state": "OPEN",
+  "title": "GYM-84.1 [charts] Combined chart: pounds bars with a reps line on its own scale in a band above the bars, le"
+ },
+ {
+  "createdAt": "2026-12-03T05:18:09Z",
+  "number": 617,
+  "state": "OPEN",
+  "title": "GYM-84.2 [expo-app] Feed the chart pounds and reps for the same set at every range, and update both as sets ar"
+ },
+ {
+  "createdAt": "2026-12-03T05:18:14Z",
+  "number": 618,
+  "state": "OPEN",
+  "title": "GYM-84.3 [qa] Follow-up validation: on phone, tablet and web, check the bars and the line against logged"
+ },
+ {
+  "createdAt": "2026-12-03T06:09:12Z",
+  "number": 619,
+  "state": "OPEN",
+  "title": "GYM-85 Workout screen: rest timer and per-exercise notes removed"
+ },
+ {
+  "createdAt": "2026-12-03T06:09:17Z",
+  "number": 620,
+  "state": "OPEN",
+  "title": "GYM-85.1 [expo-app] Leave the rest timer, the per-exercise note box and the \"Your last note\" line out of the W"
+ },
+ {
+  "createdAt": "2026-12-03T06:09:23Z",
+  "number": 621,
+  "state": "OPEN",
+  "title": "GYM-85.2 [postgres] Drop the per-exercise note and rest timer fields from the data model, keeping the whole-wo"
+ },
+ {
+  "createdAt": "2026-12-03T06:09:29Z",
+  "number": 622,
+  "state": "OPEN",
+  "title": "GYM-85.3 [qa] Follow-up validation: on phone, tablet and web, run a workout and confirm there is no rest"
+ },
+ {
+  "createdAt": "2026-12-03T16:16:37Z",
+  "number": 623,
+  "state": "OPEN",
+  "title": "GYM-86 Home: tapping a muscle group selects it, and Next opens Pick exercises"
+ },
+ {
+  "createdAt": "2026-12-03T16:16:41Z",
+  "number": 624,
+  "state": "OPEN",
+  "title": "GYM-86.1 [expo-app] Selectable muscle group tiles on Home, the picked bar with Clear and Next, and passing the"
+ },
+ {
+  "createdAt": "2026-12-03T16:16:46Z",
+  "number": 625,
+  "state": "OPEN",
+  "title": "GYM-86.2 [expo-app] Stack the floating bars on Home so none covers another (picked bar, workout in progress, b"
+ },
+ {
+  "createdAt": "2026-12-03T16:16:50Z",
+  "number": 626,
+  "state": "OPEN",
+  "title": "GYM-86.3 [qa] Follow-up validation: on phone, tablet and web, tap every muscle group on and off, confirm"
+ },
+ {
+  "createdAt": "2026-12-03T16:23:39Z",
+  "number": 627,
+  "state": "OPEN",
+  "title": "GYM-87 Every button does something: wire up the buttons the walkthrough found dead"
+ },
+ {
+  "createdAt": "2026-12-03T16:23:44Z",
+  "number": 628,
+  "state": "OPEN",
+  "title": "GYM-87.1 [expo-app] Favorites, single choice groups, kudos, comment sort, reply and report, suggestion chips a"
+ },
+ {
+  "createdAt": "2026-12-03T16:23:49Z",
+  "number": 629,
+  "state": "OPEN",
+  "title": "GYM-87.2 [expo-app] Invite link, create a challenge and Facebook friends on Social and Leaderboard"
+ },
+ {
+  "createdAt": "2026-12-03T16:23:54Z",
+  "number": 630,
+  "state": "OPEN",
+  "title": "GYM-87.3 [device] Camera and photo picker for Change photo and Take today's photo, plus delete and see all"
+ },
+ {
+  "createdAt": "2026-12-03T16:23:59Z",
+  "number": 631,
+  "state": "OPEN",
+  "title": "GYM-87.4 [qa] Follow-up validation: on phone, tablet and web, tap every button on every screen, confirm "
+ },
+ {
+  "createdAt": "2026-12-03T17:16:19Z",
+  "number": 632,
+  "state": "OPEN",
+  "title": "GYM-88 Workout: every set starts unchecked when you first start"
+ },
+ {
+  "createdAt": "2026-12-03T17:16:23Z",
+  "number": 633,
+  "state": "OPEN",
+  "title": "GYM-88.1 [expo-app] Start every new workout with all sets unchecked and set 1 up next, keeping last time value"
+ },
+ {
+  "createdAt": "2026-12-03T17:16:28Z",
+  "number": 634,
+  "state": "OPEN",
+  "title": "GYM-88.2 [qa] Follow-up validation: on phone, tablet and web, start a new workout and confirm no set is "
+ },
+ {
+  "createdAt": "2026-12-03T18:27:55Z",
+  "number": 635,
+  "state": "OPEN",
+  "title": "GYM-89 Standard sets and reps (gear on \"Your workout\"), up to 10 sets, and per-set weights remembered"
+ },
+ {
+  "createdAt": "2026-12-03T18:28:00Z",
+  "number": 636,
+  "state": "OPEN",
+  "title": "GYM-89.1 [design] Gear button and \"Standard sets and reps\" panel on all three sizes, and the Workout screen "
+ },
+ {
+  "createdAt": "2026-12-03T18:28:04Z",
+  "number": 637,
+  "state": "OPEN",
+  "title": "GYM-89.2 [expo-app] Panel logic: two check boxes, standard minus and plus, set today's exercises to my standar"
+ },
+ {
+  "createdAt": "2026-12-03T18:28:09Z",
+  "number": 638,
+  "state": "OPEN",
+  "title": "GYM-89.3 [expo-app] Workout screen uses the picked number of sets (up to 10) and the per-set starting rules fo"
+ },
+ {
+  "createdAt": "2026-12-03T18:28:14Z",
+  "number": 639,
+  "state": "OPEN",
+  "title": "GYM-89.4 [postgres] Store the user's standard and the two choices, and per-set weight and reps for each exerci"
+ },
+ {
+  "createdAt": "2026-12-03T18:28:18Z",
+  "number": 640,
+  "state": "OPEN",
+  "title": "GYM-89.5 [offline-sync] Save per-set results and the standard offline and sync them later"
+ },
+ {
+  "createdAt": "2026-12-03T18:28:23Z",
+  "number": 641,
+  "state": "OPEN",
+  "title": "GYM-89.6 [qa] Follow-up validation: on phone, tablet and web, check every line of the function review, i"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:02Z",
+  "number": 642,
+  "state": "OPEN",
+  "title": "GYM-90 Edit every set on \"Your workout\", and the same standard settings gear on the Workout screen"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:07Z",
+  "number": 643,
+  "state": "OPEN",
+  "title": "GYM-90.1 [design] Exercise cards with the per-set list and set editor on \"Your workout\", and the gear on the"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:12Z",
+  "number": 644,
+  "state": "OPEN",
+  "title": "GYM-90.2 [expo-app] Per-set editor on \"Your workout\": open one card at a time, summary line, sets minus and pl"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:17Z",
+  "number": 645,
+  "state": "OPEN",
+  "title": "GYM-90.3 [expo-app] Gear on the Workout screen opening the shared \"Standard sets and reps\" panel, with checked"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:22Z",
+  "number": 646,
+  "state": "OPEN",
+  "title": "GYM-90.4 [qa] Follow-up validation: on phone, tablet and web, check every line of the function review"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:27Z",
+  "number": 647,
+  "state": "OPEN",
+  "title": "GYM-91 Workout: add or remove a set, and a removed set comes back with its lift"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:32Z",
+  "number": 648,
+  "state": "OPEN",
+  "title": "GYM-91.1 [expo-app] Add and remove sets on the Workout screen, keeping a removed set's logged lift so it retur"
+ },
+ {
+  "createdAt": "2026-12-03T18:51:37Z",
+  "number": 649,
+  "state": "OPEN",
+  "title": "GYM-91.2 [qa] Follow-up validation: on phone, tablet and web, add up to 10 sets, remove down to 1, remov"
+ },
+ {
+  "createdAt": "2026-12-03T19:10:50Z",
+  "number": 650,
+  "state": "OPEN",
+  "title": "GYM-92 Home with a workout in progress: Resume, Stop workout, groups already selected"
+ },
+ {
+  "createdAt": "2026-12-03T19:10:54Z",
+  "number": 651,
+  "state": "OPEN",
+  "title": "GYM-92.1 [design] Home top card in its two states, and the resume-or-stop question, on all three sizes"
+ },
+ {
+  "createdAt": "2026-12-03T19:10:58Z",
+  "number": 652,
+  "state": "OPEN",
+  "title": "GYM-92.2 [expo-app] Workout in progress on Home: Resume, Stop workout, groups already selected, no bottom bar "
+ },
+ {
+  "createdAt": "2026-12-03T19:11:03Z",
+  "number": 653,
+  "state": "OPEN",
+  "title": "GYM-92.3 [offline-sync] Keep the workout in progress across app restarts, logins and devices, and save checked set"
+ },
+ {
+  "createdAt": "2026-12-03T19:11:08Z",
+  "number": 654,
+  "state": "OPEN",
+  "title": "GYM-92.4 [qa] Follow-up validation: on phone, tablet and web, check every line of the function review, i"
+ },
+ {
+  "createdAt": "2026-12-03T19:43:25Z",
+  "number": 655,
+  "state": "OPEN",
+  "title": "GYM-93 Test-only sign-in buttons (new session, current session), and an unfinished workout from an earlier day"
+ },
+ {
+  "createdAt": "2026-12-03T19:43:30Z",
+  "number": 656,
+  "state": "OPEN",
+  "title": "GYM-93.1 [expo-app] Test-only box on Sign in with the two buttons, and the earlier-day wording on the Home car"
+ },
+ {
+  "createdAt": "2026-12-03T19:43:35Z",
+  "number": 657,
+  "state": "OPEN",
+  "title": "GYM-93.2 [auth] New session and current session test sign-ins: clear or keep the workout in progress for t"
+ },
+ {
+  "createdAt": "2026-12-03T19:43:41Z",
+  "number": 658,
+  "state": "OPEN",
+  "title": "GYM-93.3 [devops] Build flag that removes the test box and buttons from production builds, with a check that"
+ },
+ {
+  "createdAt": "2026-12-03T19:43:47Z",
+  "number": 659,
+  "state": "OPEN",
+  "title": "GYM-93.4 [qa] Follow-up validation: on phone, tablet and web, check every line of the function review, i"
+ },
+ {
+  "createdAt": "2026-12-04T19:33:48Z",
+  "number": 660,
+  "state": "OPEN",
+  "title": "GYM-81.4 [expo-app] Saved workouts list at the top of Pick exercises, with the menu and Stats pointing at it"
+ },
+ {
+  "createdAt": "2026-12-04T19:33:53Z",
+  "number": 661,
+  "state": "OPEN",
+  "title": "GYM-81.5 [qa] Follow-up validation: saved workouts from Stats, the menu and Pick exercises; Home keeps the focus tag and has no weekly row of days"
+ },
+ {
+  "createdAt": "2026-12-04T20:00:43Z",
+  "number": 662,
+  "state": "OPEN",
+  "title": "GYM-94 Pro plan: 10 dollars a month or 100 a year, and exactly what Pro unlocks"
+ },
+ {
+  "createdAt": "2026-12-04T20:00:48Z",
+  "number": 663,
+  "state": "OPEN",
+  "title": "GYM-94.1 [design] Go Pro screen with the two prices and the Pro list, and the locked card for each Pro featu"
+ },
+ {
+  "createdAt": "2026-12-04T20:00:53Z",
+  "number": 664,
+  "state": "OPEN",
+  "title": "GYM-94.2 [postgres] Plan and entitlement tables: which plan a user is on, the six Pro features, the kept usern"
+ },
+ {
+  "createdAt": "2026-12-04T20:00:57Z",
+  "number": 665,
+  "state": "OPEN",
+  "title": "GYM-94.3 [expo-app] Lock and unlock each Pro feature from the user's plan, with the locked card and its Go Pro"
+ },
+ {
+  "createdAt": "2026-12-04T20:01:02Z",
+  "number": 666,
+  "state": "OPEN",
+  "title": "GYM-94.4 [expo-app] Username number: assigned on Free, chosen on Pro, kept for good; profile picture: upload o"
+ },
+ {
+  "createdAt": "2026-12-04T20:01:07Z",
+  "number": 667,
+  "state": "OPEN",
+  "title": "GYM-94.5 [auth] First-login flow assigns the number for Free users in place of the number picker (changes "
+ },
+ {
+  "createdAt": "2026-12-04T20:01:11Z",
+  "number": 668,
+  "state": "OPEN",
+  "title": "GYM-94.6 [qa] Follow-up validation: on phone, tablet and web, check every line of the function review 10"
+ },
+ {
+  "createdAt": "2026-12-04T20:33:36Z",
+  "number": 669,
+  "state": "OPEN",
+  "title": "GYM-99 Ticket clean-up: fix older ticket text that newer tickets and decisions have overtaken"
+ },
+ {
+  "createdAt": "2026-12-04T20:33:40Z",
+  "number": 670,
+  "state": "OPEN",
+  "title": "GYM-99.1 [research] Apply the Part 1 changes to frontend-tickets.md, each found by its exact OLD text"
+ },
+ {
+  "createdAt": "2026-12-04T20:33:45Z",
+  "number": 671,
+  "state": "OPEN",
+  "title": "GYM-99.2 [research] Go through Part 2: apply what Part 1 does not cover, and list anything waiting on a questi"
+ },
+ {
+  "createdAt": "2026-12-04T20:33:50Z",
+  "number": 672,
+  "state": "OPEN",
+  "title": "GYM-99.3 [devops] Update the GitHub issues to match: changed titles and bodies, and close the issues for the"
+ },
+ {
+  "createdAt": "2026-12-04T20:33:55Z",
+  "number": 673,
+  "state": "OPEN",
+  "title": "GYM-99.4 [qa] Follow-up validation: confirm every settled item is applied, search for the old wording of"
+ },
+ {
+  "createdAt": "2026-12-04T20:33:59Z",
+  "number": 674,
+  "state": "CLOSED",
+  "title": "GYM-100 Foundation: the stack, how every ticket is written and tested, and the wire diagram"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:04Z",
+  "number": 675,
+  "state": "CLOSED",
+  "title": "GYM-100.1 [devops] Record the stack (Rust services, React Native with Expo, TypeScript, Postgres on Supabase)"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:09Z",
+  "number": 676,
+  "state": "CLOSED",
+  "title": "GYM-100.2 [devops] Ticket template with the three parts, and the 10-times testing rule added to the check tas"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:13Z",
+  "number": 677,
+  "state": "CLOSED",
+  "title": "GYM-100.3 [research] Run the ticket check again after GYM-94 to GYM-99 are in, and list any control still witho"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:19Z",
+  "number": 678,
+  "state": "CLOSED",
+  "title": "GYM-100.4 [design] Wire diagram of the whole app: every screen, every button, where it leads and its ticket n"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:24Z",
+  "number": 679,
+  "state": "CLOSED",
+  "title": "GYM-100.5 [qa] Follow-up validation: confirm the stack and rules are in the repo, the repeat check is cle"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:28Z",
+  "number": 680,
+  "state": "OPEN",
+  "title": "GYM-95 Navigation on every screen: the gymbro name, the profile button, the account chip, and where Settings, Privacy and Sign out lead"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:33Z",
+  "number": 681,
+  "state": "OPEN",
+  "title": "GYM-95.1 [design] The top bar, tablet rail and computer side menu with the gymbro name, profile button, acco"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:37Z",
+  "number": 682,
+  "state": "OPEN",
+  "title": "GYM-95.2 [expo-app] Wire the gymbro name, profile button, account chip and every menu line to the places liste"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:42Z",
+  "number": 683,
+  "state": "OPEN",
+  "title": "GYM-95.3 [qa] Follow-up validation: on phone, tablet and web, from every one of the 18 screens, use each"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:47Z",
+  "number": 684,
+  "state": "OPEN",
+  "title": "GYM-96 Search on every screen: the top search box on tablet and computer, and where each result opens"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:51Z",
+  "number": 685,
+  "state": "OPEN",
+  "title": "GYM-96.1 [expo-app] Search box in the shared top bar on tablet and computer, with the two kinds of result open"
+ },
+ {
+  "createdAt": "2026-12-04T20:34:56Z",
+  "number": 686,
+  "state": "OPEN",
+  "title": "GYM-96.2 [postgres] Search over all nine muscle groups and the full exercise library, fast enough to answer as"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:00Z",
+  "number": 687,
+  "state": "OPEN",
+  "title": "GYM-96.3 [qa] Follow-up validation: on phone, tablet and web, search from every screen 10 times for an e"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:05Z",
+  "number": 688,
+  "state": "OPEN",
+  "title": "GYM-98 Every button the ticket check found without a clear ticket, screen by screen"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:09Z",
+  "number": 689,
+  "state": "OPEN",
+  "title": "GYM-98.1 [expo-app] Screen 2 Free plan ad: build every line in docs/tickets/GYM-98/02-free-plan-ad.md (10 line"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:15Z",
+  "number": 690,
+  "state": "OPEN",
+  "title": "GYM-98.2 [expo-app] Screen 2a Go Pro: build every line in docs/tickets/GYM-98/02a-go-pro.md (12 lines), leavin"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:20Z",
+  "number": 691,
+  "state": "OPEN",
+  "title": "GYM-98.3 [expo-app] Screen 3 Home: build every line in docs/tickets/GYM-98/03-home.md (9 lines), leaving out a"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:26Z",
+  "number": 692,
+  "state": "OPEN",
+  "title": "GYM-98.4 [expo-app] Screen 4 Pick exercises: build every line in docs/tickets/GYM-98/04-pick-exercises.md (16 "
+ },
+ {
+  "createdAt": "2026-12-04T20:35:31Z",
+  "number": 693,
+  "state": "OPEN",
+  "title": "GYM-98.5 [expo-app] Screen 4a Search all exercises: build every line in docs/tickets/GYM-98/04a-search-all-exe"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:36Z",
+  "number": 694,
+  "state": "OPEN",
+  "title": "GYM-98.6 [expo-app] Screen 5 Workout: build every line in docs/tickets/GYM-98/05-workout.md (16 lines), leavin"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:41Z",
+  "number": 695,
+  "state": "OPEN",
+  "title": "GYM-98.7 [expo-app] Screen 6 Stats: build every line in docs/tickets/GYM-98/06-stats.md (28 lines), leaving ou"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:45Z",
+  "number": 696,
+  "state": "OPEN",
+  "title": "GYM-98.8 [expo-app] Screen 7 Leaderboard: build every line in docs/tickets/GYM-98/07-leaderboard.md (16 lines)"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:50Z",
+  "number": 697,
+  "state": "OPEN",
+  "title": "GYM-98.9 [expo-app] Screen 7a Weight class: build every line in docs/tickets/GYM-98/07a-weight-class.md (10 li"
+ },
+ {
+  "createdAt": "2026-12-04T20:35:55Z",
+  "number": 698,
+  "state": "OPEN",
+  "title": "GYM-98.10 [expo-app] Screen 8 Social: build every line in docs/tickets/GYM-98/08-social.md (22 lines), leaving "
+ },
+ {
+  "createdAt": "2026-12-04T20:35:59Z",
+  "number": 699,
+  "state": "OPEN",
+  "title": "GYM-98.11 [expo-app] Screen 8a Consent: build every line in docs/tickets/GYM-98/08a-consent.md (19 lines), leav"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:05Z",
+  "number": 700,
+  "state": "OPEN",
+  "title": "GYM-98.12 [expo-app] Screen 9 Profile: build every line in docs/tickets/GYM-98/09-profile.md (21 lines), leavin"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:10Z",
+  "number": 701,
+  "state": "OPEN",
+  "title": "GYM-98.13 [expo-app] Screen 9a Progress photos: build every line in docs/tickets/GYM-98/09a-progress-photos.md "
+ },
+ {
+  "createdAt": "2026-12-04T20:36:15Z",
+  "number": 702,
+  "state": "OPEN",
+  "title": "GYM-98.14 [expo-app] Screen 10 AI coach: build every line in docs/tickets/GYM-98/10-ai-coach.md (8 lines), leav"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:19Z",
+  "number": 703,
+  "state": "OPEN",
+  "title": "GYM-98.15 [expo-app] Screen 11 Settings: build every line in docs/tickets/GYM-98/11-settings.md (10 lines), lea"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:24Z",
+  "number": 704,
+  "state": "OPEN",
+  "title": "GYM-98.16 [expo-app] Screen 12 Developer panel: build every line in docs/tickets/GYM-98/12-developer-panel.md ("
+ },
+ {
+  "createdAt": "2026-12-04T20:36:28Z",
+  "number": 705,
+  "state": "OPEN",
+  "title": "GYM-98.17 [expo-app] Screen 13 Menu: build every line in docs/tickets/GYM-98/13-menu.md (11 lines), leaving out"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:33Z",
+  "number": 706,
+  "state": "OPEN",
+  "title": "GYM-98.18 [design] Add to the designs the things these files call for that the mockup does not show (for exam"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:37Z",
+  "number": 707,
+  "state": "OPEN",
+  "title": "GYM-98.19 [qa] Follow-up validation: on phone, tablet and web, check every function review line in the 17"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:42Z",
+  "number": 708,
+  "state": "OPEN",
+  "title": "GYM-97 Sign in: every button on the screen, new accounts, the email link, and what happens when sign-in fails"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:46Z",
+  "number": 709,
+  "state": "OPEN",
+  "title": "GYM-97.1 [auth] Sign-in methods on the screen: Apple, Google, Facebook, email with password, and the email"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:52Z",
+  "number": 710,
+  "state": "OPEN",
+  "title": "GYM-97.2 [auth] Create account and the first-login step: profile name picked, number assigned"
+ },
+ {
+  "createdAt": "2026-12-04T20:36:56Z",
+  "number": 711,
+  "state": "OPEN",
+  "title": "GYM-97.3 [expo-app] The Sign in screen: every button and box, the messages after each action, and the two-fact"
+ },
+ {
+  "createdAt": "2026-12-04T20:37:01Z",
+  "number": 712,
+  "state": "OPEN",
+  "title": "GYM-97.4 [qa] Follow-up validation: on phone, tablet and web, use every button on Sign in 10 times, incl"
+ },
+ {
+  "createdAt": "2026-12-04T20:37:06Z",
+  "number": 713,
+  "state": "OPEN",
+  "title": "Steve asks: 101 open questions from the ticket check of 2026-12-04"
+ },
+ {
+  "createdAt": "2026-12-05T18:09:35Z",
+  "number": 714,
+  "state": "OPEN",
+  "title": "GYM-101 Password rule on Create account: 12 characters, a letter of any case, a number and a symbol"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:14Z",
+  "number": 715,
+  "state": "OPEN",
+  "title": "GYM-102 New accounts must confirm their email before using the app"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:18Z",
+  "number": 716,
+  "state": "OPEN",
+  "title": "GYM-103 Create account with an email that already has an account, with a warning email to the owner on a wrong password"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:22Z",
+  "number": 717,
+  "state": "OPEN",
+  "title": "GYM-104 Emailed sign-in link for an email with no account makes the account when opened"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:26Z",
+  "number": 718,
+  "state": "OPEN",
+  "title": "GYM-105 The emailed sign-in link opens the gymbro app on a phone, or the browser when the app is not installed"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:30Z",
+  "number": 719,
+  "state": "OPEN",
+  "title": "GYM-106 Sign-in link works for 1 hour"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:34Z",
+  "number": 720,
+  "state": "OPEN",
+  "title": "GYM-107 Another sign-in link can be sent after 20 seconds"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:38Z",
+  "number": 721,
+  "state": "OPEN",
+  "title": "GYM-108 One message when the email or password is wrong"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:42Z",
+  "number": 722,
+  "state": "OPEN",
+  "title": "GYM-109 Sign-in problems: short plain messages, and no message when the person backs out"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:46Z",
+  "number": 723,
+  "state": "OPEN",
+  "title": "GYM-110 Add a \"Forgot password?\" link to Sign in"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:50Z",
+  "number": 724,
+  "state": "OPEN",
+  "title": "GYM-111 New Free user: profile name, then Home, no ad on the very first sign-in"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:54Z",
+  "number": 725,
+  "state": "OPEN",
+  "title": "GYM-112 Go Pro from the ad, then leave without paying: Home, and today's ad counts as shown"
+ },
+ {
+  "createdAt": "2026-12-05T18:10:58Z",
+  "number": 726,
+  "state": "OPEN",
+  "title": "GYM-113 Go Pro page: Stay on Free and Back open Home, and the ad does not return that day"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:02Z",
+  "number": 727,
+  "state": "OPEN",
+  "title": "GYM-114 Restore purchases link on the Go Pro page"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:06Z",
+  "number": 728,
+  "state": "OPEN",
+  "title": "GYM-115 Manage subscription button in the settings part of Profile"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:10Z",
+  "number": 729,
+  "state": "OPEN",
+  "title": "GYM-116 Go Pro page for an account that is already Pro: plan and renewal date"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:14Z",
+  "number": 730,
+  "state": "OPEN",
+  "title": "GYM-117 Cancelled Pro runs to the end of the paid period, with the end date and days left shown"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:18Z",
+  "number": 731,
+  "state": "OPEN",
+  "title": "GYM-118 Home: Start workout uses the exercises picked today, or the card's plan if nothing is picked"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:22Z",
+  "number": 732,
+  "state": "OPEN",
+  "title": "GYM-119 Home: Start workout asks first when muscle group tiles are selected"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:26Z",
+  "number": 733,
+  "state": "OPEN",
+  "title": "GYM-120 Home search: a muscle group result opens Pick exercises with that group selected"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:30Z",
+  "number": 734,
+  "state": "OPEN",
+  "title": "GYM-121 Home: the Last session card is a locked card with Go Pro on the Free plan"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:34Z",
+  "number": 735,
+  "state": "OPEN",
+  "title": "GYM-122 Phone search box on Pick exercises works like the main search"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:38Z",
+  "number": 736,
+  "state": "OPEN",
+  "title": "GYM-123 Pick exercises: Cardio and Stretching show Coming soon until their lists are built"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:42Z",
+  "number": 737,
+  "state": "OPEN",
+  "title": "GYM-124 Remove the Download for offline button from Pick exercises"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:46Z",
+  "number": 738,
+  "state": "OPEN",
+  "title": "GYM-125 Loading a saved workout asks first, then replaces today's picks"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:50Z",
+  "number": 739,
+  "state": "OPEN",
+  "title": "GYM-126 Loading a saved workout opens Your workout"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:54Z",
+  "number": 740,
+  "state": "OPEN",
+  "title": "GYM-127 Remove button on each saved workout, with a question first"
+ },
+ {
+  "createdAt": "2026-12-05T18:11:58Z",
+  "number": 741,
+  "state": "OPEN",
+  "title": "GYM-128 Saved workouts list: show how to save one when it is empty"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:02Z",
+  "number": 742,
+  "state": "OPEN",
+  "title": "GYM-129 Search all exercises: Recent is every exercise done in the last 30 days, newest first"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:06Z",
+  "number": 743,
+  "state": "OPEN",
+  "title": "GYM-130 Sheets cover the navigation until they are closed"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:10Z",
+  "number": 744,
+  "state": "OPEN",
+  "title": "GYM-131 Search all exercises: a star on every row that never covers the name"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:14Z",
+  "number": 745,
+  "state": "OPEN",
+  "title": "GYM-132 Leaderboard \"Pick an exercise\": search box and list only"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:18Z",
+  "number": 746,
+  "state": "OPEN",
+  "title": "GYM-133 Ask the coach opens with \"About (exercise name): \" in the message box"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:23Z",
+  "number": 747,
+  "state": "OPEN",
+  "title": "GYM-134 All exercises link opens Pick exercises on this exercise's muscle group"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:28Z",
+  "number": 748,
+  "state": "OPEN",
+  "title": "GYM-135 Any user can add a YouTube link, and it shows after the app team approves it"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:32Z",
+  "number": 749,
+  "state": "OPEN",
+  "title": "GYM-136 A reply to a comment notifies the person who wrote it"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:36Z",
+  "number": 750,
+  "state": "OPEN",
+  "title": "GYM-137 Set limits: reps up to 999, weight up to 9,999 lb"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:40Z",
+  "number": 751,
+  "state": "OPEN",
+  "title": "GYM-138 New ticket: typed decimals on weight, reps and the count of sets, with a \"half set\" last row"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:44Z",
+  "number": 752,
+  "state": "OPEN",
+  "title": "GYM-139 Share on Stats shares that one workout even when \"Workouts done\" is off"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:48Z",
+  "number": 753,
+  "state": "OPEN",
+  "title": "GYM-140 The workout note on Stats is private and never shown to friends"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:52Z",
+  "number": 754,
+  "state": "OPEN",
+  "title": "GYM-141 Stats: Save as a workout saves and stays on Stats"
+ },
+ {
+  "createdAt": "2026-12-05T18:12:57Z",
+  "number": 755,
+  "state": "OPEN",
+  "title": "GYM-142 \"Where you left off\" on Stats shows only while sets are unchecked"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:02Z",
+  "number": 756,
+  "state": "OPEN",
+  "title": "GYM-143 Favorites row shows \"Not done in N days\" when the exercise was not done in the last 7 days"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:06Z",
+  "number": 757,
+  "state": "OPEN",
+  "title": "GYM-144 Stats from the menu shows the last finished workout when there is no workout today"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:10Z",
+  "number": 758,
+  "state": "OPEN",
+  "title": "GYM-145 Free summary: Done opens the Leaderboard with its locked card"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:15Z",
+  "number": 759,
+  "state": "OPEN",
+  "title": "GYM-146 Free summary: add Back to the workout"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:19Z",
+  "number": 760,
+  "state": "OPEN",
+  "title": "GYM-147 Leaderboard: no Report button in the first build"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:24Z",
+  "number": 761,
+  "state": "OPEN",
+  "title": "GYM-148 World ranking: age group picker with ten groups by decade, and year of birth in Profile"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:28Z",
+  "number": 762,
+  "state": "OPEN",
+  "title": "GYM-149 Leaderboard: no video proof on held lifts in the first build"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:32Z",
+  "number": 763,
+  "state": "OPEN",
+  "title": "GYM-150 Leaderboard on Free: locked card only, no numbers"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:36Z",
+  "number": 764,
+  "state": "OPEN",
+  "title": "GYM-151 Leaderboard: lifts logged on Pro stay after cancelling, lifts logged on Free show only once Pro is paid again"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:40Z",
+  "number": 765,
+  "state": "OPEN",
+  "title": "GYM-152 Weight class stars: a saved marker on the 7a list only, nothing on the Leaderboard"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:44Z",
+  "number": 766,
+  "state": "OPEN",
+  "title": "GYM-153 Challenges move to a future layer, and the challenge card and button are hidden in the first build"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:48Z",
+  "number": 767,
+  "state": "OPEN",
+  "title": "GYM-154 What a challenge measures: put off with challenges, question kept open"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:52Z",
+  "number": 768,
+  "state": "OPEN",
+  "title": "GYM-155 Joining a challenge: put off with challenges, question kept open"
+ },
+ {
+  "createdAt": "2026-12-05T18:13:56Z",
+  "number": 769,
+  "state": "OPEN",
+  "title": "GYM-156 Challenges on Free or Pro: put off with challenges, question kept open"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:00Z",
+  "number": 770,
+  "state": "OPEN",
+  "title": "GYM-157 Social: From Facebook shows for everyone and connects their Facebook account"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:04Z",
+  "number": 771,
+  "state": "OPEN",
+  "title": "GYM-158 Social page: friend search box, Friend requests list and My friends list"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:09Z",
+  "number": 772,
+  "state": "OPEN",
+  "title": "GYM-159 Friend requests: add a Decline button next to Accept"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:14Z",
+  "number": 773,
+  "state": "OPEN",
+  "title": "GYM-160 \"Show my QR code\" button for adding friends, on Social and on Profile"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:18Z",
+  "number": 774,
+  "state": "OPEN",
+  "title": "GYM-161 Friends' activity: a friend's name opens their profile"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:22Z",
+  "number": 775,
+  "state": "OPEN",
+  "title": "GYM-162 Find friends in a web browser: keep From your contacts with a short note, and From Google and From Facebook"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:26Z",
+  "number": 776,
+  "state": "OPEN",
+  "title": "GYM-163 Consent screens: mockup wording with headings and the Profile line"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:30Z",
+  "number": 777,
+  "state": "OPEN",
+  "title": "GYM-164 Profile: new \"Contacts\" card with the contacts switch and \"Delete my contact matches\""
+ },
+ {
+  "createdAt": "2026-12-05T18:14:34Z",
+  "number": 778,
+  "state": "OPEN",
+  "title": "GYM-165 Profile, Body section: height saves with a Save button and also on leaving"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:38Z",
+  "number": 779,
+  "state": "OPEN",
+  "title": "GYM-166 Profile: height allowed from 3 ft 0 to 8 ft 11 (91 to 272 cm)"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:42Z",
+  "number": 780,
+  "state": "OPEN",
+  "title": "GYM-167 Disconnect Facebook when it is the only sign-in: set an email and password first"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:46Z",
+  "number": 781,
+  "state": "OPEN",
+  "title": "GYM-168 Disconnect Facebook keeps friends already added"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:50Z",
+  "number": 782,
+  "state": "OPEN",
+  "title": "GYM-169 Free user renames into a taken name and number: the app gives a new number"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:54Z",
+  "number": 783,
+  "state": "OPEN",
+  "title": "GYM-170 Name or number can change once every 30 days"
+ },
+ {
+  "createdAt": "2026-12-05T18:14:58Z",
+  "number": 784,
+  "state": "OPEN",
+  "title": "GYM-171 Posted photo comparison shows friends just the two photos; the What changed text stays private"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:02Z",
+  "number": 785,
+  "state": "OPEN",
+  "title": "GYM-172 Post this comparison and the Profile Progress photos switch are two separate settings"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:06Z",
+  "number": 786,
+  "state": "OPEN",
+  "title": "GYM-173 Progress photos: last time against today only, no pick-any-two in the first build"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:10Z",
+  "number": 787,
+  "state": "OPEN",
+  "title": "GYM-174 Progress photo date is fixed to the day it was added"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:14Z",
+  "number": 788,
+  "state": "OPEN",
+  "title": "GYM-175 Ask permission before the first photo comparison"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:18Z",
+  "number": 789,
+  "state": "OPEN",
+  "title": "GYM-176 Free plan: the side by side photo view is locked, not only the What changed card"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:22Z",
+  "number": 790,
+  "state": "OPEN",
+  "title": "GYM-177 Accepted AI coach workout shows at the top of Saved workouts in Pick exercises"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:26Z",
+  "number": 791,
+  "state": "OPEN",
+  "title": "GYM-178 Change it updates the \"Your next workout\" card at the top"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:30Z",
+  "number": 792,
+  "state": "OPEN",
+  "title": "GYM-179 AI coach replies are text only in the first build"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:34Z",
+  "number": 793,
+  "state": "OPEN",
+  "title": "GYM-180 Workout settings: Style is one pick out of ten, default Full body"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:38Z",
+  "number": 794,
+  "state": "OPEN",
+  "title": "GYM-181 Workout settings: Save button, and leaving with Back also saves"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:42Z",
+  "number": 795,
+  "state": "OPEN",
+  "title": "GYM-182 Workout settings: Save goes back to where the user came from"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:46Z",
+  "number": 796,
+  "state": "OPEN",
+  "title": "GYM-183 The picked style sets the gear's standard sets and reps, with a line on the gear that says so"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:51Z",
+  "number": 797,
+  "state": "OPEN",
+  "title": "GYM-184 Developer panel: Edit first fills \"What should happen?\" with Claude's draft"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:55Z",
+  "number": 798,
+  "state": "OPEN",
+  "title": "GYM-185 Developer panel: other developers see the list of names, with no Remove and no Give"
+ },
+ {
+  "createdAt": "2026-12-05T18:15:58Z",
+  "number": 799,
+  "state": "OPEN",
+  "title": "GYM-186 Menu: the \"New\" tag on AI coach goes away after the first open"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:02Z",
+  "number": 800,
+  "state": "OPEN",
+  "title": "GYM-187 Menu: a Pro user sees their plan on the full line where Free users see Go Pro"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:06Z",
+  "number": 801,
+  "state": "OPEN",
+  "title": "GYM-188 Menu: Go Pro is a full line, the first line under the header"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:10Z",
+  "number": 802,
+  "state": "OPEN",
+  "title": "GYM-189 Menu: Saved workouts line shows no number until a workout is saved"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:14Z",
+  "number": 803,
+  "state": "OPEN",
+  "title": "GYM-190 Menu: Exercises is the first line on phone and tablet, above Profile"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:18Z",
+  "number": 804,
+  "state": "OPEN",
+  "title": "GYM-191 Leaderboard: sort by either column, opens on weight moved, opening sort is a setting"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:22Z",
+  "number": 805,
+  "state": "OPEN",
+  "title": "GYM-192 Saved workouts: a finished workout is saved only when the user taps Save as a workout"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:26Z",
+  "number": 806,
+  "state": "OPEN",
+  "title": "GYM-193 100 exercise model test: seven strength groups now, Cardio and Stretching later"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:30Z",
+  "number": 807,
+  "state": "OPEN",
+  "title": "GYM-194 Screen 11 is one screen called Workout settings"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:34Z",
+  "number": 808,
+  "state": "OPEN",
+  "title": "GYM-195 One goal only, shown as the focus tag on Home"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:38Z",
+  "number": 809,
+  "state": "OPEN",
+  "title": "GYM-196 AI coach: one button, Add to today's workout"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:42Z",
+  "number": 810,
+  "state": "OPEN",
+  "title": "GYM-197 A number chosen on Pro is held for good, and others with the same name are told it is taken (add to GYM-94)"
+ },
+ {
+  "createdAt": "2026-12-05T18:16:46Z",
+  "number": 811,
+  "state": "OPEN",
+  "title": "GYM-198 A Free friend can see a Pro friend's posted photo comparison"
+ },
+ {
+  "createdAt": "2026-12-06T00:16:22Z",
+  "number": 812,
+  "state": "OPEN",
+  "title": "GYM-200 GYM-200 Email and phone notification 30, 14 and 3 days before a cancelled Pro ends"
+ },
+ {
+  "createdAt": "2026-12-06T00:16:23Z",
+  "number": 813,
+  "state": "OPEN",
+  "title": "GYM-201 GYM-201 Recently removed workouts: a removed saved workout can be restored for 30 days"
+ },
+ {
+  "createdAt": "2026-12-06T00:16:25Z",
+  "number": 814,
+  "state": "OPEN",
+  "title": "GYM-202 GYM-202 Switching lb and kg converts past workouts, stats and the Leaderboard"
+ },
+ {
+  "createdAt": "2026-12-06T00:16:26Z",
+  "number": 815,
+  "state": "OPEN",
+  "title": "GYM-203 GYM-203 Record celebration when a set beats a record"
+ },
+ {
+  "createdAt": "2026-12-06T00:16:27Z",
+  "number": 816,
+  "state": "OPEN",
+  "title": "GYM-204 GYM-204 Declined friend request: 10 second Undo and the 30 day rule"
+ },
+ {
+  "createdAt": "2026-12-06T00:16:41Z",
+  "number": 817,
+  "state": "OPEN",
+  "title": "GYM-199 Home: a Pro ends card in the last 14 days of a cancelled Pro"
+ },
+ {
+  "createdAt": "2026-12-06T05:07:03Z",
+  "number": 818,
+  "state": "OPEN",
+  "title": "GYM-205 Remove button takes down a posted photo comparison"
+ },
+ {
+  "createdAt": "2026-12-06T05:07:05Z",
+  "number": 819,
+  "state": "OPEN",
+  "title": "GYM-206 Pick exercises: a Starred only switch on phone, tablet and computer"
+ },
+ {
+  "createdAt": "2026-12-06T05:07:06Z",
+  "number": 820,
+  "state": "OPEN",
+  "title": "GYM-207 Delete all my photos button on the All my photos list"
+ },
+ {
+  "createdAt": "2026-12-11T19:48:03Z",
+  "number": 846,
+  "state": "OPEN",
+  "title": "GYM-272 Week calendar: flip between days, see which days you trained, page back a week or two"
+ },
+ {
+  "createdAt": "2026-12-11T19:48:17Z",
+  "number": 847,
+  "state": "OPEN",
+  "title": "Research: compare gymbro with the openGym website"
+ },
+ {
+  "createdAt": "2026-12-11T19:48:26Z",
+  "number": 848,
+  "state": "OPEN",
+  "title": "Research: compare gymbro with openGym repo"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:43Z",
+  "number": 849,
+  "state": "OPEN",
+  "title": "GYM-208 Delete account: a button in Profile that asks twice, removes everything and signs out"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:46Z",
+  "number": 850,
+  "state": "OPEN",
+  "title": "GYM-211 Ticket audit: every merged pull request and commit is attached to a ticket"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:48Z",
+  "number": 851,
+  "state": "OPEN",
+  "title": "GYM-212 Parallel build process: twelve app screens built side by side, one tap approves the batch"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:50Z",
+  "number": 852,
+  "state": "OPEN",
+  "title": "GYM-213 Joining pass: the wave 1 screens talk to each other, and the final validation fixes"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:53Z",
+  "number": 853,
+  "state": "OPEN",
+  "title": "GYM-214 Server base and the wave 1 database join, pushed to gymbro-dev"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:55Z",
+  "number": 854,
+  "state": "OPEN",
+  "title": "GYM-215 Rust api core: token checks, database access as the user, /health, /v1/me, Delete account route"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:57Z",
+  "number": 855,
+  "state": "OPEN",
+  "title": "GYM-216 Rust worker and outside clients: scheduled jobs, Claude, GitHub, RevenueCat, Resend, Expo push"
+ },
+ {
+  "createdAt": "2026-12-11T21:25:59Z",
+  "number": 856,
+  "state": "OPEN",
+  "title": "GYM-217 Server wave 1 full join: one Rust workspace, secrets kept out of git, server CI on main"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:01Z",
+  "number": 857,
+  "state": "OPEN",
+  "title": "GYM-218 Server wave 2 Phase 0: the contracts every stream builds against"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:04Z",
+  "number": 858,
+  "state": "OPEN",
+  "title": "GYM-219 Deploy prep for the Rust services (no deploy): two-step developer check, images, worker config, key check"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:06Z",
+  "number": 859,
+  "state": "OPEN",
+  "title": "GYM-220 push.sh: migrations pushed in the right order, each with its version record"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:08Z",
+  "number": 860,
+  "state": "OPEN",
+  "title": "GYM-221 Server wave 2 integration and validator fixes"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:11Z",
+  "number": 861,
+  "state": "OPEN",
+  "title": "GYM-222 Local switch-on end to end: the app, the Rust api and Postgres running together on one machine"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:13Z",
+  "number": 862,
+  "state": "OPEN",
+  "title": "GYM-223 Developer panel: creating a ticket is safe to send twice and never holds the database while GitHub works"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:15Z",
+  "number": 863,
+  "state": "OPEN",
+  "title": "GYM-224 AI coach: suggestions can come from the whole exercise library, not only the first 400"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:17Z",
+  "number": 864,
+  "state": "OPEN",
+  "title": "GYM-225 Leaderboard weight class from the person's logged body weight"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:20Z",
+  "number": 865,
+  "state": "OPEN",
+  "title": "GYM-226 Records and the comparison with last time show on screen when the server is on"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:22Z",
+  "number": 866,
+  "state": "OPEN",
+  "title": "GYM-227 Create account opens its own screen"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:24Z",
+  "number": 867,
+  "state": "OPEN",
+  "title": "GYM-228 Forgot password opens its own screen"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:26Z",
+  "number": 868,
+  "state": "OPEN",
+  "title": "GYM-235 The top 50 exercises go into the app first"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:28Z",
+  "number": 869,
+  "state": "OPEN",
+  "title": "GYM-236 Muscle group pictures on the group tiles"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:31Z",
+  "number": 870,
+  "state": "OPEN",
+  "title": "GYM-237 A still picture of each top 50 exercise"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:33Z",
+  "number": 871,
+  "state": "OPEN",
+  "title": "GYM-238 The 3D model player in the app"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:35Z",
+  "number": 872,
+  "state": "OPEN",
+  "title": "GYM-239 Research and test each of the top 50"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:37Z",
+  "number": 873,
+  "state": "OPEN",
+  "title": "GYM-240 The next 200 exercises (the top 250)"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:40Z",
+  "number": 874,
+  "state": "OPEN",
+  "title": "GYM-241 Exercise models from Supabase Storage, downloaded and saved for offline use"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:42Z",
+  "number": 875,
+  "state": "OPEN",
+  "title": "GYM-242 Research and test each of the next 200"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:44Z",
+  "number": 876,
+  "state": "OPEN",
+  "title": "GYM-243 Thumbs and fists close fully on held bars, dumbbells and handles (after the MVP)"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:47Z",
+  "number": 877,
+  "state": "OPEN",
+  "title": "GYM-244 Push notifications: device token, register at sign in, and the sends for GYM-200 and GYM-136"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:49Z",
+  "number": 878,
+  "state": "OPEN",
+  "title": "GYM-245 Store builds: EAS profiles, app ids, permission wording, dev client"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:51Z",
+  "number": 879,
+  "state": "OPEN",
+  "title": "GYM-246 Production go-live: Rust api and worker on Fly, paid Supabase production project, Resend for sign-in email, server switch on in release builds"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:53Z",
+  "number": 880,
+  "state": "OPEN",
+  "title": "GYM-247 Store listing and compliance: privacy policy, terms, account deletion page, privacy labels, age rating, store text and screenshots"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:55Z",
+  "number": 881,
+  "state": "OPEN",
+  "title": "GYM-248 Back goes where you came from, everywhere"
+ },
+ {
+  "createdAt": "2026-12-11T21:26:58Z",
+  "number": 882,
+  "state": "OPEN",
+  "title": "GYM-249 Saved workout detail screen: Start, Edit and Share"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:00Z",
+  "number": 883,
+  "state": "OPEN",
+  "title": "GYM-250 Set logger stays in view, and section chips under the exercise name"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:02Z",
+  "number": 884,
+  "state": "OPEN",
+  "title": "GYM-251 Coach and Stats open as a sheet over your workout"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:04Z",
+  "number": 885,
+  "state": "OPEN",
+  "title": "GYM-252 Menu: the same menu on phone, tablet and computer"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:07Z",
+  "number": 886,
+  "state": "OPEN",
+  "title": "GYM-253 Workout finish, summary, then Save or Share, as one smooth path"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:09Z",
+  "number": 887,
+  "state": "OPEN",
+  "title": "GYM-254 Home hierarchy: one main action, then the tiles, then your workouts, then a small stats glance"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:11Z",
+  "number": 888,
+  "state": "OPEN",
+  "title": "GYM-255 Readability and tap targets on every screen"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:13Z",
+  "number": 889,
+  "state": "OPEN",
+  "title": "GYM-256 Signing in brings back everything you did before"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:15Z",
+  "number": 890,
+  "state": "OPEN",
+  "title": "GYM-257 Everything you do is saved on the phone"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:18Z",
+  "number": 891,
+  "state": "OPEN",
+  "title": "GYM-258 Coming back to an unfinished workout"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:20Z",
+  "number": 892,
+  "state": "OPEN",
+  "title": "GYM-259 Research: how other apps handle an unfinished workout"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:22Z",
+  "number": 893,
+  "state": "OPEN",
+  "title": "GYM-260 Developer and admin roles on the back end, and a Developer panel that really works"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:24Z",
+  "number": 894,
+  "state": "OPEN",
+  "title": "GYM-261 Back end and sessions group: research first, Ryan signs off, then build"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:26Z",
+  "number": 895,
+  "state": "OPEN",
+  "title": "GYM-262 Paying on a computer, with plan and payment history on the profile"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:29Z",
+  "number": 896,
+  "state": "OPEN",
+  "title": "GYM-263 Testing everything from the 2026-12-09 session"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:31Z",
+  "number": 897,
+  "state": "OPEN",
+  "title": "GYM-264 Production database, separate from the test one"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:33Z",
+  "number": 898,
+  "state": "OPEN",
+  "title": "GYM-265 Email service for sign-up, reset and notice emails"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:35Z",
+  "number": 899,
+  "state": "OPEN",
+  "title": "GYM-266 3D model storage and upload"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:37Z",
+  "number": 900,
+  "state": "OPEN",
+  "title": "GYM-267 Sign in with Apple, Google and Facebook"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:40Z",
+  "number": 901,
+  "state": "OPEN",
+  "title": "GYM-268 Push notification keys and sending"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:42Z",
+  "number": 902,
+  "state": "OPEN",
+  "title": "GYM-269 Backups, error tracking and monitoring"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:44Z",
+  "number": 903,
+  "state": "OPEN",
+  "title": "GYM-270 Abuse limits and photo checks"
+ },
+ {
+  "createdAt": "2026-12-11T21:27:46Z",
+  "number": 904,
+  "state": "OPEN",
+  "title": "GYM-271 Rework the wire diagram to include the back end and everything from 2026-12-09"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:34Z",
+  "number": 905,
+  "state": "CLOSED",
+  "title": "Idea (openGym 1/19): Give me a workout: picks the muscle groups you haven't trained lately and fills them with fresh exercises"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:34Z",
+  "number": 906,
+  "state": "CLOSED",
+  "title": "Idea (openGym 2/19): Not trained lately: card listing muscle groups by days since last trained"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:35Z",
+  "number": 907,
+  "state": "OPEN",
+  "title": "Idea (openGym 3/19): Variations of this: similar exercises for every library exercise"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:36Z",
+  "number": 908,
+  "state": "OPEN",
+  "title": "Idea (openGym 4/19): Fresh ideas row and a Never tried filter in every muscle group list"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:37Z",
+  "number": 909,
+  "state": "CLOSED",
+  "title": "Idea (openGym 5/19): Workout ideas list: 36 ready-made workouts with sets and reps, loaded with one tap"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:37Z",
+  "number": 910,
+  "state": "OPEN",
+  "title": "Idea (openGym 6/19): Better equipment filter: split Other into real types and add a my gym kit list"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:38Z",
+  "number": 911,
+  "state": "OPEN",
+  "title": "Idea (openGym 7/19): Smarter search: typo tolerant, gym shorthand, common lifts first"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:39Z",
+  "number": 912,
+  "state": "OPEN",
+  "title": "Idea (openGym 8/19): Past workouts list: open, edit, backfill or type in a session"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:40Z",
+  "number": 913,
+  "state": "OPEN",
+  "title": "Idea (openGym 9/19): Year calendar and per-exercise history"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:41Z",
+  "number": 914,
+  "state": "OPEN",
+  "title": "Idea (openGym 10/19): Export and import: spreadsheet of every set, history from Strong, Hevy and FitNotes"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:42Z",
+  "number": 915,
+  "state": "OPEN",
+  "title": "Idea (openGym 11/19): Better set data: warm-up flag, four record kinds, supersets saved, up to 20 sets"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:42Z",
+  "number": 916,
+  "state": "OPEN",
+  "title": "Idea (openGym 12/19): Faster logging: one-tap sets, last time's numbers per set, screen stays awake"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:43Z",
+  "number": 917,
+  "state": "OPEN",
+  "title": "Idea (openGym 13/19): Numbers you can trust: decimal comma, odd-jump check, time zones, workout length"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:44Z",
+  "number": 918,
+  "state": "OPEN",
+  "title": "Idea (openGym 14/19): Decision: phone-only mode by default, sign-in optional"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:44Z",
+  "number": 919,
+  "state": "OPEN",
+  "title": "Idea (openGym 15/19): Decision: on/off switches to hide Social, Leaderboard, AI coach and Pro"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:45Z",
+  "number": 920,
+  "state": "OPEN",
+  "title": "Idea (openGym 16/19): Decision: free history, drop the Pro lock on Last session, ads and Pro on hold"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:46Z",
+  "number": 921,
+  "state": "CLOSED",
+  "title": "Idea (openGym 17/19): Decision: cheap hosting, free Supabase, no Fly.io, models on Cloudflare R2"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:46Z",
+  "number": 922,
+  "state": "OPEN",
+  "title": "Idea (openGym 18/19): Decision: AI coach optional, off by default or bring your own key"
+ },
+ {
+  "createdAt": "2026-12-11T21:28:47Z",
+  "number": 923,
+  "state": "OPEN",
+  "title": "Idea (openGym 19/19): Decision: lighter process until there are users"
+ },
+ {
+  "createdAt": "2026-12-11T21:39:05Z",
+  "number": 924,
+  "state": "OPEN",
+  "title": "AI coach scale-up 1/4 (later): track coach cost on Ryan's account, $100 monthly cap, alerts at $50, $80 and $95"
+ },
+ {
+  "createdAt": "2026-12-11T21:39:06Z",
+  "number": 925,
+  "state": "OPEN",
+  "title": "AI coach scale-up 2/4 (later): decide the switch point, when the coach stops running only on Ryan's account"
+ },
+ {
+  "createdAt": "2026-12-11T21:39:06Z",
+  "number": 926,
+  "state": "OPEN",
+  "title": "AI coach scale-up 3/4 (later): hybrid coach, run on each user's own Claude account or Pro messages on Ryan's account"
+ },
+ {
+  "createdAt": "2026-12-11T21:39:07Z",
+  "number": 927,
+  "state": "OPEN",
+  "title": "AI coach scale-up 4/4 (later): limits and costs that scale without an app update"
+ },
+ {
+  "createdAt": "2026-12-11T21:41:57Z",
+  "number": 928,
+  "state": "OPEN",
+  "title": "Idea (openGym site 11): smaller 3D files on Supabase Storage now; move them to Cloudflare R2 later when users grow"
+ },
+ {
+  "createdAt": "2026-12-11T21:41:58Z",
+  "number": 929,
+  "state": "CLOSED",
+  "title": "Idea (openGym site 15): small body picture on each workout card showing the muscle groups it hits"
+ },
+ {
+  "createdAt": "2026-12-11T21:42:00Z",
+  "number": 930,
+  "state": "OPEN",
+  "title": "Idea (openGym site 16): save workouts and weigh-ins to Apple Health and Health Connect, and a home-screen widget for this week"
+ },
+ {
+  "createdAt": "2026-12-11T21:49:32Z",
+  "number": 931,
+  "state": "OPEN",
+  "title": "Idea: more ready-made workout examples with sets and reps, covering a large share of the library"
+ },
+ {
+  "createdAt": "2026-12-11T21:49:33Z",
+  "number": 932,
+  "state": "OPEN",
+  "title": "Idea (later): set default sets and reps from what users actually do, using app analytics"
+ },
+ {
+  "createdAt": "2026-12-11T21:49:34Z",
+  "number": 933,
+  "state": "CLOSED",
+  "title": "Idea: Settings option to show Push, Pull, Legs tags on workouts (off by default)"
+ },
+ {
+  "createdAt": "2026-12-11T22:10:00Z",
+  "number": 936,
+  "state": "OPEN",
+  "title": "Later: bring back the Free plan (everyone is Pro for now, Free is kept, not deleted)"
+ },
+ {
+  "createdAt": "2026-12-11T23:02:11Z",
+  "number": 963,
+  "state": "CLOSED",
+  "title": "GYM-273 Workout ideas: a list of ready-made workouts to browse, filter and load in one tap"
+ },
+ {
+  "createdAt": "2026-12-11T23:02:12Z",
+  "number": 964,
+  "state": "CLOSED",
+  "title": "GYM-274 Surprise me: Pick exercises picks a fresh set for you, with a re-roll on each row"
+ },
+ {
+  "createdAt": "2026-12-11T23:02:13Z",
+  "number": 965,
+  "state": "CLOSED",
+  "title": "GYM-275 New to you and Not done lately filters across the whole exercise library"
+ },
+ {
+  "createdAt": "2026-12-11T23:02:14Z",
+  "number": 966,
+  "state": "CLOSED",
+  "title": "GYM-276 Due for a turn: each muscle group tile shows how long since you trained it"
+ },
+ {
+  "createdAt": "2026-12-11T23:02:14Z",
+  "number": 967,
+  "state": "CLOSED",
+  "title": "GYM-277 Workout history: every past workout in a list, and the last 10 sessions on each exercise page"
+ },
+ {
+  "createdAt": "2026-12-12T01:21:53Z",
+  "number": 968,
+  "state": "CLOSED",
+  "title": "GYM-278 Leaderboards shows Go Pro, but everyone is Pro for now"
+ },
+ {
+  "createdAt": "2026-12-12T01:21:54Z",
+  "number": 969,
+  "state": "CLOSED",
+  "title": "GYM-279 Stats shows Go Pro, but everyone is Pro for now"
+ },
+ {
+  "createdAt": "2026-12-12T01:21:54Z",
+  "number": 970,
+  "state": "CLOSED",
+  "title": "GYM-280 Home: plan workouts on future days in the week calendar, show the last two days, and put Home in a new order"
+ },
+ {
+  "createdAt": "2026-12-12T01:21:55Z",
+  "number": 971,
+  "state": "CLOSED",
+  "title": "GYM-281 Pick exercises: today's plan at the top, with Back to muscle groups right under it"
+ },
+ {
+  "createdAt": "2026-12-12T01:21:56Z",
+  "number": 972,
+  "state": "CLOSED",
+  "title": "GYM-282 Workout: a suggested weight beside the suggested reps"
+ },
+ {
+  "createdAt": "2026-12-12T01:21:56Z",
+  "number": 973,
+  "state": "CLOSED",
+  "title": "GYM-283 Exercise page in a workout: sets and reps first, weight and reps side by side, and a new section order"
+ },
+ {
+  "createdAt": "2026-12-12T02:11:11Z",
+  "number": 979,
+  "state": "OPEN",
+  "title": "GYM-284 Talk about open-sourcing gymbro and keeping it free"
+ },
+ {
+  "createdAt": "2026-12-12T05:01:59Z",
+  "number": 989,
+  "state": "OPEN",
+  "title": "GYM-39 Compare two dumbbell lunge entries with identical motion data"
+ },
+ {
+  "createdAt": "2026-12-12T05:02:04Z",
+  "number": 990,
+  "state": "OPEN",
+  "title": "GYM-39 GYM-40 Verify exercise names, animations and sources by batch"
+ },
+ {
+  "createdAt": "2026-12-12T05:02:07Z",
+  "number": 991,
+  "state": "OPEN",
+  "title": "GYM-40 Check Cable Low Fly grip and replace high-to-low video"
+ },
+ {
+  "createdAt": "2026-12-12T05:02:11Z",
+  "number": 992,
+  "state": "OPEN",
+  "title": "GYM-40 Check lever low row chest contact and machine references"
+ },
+ {
+  "createdAt": "2026-12-12T05:06:10Z",
+  "number": 993,
+  "state": "OPEN",
+  "title": "GYM-39 Verify duplicate side-lying rotation entries and clarify Frog Crunch names"
+ },
+ {
+  "createdAt": "2026-12-12T21:03:10Z",
+  "number": 1019,
+  "state": "OPEN",
+  "title": "Bug: \"Not trained lately\" more button on Stats has no accessible name (GYM-287)"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:20Z",
+  "number": 1023,
+  "state": "CLOSED",
+  "title": "GYM-302 Home: remove the muscle group picker (it moves to its own bottom button)"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:46Z",
+  "number": 1024,
+  "state": "CLOSED",
+  "title": "GYM-303 Home: remove the day section under the calendar (No workout yet and the group list)"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:47Z",
+  "number": 1025,
+  "state": "CLOSED",
+  "title": "GYM-304 Home: small Stats, then small Leaderboards, right under the calendar"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:49Z",
+  "number": 1026,
+  "state": "CLOSED",
+  "title": "GYM-305 Home: Favorites, Recent workouts and Saved workouts at the bottom"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:50Z",
+  "number": 1027,
+  "state": "CLOSED",
+  "title": "GYM-306 Home calendar: tap a day to see old workouts and schedule new ones"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:52Z",
+  "number": 1028,
+  "state": "CLOSED",
+  "title": "GYM-307 Bottom bar: Home, Muscle group, Workout, Leaderboards, AI coach"
+ },
+ {
+  "createdAt": "2026-12-14T20:27:53Z",
+  "number": 1029,
+  "state": "CLOSED",
+  "title": "GYM-308 New page: Muscle group, all the muscle groups to explore"
+ },
+ {
+  "createdAt": "2026-12-14T20:28:07Z",
+  "number": 1030,
+  "state": "CLOSED",
+  "title": "GYM-309 Workout screen: a Start workout button above Give me a workout"
+ },
+ {
+  "createdAt": "2026-12-14T20:30:26Z",
+  "number": 1031,
+  "state": "OPEN",
+  "title": "GYM-310 Social: add Coaches"
+ },
+ {
+  "createdAt": "2026-12-14T20:31:04Z",
+  "number": 1032,
+  "state": "CLOSED",
+  "title": "GYM-311 Rework the wire diagram for the new app flow"
+ },
+ {
+  "createdAt": "2026-12-19T16:03:20Z",
+  "number": 1033,
+  "state": "CLOSED",
+  "title": "GYM-313 App name: MusclePicker (musclepicker.com)"
+ },
+ {
+  "createdAt": "2026-12-19T21:27:29Z",
+  "number": 1035,
+  "state": "CLOSED",
+  "title": "GYM-314 Slim the app down to the core loop (everything else hidden, nothing deleted)"
+ },
+ {
+  "createdAt": "2026-12-19T21:27:30Z",
+  "number": 1036,
+  "state": "CLOSED",
+  "title": "GYM-315 Saving on the device, so the workout and its history survive a restart"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:01Z",
+  "number": 1037,
+  "state": "CLOSED",
+  "title": "GYM-316 Resend the confirmation email"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:02Z",
+  "number": 1038,
+  "state": "CLOSED",
+  "title": "GYM-317 A proper check-your-email screen after Create account"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:03Z",
+  "number": 1039,
+  "state": "OPEN",
+  "title": "GYM-318 Fix a mistyped email address before confirming"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:05Z",
+  "number": 1040,
+  "state": "OPEN",
+  "title": "GYM-319 Tapping the confirmation link opens the app"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:06Z",
+  "number": 1041,
+  "state": "OPEN",
+  "title": "GYM-320 An expired or already used confirmation link"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:08Z",
+  "number": 1042,
+  "state": "CLOSED",
+  "title": "GYM-321 Make the confirmation email look like MusclePicker"
+ },
+ {
+  "createdAt": "2026-12-21T00:37:10Z",
+  "number": 1043,
+  "state": "OPEN",
+  "title": "GYM-322 Test the whole confirmation path on a real phone"
+ },
+ {
+  "createdAt": "2026-12-21T01:50:06Z",
+  "number": 1047,
+  "state": "OPEN",
+  "title": "GYM-312 Cost and pace rules: three helpers, lighter checking, small batches"
+ },
+ {
+  "createdAt": "2026-12-21T04:07:34Z",
+  "number": 1050,
+  "state": "OPEN",
+  "title": "GYM-324 Rename the app to Lift On Record (liftonrecord.com)"
+ }
+]

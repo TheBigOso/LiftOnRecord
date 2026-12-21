@@ -14,9 +14,21 @@ import asyncio,sys,json
 from playwright.async_api import async_playwright
 BASE=os.environ.get('GYM_BASE', 'http://localhost:8082')
 SIZES={'phone':(390,844),'tablet':(1024,768),'desktop':(1440,900)}
-SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','11':'/workout-settings','12':'/developer','13':'/menu'}
-MAIN={'home':'3','social':'8','workout':'4','leaderboard':'7','coach':'10'}
-LINES={'plan':'2a','exercises':'4','profile':'9','workout-settings':'11','saved-workouts':'4','coach':'10','friends':'8','stats':'6','settings':'9','privacy':'9','developer':'12','sign-out':'1'}
+SCREENS={'1':'/sign-in','2':'/ad','2a':'/go-pro','3':'/','4':'/pick-exercises','4a':'/search-exercises','5':'/workout','6':'/stats','7':'/leaderboard','7a':'/weight-class','8':'/social','8a':'/consent','9':'/profile','9a':'/progress-photos','10':'/ai-coach','14':'/muscle-group','11':'/workout-settings','12':'/developer','13':'/menu'}
+# The five main buttons in Ryan's order (2026-12-14, GYM-307): Social left the bar and is a Menu line.
+ALL_MAIN={'home':'3','muscle':'14','workout':'4','leaderboard':'7','coach':'10'}
+ALL_LINES={'plan':'2a','exercises':'4','profile':'9','workout-settings':'11','saved-workouts':'4','coach':'10','social':'8','friends':'8','stats':'6','settings':'9','privacy':'9','developer':'12','sign-out':'1'}
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off. Nothing is deleted: every screen below still
+# opens with ?slim=off, so this check still tests the frame around it, and it opens Home without that switch.
+SLIM={'2':'ads','2a':'pro','7':'leaderboard','7a':'weightClass','8':'social','8a':'joining','10':'coach','9a':'progressPhotos','12':'developer'}
+MAIN={k:v for k,v in ALL_MAIN.items() if v not in SLIM}
+# Privacy opens Profile's sharing part, which goes with Social (GYM-314), so its line is off too even though
+# the screen it opens stays.
+SLIM_LINES={'privacy'}
+LINES={k:v for k,v in ALL_LINES.items() if v not in SLIM and k not in SLIM_LINES}
+# The order the Menu reads in the slim app, and the whole order it reads with ?slim=off.
+SLIM_ORDER=['Exercises','Profile','Workout settings','Saved workouts','Stats','Settings','Sign out']
+FULL_ORDER=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Social','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
 fails=[];checks=0
 def ok(c,msg):
     global checks; checks+=1
@@ -43,8 +55,17 @@ async def shows(pg,target,wait=3000):
         if waited>=wait: return False
         await pg.wait_for_timeout(150); waited+=150
 async def path(pg): return await pg.evaluate("location.pathname")
-async def goto(pg,p,q=''):
+async def goto(pg,p,q='',free=False,slim_off=False):
+    # Everyone is Pro for now (GYM-278, GYM-289): a page opens as a live account reads today, so most
+    # navigation is checked in the state people are in. A check written for the Free plan asks for it
+    # with free=True, and an address that names a plan keeps it (#936).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
+    # The slim app (GYM-314) hides whole areas. slim_off=True puts that switch aside for this page, so the
+    # screens of a hidden area still open and their frame is still checked (test builds only).
+    if slim_off and 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
+
+
 async def run(size,reps):
     w,h=SIZES[size]
     async with async_playwright() as p:
@@ -53,9 +74,16 @@ async def run(size,reps):
         errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:200])); pg.on('console',lambda m: m.type=='error' and not ('404' in m.text and '/nope' in pg.url) and errs.append(m.text[:200]))
         frame={'phone':'bottom-bar','tablet':'rail','desktop':'side-menu'}[size]
         for rep in range(reps):
+            # 0 the slim app (GYM-314): every hidden area's address opens Home, with nothing of it on the way
+            for n,area in SLIM.items():
+                await goto(pg,SCREENS[n],free=n in('2','2a'))
+                ok(await path(pg)=='/', f'{size} hidden {n} ({area}) at {SCREENS[n]} landed on {await path(pg)} not Home')
+                ok(await shows(pg,'3'), f'{size} hidden {n} ({area}) shows {await cur(pg)} not Home')
             # 1 every address loads its own screen, with the right frame
             for n,pth in SCREENS.items():
-                await goto(pg,pth)
+                # 2 (Free plan ad) and 2a (Go Pro) only open for the hidden Free plan or a test-picked plan.
+                # A hidden area (GYM-314) opens with ?slim=off, so its frame is still checked.
+                await goto(pg,pth,free=n in('2','2a'),slim_off=n in SLIM)
                 ok(await path(pg)==pth, f'{size} address {pth} landed on {await path(pg)}')
                 ok(await shows(pg,n), f'{size} screen {n} not shown at {pth}: {await cur(pg)}')
                 has=await vis(pg,frame)
@@ -72,49 +100,89 @@ async def run(size,reps):
             for n,pth in SCREENS.items():
                 if n in('1','2','4a','7a','8a','13'): continue
                 for place,target in MAIN.items():
-                    await goto(pg,pth)
+                    await goto(pg,pth,free=n=='2a',slim_off=n in SLIM)
                     ok(await click(pg,'main-'+place), f'{size} no main-{place} on {n}')
                     ok(await shows(pg,target), f'{size} from {n} main-{place} shows {await cur(pg)} not {target}')
                     sel=await pg.evaluate("""(t)=>[...document.querySelectorAll('[data-testid="'+t+'"]')].some(e=>e.getAttribute('aria-current')==='page')""",'main-'+place)
                     ok(sel, f'{size} main-{place} not highlighted after tap from {n}')
+            # the five buttons, left to right (top to bottom on the rail and the side menu), and no Social button (GYM-307)
+            await goto(pg,'/')
+            bar=await pg.evaluate("""(f)=>[...document.querySelectorAll('[data-testid="'+f+'"] [data-testid^="main-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return (x.top-y.top)||(x.left-y.left)}).map(e=>e.innerText.trim())""",frame)
+            if size=='phone': bar=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="bottom-bar"] [data-testid^="main-"]')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).map(e=>e.innerText.trim())""")
+            ok(bar==['Home','Muscle group','Workout'], f'{size} main buttons {bar}')
+            for gone in ('main-social','main-leaderboard','main-coach'):
+                ok(not await vis(pg,gone), f'{size} {gone} is still a main button in the slim app')
+            # Nothing is deleted: with the slim switch put aside the five GYM-307 buttons are all back, in order.
+            await goto(pg,'/',slim_off=True)
+            full=await pg.evaluate("""(f)=>[...document.querySelectorAll('[data-testid="'+f+'"] [data-testid^="main-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return (x.top-y.top)||(x.left-y.left)}).map(e=>e.innerText.trim())""",frame)
+            if size=='phone': full=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="bottom-bar"] [data-testid^="main-"]')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).map(e=>e.innerText.trim())""")
+            ok(full==['Home','Muscle group','Workout','Leaderboard','AI coach'], f'{size} main buttons with ?slim=off {full}')
             # 3 workout in progress
             await goto(pg,'/','?workout=1'); await click(pg,'main-workout'); ok(await shows(pg,'5'), f'{size} Workout with a workout in progress shows {await cur(pg)}')
             # 4 menu lines
             for key,target in LINES.items():
-                await goto(pg,'/social')
-                if size=='desktop': hit=await click(pg,'line-'+key) if key!='coach' else True
+                await goto(pg,'/',free=key=='plan')
+                if size=='desktop': hit=await click(pg,'line-'+key)
                 else:
                     ok(await click(pg,'menu-button'), f'{size} no menu button'); ok(await vis(pg,'screen-13'), f'{size} menu did not open')
                     hit=await click(pg,'line-'+key)
                 ok(hit, f'{size} no line {key}')
-                if key=='coach' and size=='desktop': continue
                 ok(await shows(pg,target), f'{size} line {key} shows {await cur(pg)} at {await path(pg)} not {target}')
                 ok(not await vis(pg,'screen-13'), f'{size} menu still open after line {key}')
             # line order
-            await goto(pg,'/')
+            await goto(pg,'/', free=True)
             if size!='desktop': await click(pg,'menu-button')
             order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
-            want=['Go Pro','Exercises','Profile','Workout settings','Saved workouts','AI coach','Friends','Stats','Settings','Privacy','Developer panel','Sign out']
-            if size=='desktop': want.remove('AI coach')
-            ok(order==want, f'{size} menu order {order}')
+            # The side menu lists every line too (GYM-252). The slim app (GYM-314) shows the seven that are left.
+            ok(order==SLIM_ORDER, f'{size} menu order {order}')
+            # Nothing is deleted: with the slim switch put aside every GYM-95 and GYM-307 line is back, in order.
+            await goto(pg,'/',free=True,slim_off=True)
+            if size!='desktop': await click(pg,'menu-button')
+            full_order=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(e=>e.innerText.trim().split('\\n')[0])""")
+            ok(full_order==FULL_ORDER, f'{size} menu order with ?slim=off {full_order}')
+            if size!='desktop': await click(pg,'menu-close')
             # menu open/close, identity, scrim
             if size!='desktop':
                 for n,pth in SCREENS.items():
                     if n in('1','2','4a','7a','8a','13'): continue
-                    await goto(pg,pth); ok(await click(pg,'menu-button'),f'{size} no menu button on {n}'); ok(await vis(pg,'screen-13'),f'{size} menu not open from {n}')
+                    await goto(pg,pth,free=n=='2a',slim_off=n in SLIM); ok(await click(pg,'menu-button'),f'{size} no menu button on {n}'); ok(await vis(pg,'screen-13'),f'{size} menu not open from {n}')
                     ok(await click(pg,'menu-close'),f'{size} no close'); ok(not await vis(pg,'screen-13') and n in await cur(pg), f'{size} close from {n} shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'menu-button'); await click(pg,'menu-identity'); ok(await shows(pg,'9'), f'{size} identity header shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'profile-button'); ok(await shows(pg,'9'), f'{size} profile button shows {await cur(pg)}')
             else:
                 await goto(pg,'/stats'); await click(pg,'wordmark'); ok(await shows(pg,'3'), f'desktop gymbro name shows {await cur(pg)}')
                 await goto(pg,'/'); await click(pg,'account-chip'); ok(await vis(pg,'screen-13'), 'desktop account chip did not open the menu')
-            # pro plan line, non developer
-            await goto(pg,'/','?plan=pro&developer=0')
+            # pro plan line, non developer. The slim app hides the plan line (GYM-314), so these ask for ?slim=off:
+            # the wording GYM-278 and GYM-289 decided is kept and still checked, ready for when the plan comes back.
+            await goto(pg,'/','?plan=pro&developer=0',slim_off=True)
             if size!='desktop': await click(pg,'menu-button')
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Pro, monthly' in txt and 'Go Pro' not in txt, f'{size} Pro plan line {txt[:2]}'); ok('Developer panel' not in txt, f'{size} developer line shown to a non developer')
+            # the default, with no plan in the address, is everyone Pro (GYM-289.1): /ad and /go-pro open Home, no Go Pro line
+            for pth in ('/ad','/go-pro'):
+                await goto(pg,pth); ok(await shows(pg,'3'), f'{size} default {pth} shows {await cur(pg)} not Home')
+            # The slim app shows no plan line at all (GYM-314).
+            await goto(pg,'/')
+            if size!='desktop': await click(pg,'menu-button')
+            txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
+            ok('Go Pro' not in txt, f'{size} default (everyone Pro) shows a Go Pro line {txt[:2]}')
+            ok(not await vis(pg,'line-plan'), f'{size} the slim app still shows a plan line {txt[:2]}')
+            if size!='desktop': await click(pg,'menu-close')
+            await goto(pg,'/',slim_off=True)
+            if size!='desktop': await click(pg,'menu-button')
+            txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
+            ok('Everything free while we test' in txt and 'Pro, monthly' not in txt, f'{size} plan line with ?slim=off (Ryan 2026-12-12): {txt[:2]}')
+            # the whole sentence is visible, not cut with an ellipsis, at 390, 1024 and 1440 (validation F-1)
+            cut=await pg.evaluate("""()=>{const l=[...document.querySelectorAll('[data-testid="line-plan"]')].find(e=>e.getBoundingClientRect().width>0);if(!l)return 'no line';
+              const t=[...l.querySelectorAll('div')].find(e=>e.children.length===0&&e.textContent.trim()==='Everything free while we test');if(!t)return 'no text';
+              const r=l.getBoundingClientRect(),b=t.getBoundingClientRect();
+              if(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)return 'cut: '+t.scrollWidth+'x'+t.scrollHeight+' in '+t.clientWidth+'x'+t.clientHeight;
+              if(b.left<r.left||b.right>r.right+0.5||b.bottom>r.bottom+0.5||b.top<r.top)return 'outside the orange box';
+              const range=document.createRange();range.selectNodeContents(t);const lines=new Set([...range.getClientRects()].map(x=>Math.round(x.top))).size;
+              return lines<=2?'ok':'more than 2 lines'}""")
+            ok(cut=='ok', f'{size} Menu plan line cut off or missing: {cut}')
             # yearly plan line, and swipe to close the Menu (Ryan, 2026-12-07)
-            await goto(pg,'/','?plan=pro&proPlan=yearly')
+            await goto(pg,'/','?plan=pro&proPlan=yearly',slim_off=True)
             if size!='desktop': await click(pg,'menu-button')
             txt=await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid^="line-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())""")
             ok('Pro, yearly' in txt, f'{size} yearly plan line {txt[:2]}')
@@ -128,28 +196,36 @@ async def run(size,reps):
             # 5 back buttons
             BACK={'2a':'3','5':'4','6':'3','9':'3','9a':'9','11':'9','12':'3'}
             for n,t in BACK.items():
-                await goto(pg,SCREENS[n]); ok(await click(pg,'back-button'), f'{size} no back on {n}'); ok(await shows(pg,t), f'{size} back from {n} shows {await cur(pg)} not {t}')
+                await goto(pg,SCREENS[n],free=n=='2a',slim_off=n in SLIM); ok(await click(pg,'back-button'), f'{size} no back on {n}'); ok(await shows(pg,t), f'{size} back from {n} shows {await cur(pg)} not {t}')
             for n,t in {'4a':'4','7a':'7'}.items():
-                await goto(pg,SCREENS[n]); ok(await click(pg,'sheet-close'), f'{size} no close on {n}'); ok(await shows(pg,t), f'{size} close from {n} shows {await cur(pg)}')
+                await goto(pg,SCREENS[n],slim_off=n in SLIM); ok(await click(pg,'sheet-close'), f'{size} no close on {n}'); ok(await shows(pg,t), f'{size} close from {n} shows {await cur(pg)}')
+            # Joining (the Consent screens) is hidden (GYM-314); with the switch put aside both buttons still open Social.
             for btn in ('consent-allow','consent-not-now'):
-                await goto(pg,'/consent'); ok(await click(pg,btn), f'{size} no {btn}'); ok(await shows(pg,'8'), f'{size} {btn} shows {await cur(pg)}')
+                await goto(pg,'/consent',slim_off=True); ok(await click(pg,btn), f'{size} no {btn}'); ok(await shows(pg,'8'), f'{size} {btn} shows {await cur(pg)}')
             # in-app flow with browser back
-            await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'open-6')
+            # Home has no picker since GYM-302, so the flow starts on the Muscle group page (GYM-308).
+            await goto(pg,'/muscle-group'); await click(pg,'group-Chest'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'open-6')
             ok(await shows(pg,'6'), f'{size} flow to stats shows {await cur(pg)}')
             await pg.go_back(); await pg.wait_for_timeout(400); ok(await shows(pg,'5'), f'{size} browser back from stats shows {await cur(pg)}')
-            # place remembers: go to workout screen, switch to social, come back via... tab re-press goes to top
-            await goto(pg,'/'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-social'); await click(pg,'main-workout')
+            # place remembers: go to the workout screen, switch away by a main button the slim app still has
+            # (GYM-314 took the Leaderboard button off the bar), then come back by the Workout button.
+            await goto(pg,'/muscle-group'); await click(pg,'group-Chest'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-home'); await click(pg,'main-workout')
             ok(await shows(pg,'4'), f'{size} Workout button after leaving shows {await cur(pg)}')
             # 6 signed out, sign out, sign in
-            await goto(pg,'/stats','?signedOut=1'); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
+            await goto(pg,'/stats','?signedOut=1',free=True); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')
             await pg.fill('[data-testid="email"]','test@example.com'); await pg.fill('[data-testid="password"]','a password'); await pg.wait_for_timeout(200)
-            ok(await click(pg,'sign-in'), f'{size} no sign in button'); ok(await shows(pg,'2'), f'{size} after sign in (Free) shows {await cur(pg)}')
+            # The slim app hides the Free plan ad (GYM-314), so signing in lands on Home, not on the ad.
+            ok(await click(pg,'sign-in'), f'{size} no sign in button'); ok(await shows(pg,'3'), f'{size} after sign in shows {await cur(pg)} not Home')
+            # Nothing is deleted: with the switch put aside, signing in on Free still shows the ad and Continue opens Home.
+            await goto(pg,'/stats','?signedOut=1',free=True,slim_off=True); ok(await shows(pg,'1'), f'{size} signed out address with ?slim=off shows {await cur(pg)}')
+            await pg.fill('[data-testid="email"]','test@example.com'); await pg.fill('[data-testid="password"]','a password'); await pg.wait_for_timeout(200)
+            ok(await click(pg,'sign-in'), f'{size} no sign in button with ?slim=off'); ok(await shows(pg,'2'), f'{size} after sign in (Free, ?slim=off) shows {await cur(pg)}')
             ok(await click(pg,'ad-continue'), f'{size} no continue'); ok(await shows(pg,'3'), f'{size} after ad shows {await cur(pg)}')
             # 7 long name, no sideways scroll
             await goto(pg,'/profile','?name=AVeryLongProfileNameThatGoesOnAndOnForever%231234')
             ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{size} sideways scroll with a long name')
             # 8 keyboard: Enter works on a main button and a menu line; covered parts are out of reach
-            await goto(pg,'/stats'); await pg.focus('[data-testid="main-social"] >> visible=true'); await pg.keyboard.press('Enter'); ok(await shows(pg,'8'), f'{size} Enter on Social shows {await cur(pg)}')
+            await goto(pg,'/stats'); await pg.focus('[data-testid="main-muscle"] >> visible=true'); await pg.keyboard.press('Enter'); ok(await shows(pg,'14'), f'{size} Enter on Muscle group shows {await cur(pg)}')
             await goto(pg,'/stats')
             if size!='desktop': await click(pg,'menu-button')
             await pg.focus('[data-testid="line-profile"] >> visible=true'); await pg.keyboard.press('Enter'); ok(await shows(pg,'9'), f'{size} Enter on the Profile line shows {await cur(pg)}')
@@ -161,12 +237,12 @@ async def run(size,reps):
                 await pg.keyboard.press('Tab'); reach.add(await pg.evaluate("document.activeElement&&document.activeElement.closest('[inert]')?'INERT':(document.activeElement.dataset.testid||document.activeElement.tagName)"))
             ok('INERT' not in reach and not any(r.startswith('main-') or r in('back-button','profile-button','open-7') for r in reach), f'{size} Tab reaches behind the menu: {sorted(reach)}')
             for sheet in ('/search-exercises','/weight-class','/consent'):
-                await goto(pg,sheet); reach=set()
+                await goto(pg,sheet,slim_off=sheet in('/weight-class','/consent')); reach=set()
                 for i in range(30):
                     await pg.keyboard.press('Tab'); reach.add(await pg.evaluate("document.activeElement.dataset.testid||document.activeElement.tagName"))
                 ok(not any(r.startswith(('main-','line-')) or r in('menu-button','profile-button','back-button','wordmark','account-chip') for r in reach), f'{size} Tab reaches the covered frame on {sheet}: {sorted(reach)}')
-            await goto(pg,'/consent'); ok(not await vis(pg,'sheet-close'), f'{size} consent has a Close button')
-            await goto(pg,'/developer','?developer=0'); ok(await shows(pg,'3'), f'{size} developer panel opens for a non developer: {await cur(pg)}')
+            await goto(pg,'/consent',slim_off=True); ok(not await vis(pg,'sheet-close'), f'{size} consent has a Close button')
+            await goto(pg,'/developer','?developer=0',slim_off=True); ok(await shows(pg,'3'), f'{size} developer panel opens for a non developer: {await cur(pg)}')
             await goto(pg,'/nope'); ok(await vis(pg,'screen-not-found'), f'{size} made-up address has no not-found page'); await click(pg,'not-found-home'); ok(await shows(pg,'3'), f'{size} not-found Home button shows {await cur(pg)}')
             if size=='phone':
                 for (ww,hh) in ((844,390),(640,360),(360,640)):

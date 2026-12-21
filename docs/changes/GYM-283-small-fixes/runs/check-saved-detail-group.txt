@@ -1,0 +1,55 @@
+=== check-saved-detail phone 3 runs ===
+{
+ "size": "phone",
+ "reps": 3,
+ "checks": 158,
+ "fails": [
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None",
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None",
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None"
+ ]
+}
+rc=0
+=== check-saved-detail tablet 3 runs ===
+{
+ "size": "tablet",
+ "reps": 3,
+ "checks": 158,
+ "fails": [
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None",
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None",
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None"
+ ]
+}
+rc=0
+=== check-saved-detail desktop 3 runs ===
+{
+ "size": "desktop",
+ "reps": 3,
+ "checks": 158,
+ "fails": [
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None",
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None",
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None"
+ ]
+}
+rc=0
+GROUP EXIT=0

@@ -249,6 +249,15 @@ async fn pro_user(pool: &PgPool, name: &str) -> Uuid {
     u
 }
 
+/// GYM-289.1: the server-side "everyone is Pro" switch (migration 11600). It starts on in every test database.
+async fn pro_for_everyone(pool: &PgPool, on: bool) {
+    sqlx::query("select public.service_set_pro_for_everyone($1)")
+        .bind(on)
+        .execute(pool)
+        .await
+        .unwrap();
+}
+
 fn fixture_reply() -> Value {
     let text = std::fs::read_to_string(repo_file(
         "services/crates/clients/tests/fixtures/claude_coach_reply.json",
@@ -412,6 +421,8 @@ async fn free_and_lapsed_users_get_402_with_no_claude_call_and_nothing_saved() {
         return;
     }
     let a = api("free").await;
+    // This test is about the Free plan, so the Pro-for-everyone switch (GYM-289.1) is off here.
+    pro_for_everyone(&a.pool, false).await;
     claude_ok(&a.claude, 0).await;
     let free = user(&a.pool, "Free Lifter").await;
     let (status, body) = a.send(free, message("hi")).await;
@@ -440,6 +451,47 @@ async fn free_and_lapsed_users_get_402_with_no_claude_call_and_nothing_saved() {
         );
         assert_eq!(used_today(&a.pool, u).await, 0);
     }
+}
+
+#[tokio::test]
+async fn free_account_gets_a_reply_while_everyone_is_pro_and_a_402_when_the_switch_is_off() {
+    if skip_db() {
+        return;
+    }
+    let a = api("everyone_pro").await;
+    // One Claude call is allowed: the one made while the switch is on. The 402 makes none.
+    claude_ok(&a.claude, 1).await;
+    let free = user(&a.pool, "Free Everyone").await; // never paid: the plan row says Free
+    let plan: String =
+        sqlx::query_scalar("select plan from public.entitlements where user_id = $1")
+            .bind(free)
+            .fetch_one(&a.pool)
+            .await
+            .unwrap();
+    assert_eq!(plan, "free");
+
+    // Switch on (the default): the Free account is counted as Pro, gets 30 messages a day.
+    let (status, body) = a.send(free, message("hi")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(body["messages_left"], 29);
+    assert_eq!(used_today(&a.pool, free).await, 1);
+    let plan: String =
+        sqlx::query_scalar("select plan from public.entitlements where user_id = $1")
+            .bind(free)
+            .fetch_one(&a.pool)
+            .await
+            .unwrap();
+    assert_eq!(
+        plan, "free",
+        "the plan row is never rewritten by the switch"
+    );
+
+    // Switch off: the very same account is refused again, no Claude call, nothing saved.
+    pro_for_everyone(&a.pool, false).await;
+    let (status, body) = a.send(free, message("hi again")).await;
+    assert_eq!(status, StatusCode::PAYMENT_REQUIRED, "{body}");
+    assert_eq!(body["error"]["code"], "needs_pro");
+    assert_eq!(used_today(&a.pool, free).await, 1);
 }
 
 #[tokio::test]
@@ -993,4 +1045,137 @@ async fn library_ids_put_recent_picks_and_the_about_exercise_first_then_fit_the_
     );
     let g: std::collections::BTreeSet<&str> = strength.iter().map(|r| r.1.as_str()).collect();
     assert_eq!(g.len(), 7);
+}
+
+/// One workout of `user` with one checked set of `exercise`, lifted `hours_ago` hours ago.
+async fn trained(pool: &PgPool, user: Uuid, exercise: &str, status: &str, hours_ago: i32) -> Uuid {
+    let session: Uuid = sqlx::query_scalar(
+        "insert into public.workout_sessions (user_id, status, day, started_at, finished_at)
+         values ($1, $2, current_date, now() - make_interval(hours => $3 + 1),
+                 case when $2 = 'finished' then now() - make_interval(hours => $3) end)
+         returning id",
+    )
+    .bind(user)
+    .bind(status)
+    .bind(hours_ago)
+    .fetch_one(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "insert into public.session_exercises (session_id, exercise_id, user_id, position) values ($1, $2, $3, 0)",
+    )
+    .bind(session)
+    .bind(exercise)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "insert into public.set_logs (id, user_id, session_id, exercise_id, set_number, weight, unit, reps, done, logged_at)
+         values ($1, $2, $3, $4, 1, 100, 'lb', 8, true, now() - make_interval(hours => $5))",
+    )
+    .bind(Uuid::new_v4())
+    .bind(user)
+    .bind(session)
+    .bind(exercise)
+    .bind(hours_ago)
+    .execute(pool)
+    .await
+    .unwrap();
+    session
+}
+
+async fn first_in_group(pool: &PgPool, group: &str) -> String {
+    sqlx::query_scalar(
+        "select id from public.exercises where muscle_group = $1 and removed_at is null order by id limit 1",
+    )
+    .bind(group)
+    .fetch_one(pool)
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn groups_trained_in_the_last_48_hours_rest_and_leave_the_plan() {
+    if skip_db() {
+        return;
+    }
+    let a = api("rest").await;
+    let u = pro_user(&a.pool, "Rest Lifter").await;
+    let chest: String =
+        sqlx::query_scalar("select muscle_group from public.exercises where id = $1")
+            .bind(BENCH)
+            .fetch_one(&a.pool)
+            .await
+            .unwrap();
+    assert_eq!(chest, "Chest");
+    let legs = first_in_group(&a.pool, "Legs").await;
+    let shoulders = first_in_group(&a.pool, "Shoulders").await;
+    let arms = first_in_group(&a.pool, "Arms").await;
+    // Resting: chest finished 20 hours ago, shoulders stopped 30 hours ago.
+    trained(&a.pool, u, BENCH, "finished", 20).await;
+    trained(&a.pool, u, &shoulders, "stopped", 30).await;
+    // Not resting: legs 60 hours ago, back in the workout in progress, arms in a deleted workout,
+    // and another person's legs an hour ago.
+    trained(&a.pool, u, &legs, "finished", 60).await;
+    trained(&a.pool, u, ROW, "in_progress", 1).await;
+    let deleted = trained(&a.pool, u, &arms, "finished", 5).await;
+    sqlx::query("update public.workout_sessions set deleted_at = now() where id = $1")
+        .bind(deleted)
+        .execute(&a.pool)
+        .await
+        .unwrap();
+    let other = user(&a.pool, "Other Lifter").await;
+    trained(&a.pool, other, &legs, "finished", 1).await;
+
+    let plan = format!(
+        "Legs today.\n<plan>{{\"name\":\"Legs\",\"exercises\":[{{\"exercise_id\":\"{BENCH}\",\"sets\":4,\"reps\":8}},{{\"exercise_id\":\"{legs}\",\"sets\":4,\"reps\":8}},{{\"exercise_id\":\"{shoulders}\",\"sets\":3,\"reps\":10}}]}}</plan>"
+    );
+    Mock::given(method("POST"))
+        .and(path("/v1/messages"))
+        .and(body_string_contains(
+            "trained in the last 48 hours: that group is resting",
+        ))
+        .and(body_string_contains(
+            "Muscle groups trained in the last 48 hours: Chest, Shoulders. They are resting",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(text_reply(&plan)))
+        .expect(1)
+        .mount(&a.claude)
+        .await;
+    let (status, body) = a.send(u, message("What should I do today?")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let ids: Vec<&str> = body["suggested_plan"]["exercises"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["exercise_id"].as_str().unwrap())
+        .collect();
+    assert_eq!(ids, [legs.as_str()], "chest and shoulders are resting");
+
+    // Someone who has not trained gets "none", and a plan of only resting groups is no plan for u.
+    let fresh = pro_user(&a.pool, "Fresh Lifter").await;
+    a.claude.reset().await;
+    Mock::given(method("POST"))
+        .and(body_string_contains(
+            "Muscle groups trained in the last 48 hours: none.",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(text_reply("Rest today.")))
+        .expect(1)
+        .mount(&a.claude)
+        .await;
+    let (status, _) = a.send(fresh, message("What should I do today?")).await;
+    assert_eq!(status, StatusCode::OK);
+    a.claude.reset().await;
+    let only_chest = format!(
+        "Bench.\n<plan>{{\"exercises\":[{{\"exercise_id\":\"{BENCH}\",\"sets\":4,\"reps\":8}}]}}</plan>"
+    );
+    Mock::given(method("POST"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(text_reply(&only_chest)))
+        .expect(1)
+        .mount(&a.claude)
+        .await;
+    let (status, body) = a.send(u, message("Chest again?")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert!(body["suggested_plan"].is_null(), "{body}");
 }

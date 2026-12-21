@@ -1,64 +1,62 @@
 /**
- * Where the person came from (joining pass, wave 2). The shell keeps two facts in the session as the screen changes:
- * - `trail`: the screens on the way to the one showing. Coming back to a screen already on it cuts it back there,
- *   so going back and forth never grows it. The back button goes to the one before the last.
+ * Where the person came from (joining pass, wave 2; GYM-248). The shell keeps two facts in the session as the screen changes:
+ * - `trail`: the screens on the way to the one showing, oldest first, each once. Going forward to a screen moves it to
+ *   the end, so the back button always names the screen the person was really on just before. Going back (the back
+ *   button, an in-screen Back, the browser or phone back) cuts the trail back to the screen landed on, so going back
+ *   never loops between two screens.
  * - `lastScreen`: the last screen that is not the Menu or the Developer panel (the panel's "came from").
  * Sheets, the Menu, Sign in and the ad are never back places.
+ *
+ * Pick exercises has three steps on one screen. It goes back to its first step when it is left (pick-screen.tsx), and
+ * remembers in `pickStepLeft` the step it was left on, so Back returns to that step and names it (GYM-248: Back from
+ * "How to do it" used to land on Muscle groups).
+ *
+ * The rules themselves are in back-trail.ts (no React, unit tested); this file connects them to the router.
  */
 
 import { usePathname } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { getSession, setSession, useSession } from '@/state/session';
 
+import { backTargetFor, muscleGroupBack, trailChange, type BackTarget, type Move } from './back-trail';
 import { screenForPath, screens, type ScreenInfo } from './routes';
 
-const longest = 20;
+export { backTargetFor, nextTrail, pickStepNames, type BackTarget, type Move } from './back-trail';
 
-function isBackPlace(screen: ScreenInfo): boolean {
-  return screen.frame === 'full' && screen.path !== screens.menu.path;
+/** How the next screen change was asked for. Set just before navigating; read once by the trail keeper. */
+let pending: { move: Move; at: number } | null = null;
+
+/** Called by the app's own navigation (navigate.ts) just before it changes the screen. */
+export function markMove(move: Move) {
+  pending = { move, at: Date.now() };
 }
 
-/** The new trail after `path` is shown. */
-export function nextTrail(trail: string[], path: string): string[] {
-  const at = trail.indexOf(path);
-  if (at !== -1) return at === trail.length - 1 ? trail : trail.slice(0, at + 1);
-  return [...trail, path].slice(-longest);
+function takeMove(): Move | undefined {
+  const move = pending && Date.now() - pending.at < 3000 ? pending.move : undefined;
+  pending = null;
+  return move;
 }
 
 /** Keeps `trail` and `lastScreen` in step with the screen showing. Used once, by the shell. */
 export function useTrailKeeper() {
   const pathname = usePathname();
+  // The screen shown before this one: closing the Menu or a sheet back onto Pick exercises is a step back too.
+  const previous = useRef<ScreenInfo | undefined>(undefined);
   useEffect(() => {
+    const move = takeMove();
     const screen = screenForPath(pathname);
-    if (!screen) return;
-    const session = getSession();
-    const change: { trail?: string[]; lastScreen?: string } = {};
-    if (isBackPlace(screen)) {
-      const trail = nextTrail(session.trail, screen.path);
-      if (trail !== session.trail) change.trail = trail;
-    } else if (screen.frame === 'none') {
-      // Sign in and the ad start a new way through the app.
-      if (session.trail.length > 0) change.trail = [];
-    }
-    if (screen.path !== screens.menu.path && screen.path !== screens.developer.path && screen.frame !== 'none' && session.lastScreen !== screen.path) {
-      change.lastScreen = screen.path;
-    }
-    if (change.trail || change.lastScreen !== undefined) setSession(change);
+    const before = previous.current;
+    previous.current = screen;
+    const change = trailChange(getSession(), screen, before, move);
+    if (Object.keys(change).length > 0) setSession(change);
   }, [pathname]);
 }
 
-/**
- * Where the back button of `screen` goes, and what it says: the screen the person came from,
- * or the screen's fixed back place when there is none (opened straight from its address).
- */
-export function useBackTarget(screen: ScreenInfo | undefined): { label: string; path: string } | undefined {
-  const { trail } = useSession();
-  const fixed = screen?.back;
-  if (!screen || !fixed) return undefined;
-  const at = trail.lastIndexOf(screen.path);
-  const before = at > 0 ? trail[at - 1] : at === -1 && trail.length > 0 ? trail[trail.length - 1] : undefined;
-  const came = before ? screenForPath(before) : undefined;
-  if (!came || came.path === screen.path || came.path === fixed.path) return fixed;
-  return { label: came.name, path: came.path };
+/** The back button of `screen`: where it goes and what it says (see backTargetFor in back-trail.ts). */
+export function useBackTarget(screen: ScreenInfo | undefined): BackTarget | undefined {
+  const { trail, pickStepLeft, startWorkoutFlow } = useSession();
+  // The Muscle group page has a back button only in the Start workout flow (GYM-309).
+  if (screen?.path === screens.muscleGroup.path) return muscleGroupBack(startWorkoutFlow);
+  return backTargetFor(screen, trail, pickStepLeft);
 }

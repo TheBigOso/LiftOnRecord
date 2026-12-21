@@ -1,0 +1,43 @@
+{
+  "shots": [
+    { "name": "how-to-back", "path": "/pick-exercises?step=exercises&selected=Chest",
+      "steps": [ {"waitFor": "ex-how-barbell-bench-press"}, {"click": "ex-how-barbell-bench-press"}, {"waitFor": "back-button", "wait": 700} ] },
+    { "name": "how-to-landed", "path": "/pick-exercises?step=exercises&selected=Chest", "record": true,
+      "steps": [ {"waitFor": "ex-how-barbell-bench-press", "wait": 800}, {"click": "ex-how-barbell-bench-press"}, {"waitFor": "back-button", "wait": 1500},
+                 {"click": "back-button"}, {"waitFor": "pick-exercises-step", "wait": 1500} ] },
+    { "name": "start-workout-back", "path": "/pick-exercises?step=exercises&selected=Chest",
+      "steps": [ {"waitFor": "ex-pick-barbell-bench-press"}, {"click": "ex-pick-barbell-bench-press"}, {"click": "lets-go"}, {"waitFor": "pick-workout-step"},
+                 {"click": "start-workout-pick"}, {"waitFor": "back-button", "wait": 700} ] },
+    { "name": "start-workout-landed", "path": "/pick-exercises?step=exercises&selected=Chest",
+      "steps": [ {"waitFor": "ex-pick-barbell-bench-press"}, {"click": "ex-pick-barbell-bench-press"}, {"click": "lets-go"}, {"waitFor": "pick-workout-step"},
+                 {"click": "start-workout-pick"}, {"waitFor": "back-button", "wait": 700}, {"click": "back-button"}, {"waitFor": "pick-workout-step", "wait": 700} ] },
+    { "name": "trail-profile-after-stats", "path": "/leaderboard?plan=pro", "sizes": ["phone", "tablet"],
+      "steps": [ {"click": "menu-button"}, {"click": "line-profile"}, {"waitFor": "screen-9"},
+                 {"click": "menu-button"}, {"click": "line-stats"}, {"wait": 700},
+                 {"click": "menu-button"}, {"click": "line-profile"}, {"waitFor": "back-button", "wait": 700} ] },
+    { "name": "trail-profile-after-stats", "path": "/leaderboard?plan=pro", "sizes": ["desktop"],
+      "steps": [ {"click": "line-profile"}, {"waitFor": "screen-9"}, {"click": "line-stats"}, {"wait": 700},
+                 {"click": "line-profile"}, {"waitFor": "back-button", "wait": 700} ] },
+    { "name": "trail-walk-back", "path": "/leaderboard?plan=pro", "sizes": ["phone", "tablet"], "record": true,
+      "steps": [ {"wait": 600}, {"click": "menu-button"}, {"click": "line-profile"}, {"waitFor": "screen-9", "wait": 900},
+                 {"click": "menu-button"}, {"click": "line-stats"}, {"wait": 1200},
+                 {"click": "menu-button"}, {"click": "line-profile"}, {"waitFor": "back-button", "wait": 1500},
+                 {"click": "back-button"}, {"wait": 1500}, {"click": "back-button"}, {"wait": 1500} ] },
+    { "name": "trail-walk-back", "path": "/leaderboard?plan=pro", "sizes": ["desktop"], "record": true,
+      "steps": [ {"wait": 600}, {"click": "line-profile"}, {"waitFor": "screen-9", "wait": 900}, {"click": "line-stats"}, {"wait": 1200},
+                 {"click": "line-profile"}, {"waitFor": "back-button", "wait": 1500},
+                 {"click": "back-button"}, {"wait": 1500}, {"click": "back-button"}, {"wait": 1500} ] },
+    { "name": "consent-from-profile", "path": "/profile",
+      "steps": [ {"click": "contacts-switch"}, {"waitFor": "screen-8a", "wait": 700} ] },
+    { "name": "consent-not-now-back", "path": "/profile",
+      "steps": [ {"click": "contacts-switch"}, {"waitFor": "screen-8a", "wait": 700}, {"click": "consent-not-now"}, {"wait": 900} ] },
+    { "name": "fresh-workout", "path": "/workout", "steps": [ {"waitFor": "back-button"} ] }
+  ],
+  "checks": [
+    "python3 scripts/check-back-trail.py 10",
+    "python3 scripts/check-back.py phone 1",
+    "python3 scripts/check-back.py tablet 1",
+    "python3 scripts/check-back.py desktop 1",
+    "python3 scripts/check-pick.py phone 1"
+  ]
+}

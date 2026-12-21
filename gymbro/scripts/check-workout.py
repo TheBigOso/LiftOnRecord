@@ -13,7 +13,8 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
-SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 ROOT = '[data-testid="screen-5"]'
 fails = []; checks = 0; notes = []
 
@@ -65,13 +66,26 @@ async def on(pg, p, wait=2500):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
+# The slim app (Ryan, 2026-12-19, GYM-314) hides the AI coach, the banner ad and the Go Pro screen. Nothing was
+# deleted, so the pages below open with ?slim=off, which puts that switch aside in a test build and keeps the
+# Ask the coach sheet and the locked cards checked. scripts/check-slim.py checks the other side: that the
+# Exercise page shows no Ask the coach link and no banner while the switch is on.
 async def go(pg, p, q_=''):
+    if 'slim=' not in p + q_: q_ += ('&' if '?' in p + q_ else '?') + 'slim=off'
     await pg.goto(BASE + p + q_, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
-async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1'):
-    """Picks the first n exercises on Pick exercises and returns their ids, in order."""
+async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1&plan=free'):
+    """Picks the first n exercises on Pick exercises and returns their ids, in order.
+    plan=free: everyone reads as Pro for now (GYM-278), and these checks are written for the Free plan (#936)."""
     await go(pg, '/pick-exercises', query)
-    ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
+    # Wait for the rows to be there: on a busy machine the list can still be rendering when networkidle fires,
+    # and reading it too early used to leave the check with no exercises and an IndexError (2026-12-12).
+    ids = []
+    waited = 0
+    while len(ids) < n and waited < 8000:
+        ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
+        if len(ids) >= n: break
+        await pg.wait_for_timeout(200); waited += 200
     ids = ids[:n]
     for i in ids:
         el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-pick-{i}"]')
@@ -79,11 +93,17 @@ async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1'):
     return ids
 
 async def start_from_home(pg):
-    """Home's Start workout opens the Workout screen with a workout in progress (Home stays mounted, so click its own button)."""
-    await tap(pg, 'main-home', root=False); await on(pg, '/')
-    for e in reversed(await pg.query_selector_all('[data-testid="start-workout"]')):
-        if await e.is_visible(): await e.click(); break
-    await pg.wait_for_timeout(400)
+    """Starts the workout the way the app starts one today.
+
+    Home's Start workout button went with the muscle group picker (GYM-302). The workout now starts on the
+    Your workout step of Pick exercises, so this walks there by the main buttons, without a page load.
+    """
+    await tap(pg, 'main-workout', root=False); await on(pg, '/pick-exercises')
+    for tid in ('step-workout', 'start-workout-pick'):
+        for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
+            if await e.is_visible():
+                await e.click(); break
+        await pg.wait_for_timeout(400)
     return await on(pg, '/workout')
 
 async def rows_text(pg):
@@ -189,6 +209,18 @@ async def run(size, reps):
             await typein(pg, 'set-reps-1', '7.5'); await tap(pg, 'set-reps-more-1'); ok((await rows_text(pg))[0].endswith('8.5'), f'{size} reps decimal: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1'); await tap(pg, 'set-reps-less-1'); ok((await rows_text(pg))[0].endswith('× 1'), f'{size} reps below 1: {(await rows_text(pg))[0]}')
             await typein(pg, 'set-reps-1', '1000'); ok(await text(pg, 'sets-message') == 'The most is 999 reps', f'{size} reps over limit {await text(pg,"sets-message")!r}')
+            # An accepted number clears the old refusal line, so it never sits over a good number (GYM-283 validation, problem 1).
+            await typein(pg, 'set-reps-1', '999')
+            ok((await rows_text(pg))[0].endswith('999') and await text(pg, 'sets-message') is None, f'{size} old message stayed after 999 reps {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', '10000'); ok(await text(pg, 'sets-message') == 'The most is 9,999 lb', f'{size} weight over limit again {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', '135')
+            ok((await rows_text(pg))[0].startswith('135 lb') and await text(pg, 'sets-message') is None, f'{size} old message stayed after 135 lb {await text(pg,"sets-message")!r}')
+            # A minus number says why it was refused (GYM-283 validation, problem 2).
+            await typein(pg, 'set-weight-1', '-5')
+            ok(await text(pg, 'sets-message') == 'Weight cannot be below zero.' and (await rows_text(pg))[0].startswith('135 lb'), f'{size} minus weight {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-reps-1', '-3')
+            ok(await text(pg, 'sets-message') == 'Reps cannot be below zero.' and (await rows_text(pg))[0].endswith('999'), f'{size} minus reps {await text(pg,"sets-message")!r}')
+            await typein(pg, 'set-weight-1', 'abc'); ok(await text(pg, 'sets-message') == 'Weight can have one decimal digit.', f'{size} letters in weight {await text(pg,"sets-message")!r}')
             await typein(pg, 'set-reps-1', '10')
             await tap(pg, 'set-done-1')
             ok(await checked_count(pg) == 1 and not await shown(pg, 'set-editor-1', 200), f'{size} Set done did not check and close')
@@ -326,6 +358,42 @@ async def run(size, reps):
                 top = await pg.evaluate(f"""()=>{{const e=document.querySelector('{ROOT} [data-testid="{tid}"]');if(!e)return null;const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}}""")
                 ok(top, f'{size} jump {key} did not bring {tid} into view')
 
+            # 12b GYM-250 on the GYM-283 order: chips in #977's order, below the sets card; the phone logger stays in view
+            chip_order = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-5"] [data-testid^="jump-"][role=button]')].map(e=>e.dataset.testid.slice(5))""")
+            ok(chip_order == ['sets', 'how', 'why', 'stats', 'related', 'videos', 'comments'], f'{size} chip order {chip_order}')
+            await tap(pg, 'strip-next')
+            async def to_bottom():
+                await pg.evaluate("""()=>{const c=document.querySelector('[data-testid="screen-5"] [data-testid="comments"]');let n=c;while(n&&!(n.scrollHeight>n.clientHeight+4&&['auto','scroll'].includes(getComputedStyle(n).overflowY)))n=n.parentElement;if(n)n.scrollTop=n.scrollHeight}""")
+                await pg.wait_for_timeout(700)
+            async def in_view(tid):
+                return await pg.evaluate(f"""()=>{{const e=[...document.querySelectorAll('{ROOT} [data-testid="{tid}"]')].find(n=>n.getBoundingClientRect().height>0);if(!e)return false;const r=e.getBoundingClientRect();return r.top<innerHeight-10&&r.bottom>10}}""")
+            await to_bottom()
+            ok(await in_view('comments'), f'{size} could not scroll to the comments')
+            below = await pg.evaluate(f"""()=>{{const v=t=>[...document.querySelectorAll('{ROOT} [data-testid="'+t+'"]')].find(n=>n.getBoundingClientRect().height>0);const c=v('jump-chips'),s=v('sets-card');return !!(c&&s)&&c.getBoundingClientRect().top>s.getBoundingClientRect().top}}""")
+            ok(below, f'{size} jump chips are not below the sets card')
+            if size in ('phone', 'narrow'):
+                ok(await shown(pg, 'logbar', 1500), f'{size} no pinned logger with the sets out of view')
+                bar_clear = await pg.evaluate("""()=>{const v=e=>[...document.querySelectorAll('[data-testid="'+e+'"]')].find(n=>n.getBoundingClientRect().height>0);const r=v('logbar'),b=v('bottom-bar'),f=v('finish-workout');if(!r)return false;const rb=r.getBoundingClientRect();if(b&&rb.bottom>b.getBoundingClientRect().top+1)return false;if(f&&f.getBoundingClientRect().bottom>rb.top+1)return false;return rb.bottom<=innerHeight+1}""")
+                ok(bar_clear, f'{size} pinned logger overlaps the bottom bar or the floating Finish')
+                ok((await text(pg, 'logbar-set-name') or '').startswith('Set 1 of'), f'{size} logger set {await text(pg, "logbar-set-name")!r}')
+                ok(await shown(pg, 'logbar-next'), f'{size} no Next in the pinned logger')
+                was = await checked_count(pg)
+                await tap(pg, 'logbar-log')
+                ok(await checked_count(pg) == was + 1 and (await text(pg, 'logbar-set-name') or '').startswith('Set 2 of'), f'{size} Log set did not check the set off: {await text(pg, "logbar-set-name")!r}')
+                await tap(pg, 'logbar-set'); await pg.wait_for_timeout(800)
+                ok(await shown(pg, 'set-editor-2', 800) and await in_view('set-editor-2'), f'{size} the set line did not open set 2 in view')
+                ok(not await shown(pg, 'logbar', 300), f'{size} pinned logger still shows with the sets in view')
+                await to_bottom()
+                await tap(pg, 'logbar-next')
+                ok(await text(pg, 'strip-count') == 'Exercise 3 of 3', f'{size} logger Next: {await text(pg, "strip-count")!r}')
+                await tap(pg, 'strip-previous')
+            else:
+                ok(not await shown(pg, 'logbar', 300), f'{size} pinned logger on a wide screen')
+                await tap(pg, 'jump-sets'); await pg.wait_for_timeout(700)
+                ok(await in_view('sets-card'), f'{size} Log sets did not bring the sets card into view')
+            await tap(pg, 'strip-previous')
+            ok(await text(pg, 'strip-count') == 'Exercise 1 of 3', f'{size} back to the first exercise: {await text(pg, "strip-count")!r}')
+
             # 13 lower sections: stats locked on Free, related, videos, suggestion, comments
             ok(await shown(pg, 'stats-locked'), f'{size} Free has no locked stats card')
             await tap(pg, 'stats-go-pro'); ok(await on(pg, '/go-pro'), f'{size} stats Go Pro went to {await path(pg)}')
@@ -344,14 +412,22 @@ async def run(size, reps):
             ok('already' in (await text(pg, 'related-message') or ''), f'{size} adding twice: {await text(pg,"related-message")!r}')
             await tap(pg, f'related-{fresh[1]}'); await tap(pg, 'related-swap')
             ok(await text(pg, 'strip-count') == 'Exercise 1 of 4' and await attr(pg, f'tile-{fresh[1]}', 'aria-current') == 'true' and not await q(pg, f'tile-{ids[0]}'), f'{size} Swap it in did not replace in place')
-            await tap(pg, 'video-a'); ok('Playing' in (await text(pg, 'video-a') or ''), f'{size} video did not play')
+            # Watch it done (GYM-56): the first video card plays YouTube's embedded player; an exercise with no video says so.
+            first = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-5"] [data-testid="videos-list"] [role="button"][data-testid^="video-"]');return e?e.dataset.testid:null}""")
+            if first:
+                await tap(pg, first); ok(await shown(pg, 'video-player-' + first[len('video-'):]), f'{size} video did not play')
+            else:
+                ok(await shown(pg, 'videos-none'), f'{size} no video cards and no "No video" line')
             await tap(pg, 'video-add'); ok(await text(pg, 'video-message') == 'Paste a YouTube link first.', f'{size} empty link')
             await typein(pg, 'video-link', 'https://example.com/x'); await tap(pg, 'video-add'); ok(await text(pg, 'video-message') == 'That is not a YouTube link.', f'{size} wrong link')
             await typein(pg, 'video-link', 'https://youtu.be/dQw4w9WgXcQ'); await tap(pg, 'video-add'); ok(await shown(pg, 'video-waiting'), f'{size} link not waiting')
             await typein(pg, 'video-link', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'); await tap(pg, 'video-add'); ok('already' in (await text(pg, 'video-message') or ''), f'{size} duplicate link accepted')
             ok(await shown(pg, 'banner-ad') or True, f'{size} banner')
-            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == 'Say what should change first.', f'{size} empty suggestion sent')
+            # Send with nothing filled in asks for the kind first (checkSuggestion in src/workout/suggestion-limit.ts),
+            # then for the words. The check asked for the words first until 2026-12-12 and failed at every size.
+            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == "Pick what's wrong first.", f'{size} empty suggestion sent: {await text(pg, "suggest-message")!r}')
             await tap(pg, 'suggest-type-Wrong-name'); ok(await attr(pg, 'suggest-type-Wrong-name', 'aria-pressed') == 'true', f'{size} type chip')
+            await tap(pg, 'suggest-send'); ok(await text(pg, 'suggest-message') == 'Say what should change first.', f'{size} suggestion with no words sent: {await text(pg, "suggest-message")!r}')
             await tap(pg, 'suggest-moment'); ok('marked' in (await text(pg, 'suggest-moment') or ''), f'{size} Mark the moment')
             await typein(pg, 'suggest-text', 'The name is wrong'); await tap(pg, 'suggest-send'); ok((await text(pg, 'suggest-message') or '').startswith('Thanks'), f'{size} suggestion not sent')
             await tap(pg, 'comments-liked')
@@ -375,13 +451,24 @@ async def run(size, reps):
                 ok('Changed it' in (await text(pg, f'comment-{mine[0]}') or ''), f'{size} edit not saved')
                 await tap(pg, f'comment-delete-{mine[0]}'); ok(not await shown(pg, f'comment-{mine[0]}', 300), f'{size} delete did not remove')
             ok(not await q(pg, 'comment-edit-c1'), f'{size} Edit on someone else comment')
+            # 13b GYM-15.4: the App team badge, and the admin's App team reply (stand-in admin mode, test builds)
+            ok((await text(pg, 'comment-badge-team-1') or '') == 'App team', f'{size} no App team badge on the stand-in App team reply')
+            ok(await tap(pg, 'comment-team-reply-c1'), f'{size} no Reply as app team on a comment')
+            ok(((await (await q(pg, 'comment-text')).input_value()) or '').startswith('@LiftLarry#1024'), f'{size} Reply as app team did not fill the box')
+            ok(await shown(pg, 'comment-team-replying'), f'{size} no Replying to line for an App team reply')
+            await typein(pg, 'comment-text', '@LiftLarry#1024 Thanks, we changed it.'); await tap(pg, 'comment-post')
+            ok('LiftLarry#1024 gets a notice' in (await text(pg, 'comment-message') or ''), f'{size} App team reply message {await text(pg, "comment-message")!r}')
+            badges = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-5"] [data-testid^="comment-badge-mine"]')].filter(e=>e.getBoundingClientRect().height>0).map(e=>e.dataset.testid)""")
+            ok(len(badges) == 1, f'{size} posted App team reply has no badge: {badges}')
+            ok(not await q(pg, 'comment-team-reply-team-1'), f'{size} Reply as app team on an App team reply')
             # 14 links out of the screen
-            await tap(pg, 'ask-coach'); ok(await on(pg, '/ai-coach'), f'{size} Ask the coach went to {await path(pg)}')
+            # GYM-251: during a workout Ask the coach opens the coach as a sheet over this page (check-flow-sheets.py has the rest)
+            await tap(pg, 'ask-coach'); ok(await shown(pg, 'workout-sheet-coach', root=False) and await on(pg, '/workout'), f'{size} Ask the coach did not open the coach sheet ({await path(pg)})')
             await pg.wait_for_timeout(300)
             box = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="coach-input"]')].find(n=>n.getBoundingClientRect().height>0);return e?e.value:null}""")
             # Free sees the coach's locked card (no message box); check-joining.py checks the About text on Pro.
             ok(box is None or box.startswith('About '), f'{size} Ask the coach did not start the message with About: {box!r}')
-            await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
+            await tap(pg, 'workout-sheet-close', root=False); ok(not await shown(pg, 'workout-sheet-coach', 300, root=False), f'{size} coach sheet did not close')
             await tap(pg, 'change-groups'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'step-switch', root=False), f'{size} Change groups went to {await path(pg)}')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
             await tap(pg, 'tiles-edit'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'pick-exercises-step', root=False), f'{size} Edit did not open the exercise step')
@@ -422,7 +509,11 @@ async def run(size, reps):
             hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-how-"]');return e&&e.dataset.testid.slice(7)}""")
             el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{hid}"]'); await el.click(); await on(pg, '/workout')
             ok(await shown(pg, 'stats-numbers') and not await shown(pg, 'stats-locked', 200), f'{size} Pro stats')
+            # GYM-61, GYM-65.5: the shared eleven-stop slider opens on 90 days; a tap moves it
+            ok(await attr(pg, 'range-slider', 'aria-valuetext') == 'Last 90 days', f'{size} Your stats does not open on 90 days')
+            ok(len(await pg.query_selector_all(f'{ROOT} [data-testid="your-stats"] [data-testid^="range-"][aria-pressed]')) == 11, f'{size} Your stats slider does not have eleven stops')
             await tap(pg, 'range-1y'); ok(await attr(pg, 'range-1y', 'aria-pressed') == 'true' and await attr(pg, 'range-90d', 'aria-pressed') == 'false', f'{size} range button')
+            ok(await attr(pg, 'range-slider', 'aria-valuenow') == '6', f'{size} 1y stop did not move the slider')
             ok(not await shown(pg, 'banner-ad', 300), f'{size} banner on Pro')
             await tap(pg, 'all-stats'); ok(await on(pg, '/stats'), f'{size} All your stats went to {await path(pg)}')
         for rw in (320, 360, 480, 600, 768, 1024, 1280, 1440):

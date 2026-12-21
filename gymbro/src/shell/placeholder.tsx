@@ -12,7 +12,7 @@ import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 
-import { open, useGoTo } from './navigate';
+import { open, useGoBack } from './navigate';
 import { screens, type ScreenKey } from './routes';
 
 export function Placeholder({
@@ -69,7 +69,7 @@ export function SheetPlaceholder({
   const size = useScreenSize();
   const insets = useSafeAreaInsets();
   const back = 'back' in screen ? screen.back : undefined;
-  const goTo = useGoTo();
+  const goBack = useGoBack();
   return (
     <View
       style={[
@@ -89,7 +89,7 @@ export function SheetPlaceholder({
               accessibilityRole="button"
               accessibilityLabel={`${closeLabel} and go back to ${back.label}`}
               testID="sheet-close"
-              onPress={() => goTo(back.path)}
+              onPress={() => goBack(back.path)}
               style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
               <Icon name="close" />
             </Pressable>

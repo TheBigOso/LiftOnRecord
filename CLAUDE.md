@@ -1,4 +1,4 @@
-# CLAUDE.md: gym app
+# CLAUDE.md: Lift On Record (gym app)
 
 Read this before doing anything in this repo. It records what Ryan (TheBigOso, the owner) wants, the decisions already made, and the rules every build run follows. If a request conflicts with this file, ask Ryan before acting.
 
@@ -13,7 +13,7 @@ Read this before doing anything in this repo. It records what Ryan (TheBigOso, t
 - **Animation library lessons:** `skills.md`, `memory.md` (from building the exercise library).
 
 ## What we're building
-A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exercise animations** on the light-gray **Studio clay** character, with the working muscles highlighted. The library is the main thing that sets this app apart; competitors claim 400 to 1,600 exercises and none show working muscles on a 3D body.
+**Lift On Record** (liftonrecord.com), a gym and fitness app built around Ryan's own library of **2,871+ custom 3D exercise animations** on the light-gray **Studio clay** character, with the working muscles highlighted. The library is the main thing that sets this app apart; competitors claim 400 to 1,600 exercises and none show working muscles on a 3D body.
 
 ### The flow (storyboard steps)
 1. **Sign in:** email and password, magic link, and OAuth sign-in with Apple, Facebook and Google. Optional two-factor authentication (authenticator app, phone backup); required for admin accounts.
@@ -48,6 +48,7 @@ A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exer
 - **Future:** a 360° walkaround video of someone doing a new exercise becomes a draft Studio clay animation for Ryan to review.
 
 ## Decisions already made (don't reopen without asking)
+- **App name: Lift On Record** (liftonrecord.com, registered 2026-12-20; GYM-324). Written **Lift On Record** for people, **LiftOnRecord** where one word is needed (the name under the phone icon, the package name), **liftonrecord** only in addresses and schemes. Never all lowercase in prose or on screen: "liftonrecord" misreads as "Lifton Record". This replaces MusclePicker, which lasted one day (GYM-313, 2026-12-19). The player screen is called the **Exercise** page; don't use "RepRig" for it. RepRig stays the name of the 3D rig and player inside the project. The repo is still **TheBigOso/MusclePicker** (renamed from TheBigOso/gym on 2026-12-19); renaming it again is Ryan's call, and GitHub redirects the old address after a rename. The Expo app still lives in the `gymbro/` folder: that folder name is internal and was left alone on purpose.
 - **Stack (Ryan, 2026-12-03, GYM-100):** Rust for backend services, React Native + Expo for the app, TypeScript for the app and edge functions, Postgres on Supabase for data.
 - **Backend:** Postgres on Supabase (Auth, Storage, edge functions, cron). Row-level security on every table. JSONB only for genuinely loose fields.
 - **App:** one codebase with React Native + Expo (Expo Router), exported to the web. The Expo app lives in the `gymbro/` folder; Rust services go in `services/` when the first one is built.
@@ -56,7 +57,7 @@ A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exer
 - **Offline:** no offline downloads in the first build (Ryan, 2026-12-05, GYM-124). Logging works offline and syncs later without duplicates. With no signal, videos show "No connection. The video will play when you are back online."
 - **References:** look at the American College of Sports Medicine (ACSM, https://acsm.org/) first whenever it covers the topic, then other peer-reviewed sources, then reputable websites. Recommended by a physical therapist. ACSM is preferred, not required: if it has nothing on the exact exercise, say so and use the next source. Rules are in `.claude/skills/acsm-references/SKILL.md`; the later review is GYM-64.
 - **Character:** Studio clay, male only for now; leave a hook for a male/female switch. Never rename library exercises.
-- **Look (from the mockups):** black, orange and white. Black is the main background (#0A0A0A); all lettering is white (#FFFFFF); bright orange (#FF7A1A) sits behind the lettering on buttons, selected chips, tabs and badges, and is used for icons and accent text on black (Ryan chose the bright orange over a deeper, higher-contrast one; keep lettering on orange bold); neutral greys for secondary text. Space Grotesk headings, Inter body text.
+- **Look (from the mockups):** black, orange and white. Black is the main background (#0A0A0A); lettering is white (#FFFFFF) on dark backgrounds, and black and bold where it sits on the orange (Ryan, 2026-12-12: white on the bright orange is 2.6 to 1 and fails the readability standard, black bold is 8.0 to 1 and passes); bright orange (#FF7A1A) sits behind the lettering on buttons, selected chips, tabs and badges, and is used for icons and accent text on black (Ryan chose the bright orange over a deeper, higher-contrast one); neutral greys for secondary text. Space Grotesk headings, Inter body text.
 
 ## Guardrails
 - **Privacy first.** Nothing is shared with friends until the user turns it on. Consent screens use the exact short copy in GYM-20: three lines at most, two equal-sized buttons. Contacts are hashed on the phone and never uploaded. Enforce privacy in the database, not just the UI.
@@ -67,7 +68,7 @@ A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exer
 - **Design before build.** Changes to screens are made in the mockups first, then built.
 
 ## How work is done
-**Ticket rules (GYM-100):** every ticket has three parts: what Ryan said, how to build it, and how it is tested. Use `docs/tickets/TEMPLATE.md`; a ticket missing a part is sent back. Every function is tested 10 times, and every screen's layout is checked 10 times at phone, tablet and computer sizes, before the check task can pass. Nothing ships until its check task passes.
+**Ticket rules (GYM-100):** every ticket has three parts: what Ryan said, how to build it, and how it is tested. Use `docs/tickets/TEMPLATE.md`; a ticket missing a part is sent back. While building, every function and every screen's layout is checked once per size (phone, tablet, computer). The full 10 runs per function and per size are done once, right before the Approve that merges the work, and the counts go in the change note (see "Cost and pace" below). Nothing ships until its check task passes.
 
 **Wire diagram approved:** Ryan approved the wire diagram on 2026-12-05 (GYM-100), so building has started. The start sequence below is done.
 
@@ -78,7 +79,7 @@ A gym and fitness app built around Ryan's own library of **2,871+ custom 3D exer
 3. **Granular and specific.** Each sub-task is small enough for one run and has a clear done condition. Check the parent ticket's acceptance boxes when done.
 4. **New ideas** become issues from the "Gym app ticket" template with the `needs-approval` label.
 5. **Dispatch:** every ticket has a ready-to-paste prompt in `dispatch-prompts.md`, so Ryan can start work from his phone.
-6. **Big batch jobs** (e.g. exercise animation batches): use the full set of 20 parallel helper agents end to end across every step, including packaging and video rendering. Render videos on Ryan's PC, not the sandbox.
+6. **Big batch jobs** (e.g. exercise animation batches): at most three helper agents at a time (see "Cost and pace" below). Render videos on Ryan's PC, not the sandbox.
 
 ### Proof of every change
 Every edit, however small, ships with evidence Ryan can look at without running anything.
@@ -163,9 +164,20 @@ Skills that don't exist yet are created in GYM-24 under `.claude/skills/`. Resea
 - Calls the project manager agent **Steve**; Steve checks every push against what Ryan said and asks him via push notification when something isn't decided.
 - Wants an independent validation layer on every change and a daily walkthrough of the whole app, so what he sees is already proven solid.
 - He often adds ideas mid-conversation by voice; capture each one as a ticket or sub-task and update the storyboard.
+- Watches usage closely: he would rather wait for a smaller, finished batch than have ten things running at once. See "Cost and pace".
+
+## Cost and pace (Ryan, 2026-12-19)
+Usage ran out twice in December because too much ran at once and the same runs were paid for twice after restarts. These five rules come first when they clash with anything above.
+
+1. **An approval covers one task only.** Ryan's yes applies to the thing in front of him, not to later work that looks like it. It carries forward only when he says "from now on" or "always". Anything written down as a standing rule is checked with him before it is used again, and a rule meant for one night is deleted when that night is over.
+2. **Size it before starting.** Anything bigger than a single small change gets a plain estimate first (roughly how many hours, how many helpers, how many test runs). Nothing starts until Ryan says go.
+3. **No open-ended work while Ryan is away.** "Do as much as you can" is not a plan. Agree a short named list of jobs, and stop at the end of it rather than finding more.
+4. **Test light while building, heavy before the merge.** Ryan chose this on 2026-12-20, knowing it lets more reach him unchecked, because the checking was most of a batch's cost. While building: ONE run per check, at phone size only, and proof screenshots at phone size only. Only when a batch is about to be merged: the other two sizes, the full 10 runs, and proof at all three. Rebuild the web export as few times as possible and run several checks against one build. Runs that are owed are named in the change note, never skipped quietly, and a check is never deleted or weakened to make a batch pass.
+5. **Small batches.** Three or four tickets at a time, built, checked and merged, then the next batch. Do not open a new batch while an earlier one is waiting for Ryan's Approve.
+
+Also: keep a batch small enough that a surprise shows up within the hour, since batch A spent two hours before anyone learned that eight check scripts were already broken. At most three helper agents at a time; they share one slow test machine, so more helpers means queueing, timeouts and paying twice. A helper that stops is resumed, not restarted from the beginning.
 
 ## Open questions
-- App name (not chosen yet). The player screen is now called the **Exercise** page; don't use "RepRig" for it.
 - Pricing and free-tier limits.
 - Which of the 12 research ideas to approve (`research/idea-tickets.md`).
 - Whether to support phones older than iOS 16 / Android 8 (would need lighter animations).

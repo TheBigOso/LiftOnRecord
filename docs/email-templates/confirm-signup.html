@@ -1,0 +1,46 @@
+<!-- Lift On Record: Confirm signup (GYM-321).
+     Dashboard: Authentication, then Emails, then the "Confirm signup" template.
+     Subject line to paste above it: Confirm your email for Lift On Record
+     Variables used: {{ .ConfirmationURL }} -->
+<div style="margin:0;padding:24px 0;background:#F4F4F5;font-family:Helvetica,Arial,sans-serif;">
+  <div style="max-width:520px;margin:0 auto;padding:32px 28px;background:#FFFFFF;border-radius:14px;">
+
+    <p style="margin:0 0 4px;font-size:26px;font-weight:bold;letter-spacing:-0.3px;color:#0A0A0A;">Lift On Record</p>
+    <div style="height:4px;width:56px;margin:0 0 24px;background:#FF7A1A;border-radius:2px;"></div>
+
+    <p style="margin:0 0 16px;font-size:20px;font-weight:bold;color:#0A0A0A;">Confirm your email</p>
+
+    <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#2A2A2A;">
+      Someone used this address to make a Lift On Record account. Tap the button to confirm the address is yours.
+    </p>
+
+    <p style="margin:0 0 24px;">
+      <a href="{{ .ConfirmationURL }}"
+         style="display:inline-block;padding:14px 28px;background:#FF7A1A;border-radius:10px;font-size:17px;font-weight:bold;color:#0A0A0A;text-decoration:none;">
+        Confirm my email
+      </a>
+    </p>
+
+    <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#2A2A2A;">
+      The link works once and runs out after an hour. Until you tap it you cannot sign in, so if it has run out,
+      open Lift On Record, try to sign in, and press "Send the confirmation again".
+    </p>
+
+    <p style="margin:0 0 24px;font-size:16px;line-height:24px;color:#2A2A2A;">
+      If this was not you, ignore this email. No account can be used until someone taps the link, and nobody
+      else can see this message.
+    </p>
+
+    <p style="margin:0 0 8px;font-size:13px;line-height:20px;color:#5A5A5A;">
+      If the button does nothing, copy this address into your browser:
+    </p>
+    <p style="margin:0 0 24px;font-size:13px;line-height:20px;word-break:break-all;color:#5A5A5A;">
+      {{ .ConfirmationURL }}
+    </p>
+
+    <p style="margin:0;padding-top:16px;border-top:1px solid #E4E4E7;font-size:13px;line-height:20px;color:#5A5A5A;">
+      Lift On Record &middot; liftonrecord.com &middot; sent to you because this address was typed into the app.
+    </p>
+
+  </div>
+</div>

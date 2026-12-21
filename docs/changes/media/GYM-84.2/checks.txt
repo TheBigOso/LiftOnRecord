@@ -1,0 +1,2 @@
+$ python3 scripts/check-stats-server.py 10
+{"checks": 371, "unit_tests_passed": 320, "runs": 10, "failed": 0}

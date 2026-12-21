@@ -5,10 +5,14 @@
  * Opened from Finish (address ?from=finish) it adds the finish-up card and the floating Done.
  * Free sees the locked card; after Finish, the short summary with the two locked cards.
  * Anyone who has never finished a workout, Free too, sees "No workouts yet" with Start workout (Ryan, 2026-12-07).
+ * The finish path (GYM-253): the records the workout set, a name for Save as a workout with a link on to Saved
+ * workouts, Share this workout, the count of sets left unchecked on the Undo bar, and a "Nothing logged yet" card
+ * when no set was checked off. Back from the summary goes Home, because Finish opens the summary on top of Home
+ * (openAfterFinish in src/shell/navigate.ts), so it never reopens the workout just finished.
  */
 
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -16,16 +20,34 @@ import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { Favorites } from '@/home/exercise-lists';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { openLeaderboardAfterWorkout } from '@/leaderboard/leaderboard-screen';
-import { open, useGoTo, useOpenGoPro } from '@/shell/navigate';
+import { areaHidden } from '@/slim/slim-loop';
+import { open, useGoBack, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
-import { useSession } from '@/state/session';
+import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { statsFocusKey } from '@/workout/sheet-rules';
 import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
+import { NotTrainedCard } from '@/home/not-trained-card';
 
-import { finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
+import { discardFinished, finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
 import { BarChart } from './bar-chart';
-import { ExercisesTable, FinishUpCard, FreeSummary, LeftOffCard, LockedCard, SaveButton, ScoreCard, SetsTable, Tiles } from './cards';
+import {
+  ExercisesTable,
+  FinishUpCard,
+  FreeSummary,
+  LeftOffCard,
+  LockedCard,
+  NothingLoggedCard,
+  RecordsCard,
+  SaveAsWorkout,
+  SaveButton,
+  ScoreCard,
+  SetsTable,
+  Tiles,
+} from './cards';
+import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
+import { shareFinished } from './share';
 import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
 import { dayKey } from './adapter';
@@ -48,30 +70,93 @@ import { setStats, useBodyWeight, useLiveExercise, useLiveTotal, useStats } from
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
-export function StatsScreen() {
-  const size = useScreenSize();
+/**
+ * `inSheet`: shown in the sheet over a workout (GYM-251). The sheet is narrow, so it uses the phone layout, the
+ * sheet's own header carries the title, and it is never the after-Finish view. A button here that moves to another
+ * screen closes the sheet first (src/shell/sheet-leave.ts). `focusExercise`: Show for starts on that exercise when the
+ * workout shown has it.
+ */
+export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: boolean; focusExercise?: string } = {}) {
+  const screenSize = useScreenSize();
+  const size = inSheet ? 'phone' : screenSize;
   const wide = size !== 'phone';
   const session = useSession();
   const today = useTodayWorkout();
   const state = useStats();
   const goTo = useGoTo();
-  const { from } = useLocalSearchParams<{ from?: string }>();
+  const goBack = useGoBack();
+  const params = useLocalSearchParams<{ from?: string }>();
+  const from = inSheet ? undefined : params.from;
   const units = today.units;
 
   const workouts = allWorkouts(today.finished, session.history, units);
   // The first of today's finished workouts, else the newest finished one in the history (GYM-144).
   const shown = workouts.find((workout) => workout.today === today.finished[0] && workout.today) ?? workouts.find((workout) => !workout.today);
+  // In the sheet over a workout, Show for starts on the exercise on the page when the workout shown has it (GYM-251).
+  const focusKey = shown ? statsFocusKey(showForOptions(shown).map((option) => option.key), focusExercise) : '';
+  useEffect(() => {
+    if (focusKey) setStats({ view: focusKey });
+  }, [focusKey]);
   const fromFinish = from === 'finish' && !!shown?.today && !state.closed.includes(shown.key);
   const savedAs = shown ? state.savedAs[shown.key] : undefined;
-  const save = () => shown && saveAsWorkout(shown, units);
+  const save = (name?: string) => shown && saveAsWorkout(shown, units, name);
+  // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
+  const logged = !(fromFinish && !!shown && nothingLogged(shown));
+  const [shareMessage, setShareMessage] = useState('');
+  const shareNow = () => {
+    if (!shown) return;
+    setShareMessage('');
+    void shareFinished(shown).then((result) => setShareMessage(result.message));
+  };
+  // Saved workouts is the list on Pick exercises; its rows open the saved workout detail screen (GYM-249).
+  const openSaved = () => {
+    setSession({ pickStep: 'groups' });
+    goTo(screens.pickExercises.path);
+  };
+  const saveBlock = shown ? (
+    <SaveAsWorkout
+      key={shown.key}
+      savedAs={savedAs}
+      startName={shown.today?.name.trim() ?? ''}
+      fallbackName={shown.name}
+      onSave={(name) => save(name)}
+      onOpenSaved={openSaved}
+    />
+  ) : null;
+  // The way back from the summary is Home (GYM-253): the workout just finished is cut out of the trail, so the top
+  // bar's back button names Home and goes Home. openAfterFinish has already put Home under it in the router.
+  useFocusEffect(
+    useCallback(() => {
+      if (!fromFinish) return;
+      const trail = getSession().trail;
+      const want = trail.includes(screens.stats.path) ? [screens.home.path, screens.stats.path] : [screens.home.path];
+      if (trail.length === want.length && trail.every((path, at) => path === want[at])) return;
+      setSession({ trail: want });
+    }, [fromFinish])
+  );
+  const closeEmpty = () => {
+    if (!shown?.today) return;
+    discardFinished(shown.today);
+    goTo(screens.home.path);
+  };
   const back = () => {
     if (!shown?.today) return;
     reopenWorkout(shown.today, session.pickedExercises);
-    goTo(screens.workout.path);
+    // "Back to the workout" is a step back (GYM-248): the Workout screen's own back button then names where it came from.
+    goBack(screens.workout.path);
   };
+  // GYM-145 (issue 758) with the slim app (GYM-314): the summary's Done used to open the Leaderboard. With the
+  // Leaderboard hidden it would be a dead end, so Done goes Home, which is where the summary's own back button
+  // already goes (GYM-253) and where the finished workout now shows on the week calendar. Nothing is deleted:
+  // one line in src/slim/slim-loop.ts brings the Leaderboard back and Done opens it again as GYM-78 built it.
+  const leaderboardOff = areaHidden('leaderboard');
   const done = () => {
     if (!shown) return;
     finishUp(shown.key);
+    if (leaderboardOff) {
+      goTo(screens.home.path);
+      return;
+    }
     // The Leaderboard as the next step after a finished workout: Back to Stats, Finish, Ask AI for a critique (GYM-78).
     openLeaderboardAfterWorkout();
   };
@@ -126,7 +211,9 @@ export function StatsScreen() {
   };
   const goPro = useOpenGoPro();
   const isPro = session.plan === 'pro';
-  const showDone = isPro && fromFinish;
+  const showDone = isPro && fromFinish && logged;
+  // How many planned sets were never checked off, named on the Undo bar in place of a confirm step (GYM-72).
+  const leftOut = undoShown && shown ? unloggedSets(shown) : 0;
 
   // Server build: the range shown, asked of the server (null answers keep the numbers added up on the device).
   const liveView = shown && showForOptions(shown).some((option) => option.key === state.view) ? state.view : 'total';
@@ -149,6 +236,8 @@ export function StatsScreen() {
   const body = (() => {
     // Never finished a workout: the same "No workouts yet" for Free and Pro; Free gets the locked card once there is one.
     if (!shown) return empty;
+    // Finish with nothing checked off: a plain message with a way back, Free or Pro (GYM-253).
+    if (!logged) return <NothingLoggedCard onBack={back} onClose={closeEmpty} />;
 
     if (!isPro) {
       const lockedStats = (
@@ -167,18 +256,20 @@ export function StatsScreen() {
               moved={weightText(total.moved, units)}
               sets={numberText(total.sets)}
               time={minutesText(total.minutes)}
-              savedAs={savedAs}
-              onSave={save}
+              save={saveBlock}
               onBack={back}
               onDone={done}
             />
             {lockedStats}
-            <LockedCard
-              testID="leaderboard-locked"
-              title="Unlock with Pro to see the Leaderboard"
-              text="Go Pro to see how you rank against friends and the world on weight moved."
-              onGoPro={goPro}
-            />
+            {/* The Leaderboard lock is off while the slim app hides the Leaderboard (GYM-314). Free only, so nobody sees it today. */}
+            {leaderboardOff ? null : (
+              <LockedCard
+                testID="leaderboard-locked"
+                title="Unlock with Pro to see the Leaderboard"
+                text="Go Pro to see how you rank against friends and the world on weight moved."
+                onGoPro={goPro}
+              />
+            )}
           </>
         );
       }
@@ -248,6 +339,7 @@ export function StatsScreen() {
               title={`Reps in the top set, ${exercise.name} (bodyweight)`}
               testID="stats-chart"
               barLegend="Bars: reps (bodyweight)"
+              latestLegend="Orange: newest session"
               summary={`Reps in the top set of ${exercise.name}, bodyweight, by session, ${rangeWord}: ${stats.bars.map((bar) => `${bar.label} ${numberText(bar.reps)} reps`).join('; ')}`}
               bars={stats.bars.map((bar) => ({
                 key: bar.key,
@@ -263,6 +355,7 @@ export function StatsScreen() {
               testID="stats-chart"
               barLegend={`Bars: top weight (${units})`}
               lineLegend="Line: reps in the top set"
+              latestLegend="Orange: newest session"
               summary={`Top weight of ${exercise.name} by session, ${rangeWord}: ${stats.bars.map((bar) => `${bar.label} ${weightText(bar.top, units)}`).join('; ')}`}
               bars={stats.bars.map((bar) => ({
                 key: bar.key,
@@ -299,6 +392,7 @@ export function StatsScreen() {
           <RangeSlider value={state.range} onChange={(next) => setStats({ range: next })} rangeWord={rangeWord} />
         </View>
         {numbers}
+        {fromFinish ? <RecordsCard records={recordsIn(shown, workouts)} units={units} /> : null}
         {fromFinish ? (
           <FinishUpCard
             note={state.draftFor === shown.key ? state.draftNote : ''}
@@ -306,12 +400,13 @@ export function StatsScreen() {
             onNote={(text) => setStats({ draftFor: shown.key, draftNote: text, draftShare: state.draftFor === shown.key ? state.draftShare : false })}
             onShare={(next) => setStats({ draftFor: shown.key, draftShare: next, draftNote: state.draftFor === shown.key ? state.draftNote : '' })}
             onBack={back}
-            savedAs={savedAs}
-            onSave={save}
+            save={saveBlock}
+            onShareNow={shareNow}
+            shareMessage={shareMessage}
           />
         ) : (
           <View style={styles.card} testID="stats-save-card">
-            <SaveButton savedAs={savedAs} onSave={save} />
+            <SaveButton savedAs={savedAs} onSave={() => save()} />
           </View>
         )}
         {left ? (
@@ -334,17 +429,23 @@ export function StatsScreen() {
       <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide, showDone && styles.bodyWithDone]}>
         <View style={[styles.columns, size === 'desktop' && styles.columnsDesktop]}>
           <View style={[styles.main, size === 'desktop' && isPro && styles.mainDesktop]}>
-            <Text accessibilityRole="header" style={type.title}>
-              Stats
-            </Text>
+            {inSheet ? null : (
+              <Text accessibilityRole="header" style={type.title}>
+                Stats
+              </Text>
+            )}
             {undoShown ? (
               <View style={styles.undoBar} testID="stats-undo-bar" accessibilityLiveRegion="polite" role="status">
-                <Text style={[type.bodyBold, styles.undoText]}>Workout finished.</Text>
+                <Text style={[type.bodyBold, styles.undoText]} testID="stats-undo-text">
+                  {undoBarText(leftOut)}
+                </Text>
                 <Button label="Undo" variant="secondary" testID="stats-undo" onPress={undo} style={styles.undoButton} />
               </View>
             ) : null}
             {body}
-            {testBuild ? (
+            {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
+            <NotTrainedCard />
+            {testBuild && !inSheet && !leaderboardOff ? (
               <PlaceholderButton
                 label={`Open ${screens.leaderboard.number} ${screens.leaderboard.name}`}
                 testID={`open-${screens.leaderboard.number}`}
@@ -361,7 +462,14 @@ export function StatsScreen() {
       </ScrollView>
       {showDone ? (
         <View style={wide ? styles.doneSlotWide : styles.doneSlot} pointerEvents="box-none">
-          <Button label="Done: see how you compare" variant="primary" testID="stats-done" onPress={done} style={styles.doneButton} />
+          {/* With the Leaderboard hidden there is nothing to compare against, so the button says where it goes (GYM-145, GYM-314). */}
+          <Button
+            label={leaderboardOff ? 'Done' : 'Done: see how you compare'}
+            variant="primary"
+            testID="stats-done"
+            onPress={done}
+            style={styles.doneButton}
+          />
         </View>
       ) : null}
     </View>

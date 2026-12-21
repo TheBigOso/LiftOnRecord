@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   words: Platform.select({ web: { wordBreak: 'break-word', overflowWrap: 'anywhere' } as object, default: {} }),
   theirs: { alignSelf: 'stretch', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   who: { ...type.label, color: colors.accent },
-  advice: { ...type.small, fontSize: 13 },
+  advice: { ...type.small },
   suggestions: { gap: spacing.sm },
   cards: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   suggestion: {

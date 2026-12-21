@@ -1,0 +1,2 @@
+$ python3 scripts/check-exercise-order.py 10
+{"checks": 480, "runs": 10, "failed": 0}

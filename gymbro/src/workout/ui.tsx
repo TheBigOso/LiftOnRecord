@@ -3,7 +3,7 @@
 import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 type KeyEvent = { key: string; preventDefault: () => void };
 
@@ -182,7 +182,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   chipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  chipText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.text },
+  chipText: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.text },
   chipTextOn: { color: colors.onAccent, fontFamily: fonts.bodyBold },
   disabled: { opacity: 0.4 },
   pressed: { opacity: 0.7 },
@@ -216,7 +216,7 @@ export const styles = StyleSheet.create({
   sectionTitle: { flex: 1, minWidth: 0 },
   note: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

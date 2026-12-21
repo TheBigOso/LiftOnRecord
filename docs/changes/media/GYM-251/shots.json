@@ -1,0 +1,267 @@
+{
+  "shots": [
+    {
+      "name": "workout-before-sheet",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=pro",
+      "steps": [
+        {
+          "waitFor": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "waitFor": "set-editor-2"
+        },
+        {
+          "scroll": "ask-coach",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "coach-sheet",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=pro",
+      "steps": [
+        {
+          "waitFor": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "waitFor": "set-editor-2"
+        },
+        {
+          "click": "ask-coach"
+        },
+        {
+          "waitFor": "workout-sheet-coach",
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "stats-sheet",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=pro",
+      "steps": [
+        {
+          "waitFor": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "waitFor": "set-editor-2"
+        },
+        {
+          "click": "all-stats"
+        },
+        {
+          "waitFor": "workout-sheet-stats",
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "after-close",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=pro",
+      "steps": [
+        {
+          "waitFor": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "waitFor": "set-editor-2"
+        },
+        {
+          "click": "ask-coach"
+        },
+        {
+          "waitFor": "workout-sheet-coach",
+          "wait": 600
+        },
+        {
+          "click": "workout-sheet-close",
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "name": "open-and-close",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1&plan=pro",
+      "record": true,
+      "steps": [
+        {
+          "waitFor": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "waitFor": "set-editor-2"
+        },
+        {
+          "scroll": "ask-coach",
+          "wait": 900
+        },
+        {
+          "click": "ask-coach"
+        },
+        {
+          "waitFor": "workout-sheet-coach",
+          "wait": 1800
+        },
+        {
+          "click": "workout-sheet-close",
+          "wait": 1500
+        },
+        {
+          "scroll": "all-stats",
+          "wait": 700
+        },
+        {
+          "click": "all-stats"
+        },
+        {
+          "waitFor": "workout-sheet-stats",
+          "wait": 1800
+        },
+        {
+          "press": "Escape",
+          "wait": 1500
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-flow-sheets.py phone 1",
+    "python3 scripts/check-flow-sheets.py tablet 1",
+    "python3 scripts/check-flow-sheets.py desktop 1",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-joining.py phone 1",
+    "python3 scripts/check-stats-server.py 10"
+  ]
+}

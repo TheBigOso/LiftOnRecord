@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gymbro wire diagram</title>
+<style>
+/* Plan: a drafting sheet. Cool paper, ink lines, one orange for tickets (the app's accent), red only for "no ticket". */
+:root{--paper:#eef1f4;--sheet:#fbfcfd;--ink:#16202b;--soft:#5b6876;--line:#c3ccd6;--tick:#c2410c;--tickbg:#fff1e6;--new:#0f5fa8;--newbg:#e6f1fb;--bad:#b42318;--badbg:#fdecea;--add:#17703f;--addbg:#e5f5ec;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1319;--sheet:#161d26;--ink:#e8edf2;--soft:#93a1b0;--line:#2c3744;--tick:#ff9a52;--tickbg:#3a2212;--new:#7cbcf5;--newbg:#13293d;--bad:#ff8a7d;--badbg:#3b1512;--add:#6fd69b;--addbg:#12301f}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--new);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sheet);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.top h1{font-size:17px;margin:0;letter-spacing:-.01em}
+.top h1 small{font-weight:400;color:var(--soft);font-size:13px;margin-left:8px}
+.counts{display:flex;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+.counts b{color:var(--ink);font-family:var(--mono);font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.f{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;background:var(--sheet)}
+.f[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.f .n{font-family:var(--mono);opacity:.75;margin-left:4px}
+#q{border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:var(--sheet);color:var(--ink);font:inherit;width:190px}
+.note{background:var(--newbg);color:var(--ink);font-size:13px;padding:7px 16px;border-bottom:1px solid var(--line)}
+.note b{color:var(--new)}
+</style>
+<header class="top">
+  <h1>gymbro wire diagram <small id="stamp"></small></h1>
+  <div class="counts" id="counts" aria-live="polite"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Find a feature or ticket" aria-label="Find a feature or ticket">
+    <span id="filters"></span>
+    <button class="f" id="allTickets">All tickets</button>
+  </div>
+</header>
+<div class="note">Every feature carries its ticket. <b>Orange</b> tags are tickets in the repo; GYM-101 to GYM-198 are the tickets made from your answers on 2026-12-05. Click any tag to read the ticket. Click a feature to see what it does. Click a screen name to see where it leads.</div>
+
+<style>
+.work{flex:1;min-height:0;display:flex}
+.board{flex:1;min-width:0;overflow:auto;position:relative;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.board::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:.86;pointer-events:none}
+#canvas{position:relative;padding:28px 28px 80px;width:max-content;min-width:100%}
+#wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#wires path{fill:none;stroke:var(--soft);stroke-width:1.5;opacity:.55}
+#wires path.hot{stroke:var(--tick);stroke-width:2.5;opacity:1}
+#wires path.in{stroke:var(--new);stroke-width:2;opacity:.9;stroke-dasharray:5 4}
+.lane{position:relative;margin-bottom:34px}
+.lane h2{font-size:12px;text-transform:none;font-weight:600;color:var(--soft);margin:0 0 10px;letter-spacing:.02em}
+.row{display:flex;gap:56px;align-items:flex-start}
+.scr{position:relative;width:318px;flex:none;background:var(--sheet);border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
+.scr.sel{box-shadow:4px 4px 0 var(--tick);border-color:var(--tick)}
+.scr.flash{animation:fl 1.1s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 8px var(--tick)}100%{box-shadow:4px 4px 0 var(--line)}}
+.scr header{padding:10px 12px 8px;border-bottom:1.5px solid var(--ink);display:flex;gap:9px;align-items:baseline;cursor:pointer;border-radius:12px 12px 0 0}
+.scr header:hover{background:var(--paper)}
+.num{font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);border-radius:5px;padding:0 5px;flex:none}
+.scr h3{margin:0;font-size:15px;flex:1}
+.scr .cnt{font-family:var(--mono);font-size:11px;color:var(--soft)}
+.purpose{font-size:12px;color:var(--soft);padding:6px 12px 2px}
+.sec{padding:6px 8px 8px}
+.sec h4{margin:6px 4px 4px;font-size:11px;font-weight:600;color:var(--soft);display:flex;gap:6px;align-items:center}
+.sec h4::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.sec h4 button{color:var(--soft);font-size:11px;text-decoration:underline}
+.ctl{border:1px solid var(--line);border-radius:7px;margin:4px 0;padding:5px 7px;background:var(--sheet)}
+.ctl.dim{opacity:.22}
+.ctl .l{display:flex;gap:6px;align-items:baseline;width:100%;text-align:left}
+.ctl .k{font-family:var(--mono);font-size:10px;color:var(--soft);flex:none;width:38px}
+.ctl .nm{flex:1;font-weight:500;font-size:13px;overflow-wrap:anywhere}
+.ctl .does{font-size:12.5px;color:var(--soft);margin:4px 0 2px 44px;display:none}
+.ctl.open .does{display:block}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 44px}
+.t{font-family:var(--mono);font-size:11px;border-radius:4px;padding:1px 5px;border:1px solid transparent}
+.t.g{background:var(--tickbg);color:var(--tick);border-color:var(--tick)}
+.t.d{background:var(--newbg);color:var(--new);border-color:var(--new);border-style:dashed}
+.t.go{color:var(--ink);border-color:var(--line);font-family:inherit;font-size:11px}
+.t.none{background:var(--badbg);color:var(--bad);border-color:var(--bad);font-family:inherit;font-weight:600}
+.t.st{font-family:inherit;font-size:10.5px;color:var(--soft);border-color:var(--line)}
+.ctl.s-missing{border-color:var(--bad);background:var(--badbg)}
+.ctl.st-to_add{border-style:dashed;border-color:var(--add)}
+.ctl.st-to_add .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}
+.ctl.st-to_remove .nm{text-decoration:line-through;color:var(--soft)}
+.ctl.st-later{border-style:dotted}
+.ctl.st-later .nm{color:var(--soft)}
+</style>
+<div class="work">
+  <main class="board" id="board" tabindex="0" aria-label="Wire diagram, scroll in both directions">
+    <div id="canvas"><svg id="wires" aria-hidden="true"></svg><div id="lanes"><p style="position:relative;color:var(--soft)">Loading the diagram.</p></div></div>
+  </main>
+
+<style>
+.side{width:440px;max-width:100%;flex:none;border-left:1px solid var(--line);background:var(--sheet);display:none;flex-direction:column;min-height:0}
+.side.on{display:flex}
+.side .hd{padding:12px 14px 10px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.side .hd div{flex:1;min-width:0}
+.side .id{font-family:var(--mono);font-size:12px;color:var(--tick)}
+.side.draft .id{color:var(--new)}
+.side h2{margin:2px 0 0;font-size:16px;line-height:1.3}
+.side .x{border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:13px}
+.side .bd{overflow:auto;padding:12px 14px 40px;font-size:13.5px}
+.side .bd h5{font-size:12px;margin:14px 0 4px;color:var(--soft);font-weight:600}
+.side .bd p{margin:6px 0}
+.side .bd ul{margin:4px 0;padding-left:18px}
+.side .bd li{margin:3px 0}
+.side .bd li.cb{list-style:none;margin-left:-18px;padding-left:22px;position:relative}
+.side .bd li.cb::before{content:"";position:absolute;left:2px;top:4px;width:11px;height:11px;border:1.5px solid var(--soft);border-radius:3px}
+.side .bd code{font-family:var(--mono);font-size:12px;background:var(--paper);padding:0 4px;border-radius:3px}
+.side .ban{background:var(--newbg);border:1px dashed var(--new);border-radius:7px;padding:7px 9px;margin-bottom:10px;font-size:13px}
+.side a{color:var(--new)}
+.use{display:block;text-align:left;width:100%;padding:4px 6px;border-radius:5px;font-size:13px}
+.use:hover{background:var(--paper)}
+.use span{color:var(--soft);font-size:12px}
+.tl{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;padding:4px 6px;border-radius:5px}
+.tl:hover{background:var(--paper)}
+.tl i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--tick);flex:none;width:58px}
+.tl em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--soft);flex:none}
+@media (max-width:860px){.side.on{position:fixed;inset:0;width:auto;z-index:5}}
+</style>
+  <aside class="side" id="side" aria-label="Ticket">
+    <div class="hd"><div><div class="id" id="sid"></div><h2 id="stitle"></h2></div><button class="x" id="sclose">Close</button></div>
+    <div class="bd" id="sbody"></div>
+  </aside>
+</div>
+
+<script>
+const REPO='https://github.com/TheBigOso/gym';
+const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','Group','Picker','Player','Stats']],['Ranking and friends',['Board','WeightClass','Social','Consent']],['You and your coach',['Profile','Photos','Coach','Routine']],['Around the app',['Menu','Dev']]];
+const SPINE=[['Main','AdVideo'],['AdVideo','Paywall'],['AdVideo','Home'],['Home','Group'],['Group','Picker'],['Group','Player'],['Player','Stats'],['Stats','Board'],['Board','WeightClass'],['Social','Consent'],['Profile','Photos'],['Coach','Group'],['Routine','Home'],['Menu','Profile']];
+const KIND={button:'btn',link:'link',input:'box',switch:'sw',tile:'tile',list:'list',card:'card',text:'text',sheet:'sheet'};
+const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, not first build'};
+const FILTERS=[['all','All'],['missing','No ticket'],['partly','Ticket needs more'],['draft','Changed by your answers'],['to_add','To add'],['to_remove','Removed'],['later','Later'],['pro','Pro only']];
+let S={},T={},D={},USES={},filter='all',sel=null;
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function md(src){let out='',ul=false;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  for(const raw of src.split('\n')){const line=raw.trimEnd();let m;
+    if((m=line.match(/^\s*- \[( |x)\] (.*)/))){if(!ul){out+='<ul>';ul=true}out+='<li class="cb">'+inl(m[2])+'</li>';continue}
+    if((m=line.match(/^\s*[-*] (.*)/))){if(!ul){out+='<ul>';ul=true}out+='<li>'+inl(m[1])+'</li>';continue}
+    if(ul){out+='</ul>';ul=false}
+    if(!line.trim())continue;
+    if((m=line.match(/^#+\s*(.*)/))||(m=line.match(/^\*\*([^*]+)\*\*:?\s*$/))){out+='<h5>'+inl(m[1])+'</h5>';continue}
+    out+='<p>'+inl(line)+'</p>'}
+  return out+(ul?'</ul>':'')}
+function match(c){if(filter==='all')return true;if(filter==='missing')return c.status==='missing';if(filter==='partly')return c.status==='partly';if(filter==='draft')return (c.answers||[]).length>0;if(filter==='pro')return c.plan==='pro';return c.state===filter}
+function build(){
+  const lanes=$('#lanes');lanes.textContent='';let n=0,counts={missing:0,partly:0,draft:0,to_add:0,to_remove:0,later:0,pro:0};
+  for(const [name,boards] of LANES){const lane=el('section','lane');lane.append(el('h2',null,name));const row=el('div','row');lane.append(row);
+    for(const b of boards){const d=S[b];if(!d)continue;const card=el('article','scr');card.id='s-'+b;
+      const hd=el('header');hd.tabIndex=0;hd.setAttribute('role','button');hd.title='Show where this screen leads';
+      const total=d.sections.reduce((a,s)=>a+s.controls.length,0);
+      hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));
+      hd.onclick=()=>pick(b);hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b)}};
+      card.append(hd,el('div','purpose',d.purpose));
+      d.sections.forEach((s,si)=>{const sec=el('div','sec');const h=el('h4',null,s.name);const nav=/^navigation/i.test(s.name);
+        const body=el('div');if(nav){body.hidden=true;const tg=el('button',null,'show '+s.controls.length);tg.onclick=()=>{body.hidden=!body.hidden;tg.textContent=body.hidden?'show '+s.controls.length:'hide';draw()};h.append(tg)}
+        sec.append(h,body);
+        s.controls.forEach((c,ci)=>{n++;c._id=b+'-'+si+'-'+ci;c._b=b;
+          if(c.status==='missing')counts.missing++;if(c.status==='partly')counts.partly++;if((c.answers||[]).length)counts.draft++;if(STATE[c.state])counts[c.state]++;if(c.plan==='pro')counts.pro++;
+          const r=el('div','ctl s-'+c.status+' st-'+c.state);r.id='c-'+c._id;r._c=c;
+          const l=el('button','l');l.append(el('span','k',KIND[c.kind]||c.kind),el('span','nm',c.label));l.setAttribute('aria-expanded','false');
+          l.onclick=()=>{r.classList.toggle('open');l.setAttribute('aria-expanded',r.classList.contains('open'));draw()};
+          const tags=el('div','tags');
+          for(const t of c.tickets||[]){const x=el('button','t g',t);x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}
+          for(const q of c.answers||[]){if(!D[q])continue;const x=el('button','t d',q+' draft');x.onclick=()=>draft(q);tags.append(x);(USES[q]=USES[q]||[]).push(c)}
+          if(c.status==='missing')tags.append(el('span','t none','No ticket'));
+          if(STATE[c.state])tags.append(el('span','t st',STATE[c.state]));
+          if(c.plan==='pro')tags.append(el('span','t st','Pro'));if(c.plan==='free')tags.append(el('span','t st','Free only'));
+          if(c.goes_to&&S[c.goes_to]&&c.goes_to!==b){const g=el('button','t go','→ '+S[c.goes_to].number+' '+S[c.goes_to].title);g.onclick=()=>jump(c.goes_to);tags.append(g)}
+          r.append(l,el('div','does',c.does),tags);body.append(r)});
+        card.append(sec)});
+      row.append(card)}
+    lanes.append(lane)}
+  $('#counts').innerHTML='<span><b>'+Object.keys(S).length+'</b> screens</span><span><b>'+n+'</b> features</span><span><b>'+(n-counts.missing)+'</b> with a ticket</span><span><b>'+counts.missing+'</b> with no ticket</span><span><b>'+Object.keys(T).length+'</b> tickets in the repo</span>';
+  const fs=$('#filters');fs.textContent='';for(const [k,label] of FILTERS){const bt=el('button','f',label);if(k!=='all'){const s=el('span','n',counts[k]);bt.append(s)}bt.setAttribute('aria-pressed',k===filter);bt.onclick=()=>{filter=k;fs.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x===bt));apply()};fs.append(bt)}
+  requestAnimationFrame(draw)}
+function apply(){const q=$('#q').value.trim().toLowerCase();document.querySelectorAll('.ctl').forEach(r=>{const c=r._c;const hay=(c.label+' '+c.does+' '+(c.tickets||[]).join(' ')+' '+(c.answers||[]).join(' ')).toLowerCase();const ok=match(c)&&(!q||hay.includes(q));r.classList.toggle('dim',!ok);
+  if(ok&&(filter!=='all'||q)){const body=r.parentElement;if(body.hidden){body.hidden=false}}});draw()}
+function edges(){const m=new Map();for(const b in S)for(const s of S[b].sections)for(const c of s.controls)if(c.goes_to&&S[c.goes_to]&&c.goes_to!==b)m.set(b+'>'+c.goes_to,[b,c.goes_to]);return [...m.values()]}
+function draw(){const svg=$('#wires'),cv=$('#canvas').getBoundingClientRect();svg.setAttribute('width',cv.width);svg.setAttribute('height',cv.height);let h='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke" stroke="none"/></marker></defs>';
+  const box=b=>{const e=document.getElementById('s-'+b);if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left-cv.left,r:r.right-cv.left,t:r.top-cv.top,b:r.bottom-cv.top}};
+  const line=(a,b,cls)=>{const A=box(a),B=box(b);if(!A||!B)return'';let x1,y1,x2,y2,d;const sameRow=Math.abs(A.t-B.t)<4;
+    if(sameRow&&B.l>=A.r){x1=A.r;y1=A.t+22;x2=B.l;y2=B.t+22;d=`M${x1} ${y1}C${x1+24} ${y1},${x2-24} ${y2},${x2} ${y2}`}
+    else if(sameRow){x1=A.l+40;y1=A.t;x2=B.r-40;y2=B.t;const up=Math.min(60,20+Math.abs(x1-x2)/14);d=`M${x1} ${y1}C${x1} ${y1-up},${x2} ${y2-up},${x2} ${y2}`}
+    else{const down=B.t>A.t;x1=A.l+90;y1=down?A.b:A.t;x2=B.l+60;y2=down?B.t:B.b;const k=down?40:-40;d=`M${x1} ${y1}C${x1} ${y1+k},${x2} ${y2-k},${x2} ${y2}`}
+    return `<path class="${cls}" d="${d}" marker-end="url(#ar)"/>`};
+  for(const [a,b] of SPINE)if(S[a]&&S[b])h+=line(a,b,'');
+  if(sel)for(const [a,b] of edges()){if(a===sel)h+=line(a,b,'hot');else if(b===sel)h+=line(a,b,'in')}
+  svg.innerHTML=h}
+function pick(b){sel=sel===b?null:b;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('sel',x.id==='s-'+sel));draw();
+  if(sel){const out=edges().filter(e=>e[0]===sel).map(e=>e[1]),inn=edges().filter(e=>e[1]===sel).map(e=>e[0]);show('Screen '+S[b].number,S[b].title,false,
+    '<p>'+esc(S[b].purpose)+'</p><h5>Leads to (orange arrows)</h5>'+(out.length?'':'<p>Nowhere else.</p>')+'<div id="lo"></div><h5>Reached from (blue dashed arrows)</h5>'+(inn.length?'':'<p>No other screen.</p>')+'<div id="li"></div>');
+    const add=(id,arr)=>{const box=$(id);for(const x of arr){const u=el('button','use',S[x].number+' '+S[x].title);u.onclick=()=>jump(x);box.append(u)}};add('#lo',out);add('#li',inn)}}
+function jump(b,cid){const e=document.getElementById(cid?'c-'+cid:'s-'+b);if(!e)return;if(cid&&e.parentElement.hidden)e.parentElement.hidden=false;e.scrollIntoView({block:cid?'center':'start',inline:'center',behavior:'smooth'});const card=document.getElementById('s-'+b);card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');if(cid)e.classList.add('open');draw()}
+function show(id,title,isDraft,html){const s=$('#side');s.classList.add('on');s.classList.toggle('draft',!!isDraft);$('#sid').textContent=id;$('#stitle').textContent=title;$('#sbody').innerHTML=html;$('#sbody').scrollTop=0;requestAnimationFrame(draw)}
+function uses(key){const list=USES[key]||[];const box=el('div');for(const c of list){const u=el('button','use');u.append(document.createTextNode(c.label+' '),el('span',null,'on '+S[c._b].number+' '+S[c._b].title));u.onclick=()=>jump(c._b,c._id);box.append(u)}return [list.length,box]}
+function ticket(id){const t=T[id];if(!t){show(id,'This ticket number is not in the ticket file',false,'<p>A feature points at '+esc(id)+', but the ticket file has no ticket with that number. This needs fixing.</p>');return}
+  show(id,t.title,false,'<p><a href="'+REPO+'/issues?q=is%3Aissue+%22'+id+'%22" target="_blank" rel="noopener">Open '+id+' on GitHub</a></p><h5 id="uh"></h5><div id="ub"></div>'+md(t.body));
+  const [n,box]=uses(id);$('#uh').textContent=n?'On the diagram in '+n+' place'+(n>1?'s':''):'Not tied to a feature on any screen';$('#ub').append(box)}
+function draft(q){const d=D[q];show(q+' draft ticket',d.title,true,'<div class="ban">Drafted from your answer. Not in the repo and not on GitHub yet. It waits for your approval.</div>'+(d.update?'<div class="ban" style="border-style:solid"><b>'+esc(d.update)+'</b></div>':'')+'<h5>What you said</h5><p>'+esc(d.answer)+'</p><h5 id="uh"></h5><div id="ub"></div>'+md(d.draft));
+  const [n,box]=uses(q);$('#uh').textContent='On the diagram in '+n+' place'+(n===1?'':'s');$('#ub').append(box)}
+function allTickets(){show('All tickets','Every ticket, and whether it is on the diagram',false,'<p>Tickets with no screen are foundation, data, testing or back end work, so they have no button to sit on.</p><h5>On the diagram</h5><div id="ta"></div><h5>Not tied to a screen</h5><div id="tb"></div><h5>Drafted from your answers</h5><div id="tc"></div>');
+  const ids=Object.keys(T).sort((a,b)=>+a.slice(4)-+b.slice(4));for(const id of ids){const n=(USES[id]||[]).length;const b=el('button','tl');b.append(el('i',null,id),el('span',null,T[id].title));if(n){const e=el('em',null,n+'x');b.append(e)}b.onclick=()=>ticket(id);$(n?'#ta':'#tb').append(b)}
+  const seen=new Set();for(const q of Object.keys(D).sort((a,b)=>(+a.slice(1)||999)-(+b.slice(1)||999))){if(seen.has(D[q]))continue;seen.add(D[q]);const b=el('button','tl');const i=el('i',null,q);i.style.color='var(--new)';b.append(i,el('span',null,D[q].title));b.onclick=()=>draft(q);$('#tc').append(b)}}
+$('#sclose').onclick=()=>{$('#side').classList.remove('on');requestAnimationFrame(draw)};
+$('#allTickets').onclick=allTickets;$('#q').oninput=apply;addEventListener('resize',draw);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sclose').click()});
+fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta')$('#stamp').textContent=r.stamp}build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
+</script>
+</body>
+</html>

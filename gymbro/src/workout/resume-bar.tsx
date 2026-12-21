@@ -14,6 +14,9 @@ import { screenForPath, screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { setsFor, useTodayWorkout } from '@/state/today-workout';
 
+import { exerciseById } from '@/pick/library';
+
+import { pplTagFor } from './ppl-chip';
 import { upNextIndex } from './sets';
 import { exerciseName, lastTime } from './store';
 
@@ -36,6 +39,8 @@ export function ResumeBar() {
     const next = upNextIndex(rows);
     line = next === -1 ? `${exerciseName(current)}, all sets done` : `${exerciseName(current)}, set ${next + 1} of ${rows.length}`;
   }
+  const groups = [...new Set(picks.map((id) => exerciseById(id)?.group).filter((group): group is string => Boolean(group)))];
+  const ppl = pplTagFor(session.showPplTags, session.selectedGroups.length > 0 ? session.selectedGroups : groups, picks);
   const resume = () => {
     setSession({ openedExercise: '' });
     goTo(screens.workout.path);
@@ -43,7 +48,9 @@ export function ResumeBar() {
   return (
     <View style={styles.bar} testID="resume-bar">
       <View style={styles.text}>
-        <Text style={type.label}>Workout in progress</Text>
+        <Text style={type.label} testID="resume-bar-label">
+          {ppl ? `${ppl} workout in progress` : 'Workout in progress'}
+        </Text>
         <Text numberOfLines={1} style={type.bodyBold} testID="resume-bar-line">
           {line}
         </Text>

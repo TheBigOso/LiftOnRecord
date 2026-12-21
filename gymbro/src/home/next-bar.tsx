@@ -1,6 +1,7 @@
 /**
  * The bar at the bottom of Home: how many muscle groups are picked, Clear, and Next (GYM-86, GYM-92).
  * With a workout in progress, Next asks whether to resume it or stop it first.
+ * Orange is kept for the buttons (GYM-254): the count and the frame are white and grey.
  */
 
 import { StyleSheet, Text, View } from 'react-native';
@@ -11,9 +12,13 @@ import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { openPickExercises } from '@/pick/enter';
 import { setSession, useSession } from '@/state/session';
+import { stopWorkout } from '@/workout/store';
 
-/** On Home the bar opens Pick exercises. On Pick exercises (`onPick`) it moves to the exercise step instead. */
-export function NextBar({ onPick }: { onPick?: () => void }) {
+/**
+ * On Home the bar opens Pick exercises. On Pick exercises (`onPick`) it moves to the exercise step instead.
+ * `canOpen` is asked before Pick exercises opens; false keeps the person where they are (the Muscle group page, GYM-308).
+ */
+export function NextBar({ onPick, canOpen }: { onPick?: () => void; canOpen?: () => boolean }) {
   const session = useSession();
   const goTo = useGoTo();
   const asking = !onPick && session.resumeOrStopAsk && session.workoutInProgress;
@@ -24,6 +29,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
       onPick();
       return;
     }
+    if (canOpen && !canOpen()) return;
     if (session.workoutInProgress) {
       setSession({ resumeOrStopAsk: true });
       return;
@@ -72,7 +78,8 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
             testID="ask-stop"
             style={styles.stop}
             onPress={() => {
-              setSession({ resumeOrStopAsk: false, workoutInProgress: false });
+              // The checked sets are saved to Stats before the workout ends (GYM-92.2).
+              stopWorkout(session);
               openPickExercises(session.selectedGroups);
               goTo(screens.pickExercises.path);
             }}
@@ -90,22 +97,22 @@ const styles = StyleSheet.create({
   bar: {
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.lg + 4,
-    backgroundColor: 'rgba(20,20,20,0.96)',
+    borderRadius: radius.lg,
+    backgroundColor: colors.surfaceFloating,
     borderWidth: 1,
-    borderColor: 'rgba(255,122,26,0.55)',
+    borderColor: colors.line,
   },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   counts: { flex: 1, minWidth: 0 },
-  count: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#FFA35C' },
+  count: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
   clear: { minWidth: 88, paddingHorizontal: spacing.md },
   ask: {
     gap: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 2,
-    borderColor: colors.accent,
+    borderWidth: 1,
+    borderColor: colors.text,
     backgroundColor: colors.surfaceRaised,
   },
-  stop: { borderWidth: 1, borderColor: '#5A2A2A' },
+  stop: { borderWidth: 1, borderColor: colors.line },
 });

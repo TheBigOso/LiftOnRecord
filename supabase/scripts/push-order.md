@@ -76,7 +76,19 @@ Wave 3 fixes (2026-12-08), block 10600 to 10690:
 
 - `migrations/10600_dev_ticket_creates.sql` (developer ticket create reservations, service only; no functions)
 
+Research links (2026-12-11, GYM-39.1 and GYM-58.3):
+
+- `migrations/11500_exercise_sources.sql` (exercise_sources and exercise_research; anyone reads live rows, only the service role writes; one trigger function, revoked from everyone)
+
 Every function made at 10000 or later revokes EXECUTE from `public` and `anon` itself (and from `authenticated` when it is for the service only), because 9990 is no longer last. Test 9990 still checks every function.
+
+Two channels per exercise (2026-12-11, GYM-56.3), after the files above:
+
+- `migrations/11510_exercise_video_channels.sql` (the view `exercise_video_channel_check` and the helper `youtube_channel_key`, service role only)
+
+Everyone is Pro for now (2026-12-12, GYM-289.1), after the files above:
+
+- `migrations/11600_pro_for_everyone.sql` (the switch table `private.app_switches`, `public.pro_for_everyone()`, `private.has_paid_pro()`, and `private.is_pro()` now answers Pro for every account while the switch is on; `public.service_set_pro_for_everyone(boolean)` flips it, service role only). The switch starts ON. To bring Free back: `select public.service_set_pro_for_everyone(false);`
 
 ### How to push: supabase/scripts/push.sh
 
@@ -109,6 +121,14 @@ psql "$DATABASE_URL" -X -Atc "select count(*) from public.exercises where remove
 ```
 
 Expect 2871 live exercises. Loading the same seed again must leave `catalog_version()` unchanged (the seed is safe to rerun). Regenerate it with `supabase/scripts/catalog/make_seed.py` whenever the animation files change, then load it the same way.
+
+Then the "Why it works" sources and summaries for the four demo exercises (GYM-58.3), which need those exercises to exist:
+
+```
+psql "$DATABASE_URL" -X -q -v ON_ERROR_STOP=1 -f supabase/scripts/research/demo-sources.sql
+```
+
+Expect 4 rows in `exercise_research` and 12 in `exercise_sources` for them. It is safe to rerun: rows already there are left as they are.
 
 ## 4. The Rust service's database login (10010)
 Migration 10010 makes the `gymbro_service` login role when it is missing: `login noinherit`, no superuser or other special powers, **no password**. It is a member of `authenticated` and `service_role`, has usage on `public`, `private` and `auth`, and may read `auth.users.id` and delete `auth.users` rows. It has no table rights of its own: NOINHERIT means it gets a role's rights only after switching to it. If postgres may not give one of those grants on the real project, the migration does not stop: it prints a WARNING naming the statement, and that statement must be run by hand (SQL editor as an admin) before the service starts.

@@ -1,0 +1,57 @@
+{
+  "shots": [
+    {
+      "name": "pick-card",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "steps": [{ "waitFor": "give-me-workout-card" }],
+      "fullPage": true
+    },
+    {
+      "name": "pick-given",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "give-me-workout" },
+        { "click": "give-me-workout" },
+        { "waitFor": "gmw-result" },
+        { "wait": 800 }
+      ],
+      "fullPage": true,
+      "record": true
+    },
+    {
+      "name": "pick-shuffled-60",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "gmw-length-60" },
+        { "click": "gmw-length-60" },
+        { "click": "give-me-workout" },
+        { "waitFor": "gmw-shuffle" },
+        { "click": "gmw-shuffle" },
+        { "click": "gmw-swap-0" },
+        { "wait": 800 }
+      ],
+      "fullPage": true
+    },
+    {
+      "name": "home-button",
+      "path": "/?noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "home-give-me-workout" },
+        { "scroll": "home-give-me-workout" },
+        { "wait": 500 }
+      ]
+    },
+    {
+      "name": "home-to-given",
+      "path": "/?noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "home-give-me-workout" },
+        { "click": "home-give-me-workout" },
+        { "waitFor": "gmw-result" },
+        { "wait": 800 }
+      ],
+      "fullPage": true
+    }
+  ],
+  "checks": ["python3 scripts/check-give-me-a-workout.py 10"]
+}

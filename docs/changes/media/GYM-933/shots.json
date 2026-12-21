@@ -1,0 +1,14 @@
+{
+  "shots": [
+    { "name": "settings-off", "path": "/workout-settings", "steps": [ {"waitFor": "ppl-switch"}, {"scroll": "ppl-section"} ] },
+    { "name": "settings-on", "path": "/workout-settings", "steps": [ {"waitFor": "ppl-switch"}, {"scroll": "ppl-section"}, {"click": "ppl-switch"}, {"wait": 400} ] },
+    { "name": "saved-off", "path": "/pick-exercises?coach=1", "steps": [ {"waitFor": "saved-load-saved-push-day"}, {"scroll": "saved-workouts"} ] },
+    { "name": "saved-on", "path": "/pick-exercises?coach=1&ppl=1", "steps": [ {"waitFor": "saved-ppl-saved-push-day"}, {"scroll": "saved-workouts"} ] },
+    { "name": "resume-bar-on", "path": "/stats?workout=1&ppl=1&noAds=1&exercises=barbell-bench-press,dumbbell-lateral-raise,cable-pushdown", "steps": [ {"waitFor": "resume-bar-label"} ] },
+    { "name": "turn-on-flow", "path": "/workout-settings", "record": true, "steps": [ {"waitFor": "ppl-switch"}, {"scroll": "ppl-section"}, {"wait": 800}, {"click": "ppl-switch"}, {"wait": 1200} ] }
+  ],
+  "checks": [
+    "python3 scripts/check-ppl-tags.py 10",
+    "python3 scripts/check-saved-detail.py phone 1"
+  ]
+}

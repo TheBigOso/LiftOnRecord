@@ -1,0 +1,6 @@
+{
+  "shots": [
+    { "name": "home", "path": "/" },
+    { "name": "pick-exercises", "path": "/pick-exercises" }
+  ]
+}

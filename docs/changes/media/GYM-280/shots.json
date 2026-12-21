@@ -1,0 +1,63 @@
+{
+  "shots": [
+    { "name": "home-top", "path": "/", "steps": [ { "waitFor": "week-strip" }, { "wait": 800 } ] },
+    { "name": "home-day-under-groups", "path": "/", "steps": [ { "waitFor": "week-strip" }, { "wait": 800 }, { "scroll": "day-detail" }, { "wait": 600 } ] },
+    {
+      "name": "plan-sunday",
+      "path": "/",
+      "steps": [
+        { "waitFor": "week-strip" },
+        { "wait": 600 },
+        { "click": "week-day-6" },
+        { "wait": 500 },
+        { "scroll": "day-detail" },
+        { "click": "plan-group-legs" },
+        { "wait": 300 },
+        { "click": "plan-group-core" },
+        { "wait": 600 }
+      ]
+    },
+    {
+      "name": "planned-mark",
+      "path": "/",
+      "steps": [
+        { "waitFor": "week-strip" },
+        { "wait": 600 },
+        { "click": "week-day-6" },
+        { "wait": 500 },
+        { "click": "plan-group-legs" },
+        { "wait": 300 },
+        { "scroll": "week-strip" },
+        { "wait": 600 }
+      ]
+    },
+    { "name": "last-two-days", "path": "/", "steps": [ { "waitFor": "week-strip" }, { "wait": 600 }, { "click": "recent-day-1" }, { "wait": 500 }, { "scroll": "day-detail" }, { "wait": 600 } ] },
+    {
+      "name": "plan-flow",
+      "path": "/",
+      "record": true,
+      "steps": [
+        { "waitFor": "week-strip" },
+        { "wait": 800 },
+        { "click": "recent-day-0" },
+        { "wait": 900 },
+        { "click": "recent-day-1" },
+        { "wait": 900 },
+        { "click": "week-day-6" },
+        { "wait": 900 },
+        { "scroll": "day-detail" },
+        { "click": "plan-group-shoulders" },
+        { "wait": 600 },
+        { "click": "plan-group-chest" },
+        { "wait": 900 },
+        { "scroll": "week-strip" },
+        { "wait": 600 },
+        { "click": "week-next" },
+        { "wait": 900 },
+        { "click": "week-day-0" },
+        { "wait": 1200 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-calendar.py 10"]
+}

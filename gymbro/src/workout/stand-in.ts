@@ -1,7 +1,7 @@
 /**
  * Stand-in content for the Workout screen until the server and the reviewed exercise guide exist.
  * Working muscles come from GYM-07 (per exercise, from the library), the steps from GYM-35, the
- * related exercises from GYM-54, videos from GYM-39, comments from GYM-15. Every line here is
+ * related exercises from GYM-54, comments from GYM-15 (videos moved to youtube.ts, GYM-56). Every line here is
  * sample wording, shown so the screen can be used and checked; none of it is a reviewed fact.
  */
 
@@ -47,14 +47,6 @@ export function relatedExercises(exercise: Exercise | undefined) {
   return { easier: around.slice(0, 1), harder: around.slice(1, 2), similar: around.slice(2, 5) };
 }
 
-/** Two stand-in video cards from two different channels (GYM-39). The real ones are reviewed YouTube links. */
-export function standInVideos(name: string) {
-  return [
-    { key: 'a', title: `${name}: form walkthrough`, channel: 'Sample channel A' },
-    { key: 'b', title: `${name}: common mistakes`, channel: 'Sample channel B' },
-  ];
-}
-
 export type Comment = {
   id: string;
   author: string;
@@ -63,6 +55,10 @@ export type Comment = {
   minutesAgo: number;
   likes: number;
   mine?: boolean;
+  /** Posted by Ryan's admin account as the App team: shows the orange App team badge (GYM-15.4). */
+  appTeam?: boolean;
+  /** The comment this one answers (parent_comment_id on the server, GYM-136). Shown under that comment. */
+  replyTo?: string;
 };
 
 /** Stand-in comments, the same for every exercise until GYM-15 brings the real ones. */
@@ -71,6 +67,7 @@ export function standInComments(): Comment[] {
     { id: 'c1', author: 'LiftLarry#1024', text: 'Slowing down the way back made a big difference for me.', minutesAgo: 90, likes: 12 },
     { id: 'c2', author: 'IronAmy#3302', text: 'Lighter weight, full range. Felt it much more.', minutesAgo: 600, likes: 30 },
     { id: 'c3', author: 'GymJoe#0007', text: 'Anyone else do these at the end of the session?', minutesAgo: 20, likes: 2 },
+    { id: 'team-1', author: 'TheBigOso#7777', text: 'Thanks for the tip. Lighter weight and the full range is how the animation shows it too.', minutesAgo: 300, likes: 4, appTeam: true, replyTo: 'c2' },
   ];
 }
 

@@ -1,0 +1,7 @@
+{
+  "shots": [
+    { "name": "saved-workouts", "path": "/pick-exercises?coach=1", "steps": [ { "waitFor": "saved-load-saved-push-day" }, { "scroll": "saved-workouts" }, { "wait": 1200 } ] },
+    { "name": "home-recent-workouts", "path": "/", "steps": [ { "waitFor": "recent-workouts" }, { "scroll": "recent-workouts" }, { "wait": 1200 } ] }
+  ],
+  "checks": ["python3 scripts/check-body-picture.py 10"]
+}

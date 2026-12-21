@@ -1,0 +1,4 @@
+$ python3 scripts/check-suggested-weight.py 10
+{"checks": 2600, "runs": 10, "failed": 0}
+$ python3 scripts/check-stats-server.py
+{"checks": 80, "unit_tests_passed": 69, "runs": 1, "failed": 0}

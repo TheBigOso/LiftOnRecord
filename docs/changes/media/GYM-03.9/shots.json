@@ -1,0 +1,44 @@
+{
+  "shots": [
+    {
+      "name": "profile-security-card",
+      "path": "/profile",
+      "steps": [{ "waitFor": "card-security" }, { "scroll": "card-suggestions", "wait": 600 }]
+    },
+    {
+      "name": "security-scan-code",
+      "path": "/profile",
+      "steps": [
+        { "waitFor": "card-security" },
+        { "scroll": "security-turn-on" },
+        { "click": "security-turn-on" },
+        { "waitFor": "security-qr" },
+        { "fill": ["security-code", "123456"] },
+        { "scroll": "security-verify", "wait": 600 }
+      ]
+    },
+    {
+      "name": "security-turn-on-flow",
+      "path": "/profile",
+      "record": true,
+      "steps": [
+        { "waitFor": "card-security" },
+        { "scroll": "card-suggestions", "wait": 900 },
+        { "click": "security-turn-on", "wait": 700 },
+        { "scroll": "security-verify", "wait": 900 },
+        { "fill": ["security-code", "123456"], "wait": 600 },
+        { "click": "security-verify", "wait": 900 },
+        { "scroll": "security-turn-off", "wait": 700 },
+        { "click": "security-phone-add", "wait": 600 },
+        { "fill": ["security-phone-number", "+1 775 555 0123"], "wait": 600 },
+        { "click": "security-phone-send", "wait": 900 },
+        { "fill": ["security-phone-code", "222222"], "wait": 600 },
+        { "click": "security-phone-confirm", "wait": 900 },
+        { "scroll": "security-message", "wait": 700 },
+        { "click": "security-turn-off", "wait": 900 },
+        { "scroll": "security-message", "wait": 1200 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-profile-server.py 1", "python3 scripts/check-profile.py phone 1"]
+}

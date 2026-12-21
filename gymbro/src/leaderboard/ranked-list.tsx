@@ -6,7 +6,7 @@
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 import { shared } from './controls';
 import { formatNumber, type Ranking, type SortColumn, type SortDirection } from './data';
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   number: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text, textAlign: 'right' },
   accent: { color: colors.accent },
   heading: { minHeight: touchTarget, justifyContent: 'flex-end', paddingVertical: spacing.xs, borderRadius: radius.sm },
-  headingText: { fontFamily: fonts.bodySemiBold, fontSize: 12, color: colors.textMuted, textAlign: 'right' },
+  headingText: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.textMuted, textAlign: 'right' },
   pending: {
     alignSelf: 'flex-start',
     marginTop: 4,
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     backgroundColor: colors.surfaceRaised,
     fontFamily: fonts.bodyBold,
-    fontSize: 12,
+    fontSize: textSize.body,
     color: '#FFA35C',
   },
   none: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.textMuted, padding: spacing.md },

@@ -3,7 +3,8 @@
  * play it in the 3D player (model-player.tsx, loaded only when needed). The next 200 of the top 250 (GYM-240) are
  * downloaded from Storage (GYM-241) and play the same way; a build with no server address to download from (test
  * builds) shows their still picture with a note instead. Every other exercise keeps the clearly labelled stand-in box. Play, the camera angle, the speed and the time stamps work on both; the state carries over
- * when the exercise changes, as GYM-52 asks.
+ * when the exercise changes, as GYM-52 asks. On the 3D player the user can also drag left or right to turn the model
+ * all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
  */
 
 import { Image } from 'expo-image';
@@ -15,10 +16,12 @@ import { nextExercise } from '@/exercises/top250';
 import { modelFor, pictureFor } from '@/exercises/top50';
 
 import { timeText, workingMuscles } from './stand-in';
+import { turnText } from './turn';
 import { Chip, LinkButton, Section } from './ui';
 
-export type ModelState = { playing: boolean; angle: 'Front' | 'Side' | 'Back'; speed: '0.5x' | '1x'; at: number };
-export const startingModel: ModelState = { playing: false, angle: 'Front', speed: '1x', at: 0 };
+/** `turn`: degrees the user turned the model by dragging (GYM-52.1, src/workout/turn.ts); 0 is the angle as picked. */
+export type ModelState = { playing: boolean; angle: 'Front' | 'Side' | 'Back'; speed: '0.5x' | '1x'; at: number; turn: number };
+export const startingModel: ModelState = { playing: false, angle: 'Front', speed: '1x', at: 0, turn: 0 };
 /** The stand-in clip length in seconds. */
 export const clipLength = 6;
 
@@ -54,7 +57,7 @@ export function ModelBox({
   const still = later && slug ? pictureFor(slug) : undefined;
   const length = real ? real.frame.clipSeconds : clipLength;
   return (
-    <View style={styles.wrap}>
+    <View style={styles.wrap} testID="model-box">
       {real && slug ? (
         <Suspense
           fallback={
@@ -70,6 +73,7 @@ export function ModelBox({
             frame={real.frame}
             model={model}
             onTime={(at) => onModel({ at })}
+            onTurn={(turn) => onModel({ turn })}
           />
         </Suspense>
       ) : later ? (
@@ -99,7 +103,7 @@ export function ModelBox({
       </View>
       )}
       <Text style={type.small} testID="model-status" accessibilityLiveRegion="none">
-        {model.angle} view, {model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
+        {model.angle} view, {real && turnText(model.turn) ? `${turnText(model.turn)}, ` : ''}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
       </Text>
       <View style={styles.controls}>
         <Chip
@@ -110,7 +114,7 @@ export function ModelBox({
           onPress={() => onModel({ playing: !model.playing })}
         />
         {(['Front', 'Side', 'Back'] as const).map((angle) => (
-          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={model.angle === angle} onPress={() => onModel({ angle })} />
+          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={model.angle === angle} onPress={() => onModel({ angle, turn: 0 })} />
         ))}
         {(['0.5x', '1x'] as const).map((speed) => (
           <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={model.speed === speed} onPress={() => onModel({ speed })} />

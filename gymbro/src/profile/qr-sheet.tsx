@@ -18,10 +18,10 @@ import { setProfile, useProfile } from './store';
 import { Message, SmallButton } from './ui';
 import { useDialogFocus } from './use-dialog-focus';
 
-const CELLS = 21;
+export const CELLS = 21;
 
 /** A repeatable pattern of dark and light squares for a text, with the three corner squares of a QR code. */
-function pattern(seed: string): boolean[] {
+export function pattern(seed: string): boolean[] {
   let hash = 2166136261;
   for (const char of seed) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
   const cells: boolean[] = [];

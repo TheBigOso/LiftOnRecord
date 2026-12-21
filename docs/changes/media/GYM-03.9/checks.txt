@@ -1,0 +1,9 @@
+$ python3 scripts/check-profile-server.py 1
+{"checks": 35, "unit_tests_passed": 32, "runs": 1, "failed": 0}
+$ python3 scripts/check-profile.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 291,
+ "fails": []
+}

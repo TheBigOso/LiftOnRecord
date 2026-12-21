@@ -66,7 +66,18 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches this area off. Nothing here was deleted, so every page
+# below is opened with ?slim=off, which puts that switch aside in a test build: the whole area is still checked,
+# ready for the day one line in src/slim/slim-loop.ts brings it back. scripts/check-slim.py checks the other
+# side of it: that none of this is reachable while the switch is on.
+SLIM_OFF = 'slim=off'
+
+
+def with_slim(p, q):
+    return q if SLIM_OFF in p + q else q + ('&' if '?' in p + q else '?') + SLIM_OFF
+
 async def go(pg, p, q=''):
+    q = with_slim(p, q)
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def search(pg, q):
@@ -108,8 +119,10 @@ async def run(size, reps):
             # leaderboard card
             await tap(pg, 'leaderboard-card')
             ok(await on(pg, '/leaderboard'), f'{size} leaderboard card went to {await path(pg)}')
-            # a Free person has no posted comparison of their own (posting is Pro only)
-            await go(pg, '/social')
+            # a Free person has no posted comparison of their own (posting is Pro only). Everyone reads as Pro
+            # since GYM-289, so this one asks for the hidden Free plan on purpose (#936); without it the check
+            # was reading a Pro account and failing on main.
+            await go(pg, '/social', '?plan=free')
             ok(not await shown(pg, 'post-p2', wait=300) and await ids(pg, 'post-name-') == ['p1', 'p3', 'p4', 'p5', 'p6'], f'{size} Free sees own photo post {await ids(pg,"post-name-")}')
             # keyboard: Enter and Space work on every link-like control
             e = await find(pg, 'post-name-p1'); await e.focus(); await pg.keyboard.press('Enter')

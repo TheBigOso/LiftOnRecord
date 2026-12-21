@@ -17,7 +17,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { muscleGroups } from '@/home/groups';
 import { comingSoonNames, equipmentNames, type Exercise } from '@/pick/library';
 import { togglePick, toggleStarred } from '@/pick/picks';
-import { useGoTo } from '@/shell/navigate';
+import { useGoBack } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 
@@ -97,7 +97,7 @@ export function SearchSheet() {
   const screen = screens.searchExercises;
   const size = useScreenSize();
   const insets = useSafeAreaInsets();
-  const goTo = useGoTo();
+  const goBack = useGoBack();
   const session = useSession();
   const input = useRef<TextFieldHandle>(null);
   const [text, setText] = useState('');
@@ -118,9 +118,8 @@ export function SearchSheet() {
   const count = session.pickedExercises.length;
 
   const close = () => {
-    // Pick exercises goes back to its first step when it is left; coming back from here shows the exercise list.
-    setSession({ pickStep: session.selectedGroups.length > 0 ? 'exercises' : 'groups' });
-    goTo(screen.back.path);
+    // Back to the step of Pick exercises the sheet was opened from (GYM-248): the exercise list.
+    goBack(screen.back.path);
     // The sheet is its own screen, so focus would fall to the page body: give it back to the button that opened it.
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
@@ -173,7 +172,7 @@ export function SearchSheet() {
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <View style={styles.searchWrap}>
-            <Text style={type.label} testID="sa-label">
+            <Text style={type.fieldLabel} testID="sa-label">
               Search all {total} exercises
             </Text>
             <View style={styles.field}>

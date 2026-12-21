@@ -7,6 +7,12 @@
  * button, or on the web the browser's own back button) returns to the sign-in form. On the web the open step is part
  * of the address (?step=create, ?step=forgot), so the browser's back button closes it instead of leaving Sign in.
  *
+ * Confirm email is on in Supabase and stays on (Ryan, 2026-12-20: he wants to know the address is really the
+ * person's). So two screens exist for the person whose email is not confirmed yet: Sign in shows
+ * "Confirm your email first" with a "Send the confirmation again" button under it (GYM-316), and Create account
+ * ends on Check your email, which names the address in full and has the same button (GYM-317). Both share the
+ * one 20 second per-address wait in src/auth/link-wait.ts (GYM-107).
+ *
  * Switch off (the default): everything that needs the server is a stand-in. Pressing Sign in or Create account
  * lets the person in as a test user, and Apple, Google and Facebook only say they are not connected yet.
  * The checks and messages that need no server are real.
@@ -32,19 +38,23 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { afterRefusedSignIn, messageAfterTyping, standInWrongLogin, type Refusal } from '@/auth/wrong-login';
 import {
   assignNumber,
   emailProblem,
   messages,
+  NOT_CONFIRMED,
   passwordRuleProblem,
   profileNameProblem,
 } from '@/auth/rules';
+import { linkSecondsLeft, linkWaitLabel, linkWaits, noteLinkSent } from '@/auth/link-wait';
 import { Button, TextLink } from '@/components/button';
 import { CheckBox } from '@/components/check-box';
 import { TextField, type TextFieldHandle } from '@/components/text-field';
-import { colors, fonts, spacing, type } from '@/constants/theme';
+import { colors, fonts, spacing, textSize, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { href, screens } from '@/shell/routes';
+import { areaHidden } from '@/slim/slim-loop';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
 
 // The flag is read in place in each require condition below, not through serverBuild from @/server/gate: the
@@ -74,14 +84,20 @@ const quickLogin: { email: string; password: string } | null =
     ? { email: process.env.EXPO_PUBLIC_QUICK_LOGIN_EMAIL, password: process.env.EXPO_PUBLIC_QUICK_LOGIN_PASSWORD }
     : null;
 
-// Server builds only: the auth adapter and the two server-only steps. With the switch off the minifier drops these
-// lines with everything behind them, so the bundle has no server code (check-sync.py step 4).
+// Server and sign-in builds: the auth adapter and the two server-only steps. With both switches off the minifier
+// drops these lines with everything behind them, so the bundle has no server code (check-sync.py step 4).
+// Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
+// EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone (src/server/sign-in-switch.ts). With both empty the build
+// folds the condition to false and the adapter, supabase-js with it, is not in the bundle.
 /* eslint-disable @typescript-eslint/no-require-imports */
-const live: typeof import('@/auth/server') | null = process.env.EXPO_PUBLIC_USE_SERVER === '1' ? require('@/auth/server') : null;
-const MfaStep: typeof import('@/auth/mfa').MfaStep | null = process.env.EXPO_PUBLIC_USE_SERVER === '1' ? require('@/auth/mfa').MfaStep : null;
-const NewPasswordStep: typeof import('@/auth/new-password').NewPasswordStep | null = process.env.EXPO_PUBLIC_USE_SERVER === '1'
-  ? require('@/auth/new-password').NewPasswordStep
-  : null;
+const live: typeof import('@/auth/server') | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1' ? require('@/auth/server') : null;
+const MfaStep: typeof import('@/auth/mfa').MfaStep | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1' ? require('@/auth/mfa').MfaStep : null;
+const NewPasswordStep: typeof import('@/auth/new-password').NewPasswordStep | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'
+    ? require('@/auth/new-password').NewPasswordStep
+    : null;
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 type AuthServer = import('@/auth/server').AuthServer;
@@ -101,16 +117,21 @@ function useAuthSnapshot(): AuthSnapshot | null {
   );
 }
 
-/** Where a person goes once they are through every step (GYM-97): Home on Pro or on a no-ads day, else the ad. */
+/**
+ * Where a person goes once they are through every step (GYM-97): Home on Pro or on a no-ads day, else the ad.
+ * The slim app (GYM-314) hides the Developer panel and the ad screen, so sign in lands on Home. Nothing is
+ * deleted: one line in src/slim/slim-loop.ts brings either landing back.
+ */
 function goOnward(session: Session, toDeveloper: boolean) {
-  if (toDeveloper && session.isDeveloper) {
+  if (toDeveloper && session.isDeveloper && !areaHidden('developer')) {
     router.replace(href(screens.developer.path));
     return;
   }
-  router.replace(href(session.plan === 'pro' || session.noAdsToday ? screens.home.path : screens.ad.path));
+  const home = areaHidden('ads') || session.plan === 'pro' || session.noAdsToday;
+  router.replace(href(home ? screens.home.path : screens.ad.path));
 }
 
-type Step = 'sign-in' | 'create-account' | 'forgot-password' | 'profile-name' | 'mfa' | 'new-password';
+type Step = 'sign-in' | 'create-account' | 'forgot-password' | 'check-email' | 'profile-name' | 'mfa' | 'new-password';
 
 /** The steps the person moves between by themselves (the rest come from the server, or from the stand-in). */
 type FormStep = 'sign-in' | 'create-account' | 'forgot-password';
@@ -142,6 +163,12 @@ function leaveStepEntry() {
   router.setParams({ step: undefined });
 }
 
+/** One value of an address parameter, or null (expo-router gives an array when a name is repeated). */
+function one(value: string | string[] | undefined): string | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return typeof value === 'string' ? value : null;
+}
+
 /** The step the server says this person is on, or null for the sign-in form. */
 function serverStep(snap: AuthSnapshot | null): Step | null {
   if (!snap || snap.auth.status !== 'signed-in') return null;
@@ -156,19 +183,37 @@ export default function SignInScreen() {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [localStep, setStep] = useState<Step>('sign-in');
+  // GYM-318: Create account was opened to fix a wrong address, so it opens in the Email box, not the password.
+  const [fixAddress, setFixAddress] = useState(false);
   const wide = size !== 'phone';
   const snap = useAuthSnapshot();
   const session = useSession();
-  const params = useLocalSearchParams<{ step?: string; code?: string; error_description?: string }>();
+  const params = useLocalSearchParams<{
+    step?: string;
+    code?: string;
+    error?: string;
+    error_code?: string;
+    error_description?: string;
+  }>();
+  // GYM-109: a link or a provider that came back with a problem says it in our own plain words, never in the
+  // server's. linkProblemMessage gives null for a person who backed out, and then nothing is shown at all.
   const [linkMessage, setLinkMessage] = useState<string | null>(
-    auth && typeof params.error_description === 'string' ? params.error_description : null
+    auth && live ? live.linkProblemMessage(one(params.error), one(params.error_code), one(params.error_description)) : null
+  );
+  // GYM-320: the link ran out of time or had already been used. The sign-in form puts "Send the confirmation
+  // again" under the message, so the person has a way forward instead of a dead end.
+  const [needsNewLink] = useState(() =>
+    auth && live ? live.linkNeedsNewOne(one(params.error), one(params.error_code), one(params.error_description)) : false
   );
   // One email for every step, so what was typed on one is there on the next (GYM-227, GYM-228).
   const [email, setEmail] = useState('');
+  // The address Check your email names, kept exactly as it was typed (GYM-317), so a typo is there to be seen.
+  const [sentTo, setSentTo] = useState('');
   const fromServer = auth ? serverStep(snap) : null;
   // Web: the form step comes from the address; the profile name step (switch off) stays local.
   const urlStep = isWeb ? formStepFromParam(params.step) : null;
-  const shownLocal: Step = isWeb && localStep !== 'profile-name' ? (urlStep ?? 'sign-in') : localStep;
+  const localOwnsStep = localStep === 'profile-name' || localStep === 'check-email';
+  const shownLocal: Step = isWeb && !localOwnsStep ? (urlStep ?? 'sign-in') : localStep;
   const step: Step = fromServer ?? (auth && shownLocal === 'profile-name' ? 'sign-in' : shownLocal);
   const ready = snap?.stage === 'ready' && !snap.recovering;
   // Set once the person comes back from Create account or Forgot password, so the cursor returns to the Email box
@@ -176,10 +221,11 @@ export default function SignInScreen() {
   const [cameBack, setCameBack] = useState(false);
   const goTo = (next: FormStep) => {
     if (next === 'sign-in') setCameBack(true);
-    if (!isWeb) {
-      setStep(next);
-      return;
-    }
+    // The local step moves on both, not just on phones (GYM-318). A step that owns itself locally (Check your
+    // email, the profile name) keeps shownLocal on itself whatever the address says, so leaving it for Create
+    // account on the web used to change the address and nothing else: the screen stayed where it was.
+    setStep(next);
+    if (!isWeb) return;
     if (next === 'sign-in') {
       leaveStepEntry();
       return;
@@ -225,9 +271,10 @@ export default function SignInScreen() {
     if (fromServer) setStep('sign-in');
   }
 
-  // Android: the phone's back button on Create account or Forgot password returns to the sign-in form.
+  // Android: the phone's back button on Create account, Forgot password or Check your email returns to the
+  // sign-in form.
   useEffect(() => {
-    if (step !== 'create-account' && step !== 'forgot-password') return;
+    if (step !== 'create-account' && step !== 'forgot-password' && step !== 'check-email') return;
     // (Android only: on the web the step is in the address and the browser's own back button closes it.)
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setCameBack(true);
@@ -243,7 +290,7 @@ export default function SignInScreen() {
     goOnward(getSession(), params.step === 'mfa');
   }, [ready, session.signedIn, params.step]);
 
-  // Phones: an email link or Apple, Google or Facebook came back to gymbro://sign-in?code=... (the web page
+  // Phones: an email link or Apple, Google or Facebook came back to liftonrecord://sign-in?code=... (the web page
   // finishes this by itself).
   useEffect(() => {
     if (!auth || Platform.OS === 'web' || typeof params.code !== 'string' || !params.code) return;
@@ -277,15 +324,27 @@ export default function SignInScreen() {
           focusEmail={cameBack}
           onCreateAccount={() => goTo('create-account')}
           onForgotPassword={() => goTo('forgot-password')}
+          onCheckEmail={(address) => {
+            setSentTo(address);
+            setStep('check-email');
+          }}
           startMessage={linkMessage}
+          needsNewLink={needsNewLink}
         />
       ) : null}
       {step === 'create-account' ? (
         <CreateAccountStep
           email={email}
           setEmail={setEmail}
+          fixAddress={fixAddress}
           onBack={() => goTo('sign-in')}
           onForgotPassword={() => goTo('forgot-password')}
+          onSent={(address) => {
+            // Web: the step leaves the address first, the same as a new account does below.
+            if (isWeb) leaveStepEntry();
+            setSentTo(address);
+            setStep('check-email');
+          }}
           onNewAccount={() => {
             // Web: the step leaves the address first, so the browser's back button from Home later does not land
             // on Create account.
@@ -296,6 +355,23 @@ export default function SignInScreen() {
       ) : null}
       {step === 'forgot-password' ? (
         <ForgotPasswordStep email={email} setEmail={setEmail} onBack={() => goTo('sign-in')} />
+      ) : null}
+      {step === 'check-email' ? (
+        <CheckEmailStep
+          address={sentTo}
+          onBack={() => {
+            setEmail(sentTo);
+            setCameBack(true);
+            setStep('sign-in');
+          }}
+          // GYM-318: the address was typed wrong. Back to Create account with it filled in and the Email box
+          // focused, so the typo can be fixed and the account made again at the right address.
+          onChangeAddress={() => {
+            setEmail(sentTo);
+            setFixAddress(true);
+            goTo('create-account');
+          }}
+        />
       ) : null}
       {step === 'profile-name' ? <ProfileNameStep onBack={() => setStep('sign-in')} /> : null}
       {step === 'mfa' && auth && MfaStep ? (
@@ -317,7 +393,7 @@ export default function SignInScreen() {
     return (
       <View style={[styles.screen, styles.wideRow]} testID="screen-1">
         <View style={[styles.hero, { width: heroWidth }, compactHero && styles.heroCompact]}>
-          <Text style={styles.wordmark}>gymbro</Text>
+          <Text style={styles.wordmark}>Lift On Record</Text>
           <View style={styles.heroText}>
             <Text
               accessibilityRole="header"
@@ -347,7 +423,7 @@ export default function SignInScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.scrollBody, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <View style={styles.phoneHead}>
-          <Text style={[styles.wordmark, { fontSize: 44 }]}>gymbro</Text>
+          <Text style={[styles.wordmark, { fontSize: 44 }]}>Lift On Record</Text>
           <Text accessibilityRole="header" style={styles.phoneTagline} testID="tagline">
             {taglinePhone}
           </Text>
@@ -370,7 +446,9 @@ function useRunner(say: (text: string, problem?: boolean) => void) {
   const run = (
     work: () => Promise<import('@/auth/server').Outcome>,
     done?: () => void,
-    refused?: (answer: { message: string; code?: string }) => void,
+    refused?: (answer: { message: string; code?: string; retryAfter?: number }) => void,
+    /** Takes a note ("check your email") instead of it going on the message line (GYM-317). */
+    noted?: (note: string) => void,
   ) => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -380,7 +458,8 @@ function useRunner(say: (text: string, problem?: boolean) => void) {
         if (!answer.ok) {
           say(answer.message);
           refused?.(answer);
-        } else if (answer.note) say(answer.note, false);
+        } else if (answer.note && noted) noted(answer.note);
+        else if (answer.note) say(answer.note, false);
         else done?.();
       })
       .finally(() => {
@@ -409,8 +488,10 @@ function SignInForm({
   email,
   setEmail,
   focusEmail = false,
+  needsNewLink = false,
   onCreateAccount,
   onForgotPassword,
+  onCheckEmail,
   startMessage,
 }: {
   wide: boolean;
@@ -419,23 +500,48 @@ function SignInForm({
   focusEmail?: boolean;
   onCreateAccount: () => void;
   onForgotPassword: () => void;
+  /** Test builds only: opens Check your email with the address in the box, with no server (GYM-317). */
+  onCheckEmail: (address: string) => void;
   startMessage?: string | null;
+  /** GYM-320: the link that brought the person here was expired or already used. */
+  needsNewLink?: boolean;
 }) {
   const { plan } = useSession();
   const emailRef = useRef<TextFieldHandle>(null);
   const passwordRef = useRef<TextFieldHandle>(null);
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState<Said>(startMessage ? { text: startMessage, problem: true } : null);
+  // GYM-316: the server turned this sign in down because the email was never confirmed. While it is set, the
+  // "Send the confirmation again" button is under the message, so the person is not stuck with nothing to press.
+  //
+  // GYM-320 starts it true as well when the link that brought the person here had run out or been used already.
+  // That link is a dead end on its own: this puts the same button under the same message. Which kind of link it
+  // was cannot be told from the address Supabase returns, so "Forgot password?" sits beside it for a reset one.
+  const [notConfirmed, setNotConfirmed] = useState(needsNewLink === true);
 
   const say = (text: string, problem = true) => setMessage({ text, problem });
   const { run } = useRunner(say);
+
+  // GYM-107: after a sign-in link, the button waits 20 seconds before it sends another to that email.
+  const [now, setNow] = useState(() => Date.now());
+  const linkWait = linkSecondsLeft(linkWaits, email, now);
+  useEffect(() => {
+    if (linkWait <= 0) return;
+    const timer = setTimeout(() => setNow(Date.now()), 250);
+    return () => clearTimeout(timer);
+  }, [linkWait, now]);
+  const startLinkWait = (address: string, seconds?: number) => {
+    noteLinkSent(linkWaits, address, Date.now(), seconds);
+    setNow(Date.now());
+  };
 
   const focusBox = (ref: { current: TextFieldHandle | null }) => ref.current?.focus();
 
   /** Where a person goes after any successful sign in (GYM-97). */
   const afterSignIn = () => {
     setSession({ signedIn: true });
-    router.replace(href(plan === 'pro' ? screens.home.path : screens.ad.path));
+    // The slim app (GYM-314) hides the ad screen, so this lands on Home.
+    router.replace(href(areaHidden('ads') || plan === 'pro' ? screens.home.path : screens.ad.path));
   };
 
   const checkEmailAndPassword = (): boolean => {
@@ -453,14 +559,51 @@ function SignInForm({
     return true;
   };
 
+  // GYM-108: a wrong email or a wrong password shows one message; the email stays and the password box is cleared.
+  const refusedSignIn = (answer: Refusal) => {
+    const next = afterRefusedSignIn({ email, password }, answer);
+    setNotConfirmed(answer.code === 'email_not_confirmed' || answer.message === NOT_CONFIRMED);
+    say(next.message);
+    if (next.password !== password) {
+      setPassword(next.password);
+      focusBox(passwordRef);
+    }
+  };
+  // Typing again in either box clears that one message (GYM-108).
+  const typed = () => setMessage((m) => messageAfterTyping(m));
+
   const signIn = () => {
     if (!checkEmailAndPassword()) return;
     if (auth) {
       // The screen sends the person on once the server says they are through (see SignInScreen).
-      run(() => auth.signIn(email, password), () => setMessage(null));
+      run(() => auth.signIn(email, password), () => setMessage(null), refusedSignIn);
       return;
     }
     afterSignIn(); // Stand-in: the real check against the server comes with GYM-97.1.
+  };
+
+  // Test builds only: what a refused sign in looks like, without a server (GYM-108).
+  const testWrongPassword = () => {
+    if (!checkEmailAndPassword()) return;
+    refusedSignIn(standInWrongLogin);
+  };
+
+  // Test builds only: what an unconfirmed email looks like on sign in, without a server (GYM-316). The server
+  // answers email_not_confirmed; this is the same answer, so the message and the resend button are the real ones.
+  const testNotConfirmed = () => {
+    if (!checkEmailAndPassword()) return;
+    refusedSignIn({ message: NOT_CONFIRMED, code: 'email_not_confirmed' });
+  };
+
+  // Test builds only: opens Check your email with the address in the box, without a server (GYM-317).
+  const testCheckEmail = () => {
+    const problem = emailProblem(email);
+    if (problem) {
+      say(problem);
+      focusBox(emailRef);
+      return;
+    }
+    onCheckEmail(email);
   };
 
   const emailLink = () => {
@@ -470,11 +613,57 @@ function SignInForm({
       focusBox(emailRef);
       return;
     }
+    // During the wait nothing is sent and the "link sent" message stays (GYM-107).
+    if (linkSecondsLeft(linkWaits, email, Date.now()) > 0) return;
+    const address = email;
     if (auth) {
-      run(() => auth.sendSignInLink(email), () => say(messages.signInLinkSent, false));
+      run(
+        () => auth.sendSignInLink(address),
+        () => {
+          startLinkWait(address);
+          say(messages.signInLinkSent, false);
+        },
+        // The server's own wait (a second device, or a reloaded page): wait the seconds it gives.
+        (answer) => {
+          if (answer.retryAfter) startLinkWait(address, answer.retryAfter);
+        },
+      );
       return;
     }
+    startLinkWait(address);
     say(messages.signInLinkSent + messages.standInNote, false);
+  };
+
+  /**
+   * GYM-316: sends the confirmation email again, to the person who never got the first one. It shares the email
+   * link's 20 second per-address wait (GYM-107), so the button greys out and counts down the same way.
+   */
+  const resendConfirm = () => {
+    const problem = emailProblem(email);
+    if (problem) {
+      say(problem);
+      focusBox(emailRef);
+      return;
+    }
+    // Pressed again inside the wait: nothing is sent and the message on screen stays.
+    if (linkSecondsLeft(linkWaits, email, Date.now()) > 0) return;
+    const address = email;
+    if (auth) {
+      run(
+        () => auth.resendConfirmation(address),
+        () => {
+          startLinkWait(address);
+          say(messages.confirmSent, false);
+        },
+        (answer) => {
+          // The server's own wait (a second device, or a reloaded page): wait the seconds it gives.
+          if (answer.retryAfter) startLinkWait(address, answer.retryAfter);
+        },
+      );
+      return;
+    }
+    startLinkWait(address);
+    say(messages.confirmSent + messages.standInNote, false);
   };
 
   const notConnected = (which: string) =>
@@ -514,7 +703,12 @@ function SignInForm({
         label="Email"
         testID="email"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(text) => {
+          setEmail(text);
+          // The button belongs to the address the server turned down, so another address puts it away (GYM-316).
+          if (text.trim() !== email.trim()) setNotConfirmed(false);
+          typed();
+        }}
         placeholder="you@example.com"
         keyboardType="email-address"
         autoCapitalize="none"
@@ -533,7 +727,10 @@ function SignInForm({
         label="Password"
         testID="password"
         value={password}
-        onChangeText={setPassword}
+        onChangeText={(text) => {
+          setPassword(text);
+          typed();
+        }}
         placeholder="Your password"
         secureTextEntry
         autoCapitalize="none"
@@ -550,14 +747,34 @@ function SignInForm({
         {/* Opens its own step with the email carried over (GYM-228). */}
         <TextLink label="Forgot password?" testID="forgot-password" onPress={onForgotPassword} />
       </View>
+      {/* GYM-316: under the "confirm your email first" message, so there is something to press. */}
+      {notConfirmed ? (
+        <Button
+          label={linkWait > 0 ? linkWaitLabel(linkWait) : 'Send the confirmation again'}
+          testID="resend-confirm"
+          disabled={linkWait > 0}
+          onPress={resendConfirm}
+        />
+      ) : null}
       <Button label="Sign in" variant="primary" testID="sign-in" onPress={signIn} />
       <View style={styles.linkRow}>
         {/* Opens its own step with the email carried over (GYM-227). */}
         <TextLink label="Create account" testID="create-account" onPress={onCreateAccount} />
-        <TextLink label="Email me a sign-in link" testID="email-link" onPress={emailLink} />
+        <TextLink
+          label={linkWait > 0 ? linkWaitLabel(linkWait) : 'Email me a sign-in link'}
+          testID="email-link"
+          disabled={linkWait > 0}
+          onPress={emailLink}
+        />
       </View>
       {TestBox && !auth ? (
-        <TestBox onNewSession={() => testSignIn(false)} onCurrentSession={() => testSignIn(true)} />
+        <TestBox
+          onNewSession={() => testSignIn(false)}
+          onCurrentSession={() => testSignIn(true)}
+          onWrongPassword={testWrongPassword}
+          onNotConfirmed={testNotConfirmed}
+          onCheckEmail={testCheckEmail}
+        />
       ) : null}
       {quickLogin && auth ? (
         <Button
@@ -573,21 +790,28 @@ function SignInForm({
 
 /**
  * Create account, its own step (GYM-227, GYM-101). Email, password with the rule under it, the 13 or older box and
- * the Create account button. Switch on: auth.signUp; with email confirm on no session comes back, so the step
- * says to check the email; an email that already has an account is told so plainly, with Sign in and Forgot
- * password beside it. Switch off: the stand-in goes on to pick a profile name.
+ * the Create account button. Switch on: auth.signUp; with email confirm on no session comes back, so Check your
+ * email opens naming the address that was typed (GYM-317); an email that already has an account is told so
+ * plainly, with Sign in and Forgot password beside it. Switch off: the stand-in goes on to pick a profile name
+ * (there is no confirmation email to wait for), and the Test only box on Sign in opens Check your email.
  */
 function CreateAccountStep({
   email,
   setEmail,
+  fixAddress = false,
   onBack,
   onForgotPassword,
+  onSent,
   onNewAccount,
 }: {
   email: string;
   setEmail: (value: string) => void;
+  /** GYM-318: opened to fix a wrong address, so the Email box is the one to start in, not the password. */
+  fixAddress?: boolean;
   onBack: () => void;
   onForgotPassword: () => void;
+  /** The account was made and the confirmation email went out: Check your email names the address (GYM-317). */
+  onSent: (address: string) => void;
   onNewAccount: () => void;
 }) {
   const emailRef = useRef<TextFieldHandle>(null);
@@ -599,7 +823,9 @@ function CreateAccountStep({
   const say = (text: string, problem = true) => setMessage({ text, problem });
   const { run, busy } = useRunner(say);
   // A good email carried over from the sign-in form: the cursor starts in the password box instead.
-  const [startInPassword] = useState(() => emailProblem(email) === null);
+  // Normally a carried-over address is already right, so the password is the box to start in. When the address
+  // is the thing being fixed (GYM-318) that is backwards: start in the Email box.
+  const [startInPassword] = useState(() => !fixAddress && emailProblem(email) === null);
 
   const create = () => {
     setExists(false);
@@ -626,11 +852,13 @@ function CreateAccountStep({
     }
     setMessage(null);
     if (auth) {
-      // With a session back, the server's step (pick a profile name) shows by itself.
+      // With a session back, the server's step (pick a profile name) shows by itself. With Confirm email on there
+      // is no session and the server says to check the email, so Check your email opens with the address (GYM-317).
       run(
         () => auth.signUp(email, password),
         undefined,
         (answer) => setExists(answer.code === 'user_already_exists' || answer.code === 'email_exists'),
+        () => onSent(email),
       );
       return;
     }
@@ -698,6 +926,100 @@ function CreateAccountStep({
       />
       <View style={styles.linkRow}>
         <TextLink label="Back to sign in" testID="create-account-back" onPress={onBack} />
+      </View>
+    </View>
+  );
+}
+
+/**
+ * Check your email, the step after Create account (GYM-317).
+ *
+ * Ryan keeps Confirm email on in Supabase on purpose, so everyone who signs up waits for a link. One line saying
+ * "check your email" was not enough: it did not say where the email went, so a typed-wrong address looked the
+ * same as a right one. This names the address in full, exactly as it was typed, says what to do, says what the
+ * spam folder is for, and has the same "Send the confirmation again" button as Sign in, on the same 20 second
+ * per-address wait (GYM-107, GYM-316).
+ */
+function CheckEmailStep({
+  address,
+  onBack,
+  onChangeAddress,
+}: {
+  address: string;
+  onBack: () => void;
+  /** GYM-318: start Create account again with this address filled in, to fix a typo in it. */
+  onChangeAddress: () => void;
+}) {
+  const [message, setMessage] = useState<Said>(null);
+  const say = (text: string, problem = true) => setMessage({ text, problem });
+  const { run, busy } = useRunner(say);
+
+  // The same wait as the Sign in form and the email link: one per address, shared across the screen (GYM-107).
+  const [now, setNow] = useState(() => Date.now());
+  const wait = linkSecondsLeft(linkWaits, address, now);
+  useEffect(() => {
+    if (wait <= 0) return;
+    const timer = setTimeout(() => setNow(Date.now()), 250);
+    return () => clearTimeout(timer);
+  }, [wait, now]);
+  const startWait = (seconds?: number) => {
+    noteLinkSent(linkWaits, address, Date.now(), seconds);
+    setNow(Date.now());
+  };
+
+  const resend = () => {
+    if (linkSecondsLeft(linkWaits, address, Date.now()) > 0) return;
+    if (auth) {
+      run(
+        () => auth.resendConfirmation(address),
+        () => {
+          startWait();
+          say(messages.confirmSent, false);
+        },
+        (answer) => {
+          if (answer.retryAfter) startWait(answer.retryAfter);
+        },
+      );
+      return;
+    }
+    startWait();
+    say(messages.confirmSent + messages.standInNote, false);
+  };
+
+  return (
+    <View style={styles.form} testID="check-email-step">
+      <Text accessibilityRole="header" style={styles.formTitle}>
+        Check your email
+      </Text>
+      <Text style={type.small}>We sent a link to</Text>
+      {/* The address in full, exactly as it was typed, so a typo in it is there to be seen (GYM-317). */}
+      <Text style={styles.checkEmailAddress} testID="check-email-address" selectable>
+        {address}
+      </Text>
+      <Text style={type.small}>
+        Tap that link to confirm the address, then come back here and sign in. Until you do, the account cannot be
+        signed in to.
+      </Text>
+      <Text style={type.small}>
+        Nothing after a minute or two? Look in your spam or junk folder.
+      </Text>
+      {/*
+        GYM-318: a wrong address used to be the end of the road. The email went somewhere the person cannot open,
+        so they could not confirm, and sending it again only sent it to the same wrong place. This starts Create
+        account again with the address filled in and the Email box focused.
+      */}
+      <Text style={type.small}>Typed the wrong address? Fix it and make the account again.</Text>
+      <MessageLine message={message} testID="check-email-message" />
+      <Button
+        label={busy ? 'Sending...' : wait > 0 ? linkWaitLabel(wait) : 'Send the confirmation again'}
+        variant="primary"
+        testID="check-email-resend"
+        disabled={wait > 0 || busy}
+        onPress={resend}
+      />
+      <View style={styles.linkRow}>
+        <TextLink label="Change the address" testID="check-email-change-address" onPress={onChangeAddress} />
+        <TextLink label="Back to sign in" testID="check-email-back" onPress={onBack} />
       </View>
     </View>
   );
@@ -890,8 +1212,10 @@ const styles = StyleSheet.create({
   divider: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginVertical: spacing.xs },
   dividerLine: { flex: 1, height: 1, backgroundColor: colors.line },
   messageRow: { flexDirection: 'row', alignItems: 'center', minHeight: 40, gap: spacing.md },
-  message: { minWidth: 0, minHeight: 18, fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 18, color: '#FFA35C' },
+  message: { minWidth: 0, minHeight: 20, fontFamily: fonts.bodySemiBold, fontSize: textSize.body, lineHeight: 20, color: '#FFA35C' },
   messageInRow: { flex: 1 },
+  // The address on Check your email: bigger than the words around it, and it wraps instead of being cut (GYM-317).
+  checkEmailAddress: { fontFamily: fonts.bodyBold, fontSize: textSize.body + 2, lineHeight: 24, color: colors.text },
   messageNote: { color: colors.textMuted },
   linkRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
 });

@@ -1,0 +1,40 @@
+$ python3 scripts/check-flow-sheets.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 69,
+ "fails": []
+}
+$ python3 scripts/check-flow-sheets.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 65,
+ "fails": []
+}
+$ python3 scripts/check-flow-sheets.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 65,
+ "fails": []
+}
+$ python3 scripts/check-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 208,
+ "fails": [
+  "phone empty suggestion sent"
+ ],
+ "notes": []
+}
+$ python3 scripts/check-joining.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 76,
+ "fails": []
+}
+$ python3 scripts/check-stats-server.py 10
+{"checks": 791, "unit_tests_passed": 690, "runs": 10, "failed": 0}

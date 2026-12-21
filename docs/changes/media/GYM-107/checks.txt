@@ -1,0 +1,11 @@
+$ python3 scripts/check-auth-server.py 10
+{"checks": 317, "unit_tests_passed": 300, "runs": 10, "failed": 0}
+$ python3 scripts/check-sign-in.py phone 1
+{
+ "size": "phone",
+ "mode": "test",
+ "reps": 1,
+ "checks": 189,
+ "fails": [],
+ "fail_count": 0
+}

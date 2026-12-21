@@ -128,6 +128,8 @@ export function stepReps(reps: number, direction: 1 | -1): number {
 export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number } | { error: string } | null {
   const clean = typed.trim().replace(/,/g, '');
   if (clean === '' || clean === '.') return null;
+  // A minus number says why it was refused, instead of the decimal message (GYM-283 validation, problem 2).
+  if (clean.startsWith('-')) return { error: 'Weight cannot be below zero.' };
   if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Weight can have one decimal digit.' };
   const value = Number(clean);
   if (value > maxWeight[units]) return { error: `The most is ${formatNumber(maxWeight[units])} ${units}` };
@@ -138,6 +140,8 @@ export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number 
 export function parseReps(typed: string): { value: number } | { error: string } | null {
   const clean = typed.trim();
   if (clean === '' || clean === '.') return null;
+  // A minus number says why it was refused, instead of the decimal message (GYM-283 validation, problem 2).
+  if (clean.startsWith('-')) return { error: 'Reps cannot be below zero.' };
   if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Reps can have one decimal digit.' };
   const value = Number(clean);
   if (value > maxReps) return { error: `The most is ${maxReps} reps` };

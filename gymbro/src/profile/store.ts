@@ -62,7 +62,20 @@ export type ProgressPhoto = {
 export type PostedComparison = { pose: Pose; photoIds: [string, string] };
 
 
-export type Suggestion = { id: string; exercise: string; text: string; status: 'New' | 'Fixed' | 'Dismissed'; reply: string };
+export type Suggestion = {
+  id: string;
+  exercise: string;
+  text: string;
+  status: 'New' | 'Fixed' | 'Dismissed';
+  reply: string;
+  /** GYM-16.2, set by the suggestion box: the exercise id, what's wrong (its label and server key), the day it was
+   * sent (dayNumber) and the marked moment of the animation, if any. Older stand-in rows have none of these. */
+  exerciseId?: string;
+  kind?: string;
+  category?: string;
+  day?: number;
+  momentSeconds?: number;
+};
 
 export type SignInWay = 'email' | 'facebook';
 

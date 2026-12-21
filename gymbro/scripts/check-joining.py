@@ -81,7 +81,17 @@ async def on(pg, p, wait=3000):
     return await path(pg) == p
 
 
-async def go(pg, p, q=''):
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off. Nothing here was deleted, so every page below is
+# opened with ?slim=off, which puts that switch aside in a test build: everything this check was written for is
+# still checked, ready for the day one line in src/slim/slim-loop.ts brings an area back. scripts/check-slim.py
+# checks the other side of it: that none of the hidden areas is reachable while the switch is on.
+SLIM_OFF = 'slim=off'
+
+async def go(pg, p, q='', free=False):
+    # Everyone is Pro for now (GYM-278, GYM-289), so a page opens as a live account reads today.
+    # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
+    if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
+    if SLIM_OFF not in p + q: q += ('&' if '?' in p + q else '?') + SLIM_OFF
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(800)
 
 
@@ -98,8 +108,9 @@ async def run(size, reps):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         for rep in range(reps):
             # 1 the whole way through, Pro
-            await go(pg, '/', '?plan=pro')
-            ok(await tap(pg, S('group-Chest', 'screen-3')), f'{size} no Chest on Home')
+            # Home has no muscle group picker since GYM-302: the flow starts on the Muscle group page (GYM-308).
+            await go(pg, '/muscle-group', '?plan=pro')
+            ok(await tap(pg, S('group-Chest', 'screen-14')), f'{size} no Chest on the Muscle group page')
             ok(await tap(pg, S('next-pick')), f'{size} no Next: pick your exercises')
             ok(await on(pg, '/pick-exercises') and await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} Next did not open the exercise step: {await path(pg)}')
             picks = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].filter(e=>e.getBoundingClientRect().height>0).slice(0,2).map(e=>e.dataset.testid)""")
@@ -150,8 +161,8 @@ async def run(size, reps):
             ok('From your AI coach' in row, f'{size} coach row not in Saved workouts: {row!r}')
 
             # 2 Resume bar from another screen, and Ask the coach fills About
-            await go(pg, '/', '?plan=pro')
-            await tap(pg, S('group-Back', 'screen-3')); await tap(pg, S('next-pick'))
+            await go(pg, '/muscle-group', '?plan=pro')
+            await tap(pg, S('group-Back', 'screen-14')); await tap(pg, S('next-pick'))
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
@@ -163,9 +174,11 @@ async def run(size, reps):
             ok(await tap(pg, S('resume-bar-resume')), f'{size} no Resume on the bar')
             ok(await on(pg, '/workout'), f'{size} Resume went to {await path(pg)}')
             ok(await tap(pg, S('ask-coach', 'screen-5')), f'{size} no Ask the coach on the Workout screen')
-            await on(pg, '/ai-coach')
+            # GYM-251: during a workout the coach opens as a sheet over the Exercise page
+            ok(await shown(pg, S('workout-sheet-coach')) and await on(pg, '/workout'), f'{size} Ask the coach did not open the coach sheet ({await path(pg)})')
             box = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="coach-input"]')].find(n=>n.getBoundingClientRect().height>0);return e?e.value:null}""")
             ok(box is not None and box.startswith('About '), f'{size} Ask the coach box {box!r}')
+            await tap(pg, S('workout-sheet-close'))
 
             # 3 Back goes where the person came from; the fixed back place on a fresh load
             await go(pg, '/leaderboard', '?plan=pro')
@@ -173,7 +186,7 @@ async def run(size, reps):
             await on(pg, '/profile')
             ok(await attr(pg, S('back-button'), 'aria-label') == 'Back to Leaderboard', f'{size} back label after Leaderboard: {await attr(pg, S("back-button"), "aria-label")}')
             await tap(pg, S('back-button')); ok(await on(pg, '/leaderboard'), f'{size} back went to {await path(pg)}')
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             ok(await attr(pg, S('back-button'), 'aria-label') == 'Back to Home', f'{size} fresh-load back label {await attr(pg, S("back-button"), "aria-label")}')
 
             # 4 Leaderboard privacy and opening sort come from Profile
@@ -193,7 +206,8 @@ async def run(size, reps):
             ok(await attr(pg, S('world-ratio', 'screen-9'), 'aria-checked') == 'true', f'{size} Leaderboard ratio switch did not reach Profile')
 
             # 5 Locked card -> Go Pro?from= -> buy lands back; plan line
-            await go(pg, '/leaderboard')
+            # Everyone is Pro for now (GYM-289), so the locked card is the hidden Free plan: ?plan=free (#936).
+            await go(pg, '/leaderboard', '?plan=free')
             ok(await tap(pg, S('locked-go-pro', 'screen-7')), f'{size} no Go Pro on the locked Leaderboard')
             ok(await on(pg, '/go-pro') and 'from=%2Fleaderboard' in await search(pg) or 'from=/leaderboard' in await search(pg), f'{size} Go Pro not opened with from: {await search(pg)}')
             await tap(pg, S('plan-yearly', 'screen-2a'), 800)
@@ -204,7 +218,7 @@ async def run(size, reps):
             ok(await text(pg, S('line-plan')) == 'Pro, yearly', f'{size} plan line after buying yearly: {await text(pg, S("line-plan"))}')
 
             # 6 Workout settings from= the Menu, the saved note, Home Change link
-            await go(pg, '/')
+            await go(pg, '/', free=True)
             await open_menu(pg, size)
             ok(await tap(pg, S('line-workout-settings')), f'{size} no Workout settings line')
             ok(await on(pg, '/workout-settings'), f'{size} line went to {await path(pg)}')
@@ -215,17 +229,17 @@ async def run(size, reps):
                 ok(await shown(pg, S('screen-13')), f'{size} Save did not go back to the Menu: {await path(pg)}')
                 ok((await text(pg, S('workout-settings-saved-note', 'screen-13')) or '').startswith('Workout settings saved.'), f'{size} no saved note in the Menu')
                 await tap(pg, S('menu-close'))
-            await go(pg, '/')
+            await go(pg, '/', free=True)
             ok(await tap(pg, S('goal-change', 'screen-3')), f'{size} no Change link on Home')
             ok(await on(pg, '/workout-settings') and 'from=/' in (await search(pg)).replace('%2F', '/'), f'{size} Home Change from {await search(pg)}')
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             await tap(pg, S('open-11', 'screen-9')); await on(pg, '/workout-settings')
             await tap(pg, S('goal-endurance', 'screen-11')); await tap(pg, S('settings-save', 'screen-11'))
             ok(await on(pg, '/profile'), f'{size} Save from Profile went to {await path(pg)}')
             ok((await text(pg, S('workout-settings-saved-note', 'screen-9')) or '').startswith('Workout settings saved.'), f'{size} no saved note on Profile')
 
             # 7 Recently removed restores into Saved workouts; Pro ends today
-            await go(pg, '/profile')
+            await go(pg, '/profile', free=True)
             await tap(pg, S('recently-removed', 'screen-9')); await tap(pg, S('restore-rw-1', 'screen-9'))
             await open_menu(pg, size)
             ok(await text(pg, S('count-saved-workouts')) == '3', f'{size} restored workout not counted: {await text(pg, S("count-saved-workouts"))}')
@@ -234,30 +248,30 @@ async def run(size, reps):
 
             # 9 Social hookups: Allow contacts turns the Profile switch on; a saved copy shows in Saved workouts;
             #   Choose what to share and the Privacy line open Profile at its privacy part
-            await go(pg, '/consent')
+            await go(pg, '/consent', free=True)
             await tap(pg, S('consent-allow'))
             await tap(pg, S('profile-button')) if size != 'desktop' else await tap(pg, S('line-profile'))
             await on(pg, '/profile')
             ok(await attr(pg, S('contacts-switch', 'screen-9'), 'aria-checked') == 'true', f'{size} Allow contacts did not turn on the Profile switch')
-            await go(pg, '/social', '?saved=0')
+            await go(pg, '/social', '?saved=0', free=True)
             ok(await tap(pg, S('save-p4', 'screen-8')), f'{size} no Save a copy on the shared routine')
             await tap(pg, S('main-workout')); await on(pg, '/pick-exercises')
             listed = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="saved-row-"]')].map(e=>e.innerText).join(' | ')""")
             ok('Pull day' in listed, f'{size} saved copy not in Saved workouts: {listed!r}')
-            await go(pg, '/consent', '?kind=share')
+            await go(pg, '/consent', '?kind=share', free=True)
             await tap(pg, S('consent-allow'))
             ok(await on(pg, '/profile') and 'part=privacy' in await search(pg), f'{size} Choose what to share went to {await path(pg)}{await search(pg)}')
             await pg.wait_for_timeout(500)
             top = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="profile-privacy-part"]')].find(n=>n.getBoundingClientRect().height>0);return e?e.getBoundingClientRect().top:null}""")
             ok(top is not None and top < h * 0.5, f'{size} privacy part not scrolled into view (top {top})')
-            await go(pg, '/')
+            await go(pg, '/', free=True)
             await open_menu(pg, size)
             await tap(pg, S('line-privacy'))
             ok(await on(pg, '/profile') and 'part=privacy' in await search(pg), f'{size} Privacy line went to {await path(pg)}{await search(pg)}')
 
             # 9 Ryan 2026-12-08: Free gets the Undo too, from the strip Finish, and it goes away after about 8 seconds
-            await go(pg, '/', '?noAds=1')
-            await tap(pg, S('group-Chest', 'screen-3')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
+            await go(pg, '/muscle-group', '?noAds=1&plan=free')
+            await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
@@ -282,7 +296,7 @@ async def run(size, reps):
             # 8 top-bar search and side menu line heights
             if size != 'phone':
                 for pth in ('/go-pro', '/leaderboard', '/social', '/ai-coach', '/workout-settings'):
-                    await go(pg, pth)
+                    await go(pg, pth, free=True)
                     ok(await shown(pg, S('search-box', 'top-bar'), 1500), f'{size} no top-bar search on {pth}')
             if size == 'desktop':
                 small = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="side-menu"] [data-testid^="line-"], [data-testid="side-menu"] [data-testid^="main-"]')].filter(e=>e.getBoundingClientRect().height>0&&e.getBoundingClientRect().height<44).map(e=>e.dataset.testid)""")

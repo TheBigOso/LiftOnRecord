@@ -1,0 +1,2 @@
+$ python3 scripts/check-calendar.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 160, "failed": 0}

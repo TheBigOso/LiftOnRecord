@@ -17,6 +17,9 @@
 //!   and cost (columns `model`, `tokens_in`, `tokens_out`, `cost_cents`).
 //! - It reads the user's goal, style, recent sets, starred exercises and body weight on the server, and
 //!   only suggests exercises in the library: any other id in the suggested plan is dropped.
+//! - 48-hour rest rule (GYM-19, GYM-19.2): a muscle group trained in a finished or stopped workout in the
+//!   last [`REST_HOURS`] hours is named in the prompt as resting, and any exercise of that group is dropped
+//!   from the suggested plan, whatever Claude answers ([`resting_groups`], [`allowed_ids`]).
 //! - Every database step runs in a short transaction as `service_role` (the service connects as
 //!   `gymbro_service`, a member of it; see supabase migration 10010). No transaction stays open
 //!   while Claude answers.
@@ -24,7 +27,7 @@
 use serde::{Deserialize, Serialize};
 use sqlx::{PgConnection, PgPool, Postgres, Transaction};
 use thiserror::Error;
-use time::Date;
+use time::{Date, Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::claude::{ClaudeClient, Message};
@@ -149,6 +152,7 @@ pub struct Coach {
 
 const SYSTEM: &str = "You are the AI coach in the gymbro gym app. Answer in short plain text with numbers. \
 Use only the user's data below and only exercises from the library ids listed. \
+Never suggest an exercise for a muscle group the user data lists as trained in the last 48 hours: that group is resting. \
 If the user mentions pain, an injury or a medical condition, tell them to stop that exercise and see a professional. \
 You are not giving medical advice. \
 When you suggest a workout, end the answer with one line <plan>{\"name\":\"short workout name\",\"exercises\":[{\"exercise_id\":\"id\",\"sets\":4,\"reps\":10,\"weight\":135,\"unit\":\"lb\"}]}</plan>.";
@@ -267,7 +271,7 @@ impl Coach {
         text: &str,
         request: &CoachRequest,
     ) -> Result<(crate::claude::Reply, Option<SuggestedPlan>), CoachError> {
-        let (system, messages, unit) = {
+        let (system, messages, unit, resting) = {
             let mut tx = service_tx(pool).await?;
             let mut context = user_context(&mut tx, user_id).await?;
             let about_exercise = request
@@ -276,6 +280,9 @@ impl Coach {
                 .and_then(|a| a.exercise_id.as_deref());
             let library = library_ids(&mut tx, user_id, about_exercise).await?;
             context.push_str(&format!("\nLibrary ids: {}.", library.join(", ")));
+            let resting = resting_groups_now(&mut tx, user_id).await?;
+            context.push('\n');
+            context.push_str(&rest_rule_line(&resting));
             let this_message =
                 message_context(&mut tx, request.about.as_ref(), request.critique).await?;
             let unit = user_unit(&mut tx, user_id).await?;
@@ -287,7 +294,7 @@ impl Coach {
                 system.push_str("\n\n");
                 system.push_str(&this_message);
             }
-            (system, messages, unit)
+            (system, messages, unit, resting)
         };
         let mut reply = self
             .claude
@@ -304,7 +311,7 @@ impl Coach {
         let plan = match plan {
             Some(p) => {
                 let mut tx = service_tx(pool).await?;
-                let kept = keep_library_exercises(&mut tx, p, &unit).await?;
+                let kept = keep_library_exercises(&mut tx, p, &unit, &resting).await?;
                 tx.commit().await?;
                 kept
             }
@@ -766,26 +773,114 @@ pub fn split_plan(text: &str) -> (String, Option<SuggestedPlan>) {
     (clean.trim().to_string(), plan)
 }
 
-/// Drops any exercise not in the library (or removed from it) and any numbers outside the app's
-/// limits (sets 0.5 to 10, reps 1 to 999, weight up to 9,999, unit lb or kg), then fills the
-/// blanks: no weight is 0, no unit is the person's unit, no name is "Your next workout".
+/// Drops any exercise not in the library (or removed from it), any exercise of a muscle group that
+/// is resting (the 48-hour rule), and any numbers outside the app's limits (sets 0.5 to 10, reps 1
+/// to 999, weight up to 9,999, unit lb or kg), then fills the blanks: no weight is 0, no unit is the
+/// person's unit, no name is "Your next workout".
 async fn keep_library_exercises(
     conn: &mut PgConnection,
     plan: SuggestedPlan,
     unit: &str,
+    resting: &[String],
 ) -> Result<Option<SuggestedPlan>, sqlx::Error> {
     let ids: Vec<String> = plan
         .exercises
         .iter()
         .map(|e| e.exercise_id.clone())
         .collect();
-    let known: Vec<String> = sqlx::query_scalar(
-        "select id from public.exercises where id = any($1) and removed_at is null",
+    let known: Vec<(String, String)> = sqlx::query_as(
+        "select id, muscle_group from public.exercises where id = any($1) and removed_at is null",
     )
     .bind(&ids)
     .fetch_all(conn)
     .await?;
-    Ok(tidy_plan(plan, &known, unit))
+    Ok(tidy_plan(plan, &allowed_ids(known, resting), unit))
+}
+
+/// How long a trained muscle group rests before the coach suggests it again (GYM-19: "avoids muscle
+/// groups trained in the last 48 hours").
+pub const REST_HOURS: i64 = 48;
+
+/// The seven everyday muscle groups the rest rule is about, in app order. Cardio and Stretching are
+/// not muscle groups and never rest.
+pub const RESTING_GROUP_NAMES: [&str; 7] = [
+    "Chest",
+    "Back",
+    "Shoulders",
+    "Arms",
+    "Legs",
+    "Glutes",
+    "Core",
+];
+
+/// The muscle groups still resting at `now`, in app order, from each group's last checked set:
+/// a group trained less than [`REST_HOURS`] hours before `now` rests; at exactly 48 hours it is
+/// free again. A set stamped after `now` (a phone clock ahead) counts as just trained.
+pub fn resting_groups(
+    last_trained: &[(String, OffsetDateTime)],
+    now: OffsetDateTime,
+) -> Vec<String> {
+    let rest = Duration::hours(REST_HOURS);
+    RESTING_GROUP_NAMES
+        .iter()
+        .copied()
+        .filter(|&name| {
+            last_trained
+                .iter()
+                .any(|(group, at)| group == name && now - *at < rest)
+        })
+        .map(String::from)
+        .collect()
+}
+
+/// The prompt line that tells the coach which muscle groups rest.
+pub fn rest_rule_line(resting: &[String]) -> String {
+    if resting.is_empty() {
+        "Muscle groups trained in the last 48 hours: none.".to_string()
+    } else {
+        format!(
+            "Muscle groups trained in the last 48 hours: {}. They are resting: do not suggest exercises for them.",
+            resting.join(", ")
+        )
+    }
+}
+
+/// The plan exercise ids that may stay: known library ids (id, muscle group) whose group is not
+/// resting.
+pub fn allowed_ids(known: Vec<(String, String)>, resting: &[String]) -> Vec<String> {
+    known
+        .into_iter()
+        .filter(|(_, group)| !resting.contains(group))
+        .map(|(id, _)| id)
+        .collect()
+}
+
+/// The person's resting muscle groups, read on the server: each group's last checked set in a
+/// workout that is over (finished or stopped), so a workout in progress does not stop the coach from
+/// adding to it. Deleted sets, workouts and exercises taken out of a workout do not count.
+async fn resting_groups_now(
+    conn: &mut PgConnection,
+    user_id: Uuid,
+) -> Result<Vec<String>, sqlx::Error> {
+    let now: OffsetDateTime = sqlx::query_scalar("select now()")
+        .fetch_one(&mut *conn)
+        .await?;
+    let last_trained: Vec<(String, OffsetDateTime)> = sqlx::query_as(
+        "select x.muscle_group, max(d.logged_at)
+           from public.set_logs d
+           join public.workout_sessions w on w.id = d.session_id
+           join public.session_exercises e on e.session_id = d.session_id and e.exercise_id = d.exercise_id
+           join public.exercises x on x.id = d.exercise_id
+          where d.user_id = $1 and d.done and d.deleted_at is null and w.deleted_at is null
+            and e.deleted_at is null and w.status in ('finished', 'stopped')
+            and d.logged_at > now() - make_interval(hours => $2)
+          group by x.muscle_group",
+    )
+    .bind(user_id)
+    .bind(REST_HOURS as i32)
+    .fetch_all(conn)
+    .await?;
+    Ok(resting_groups(&last_trained, now))
 }
 
 /// The checks of [`keep_library_exercises`] once the known library ids are read.
@@ -859,6 +954,134 @@ mod tests {
     fn one_line_strips_breaks_and_quotes() {
         assert_eq!(one_line("Push \"day\"\n\tA", 100), "Push 'day' A");
         assert_eq!(one_line("abcdef", 3), "abc");
+    }
+
+    fn trained(group: &str, at: OffsetDateTime) -> (String, OffsetDateTime) {
+        (group.to_string(), at)
+    }
+
+    const NOW: OffsetDateTime = time::macros::datetime!(2026-12-11 18:00 UTC);
+
+    #[test]
+    fn a_group_trained_less_than_48_hours_ago_rests() {
+        let last = [
+            trained("Chest", NOW - Duration::hours(1)),
+            trained("Legs", NOW - Duration::hours(47) - Duration::minutes(59)),
+            trained("Back", NOW - Duration::hours(72)),
+        ];
+        assert_eq!(resting_groups(&last, NOW), vec!["Chest", "Legs"]);
+    }
+
+    #[test]
+    fn at_exactly_48_hours_a_group_is_free_again() {
+        assert!(resting_groups(&[trained("Arms", NOW - Duration::hours(48))], NOW).is_empty());
+        assert_eq!(
+            resting_groups(
+                &[trained(
+                    "Arms",
+                    NOW - Duration::hours(48) + Duration::seconds(1)
+                )],
+                NOW
+            ),
+            vec!["Arms"]
+        );
+        assert!(resting_groups(
+            &[trained(
+                "Arms",
+                NOW - Duration::hours(48) - Duration::seconds(1)
+            )],
+            NOW
+        )
+        .is_empty());
+    }
+
+    #[test]
+    fn resting_groups_come_once_in_app_order() {
+        let last = [
+            trained("Core", NOW - Duration::hours(2)),
+            trained("Chest", NOW - Duration::hours(30)),
+            trained("Core", NOW - Duration::hours(40)),
+            trained("Shoulders", NOW - Duration::hours(10)),
+        ];
+        assert_eq!(
+            resting_groups(&last, NOW),
+            vec!["Chest", "Shoulders", "Core"]
+        );
+    }
+
+    #[test]
+    fn cardio_stretching_and_unknown_groups_never_rest() {
+        let last = [
+            trained("Cardio", NOW - Duration::hours(1)),
+            trained("Stretching", NOW - Duration::hours(1)),
+            trained("Pecs", NOW - Duration::hours(1)),
+        ];
+        assert!(resting_groups(&last, NOW).is_empty());
+    }
+
+    #[test]
+    fn a_set_stamped_after_now_counts_as_just_trained() {
+        assert_eq!(
+            resting_groups(&[trained("Glutes", NOW + Duration::hours(3))], NOW),
+            vec!["Glutes"]
+        );
+    }
+
+    #[test]
+    fn the_prompt_names_the_resting_groups() {
+        assert_eq!(
+            rest_rule_line(&["Chest".into(), "Arms".into()]),
+            "Muscle groups trained in the last 48 hours: Chest, Arms. They are resting: do not suggest exercises for them."
+        );
+        assert_eq!(
+            rest_rule_line(&[]),
+            "Muscle groups trained in the last 48 hours: none."
+        );
+        assert!(SYSTEM.contains("trained in the last 48 hours"));
+    }
+
+    #[test]
+    fn a_suggested_exercise_of_a_resting_group_is_dropped() {
+        let (_, plan) = split_plan(
+            "Legs today.\n<plan>{\"name\":\"Legs\",\"exercises\":[{\"exercise_id\":\"barbell-bench-press\",\"sets\":4,\"reps\":8},{\"exercise_id\":\"barbell-full-squat\",\"sets\":4,\"reps\":8},{\"exercise_id\":\"push-up\",\"sets\":3,\"reps\":15}]}</plan>",
+        );
+        let known = vec![
+            ("barbell-bench-press".to_string(), "Chest".to_string()),
+            ("barbell-full-squat".to_string(), "Legs".to_string()),
+            ("push-up".to_string(), "Chest".to_string()),
+        ];
+        let allowed = allowed_ids(known, &["Chest".to_string()]);
+        assert_eq!(allowed, vec!["barbell-full-squat"]);
+        let kept = tidy_plan(plan.unwrap(), &allowed, "lb").unwrap();
+        let ids: Vec<&str> = kept
+            .exercises
+            .iter()
+            .map(|e| e.exercise_id.as_str())
+            .collect();
+        assert_eq!(ids, vec!["barbell-full-squat"]);
+        assert_eq!(kept.name, "Legs");
+    }
+
+    #[test]
+    fn a_plan_of_only_resting_groups_is_no_plan() {
+        let (_, plan) = split_plan(
+            "<plan>{\"exercises\":[{\"exercise_id\":\"barbell-bench-press\",\"sets\":4,\"reps\":8}]}</plan>",
+        );
+        let allowed = allowed_ids(
+            vec![("barbell-bench-press".to_string(), "Chest".to_string())],
+            &["Chest".to_string(), "Back".to_string()],
+        );
+        assert!(allowed.is_empty());
+        assert!(tidy_plan(plan.unwrap(), &allowed, "lb").is_none());
+    }
+
+    #[test]
+    fn with_nothing_resting_every_library_exercise_stays() {
+        let known = vec![
+            ("a".to_string(), "Chest".to_string()),
+            ("b".to_string(), "Legs".to_string()),
+        ];
+        assert_eq!(allowed_ids(known, &[]), vec!["a", "b"]);
     }
 
     #[test]

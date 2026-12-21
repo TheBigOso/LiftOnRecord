@@ -22,7 +22,11 @@ function browserStorage(): TextStorage | undefined {
   }
 }
 
-export function makeLocalStore(): LocalStore {
+/**
+ * `area` keeps a second store's keys apart from the sync engine's (GYM-315 passes 'save', for the loop saved on
+ * the device with no account and no server). No area is the sync engine's own keys, exactly as before.
+ */
+export function makeLocalStore(area?: string): LocalStore {
   const storage = browserStorage();
-  return storage ? new KeyValueStore(storage) : new MemoryStore();
+  return storage ? new KeyValueStore(storage, area) : new MemoryStore();
 }

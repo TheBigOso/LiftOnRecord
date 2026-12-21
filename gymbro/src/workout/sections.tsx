@@ -5,53 +5,66 @@
  */
 
 import { useState, type ReactNode } from 'react';
-import { Linking, Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import type { Exercise } from '@/pick/library';
-import type { PlannedSet } from '@/state/today-workout';
+import { open } from '@/shell/navigate';
+import { screens } from '@/shell/routes';
+import { useSession } from '@/state/session';
+import { useTodayWorkout, type PlannedSet } from '@/state/today-workout';
+import { BarChart } from '@/stats/bar-chart';
+import { allWorkouts, rangeStops } from '@/stats/data';
+import { RangeSlider, rangeIds } from '@/stats/range-slider';
 
-import { formatNumber, oneRepMax } from './sets';
+import { formatNumber } from './sets';
+import { useAppTeamAdmin } from './app-team';
+import { appTeamDraft, appTeamPostedText, appTeamReply, canReplyAsAppTeam, commentThreads } from './comment-threads';
 import { addWaiting, commentsFor, newCommentId, setComments, toggleLike, useCommunity } from './community';
-import { rangeDays, standInVideos, statsRanges, timeText, youTubeId, type Comment } from './stand-in';
+import { timeText, youTubeId, type Comment } from './stand-in';
+import { suggestionKinds } from './suggestion-limit';
+import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
+import { openingStop, rangeStats, sessionsFor } from './your-stats';
+import { WatchItDone } from './watch-it-done';
 
 type Layout = (event: LayoutChangeEvent) => void;
 
-export function WhyItWorks({ onLayout }: { onLayout?: Layout }) {
-  return (
-    <Section title="Why it works" testID="why-it-works" onLayout={onLayout}>
-      <Text style={type.body}>
-        The reviewed summary for this exercise is not written yet. It comes with the exercise guide (GYM-35), backed by checked research and reviewed by a physical therapist.
-      </Text>
-      <Text style={type.small}>Sources are listed here once the summary is written. American College of Sports Medicine first:</Text>
-      <LinkButton label="American College of Sports Medicine (acsm.org)" testID="source-link" onPress={() => Linking.openURL('https://acsm.org/')} />
-    </Section>
-  );
-}
+// Why it works (GYM-58.4, GYM-39.6) lives in its own file.
+export { WhyItWorks } from './why-it-works-section';
 
+/** The slider stop Your stats shows, kept while the app is open, so switching exercise keeps the range (GYM-61). */
+let yourStatsStop = openingStop;
+
+/**
+ * Your stats (GYM-61, GYM-84, GYM-65.5): the person's own stats for the exercise on screen, from every finished
+ * workout and the history (the same list as the Stats page) plus the workout in progress, for one stop of the
+ * shared eleven-stop slider. Checking off a set updates everything at once.
+ */
 export function YourStats({
   plan,
+  id,
   name,
   units,
   rows,
-  last,
   onLayout,
   onAllStats,
   onGoPro,
 }: {
   plan: 'free' | 'pro';
+  id: string;
   name: string;
   units: 'lb' | 'kg';
   rows: PlannedSet[];
-  last?: { sets: number; reps: number; weight: number; daysAgo: number };
   onLayout?: Layout;
   onAllStats: () => void;
   onGoPro: () => void;
 }) {
-  const [range, setRange] = useState<(typeof statsRanges)[number]>('90d');
+  const session = useSession();
+  const today = useTodayWorkout();
+  const [stop, setStopState] = useState(yourStatsStop);
   if (plan === 'free') {
     return (
       <Section title="Your stats" testID="your-stats" onLayout={onLayout}>
@@ -64,54 +77,55 @@ export function YourStats({
       </Section>
     );
   }
-  // Stand-in numbers: today's checked sets and the last time from the stand-in history (GYM-18 brings the real history).
-  const days = rangeDays[range];
-  const sessions: { label: string; weight: number; reps: number }[] = [];
-  if (last && last.daysAgo <= days) sessions.push({ label: last.daysAgo === 0 ? 'Today' : `${last.daysAgo}d ago`, weight: last.weight, reps: last.reps });
-  const doneToday = rows.filter((row) => row.done);
-  if (doneToday.length > 0) {
-    const best = doneToday.reduce((a, b) => (b.weight * b.reps > a.weight * a.reps ? b : a));
-    sessions.push({ label: 'Today', weight: best.weight, reps: best.reps });
-  }
-  const best = sessions.reduce<{ weight: number; reps: number } | null>((a, b) => (!a || b.weight > a.weight ? b : a), null);
-  const top = Math.max(1, ...sessions.map((s) => s.weight));
-  const topReps = Math.max(1, ...sessions.map((s) => s.reps));
+  const setStop = (next: number) => {
+    yourStatsStop = next;
+    setStopState(next);
+  };
+  const { days, spoken: rangeWord } = rangeStops[stop];
+  const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows), days, units);
+  const { bars, best, bodyweight } = stats;
+  const spokenSet = (weight: number, reps: number) => (weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
+  const what = bodyweight ? 'Reps in the top set' : 'Top set';
   return (
     <Section title="Your stats" testID="your-stats" onLayout={onLayout}>
-      <View style={ui.row} accessibilityLabel="Time range">
-        {statsRanges.map((key) => (
-          <Chip key={key} label={key} accessibilityLabel={`Range ${key}`} selected={range === key} testID={`range-${key}`} onPress={() => setRange(key)} />
-        ))}
-      </View>
+      {stats.comparison ? (
+        <Text style={type.bodyBold} testID="stats-compare" accessibilityLiveRegion="polite">
+          {stats.comparison}
+        </Text>
+      ) : null}
+      <RangeSlider value={stop} onChange={setStop} rangeWord={rangeWord} ids={rangeIds} />
       <View style={styles.numbers} testID="stats-numbers">
-        <Stat label="Best set" value={best ? `${formatNumber(best.weight)} ${units} × ${best.reps}` : 'None yet'} />
-        <Stat label="Est. one-rep max" value={best && best.weight > 0 ? `${formatNumber(oneRepMax(best.weight, best.reps))} ${units}` : 'None yet'} />
-        <Stat label={`Sessions in ${range}`} value={String(sessions.length)} />
+        <Stat label="Best set" testID="stats-best" value={best ? (best.weight > 0 ? `${formatNumber(best.weight)} ${units} × ${formatNumber(best.reps)}` : `Bodyweight × ${formatNumber(best.reps)}`) : 'None yet'} />
+        <Stat label="Est. one-rep max" testID="stats-one-rep-max" value={stats.oneRepMax > 0 ? `${formatNumber(stats.oneRepMax)} ${units}` : 'None yet'} />
+        <Stat label="Sessions" testID="stats-sessions" value={String(stats.sessions)} />
       </View>
-      <View style={styles.chart} testID="stats-chart" accessibilityLabel={`Chart of ${sessions.length} sessions in ${range}`}>
-        {sessions.length === 0 ? (
-          <Text style={type.small}>Nothing logged in this range yet.</Text>
-        ) : (
-          sessions.map((s, i) => (
-            <View key={i} style={styles.barCol}>
-              <View style={styles.barArea}>
-                <View style={[styles.bar, { height: `${Math.max(6, (s.weight / top) * 100)}%` }]} />
-                <View style={[styles.repDot, { bottom: `${(s.reps / topReps) * 92}%` }]} />
-              </View>
-              <Text style={type.label}>{s.label}</Text>
-            </View>
-          ))
-        )}
-      </View>
-      <Text style={type.small}>Bars are the weight, dots are reps. Stand-in numbers until the history is on the server.</Text>
+      <BarChart
+        framed={false}
+        testID="stats-chart"
+        title={stats.enoughHistory ? `${what}, ${name}` : `Today's sets, ${name}`}
+        note={stats.enoughHistory ? undefined : 'Do this exercise again to see your progress'}
+        emptyText={stats.enoughHistory ? 'Nothing logged in this range.' : 'Check off a set to see it here.'}
+        barLegend={bodyweight ? 'Bars: reps (bodyweight), today in orange' : `${units === 'lb' ? 'Pounds' : 'Kilograms'} (bars), today in orange`}
+        lineLegend={bodyweight ? undefined : 'Reps (line)'}
+        summary={`${what} of ${name}, ${rangeWord}: ${bars.length ? bars.map((bar) => `${bar.label} ${spokenSet(bar.weight, bar.reps)}`).join('; ') : 'nothing logged'}`}
+        bars={bars.map((bar) => ({
+          key: bar.key,
+          label: bar.label,
+          value: bodyweight ? bar.reps : bar.weight,
+          valueText: formatNumber(bodyweight ? bar.reps : bar.weight),
+          ...(bodyweight ? {} : { line: bar.reps }),
+          highlight: bar.today,
+          spoken: `${bar.label}${bar.today && bar.label !== 'Today' ? ', today' : ''}: ${spokenSet(bar.weight, bar.reps)}`,
+        }))}
+      />
       <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} />
     </Section>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, testID }: { label: string; value: string; testID?: string }) {
   return (
-    <View style={styles.stat}>
+    <View style={styles.stat} testID={testID}>
       <Text style={type.label}>{label}</Text>
       <Text style={type.bodyBold}>{value}</Text>
     </View>
@@ -203,7 +217,6 @@ export function Related({
 }
 
 export function Videos({ id, name, onLayout, children }: { id: string; name: string; onLayout?: Layout; children?: ReactNode }) {
-  const [playing, setPlaying] = useState('');
   const [link, setLink] = useState('');
   const [message, setMessage] = useState('');
   const community = useCommunity();
@@ -221,25 +234,7 @@ export function Videos({ id, name, onLayout, children }: { id: string; name: str
   };
   return (
     <Section title="Watch it done" testID="videos" onLayout={onLayout}>
-      <View style={styles.relGrid}>
-        {standInVideos(name).map((video) => (
-          <Pressable
-            key={video.key}
-            accessibilityRole="button"
-            accessibilityLabel={`${playing === video.key ? 'Stop' : 'Play'} video: ${video.title}, ${video.channel}`}
-            testID={`video-${video.key}`}
-            onPress={() => setPlaying(playing === video.key ? '' : video.key)}
-            style={({ pressed }) => [styles.video, pressed && ui.pressed]}>
-            <View style={styles.videoFrame}>
-              <Text style={styles.videoText}>{playing === video.key ? 'Playing (stand-in)' : '▶ Video goes here'}</Text>
-            </View>
-            <Text numberOfLines={2} style={type.bodyBold}>
-              {video.title}
-            </Text>
-            <Text style={type.small}>{video.channel}</Text>
-          </Pressable>
-        ))}
-      </View>
+      <WatchItDone exerciseId={id} name={name} />
       {mine.map((videoId) => (
         <Text key={videoId} style={type.small} testID="video-waiting">
           youtu.be/{videoId}: Waiting for review
@@ -264,16 +259,18 @@ export function Videos({ id, name, onLayout, children }: { id: string; name: str
   );
 }
 
-const suggestionTypes = ['Wrong name', 'Wrong movement', 'Wrong muscles', 'Animation glitch', 'Other'] as const;
-
-export function SuggestionBox({ at }: { at: number }) {
+/** GYM-16.2: Send saves the suggestion (see suggestions.ts); one per kind per exercise per day (suggestion-limit.ts). */
+export function SuggestionBox({ id, name, at }: { id: string; name: string; at: number }) {
   const [kind, setKind] = useState<string>('');
   const [textValue, setText] = useState('');
   const [moment, setMoment] = useState<number | null>(null);
   const [message, setMessage] = useState('');
+  const [sent, setSent] = useState(false);
   const send = () => {
-    if (!textValue.trim()) return setMessage('Say what should change first.');
-    setMessage('Thanks. The app team reads every suggestion. The reply shows in Profile under My suggestions.');
+    const answer = saveSuggestion({ exerciseId: id, exerciseName: name, kind, details: textValue, momentSeconds: moment });
+    setMessage(answer.message);
+    if (answer.ok) setSent(true);
+    if (!answer.ok) return;
     setText('');
     setKind('');
     setMoment(null);
@@ -282,8 +279,8 @@ export function SuggestionBox({ at }: { at: number }) {
     <Section title="Something wrong with this exercise?" testID="suggestion-box">
       <Text style={type.small}>Private to the app team.</Text>
       <View style={ui.row}>
-        {suggestionTypes.map((name) => (
-          <Chip key={name} label={name} selected={kind === name} testID={`suggest-type-${name.replace(/ /g, '-')}`} onPress={() => setKind(kind === name ? '' : name)} />
+        {suggestionKinds.map(({ label }) => (
+          <Chip key={label} label={label} selected={kind === label} testID={`suggest-type-${label.replace(/ /g, '-')}`} onPress={() => setKind(kind === label ? '' : label)} />
         ))}
       </View>
       <TextInput
@@ -308,6 +305,7 @@ export function SuggestionBox({ at }: { at: number }) {
       </View>
       <Button label="Send suggestion" variant="primary" testID="suggest-send" onPress={send} />
       <Note text={message} testID="suggest-message" />
+      {sent ? <LinkButton label="See My suggestions" testID="suggest-see-mine" onPress={() => open(`${screens.profile.path}?part=suggestions`)} /> : null}
     </Section>
   );
 }
@@ -320,13 +318,22 @@ export function Comments({ id, profileName, onLayout }: { id: string; profileNam
   const [editing, setEditing] = useState('');
   const [shown, setShown] = useState(pageSize);
   const [message, setMessage] = useState('');
+  // GYM-15.4: the comment the admin is answering as the App team, if any.
+  const [teamReplyTo, setTeamReplyTo] = useState('');
+  const isAdmin = useAppTeamAdmin();
   const community = useCommunity();
   const list = commentsFor(community, id);
-  const sorted = [...list].sort((a, b) => (sort === 'newest' ? a.minutesAgo - b.minutesAgo : b.likes - a.likes));
+  const sorted = commentThreads(list, sort);
+  const teamParent = isAdmin ? list.find((c) => c.id === teamReplyTo) : undefined;
   const update = (next: Comment[]) => setComments(id, next);
   const post = () => {
     if (!draft.trim()) return setMessage('Write something first.');
-    if (editing) {
+    if (teamParent && !editing) {
+      const reply = appTeamReply(teamParent, draft, profileName, newCommentId());
+      if (reply) update([reply, ...list.map((c) => ({ ...c, minutesAgo: c.minutesAgo + 1 }))]);
+      setTeamReplyTo('');
+      setMessage(appTeamPostedText(teamParent));
+    } else if (editing) {
       update(list.map((c) => (c.id === editing ? { ...c, text: draft.trim() } : c)));
       setEditing('');
       setMessage('Comment changed.');
@@ -353,15 +360,22 @@ export function Comments({ id, profileName, onLayout }: { id: string; profileNam
         multiline
         style={[styles.input, styles.multi]}
       />
+      {teamParent && !editing ? (
+        <View style={styles.teamNote} testID="comment-team-replying">
+          <AppTeamBadge />
+          <Text style={[type.small, styles.grow]}>Replying to {teamParent.author}. They get a notice.</Text>
+        </View>
+      ) : null}
       <View style={ui.row}>
-        <Button label={editing ? 'Save comment' : 'Post comment'} variant="primary" testID="comment-post" onPress={post} style={styles.grow} />
-        {editing ? (
+        <Button label={editing ? 'Save comment' : teamParent ? 'Post as app team' : 'Post comment'} variant="primary" testID="comment-post" onPress={post} style={styles.grow} />
+        {editing || teamParent ? (
           <Button
             label="Cancel"
             variant="quiet"
             testID="comment-cancel"
             onPress={() => {
               setEditing('');
+              setTeamReplyTo('');
               setDraft('');
             }}
           />
@@ -370,11 +384,16 @@ export function Comments({ id, profileName, onLayout }: { id: string; profileNam
       <Text style={type.small}>Comments are public.</Text>
       <Note text={message} testID="comment-message" />
       <View style={styles.comments} testID="comment-list">
-        {sorted.slice(0, shown).map((c) => {
+        {sorted.slice(0, shown).flatMap((thread) => [thread.comment, ...thread.replies]).map((c) => {
           const isLiked = community.liked.includes(`${id}:${c.id}`);
+          const parent = c.replyTo ? list.find((x) => x.id === c.replyTo) : undefined;
           return (
-            <View key={c.id} style={styles.comment} testID={`comment-${c.id}`}>
-              <Text style={type.bodyBold}>{c.author}</Text>
+            <View key={c.id} style={[styles.comment, parent && styles.reply]} testID={`comment-${c.id}`}>
+              <View style={styles.author}>
+                <Text style={type.bodyBold}>{c.author}</Text>
+                {c.appTeam ? <AppTeamBadge testID={`comment-badge-${c.id}`} /> : null}
+              </View>
+              {parent ? <Text style={type.small}>Reply to {parent.author}</Text> : null}
               <Text style={type.body}>{c.text}</Text>
               <View style={styles.commentActions}>
                 <Chip
@@ -391,6 +410,7 @@ export function Comments({ id, profileName, onLayout }: { id: string; profileNam
                       testID={`comment-edit-${c.id}`}
                       onPress={() => {
                         setEditing(c.id);
+                        setTeamReplyTo('');
                         setDraft(c.text);
                       }}
                     />
@@ -405,7 +425,20 @@ export function Comments({ id, profileName, onLayout }: { id: string; profileNam
                   </>
                 ) : (
                   <>
-                    <Chip label="Reply" accessibilityLabel={`Reply to ${c.author}`} testID={`comment-reply-${c.id}`} onPress={() => setDraft(`@${c.author} `)} />
+                    <Chip label="Reply" accessibilityLabel={`Reply to ${c.author}`} testID={`comment-reply-${c.id}`} onPress={() => { setTeamReplyTo(''); setDraft(`@${c.author} `); }} />
+                    {canReplyAsAppTeam(isAdmin, c) ? (
+                      <Chip
+                        label="Reply as app team"
+                        accessibilityLabel={`Reply to ${c.author} as the app team`}
+                        testID={`comment-team-reply-${c.id}`}
+                        onPress={() => {
+                          setEditing('');
+                          setTeamReplyTo(c.id);
+                          setDraft(appTeamDraft(c));
+                          setMessage('');
+                        }}
+                      />
+                    ) : null}
                     <Chip label="Report" accessibilityLabel={`Report the comment by ${c.author}`} testID={`comment-report-${c.id}`} onPress={() => setMessage('Sent to the app team. Nothing is hidden.')} />
                   </>
                 )}
@@ -419,23 +452,24 @@ export function Comments({ id, profileName, onLayout }: { id: string; profileNam
   );
 }
 
+/** The orange App team badge on replies from Ryan's admin account (GYM-15.4). */
+function AppTeamBadge({ testID }: { testID?: string }) {
+  return (
+    <View style={styles.badge} testID={testID} accessibilityLabel="App team">
+      <Text style={styles.badgeText}>App team</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   locked: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accent, backgroundColor: colors.accentSoft },
   numbers: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   stat: { flexGrow: 1, flexBasis: 120, gap: 2, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
-  chart: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.lg, minHeight: 140, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.background },
-  barCol: { alignItems: 'center', gap: spacing.xs, width: 56 },
-  barArea: { height: 110, width: 32, justifyContent: 'flex-end' },
-  bar: { width: 32, backgroundColor: colors.accent, borderTopLeftRadius: 4, borderTopRightRadius: 4 },
-  repDot: { position: 'absolute', left: 10, width: 12, height: 12, borderRadius: 6, backgroundColor: colors.text },
   relGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   relCard: { flexGrow: 1, flexBasis: 140, minHeight: touchTarget + 20, gap: 2, padding: spacing.md, borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, backgroundColor: colors.surfaceRaised },
   relOn: { borderColor: colors.accent },
   grow: { flexGrow: 1, flexBasis: 200 },
-  video: { flexGrow: 1, flexBasis: 200, gap: spacing.xs },
-  videoFrame: { aspectRatio: 16 / 9, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line, backgroundColor: colors.background },
-  videoText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.textMuted },
   inputRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, alignItems: 'center' },
   input: {
     flexGrow: 1,
@@ -454,4 +488,9 @@ const styles = StyleSheet.create({
   comments: { gap: spacing.sm },
   comment: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
   commentActions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  reply: { marginLeft: spacing.lg, borderLeftWidth: 3, borderLeftColor: colors.accent },
+  author: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  badge: { backgroundColor: colors.accent, borderRadius: radius.sm, paddingHorizontal: 8, paddingVertical: 2 },
+  badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  teamNote: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.accentSoft },
 });

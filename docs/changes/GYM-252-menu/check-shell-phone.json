@@ -1,0 +1,13 @@
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 402,
+ "fails": [
+  "phone address /ad landed on /",
+  "phone screen 2 not shown at /ad: ['3']",
+  "phone screen 2 shows the frame",
+  "phone menu order ['Pro, monthly', 'Exercises', 'Profile', 'Workout settings', 'Saved workouts', 'AI coach', 'Friends', 'Stats', 'Settings', 'Privacy', 'Developer panel', 'Sign out']",
+  "phone after sign in (Free) shows ['3']",
+  "phone no continue"
+ ]
+}

@@ -54,11 +54,13 @@ export function undoFinish(picked: string[]): boolean {
  * Save as a workout (GYM-141): saved once into Saved workouts (src/pick/saved/saved-store.ts), and the button
  * then reads Saved. The name is the one typed on Your workout, else the list shows its muscle groups and date.
  */
-export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
+export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg', typedName?: string) {
   const state = getStats();
   if (state.savedAs[workout.key]) return;
+  // A name typed on the summary wins (GYM-253); blank keeps the Your workout name, else the groups and date.
+  const name = typedName?.trim() || (workout.today ? workout.today.name.trim() : workout.name);
   addSaved({
-    name: workout.today ? workout.today.name.trim() : workout.name,
+    name,
     groups: workout.groups,
     units,
     exercises: workout.exercises.map((exercise) => ({
@@ -66,7 +68,18 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
       sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}) })),
     })),
   });
-  setStats({ savedAs: { ...state.savedAs, [workout.key]: workout.name } });
+  setStats({ savedAs: { ...state.savedAs, [workout.key]: name || workout.name } });
+}
+
+/**
+ * Close a workout with nothing logged (GYM-253): it leaves today's finished list, so Stats, Home and the
+ * Leaderboard never count an empty workout. The picks stay, the same as after any Finish.
+ * Server build: Finish already marked the session finished with no sets; the server keeps that empty row.
+ */
+export function discardFinished(workout: FinishedWorkout) {
+  clearFinishUndo();
+  const today = getTodayWorkout();
+  setTodayWorkout({ finished: today.finished.filter((item) => item !== workout) });
 }
 
 /** Done (GYM-73, GYM-76, GYM-139, GYM-140): keeps the note and the Share choice, and closes the finish-up. */

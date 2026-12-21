@@ -1,0 +1,28 @@
+{
+  "shots": [
+    {
+      "name": "sign-in-link-wait",
+      "path": "/sign-in?signedOut=1",
+      "steps": [
+        { "waitFor": "email-link" },
+        { "fill": ["email", "me@example.com"] },
+        { "click": "email-link" },
+        { "scroll": "email-link" },
+        { "wait": 2000 }
+      ]
+    },
+    {
+      "name": "sign-in-link-again",
+      "path": "/sign-in?signedOut=1",
+      "record": true,
+      "steps": [
+        { "waitFor": "email-link" },
+        { "fill": ["email", "me@example.com"] },
+        { "click": "email-link" },
+        { "scroll": "email-link" },
+        { "wait": 21500 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-auth-server.py 10", "python3 scripts/check-sign-in.py phone 1"]
+}

@@ -1,0 +1,21 @@
+{
+  "shots": [
+    { "name": "why-close-grip", "path": "/", "steps": [
+      { "fill": ["home-search", "Close-Grip Dumbbell Press"] }, { "waitFor": "result-exercise-close-grip-dumbbell-press" },
+      { "click": "result-exercise-close-grip-dumbbell-press" }, { "waitFor": "why-closeness" }, { "scroll": "why-closeness", "wait": 800 } ] },
+    { "name": "why-close-grip-sources", "path": "/", "steps": [
+      { "fill": ["home-search", "Close-Grip Dumbbell Press"] }, { "waitFor": "result-exercise-close-grip-dumbbell-press" },
+      { "click": "result-exercise-close-grip-dumbbell-press" }, { "waitFor": "why-source-3" }, { "scroll": "why-source-2", "wait": 800 } ] },
+    { "name": "why-sit-up", "path": "/", "steps": [
+      { "fill": ["home-search", "3/4 Sit-up"] }, { "waitFor": "result-exercise-three-quarter-sit-up" },
+      { "click": "result-exercise-three-quarter-sit-up" }, { "waitFor": "why-closeness" }, { "scroll": "why-closeness", "wait": 800 } ] },
+    { "name": "why-sit-up-sources", "path": "/", "steps": [
+      { "fill": ["home-search", "3/4 Sit-up"] }, { "waitFor": "result-exercise-three-quarter-sit-up" },
+      { "click": "result-exercise-three-quarter-sit-up" }, { "waitFor": "why-source-7" }, { "scroll": "why-source-5", "wait": 800 } ] },
+    { "name": "why-changes", "path": "/", "record": true, "sizes": ["phone"], "steps": [
+      { "fill": ["home-search", "Dumbbell Floor Fly"] }, { "waitFor": "result-exercise-dumbbell-floor-fly" },
+      { "click": "result-exercise-dumbbell-floor-fly" }, { "waitFor": "why-closeness" }, { "scroll": "why-closeness", "wait": 2500 },
+      { "goto": "/" }, { "fill": ["home-search", "Dumbbell Pendlay Row"] }, { "waitFor": "result-exercise-dumbbell-pendlay-row" },
+      { "click": "result-exercise-dumbbell-pendlay-row" }, { "waitFor": "why-closeness" }, { "scroll": "why-closeness", "wait": 2500 } ] }
+  ]
+}

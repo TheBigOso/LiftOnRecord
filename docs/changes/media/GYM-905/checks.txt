@@ -1,0 +1,2 @@
+$ python3 scripts/check-give-me-a-workout.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 80, "failed": 0}

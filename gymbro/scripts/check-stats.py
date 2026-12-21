@@ -12,7 +12,8 @@ import asyncio, sys, json, datetime
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8105')
-SIZES = {'phone': (390, 844), 'narrow': (320, 700), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SIZES = {'phone': (390, 844), 'narrow': (320, 700), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
+# tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
 STOPS = ['1d', '7d', '30d', '90d', '180d', '275d', '1y', '2y', '3y', '4y', '5y']
 SPOKEN = ['Today', 'Last 7 days', 'Last 30 days', 'Last 90 days', 'Last 180 days', 'Last 275 days', 'Last year', 'Last 2 years', 'Last 3 years', 'Last 4 years', 'Last 5 years']
 ROOT = '[data-testid="screen-6"]'
@@ -92,7 +93,17 @@ async def on(pg, p, wait=3000):
     return True
 
 
-async def go(pg, q=''):
+# Everyone reads as Pro while GYM-278 is on, so the Free checks ask for the Free plan in the address (GYM-279 validation, failure 1).
+FREE = '?plan=free'
+
+
+async def go(pg, q='', slim_off=True):
+    # Everyone is Pro for now (GYM-289), so an address that names no plan is checked as the hidden Free plan (#936).
+    if 'plan=' not in q and 'proEnds=' not in q: q = (q + '&' if q else '?') + 'plan=free'
+    # The slim app (GYM-314) hides the Leaderboard, the Go Pro screen and the Share to friends toggle. Nothing was
+    # deleted, so these pages open with ?slim=off by default and everything this check was written for is still
+    # checked. Section 0b below checks the slim app's own Stats page, where none of it shows.
+    if slim_off and 'slim=' not in q: q += ('&' if '?' in q else '?') + 'slim=off'
     await pg.goto(BASE + '/stats' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 
@@ -118,8 +129,22 @@ async def run(size, reps):
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         desktop = w > 1024
         for rep in range(reps):
+            # 0 The default is everyone Pro (GYM-289): Stats opens with no locked card
+            await pg.goto(BASE + '/stats', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            ok(await absent(pg, 'stats-locked'), f'{size} default (everyone Pro): locked card shows')
+            ok(await shown(pg, 'stats-range'), f'{size} default (everyone Pro): no range buttons')
+            # 0b The slim app (GYM-314): no Leaderboard button, no Leaderboard lock, no Share to friends toggle,
+            # and the summary's Done reads "Done" and goes Home (GYM-145).
+            await go(pg, '?plan=pro&finished=some&from=finish', slim_off=False)
+            for t in ('open-7', 'leaderboard-locked', 'stats-share'):
+                ok(await absent(pg, t), f'{size} the slim app still shows {t} on Stats')
+            ok((await text(pg, 'stats-done')) == 'Done', f'{size} the summary Done reads {await text(pg, "stats-done")!r}')
+            await click(pg, 'stats-done'); ok(await on(pg, '/'), f'{size} the slim app Done went to {await path(pg)} not Home')
+            await go(pg, '?plan=free&finished=some&from=finish', slim_off=False)
+            ok(await absent(pg, 'leaderboard-locked'), f'{size} the slim app still shows the Leaderboard lock on the Free summary')
+
             # 1 Free from the menu: the locked card only, Go Pro opens Go Pro, back goes Home
-            await go(pg)
+            await go(pg, FREE)
             ok(await shown(pg, 'stats-locked'), f'{size} free: no locked card')
             for t in ('stats-show-for', 'stats-range', 'stats-tiles', 'stats-chart', 'stats-table', 'stats-score', 'stats-free-summary', 'stats-done', 'leaderboard-locked'):
                 ok(await absent(pg, t), f'{size} free from the menu shows {t}')
@@ -127,18 +152,18 @@ async def run(size, reps):
             ok(' lb' not in txt and ' kg' not in txt, f'{size} free locked card shows numbers')
             await layout(pg, f'{size} free locked')
             ok(await click(pg, 'stats-locked-go-pro') and await on(pg, '/go-pro'), f'{size} free Go Pro went to {await path(pg)}')
-            await go(pg)
+            await go(pg, FREE)
             ok(await shown(pg, 'open-7'), f'{size} test-only open-7 missing')
             await click(pg, 'open-7'); ok(await on(pg, '/leaderboard'), f'{size} open-7 went to {await path(pg)}')
-            await go(pg)
+            await go(pg, FREE)
             # 1b Free who has never done a workout: No workouts yet with Start workout, not the locked card (Ryan, 2026-12-07)
-            await go(pg, '?history=0')
+            await go(pg, FREE + '&history=0')
             ok(await shown(pg, 'stats-empty') and 'No workouts yet' in (await text(pg, 'stats-empty') or ''), f'{size} free never trained: no empty Stats')
             ok(await absent(pg, 'stats-locked'), f'{size} free never trained shows the locked card')
             ok(await shown(pg, 'stats-start-workout'), f'{size} free never trained: no Start workout')
             await layout(pg, f'{size} free empty')
             await click(pg, 'stats-start-workout'); ok(await on(pg, '/'), f'{size} free Start workout went to {await path(pg)}')
-            await go(pg)
+            await go(pg, FREE)
             back = await pg.query_selector('[data-testid="back-button"]')
             if back and await back.is_visible():
                 await back.click(); ok(await on(pg, '/'), f'{size} back button went to {await path(pg)}')
@@ -212,10 +237,11 @@ async def run(size, reps):
             ok((await attr(pg, 'stats-range-track', 'aria-valuenow')) == '10', f'{size} drag to the end gives {await attr(pg, "stats-range-track", "aria-valuenow")}')
             await pg.mouse.click(box['x'] + box['width'] * 0.3, box['y'] + box['height'] / 2); await pg.wait_for_timeout(200)
             ok((await attr(pg, 'stats-range-track', 'aria-valuenow')) == '3', f'{size} tap on the track at 30% gives {await attr(pg, "stats-range-track", "aria-valuenow")}')
-            # remembered while the app is open: Home and back by the Last session card
+            # remembered while the app is open: Home and back by the small Stats block (GYM-302 took the Last
+            # session card and its See stats link off Home; the Stats block replaced it, GYM-304)
             await click(pg, 'stats-stop-90d'); await click(pg, 'stats-show-for'); await click(pg, 'stats-show-for-push-up')
             await pg.click('[data-testid="back-button"] >> visible=true'); await on(pg, '/')
-            await pg.click('[data-testid="see-stats"] >> visible=true'); await on(pg, '/stats'); await pg.wait_for_timeout(400)
+            await pg.click('[data-testid="home-stats"] >> visible=true'); await on(pg, '/stats'); await pg.wait_for_timeout(400)
             ok((await attr(pg, 'stats-stop-90d', 'aria-pressed')) == 'true' and (await attr(pg, 'stats-show-for', 'aria-label')) == 'Show stats for: Push-up', f'{size} choices not remembered')
             t = await tiles(pg)
             ok(t.get('top') == 'Bodyweight', f'{size} push-up top weight {t}')
@@ -305,7 +331,7 @@ async def run(size, reps):
             ok(await shown(pg, 'stats-save-card') and await shown(pg, 'stats-left-off'), f'{size} save or left off missing without Finish')
 
             # 5 Free from Finish: short summary and two locked cards
-            await go(pg, '?finished=some&from=finish')
+            await go(pg, FREE + '&finished=some&from=finish')
             ok(await shown(pg, 'stats-free-summary') and await shown(pg, 'stats-locked') and await shown(pg, 'leaderboard-locked'), f'{size} free summary or locked cards missing')
             for t in ('stats-show-for', 'stats-range', 'stats-chart', 'stats-table', 'stats-score', 'stats-note', 'stats-share', 'stats-done'):
                 ok(await absent(pg, t), f'{size} free summary shows {t}')
@@ -316,15 +342,15 @@ async def run(size, reps):
             await layout(pg, f'{size} free summary')
             await click(pg, 'stats-save'); ok((await text(pg, 'stats-save')) == 'Saved', f'{size} free save')
             await click(pg, 'leaderboard-locked-go-pro'); ok(await on(pg, '/go-pro'), f'{size} leaderboard Go Pro went to {await path(pg)}')
-            await go(pg, '?finished=some&from=finish')
+            await go(pg, FREE + '&finished=some&from=finish')
             await click(pg, 'stats-back-to-workout'); ok(await on(pg, '/workout'), f'{size} free Back went to {await path(pg)}')
-            await go(pg, '?finished=some&from=finish')
+            await go(pg, FREE + '&finished=some&from=finish')
             await click(pg, 'stats-free-done'); ok(await on(pg, '/leaderboard'), f'{size} free Done went to {await path(pg)}')
 
             # 6 narrowest phone, no sideways scroll
             if size == 'phone':
                 await pg.set_viewport_size({'width': 320, 'height': 700})
-                for q in ('?plan=pro&finished=some&from=finish', '?plan=pro', '?finished=some&from=finish'):
+                for q in ('?plan=pro&finished=some&from=finish', '?plan=pro', FREE + '&finished=some&from=finish'):
                     await go(pg, q); await layout(pg, f'320 {q}')
                 await pg.set_viewport_size({'width': w, 'height': h})
         ok(not errs, f'{size} console errors {errs[:3]}')

@@ -1,0 +1,14 @@
+{
+  "shots": [
+    { "name": "saved-list", "path": "/pick-exercises", "steps": [ {"waitFor": "saved-load-saved-push-day"}, {"scroll": "saved-workouts"} ] },
+    { "name": "saved-detail", "path": "/saved-workout?id=saved-push-day", "steps": [ {"waitFor": "saved-detail-name"} ] },
+    { "name": "saved-edit", "path": "/saved-workout-edit?id=saved-push-day", "steps": [ {"waitFor": "saved-edit-name"} ] },
+    { "name": "open-saved", "path": "/pick-exercises", "record": true, "steps": [ {"waitFor": "saved-load-saved-push-day"}, {"wait": 800}, {"click": "saved-load-saved-push-day"}, {"waitFor": "saved-detail-name"}, {"wait": 1500} ] }
+  ],
+  "checks": [
+    "python3 scripts/check-saved-detail.py phone 1",
+    "python3 scripts/check-saved-detail.py tablet 1",
+    "python3 scripts/check-saved-detail.py desktop 1",
+    "python3 scripts/check-saved-search.py phone 1"
+  ]
+}

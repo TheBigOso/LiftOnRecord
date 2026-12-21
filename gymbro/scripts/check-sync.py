@@ -5,7 +5,7 @@
    Supabase that drops the signal, answers busy, and loses answers after saving.
 2. Proves the switch keeps the app unchanged (server wave 2 rule): outside src/sync, src/server and files named
    server.ts, nothing imports @/sync or @/server (import or require, by alias or relative path), except
-   @/server/gate and @/server/auth. `import type` is allowed anywhere (it is erased from the bundle). gate.ts and
+   @/server/gate, @/server/auth, @/sync/network and @/sync/store/local-store (the device's own storage, GYM-315). `import type` is allowed anywhere (it is erased from the bundle). gate.ts and
    auth.ts themselves may not import the Supabase client, the sync layer or supabase-js, so importing them pulls
    no server code in. Stores load their server.ts only behind `serverBuild ? require('./server') : null`.
 3. Proves no secret is in the app: .env.example has empty values and no service key name is read anywhere in src.
@@ -64,7 +64,14 @@ def unit_tests(out, times):
     return passed_total
 
 
-ALLOWED = {'@/server/gate', '@/server/auth'}
+# @/sync/network is only the device's online flag (NetInfo, plus the browser's own flag); screens may read it, as the
+# Exercise page's video section does (GYM-56.1).
+# @/sync/store/local-store is only the device's own storage: it picks expo-sqlite on a phone and the browser's
+# localStorage on the web, imports nothing from Supabase and talks to no server, so importing it cannot put server
+# code in a switch-off bundle (step 4 below still proves that). GYM-315 saves the loop on the device with no
+# account and no server, and borrows that one chooser instead of writing a second copy of it. It is the whole of
+# the allowance: @/sync/index (getSync, the engine) stays off limits outside a server.ts, as before.
+ALLOWED = {'@/server/gate', '@/server/auth', '@/sync/network', '@/sync/store/local-store'}
 # from '...' after an import or export (type-only ones are skipped below), and require('...').
 SPEC = re.compile(r"""(?:^|[\s;])(import|export)\s+(type\s+)?[^'";]*?from\s+['"]([^'"]+)['"]|(?:^|[\s;])import\s+['"]([^'"]+)['"]|require\(\s*['"]([^'"]+)['"]\s*\)""", re.M)
 
@@ -112,7 +119,7 @@ def no_imports_outside():
                     target = resolve(spec, p)
                     if type_only or not into_server_layer(target):
                         continue
-                    ok(target in ALLOWED, f'{os.path.relpath(p, ROOT)} imports {spec}: only @/server/gate and @/server/auth may be imported outside server.ts files')
+                    ok(target in ALLOWED, f'{os.path.relpath(p, ROOT)} imports {spec}: only @/server/gate, @/server/auth and @/sync/network may be imported outside server.ts files')
     # The two modules screens may import must not pull server code in by a static import.
     for name in ('gate.ts', 'auth.ts'):
         p = os.path.join(SRC, 'server', name)

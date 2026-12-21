@@ -14,6 +14,8 @@ export default function Layout() {
       <Stack.Screen name="pick-exercises" />
       <Stack.Screen name="search-exercises" />
       <Stack.Screen name="workout" />
+      <Stack.Screen name="saved-workout" />
+      <Stack.Screen name="saved-workout-edit" />
     </Stack>
   );
 }

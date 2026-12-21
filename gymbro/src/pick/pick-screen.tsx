@@ -7,16 +7,20 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
+import { Button } from '@/components/button';
 import { NextBar } from '@/home/next-bar';
 import { MuscleGroups } from '@/home/muscle-groups';
 import { SearchBox } from '@/home/search-box';
+import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
-import { setSession, useSession } from '@/state/session';
+import { getSession, setSession, useSession } from '@/state/session';
 
 import { ExerciseBar, ExerciseStep } from './exercise-step';
+import { GiveMeWorkoutCard } from './give-me-workout-card';
 import { useSaved } from './saved/saved-store';
+import { WorkoutIdeas } from './ideas/workout-ideas-list';
 import { SavedWorkouts } from './saved/saved-workouts';
 import { StepSwitch } from './step-switch';
 import { YourWorkoutBar, YourWorkoutStep } from './your-workout/your-workout-step';
@@ -29,8 +33,18 @@ export function PickScreen() {
   // The "pick a group first" message shows only while the picks are still the empty set it was raised for.
   const [asked, setAsked] = useState(false);
   const message = asked && session.selectedGroups.length === 0 ? 'Pick a muscle group first.' : '';
-  // Leaving Pick exercises puts it back on the first step and empties the search box for the next visit.
-  useFocusEffect(useCallback(() => () => setSession({ pickStep: 'groups', searchText: '' }), []));
+  // Leaving Pick exercises puts it back on the first step and empties the search box for the next visit. The step it was
+  // left on is kept, so Back from the screen it opened (How to do it, Start workout, Search all) returns there (GYM-248).
+  useFocusEffect(
+    useCallback(() => () => setSession({ pickStepLeft: getSession().pickStep, pickStep: 'groups', searchText: '' }), [])
+  );
+
+  // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then Your workout.
+  const goTo = useGoTo();
+  const startWorkout = () => {
+    setSession({ startWorkoutFlow: true });
+    goTo(screens.muscleGroup.path);
+  };
 
   const next = () => {
     if (session.selectedGroups.length === 0) {
@@ -38,7 +52,7 @@ export function PickScreen() {
       return;
     }
     setAsked(false);
-    setSession({ pickStep: 'exercises' });
+    setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
   };
 
   return (
@@ -49,7 +63,10 @@ export function PickScreen() {
           {session.pickStep === 'groups' ? (
             <>
               {size === 'phone' ? <SearchBox /> : null}
+              <Button label="Start workout" variant="primary" testID="start-workout-flow" onPress={startWorkout} />
+              <GiveMeWorkoutCard />
               <SavedWorkouts />
+              <WorkoutIdeas />
               <MuscleGroups maxColumns={wide ? 3 : 2} />
               {message ? (
                 <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.message} testID="pick-message">
@@ -88,7 +105,7 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.xl },
   message: {
     fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
+    fontSize: textSize.body,
     color: '#FFA35C',
     backgroundColor: colors.accentSoft,
     borderRadius: radius.md,

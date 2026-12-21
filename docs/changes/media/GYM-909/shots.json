@@ -1,0 +1,44 @@
+{
+  "shots": [
+    {
+      "name": "ideas",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "steps": [{ "waitFor": "workout-ideas" }, { "scroll": "workout-ideas" }, { "wait": 500 }]
+    },
+    {
+      "name": "ideas-filtered",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "workout-ideas" },
+        { "click": "idea-filter-group-core" },
+        { "click": "idea-filter-min-20" },
+        { "scroll": "ideas-count" },
+        { "wait": 500 }
+      ]
+    },
+    {
+      "name": "ideas-see-exercises",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "steps": [
+        { "waitFor": "idea-see-dumbbell-full-body-basics" },
+        { "click": "idea-see-dumbbell-full-body-basics" },
+        { "scroll": "idea-exercises-dumbbell-full-body-basics" },
+        { "wait": 500 }
+      ]
+    },
+    {
+      "name": "idea-loaded",
+      "path": "/pick-exercises?noAds=1&plan=pro",
+      "record": true,
+      "steps": [
+        { "waitFor": "idea-load-dumbbell-full-body-basics" },
+        { "scroll": "idea-load-dumbbell-full-body-basics" },
+        { "wait": 800 },
+        { "click": "idea-load-dumbbell-full-body-basics" },
+        { "waitFor": "workout-cards" },
+        { "wait": 1200 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-workout-ideas.py 10"]
+}

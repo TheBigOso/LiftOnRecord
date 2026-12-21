@@ -1,0 +1,15 @@
+{
+  "shots": [
+    { "name": "home-card", "path": "/", "steps": [ { "waitFor": "week-strip" }, { "wait": 800 }, { "scroll": "not-trained" }, { "wait": 600 } ] },
+    { "name": "home-show-all", "path": "/", "steps": [ { "waitFor": "not-trained" }, { "scroll": "not-trained" }, { "click": "not-trained-more" }, { "wait": 600 }, { "scroll": "not-trained" }, { "wait": 400 } ] },
+    { "name": "stats-card", "path": "/stats", "steps": [ { "waitFor": "not-trained" }, { "scroll": "not-trained" }, { "wait": 600 } ] },
+    { "name": "no-logs-hidden", "path": "/?history=0", "steps": [ { "waitFor": "week-strip" }, { "wait": 1200 } ] },
+    {
+      "name": "tap-a-group",
+      "path": "/",
+      "record": true,
+      "steps": [ { "waitFor": "not-trained" }, { "wait": 600 }, { "scroll": "not-trained" }, { "wait": 900 }, { "click": "not-trained-more" }, { "wait": 1000 }, { "click": "not-trained-glutes" }, { "waitFor": "pick-exercises-step" }, { "wait": 1500 } ]
+    }
+  ],
+  "checks": ["python3 scripts/check-not-trained.py 10"]
+}

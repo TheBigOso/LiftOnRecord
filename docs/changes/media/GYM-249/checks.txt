@@ -1,0 +1,40 @@
+$ python3 scripts/check-saved-detail.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 60,
+ "fails": [
+  "phone back label Back to Muscle groups",
+  "phone list not renamed",
+  "phone Start groups None"
+ ]
+}
+$ python3 scripts/check-saved-detail.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 60,
+ "fails": [
+  "tablet back label Back to Muscle groups",
+  "tablet list not renamed",
+  "tablet Start groups None"
+ ]
+}
+$ python3 scripts/check-saved-detail.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 60,
+ "fails": [
+  "desktop back label Back to Muscle groups",
+  "desktop list not renamed",
+  "desktop Start groups None"
+ ]
+}
+$ python3 scripts/check-saved-search.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 125,
+ "fails": []
+}

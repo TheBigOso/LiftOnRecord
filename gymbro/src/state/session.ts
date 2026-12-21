@@ -13,6 +13,7 @@
  * local sync store.
  */
 
+import { planFor } from '@/plan/everyone-pro';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
@@ -25,8 +26,15 @@ import { standInFavorites, standInHistory, type HistoryEntry } from '@/home/hist
 export type Session = {
   signedIn: boolean;
   plan: 'free' | 'pro';
+  /** True when a test address (?plan=free, ?plan=pro, ?proEnds=) chose the plan, so the Go Pro and ad screens open for that test (GYM-289). */
+  planPickedInTest: boolean;
   /** Which Pro plan: the Menu's plan line names it. Go Pro (GYM-75) sets it when buying. A test sets ?proPlan=yearly. */
   proPeriod: 'monthly' | 'yearly';
+  /**
+   * The account itself bought Pro (its own entitlements row, a stand-in purchase, or ?plan=pro in a test).
+   * False while it has Pro only because everyone gets Pro for now: plan labels then read "Pro, free for now" (GYM-278.3).
+   */
+  paidPro: boolean;
   isDeveloper: boolean;
   workoutInProgress: boolean;
   profileName: string;
@@ -60,6 +68,8 @@ export type Session = {
   unfinishedEarlier: boolean;
   /** Which of the three steps Pick exercises shows (GYM-51): muscle groups, the exercise list, or Your workout. */
   pickStep: 'groups' | 'exercises' | 'workout';
+  /** The step Pick exercises was on when it was last left: its back button returns there and names it (GYM-248). */
+  pickStepLeft: 'groups' | 'exercises' | 'workout';
   /** Days left of a cancelled Pro, only in its last 14 days (GYM-199). A test sets it with ?proEnds=9. */
   proEndsInDays: number | null;
   /**
@@ -74,17 +84,39 @@ export type Session = {
    */
   /** True once the person has opened the AI coach screen; clears the Menu's "New" tag (GYM-186). */
   coachOpened: boolean;
+  /** Set by Home's Give me a workout button; Pick exercises makes the workout as it opens, then clears it (GYM-905). */
+  giveMeAsk: boolean;
   trail: string[];
+  /**
+   * The Start workout button on Pick exercises opened the Muscle group page (GYM-309). While it is true that page
+   * has a back button to the Workout screen. Opening the page from its own main button clears it.
+   */
+  startWorkoutFlow: boolean;
+  /**
+   * Where the exercise step of Pick exercises was opened from (GYM-308, GYM-309): its own Muscle groups step, or the
+   * Muscle group page. Its Back button goes back there.
+   */
+  exercisesFrom: 'groups' | 'muscle-group';
+  /** Workout settings: show Push, Pull, Legs tags on workouts (GYM-933). Off by default; kept on sign out. */
+  showPplTags: boolean;
+  /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
+  plannedDays: Record<string, string[]>;
+  /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
+  plannedSaved: Record<string, string>;
 };
 
 /** Test and development builds only: the address switches below and the stand-in developer status never reach a release build. */
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
-/** The auth adapter in a server build, else null (with the switch off it is not in the bundle at all). */
-const live: typeof import('@/auth/server') | null = process.env.EXPO_PUBLIC_USE_SERVER === '1'
-  ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-    require('@/auth/server')
-  : null;
+/** The auth adapter in a server or sign-in build, else null (with both switches off it is not in the bundle). */
+// Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
+// EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone (src/server/sign-in-switch.ts). With both empty the build
+// folds the condition to false and the adapter, supabase-js with it, is not in the bundle.
+const live: typeof import('@/auth/server') | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('@/auth/server')
+    : null;
 /** True when this build talks to the server at run time (switch on, address and key set). */
 const fromServer = live !== null && live.serverOn();
 
@@ -93,6 +125,7 @@ const SIGNED_OUT_FACTS = {
   signedIn: false,
   plan: 'free',
   proPeriod: 'monthly',
+  paidPro: false,
   proEndsInDays: null,
   isDeveloper: false,
   profileName: '',
@@ -102,8 +135,11 @@ const SIGNED_OUT_FACTS = {
 function startingSession(): Session {
   const session: Session = {
     signedIn: true,
-    plan: 'free',
+    // Everyone gets Pro for now (GYM-94, GYM-278); the Free plan stays in the code for #936.
+    plan: planFor('free'),
+    planPickedInTest: false,
     proPeriod: 'monthly',
+    paidPro: false,
     // Developer status comes from the server (GYM-77.1). Until then only test builds have it.
     isDeveloper: testBuild,
     workoutInProgress: false,
@@ -123,10 +159,17 @@ function startingSession(): Session {
     starredExercises: standInFavorites,
     unfinishedEarlier: false,
     pickStep: 'groups',
+    pickStepLeft: 'groups',
     proEndsInDays: null,
     lastScreen: '',
     coachOpened: false,
+    giveMeAsk: false,
     trail: [],
+    startWorkoutFlow: false,
+    exercisesFrom: 'groups',
+    showPplTags: false,
+    plannedDays: {},
+    plannedSaved: {},
   };
   if (fromServer) {
     // Signed out until the stored sign-in has been read (the root layout waits for that before drawing).
@@ -136,7 +179,17 @@ function startingSession(): Session {
     const query = new URLSearchParams(window.location.search);
     // With the server on, these facts belong to the server and the address cannot change them.
     if (!fromServer) {
-      if (query.get('plan') === 'pro') session.plan = 'pro';
+      // ?plan=pro is an account that bought Pro, so the paid screens and wording stay testable (GYM-278.3, GYM-289.1).
+      if (query.get('plan') === 'pro') {
+        session.plan = 'pro';
+        session.planPickedInTest = true;
+        session.paidPro = true;
+      }
+      // Free stays testable while everyone is Pro (#936).
+      if (query.get('plan') === 'free') {
+        session.plan = 'free';
+        session.planPickedInTest = true;
+      }
       if (query.get('proPlan') === 'yearly') session.proPeriod = 'yearly';
       if (query.get('developer') === '0') session.isDeveloper = false;
       if (query.get('signedOut') === '1') session.signedIn = false;
@@ -151,11 +204,16 @@ function startingSession(): Session {
         if (group && Number(count) > 0) session.pickedToday[group] = Number(count);
       }
     }
+    // ?exercises=id,id picks those library exercises for today, in that order (proof pictures, GYM-56).
+    const exercises = query.get('exercises');
+    if (exercises) session.pickedExercises = exercises.split(',').filter(Boolean);
     if (query.get('history') === '0') {
       session.history = [];
       session.starredExercises = [];
     }
     if (query.get('unfinished') === '1') session.unfinishedEarlier = true;
+    // ?ppl=1 turns the Push, Pull, Legs tags on (proof pictures, GYM-933).
+    if (query.get('ppl') === '1') session.showPplTags = true;
     if (query.get('noAds') === '1' && !fromServer) session.noAdsToday = true;
     // Test builds also take 0, the last day ("Pro ends today").
     const proEndsText = query.get('proEnds');
@@ -163,6 +221,9 @@ function startingSession(): Session {
     const lowest = process.env.EXPO_PUBLIC_TEST_BUILD === '1' || __DEV__ ? 0 : 1;
     if (!fromServer && proEndsText !== null && proEndsText !== '' && Number.isInteger(proEnds) && proEnds >= lowest && proEnds <= 14) {
       session.plan = 'pro';
+      // Only a Pro that was bought and then cancelled has an end date.
+      session.planPickedInTest = true;
+      session.paidPro = true;
       session.proEndsInDays = proEnds;
     }
     const step = query.get('step');
@@ -233,6 +294,8 @@ if (fromServer && live) {
         unfinishedEarlier: false,
         lastScreen: '',
         trail: [],
+        plannedDays: {},
+        plannedSaved: {},
       });
     }
     if (snap.facts && (snap.facts !== lastFacts || userId !== lastUser)) Object.assign(change, snap.facts);

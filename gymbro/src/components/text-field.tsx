@@ -13,7 +13,7 @@ export const TextField = forwardRef<TextFieldHandle, TextInputProps & { label: s
 ) {
   return (
     <View style={styles.field}>
-      <Text style={type.label}>{label}</Text>
+      <Text style={type.fieldLabel}>{label}</Text>
       <TextInput
         ref={ref}
         accessibilityLabel={label}

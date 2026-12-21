@@ -1,0 +1,78 @@
+{
+  "shots": [
+    {
+      "name": "sets-suggested",
+      "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press&noAds=1",
+      "steps": [
+        {
+          "waitFor": "sets-card"
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 800
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "no-history",
+      "path": "/workout?exercises=close-grip-dumbbell-press,barbell-bench-press&noAds=1",
+      "steps": [
+        {
+          "waitFor": "sets-card"
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 800
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "suggested-stays",
+      "path": "/workout?exercises=barbell-bench-press&noAds=1",
+      "record": true,
+      "sizes": [
+        "phone"
+      ],
+      "steps": [
+        {
+          "waitFor": "sets-card"
+        },
+        {
+          "scroll": "sets-card",
+          "wait": 800
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "set-weight-more-1"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "set-weight-more-1"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-suggested-weight.py 10",
+    "python3 scripts/check-stats-server.py"
+  ]
+}

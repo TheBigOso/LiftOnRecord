@@ -1,0 +1,18 @@
+START 12:04:27 check-workout phone
+START 12:40:18 check-workout tablet820 desktop
+DONE  13:11:43 check-workout
+START 13:11:43 check-exercise-order phone tablet820 desktop
+DONE  13:39:49 check-exercise-order
+START 13:39:49 check-stats phone tablet820 desktop
+DONE  14:22:11 check-stats
+START 14:22:11 check-pick phone tablet820 desktop
+DONE  14:32:56 check-pick
+START 14:32:56 check-saved-search phone tablet820 desktop
+DONE  14:45:18 check-saved-search
+START 14:45:18 check-saved-detail phone tablet desktop
+DONE  14:56:45 check-saved-detail
+ALL DONE 14:56:45
+START 14:57:20 check-pick rerun
+DONE  15:11:08 check-pick rerun
+START 15:11:13 shots
+DONE  15:20:28 shots

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gymbro wire diagram</title>
+<title>Lift On Record wire diagram</title><meta name="claude:search" content="A wire diagram of every screen in Lift On Record, a gym app, laid out in lanes, with each button tagged by the tickets that build it. Tags are coloured by build status, and filters show what is built, partly built, on a branch, not started or new. A back end lane lists the server parts each screen needs. Also called a screen map, flow map or feature tracker.">
 <style>
 /* Plan: a drafting sheet. Cool paper, ink lines, one orange for tickets (the app's accent), red only for "no ticket". */
 :root{--paper:#eef1f4;--sheet:#fbfcfd;--ink:#16202b;--soft:#5b6876;--line:#c3ccd6;--tick:#c2410c;--tickbg:#fff1e6;--new:#0f5fa8;--newbg:#e6f1fb;--bad:#b42318;--badbg:#fdecea;--add:#17703f;--addbg:#e5f5ec;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .note b{color:var(--new)}
 </style>
 <header class="top">
-  <h1>gymbro wire diagram <small id="stamp"></small></h1>
+  <h1>Lift On Record wire diagram <small id="stamp"></small></h1>
   <div class="counts" id="counts" aria-live="polite"></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Find a feature or ticket" aria-label="Find a feature or ticket">
@@ -41,7 +41,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="f" id="allTickets">All tickets</button>
   </div>
 </header>
-<div class="note">Every feature carries its ticket. <b>Orange</b> tags are tickets in the repo; GYM-101 to GYM-198 are the tickets made from your answers on 2026-12-05. Click any tag to read the ticket. Click a feature to see what it does. Click a screen name to see where it leads.</div>
+<details class="note" id="note" open><summary><b>Updated 2026-12-20 for your review.</b> About this diagram and its colours</summary><div><b>Up to date for GYM-323:</b> the app flow you set out on 2026-12-14 (GYM-302 to GYM-311) is built and merged, and so are GYM-312 to GYM-322. The app is called Lift On Record (GYM-324); it was MusclePicker for one day (GYM-313), so older cards and tickets still say that name. GYM-323 also marks what <b>GYM-314</b> took off the live app: 9 areas are faded and tagged <span class="t hid">Hidden</span>. Hidden is not Removed. Nothing was deleted, every hidden screen is still in the code behind one switch, its tickets stay open, and the <b>Hidden by GYM-314</b> filter shows them all. What the 2026-12-14 flow genuinely took off a screen is still struck through and tagged Removed, under the <b>Removed</b> filter. GYM-285 to GYM-301 are not on the diagram yet. Every one of the 298 tickets here (GYM-00 to GYM-324) is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: 167 built, 88 partly, 8 on a branch, 14 not started. <span class="t nw">New</span> marks what was added or changed on the diagram on 2026-12-20; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>
+<div class="arch"><b>The full flow before the slim down is kept.</b> Archived on 2026-12-20: the whole app flow as this diagram showed it on 2026-12-14, before GYM-314 slimmed the app down. Open <a href="archive/2026-12-20-full-flow/index.html">archive/2026-12-20-full-flow/index.html</a>, which needs no build step. Nothing hidden was deleted.</div>
 
 <style>
 .work{flex:1;min-height:0;display:flex}
@@ -84,11 +85,64 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .t.none{background:var(--badbg);color:var(--bad);border-color:var(--bad);font-family:inherit;font-weight:600}
 .t.st{font-family:inherit;font-size:10.5px;color:var(--soft);border-color:var(--line)}
 .ctl.s-missing{border-color:var(--bad);background:var(--badbg)}
-.ctl.st-to_add{border-style:dashed;border-color:var(--add)}
+.ctl.st-to_add{border-style:dashed;border-color:var(--add)}.ctl.st-now .t.st{color:#0A0A0A;background:#FF7A1A;border-color:#FF7A1A;font-weight:700}.ctl.st-built .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}
 .ctl.st-to_add .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}
 .ctl.st-to_remove .nm{text-decoration:line-through;color:var(--soft)}
 .ctl.st-later{border-style:dotted}
 .ctl.st-later .nm{color:var(--soft)}
+
+.t.g.ts-built,.t.g.ts-process_done{background:var(--addbg);color:var(--add);border-color:var(--add)}
+.t.g.ts-partly{background:var(--tickbg);color:var(--tick);border-color:var(--tick)}
+.t.g.ts-branch{background:var(--newbg);color:var(--new);border-color:var(--new)}
+.t.g.ts-not_started,.t.g.ts-process_open,.t.g.ts-merged_into_other{background:var(--sheet);color:var(--soft);border-color:var(--soft);border-style:dashed}
+.t.cs{font-family:inherit;font-size:10.5px;font-weight:600}
+.t.cs-built{color:var(--add);border-color:var(--add);background:var(--addbg)}
+.t.cs-partly{color:var(--tick);border-color:var(--tick);background:var(--tickbg)}
+.t.cs-branch{color:var(--new);border-color:var(--new);background:var(--newbg)}
+.t.cs-not_started{color:var(--soft);border-color:var(--soft);border-style:dashed}
+.t.nd{font-family:inherit;font-size:10.5px;color:var(--ink);border-color:var(--line);background:var(--paper)}
+.t.nw{font-family:inherit;font-size:10.5px;font-weight:700;color:#fff;background:var(--new);border-color:var(--new)}
+/* Hidden by the slim switch (GYM-314). It must not read like Removed: no line through the name, the
+   wording and the arrow stay, and the board and its features are faded with a solid grey tag. */
+.ctl.st-hidden{border-style:dashed;border-color:var(--soft);opacity:.68}
+.ctl.st-hidden .nm{color:var(--soft)}
+.ctl.st-hidden.open{opacity:1}
+.t.hid{font-family:inherit;font-size:10.5px;font-weight:700;color:var(--sheet);background:var(--soft);border-color:var(--soft)}
+.scr.hid{border-style:dashed;opacity:.74}
+.scr.hid:hover,.scr.hid.sel{opacity:1}
+.scr.hid > header .num{border-style:dashed}
+.scr.hid > header h3{color:var(--soft)}
+.hidwhy{font-size:11.5px;color:var(--soft);padding:0 12px 6px}
+.arch{background:var(--sheet);border-bottom:1px solid var(--line);padding:6px 16px;font-size:13px}
+.arch a{color:var(--new)}
+.scr.be{border-style:dashed;width:340px}
+.scr.be .num{border-style:dashed}
+.key{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.key span{display:inline-flex;gap:4px;align-items:center}
+.side .bd li.cb.on::before{background:var(--add);border-color:var(--add)}
+.side .bd li.cb.on::after{content:"";position:absolute;left:5px;top:5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0 12px;background:var(--paper)}
+.stbox p{margin:3px 0!important}
+.stbox .big{font-weight:700}
+.tl b{font-family:inherit;font-size:10.5px;flex:none;margin-left:auto}
+.note summary{cursor:pointer}
+.note[open] summary{margin-bottom:4px}
+/* Narrow or short screens (a phone): the page itself scrolls, the top is kept short, and the diagram gets a full screen of height. */
+@media (max-width:700px),(max-height:560px){
+html,body{height:auto}
+body{display:block}
+.top{padding:8px 10px;gap:6px 12px}
+.top h1{font-size:15px}
+.top h1 small{display:block;margin:2px 0 0;font-size:11.5px}
+.counts{gap:4px 10px;font-size:12px}
+.tools{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#filters{display:flex;gap:6px;flex:none}
+.f{white-space:nowrap;flex:none}
+#q{flex:none;width:170px}
+.note{padding:6px 10px}
+.work{display:block}
+.board{height:100vh;height:100dvh}
+}
 </style>
 <div class="work">
   <main class="board" id="board" tabindex="0" aria-label="Wire diagram, scroll in both directions">
@@ -130,46 +184,61 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div>
 
 <script>
-const REPO='https://github.com/TheBigOso/gym';
-const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','Group','Picker','Player','Stats']],['Ranking and friends',['Board','WeightClass','Social','Consent']],['You and your coach',['Profile','Photos','Coach','Routine']],['Around the app',['Menu','Dev']]];
-const SPINE=[['Main','AdVideo'],['AdVideo','Paywall'],['AdVideo','Home'],['Home','Group'],['Group','Picker'],['Group','Player'],['Player','Stats'],['Stats','Board'],['Board','WeightClass'],['Social','Consent'],['Profile','Photos'],['Coach','Group'],['Routine','Home'],['Menu','Profile']];
-const KIND={button:'btn',link:'link',input:'box',switch:'sw',tile:'tile',list:'list',card:'card',text:'text',sheet:'sheet'};
-const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, not first build'};
-const FILTERS=[['all','All'],['missing','No ticket'],['partly','Ticket needs more'],['draft','Changed by your answers'],['to_add','To add'],['to_remove','Removed'],['later','Later'],['pro','Pro only']];
+const REPO='https://github.com/TheBigOso/MusclePicker';
+const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','History','MuscleGroup','Group','Picker','SavedDetail','SavedEdit','Player','Stats']],['Ranking and friends',['Board','WeightClass','Social','Consent']],['You and your coach',['Profile','Photos','Coach','Routine']],['Around the app',['Menu','Dev']]];
+const SPINE=[['Main','AdVideo'],['AdVideo','Paywall'],['AdVideo','Home'],['Home','Group'],['Group','Picker'],['Group','Player'],['Player','Stats'],['Stats','Board'],['Board','WeightClass'],['Social','Consent'],['Profile','Photos'],['Coach','Group'],['Routine','Home'],['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit'],['Home','History'],['History','Player'],['MuscleGroup','Group']];
+const KIND={button:'btn',link:'link',input:'box',switch:'sw',tile:'tile',list:'list',card:'card',text:'text',sheet:'sheet',part:'part',message:'msg',notice:'note'};
+const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, don\'t build yet',now:'Now',needs_ok:'Planned, needs your approval',decided:'Decided',approved:'Approved, planned',built:'Built on main, needs your check',talk:'Waiting for your answer',old:'Old issue'};
+const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['hidden','Hidden by GYM-314'],['to_remove','Removed'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
+let NEWDAY=null;
+const TS={built:'Built on main, needs your check',partly:'Partly built',branch:'Built only on an unmerged branch',not_started:'Not started',process_done:'Done (process, not a feature)',process_open:'Open (process, not a feature)',merged_into_other:'Folded into another ticket'};
+const CS={built:'Built, check it',partly:'Partly built',branch:'On a branch',not_started:'Not started'};
+const NEEDS={'needs payments':4,'needs the service and sign-in':3,'needs the service':2,'needs sign-in':1,'works on the phone alone':0};
+const COST={none:'No running cost',small:'Small running cost','adds cost':'Adds running cost'};
+function agg(c){const st=(c.tickets||[]).map(t=>T[t]&&T[t].status).filter(Boolean).map(s=>s==='process_done'?'built':s==='process_open'||s==='merged_into_other'?'not_started':s);if(!st.length)return null;
+  if(st.every(s=>s==='built'))return 'built';if(st.every(s=>s==='not_started'))return 'not_started';if(st.some(s=>s==='built'||s==='partly'))return 'partly';if(st.some(s=>s==='branch'))return 'branch';return 'not_started'}
+function tk(c){return (c.tickets||[]).map(t=>T[t]).filter(Boolean)}
+function needOf(c){let best=null,v=-1;for(const t of tk(c)){const n=NEEDS[t.needs];if(n!=null&&n>v){v=n;best=t.needs}}return best}
 let S={},T={},D={},USES={},filter='all',sel=null;
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function md(src){let out='',ul=false;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
   for(const raw of src.split('\n')){const line=raw.trimEnd();let m;
-    if((m=line.match(/^\s*- \[( |x)\] (.*)/))){if(!ul){out+='<ul>';ul=true}out+='<li class="cb">'+inl(m[2])+'</li>';continue}
+    if((m=line.match(/^\s*- \[( |x)\] (.*)/))){if(!ul){out+='<ul>';ul=true}out+='<li class="cb'+(m[1]==='x'?' on':'')+'">'+inl(m[2])+'</li>';continue}
     if((m=line.match(/^\s*[-*] (.*)/))){if(!ul){out+='<ul>';ul=true}out+='<li>'+inl(m[1])+'</li>';continue}
     if(ul){out+='</ul>';ul=false}
     if(!line.trim())continue;
     if((m=line.match(/^#+\s*(.*)/))||(m=line.match(/^\*\*([^*]+)\*\*:?\s*$/))){out+='<h5>'+inl(m[1])+'</h5>';continue}
     out+='<p>'+inl(line)+'</p>'}
   return out+(ul?'</ul>':'')}
-function match(c){if(filter==='all')return true;if(filter==='missing')return c.status==='missing';if(filter==='partly')return c.status==='partly';if(filter==='draft')return (c.answers||[]).length>0;if(filter==='pro')return c.plan==='pro';return c.state===filter}
+function match(c){const a=agg(c),t=tk(c);switch(filter){case 'all':return true;case 'missing':return !(c.tickets||[]).length;case 'built':case 'partly':case 'branch':case 'not_started':return a===filter;
+  case 'today':return c.added===NEWDAY;case 'new':return !!c.added||t.some(x=>x.new);case 'noissue':return t.some(x=>!x.issue);case 'cost':return t.some(x=>x.running_cost==='adds cost');case 'core':return t.some(x=>x.core);case 'pro':return c.plan==='pro';default:return c.state===filter}}
 function build(){
-  const lanes=$('#lanes');lanes.textContent='';let n=0,counts={missing:0,partly:0,draft:0,to_add:0,to_remove:0,later:0,pro:0};
+  const lanes=$('#lanes');lanes.textContent='';let n=0,counts={};for(const [k] of FILTERS)counts[k]=0;
   for(const [name,boards] of LANES){const lane=el('section','lane');lane.append(el('h2',null,name));const row=el('div','row');lane.append(row);
-    for(const b of boards){const d=S[b];if(!d)continue;const card=el('article','scr');card.id='s-'+b;
+    for(const b of boards){const d=S[b];if(!d)continue;const card=el('article','scr'+(/^(BE|PR)-/.test(b)?' be':'')+(d.hidden?' hid':''));card.id='s-'+b;
       const hd=el('header');hd.tabIndex=0;hd.setAttribute('role','button');hd.title='Show where this screen leads';
       const total=d.sections.reduce((a,s)=>a+s.controls.length,0);
-      hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));
+      hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));if(d.hidden)hd.append(el('span','t hid','Hidden by '+d.hidden.tickets.join(', ')));
       hd.onclick=()=>pick(b);hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b)}};
-      card.append(hd,el('div','purpose',d.purpose));
+      card.append(hd,el('div','purpose',d.purpose));if(d.hidden)card.append(el('div','hidwhy','Hidden on '+d.hidden.day+': '+d.hidden.title+'. '+d.hidden.why+' Nothing was deleted: the screen is still in the code, behind one switch, and its tickets stay open.'));
       d.sections.forEach((s,si)=>{const sec=el('div','sec');const h=el('h4',null,s.name);const nav=/^navigation/i.test(s.name);
         const body=el('div');if(nav){body.hidden=true;const tg=el('button',null,'show '+s.controls.length);tg.onclick=()=>{body.hidden=!body.hidden;tg.textContent=body.hidden?'show '+s.controls.length:'hide';draw()};h.append(tg)}
         sec.append(h,body);
         s.controls.forEach((c,ci)=>{n++;c._id=b+'-'+si+'-'+ci;c._b=b;
-          if(c.status==='missing')counts.missing++;if(c.status==='partly')counts.partly++;if((c.answers||[]).length)counts.draft++;if(STATE[c.state])counts[c.state]++;if(c.plan==='pro')counts.pro++;
+          {const keep=filter;for(const [k] of FILTERS){if(k==='all')continue;filter=k;if(match(c))counts[k]++}filter=keep}
           const r=el('div','ctl s-'+c.status+' st-'+c.state);r.id='c-'+c._id;r._c=c;
           const l=el('button','l');l.append(el('span','k',KIND[c.kind]||c.kind),el('span','nm',c.label));l.setAttribute('aria-expanded','false');
           l.onclick=()=>{r.classList.toggle('open');l.setAttribute('aria-expanded',r.classList.contains('open'));draw()};
           const tags=el('div','tags');
-          for(const t of c.tickets||[]){const x=el('button','t g',t);x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}
+          for(const t of c.tickets||[]){const x=el('button','t g ts-'+(T[t]?T[t].status:'none'),t);x.title=T[t]?TS[T[t].status]:'Missing ticket';x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}
+          if(c.added&&c.added===NEWDAY)tags.append(el('span','t nw','New'));
+          if(c.state==='hidden')tags.append(el('span','t hid','Hidden by GYM-314, still in the code'));
+          {const a=agg(c);if(a&&c.kind!=='part')tags.append(el('span','t cs cs-'+a,CS[a]))}
+          {const nd=needOf(c);if(nd&&nd!=='works on the phone alone')tags.append(el('span','t nd',nd[0].toUpperCase()+nd.slice(1)))}
+          for(const u of c.uses||[]){if(!S[u])continue;const g=el('button','t go','used by '+S[u].number+' '+S[u].title);g.onclick=()=>jump(u);tags.append(g)}
           for(const q of c.answers||[]){if(!D[q])continue;const x=el('button','t d',q+' draft');x.onclick=()=>draft(q);tags.append(x);(USES[q]=USES[q]||[]).push(c)}
-          if(c.status==='missing')tags.append(el('span','t none','No ticket'));
+          if(!(c.tickets||[]).length)tags.append(el('span','t none','No ticket'));
           if(STATE[c.state])tags.append(el('span','t st',STATE[c.state]));
           if(c.plan==='pro')tags.append(el('span','t st','Pro'));if(c.plan==='free')tags.append(el('span','t st','Free only'));
           if(c.goes_to&&S[c.goes_to]&&c.goes_to!==b){const g=el('button','t go','→ '+S[c.goes_to].number+' '+S[c.goes_to].title);g.onclick=()=>jump(c.goes_to);tags.append(g)}
@@ -177,10 +246,10 @@ function build(){
         card.append(sec)});
       row.append(card)}
     lanes.append(lane)}
-  $('#counts').innerHTML='<span><b>'+Object.keys(S).length+'</b> screens</span><span><b>'+n+'</b> features</span><span><b>'+(n-counts.missing)+'</b> with a ticket</span><span><b>'+counts.missing+'</b> with no ticket</span><span><b>'+Object.keys(T).length+'</b> tickets in the repo</span>';
+  {const tv=Object.values(T),cnt=s=>tv.filter(t=>t.status===s).length;$('#counts').innerHTML='<span><b>'+Object.keys(S).filter(b=>!/^(BE|PR)-/.test(b)).length+'</b> screens</span><span><b>'+n+'</b> features</span><span><b>'+counts.missing+'</b> with no ticket</span><span><b>'+tv.length+'</b> tickets</span><span><b>'+(cnt('built')+cnt('process_done'))+'</b> built</span><span><b>'+cnt('partly')+'</b> partly</span><span><b>'+cnt('branch')+'</b> on a branch</span><span><b>'+(cnt('not_started')+cnt('process_open'))+'</b> not started or open</span><span><b>'+tv.filter(t=>!t.issue).length+'</b> with no GitHub issue</span>'}
   const fs=$('#filters');fs.textContent='';for(const [k,label] of FILTERS){const bt=el('button','f',label);if(k!=='all'){const s=el('span','n',counts[k]);bt.append(s)}bt.setAttribute('aria-pressed',k===filter);bt.onclick=()=>{filter=k;fs.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x===bt));apply()};fs.append(bt)}
   requestAnimationFrame(draw)}
-function apply(){const q=$('#q').value.trim().toLowerCase();document.querySelectorAll('.ctl').forEach(r=>{const c=r._c;const hay=(c.label+' '+c.does+' '+(c.tickets||[]).join(' ')+' '+(c.answers||[]).join(' ')).toLowerCase();const ok=match(c)&&(!q||hay.includes(q));r.classList.toggle('dim',!ok);
+function apply(){const q=$('#q').value.trim().toLowerCase();document.querySelectorAll('.ctl').forEach(r=>{const c=r._c;const hay=(c.label+' '+c.does+' '+(c.tickets||[]).join(' ')+' '+(c.answers||[]).join(' ')+' '+tk(c).map(t=>t.title).join(' ')).toLowerCase();const ok=match(c)&&(!q||hay.includes(q));r.classList.toggle('dim',!ok);
   if(ok&&(filter!=='all'||q)){const body=r.parentElement;if(body.hidden){body.hidden=false}}});draw()}
 function edges(){const m=new Map();for(const b in S)for(const s of S[b].sections)for(const c of s.controls)if(c.goes_to&&S[c.goes_to]&&c.goes_to!==b)m.set(b+'>'+c.goes_to,[b,c.goes_to]);return [...m.values()]}
 function draw(){const svg=$('#wires'),cv=$('#canvas').getBoundingClientRect();svg.setAttribute('width',cv.width);svg.setAttribute('height',cv.height);let h='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke" stroke="none"/></marker></defs>';
@@ -201,17 +270,21 @@ function jump(b,cid){const e=document.getElementById(cid?'c-'+cid:'s-'+b);if(!e)
 function show(id,title,isDraft,html){const s=$('#side');s.classList.add('on');s.classList.toggle('draft',!!isDraft);$('#sid').textContent=id;$('#stitle').textContent=title;$('#sbody').innerHTML=html;$('#sbody').scrollTop=0;requestAnimationFrame(draw)}
 function uses(key){const list=USES[key]||[];const box=el('div');for(const c of list){const u=el('button','use');u.append(document.createTextNode(c.label+' '),el('span',null,'on '+S[c._b].number+' '+S[c._b].title));u.onclick=()=>jump(c._b,c._id);box.append(u)}return [list.length,box]}
 function ticket(id){const t=T[id];if(!t){show(id,'This ticket number is not in the ticket file',false,'<p>A feature points at '+esc(id)+', but the ticket file has no ticket with that number. This needs fixing.</p>');return}
-  show(id,t.title,false,'<p><a href="'+REPO+'/issues?q=is%3Aissue+%22'+id+'%22" target="_blank" rel="noopener">Open '+id+' on GitHub</a></p><h5 id="uh"></h5><div id="ub"></div>'+md(t.body));
+  const gh=t.issue?'<a href="'+REPO+'/issues/'+t.issue+'" target="_blank" rel="noopener">GitHub issue #'+t.issue+'</a> ('+t.issue_state+(t.sub_issues?', plus '+t.sub_issues+' sub-task issues':'')+')':'<b>No GitHub issue yet.</b>'+(t.text_only_on_branch?' The ticket text is only on the branch '+esc(t.text_only_on_branch)+'.':' The ticket text is on main.');
+  const sbox='<div class="stbox"><p class="big"><span class="t g ts-'+t.status+'">'+esc(TS[t.status]||t.status)+'</span></p>'+(t.parts?'<p>'+esc(t.parts)+'</p>':'')+'<p>'+esc(t.evidence||'')+'</p>'+(t.rework_note?'<p><b>Changed by the new app flow of '+esc(NEWDAY||'')+':</b> '+esc(t.rework_note)+'</p>':'')+(t.branch?'<p>Branch: <code>'+esc(t.branch)+'</code></p>':'')+(t.switched_on===false?'<p>Not switched on yet: it only works with the server switch on, or behind a build flag that is off.</p>':'')+(t.needs&&t.needs!=='none'?'<p>Back end: '+esc(t.needs)+'</p>':'')+'<p>'+esc(COST[t.running_cost]||'')+(t.cost_note?': '+esc(t.cost_note):'')+'</p>'+(t.core?'<p>Core: serves browsing exercises for ideas or tracking workouts.</p>':'')+'<p>'+gh+'</p></div>';
+  show(id,t.title,false,sbox+'<h5 id="uh"></h5><div id="ub"></div>'+md(t.body));
   const [n,box]=uses(id);$('#uh').textContent=n?'On the diagram in '+n+' place'+(n>1?'s':''):'Not tied to a feature on any screen';$('#ub').append(box)}
 function draft(q){const d=D[q];show(q+' draft ticket',d.title,true,'<div class="ban">Drafted from your answer. Not in the repo and not on GitHub yet. It waits for your approval.</div>'+(d.update?'<div class="ban" style="border-style:solid"><b>'+esc(d.update)+'</b></div>':'')+'<h5>What you said</h5><p>'+esc(d.answer)+'</p><h5 id="uh"></h5><div id="ub"></div>'+md(d.draft));
   const [n,box]=uses(q);$('#uh').textContent='On the diagram in '+n+' place'+(n===1?'':'s');$('#ub').append(box)}
-function allTickets(){show('All tickets','Every ticket, and whether it is on the diagram',false,'<p>Tickets with no screen are foundation, data, testing or back end work, so they have no button to sit on.</p><h5>On the diagram</h5><div id="ta"></div><h5>Not tied to a screen</h5><div id="tb"></div><h5>Drafted from your answers</h5><div id="tc"></div>');
-  const ids=Object.keys(T).sort((a,b)=>+a.slice(4)-+b.slice(4));for(const id of ids){const n=(USES[id]||[]).length;const b=el('button','tl');b.append(el('i',null,id),el('span',null,T[id].title));if(n){const e=el('em',null,n+'x');b.append(e)}b.onclick=()=>ticket(id);$(n?'#ta':'#tb').append(b)}
+function allTickets(){const groups=[['built','Built on main, needs your check'],['process_done','Process tickets done'],['partly','Partly built'],['branch','Built only on an unmerged branch'],['not_started','Not started'],['process_open','Process tickets still open'],['merged_into_other','Folded into another ticket']];
+  show('All tickets','Every ticket, grouped by what the check found',false,'<p>Green means the work is on main. It is not marked done: each one still needs your own check. A mark after the title means it has no GitHub issue yet.</p>'+groups.map(([k,l])=>'<h5>'+l+' (<span id="n-'+k+'"></span>)</h5><div id="g-'+k+'"></div>').join('')+'<h5>Drafted from your answers</h5><div id="tc"></div>');
+  const ids=Object.keys(T).sort((a,b)=>+a.slice(4)-+b.slice(4));const nn={};for(const id of ids){const t=T[id];const n=(USES[id]||[]).length;const b=el('button','tl');const i=el('i',null,id);b.append(i,el('span',null,t.title));if(!t.issue)b.append(el('b',null,'no issue'));if(n){const e=el('em',null,n+'x');b.append(e)}b.onclick=()=>ticket(id);const g=$('#g-'+t.status);if(g){g.append(b);nn[t.status]=(nn[t.status]||0)+1}}
+  for(const [k] of groups)$('#n-'+k).textContent=nn[k]||0;
   const seen=new Set();for(const q of Object.keys(D).sort((a,b)=>(+a.slice(1)||999)-(+b.slice(1)||999))){if(seen.has(D[q]))continue;seen.add(D[q]);const b=el('button','tl');const i=el('i',null,q);i.style.color='var(--new)';b.append(i,el('span',null,D[q].title));b.onclick=()=>draft(q);$('#tc').append(b)}}
 $('#sclose').onclick=()=>{$('#side').classList.remove('on');requestAnimationFrame(draw)};
 $('#allTickets').onclick=allTickets;$('#q').oninput=apply;addEventListener('resize',draw);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sclose').click()});
-fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta')$('#stamp').textContent=r.stamp}build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
+fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);if(matchMedia('(max-width:700px),(max-height:950px)').matches){const nt=$('#note');if(nt)nt.open=false}build()}).catch(()=>{$('#lanes').innerHTML='<p style="position:relative">The diagram data did not load. Reload the page.</p>'});
 </script>
 </body>
 </html>

@@ -16,7 +16,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { useGoTo } from '@/shell/navigate';
+import { useGoBack, useGoTo } from '@/shell/navigate';
+import { useBackTarget } from '@/shell/trail';
 import { screens } from '@/shell/routes';
 
 import { allowFinder, declineFinder, type ConsentKind } from './store';
@@ -96,6 +97,9 @@ export function ConsentScreen() {
   const phone = size === 'phone';
   const insets = useSafeAreaInsets();
   const goTo = useGoTo();
+  const goBack = useGoBack();
+  // Back to the screen the consent was opened from: Social, or Profile's Contacts switch (GYM-248). Social on a fresh load.
+  const back = useBackTarget(screens.consent) ?? screens.consent.back;
 
   const allow = () => {
     // Choose what to share opens Profile at "What friends can see", every switch still off (GYM-20).
@@ -104,12 +108,12 @@ export function ConsentScreen() {
       return;
     }
     allowFinder(kind);
-    goTo(screens.social.path);
+    goBack(back.path);
   };
   const notNow = () => {
-    // Keep everything private: every switch stays off and the person is back on Social.
+    // Keep everything private: every switch stays off and the person is back where they came from.
     if (kind !== 'share') declineFinder(kind);
-    goTo(screens.social.path);
+    goBack(back.path);
   };
 
   return (

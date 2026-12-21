@@ -6,7 +6,7 @@
 
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 
 import { Section, SmallButton } from './parts';
 import { type TicketStatus } from './stand-in';
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.line,
   },
   number: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.accent, minWidth: 68 },
-  status: { fontFamily: fonts.bodySemiBold, fontSize: 13 },
+  status: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body },
   person: {
     minHeight: touchTarget + 8,
     flexDirection: 'row',

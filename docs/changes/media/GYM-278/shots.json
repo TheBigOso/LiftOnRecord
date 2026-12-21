@@ -1,0 +1,7 @@
+{
+  "shots": [
+    { "name": "leaderboard", "path": "/leaderboard", "steps": [ { "wait": 2500 } ] },
+    { "name": "stats", "path": "/stats", "steps": [ { "wait": 2500 } ] },
+    { "name": "leaderboard-free-kept", "path": "/leaderboard?plan=free", "steps": [ { "wait": 2500 } ] }
+  ]
+}

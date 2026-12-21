@@ -1,0 +1,35 @@
+{
+  "shots": [
+    {
+      "name": "exercise-chart-7d",
+      "path": "/stats?plan=pro&finished=some",
+      "steps": [
+        {"waitFor": "stats-show-for"},
+        {"click": "stats-show-for"},
+        {"click": "stats-show-for-barbell-bench-press"},
+        {"click": "stats-stop-7d"},
+        {"scroll": "stats-chart"},
+        {"wait": 600}
+      ],
+      "fullPage": false,
+      "record": false
+    },
+    {
+      "name": "total-chart",
+      "path": "/stats?plan=pro&finished=some",
+      "steps": [
+        {"waitFor": "stats-chart"},
+        {"scroll": "stats-chart"},
+        {"wait": 600}
+      ],
+      "fullPage": false,
+      "record": false
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-stats-latest-bar.py phone 1",
+    "python3 scripts/check-stats-latest-bar.py tablet 1",
+    "python3 scripts/check-stats-latest-bar.py desktop 1",
+    "python3 scripts/check-stats-server.py 1"
+  ]
+}

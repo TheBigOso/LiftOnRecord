@@ -70,7 +70,18 @@ async def shows(pg, n, wait=3000):
         if waited >= wait: return False
         await pg.wait_for_timeout(150); waited += 150
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches this area off. Nothing here was deleted, so every page
+# below is opened with ?slim=off, which puts that switch aside in a test build: the whole area is still checked,
+# ready for the day one line in src/slim/slim-loop.ts brings it back. scripts/check-slim.py checks the other
+# side of it: that none of this is reachable while the switch is on.
+SLIM_OFF = 'slim=off'
+
+
+def with_slim(p, q):
+    return q if SLIM_OFF in p + q else q + ('&' if '?' in p + q else '?') + SLIM_OFF
+
 async def go(pg, p, q=''):
+    q = with_slim(p, q)
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def no_side_scroll(pg): return await pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -244,11 +255,19 @@ async def run(size, reps):
             ok(await gone(pg, 'dev-give'), f'{size} owner switch off still shows Give')
 
             # 10 stand-in switches change the session the frame reads
+            # Everyone is Pro for now (GYM-289): the Pro switch became "Test: show the Free plan", off by default.
             await go(pg, '/developer')
-            await tap(pg, 'dev-switch-pro')
-            ok(await attr(pg, 'dev-switch-pro', 'aria-checked') == 'true', f'{size} pro switch')
+            ok('Test: show the Free plan' in (await text(pg, 'dev-switch-free-plan') or ''), f'{size} test switch label {await text(pg, "dev-switch-free-plan")!r}')
+            ok(await attr(pg, 'dev-switch-free-plan', 'aria-checked') == 'false', f'{size} test switch starts on (everyone should be Pro)')
             await pg.click('[data-testid="main-home"] >> visible=true'); await pg.wait_for_timeout(500)
-            ok(not await pg.is_visible('[data-testid="banner-ad"]'), f'{size} Pro still shows the banner ad')
+            ok(not await pg.is_visible('[data-testid="banner-ad"]'), f'{size} everyone-Pro default still shows the banner ad')
+            await go(pg, '/developer')
+            await tap(pg, 'dev-switch-free-plan')
+            ok(await attr(pg, 'dev-switch-free-plan', 'aria-checked') == 'true', f'{size} test Free switch')
+            await pg.click('[data-testid="main-home"] >> visible=true'); await pg.wait_for_timeout(500)
+            ok(await pg.is_visible('[data-testid="banner-ad"]'), f'{size} test Free switch on does not show the banner ad')
+            await go(pg, '/developer')
+            ok(await attr(pg, 'dev-switch-free-plan', 'aria-checked') == 'false', f'{size} test Free switch did not reset on reload')
             await go(pg, '/developer')
             await tap(pg, 'dev-switch-workout')
             ok(await attr(pg, 'dev-switch-workout', 'aria-checked') == 'true', f'{size} workout switch')

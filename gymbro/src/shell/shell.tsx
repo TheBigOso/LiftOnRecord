@@ -3,7 +3,7 @@
  * the side menu on a computer, with the top bar. Screens are drawn inside it.
  */
 
-import { Redirect, usePathname } from 'expo-router';
+import { Redirect, useGlobalSearchParams, usePathname } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import {
   Pressable,
@@ -23,13 +23,14 @@ import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/con
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
+import { hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
 
 import { useFrameCovered } from './frame-cover';
 import { MenuOverlay } from './menu-overlay';
 import { Divider, MainNavButtons, MenuLines } from './nav-buttons';
-import { open, useGoTo } from './navigate';
+import { open, useGoBack, useGoTo } from './navigate';
 import { href, screenForPath, screens, type ScreenInfo } from './routes';
 import { useBackTarget, useTrailKeeper } from './trail';
 
@@ -41,6 +42,10 @@ export function Shell({ children }: { children: ReactNode }) {
   const screen = screenForPath(pathname);
   const hydrated = useHydrated();
   const [underMenu, setUnderMenu] = useState<ScreenInfo | undefined>(undefined);
+  // The part a screen is open at (Profile's settings or privacy part), so the right menu line is lit (GYM-252).
+  const { part: partParam } = useGlobalSearchParams<{ part?: string }>();
+  const part = typeof partParam === 'string' ? partParam : undefined;
+  const [underMenuPart, setUnderMenuPart] = useState<string | undefined>(undefined);
   useTrailKeeper();
 
   // On the web the server does not know the window width or who is signed in,
@@ -56,10 +61,19 @@ export function Shell({ children }: { children: ReactNode }) {
   // While the Menu is open, the frame still shows the screen underneath it.
   const isMenu = screen?.path === screens.menu.path;
   if (screen && !isMenu && screen !== underMenu) setUnderMenu(screen);
+  if (screen && !isMenu && part !== underMenuPart) setUnderMenuPart(part);
   const shown = isMenu ? (underMenu ?? screens.home) : screen;
+  const shownPart = isMenu ? underMenuPart : part;
 
   // The Developer panel is for developer accounts only, also by address (GYM-43, GYM-77).
   if (screen?.path === screens.developer.path && !session.isDeveloper) {
+    return <Redirect href={href(screens.home.path)} />;
+  }
+
+  // The slim app (GYM-314): a hidden area's screen opens Home, however the person got to the address. This is the
+  // one address guard for all of them, the way GYM-289 sends /go-pro and /ad Home. Nothing is deleted: one line
+  // in src/slim/slim-loop.ts brings an area back and its screen opens again.
+  if (screen && hiddenAreaForPath(screen.path)) {
     return <Redirect href={href(screens.home.path)} />;
   }
 
@@ -73,7 +87,7 @@ export function Shell({ children }: { children: ReactNode }) {
     return <View style={styles.root}>{children}</View>;
   }
 
-  const frameProps = { screen: shown, size, covered: covered || isMenu };
+  const frameProps = { screen: shown, part: shownPart, size, covered: covered || isMenu };
 
   return (
     <View style={[styles.root, size !== 'phone' && styles.rootWide]}>
@@ -90,7 +104,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </Coverable>
         {size === 'phone' && <BottomBar {...frameProps} />}
       </View>
-      {isMenu && <MenuOverlay />}
+      {isMenu && <MenuOverlay screen={shown} part={shownPart} />}
     </View>
   );
 }
@@ -106,7 +120,7 @@ const searchInTopBar = new Set<string>([
   screens.workoutSettings.number,
 ]);
 
-type FrameProps = { screen?: ScreenInfo; size: ScreenSize; covered: boolean };
+type FrameProps = { screen?: ScreenInfo; part?: string; size: ScreenSize; covered: boolean };
 
 /** Dims a part of the frame and stops it from being used while a sheet is open. */
 function Coverable({
@@ -169,7 +183,7 @@ function Rail({ screen, covered }: FrameProps) {
   );
 }
 
-function SideMenu({ screen, covered }: FrameProps) {
+function SideMenu({ screen, part, covered }: FrameProps) {
   const insets = useSafeAreaInsets();
   const { profileName, goal } = useSession();
   const goTo = useGoTo();
@@ -178,17 +192,17 @@ function SideMenu({ screen, covered }: FrameProps) {
       <View testID="side-menu" style={[styles.sideMenu, { paddingTop: insets.top + spacing.lg }]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="gymbro, go to Home"
+          accessibilityLabel="Lift On Record, go to Home"
           testID="wordmark"
           onPress={() => goTo(screens.home.path)}
           style={styles.wordmark}>
-          <Text style={styles.wordmarkText}>gymbro</Text>
+          <Text style={styles.wordmarkText}>Lift On Record</Text>
         </Pressable>
         <ScrollView contentContainerStyle={styles.sideMenuLines}>
-          <MenuLines where="sideMenu" only="plan" />
+          <MenuLines where="sideMenu" only="plan" screen={screen} part={part} />
           <MainNavButtons active={screen?.place} direction="row" />
           <Divider />
-          <MenuLines where="sideMenu" only="rest" activePath={screen?.path} />
+          <MenuLines where="sideMenu" only="rest" screen={screen} part={part} />
         </ScrollView>
         <Pressable
           accessibilityRole="button"
@@ -215,7 +229,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
   const insets = useSafeAreaInsets();
   // The screen the person came from, or the fixed back place on a fresh load.
   const back = useBackTarget(screen);
-  const goTo = useGoTo();
+  const goBack = useGoBack();
   return (
     <Coverable covered={covered} style={styles.topBarLayer}>
       <View
@@ -227,7 +241,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
             accessibilityRole="button"
             accessibilityLabel={`Back to ${back.label}`}
             testID="back-button"
-            onPress={() => goTo(back.path)}
+            onPress={() => goBack(back.path)}
             style={({ pressed }) => [styles.backChip, pressed && styles.pressed]}>
             <Icon name="back" size={20} />
             <Text numberOfLines={1} style={type.bodyBold}>
@@ -239,7 +253,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
           accessibilityRole="header"
           numberOfLines={2}
           style={[styles.title, size === 'phone' && back && styles.titleBesideBack]}>
-          {screen?.name ?? 'gymbro'}
+          {screen?.name ?? 'Lift On Record'}
         </Text>
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
         {size !== 'phone' && screen && searchInTopBar.has(screen.number) && <SearchBox floating />}

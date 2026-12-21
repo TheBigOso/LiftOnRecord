@@ -1,0 +1,108 @@
+{
+  "shots": [
+    {
+      "name": "your-stats-90d",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-barbell-bench-press"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "stats-chart",
+          "wait": 600
+        }
+      ],
+      "record": true,
+      "settle": 1500
+    },
+    {
+      "name": "your-stats-1d",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-barbell-bench-press"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "your-stats"
+        },
+        {
+          "click": "range-1d"
+        },
+        {
+          "scroll": "stats-chart",
+          "wait": 600
+        }
+      ],
+      "settle": 1500
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-stats-server.py 10"
+  ]
+}

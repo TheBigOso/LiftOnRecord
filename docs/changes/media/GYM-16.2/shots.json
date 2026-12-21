@@ -1,0 +1,70 @@
+{
+  "shots": [
+    {
+      "name": "suggestion-filled",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        { "click": "ex-how-barbell-bench-press", "wait": 900 },
+        { "waitFor": "suggestion-box" },
+        { "scroll": "suggestion-box" },
+        { "click": "suggest-type-Wrong-movement" },
+        { "fill": ["suggest-text", "The bar comes down too close to the neck at the bottom of the rep."] },
+        { "click": "suggest-moment" },
+        { "scroll": "suggest-send", "wait": 500 }
+      ]
+    },
+    {
+      "name": "suggestion-sent",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        { "click": "ex-how-barbell-bench-press", "wait": 900 },
+        { "waitFor": "suggestion-box" },
+        { "scroll": "suggestion-box" },
+        { "click": "suggest-type-Wrong-movement" },
+        { "fill": ["suggest-text", "The bar comes down too close to the neck at the bottom of the rep."] },
+        { "click": "suggest-moment" },
+        { "click": "suggest-send" },
+        { "waitFor": "suggest-message" },
+        { "scroll": "suggest-message", "wait": 500 }
+      ]
+    },
+    {
+      "name": "suggestion-repeat",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        { "click": "ex-how-barbell-bench-press", "wait": 900 },
+        { "waitFor": "suggestion-box" },
+        { "scroll": "suggestion-box" },
+        { "click": "suggest-type-Wrong-movement" },
+        { "fill": ["suggest-text", "The bar comes down too close to the neck at the bottom of the rep."] },
+        { "click": "suggest-send" },
+        { "click": "suggest-type-Wrong-movement" },
+        { "fill": ["suggest-text", "Same thing again."] },
+        { "click": "suggest-send" },
+        { "waitFor": "suggest-message" },
+        { "scroll": "suggest-message", "wait": 500 }
+      ]
+    },
+    {
+      "name": "my-suggestions",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "record": true,
+      "steps": [
+        { "click": "ex-how-barbell-bench-press", "wait": 1200 },
+        { "waitFor": "suggestion-box" },
+        { "scroll": "suggestion-box", "wait": 800 },
+        { "click": "suggest-type-Wrong-movement", "wait": 600 },
+        { "fill": ["suggest-text", "The bar comes down too close to the neck at the bottom of the rep."], "wait": 800 },
+        { "click": "suggest-moment", "wait": 700 },
+        { "click": "suggest-send", "wait": 1200 },
+        { "click": "suggest-type-Wrong-movement", "wait": 500 },
+        { "fill": ["suggest-text", "Same thing again."], "wait": 600 },
+        { "click": "suggest-send", "wait": 1500 },
+        { "click": "suggest-see-mine", "wait": 1200 },
+        { "waitFor": "card-suggestions" },
+        { "scroll": "card-suggestions", "wait": 1500 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-stats-server.py 1"]
+}

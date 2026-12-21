@@ -1,0 +1,23 @@
+$ python3 scripts/check-stats-latest-bar.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 13,
+ "fails": []
+}
+$ python3 scripts/check-stats-latest-bar.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 13,
+ "fails": []
+}
+$ python3 scripts/check-stats-latest-bar.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 13,
+ "fails": []
+}
+$ python3 scripts/check-stats-server.py 1
+{"checks": 36, "unit_tests_passed": 30, "runs": 1, "failed": 0}

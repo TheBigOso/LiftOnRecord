@@ -11,7 +11,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback } from 'react';
 
-import { goTo } from '@/shell/navigate';
+import { goBack, goTo } from '@/shell/navigate';
 import { screenForPath, screens } from '@/shell/routes';
 
 import { setNoteFor } from './store';
@@ -24,7 +24,7 @@ export function useReturn() {
     if (target && target.path !== screens.workoutSettings.path) {
       setNoteFor(target.path);
       if (target.path === screens.menu.path) router.replace(target.path);
-      else goTo(target.path, screens.workoutSettings.path);
+      else goBack(target.path, screens.workoutSettings.path);
       return;
     }
     setNoteFor('*');

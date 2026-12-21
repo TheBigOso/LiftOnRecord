@@ -1,0 +1,16 @@
+{
+  "shots": [
+    { "name": "home-order", "path": "/?plan=pro&picked=Chest:2,Back:1", "steps": [ {"waitFor": "week-strip"}, {"wait": 800} ], "fullPage": true },
+    { "name": "home-day-under-groups", "path": "/?plan=pro&picked=Chest:2,Back:1", "steps": [ {"waitFor": "week-strip"}, {"wait": 800}, {"scroll": "day-detail"}, {"wait": 600} ] },
+    { "name": "home-start-lists", "path": "/?plan=pro&picked=Chest:2,Back:1", "steps": [ {"waitFor": "start-workout"}, {"scroll": "home-saved"}, {"wait": 600} ], "fullPage": true },
+    { "name": "home-workout", "path": "/?plan=pro&workout=1", "steps": [ {"waitFor": "resume-workout"} ], "fullPage": true },
+    { "name": "home-new", "path": "/?history=0&saved=0", "steps": [ {"waitFor": "today-card"} ], "fullPage": true }
+  ],
+  "checks": [
+    "python3 scripts/check-home-layout.py 10",
+    "python3 scripts/check-calendar.py 10",
+    "python3 scripts/check-home.py phone 1",
+    "python3 scripts/check-home.py tablet 1",
+    "python3 scripts/check-home.py desktop 1"
+  ]
+}

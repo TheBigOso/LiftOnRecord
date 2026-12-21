@@ -6,7 +6,7 @@
 import { useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, touchTarget } from '@/constants/theme';
 
 import { cleanTyping, raw, readTyped, show } from './numbers';
 
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   stepText: { color: colors.accent, fontFamily: fonts.bodyBold, fontSize: 24, lineHeight: 26 },
   stepper: { gap: spacing.xs },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: colors.textMuted },
+  title: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.textMuted },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: touchTarget + 4 },
   switchText: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
   track: { width: 46, height: 26, borderRadius: 13, backgroundColor: colors.line, justifyContent: 'center', paddingHorizontal: 3 },

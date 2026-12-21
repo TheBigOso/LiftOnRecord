@@ -15,7 +15,9 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { open } from '@/shell/navigate';
+import { joinGroups } from '@/home/groups';
+import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
+import { open, useGoBack } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 
@@ -104,6 +106,7 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
 
 export function ExerciseStep() {
   const session = useSession();
+  const goBack = useGoBack();
   const [group, setGroup] = useState('all');
   const [equipment, setEquipment] = useState('all');
   const [starredOnly, setStarredOnly] = useState(false);
@@ -146,12 +149,20 @@ export function ExerciseStep() {
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={type.label}>Today</Text>
           <Text numberOfLines={2} style={styles.todayText} testID="today-groups">
-            {session.selectedGroups.length > 0 ? session.selectedGroups.join(', ') : 'No muscle groups picked yet'}
+            {/* The same wording as the Exercise page: "Chest and Back", not "Chest, Back" (GYM-281 validation, finding 2). */}
+            {session.selectedGroups.length > 0 ? joinGroups(session.selectedGroups) : 'No muscle groups picked yet'}
           </Text>
         </View>
         <Button label="Change" variant="quiet" testID="change-groups" style={styles.change} onPress={() => setSession({ pickStep: 'groups' })} />
       </View>
-      <Button label="Back to Muscle groups" variant="secondary" testID="back-to-groups" onPress={() => setSession({ pickStep: 'groups' })} />
+      {/* The same wording as the Exercise page's button (GYM-281 validation, finding 2). */}
+      {/* Opened from the Muscle group page (GYM-308, GYM-309), Back returns to that page; otherwise to the Muscle groups step. */}
+      <Button
+        label="Back to muscle groups"
+        variant="secondary"
+        testID="back-to-groups"
+        onPress={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
+      />
 
       <View style={styles.filters}>
         {/* Picked only lists every pick across all groups, so the group filter steps aside while it is on. */}

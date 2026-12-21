@@ -1,0 +1,33 @@
+{
+  "shots": [
+    {
+      "name": "sign-in-wrong-password",
+      "path": "/sign-in?signedOut=1",
+      "steps": [
+        { "waitFor": "test-wrong-password" },
+        { "fill": ["email", "pat@example.com"] },
+        { "fill": ["password", "not my password 1!"] },
+        { "click": "test-wrong-password" },
+        { "scroll": "password" },
+        { "wait": 800 }
+      ]
+    },
+    {
+      "name": "sign-in-wrong-password-flow",
+      "path": "/sign-in?signedOut=1",
+      "record": true,
+      "steps": [
+        { "waitFor": "test-wrong-password" },
+        { "fill": ["email", "pat@example.com"] },
+        { "fill": ["password", "not my password 1!"] },
+        { "wait": 1500 },
+        { "click": "test-wrong-password" },
+        { "scroll": "password" },
+        { "wait": 2500 },
+        { "fill": ["password", "my real password 1!"] },
+        { "wait": 2000 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-auth-server.py 10", "python3 scripts/check-sign-in.py phone 1"]
+}

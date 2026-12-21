@@ -1,0 +1,31 @@
+{
+  "shots": [
+    {
+      "name": "comments-app-team",
+      "path": "/",
+      "steps": [
+        { "click": "fav-row-barbell-bench-press" },
+        { "waitFor": "jump-comments" },
+        { "click": "jump-comments", "wait": 800 },
+        { "click": "comments-liked" },
+        { "scroll": "comment-team-1", "wait": 600 }
+      ]
+    },
+    {
+      "name": "app-team-reply",
+      "path": "/",
+      "record": true,
+      "steps": [
+        { "click": "fav-row-barbell-bench-press" },
+        { "waitFor": "jump-comments" },
+        { "click": "jump-comments", "wait": 800 },
+        { "click": "comments-liked" },
+        { "click": "comment-team-reply-c1", "wait": 600 },
+        { "fill": ["comment-text", "@LiftLarry#1024 Thanks. We slowed the way back down in the animation."], "wait": 600 },
+        { "click": "comment-post", "wait": 800 },
+        { "scroll": "comment-message", "wait": 800 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-workout.py phone 1"]
+}

@@ -2,13 +2,35 @@ import { router, usePathname } from 'expo-router';
 import { useCallback } from 'react';
 
 import { signOut } from '@/server/auth';
-import { setSession } from '@/state/session';
+import { getSession, setSession } from '@/state/session';
 
-import { goProPath, href, screenForPath, type MenuLine } from './routes';
+import { goProPath, href, screenForPath, screens, type MenuLine } from './routes';
+import { useSheetLeave } from './sheet-leave';
+import { markMove } from './trail';
 
 /** Opens a screen on top of the one showing, for example a sheet or the Menu. */
 export function open(path: string) {
+  markMove('forward');
   router.navigate(href(path));
+}
+
+/**
+ * Opens the summary after Finish (GYM-253). The finished workout is done, so it must not be the screen behind the
+ * summary: Home is opened first and the summary goes on top of it. Back from the summary then goes Home every way
+ * it can be asked for (the top bar's back button, the browser's back, the phone's back), and never reopens the
+ * workout that was just finished. "Back to the workout" and Undo still reopen it on purpose.
+ * The summary also cuts the trail back to Home itself (src/stats/stats-screen.tsx), so the back button names Home
+ * even if the trail keeper has not seen Home go by yet.
+ */
+export function openAfterFinish(path: string) {
+  // Home is opened first, so it is the screen under the summary and the Workout screen is left behind.
+  markMove('forward');
+  move(screens.home.path, screens.workout.path);
+  // Then the summary, on the next tick so the router and the back trail have taken Home in first.
+  setTimeout(() => {
+    markMove('forward');
+    router.navigate(href(path));
+  }, 0);
 }
 
 /**
@@ -17,6 +39,17 @@ export function open(path: string) {
  * switches place, and anything else closes what is on top until the screen is reached.
  */
 export function goTo(path: string, fromPath: string) {
+  markMove('forward');
+  // Pick exercises opened on its Muscle groups step: Back on its exercise step returns to that step, not to the
+  // Muscle group page (GYM-308). The page's own Next sets the exercise step before it comes here.
+  if (screenForPath(path)?.path === screens.pickExercises.path) {
+    const session = getSession();
+    if (session.pickStep === 'groups' && session.exercisesFrom !== 'groups') setSession({ exercisesFrom: 'groups' });
+  }
+  move(path, fromPath);
+}
+
+function move(path: string, fromPath: string) {
   const from = screenForPath(fromPath)?.place;
   const to = screenForPath(path)?.place;
   if (from && to && from !== to) {
@@ -24,6 +57,24 @@ export function goTo(path: string, fromPath: string) {
     return;
   }
   router.dismissTo(href(path));
+}
+
+/**
+ * Goes back to `path`, the screen the person came from (a back button, a sheet's Close, an in-screen Back), GYM-248.
+ * The trail is cut back to it, and Pick exercises opens on the step it was left on.
+ */
+export function goBack(path: string, fromPath: string) {
+  markMove('back');
+  if (screenForPath(fromPath)?.path === screens.muscleGroup.path && screenForPath(path)?.path === screens.pickExercises.path) {
+    // Back from the Muscle group page in the Start workout flow (GYM-309) lands on the Workout screen itself, the
+    // step the Start workout button is on, and the flow is over.
+    setSession({ startWorkoutFlow: false, pickStep: 'groups', pickStepLeft: 'groups' });
+  }
+  const session = getSession();
+  if (screenForPath(path)?.path === screens.pickExercises.path && session.pickStep !== session.pickStepLeft) {
+    setSession({ pickStep: session.pickStepLeft });
+  }
+  move(path, fromPath);
 }
 
 export function openMenuLine(line: MenuLine, fromPath: string) {
@@ -42,7 +93,21 @@ export function openMenuLine(line: MenuLine, fromPath: string) {
 /** goTo for components: it reads the screen showing now by itself. */
 export function useGoTo() {
   const pathname = usePathname();
-  return useCallback((path: string) => goTo(path, pathname), [pathname]);
+  // Inside a sheet over a workout, the sheet closes first (GYM-251).
+  const leaveSheet = useSheetLeave();
+  return useCallback(
+    (path: string) => {
+      leaveSheet?.();
+      goTo(path, pathname);
+    },
+    [pathname, leaveSheet],
+  );
+}
+
+/** goBack for components: it reads the screen showing now by itself. */
+export function useGoBack() {
+  const pathname = usePathname();
+  return useCallback((path: string) => goBack(path, pathname), [pathname]);
 }
 
 export function useOpenMenuLine() {
@@ -53,5 +118,9 @@ export function useOpenMenuLine() {
 /** For locked cards: opens Go Pro with ?from= the screen showing, so a buyer lands back on it (GYM-75). */
 export function useOpenGoPro() {
   const pathname = usePathname();
-  return useCallback(() => goTo(goProPath(pathname), pathname), [pathname]);
+  const leaveSheet = useSheetLeave();
+  return useCallback(() => {
+    leaveSheet?.();
+    goTo(goProPath(pathname), pathname);
+  }, [pathname, leaveSheet]);
 }

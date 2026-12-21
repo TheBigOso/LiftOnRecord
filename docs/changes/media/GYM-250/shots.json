@@ -1,0 +1,158 @@
+{
+  "shots": [
+    {
+      "name": "logger-scrolled",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "waitFor": "finish-workout"
+        },
+        {
+          "scroll": "comments",
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "name": "logger-scrolling",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "record": true,
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "waitFor": "finish-workout",
+          "wait": 900
+        },
+        {
+          "scroll": "jump-chips",
+          "wait": 1000
+        },
+        {
+          "click": "jump-how",
+          "wait": 1200
+        },
+        {
+          "click": "jump-why",
+          "wait": 1200
+        },
+        {
+          "click": "jump-stats",
+          "wait": 1200
+        },
+        {
+          "click": "jump-videos",
+          "wait": 1200
+        },
+        {
+          "click": "jump-comments",
+          "wait": 1500
+        },
+        {
+          "click": "jump-sets",
+          "wait": 1500
+        },
+        {
+          "scroll": "comments",
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "name": "logger-log-set",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "sizes": [
+        "phone"
+      ],
+      "record": true,
+      "steps": [
+        {
+          "click": "ex-pick-barbell-bench-press"
+        },
+        {
+          "click": "ex-pick-incline-dumbbell-press"
+        },
+        {
+          "click": "ex-pick-dumbbell-bench-press"
+        },
+        {
+          "click": "step-workout"
+        },
+        {
+          "click": "open-5"
+        },
+        {
+          "waitFor": "workout-start"
+        },
+        {
+          "click": "workout-start"
+        },
+        {
+          "waitFor": "finish-workout"
+        },
+        {
+          "scroll": "comments",
+          "wait": 1000
+        },
+        {
+          "waitFor": "logbar"
+        },
+        {
+          "click": "logbar-log",
+          "wait": 1200
+        },
+        {
+          "click": "logbar-log",
+          "wait": 1500
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-stats-server.py 1",
+    "python3 scripts/check-exercise-order.py 10",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-workout.py tablet 1",
+    "python3 scripts/check-workout.py desktop 1"
+  ]
+}

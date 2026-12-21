@@ -223,6 +223,23 @@ test('an exercise taken out of a saved workout is marked deleted_at and disappea
   if (!rulesHaveDeletedAt) console.log('# note: rules.ts must add deleted_at to saved_workout_exercises columns (s8 report)');
 });
 
+test('Edit on the detail screen (GYM-249): a new name, a new order, one taken out and one added, same row', async () => {
+  const { db, engine } = setup();
+  await saveSavedWorkout(engine, USER, pushDay);
+  await engine.sync();
+  const curl = { exerciseId: 'dumbbell-hammer-curl', sets: [{ weight: 30, reps: 10 }] };
+  await saveSavedWorkout(engine, USER, { ...pushDay, name: 'Push day heavy', groups: ['Arms', 'Chest'], exercises: [curl, pushDay.exercises[0]] });
+  await engine.sync();
+  assert.equal(db.table(TABLES.savedWorkouts).size, 1, 'still one row');
+  assert.equal((db.table(TABLES.savedWorkouts).get(W1) as Row).name, 'Push day heavy');
+  const [read] = await savedWorkouts(engine, USER);
+  assert.deepEqual(read.exercises.map((e) => e.exerciseId), ['dumbbell-hammer-curl', 'barbell-bench-press']);
+  assert.deepEqual(read.groups, ['Arms', 'Chest']);
+  assert.equal((db.table(TABLES.savedWorkoutExercises).get(`${W1}/dumbbell-hammer-curl`) as Row).position, 0);
+  assert.equal((db.table(TABLES.savedWorkoutExercises).get(`${W1}/barbell-bench-press`) as Row).position, 1);
+  assert.ok(typeof (db.table(TABLES.savedWorkoutExercises).get(`${W1}/push-up`) as Row).deleted_at === 'string');
+});
+
 test('Remove sets removed_at once, offline too, and the list leaves it out', async () => {
   const { db, engine } = setup(false);
   await saveSavedWorkout(engine, USER, pushDay);

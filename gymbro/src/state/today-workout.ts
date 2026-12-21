@@ -36,6 +36,8 @@ export type FinishedWorkout = {
    * its checked sets. A swapped-out exercise is counted here but is not put back into the picks when reopened.
    */
   exercises: { id: string; name: string; sets: PlannedSet[]; swappedOut?: boolean }[];
+  /** Ended with Stop workout (GYM-92.2): it holds only the sets that were checked off. */
+  stopped?: boolean;
 };
 
 export type TodayWorkout = {

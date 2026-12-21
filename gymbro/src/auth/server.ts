@@ -20,15 +20,19 @@
  * emails have accounts (GYM-97).
  */
 
+import { planFor } from '../plan/everyone-pro';
 import type { AuthState } from '../server/auth';
 import type { Session as AppSession } from '../state/session';
+import { linkWaitMessage, serverWaitSeconds } from './link-wait';
+import { confirmReturnAddress } from './return-address';
+import { NOT_CONFIRMED } from './rules';
 
 export type Provider = 'apple' | 'google' | 'facebook';
 export type Stage = 'loading' | 'signed-out' | 'needs-profile' | 'needs-two-factor' | 'ready';
 export type Role = 'owner' | 'developer' | null;
 
 /** The session facts the server owns. session.ts copies them in (src/state/session.ts). */
-export type AccountFacts = Pick<AppSession, 'profileName' | 'plan' | 'proPeriod' | 'isDeveloper' | 'noAdsToday' | 'proEndsInDays'>;
+export type AccountFacts = Pick<AppSession, 'profileName' | 'plan' | 'proPeriod' | 'paidPro' | 'isDeveloper' | 'noAdsToday' | 'proEndsInDays'>;
 
 export type AuthSnapshot = {
   stage: Stage;
@@ -40,7 +44,10 @@ export type AuthSnapshot = {
   recovering: boolean;
 };
 
-export type Outcome = { ok: true; note?: string } | { ok: false; message: string; code?: string };
+export type Outcome =
+  | { ok: true; note?: string }
+  /** retryAfter: seconds the server says to wait before asking again (the sign-in link, GYM-107). */
+  | { ok: false; message: string; code?: string; retryAfter?: number };
 
 export type TwoFactorStart =
   | { ok: true; kind: 'challenge'; factorId: string }
@@ -51,7 +58,8 @@ export const authMessages = {
   wrongLogin: 'Email or password is not right.',
   offline: 'No connection. Check your signal and try again.',
   confirmEmail: 'Check your email to confirm your account.',
-  notConfirmed: 'Confirm your email first: tap the link we sent you.',
+  /** Kept in src/auth/rules.ts so the screen and the stand-in can read it without the server adapter (GYM-316). */
+  notConfirmed: NOT_CONFIRMED,
   exists: 'An account with this email already exists. Sign in, or reset your password if you forgot it.',
   tooMany: 'Too many tries. Wait a minute and try again.',
   /** Supabase's over_email_send_rate_limit (429) on anything that sends an email (GYM-227, GYM-228). */
@@ -62,6 +70,17 @@ export const authMessages = {
   tagTaken: 'That name and number is taken. Pick a different number.',
   signInFirst: 'Sign in first.',
   providerOff: (name: string) => `Continue with ${name} is not set up yet. Use your email for now.`,
+  /**
+   * An email link that ran out of time or was already used (GYM-107: links last an hour and work once).
+   * The words carry both ways forward (GYM-320), because the person knows which they did and the server must
+   * not say. The address Supabase returns cannot tell a used confirm link from an expired reset one, and asking
+   * the server "is this address confirmed?" would let anyone learn which emails have accounts, which GYM-97 and
+   * GYM-109 are plain about never doing. So the message names both and the person picks: "Send the confirmation
+   * again" sits under it, "Forgot password?" beside it, and Sign in is right there.
+   */
+  linkExpired: 'That link has expired or was already used. Sign in, or ask for a new one.',
+  /** A link opened on another phone or browser than the one that asked for it (PKCE keeps the verifier there). */
+  linkWrongDevice: 'Open the link on the same phone or browser you asked for it on.',
   generic: 'Something went wrong. Try again.',
 } as const;
 
@@ -85,6 +104,8 @@ export type AuthClient = {
       error: AuthError;
     }>;
     signInWithOtp(c: { email: string; options?: { emailRedirectTo?: string; shouldCreateUser?: boolean } }): Promise<{ error: AuthError }>;
+    /** Sends a confirm sign up email again (GYM-316). Supabase: auth.resend({ type: 'signup', email }). */
+    resend(c: { type: 'signup'; email: string; options?: { emailRedirectTo?: string } }): Promise<{ error: AuthError }>;
     resetPasswordForEmail(email: string, options?: { redirectTo?: string }): Promise<{ error: AuthError }>;
     signInWithOAuth(c: { provider: Provider; options?: { redirectTo?: string; skipBrowserRedirect?: boolean } }): Promise<{
       data: { url: string | null };
@@ -114,8 +135,13 @@ export type AuthParts = {
   /** The client, or null while the switch is off or the address and key are missing. */
   client: () => AuthClient | null;
   native: boolean;
-  /** Where email links and OAuth come back to: gymbro://sign-in in phone builds, exp://<host>/--/sign-in in Expo Go, <site>/sign-in on the web. */
+  /** Where email links and OAuth come back to: liftonrecord://sign-in in phone builds, exp://<host>/--/sign-in in Expo Go, <site>/sign-in on the web. */
   redirectUrl: () => string;
+  /**
+   * Where the confirm sign up email comes back to, the first one and every resend (GYM-319): the landing page
+   * https://liftonrecord.com/confirmed on phones, <site>/sign-in on the web. See src/auth/return-address.ts.
+   */
+  confirmUrl: () => string;
   /** Phones: opens the provider's page and gives back the address it returned to (expo-web-browser). */
   openAuthSession: (url: string, redirect: string) => Promise<{ type: string; url?: string }>;
   /** Sends what the outbox still holds, as well as it can in a few seconds (before signing out). */
@@ -164,6 +190,59 @@ export function authErrorMessage(error: NonNullable<AuthError>, sendsEmail = fal
   return authMessages.generic;
 }
 
+/**
+ * The return address of an email link, a reset link or a provider carries the server's own words in
+ * error_description. GYM-109 says the person never sees raw server text, so this turns that address into one of
+ * the plain messages above, or into null when there is nothing to say.
+ *
+ * null means say nothing: backing out of Apple, Google or Facebook returns access_denied with no error_code, and
+ * GYM-109 is plain that a person who backs out sees no message and no error colour.
+ */
+export function linkProblemMessage(
+  error: string | null | undefined,
+  errorCode: string | null | undefined,
+  description: string | null | undefined,
+): string | null {
+  const code = (errorCode ?? '').trim().toLowerCase();
+  const said = (description ?? '').replace(/\+/g, ' ').trim().toLowerCase();
+  const kind = (error ?? '').trim().toLowerCase();
+  if (!code && !said && !kind) return null;
+  if (code === 'otp_expired' || /expired|already been used|invalid or has expired/.test(said)) {
+    return authMessages.linkExpired;
+  }
+  if (code === 'bad_code_verifier' || code === 'flow_state_not_found') return authMessages.linkWrongDevice;
+  if (code === 'provider_disabled' || code === 'signup_disabled') return authMessages.generic;
+  if (code === 'over_email_send_rate_limit') return authMessages.emailRateLimit;
+  if (code === 'over_request_rate_limit') return authMessages.tooMany;
+  // Backed out at the provider: access_denied on its own, with nothing more said about why.
+  if (kind === 'access_denied' && !code) return null;
+  return authMessages.generic;
+}
+
+/**
+ * The server turning a resend down because that address is already confirmed. Supabase has said this with more
+ * than one code over the versions, so its words are checked too. Never shown to anyone: the one caller answers
+ * the same way it answers a sent email (GYM-320).
+ */
+function alreadyConfirmedRefusal(error: NonNullable<AuthError>): boolean {
+  const code = error.code ?? '';
+  return code === 'email_already_confirmed' || code === 'user_already_confirmed' || /already confirmed/i.test(error.message ?? '');
+}
+
+/**
+ * True when a returned link failed because it ran out of time or was already used (GYM-320). The Sign in screen
+ * asks this so it can put "Send the confirmation again" under the message, instead of leaving the person on a
+ * dead end. Every other link problem (backed out of a provider, wrong device, a disabled provider) answers false,
+ * because a new link would not help with any of those.
+ */
+export function linkNeedsNewOne(
+  error: string | null | undefined,
+  errorCode: string | null | undefined,
+  description: string | null | undefined,
+): boolean {
+  return linkProblemMessage(error, errorCode, description) === authMessages.linkExpired;
+}
+
 /** A database function's refusal in plain words. The functions raise with a hint naming the reason (migration 1080). */
 export function dbErrorMessage(error: NonNullable<DbError>): string {
   if (error.status === 0 || /fetch failed|network|failed to fetch|load failed/i.test(error.message ?? '')) return authMessages.offline;
@@ -205,11 +284,14 @@ export function factsFrom(
   aal: 'aal1' | 'aal2',
   now: number,
 ): AccountFacts {
-  const plan = entitlement?.plan === 'pro' ? 'pro' : 'free';
+  // Everyone gets Pro for now (GYM-94, GYM-278); the entitlements row still decides once #936 turns Free back on.
+  const plan = planFor(entitlement?.plan === 'pro' ? 'pro' : 'free');
   return {
     profileName: `${String(profile.profile_name)}#${String(profile.tag_number)}`,
     plan,
     proPeriod: entitlement?.billing_period === 'yearly' ? 'yearly' : 'monthly',
+    // Its own entitlements row says Pro: the account bought it. Otherwise Pro is free for now (GYM-278.3).
+    paidPro: entitlement?.plan === 'pro',
     isDeveloper: role !== null && aal === 'aal2',
     // No banners and no video ad on the first day of a new account (GYM-111): ad_status says so.
     noAdsToday: adStatus ? adStatus.show_banners === false && adStatus.is_pro !== true : false,
@@ -394,7 +476,7 @@ export function createAuthServer(parts: AuthParts) {
         const { data, error } = await client.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: parts.redirectUrl() },
+          options: { emailRedirectTo: parts.confirmUrl() },
         });
         if (error) return fail(authErrorMessage(error, true), error.code);
         const identities = data.user?.identities;
@@ -413,7 +495,39 @@ export function createAuthServer(parts: AuthParts) {
           email: email.trim(),
           options: { emailRedirectTo: parts.redirectUrl(), shouldCreateUser: true },
         });
-        if (error) return fail(authErrorMessage(error, true), error.code);
+        if (error) {
+          // The 20 second wait between links to one address (GYM-107): a plain message with the seconds left.
+          const wait = serverWaitSeconds(error.message);
+          if (wait !== null) return { ok: false, message: linkWaitMessage(wait), code: error.code, retryAfter: wait };
+          return fail(authErrorMessage(error, true), error.code);
+        }
+        return { ok: true };
+      }),
+
+    /**
+     * Sends the confirm sign up email again (GYM-316, GYM-317), to the person who never got the first one.
+     * The same return address as Create account (GYM-319: the landing page on phones, Sign in on the web).
+     *
+     * The 20 second wait between two emails to one address (GYM-107) holds here as well, and the server holds it
+     * too: when it refuses with its own seconds the answer carries them, so the button counts those down instead
+     * of the app's own 20. A refusal with no seconds is said in our plain words, never the server's (GYM-109).
+     */
+    resendConfirmation: (email: string) =>
+      guard(async (client) => {
+        const { error } = await client.auth.resend({
+          type: 'signup',
+          email: email.trim(),
+          options: { emailRedirectTo: parts.confirmUrl() },
+        });
+        if (error) {
+          const wait = serverWaitSeconds(error.message);
+          if (wait !== null) return { ok: false, message: linkWaitMessage(wait), code: error.code, retryAfter: wait };
+          // The address is already confirmed, so there is nothing to send and nothing wrong (GYM-320). It answers
+          // exactly as a sent one does: a person who sees a different answer here learns whether that address has
+          // an account, and GYM-97 keeps that from being learnable anywhere on this screen.
+          if (alreadyConfirmedRefusal(error)) return { ok: true };
+          return fail(authErrorMessage(error, true), error.code);
+        }
         return { ok: true };
       }),
 
@@ -460,7 +574,7 @@ export function createAuthServer(parts: AuthParts) {
         return finishFromUrl(client, result.url);
       }),
 
-    /** Phones: an email link or OAuth came back to gymbro://sign-in?code=... */
+    /** Phones: an email link or OAuth came back to liftonrecord://sign-in?code=... */
     exchangeCode: (code: string) =>
       guard(async (client) => {
         const { error } = await client.auth.exchangeCodeForSession(code);
@@ -469,7 +583,7 @@ export function createAuthServer(parts: AuthParts) {
           const { data } = await client.auth.getSession();
           if (data.session) return { ok: true };
           return fail(error.code === 'bad_code_verifier' || error.code === 'flow_state_not_found'
-            ? 'Open the link on the same phone or browser you asked for it on.'
+            ? authMessages.linkWrongDevice
             : authErrorMessage(error), error.code);
         }
         await refresh();
@@ -585,8 +699,11 @@ export function createAuthServer(parts: AuthParts) {
   async function finishFromUrl(client: AuthClient, url: string): Promise<Outcome> {
     const query = url.includes('?') ? url.slice(url.indexOf('?') + 1).split('#')[0] : '';
     const params = new URLSearchParams(query);
-    const problem = params.get('error_description');
-    if (problem) return fail(problem.replace(/\+/g, ' '));
+    // GYM-109: the address's own words never reach the screen. null is a person who backed out: say nothing.
+    if (params.get('error') || params.get('error_code') || params.get('error_description')) {
+      const problem = linkProblemMessage(params.get('error'), params.get('error_code'), params.get('error_description'));
+      return problem === null ? { ok: true, note: '' } : fail(problem);
+    }
     const code = params.get('code');
     if (!code) return fail(authMessages.generic);
     const { error } = await client.auth.exchangeCodeForSession(code);
@@ -602,11 +719,14 @@ export type AuthServer = ReturnType<typeof createAuthServer>;
 
 let instance: AuthServer | null = null;
 
-/** True when this build talks to the server at run time (switch on and the address and key set). */
+/**
+ * True when this build signs in against the server at run time: the whole server switch, or the sign-in switch
+ * alone (GYM-97, src/server/sign-in-switch.ts), with the address and the key set either way.
+ */
 export function serverOn(): boolean {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { isServerOn } = require('../server/switch') as typeof import('../server/switch');
-  return isServerOn();
+  const { signInServerOn } = require('../server/sign-in-switch') as typeof import('../server/sign-in-switch');
+  return signInServerOn();
 }
 
 /** The app's auth server with the real client, sync store and browser. Loaded on first use. */
@@ -623,12 +743,14 @@ export function authServer(): AuthServer {
     native,
     redirectUrl: () => {
       if (!native && typeof window !== 'undefined') return `${window.location.origin}/sign-in`;
-      // Phones: expo-linking gives gymbro://sign-in in a real build and exp://<host>/--/sign-in in Expo Go,
+      // Phones: expo-linking gives liftonrecord://sign-in in a real build and exp://<host>/--/sign-in in Expo Go,
       // so email links and Apple, Google or Facebook can come back to the app in both.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const Linking = require('expo-linking') as typeof import('expo-linking');
       return Linking.createURL('sign-in');
     },
+    // GYM-319: the confirm sign up email is often opened on another device, where the app scheme is a blank tab.
+    confirmUrl: () => confirmReturnAddress({ native, webOrigin: !native && typeof window !== 'undefined' ? window.location.origin : null }),
     openAuthSession: async (url, redirect) => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const WebBrowser = require('expo-web-browser') as typeof import('expo-web-browser');

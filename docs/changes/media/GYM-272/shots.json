@@ -1,0 +1,35 @@
+{
+  "shots": [
+    { "name": "home-week-strip", "path": "/", "steps": [ { "waitFor": "week-strip" } ] },
+    { "name": "home-last-week", "path": "/", "steps": [ { "waitFor": "week-strip" }, { "click": "week-prev" }, { "wait": 500 } ] },
+    { "name": "history-month", "path": "/history", "steps": [ { "waitFor": "history-calendar" } ] },
+    { "name": "history-year", "path": "/history", "steps": [ { "waitFor": "history-calendar" }, { "click": "history-mode-year" }, { "wait": 500 } ] },
+    {
+      "name": "tap-a-day",
+      "path": "/",
+      "record": true,
+      "steps": [
+        { "waitFor": "week-strip" },
+        { "wait": 600 },
+        { "click": "week-day-0" },
+        { "wait": 900 },
+        { "click": "week-prev" },
+        { "wait": 900 },
+        { "click": "week-day-2" },
+        { "wait": 900 },
+        { "click": "week-day-4" },
+        { "wait": 900 },
+        { "click": "week-next" },
+        { "wait": 900 },
+        { "click": "week-title" },
+        { "waitFor": "history-calendar" },
+        { "wait": 900 },
+        { "click": "history-day-1" },
+        { "wait": 900 },
+        { "click": "history-mode-weeks" },
+        { "wait": 1200 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-calendar.py 10"]
+}

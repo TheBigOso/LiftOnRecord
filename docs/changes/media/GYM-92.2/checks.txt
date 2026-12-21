@@ -1,0 +1,9 @@
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 187,
+ "fails": []
+}
+$ python3 scripts/check-stats-server.py 1
+{"checks": 38, "unit_tests_passed": 32, "runs": 1, "failed": 0}

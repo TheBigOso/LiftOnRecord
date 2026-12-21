@@ -1,0 +1,51 @@
+{
+  "shots": [
+    {
+      "name": "exercise-page",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        { "click": "ex-how-barbell-bench-press" },
+        { "wait": 3000 },
+        { "waitFor": "model-player" },
+        { "scroll": "model-player" },
+        { "wait": 1500 }
+      ]
+    },
+    {
+      "name": "exercise-dragged",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "steps": [
+        { "click": "ex-how-barbell-bench-press" },
+        { "wait": 3000 },
+        { "waitFor": "model-drag" },
+        { "scroll": "model-drag" },
+        { "drag": ["model-drag", 120] },
+        { "wait": 1200 }
+      ]
+    },
+    {
+      "name": "drag-recording",
+      "path": "/pick-exercises?selected=Chest&step=exercises&noAds=1",
+      "sizes": ["phone", "desktop"],
+      "record": true,
+      "steps": [
+        { "click": "ex-how-barbell-bench-press" },
+        { "wait": 3000 },
+        { "waitFor": "model-drag" },
+        { "scroll": "model-drag" },
+        { "click": "model-play" },
+        { "scroll": "model-drag" },
+        { "wait": 1500 },
+        { "drag": ["model-drag", 90] },
+        { "wait": 1500 },
+        { "drag": ["model-drag", 90] },
+        { "wait": 1500 },
+        { "drag": ["model-drag", -260] },
+        { "wait": 2000 },
+        { "click": "model-angle-Front" },
+        { "wait": 1500 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-model-turn.py"]
+}

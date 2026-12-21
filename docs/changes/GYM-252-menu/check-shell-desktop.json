@@ -1,0 +1,13 @@
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 323,
+ "fails": [
+  "desktop address /ad landed on /",
+  "desktop screen 2 not shown at /ad: ['3']",
+  "desktop screen 2 shows the frame",
+  "desktop menu order ['Pro, monthly', 'Exercises', 'Profile', 'Workout settings', 'Saved workouts', 'AI coach', 'Friends', 'Stats', 'Settings', 'Privacy', 'Developer panel', 'Sign out']",
+  "desktop after sign in (Free) shows ['3']",
+  "desktop no continue"
+ ]
+}

@@ -13,6 +13,7 @@ import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type P
 import { setSession, type Session } from '@/state/session';
 
 import { fromKg } from './sets';
+import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
 /**
  * The server adapter, in server builds only. Loaded when first used, so no import cycle. The flag is read here
@@ -138,6 +139,46 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   set({ removed: {}, swappedOut: [] });
   setSession({ workoutInProgress: false });
   return true;
+}
+
+/**
+ * Stop workout (GYM-92.2): Stop workout on Home, "Stop it and pick new exercises" on Home's Next bar, and
+ * "Finish it now" on the Unfinished workout card (`how: 'finished'`). The sets already checked off go to the
+ * front of today's finished list for Stats (only the checked ones; nothing is saved when none were checked), the
+ * workout in progress ends and Home shows `message`. The muscle groups and picks stay as they were, so Home keeps
+ * the groups selected. Returns how many checked sets were saved.
+ */
+export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished' } = {}): number {
+  const how = options.how ?? 'stopped';
+  // Nothing to stop unless a workout is going or one from an earlier day is still open.
+  if (!session.workoutInProgress && !session.unfinishedEarlier) return 0;
+  const today = getTodayWorkout();
+  const at = Date.now();
+  const workout = stoppedWorkout({
+    sets: today.sets,
+    picked: session.pickedExercises,
+    swappedOut: current.swappedOut,
+    name: today.name,
+    startedAt: today.startedAt,
+    at,
+    how,
+    nameOf: exerciseName,
+    groupOf: (id) => exerciseById(id)?.group,
+  });
+  const saved = savedSetCount(workout);
+  // Server builds: the last state of the sets is saved and the session marked stopped (or finished), before the
+  // record below is cleared, so the adapter's own "flag went off" branch finds no session to end twice.
+  live()?.workoutEnded(how, { session, today, swappedOut: current.swappedOut, at });
+  lastFinish = null;
+  setTodayWorkout({
+    finished: workout ? [workout, ...today.finished] : today.finished,
+    sets: {},
+    currentExercise: '',
+    startedAt: 0,
+  });
+  set({ removed: {}, swappedOut: [] });
+  setSession({ workoutInProgress: false, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
+  return saved;
 }
 
 /**

@@ -4,6 +4,10 @@
  * The controls stay in model-box.tsx: Play and Pause, Front, Side and Back, 0.5x and 1x, and the How to do it time
  * stamps, which arrive here as a new `at`.
  *
+ * Drag to turn (GYM-52.1): dragging left or right on the model turns it all the way around (360 degrees) and it
+ * keeps playing; dragging up and down still scrolls the page. A see-through layer over the canvas (testID model-drag)
+ * takes the drag, so the canvas never holds the touch the page needs to scroll. The angle maths is in turn.ts.
+ *
  * Low power: it draws only while playing, on screen and in the foreground; paused, it draws once per change. The pixel
  * ratio is capped at 1.5.
  *
@@ -20,18 +24,19 @@ import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, AppState, Platform, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, Platform, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { Button } from '@/components/button';
-import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
 import { ModelError, sizeText, type ModelFile, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
 import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
+import { cameraYaw, isSidewaysDrag, nearestView, turnAfterDrag } from './turn';
 
 /** A loaded model: the scene graph and its one animation clip (both from three.js, typed loosely). */
 type Loaded = { scene: object; clip: unknown; duration: number };
@@ -44,6 +49,8 @@ type Props = {
   model: ModelState;
   /** The time in the clip, sent about twice a second while playing, for the time shown and the suggestion box. */
   onTime: (at: number) => void;
+  /** The new turn in degrees when a drag ends (GYM-52.1); while dragging, the player turns the model by itself. */
+  onTurn: (turn: number) => void;
 };
 
 /**
@@ -185,12 +192,15 @@ function Scene({
   loaded,
   frame,
   model,
+  turn,
   seek,
   onTime,
 }: {
   loaded: Loaded;
   frame: ModelFrame;
   model: ModelState;
+  /** Degrees turned by dragging, live while the finger moves. */
+  turn: number;
   seek: { at: number; count: number };
   onTime: (at: number) => void;
 }) {
@@ -220,14 +230,16 @@ function Scene({
     invalidate();
   }, [seek, loaded, invalidate]);
 
-  // Front, Side or Back, refitted whenever the box changes size, with the parts that hide the body in that angle see-through.
+  // Front, Side or Back turned by the drag (GYM-52.1), refitted whenever the box changes size, with the parts that hide
+  // the body from the nearest library angle see-through.
   useEffect(() => {
     const key = model.angle === 'Front' ? 'front' : model.angle === 'Side' ? 'side' : 'back';
-    const view = frame.views[key];
-    showSeeThrough(loaded.scene, frame.seeThrough?.[key] ?? []);
+    const view = { ...frame.views[key], yaw: cameraYaw(frame.views[key].yaw, turn) };
+    const near = turn === 0 ? key : nearestView(view.yaw, frame.views, ['front', 'side', 'back'] as const);
+    showSeeThrough(loaded.scene, frame.seeThrough?.[near] ?? []);
     placeCamera(camera as Parameters<typeof placeCamera>[0], frame, view, size.width / Math.max(1, size.height));
     invalidate();
-  }, [camera, frame, loaded, model.angle, size.width, size.height, invalidate]);
+  }, [camera, frame, loaded, model.angle, turn, size.width, size.height, invalidate]);
 
   useFrame((_state: unknown, delta: number) => {
     const current = mixer.current;
@@ -250,7 +262,7 @@ function Scene({
   );
 }
 
-export function ModelPlayer({ slug, name, picture, frame, model, onTime }: Props) {
+export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn }: Props) {
   const [attempt, setAttempt] = useState(0);
   // The result of the newest load; a result for another model or an older attempt counts as still loading.
   const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean }>({ key: '' });
@@ -268,6 +280,102 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime }: Props
   const [focused, setFocused] = useState(true);
   const box = useRef<React.ComponentRef<typeof View>>(null);
   const reported = useRef(model.at);
+
+  // Drag to turn (GYM-52.1). While the finger moves the turn lives here, so only the canvas redraws; the page hears the
+  // final turn when the drag ends. The handlers read the newest values through `drag`.
+  const [dragTurn, setDragTurn] = useState<number | null>(null);
+  const turn = dragTurn ?? model.turn;
+  const dragArea = useRef<React.ComponentRef<typeof View>>(null);
+  const drag = useRef({ turn: model.turn, onTurn, width: 1, x: 0, y: 0, start: 0, now: 0, turning: false });
+  useEffect(() => {
+    drag.current.turn = model.turn;
+    drag.current.onTurn = onTurn;
+  });
+  /** A finger or the mouse went down at (x, y): remember it; nothing turns until it moves sideways. */
+  const dragDown = (x: number, y: number) => Object.assign(drag.current, { x, y, turning: false });
+  /** Starts turning once the move is sideways (up and down is left to the page, so it still scrolls). */
+  const dragWants = (x: number, y: number) => isSidewaysDrag(x - drag.current.x, y - drag.current.y);
+  const dragBegin = (x: number) => {
+    const now = drag.current;
+    now.turning = true;
+    now.start = now.turn;
+    now.now = turnAfterDrag(now.start, x - now.x, now.width);
+    setDragTurn(now.now);
+  };
+  const dragMove = (x: number) => {
+    const now = drag.current;
+    if (!now.turning) return;
+    now.now = turnAfterDrag(now.start, x - now.x, now.width);
+    setDragTurn(now.now);
+  };
+  const dragEnd = () => {
+    const now = drag.current;
+    if (!now.turning) return;
+    now.turning = false;
+    setDragTurn(null);
+    now.onTurn(now.now);
+  };
+  const dragRef = useRef({ dragDown, dragWants, dragBegin, dragMove, dragEnd });
+  useEffect(() => {
+    dragRef.current = { dragDown, dragWants, dragBegin, dragMove, dragEnd };
+  });
+
+  // On the web the responder system does not see a mouse or pen drag reliably (see shell/menu-overlay.tsx), so pointer
+  // listeners do it there, for the mouse, pens and touch. The move and release are watched on the whole window, so
+  // letting go outside the model still ends the turn. touch-action pan-y (styles.drag) keeps up-and-down page scrolling.
+  const hasDragArea = Boolean(loaded) && !error;
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !hasDragArea) return;
+    const node = dragArea.current as unknown as HTMLElement | null;
+    if (!node) return;
+    const handlers = () => dragRef.current;
+    const onDown = (down: PointerEvent) => {
+      if (down.pointerType === 'mouse' && down.button !== 0) return;
+      handlers().dragDown(down.clientX, down.clientY);
+      const onMove = (move: PointerEvent) => {
+        if (move.pointerId !== down.pointerId) return;
+        if (!drag.current.turning) {
+          if (!handlers().dragWants(move.clientX, move.clientY)) return;
+          handlers().dragBegin(move.clientX);
+        } else {
+          handlers().dragMove(move.clientX);
+        }
+        move.preventDefault();
+      };
+      const onUp = (up: PointerEvent) => {
+        if (up.pointerId !== down.pointerId) return;
+        window.removeEventListener('pointermove', onMove, true);
+        window.removeEventListener('pointerup', onUp, true);
+        window.removeEventListener('pointercancel', onUp, true);
+        handlers().dragEnd();
+      };
+      window.addEventListener('pointermove', onMove, true);
+      window.addEventListener('pointerup', onUp, true);
+      window.addEventListener('pointercancel', onUp, true);
+    };
+    node.addEventListener('pointerdown', onDown);
+    return () => node.removeEventListener('pointerdown', onDown);
+  }, [hasDragArea]);
+  // On phones the responder system does it: a tap or an up-and-down move is never taken, so the page scrolls.
+  const phoneDrag =
+    Platform.OS === 'web'
+      ? {}
+      : {
+          onTouchStart: (event: GestureResponderEvent) => dragDown(event.nativeEvent.pageX, event.nativeEvent.pageY),
+          onStartShouldSetResponder: () => false,
+          onMoveShouldSetResponderCapture: (event: GestureResponderEvent) => dragWants(event.nativeEvent.pageX, event.nativeEvent.pageY),
+          onMoveShouldSetResponder: (event: GestureResponderEvent) => dragWants(event.nativeEvent.pageX, event.nativeEvent.pageY),
+          // Returning true keeps a scroll view from taking the touch while turning (Android).
+          onResponderGrant: (event: GestureResponderEvent) => {
+            dragBegin(event.nativeEvent.pageX);
+            return true;
+          },
+          onResponderMove: (event: GestureResponderEvent) => dragMove(event.nativeEvent.pageX),
+          onResponderRelease: dragEnd,
+          onResponderTerminate: dragEnd,
+          // Once turning, keep the drag even if the finger drifts up or down.
+          onResponderTerminationRequest: () => false,
+        };
 
   useEffect(() => {
     let live = true;
@@ -359,16 +467,29 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime }: Props
       ) : (
         <>
           {loaded ? (
-            <DrawingError onError={setDrawError}>
-              <Canvas
-                style={styles.canvas}
-                frameloop={running ? 'always' : 'demand'}
-                dpr={[1, 1.5]}
-                gl={{ antialias: true, powerPreference: 'low-power' }}
-                camera={{ fov: 30, near: 0.05, far: 50, position: [3, 1.5, 3] }}>
-                <Scene loaded={loaded} frame={frame} model={model} seek={seek} onTime={send} />
-              </Canvas>
-            </DrawingError>
+            <View style={styles.canvas}>
+              <DrawingError onError={setDrawError}>
+                <Canvas
+                  style={styles.canvas}
+                  frameloop={running ? 'always' : 'demand'}
+                  dpr={[1, 1.5]}
+                  gl={{ antialias: true, powerPreference: 'low-power' }}
+                  camera={{ fov: 30, near: 0.05, far: 50, position: [3, 1.5, 3] }}>
+                  <Scene loaded={loaded} frame={frame} model={model} turn={turn} seek={seek} onTime={send} />
+                </Canvas>
+              </DrawingError>
+              <View
+                ref={dragArea}
+                style={styles.drag}
+                testID="model-drag"
+                accessibilityHint="Drag left or right to turn the model all the way around"
+                onLayout={(event) => {
+                  drag.current.width = event.nativeEvent.layout.width;
+                }}
+                {...({ dataSet: { turn: String(Math.round(turn)) } } as object)}
+                {...phoneDrag}
+              />
+            </View>
           ) : (
             <View style={styles.cover} testID="model-loading">
               {picture !== undefined ? <Image source={picture} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} /> : null}
@@ -405,6 +526,11 @@ const styles = StyleSheet.create({
     backgroundColor: SCENE_BACKGROUND,
   },
   canvas: { flex: 1 },
+  // Over the canvas. On the web: a grab hand, no text selection, and the browser keeps up-and-down page scrolling.
+  drag: {
+    position: 'absolute', top: 0, right: 0, bottom: 0, left: 0,
+    ...Platform.select({ web: { cursor: 'grab', touchAction: 'pan-y', userSelect: 'none' } as object, default: {} }),
+  },
   cover: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.lg },
   coverTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.text, textAlign: 'center' },
   center: { textAlign: 'center' },
@@ -420,7 +546,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.7)',
     maxWidth: '92%',
   },
-  loadingText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.text, flexShrink: 1 },
+  loadingText: { fontFamily: fonts.bodySemiBold, fontSize: textSize.body, color: colors.text, flexShrink: 1 },
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 4, backgroundColor: colors.line },
   barFill: { height: 4, backgroundColor: colors.accent },
 });

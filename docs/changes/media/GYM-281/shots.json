@@ -1,0 +1,13 @@
+{
+  "shots": [
+    { "name": "exercise-top", "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1", "steps": [ { "waitFor": "sets-card" }, { "wait": 1200 } ] },
+    { "name": "back-to-groups", "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1", "steps": [ { "waitFor": "today-plan" }, { "wait": 600 }, { "click": "today-plan-back" }, { "wait": 1200 } ] },
+    {
+      "name": "back-and-forth",
+      "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1",
+      "record": true,
+      "steps": [ { "waitFor": "today-plan" }, { "wait": 1200 }, { "click": "today-plan-back" }, { "wait": 1500 }, { "click": "step-exercises" }, { "wait": 1500 } ]
+    }
+  ],
+  "checks": ["python3 scripts/check-today-plan.py 10", "python3 scripts/check-exercise-order.py 10"]
+}

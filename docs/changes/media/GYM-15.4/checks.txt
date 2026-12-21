@@ -1,0 +1,10 @@
+$ python3 scripts/check-workout.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 207,
+ "fails": [
+  "phone empty suggestion sent"
+ ],
+ "notes": []
+}

@@ -422,12 +422,13 @@ export function deleteVideo(messageId: number) {
 }
 
 /**
- * Opens the AI coach from another screen.
+ * Gets the coach ready to be shown, without moving anywhere. Used by openCoach below, and by the
+ * Exercise page during a workout, which shows the coach as a sheet over itself (GYM-251).
  * `about`: Ask the coach on the Workout screen (GYM-133) puts "About (exercise name): " in the box,
  * in front of any draft so nothing typed is lost.
  * `critique`: Ask AI for a critique on the Leaderboard (GYM-78) shows the critique card.
  */
-export function openCoach(options: { about?: string; critique?: boolean } = {}) {
+export function prepareCoach(options: { about?: string; critique?: boolean } = {}) {
   const state = getCoach();
   const change: Partial<typeof state> = { critique: options.critique ?? false };
   if (options.about) {
@@ -439,5 +440,10 @@ export function openCoach(options: { about?: string; critique?: boolean } = {}) 
     change.focusRequest = state.focusRequest + 1;
   }
   setCoach(change);
+}
+
+/** Opens the AI coach from another screen (options as prepareCoach above). */
+export function openCoach(options: { about?: string; critique?: boolean } = {}) {
+  prepareCoach(options);
   open(screens.coach.path);
 }

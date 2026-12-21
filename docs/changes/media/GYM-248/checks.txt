@@ -1,0 +1,33 @@
+$ python3 scripts/check-back-trail.py 10
+{"checks": 141, "unit_tests_passed": 130, "runs": 10, "failed": 0}
+$ python3 scripts/check-back.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 81,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-back.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 81,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-back.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 81,
+ "failed": 0,
+ "fails": []
+}
+$ python3 scripts/check-pick.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 85,
+ "fails": []
+}

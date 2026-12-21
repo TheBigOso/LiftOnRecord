@@ -13,37 +13,45 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
-import { colors, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { pictureFor } from '@/exercises/top50';
 import { BannerAd } from '@/home/banner-ad';
-import { openCoach } from '@/coach/actions';
+import { openCoach, prepareCoach } from '@/coach/actions';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { exerciseById } from '@/pick/library';
 import { StandardPanel } from '@/pick/your-workout/standard-panel';
 import { setPicked, toggleStarred } from '@/pick/picks';
-import { open, useGoTo, useOpenGoPro } from '@/shell/navigate';
+import { open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { defaultGoal, goalFromInline } from '@/workout-settings/options';
 
 import { clipLength, hasModel, ModelBox, startingModel, type ModelState } from './model-box';
 import { Comments, Related, SuggestionBox, Videos, WhyItWorks, YourStats } from './sections';
+import { LogBar } from './log-bar';
+import { setsMostlyOut, type SetsPlace } from './log-bar-rules';
 import { RecordMessageBox } from './record-message';
 import { SaveOffline } from './save-offline';
 import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
+import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { exerciseName, finishWorkout, lastTime, markSwappedOut, startWorkout } from './store';
+import { TodayPlan } from './today-plan';
+import { todayPlanLine } from './today-plan-line';
 import { TodayTiles, HowTo } from './today-tiles';
 import { Chip, Note, Section } from './ui';
+import { opensAsSheet } from './sheet-rules';
+import { WorkoutSheet, type WorkoutSheetKind } from './workout-sheet';
 
 const showTestButtons = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
 type Jump = 'how' | 'sets' | 'why' | 'stats' | 'related' | 'videos' | 'comments';
 const jumps: { key: Jump; label: string }[] = [
-  { key: 'how', label: 'How to' },
   { key: 'sets', label: 'Log sets' },
+  { key: 'how', label: 'How to' },
   { key: 'why', label: 'Why it works' },
   { key: 'stats', label: 'Your stats' },
   { key: 'related', label: 'Easier, harder, similar' },
@@ -60,6 +68,12 @@ export function WorkoutScreen() {
   const openGoPro = useOpenGoPro();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const content = useRef<React.ComponentRef<typeof View>>(null);
+  // Where things sit in the main scroll, for the jump chips and the pinned logger (GYM-250).
+  // Kept in a ref so scrolling only renders the page again when the logger comes or goes.
+  const geo = useRef<SetsPlace>({ scrollY: 0, view: 0, contentY: 0, chips: 0, setsY: 0, setsHeight: 0 });
+  const [setsOut, setSetsOut] = useState(false);
+  const measure = (change: Partial<SetsPlace>) => setSetsOut(setsMostlyOut(Object.assign(geo.current, change)));
+  const [openRequest, setOpenRequest] = useState<{ index: number; stamp: number } | undefined>(undefined);
   const howRef = useRef<React.ComponentRef<typeof View>>(null);
   const setsRef = useRef<React.ComponentRef<typeof View>>(null);
   const whyRef = useRef<React.ComponentRef<typeof View>>(null);
@@ -71,6 +85,9 @@ export function WorkoutScreen() {
   const [howOpen, setHowOpen] = useState(false);
   const [gear, setGear] = useState(false);
   const [message, setMessage] = useState('');
+  // Coach or Stats open as a sheet over this page during a workout (GYM-251).
+  const [sheet, setSheet] = useState<WorkoutSheetKind | null>(null);
+  const closeSheet = useCallback(() => setSheet(null), []);
 
   const picks = session.pickedExercises;
   const inProgress = session.workoutInProgress;
@@ -114,8 +131,11 @@ export function WorkoutScreen() {
   const exercise = current ? exerciseById(current) : undefined;
   const name = current ? exerciseName(current) : '';
   const last = current ? lastTime(session, current, today.units) : undefined;
-  const historyEntry = session.history.find((item) => item.id === current);
   const rows = current ? setsFor(current, last, today) : [];
+  // The suggested weight beside the suggested reps for each set (GYM-282): the reps of the saved style and a
+  // weight worked out from last time for those reps and the goal's effort, so the goal and style both change it.
+  const goal = goalFromInline(session.goal) ?? defaultGoal;
+  const suggested = current ? suggestedSets(suggestionPlan(today, goal), rows.length, last) : [];
   const starred = session.starredExercises.includes(current);
 
   const show = (id: string) => {
@@ -134,7 +154,8 @@ export function WorkoutScreen() {
   const finish = () => {
     // Every Finish here (floating Finish, the strip, Finish: see your stats) can be undone on Stats (Ryan, 2026-12-08).
     if (!finishWorkout(session, { undo: true })) return;
-    open(`${screens.stats.path}?from=finish`);
+    // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
+    openAfterFinish(`${screens.stats.path}?from=finish`);
   };
   const toPick = (pickStep: 'groups' | 'exercises', addGroup?: string) => {
     const change: Parameters<typeof setSession>[0] = { pickStep };
@@ -155,6 +176,11 @@ export function WorkoutScreen() {
         () => {}
       )
     );
+  };
+  // The pinned logger's set line: back to Sets and reps with that set open to change it.
+  const openSet = (setIndex: number) => {
+    setOpenRequest((before) => ({ index: setIndex, stamp: (before?.stamp ?? 0) + 1 }));
+    jump('sets');
   };
   const addToToday = (id: string): boolean => {
     if (picks.includes(id)) return false;
@@ -247,7 +273,7 @@ export function WorkoutScreen() {
   );
 
   const chips = (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="jump-chips">
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="jump-chips" accessibilityLabel="Jump to a part of the page">
       {jumps.map((item) => (
         <Chip key={item.key} label={item.label} accessibilityLabel={`Jump to ${item.label}`} testID={`jump-${item.key}`} onPress={() => jump(item.key)} />
       ))}
@@ -290,6 +316,11 @@ export function WorkoutScreen() {
     </Section>
   ) : null;
 
+  // Today's groups and Back to muscle groups at the top of the page in a workout (Ryan, 2026-12-11, GYM-281 #971).
+  const todayPlan = !viewing && picks.length > 0 ? (
+    <TodayPlan line={todayPlanLine(session.selectedGroups, picks.map((id) => exerciseById(id)?.group))} onBack={() => toPick('groups')} />
+  ) : null;
+
   const modelBox = (
     <ModelBox
       slug={current}
@@ -312,7 +343,7 @@ export function WorkoutScreen() {
   );
   const nextId = index >= 0 && index < picks.length - 1 ? picks[index + 1] : undefined;
   const sets = (
-    <View ref={setsRef}>
+    <View ref={setsRef} onLayout={(e) => measure({ setsY: e.nativeEvent.layout.y, setsHeight: e.nativeEvent.layout.height })}>
       {viewing ? null : <RecordMessageBox />}
       {viewing ? (
         viewCard
@@ -333,15 +364,22 @@ export function WorkoutScreen() {
           inProgress={session.workoutInProgress}
           onGear={() => setGear(true)}
           // The coach's message box starts with "About (exercise name): " (GYM-133).
-          onAskCoach={() => openCoach({ about: name })}
+          onAskCoach={() => {
+            // During a workout the coach opens as a sheet over this page, so the set stays underneath (GYM-251).
+            if (!opensAsSheet(session.workoutInProgress)) return openCoach({ about: name });
+            prepareCoach({ about: name });
+            setSheet('coach');
+          }}
           onChecked={(setNumber) => noteSetChecked(current, setNumber)}
+          openRequest={openRequest}
+          suggested={suggested}
         />
       )}
     </View>
   );
   const why = (
     <View ref={whyRef}>
-      <WhyItWorks />
+      <WhyItWorks key={current} id={current} name={name} />
     </View>
   );
   const stats = (
@@ -349,11 +387,15 @@ export function WorkoutScreen() {
       <YourStats
         key={current}
         plan={session.plan}
+        id={current}
         name={name}
         units={today.units}
         rows={rows}
-        last={last && historyEntry ? { ...last, daysAgo: historyEntry.daysAgo } : undefined}
-        onAllStats={() => open(screens.stats.path)}
+        onAllStats={() => {
+          // During a workout Stats opens as a sheet over this page, on this exercise when Stats has it (GYM-251).
+          if (!opensAsSheet(inProgress)) return open(screens.stats.path);
+          setSheet('stats');
+        }}
         onGoPro={openGoPro}
       />
     </View>
@@ -370,33 +412,57 @@ export function WorkoutScreen() {
       </Videos>
     </View>
   );
-  const suggestion = <SuggestionBox key={current} at={model.at} />;
+  const suggestion = <SuggestionBox key={current} id={current} name={name} at={model.at} />;
   const comments = (
     <View ref={commentsRef}>
       <Comments key={current} id={current} profileName={session.profileName} />
     </View>
   );
 
+  // Phone: the pinned logger shows while the Sets and reps card is mostly out of view (GYM-250).
+  const showLogBar = !wide && !viewing && index >= 0 && setsOut;
+  const logBar = showLogBar ? (
+    <View style={styles.logBarSlot}>
+      <LogBar
+        key={current}
+        id={current}
+        rows={rows}
+        units={today.units}
+        nextName={nextId ? exerciseName(nextId) : undefined}
+        onBeforeLog={() => {
+          if (!session.workoutInProgress) startWorkout();
+        }}
+        onChecked={(setNumber) => noteSetChecked(current, setNumber)}
+        onOpenSet={openSet}
+        onNext={() => nextId && show(nextId)}
+      />
+    </View>
+  ) : null;
+
+  // Order from a workout (Ryan, 2026-12-11, GYM-283 #973): sets and reps first, then Picked for today, the 3D model,
+  // How to, Why it works and Your stats. The jump buttons come after those, then the rest of the page.
   let page: ReactNode;
   if (wide) {
+    // Two columns read left then right: sets and reps, Picked for today | 3D model, How to, Why it works, Your stats.
     page = (
       <>
         <View style={styles.columns}>
-          <View style={styles.column}>
-            {modelBox}
-            {why}
-            {videos}
-          </View>
-          <View style={styles.column}>
+          <View style={styles.column} testID="workout-column-first">
+            {sets}
             {startCard}
             {tiles}
             {saveOffline}
+          </View>
+          <View style={styles.column} testID="workout-column-second">
+            {modelBox}
             {howTo}
-            {sets}
+            {why}
             {stats}
           </View>
         </View>
+        {chips}
         {related}
+        {videos}
         {suggestion}
         {comments}
       </>
@@ -404,14 +470,15 @@ export function WorkoutScreen() {
   } else {
     page = (
       <>
+        {sets}
         {startCard}
-        {modelBox}
         {tiles}
         {saveOffline}
+        {modelBox}
         {howTo}
-        {sets}
         {why}
         {stats}
+        {chips}
         {related}
         {videos}
         {suggestion}
@@ -422,23 +489,32 @@ export function WorkoutScreen() {
 
   return (
     <View style={styles.root} testID={`screen-${screens.workout.number}`}>
-      <ScrollView ref={scroll} contentContainerStyle={[styles.body, wide && styles.bodyWide, inProgress && styles.bodyWithFinish]}>
-        <View ref={content} style={styles.stack}>
+      <ScrollView
+        ref={scroll}
+        scrollEventThrottle={32}
+        onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
+        onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
+        contentContainerStyle={[styles.body, wide && styles.bodyWide, inProgress && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
+        <View ref={content} style={styles.stack} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
+          {todayPlan}
           {strip}
           {heading}
-          {chips}
           <Note text={message} testID="workout-message" onPress={() => setMessage('')} />
           {page}
           <TestButtons />
         </View>
       </ScrollView>
+      {logBar}
       {inProgress ? (
-        <View style={wide ? styles.finishSlotWide : styles.finishSlot} pointerEvents="box-none">
+        <View
+          style={wide ? styles.finishSlotWide : [styles.finishSlot, showLogBar && styles.finishSlotAboveLogBar]}
+          pointerEvents="box-none">
           <Button label="Finish workout" variant="primary" testID="finish-workout" onPress={finish} style={styles.finishButton} />
         </View>
       ) : null}
       {/* The one Standard sets and reps panel, shared with Your workout (stream 2). */}
       <StandardPanel visible={gear} onClose={() => setGear(false)} />
+      {sheet ? <WorkoutSheet kind={sheet} exercise={current} onClose={closeSheet} /> : null}
     </View>
   );
 }
@@ -496,6 +572,9 @@ const styles = StyleSheet.create({
   chips: { gap: spacing.sm, paddingRight: spacing.lg },
   columns: { flexDirection: 'row', gap: spacing.lg, alignItems: 'flex-start' },
   column: { flex: 1, minWidth: 0, gap: spacing.lg },
+  bodyWithLogBar: { paddingBottom: 120 + layout.logBarHeight },
+  logBarSlot: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  finishSlotAboveLogBar: { bottom: layout.logBarHeight + spacing.md },
   finishSlot: { position: 'absolute', left: spacing.md, right: spacing.md, bottom: spacing.md },
   finishSlotWide: { position: 'absolute', right: spacing.xl, bottom: spacing.xl },
   finishButton: { minWidth: 220, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },

@@ -31,7 +31,8 @@ def compile_to(out):
             'target': 'es2022', 'module': 'nodenext', 'moduleResolution': 'nodenext', 'rootDir': SRC, 'outDir': out,
             'noCheck': True, 'isolatedModules': True, 'skipLibCheck': True, 'esModuleInterop': True,
         },
-        'files': [os.path.join(SRC, 'auth', 'auth.test.ts')],
+        # Every unit test in src/auth (auth.test.ts, and the small ones for the screen's own rules).
+        'files': sorted(os.path.join(SRC, 'auth', f) for f in os.listdir(os.path.join(SRC, 'auth')) if f.endswith('.test.ts')),
     }
     path = os.path.join(out, 'tsconfig.json')
     with open(path, 'w') as f:
@@ -43,11 +44,12 @@ def compile_to(out):
 
 
 def unit_tests(out, times):
-    test_file = os.path.join(out, 'auth', 'auth.test.js')
+    folder = os.path.join(out, 'auth')
+    test_files = sorted(os.path.join(folder, f) for f in os.listdir(folder) if f.endswith('.test.js'))
     passed_total = 0
     global checks
     for i in range(times):
-        r = subprocess.run(['node', '--test', '--test-reporter=tap', test_file], capture_output=True, text=True, cwd=out)
+        r = subprocess.run(['node', '--test', '--test-reporter=tap', *test_files], capture_output=True, text=True, cwd=out)
         passed = int((re.search(r'^# pass (\d+)', r.stdout, re.M) or [0, 0])[1])
         failed = int((re.search(r'^# fail (\d+)', r.stdout, re.M) or [0, 0])[1])
         passed_total += passed
@@ -56,15 +58,28 @@ def unit_tests(out, times):
     return passed_total
 
 
+# The two switches that may put the auth adapter in a bundle, both read as a literal in place (GYM-97):
+# EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone.
+SWITCH_TESTS = ("process.env.EXPO_PUBLIC_USE_SERVER === '1'", "process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'")
+# Any other process.env test in the condition would be a switch nobody has written down.
+ANY_ENV_TEST = re.compile(r"process\.env\.[A-Z0-9_]+\s*===\s*'[^']*'")
+
+
 def no_server_code_in_screens():
-    """The Sign in screen, session.ts and server/auth.ts load the adapter only behind the literal switch test."""
+    """The Sign in screen, session.ts and server/auth.ts load the adapter only behind the literal switch tests."""
     for rel in ('app/sign-in.tsx', 'state/session.ts', 'server/auth.ts'):
         text = open(os.path.join(SRC, rel), encoding='utf-8').read()
         for m in re.finditer(r"""require\(\s*['"]([^'"]*auth/(?:server|mfa|new-password))['"]\s*\)""", text):
-            before = text[max(0, m.start() - 160):m.start()]
-            # The literal flag right before the require: the build folds it before it collects requires, so the
-            # switch-off bundle drops the adapter (an imported or local serverBuild would not be folded).
-            ok("process.env.EXPO_PUBLIC_USE_SERVER === '1'" in before[-120:], f'{rel} requires {m.group(1)} without the literal switch test in front of it')
+            # The condition sits between the previous statement's end and the ternary's "?" before the require.
+            start = max(text.rfind(';', 0, m.start()), text.rfind('\n\n', 0, m.start()))
+            before = text[start + 1:m.start()] if start >= 0 else text[max(0, m.start() - 320):m.start()]
+            # The literal flags right before the require: the build folds them before it collects requires, so a
+            # bundle with both switches off drops the adapter (an imported or local serverBuild is not folded).
+            found = [t for t in SWITCH_TESTS if t in before]
+            ok(bool(found), f'{rel} requires {m.group(1)} without a literal switch test in front of it')
+            # No third switch may creep in: every env test in the condition must be one of the two above.
+            extra = [t for t in ANY_ENV_TEST.findall(before) if t not in SWITCH_TESTS]
+            ok(not extra, f'{rel} gates {m.group(1)} on an unknown switch: {extra}')
         for m in re.finditer(r"""^import\s+(type\s+)?[^;]*?from\s+['"]([^'"]*auth/(?:server|mfa|new-password))['"]""", text, re.M):
             ok(bool(m.group(1)), f'{rel} statically imports {m.group(2)}')
 

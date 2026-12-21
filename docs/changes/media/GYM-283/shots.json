@@ -1,0 +1,23 @@
+{
+  "shots": [
+    { "name": "exercise-top", "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1", "steps": [ { "waitFor": "sets-card" }, { "wait": 1200 } ] },
+    { "name": "set-open", "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1", "steps": [ { "waitFor": "sets-card" }, { "click": "set-1" }, { "wait": 800 } ] },
+    { "name": "exercise-full", "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1", "fullPage": true, "steps": [ { "waitFor": "sets-card" }, { "wait": 1500 } ] },
+    {
+      "name": "scroll-order",
+      "path": "/workout?exercises=barbell-bench-press,close-grip-dumbbell-press,dumbbell-floor-fly,dumbbell-pendlay-row&noAds=1",
+      "record": true,
+      "sizes": ["phone"],
+      "steps": [
+        { "waitFor": "sets-card" }, { "wait": 1200 },
+        { "click": "set-1" }, { "wait": 1200 },
+        { "scroll": "today-tiles", "wait": 1200 },
+        { "scroll": "model-box", "wait": 1200 },
+        { "scroll": "how-to", "wait": 1200 },
+        { "scroll": "why-it-works", "wait": 1200 },
+        { "scroll": "your-stats", "wait": 1500 }
+      ]
+    }
+  ],
+  "checks": ["python3 scripts/check-exercise-order.py 10"]
+}

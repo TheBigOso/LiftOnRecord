@@ -1,6 +1,8 @@
 -- Accounts: the plan is written only by the server; nobody can make themselves Pro; paid periods open and close
 -- (GYM-42.2, GYM-75.1, GYM-94.2, GYM-117, GYM-151). Rolls back at the end.
 \set ON_ERROR_STOP 1
+-- GYM-289.1: this test is about the Free plan, so it runs with the Pro-for-everyone switch off (the test rolls back).
+select public.service_set_pro_for_everyone(false);
 \set A 'a2000000-0000-0000-0000-000000000001'
 \set B 'a2000000-0000-0000-0000-000000000002'
 

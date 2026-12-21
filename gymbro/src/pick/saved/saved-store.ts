@@ -15,6 +15,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { setPicked } from '@/pick/picks';
+import { areaHidden } from '@/slim/slim-loop';
 import { useAuth } from '@/server/auth';
 import { setSession, type Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type PlannedSet } from '@/state/today-workout';
@@ -63,6 +64,15 @@ export type SavedStore = {
    * Recently removed workouts lists them and restores them with `restoreSaved`.
    */
   removed: RemovedSaved[];
+  /**
+   * The day each workout was last started from its detail screen, as YYYY-MM-DD, by store id (GYM-249).
+   * STAND-IN in both builds: saved_workouts has no last done column yet, so this lives on the device only.
+   */
+  lastDone: Record<string, string>;
+  /** The list has been read (always true with the switch off). False while the server build loads it. */
+  loaded: boolean;
+  /** The workout the detail screen shows: the one last opened, so a back button without ?id= lands on it. */
+  viewing: string;
 };
 
 function sets(count: number, reps: number, weight: number): PlannedSet[] {
@@ -81,7 +91,7 @@ const standInSaved: SavedWorkout[] = [
       { id: 'barbell-bench-press', sets: sets(4, 8, 155) },
       { id: 'dumbbell-bench-press', sets: sets(3, 10, 55) },
       { id: 'dumbbell-lateral-raise', sets: sets(3, 12, 20) },
-      { id: 'dumbbell-hammer-curl', sets: sets(3, 10, 30) },
+      { id: 'cable-pushdown', sets: sets(3, 12, 40) },
     ],
   },
   {
@@ -141,13 +151,25 @@ export function daysLeft(entry: RemovedSaved, now = Date.now()): number {
   return Math.max(0, keptDays - Math.floor((now - entry.removedAt) / dayMs));
 }
 
+/** STAND-IN: Push day was last done on 5 Dec; the unnamed one has not been done since it was saved. */
+const standInLastDone: Record<string, string> = { 'saved-push-day': '2026-12-05' };
+
 function starting(): SavedStore {
-  if (live?.serverOn()) return { saved: [], coachWorkout: null, asking: false, removed: [] };
-  const store: SavedStore = { saved: standInSaved, coachWorkout: null, asking: false, removed: standInRemoved() };
+  if (live?.serverOn()) return { saved: [], coachWorkout: null, asking: false, removed: [], lastDone: {}, loaded: false, viewing: '' };
+  const store: SavedStore = {
+    saved: standInSaved,
+    coachWorkout: null,
+    asking: false,
+    removed: standInRemoved(),
+    lastDone: { ...standInLastDone },
+    loaded: true,
+    viewing: '',
+  };
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const query = new URLSearchParams(window.location.search);
     if (query.get('saved') === '0') store.saved = [];
-    if (query.get('coach') === '1') store.coachWorkout = standInCoachWorkout;
+    // The slim app (GYM-314) hides the AI coach, so the coach row never fills, not even for a test picture.
+    if (query.get('coach') === '1' && !areaHidden('coach')) store.coachWorkout = standInCoachWorkout;
     if (query.get('removed') === '0') store.removed = [];
   }
   return store;
@@ -184,7 +206,7 @@ export function refreshSaved(userId: string, force = false): Promise<void> {
   if (refreshedFor && refreshedFor !== userId) {
     refreshedFor = '';
     coachServerId = null;
-    update({ saved: [], coachWorkout: null, removed: [] });
+    update({ saved: [], coachWorkout: null, removed: [], lastDone: {}, loaded: false, viewing: '' });
   }
   const server = live;
   refreshing = (async () => {
@@ -194,11 +216,13 @@ export function refreshSaved(userId: string, force = false): Promise<void> {
       coachServerId = loaded.coachId;
       refreshedFor = userId;
       refreshedAt = Date.now();
-      update({ saved: loaded.saved, coachWorkout: loaded.coach, removed: loaded.removed ?? current.removed });
+      update({ saved: loaded.saved, coachWorkout: areaHidden('coach') ? null : loaded.coach, removed: loaded.removed ?? current.removed });
     } catch (error) {
       console.warn('Saved workouts could not be read from the server', error);
     } finally {
       refreshing = null;
+      // The detail screen stops showing "Loading" and shows the workout, or that it is not there.
+      if (!current.loaded) update({ loaded: true });
     }
   })();
   return refreshing;
@@ -221,6 +245,22 @@ export function getSaved(): SavedStore {
   return current;
 }
 
+/**
+ * Told after every change to this store, for code outside React. src/save/saved-loop.ts (GYM-315) uses it to
+ * write the saved workouts, the removed ones and "Last done" to the device again. Returns the unsubscribe.
+ */
+export function subscribeSaved(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/**
+ * Puts the copy read back from the device into this store at start (GYM-315). Only the three fields that are the
+ * person's own data: `asking`, `loaded` and `viewing` are about the screen and are left as they are.
+ */
+export function hydrateSaved(part: Pick<SavedStore, 'saved' | 'removed' | 'lastDone'>) {
+  update({ saved: part.saved, removed: part.removed, lastDone: part.lastDone });
+}
+
 export function setSavedAsking(asking: boolean) {
   if (current.asking !== asking) update({ asking });
 }
@@ -236,13 +276,15 @@ export function convertWeight(weight: number, from: 'lb' | 'kg', to: 'lb' | 'kg'
 
 /** Accepting a coach workout replaces the one before it; null removes the row (GYM-177). */
 export function setCoachWorkout(workout: SavedWorkout | null) {
-  update({ coachWorkout: workout ? { ...workout, id: 'coach' } : null });
+  // With the AI coach hidden (GYM-314) nothing can be accepted from it, so the row stays empty.
+  const kept = areaHidden('coach') ? null : workout;
+  update({ coachWorkout: kept ? { ...kept, id: 'coach' } : null });
   if (!live?.serverOn()) return;
   // The coach row is changed in place on the server (same id), so the one coach row rule always holds.
-  if (workout) {
+  if (kept) {
     const serverId = coachServerId ?? live.newId();
     coachServerId = serverId;
-    void live.writeSaved(workout, { isCoach: true, serverId });
+    void live.writeSaved(kept, { isCoach: true, serverId });
   } else if (coachServerId) {
     void live.removeSaved(coachServerId);
     coachServerId = null;
@@ -327,6 +369,49 @@ export function restoreSaved(id: string) {
   }
   const workout = entry.workout.id === 'coach' ? { ...entry.workout, id: `saved-${Date.now()}` } : entry.workout;
   update({ removed, saved: [workout, ...current.saved.filter((item) => item.id !== workout.id)] });
+}
+
+/** The detail screen opened this workout (GYM-249). */
+export function setViewing(id: string) {
+  if (current.viewing !== id) update({ viewing: id });
+}
+
+/** A saved workout or the coach row by its store id, or null when it is not in the list (removed, or never was). */
+export function findSaved(id: string, store: SavedStore = current): SavedWorkout | null {
+  if (!id) return null;
+  if (id === 'coach') return store.coachWorkout;
+  return store.saved.find((item) => item.id === id) ?? null;
+}
+
+/** Start on the detail screen loaded it as today's workout: remembered as its last done day (GYM-249, stand-in). */
+export function markStarted(id: string, day = dayKeyOf()) {
+  update({ lastDone: { ...current.lastDone, [id]: day } });
+}
+
+/**
+ * Edit on the detail screen (GYM-249): a new name and exercise list, in their new order. Keeps its id, saved day
+ * and unit. With the switch on the same row is written again through the sync engine (saveSavedWorkout keeps
+ * the order as positions and marks dropped exercises deleted). Returns the changed workout, or null when gone.
+ */
+export function updateSaved(id: string, change: { name: string; groups: string[]; exercises: SavedExercise[] }): SavedWorkout | null {
+  const before = findSaved(id);
+  if (!before) return null;
+  const workout: SavedWorkout = {
+    ...before,
+    name: change.name.trim().slice(0, 80),
+    groups: change.groups,
+    exercises: change.exercises.map((exercise) => ({ id: exercise.id, sets: exercise.sets.map((set) => ({ ...set, done: false })) })),
+  };
+  if (id === 'coach') update({ coachWorkout: workout });
+  else update({ saved: current.saved.map((item) => (item.id === id ? workout : item)) });
+  if (live?.serverOn()) {
+    if (id === 'coach') {
+      if (coachServerId) void live.writeSaved(workout, { isCoach: true, serverId: coachServerId });
+    } else {
+      void live.writeSaved(workout);
+    }
+  }
+  return workout;
 }
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

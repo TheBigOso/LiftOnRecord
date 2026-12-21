@@ -11,6 +11,7 @@ import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { areaHidden } from '@/slim/slim-loop';
 import type { PlannedSet } from '@/state/today-workout';
 
 import {
@@ -28,6 +29,7 @@ import {
   upNextIndex,
 } from './sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
+import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
 function rowName(rows: PlannedSet[], index: number) {
@@ -48,6 +50,8 @@ export function SetsCard({
   onAskCoach,
   inProgress,
   onChecked,
+  openRequest,
+  suggested,
 }: {
   id: string;
   name: string;
@@ -66,8 +70,18 @@ export function SetsCard({
   inProgress: boolean;
   /** After a set is checked off, with its number from 1 (the record message, GYM-203). */
   onChecked?: (setNumber: number) => void;
+  /** Opens a set's editor from outside, for example the pinned logger's set line (GYM-250). */
+  openRequest?: { index: number; stamp: number };
+  /** The suggested weight and reps for each set (GYM-282). */
+  suggested?: Suggestion[];
 }) {
   const [open, setOpen] = useState(-1);
+  // Only a new request opens a set; later changes to the rows do not.
+  const [seenRequest, setSeenRequest] = useState(openRequest?.stamp ?? 0);
+  if (openRequest && openRequest.stamp !== seenRequest) {
+    setSeenRequest(openRequest.stamp);
+    if (openRequest.index < rows.length) setOpen(openRequest.index);
+  }
   const [message, setMessage] = useState('');
   const [countDraft, setCountDraft] = useState<string | null>(null);
   const upNext = upNextIndex(rows);
@@ -174,7 +188,7 @@ export function SetsCard({
           style={styles.countBox}
         />
         <StepButton sign="+" label="One more set" testID="sets-more" onPress={more} />
-        <Text style={[type.body, styles.countWord]}>sets</Text>
+        <Text style={[type.bodyBold, styles.countWord]}>sets</Text>
       </View>
       <Note text={message} testID="sets-message" onPress={() => setMessage('')} />
 
@@ -187,6 +201,7 @@ export function SetsCard({
             rows={rows}
             units={units}
             last={last}
+            suggestion={suggested?.[index]}
             upNext={index === upNext}
             open={open === index}
             onToggle={() => setOpen(open === index ? -1 : index)}
@@ -202,7 +217,11 @@ export function SetsCard({
       ) : inProgress ? (
         <Button label="Finish: see your stats" variant="primary" testID="sets-finish" onPress={onFinish} lines={2} />
       ) : null}
-      <LinkButton label="Ask the coach about this exercise" testID="ask-coach" onPress={onAskCoach} />
+      {/* The slim app (GYM-314) hides the AI coach, so the Exercise page does not offer it. One line in
+          src/slim/slim-loop.ts brings this link and its sheet back. */}
+      {areaHidden('coach') ? null : (
+        <LinkButton label="Ask the coach about this exercise" testID="ask-coach" onPress={onAskCoach} />
+      )}
     </Section>
   );
 }
@@ -213,6 +232,7 @@ function SetRow({
   rows,
   units,
   last,
+  suggestion,
   upNext,
   open,
   onToggle,
@@ -225,6 +245,7 @@ function SetRow({
   rows: PlannedSet[];
   units: 'lb' | 'kg';
   last?: { sets: number; reps: number; weight: number };
+  suggestion?: Suggestion;
   upNext: boolean;
   open: boolean;
   onToggle: () => void;
@@ -234,12 +255,17 @@ function SetRow({
 }) {
   const label = rowName(rows, index);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
-  const lastLine = last ? `Last time: ${last.weight > 0 ? `${formatNumber(last.weight)} ${units}` : 'bodyweight'} × ${last.reps}` : 'Not done before';
+  // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
+  const lastLine = lastTimeText(row, units, last);
   return (
     <View style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={open ? `Close ${label}` : `${label}: ${numbers}${row.done ? ', done' : upNext ? ', up next' : ''}. Change weight and reps`}
+        accessibilityLabel={
+          open
+            ? `Close ${label}`
+            : `${label}: ${numbers}${row.done ? ', done' : upNext ? ', up next' : ''}.${suggestion ? ` ${suggestedLabel(suggestion, units)}.` : ''} Change weight and reps`
+        }
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         testID={`set-${index + 1}`}
@@ -250,45 +276,66 @@ function SetRow({
         </View>
         <View style={styles.rowText}>
           <View style={styles.rowTitleLine}>
-            <Text style={type.bodyBold}>{label}</Text>
+            {/* Sets in orange, weight and reps in white, so they read apart (GYM-283). */}
+            <Text style={styles.setLabel} testID={`set-label-${index + 1}`}>
+              {label}
+            </Text>
             {upNext ? (
               <View style={styles.badge} testID={`set-up-next-${index + 1}`}>
                 <Text style={styles.badgeText}>Up next</Text>
               </View>
             ) : null}
           </View>
-          <Text style={type.body} testID={`set-numbers-${index + 1}`}>
+          <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
             {numbers}
           </Text>
+          {suggestion ? (
+            // The suggested weight beside the suggested reps, from the goal and style (GYM-282).
+            // The pair keeps the weight and the reps on one line, even at 320 px (GYM-282.1).
+            <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
+              <Text style={styles.suggestedLabel}>Suggested</Text>
+              <View style={styles.suggestedPair}>
+                <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-weight-${index + 1}`}>
+                  {suggestedWeightText(suggestion, units)}
+                </Text>
+                <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-reps-${index + 1}`}>
+                  {suggestedRepsText(suggestion)}
+                </Text>
+              </View>
+            </View>
+          ) : null}
           <Text style={type.small}>{lastLine}</Text>
         </View>
       </Pressable>
       {open ? (
         <View style={styles.editor} testID={`set-editor-${index + 1}`}>
-          <NumberLine
-            what="weight"
-            label={`Weight, ${units}`}
-            value={row.weight}
-            index={index}
-            onStep={(direction) => onChange({ weight: stepWeight(row.weight, units, direction) })}
-            parse={(typed) => parseWeight(typed, units)}
-            onValue={(weight) => onChange({ weight })}
-            onMessage={onMessage}
-            lessLabel="Less weight"
-            moreLabel="More weight"
-          />
-          <NumberLine
-            what="reps"
-            label="Reps"
-            value={row.reps}
-            index={index}
-            onStep={(direction) => onChange({ reps: stepReps(row.reps, direction) })}
-            parse={parseReps}
-            onValue={(reps) => onChange({ reps })}
-            onMessage={onMessage}
-            lessLabel="Less reps"
-            moreLabel="More reps"
-          />
+          {/* Weight and reps side by side, on a phone too (GYM-283). */}
+          <View style={styles.numberPair} testID={`set-number-pair-${index + 1}`}>
+            <NumberLine
+              what="weight"
+              label={`Weight, ${units}`}
+              value={row.weight}
+              index={index}
+              onStep={(direction) => onChange({ weight: stepWeight(row.weight, units, direction) })}
+              parse={(typed) => parseWeight(typed, units)}
+              onValue={(weight) => onChange({ weight })}
+              onMessage={onMessage}
+              lessLabel="Less weight"
+              moreLabel="More weight"
+            />
+            <NumberLine
+              what="reps"
+              label="Reps"
+              value={row.reps}
+              index={index}
+              onStep={(direction) => onChange({ reps: stepReps(row.reps, direction) })}
+              parse={parseReps}
+              onValue={(reps) => onChange({ reps })}
+              onMessage={onMessage}
+              lessLabel="Less reps"
+              moreLabel="More reps"
+            />
+          </View>
           <View style={styles.editorButtons}>
             {!row.done ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
             <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />
@@ -332,26 +379,28 @@ function NumberLine({
       onMessage(parsed.error);
       return;
     }
+    // An accepted number clears the old line, so a refusal message never sits over a good number (GYM-283 validation, problem 1).
+    onMessage('');
     onValue(parsed.value);
   };
   return (
-    <View style={styles.numberLine}>
+    <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
       <Text style={[type.label, styles.numberLabel]}>{label}</Text>
+      <TextInput
+        accessibilityLabel={`${label}, set ${index + 1}`}
+        testID={`set-${what}-${index + 1}`}
+        value={draft ?? String(value)}
+        onChangeText={setDraft}
+        onFocus={() => setDraft(String(value))}
+        onBlur={commit}
+        onSubmitEditing={commit}
+        inputMode="decimal"
+        keyboardType="decimal-pad"
+        selectTextOnFocus
+        style={styles.numberBox}
+      />
       <View style={styles.numberControls}>
         <StepButton sign="-" label={lessLabel} testID={`set-${what}-less-${index + 1}`} onPress={() => onStep(-1)} />
-        <TextInput
-          accessibilityLabel={`${label}, set ${index + 1}`}
-          testID={`set-${what}-${index + 1}`}
-          value={draft ?? String(value)}
-          onChangeText={setDraft}
-          onFocus={() => setDraft(String(value))}
-          onBlur={commit}
-          onSubmitEditing={commit}
-          inputMode="decimal"
-          keyboardType="decimal-pad"
-          selectTextOnFocus
-          style={styles.numberBox}
-        />
         <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => onStep(1)} />
       </View>
     </View>
@@ -368,35 +417,42 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.bodyBold,
     fontSize: 20,
-    color: colors.text,
+    color: colors.accent,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: colors.accent,
     backgroundColor: colors.background,
   },
-  countWord: { marginLeft: spacing.xs },
+  countWord: { marginLeft: spacing.xs, color: colors.accent },
   rows: { gap: spacing.sm },
   row: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceRaised, overflow: 'hidden' },
   rowDone: { borderColor: '#3A3A3A' },
   rowNext: { borderColor: colors.accent },
   rowOpen: { backgroundColor: '#202020' },
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, minHeight: touchTarget + 12 },
-  check: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: colors.textMuted, alignItems: 'center', justifyContent: 'center' },
+  check: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   checkOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   checkMark: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.onAccent },
-  checkNumber: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.textMuted },
+  checkNumber: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
+  setLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.accent },
+  setNumbers: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.text },
   rowText: { flex: 1, minWidth: 0, gap: 2 },
   rowTitleLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   badge: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 6, paddingVertical: 1 },
   badgeText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
+  suggested: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: spacing.md, rowGap: 2 },
+  // The weight and the reps never split across two lines, however narrow the screen is (GYM-282.1).
+  suggestedPair: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'nowrap', columnGap: spacing.md, flexShrink: 0 },
+  suggestedLabel: { ...type.small, color: colors.textMuted },
+  suggestedValue: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
   editor: { gap: spacing.md, padding: spacing.md, paddingTop: 0 },
-  numberLine: { gap: spacing.xs },
-  numberLabel: {},
-  numberControls: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  numberPair: { flexDirection: 'row', gap: spacing.md },
+  numberLine: { flex: 1, minWidth: 0, gap: spacing.xs },
+  numberLabel: { color: colors.text },
+  numberControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   numberBox: {
-    flex: 1,
+    alignSelf: 'stretch',
     minWidth: 0,
-    maxWidth: 160,
     minHeight: touchTarget + 4,
     textAlign: 'center',
     fontFamily: fonts.bodyBold,

@@ -21,9 +21,11 @@ import { SidePanel } from './side-panel';
 import { useCoach } from './store';
 import { VideoSheet } from './video-sheet';
 
-export function CoachScreen() {
+/** `inSheet`: shown in the sheet over a workout (GYM-251). The sheet is narrow, so it always uses the phone layout. */
+export function CoachScreen({ inSheet = false }: { inSheet?: boolean } = {}) {
   const session = useSession();
-  const size = useScreenSize();
+  const screenSize = useScreenSize();
+  const size = inSheet ? 'phone' : screenSize;
   const wide = size !== 'phone';
   const coach = useCoach();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);

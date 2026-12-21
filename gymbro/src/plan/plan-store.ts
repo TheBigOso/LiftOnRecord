@@ -12,6 +12,7 @@
  * the server code is not in the bundle, and everything below works as before.
  */
 
+import { planFor } from './everyone-pro';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
@@ -130,7 +131,7 @@ export function canBuyForReal(): boolean {
 function applyFacts(facts: PlanFacts) {
   const period = facts.period ?? current.proKind;
   setPlanState({ proKind: period, renewsAt: facts.renewsAt, store: facts.store });
-  setSession({ plan: facts.plan, proPeriod: period, proEndsInDays: facts.proEndsInDays });
+  setSession({ plan: planFor(facts.plan), proPeriod: period, paidPro: facts.plan === 'pro', proEndsInDays: facts.proEndsInDays });
 }
 
 let lastRead = 0;

@@ -1,0 +1,25 @@
+$ python3 scripts/check-home-layout.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 50, "failed": 0}
+$ python3 scripts/check-calendar.py 10
+{"checks": 11, "runs": 10, "unit_tests_passed": 160, "failed": 0}
+$ python3 scripts/check-home.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 205,
+ "fails": []
+}
+$ python3 scripts/check-home.py tablet 1
+{
+ "size": "tablet",
+ "reps": 1,
+ "checks": 210,
+ "fails": []
+}
+$ python3 scripts/check-home.py desktop 1
+{
+ "size": "desktop",
+ "reps": 1,
+ "checks": 210,
+ "fails": []
+}

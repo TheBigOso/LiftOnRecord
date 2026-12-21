@@ -1,0 +1,286 @@
+{
+  "shots": [
+    {
+      "name": "exercise-stats-90d",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-barbell-bench-press"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "your-stats"
+        },
+        {
+          "scroll": "stats-chart",
+          "wait": 600
+        }
+      ],
+      "settle": 1500
+    },
+    {
+      "name": "exercise-stats-7d",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-barbell-bench-press"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "your-stats"
+        },
+        {
+          "click": "range-7d"
+        },
+        {
+          "scroll": "stats-chart",
+          "wait": 600
+        }
+      ],
+      "settle": 1500
+    },
+    {
+      "name": "exercise-stats-1d",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-barbell-bench-press"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "your-stats"
+        },
+        {
+          "click": "range-1d"
+        },
+        {
+          "scroll": "stats-chart",
+          "wait": 600
+        }
+      ],
+      "settle": 1500
+    },
+    {
+      "name": "exercise-stats-new",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-dumbbell-lateral-raise"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "your-stats"
+        },
+        {
+          "scroll": "stats-chart",
+          "wait": 600
+        }
+      ],
+      "settle": 1500
+    },
+    {
+      "name": "exercise-stats-slider",
+      "path": "/?plan=pro&noAds=1",
+      "steps": [
+        {
+          "click": "fav-row-barbell-bench-press"
+        },
+        {
+          "waitFor": "view-add"
+        },
+        {
+          "click": "view-add"
+        },
+        {
+          "waitFor": "set-1"
+        },
+        {
+          "click": "set-1"
+        },
+        {
+          "click": "set-done-1"
+        },
+        {
+          "click": "set-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-weight-more-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-reps-less-2"
+        },
+        {
+          "click": "set-done-2"
+        },
+        {
+          "scroll": "your-stats"
+        },
+        {
+          "click": "range-1d",
+          "wait": 700
+        },
+        {
+          "drag": [
+            "range-slider",
+            -140
+          ],
+          "wait": 700
+        },
+        {
+          "drag": [
+            "range-slider",
+            160
+          ],
+          "wait": 900
+        },
+        {
+          "click": "range-7d",
+          "wait": 900
+        }
+      ],
+      "record": true,
+      "settle": 1500
+    },
+    {
+      "name": "leaderboard-range",
+      "path": "/leaderboard?plan=pro&noAds=1",
+      "steps": [
+        {
+          "scroll": "range-slider"
+        },
+        {
+          "click": "range-1y",
+          "wait": 600
+        }
+      ],
+      "settle": 1500
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-stats-server.py 10",
+    "python3 scripts/check-workout.py phone 1",
+    "python3 scripts/check-leaderboard.py phone 1"
+  ]
+}
