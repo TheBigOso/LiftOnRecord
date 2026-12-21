@@ -327,8 +327,8 @@
    "name": "Old issues with no home on the diagram",
    "controls": [
     {
-     "label": "Old exercise animation issues from 2026-11-26 (issues #1 to #62 and #74 to #88): 51 still open, 26 closed",
-     "does": "These 77 issues come from the first ten exercise animations and the old player, before the app tickets: fetch, video and research steps for each exercise, six platform issues, six release issues and fifteen player and exercise fixes. They are not app ideas, so they have no control on a screen. The work they describe now lives in GYM-39, GYM-40 and the exercise content pipeline. Question for you: close the 51 open ones?",
+     "label": "Old exercise animation issues from 2026-11-26 (issues #1 to #62 and #74 to #88): 29 still open, 48 closed",
+     "does": "These 77 issues come from the first ten exercise animations and the old player, before the app tickets: fetch, video and research steps for each exercise, six platform issues, six release issues and fifteen player and exercise fixes. They are not app ideas, so they have no control on a screen. The work they describe now lives in GYM-39, GYM-40 and the exercise content pipeline. Question for you: close the 51 open ones? Counted again on 2026-12-20: 29 open, 48 closed, down from 51 open on 2026-12-14.",
      "tickets": [
       "GYM-39",
       "GYM-40"
@@ -338,8 +338,20 @@
      "answers": [],
      "status": "covered",
      "plan": "both",
-     "added": "2026-12-12",
+     "added": "2026-12-20",
      "state": "old"
+    },
+    {
+     "label": "Bug: the \"Not trained lately\" more button on Stats has no accessible name (GYM-287, issue #1019)",
+     "does": "Open bug found by independent validation on 2026-12-12 and still open on 2026-12-20. The control with test id not-trained-more on Stats has no accessible name, so a screen reader calls it an unnamed button and check-stats.py fails 8 checks at phone size. Its ticket, GYM-287, is in the GYM-285 to GYM-301 band that is not on the diagram yet, so the issue sits here until that band is drawn in.",
+     "tickets": [],
+     "kind": "note",
+     "goes_to": "Stats",
+     "answers": [],
+     "status": "covered",
+     "plan": "both",
+     "added": "2026-12-20",
+     "state": "talk"
     }
    ]
   }

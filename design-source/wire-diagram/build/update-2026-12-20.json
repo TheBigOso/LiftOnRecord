@@ -1,0 +1,385 @@
+{
+ "day": "2026-12-20",
+ "ticket": "GYM-323",
+ "about": "What changed between 2026-12-14 and 2026-12-20, all of it merged into main. Same verbs as rework-2026-12-14.json (new_boards, purposes, section_names, section_order, changed, relabel_everywhere, add_after_everywhere, ticket_notes), plus one more: hidden. hidden marks what GYM-314 took off the live app. It is NOT the same as removed: a hidden control keeps its wording and where it leads, is dimmed rather than struck through, and says that it is still in the code behind one switch. Nothing here deletes anything. Order inside one file: removed, then relabel_everywhere, then changed, then hidden, then add_after_everywhere, section names and purposes. The rename runs before the hiding so that a hidden control still begins \"Hidden on ...\".",
+ "new_boards": [
+  {
+   "board": "CheckEmail",
+   "number": "1a",
+   "title": "Check your email",
+   "after": "Main",
+   "purpose": "Built on 2026-12-20 (GYM-317). The step Create account ends on. It names the address in full, exactly as it was typed, so a typo is there to be seen, and carries the Send the confirmation again button (GYM-316). Confirm email is on in Supabase and stays on, by Ryan's choice: \"i want to confirm the email that way i know its you and i dont have to deal with people saying someone took my email.\" Three parts of it are still open: fixing a mistyped address (GYM-318), the link opening the app (GYM-319), and an expired or used link (GYM-320)."
+  }
+ ],
+ "purposes": {
+  "Main": "Sign in, and the steps that hang off it: Create account, Forgot password and, since 2026-12-20, Check your email (GYM-317). Real sign-in against Supabase runs here from 2026-12-20 behind its own narrow switch, EXPO_PUBLIC_USE_SERVER_AUTH (GYM-97, gymbro/src/server/sign-in-switch.ts), while the other fifteen server areas stay asleep. Confirm email is on in Supabase and stays on, by Ryan's choice."
+ },
+ "section_names": [],
+ "section_order": {},
+ "removed": [],
+ "changed": [
+  {
+   "board": "Home",
+   "section": "Navigation",
+   "label": "Home",
+   "tickets": [
+    "GYM-307"
+   ],
+   "note": "Built on 2026-12-20. First of the three buttons on the bar."
+  },
+  {
+   "board": "Home",
+   "section": "Navigation",
+   "label": "Muscle group",
+   "tickets": [
+    "GYM-307",
+    "GYM-308"
+   ],
+   "note": "Built on 2026-12-20. Second of the three buttons on the bar, where Social used to be."
+  },
+  {
+   "board": "Home",
+   "section": "Navigation",
+   "label": "Workout",
+   "tickets": [
+    "GYM-307"
+   ],
+   "note": "Built on 2026-12-20. Third and last of the three buttons on the bar."
+  },
+  {
+   "board": "Main",
+   "section": "Messages on the screen",
+   "label": "Check your email message",
+   "tickets": [
+    "GYM-316",
+    "GYM-317"
+   ],
+   "note": "Built on 2026-12-20. Confirm email is on in Supabase and stays on, by Ryan's choice, so an unconfirmed person signing in is told \"Confirm your email first: tap the link we sent you.\" with a Send the confirmation again button under it (GYM-316), and Create account ends on Check your email (GYM-317)."
+  },
+  {
+   "board": "Home",
+   "section": "Today card",
+   "label": "Workout in progress card",
+   "tickets": [
+    "GYM-315"
+   ],
+   "note": "Changed on 2026-12-20 by GYM-315: the workout in progress is kept on the device, so this card is still here after the app is closed and opened again."
+  }
+ ],
+ "relabel_everywhere": [
+  {
+   "find": "gymbro",
+   "replace": "MusclePicker",
+   "tickets": [
+    "GYM-313"
+   ],
+   "expect": 23,
+   "only_if": "^(?!.*gymbro-dev)",
+   "note": "Renamed on 2026-12-20 by GYM-313: the app is MusclePicker (musclepicker.com). The Supabase project keeps the name gymbro-dev, and the 3D player keeps the name RepRig. Only the screen boards are renamed here: the back end, process and Future lanes are written from the ticket records themselves, and the Supabase project keeps the name gymbro-dev."
+  },
+  {
+   "find": ", Leaderboards, AI coach",
+   "replace": "",
+   "tickets": [
+    "GYM-307",
+    "GYM-314"
+   ],
+   "expect": 16,
+   "only_if": "Home, Muscle group, Workout",
+   "note": "Built on 2026-12-20, but as three buttons, not five: Home, Muscle group and Workout. GYM-314 hides Leaderboards and the AI coach, so they are off the bar, the tablet rail and the computer side menu until those two areas come back (gymbro/src/shell/routes.ts mainButtons, slim-loop.ts mainPlaceHidden). The five-button bar Ryan asked for on 2026-12-14 is recorded on GYM-307 and ships then."
+  }
+ ],
+ "add_after_everywhere": [],
+ "hidden": [
+  {
+   "area": "ads",
+   "title": "Ads",
+   "why": "Ryan, 2026-12-19: \"no ads no leaderboard nothing extra.\"",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "AdVideo"
+   ],
+   "sections": [
+    [
+     "Home",
+     "Banner ad"
+    ]
+   ],
+   "controls": [],
+   "matches": []
+  },
+  {
+   "area": "pro",
+   "title": "The Pro card and the plan lines",
+   "why": "The Pro card, the Go Pro screen and the plan line come off while the app is the core loop. GYM-289 already gives everyone Pro.",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Paywall"
+   ],
+   "sections": [
+    [
+     "Menu",
+     "Plan line"
+    ],
+    [
+     "Profile",
+     "Plan and payments"
+    ]
+   ],
+   "controls": [
+    [
+     "Home",
+     "Today card",
+     "Pro ends card (last 14 days of a cancelled Pro)"
+    ],
+    [
+     "Profile",
+     "Contacts, settings and sign-in",
+     "Settings card: Manage subscription"
+    ],
+    [
+     "Profile",
+     "Contacts, settings and sign-in",
+     "Settings card: Pro ending notice"
+    ],
+    [
+     "Profile",
+     "Contacts, settings and sign-in",
+     "Plan line: Pro, free for now, and no Manage subscription"
+    ]
+   ],
+   "matches": [
+    {
+     "section": "Navigation",
+     "match": "^Go Pro or plan line",
+     "expect": 7
+    }
+   ]
+  },
+  {
+   "area": "leaderboard",
+   "title": "The Leaderboard",
+   "why": "Ryan, 2026-12-19: \"no ads no leaderboard nothing extra.\" The bottom button, the screen and the small block on Home all go.",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Board"
+   ],
+   "sections": [
+    [
+     "Home",
+     "Leaderboards (small)"
+    ]
+   ],
+   "controls": [
+    [
+     "Profile",
+     "Contacts, settings and sign-in",
+     "Settings card: Leaderboard opens sorted by"
+    ]
+   ],
+   "matches": [
+    {
+     "section": "Navigation",
+     "match": "^Leaderboards?( \\(.*\\))?$",
+     "expect": 1
+    }
+   ]
+  },
+  {
+   "area": "social",
+   "title": "Social, Friends and Coaches",
+   "why": "Social, the Friends lines and the Coaches card all go together: with nothing shared there is nothing for them to show.",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Social"
+   ],
+   "sections": [
+    [
+     "Profile",
+     "What friends can see"
+    ],
+    [
+     "Profile",
+     "What the world can see"
+    ]
+   ],
+   "controls": [
+    [
+     "Menu",
+     "Menu lines",
+     "Friends"
+    ],
+    [
+     "Menu",
+     "Menu lines",
+     "Social"
+    ],
+    [
+     "Menu",
+     "Menu lines",
+     "Privacy"
+    ],
+    [
+     "Profile",
+     "Contacts, settings and sign-in",
+     "Contacts card: contacts switch"
+    ],
+    [
+     "Profile",
+     "Contacts, settings and sign-in",
+     "Contacts card: Delete my contact matches"
+    ]
+   ],
+   "matches": [
+    {
+     "section": "Navigation",
+     "match": "^Social( \\(.*\\))?$",
+     "expect": 4
+    },
+    {
+     "section": "Navigation",
+     "match": "^Friends( \\(.*\\))?$",
+     "expect": 4
+    },
+    {
+     "section": "Navigation",
+     "match": "^Privacy( \\(.*\\))?$",
+     "expect": 1
+    }
+   ]
+  },
+  {
+   "area": "coach",
+   "title": "The AI coach",
+   "why": "Ryan, 2026-12-19: \"nothing extra.\" The bottom button, the screen and the coach sheet on the Exercise page go.",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Coach"
+   ],
+   "sections": [],
+   "controls": [
+    [
+     "Menu",
+     "Menu lines",
+     "AI coach (New tag)"
+    ],
+    [
+     "Menu",
+     "Computer side menu only",
+     "AI coach"
+    ]
+   ],
+   "matches": [
+    {
+     "section": "Navigation",
+     "match": "^AI coach( \\(.*\\))?$",
+     "expect": 1
+    }
+   ]
+  },
+  {
+   "area": "weightClass",
+   "title": "The weight class sheet",
+   "why": "It only exists to sort the Leaderboard, which is hidden.",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "WeightClass"
+   ],
+   "sections": [],
+   "controls": [],
+   "matches": []
+  },
+  {
+   "area": "progressPhotos",
+   "title": "Progress photos",
+   "why": "Ryan, 2026-12-19: \"nothing extra.\"",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Photos"
+   ],
+   "sections": [
+    [
+     "Profile",
+     "Progress photos"
+    ]
+   ],
+   "controls": [],
+   "matches": []
+  },
+  {
+   "area": "joining",
+   "title": "Joining: the Consent screens",
+   "why": "The screens a person goes through to join friends and sharing. They come back with Social.",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Consent"
+   ],
+   "sections": [],
+   "controls": [],
+   "matches": []
+  },
+  {
+   "area": "developer",
+   "title": "The Developer panel",
+   "why": "Ryan, 2026-12-19: \"nothing extra.\"",
+   "tickets": [
+    "GYM-314"
+   ],
+   "boards": [
+    "Dev"
+   ],
+   "sections": [],
+   "controls": [
+    [
+     "Menu",
+     "Bottom of the menu",
+     "Developer panel (Developers tag)"
+    ]
+   ],
+   "matches": [
+    {
+     "section": "Navigation",
+     "match": "^Developer panel( \\(.*\\))?$",
+     "expect": 2
+    }
+   ]
+  }
+ ],
+ "ticket_notes": {
+  "GYM-256": "GYM-315 now keeps the loop on the device, so the account copy is the only thing this ticket is still waiting for.",
+  "GYM-257": "GYM-315 now keeps the day calendar, the workout in progress, the planned days and the saved workouts on the device. The account copy is still missing.",
+  "GYM-107": "The 20 second per-address wait is now shared by three places: the sign-in link, the resend on Sign in and the resend on Check your email (GYM-316).",
+  "GYM-280": "The planned days this ticket added now survive closing the app (GYM-315).",
+  "GYM-272": "The workout history this ticket added now survives closing the app (GYM-315).",
+  "GYM-145": "The summary's Done button opened the Leaderboard, which GYM-314 hides. It needs another destination while the Leaderboard is away.",
+  "GYM-249": "Saved workouts and Last done now survive closing the app (GYM-315).",
+  "GYM-302": "Built and merged on 2026-12-20 (pull request 1044).",
+  "GYM-303": "Built and merged on 2026-12-20 (pull request 1044).",
+  "GYM-304": "Built and merged on 2026-12-20 (pull request 1044), except the small Leaderboards block, which GYM-314 hides.",
+  "GYM-305": "Built and merged on 2026-12-20 (pull request 1044).",
+  "GYM-306": "Built and merged on 2026-12-20 (pull request 1044).",
+  "GYM-307": "Shipped on 2026-12-20 as three buttons, Home, Muscle group and Workout. The five-button bar waits for the Leaderboard and the AI coach to come back from GYM-314.",
+  "GYM-308": "Built and merged on 2026-12-20 (pull request 1044).",
+  "GYM-309": "Built and merged on 2026-12-20 (pull request 1044).",
+  "GYM-310": "Coaches shipped as a Coming soon card, on a Social screen that GYM-314 hides. Issue 1031 stays open.",
+  "GYM-97": "Real sign-in is on from 2026-12-20, behind its own narrow switch (EXPO_PUBLIC_USE_SERVER_AUTH), with the other fifteen server areas still asleep.",
+  "GYM-66": "Two-factor sign-in is still off. The narrow sign-in switch of 2026-12-20 did not turn it on.",
+  "GYM-311": "Done and merged on 2026-12-20 (pull request 1046). GYM-323 then brought the diagram up to date and archived the full flow at design-source/wire-diagram/archive/2026-12-20-full-flow/."
+ }
+}

@@ -6,7 +6,7 @@ import json, os, collections
 HERE=os.path.dirname(os.path.abspath(__file__))
 h=open(os.path.join(HERE,'base-index.html'),encoding='utf-8').read()
 DATA=json.load(open(os.path.join(HERE,'..','data.json'),encoding='utf-8'))
-META=DATA[0]; DAY=META['new_day']; RW=META.get('rework')
+META=DATA[0]; DAY=META['new_day']; RW=META.get('rework'); UP=META.get('update'); AR=META.get('archive')
 TICKETS=[x for x in DATA if x['type']=='ticket']
 NT=len(TICKETS); CNT=collections.Counter(t['status'] for t in TICKETS)
 NUMS=sorted(int(t['id'][4:]) for t in TICKETS)
@@ -25,6 +25,19 @@ css='''
 .t.cs-not_started{color:var(--soft);border-color:var(--soft);border-style:dashed}
 .t.nd{font-family:inherit;font-size:10.5px;color:var(--ink);border-color:var(--line);background:var(--paper)}
 .t.nw{font-family:inherit;font-size:10.5px;font-weight:700;color:#fff;background:var(--new);border-color:var(--new)}
+/* Hidden by the slim switch (GYM-314). It must not read like Removed: no line through the name, the
+   wording and the arrow stay, and the board and its features are faded with a solid grey tag. */
+.ctl.st-hidden{border-style:dashed;border-color:var(--soft);opacity:.68}
+.ctl.st-hidden .nm{color:var(--soft)}
+.ctl.st-hidden.open{opacity:1}
+.t.hid{font-family:inherit;font-size:10.5px;font-weight:700;color:var(--sheet);background:var(--soft);border-color:var(--soft)}
+.scr.hid{border-style:dashed;opacity:.74}
+.scr.hid:hover,.scr.hid.sel{opacity:1}
+.scr.hid > header .num{border-style:dashed}
+.scr.hid > header h3{color:var(--soft)}
+.hidwhy{font-size:11.5px;color:var(--soft);padding:0 12px 6px}
+.arch{background:var(--sheet);border-bottom:1px solid var(--line);padding:6px 16px;font-size:13px}
+.arch a{color:var(--new)}
 .scr.be{border-style:dashed;width:340px}
 .scr.be .num{border-style:dashed}
 .key{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
@@ -57,13 +70,13 @@ body{display:block}
 <div class="work">'''
 rep('</style>\n<div class="work">',css)
 rep('<div class="note">Every feature carries its ticket. <b>Orange</b> tags are tickets in the repo; GYM-101 to GYM-198 are the tickets made from your answers on 2026-12-05. Click any tag to read the ticket. Click a feature to see what it does. Click a screen name to see where it leads.</div>',
- '<details class="note" id="note" open><summary><b>Updated '+DAY+' for your review.</b> About this diagram and its colours</summary><div>'+('<b>Reworked for '+RW['ticket']+':</b> the new app flow you set out on '+RW['day']+' ('+RW['new_tickets']+') is drawn in. None of it is built yet. What it takes off a screen stays on the diagram, struck through and tagged Removed, and says what it did before; the <b>Removed</b> filter shows those. Older tickets that the new flow overrides keep their status and carry a note. '+RW['not_on_diagram']+' are not on the diagram yet. ' if RW else '')+'Every one of the '+str(NT)+' tickets here (GYM-'+('%02d'%NUMS[0])+' to GYM-'+str(NUMS[-1])+') is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: '+str(CNT['built']+CNT['process_done'])+' built, '+str(CNT['partly'])+' partly, '+str(CNT['branch'])+' on a branch, '+str(CNT['not_started'])+' not started. <span class="t nw">New</span> marks what was added or changed on the diagram on '+DAY+'; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>')
+ '<details class="note" id="note" open><summary><b>Updated '+DAY+' for your review.</b> About this diagram and its colours</summary><div>'+('<b>Up to date for '+UP['ticket']+':</b> the app flow you set out on '+RW['day']+' ('+RW['new_tickets']+') is built and merged, and so are '+UP['new_tickets']+'. The app is called MusclePicker (GYM-313). '+UP['ticket']+' also marks what <b>GYM-314</b> took off the live app: '+str(UP['hidden_areas'])+' areas are faded and tagged <span class="t hid">Hidden</span>. Hidden is not Removed. Nothing was deleted, every hidden screen is still in the code behind one switch, its tickets stay open, and the <b>Hidden by GYM-314</b> filter shows them all. What the 2026-12-14 flow genuinely took off a screen is still struck through and tagged Removed, under the <b>Removed</b> filter. '+RW['not_on_diagram']+' are not on the diagram yet. ' if (RW and UP) else '')+'Every one of the '+str(NT)+' tickets here (GYM-'+('%02d'%NUMS[0])+' to GYM-'+str(NUMS[-1])+') is on the diagram: on a screen, in the <b>Back end</b> lane, in <b>Future and decisions</b>, or in the <b>Process and tools</b> lane at the bottom. Ideas and decisions that have no GYM ticket show their GitHub issue number in the name. Ticket tags are coloured by what a check of the code on main found: <span class="t g ts-built">green</span> built on main (still needs your own check), <span class="t g ts-partly">orange</span> partly built, <span class="t g ts-branch">blue</span> only on an unmerged branch, <span class="t g ts-not_started">grey dashed</span> not started. Today: '+str(CNT['built']+CNT['process_done'])+' built, '+str(CNT['partly'])+' partly, '+str(CNT['branch'])+' on a branch, '+str(CNT['not_started'])+' not started. <span class="t nw">New</span> marks what was added or changed on the diagram on '+DAY+'; the <b>Changed today</b> filter shows only those. Nothing is marked done: you verify each one. Click a tag to read the ticket and what was found.</div></details>')
 rep("const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','Group','Picker','Player','Stats']]",
     "const LANES=[['Getting in',['Main','AdVideo','Paywall']],['Training',['Home','History','MuscleGroup','Group','Picker','SavedDetail','SavedEdit','Player','Stats']]")
 rep("['Menu','Profile']];","['Menu','Profile'],['Group','SavedDetail'],['SavedDetail','SavedEdit'],['Home','History'],['History','Player'],['MuscleGroup','Group']];")
 rep("text:'text',sheet:'sheet'};","text:'text',sheet:'sheet',part:'part',message:'msg',notice:'note'};")
 rep("const FILTERS=[['all','All'],['missing','No ticket'],['partly','Ticket needs more'],['draft','Changed by your answers'],['to_add','To add'],['to_remove','Removed'],['later','Later'],['pro','Pro only']];",
-"""const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['to_remove','Removed'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
+"""const FILTERS=[['all','All'],['built','Built, check it'],['partly','Partly built'],['branch','On a branch'],['not_started','Not started'],['today','Changed today'],['hidden','Hidden by GYM-314'],['to_remove','Removed'],['new','New since Dec 6'],['noissue','No GitHub issue'],['cost','Adds running cost'],['core','Core: ideas and tracking'],['to_add','Not on the mockup yet'],['pro','Pro only'],['missing','No ticket']];
 let NEWDAY=null;
 const TS={built:'Built on main, needs your check',partly:'Partly built',branch:'Built only on an unmerged branch',not_started:'Not started',process_done:'Done (process, not a feature)',process_open:'Open (process, not a feature)',merged_into_other:'Folded into another ticket'};
 const CS={built:'Built, check it',partly:'Partly built',branch:'On a branch',not_started:'Not started'};
@@ -77,12 +90,17 @@ rep("function match(c){if(filter==='all')return true;if(filter==='missing')retur
 """function match(c){const a=agg(c),t=tk(c);switch(filter){case 'all':return true;case 'missing':return !(c.tickets||[]).length;case 'built':case 'partly':case 'branch':case 'not_started':return a===filter;
   case 'today':return c.added===NEWDAY;case 'new':return !!c.added||t.some(x=>x.new);case 'noissue':return t.some(x=>!x.issue);case 'cost':return t.some(x=>x.running_cost==='adds cost');case 'core':return t.some(x=>x.core);case 'pro':return c.plan==='pro';default:return c.state===filter}}""")
 rep("let n=0,counts={missing:0,partly:0,draft:0,to_add:0,to_remove:0,later:0,pro:0};","let n=0,counts={};for(const [k] of FILTERS)counts[k]=0;")
-rep("const card=el('article','scr');","const card=el('article','scr'+(/^(BE|PR)-/.test(b)?' be':''));")
+rep("const card=el('article','scr');","const card=el('article','scr'+(/^(BE|PR)-/.test(b)?' be':'')+(d.hidden?' hid':''));")
+rep("hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));",
+    "hd.append(el('span','num',d.number),el('h3',null,d.title),el('span','cnt',total+' features'));if(d.hidden)hd.append(el('span','t hid','Hidden by '+d.hidden.tickets.join(', ')));")
+rep("card.append(hd,el('div','purpose',d.purpose));",
+    "card.append(hd,el('div','purpose',d.purpose));if(d.hidden)card.append(el('div','hidwhy','Hidden on '+d.hidden.day+': '+d.hidden.title+'. '+d.hidden.why+' Nothing was deleted: the screen is still in the code, behind one switch, and its tickets stay open.'));")
 rep("if(c.status==='missing')counts.missing++;if(c.status==='partly')counts.partly++;if((c.answers||[]).length)counts.draft++;if(STATE[c.state])counts[c.state]++;if(c.plan==='pro')counts.pro++;",
     "{const keep=filter;for(const [k] of FILTERS){if(k==='all')continue;filter=k;if(match(c))counts[k]++}filter=keep}")
 rep("for(const t of c.tickets||[]){const x=el('button','t g',t);x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}",
 """for(const t of c.tickets||[]){const x=el('button','t g ts-'+(T[t]?T[t].status:'none'),t);x.title=T[t]?TS[T[t].status]:'Missing ticket';x.onclick=()=>ticket(t);tags.append(x);(USES[t]=USES[t]||[]).push(c)}
           if(c.added&&c.added===NEWDAY)tags.append(el('span','t nw','New'));
+          if(c.state==='hidden')tags.append(el('span','t hid','Hidden by GYM-314, still in the code'));
           {const a=agg(c);if(a&&c.kind!=='part')tags.append(el('span','t cs cs-'+a,CS[a]))}
           {const nd=needOf(c);if(nd&&nd!=='works on the phone alone')tags.append(el('span','t nd',nd[0].toUpperCase()+nd.slice(1)))}
           for(const u of c.uses||[]){if(!S[u])continue;const g=el('button','t go','used by '+S[u].number+' '+S[u].title);g.onclick=()=>jump(u);tags.append(g)}""")
@@ -107,6 +125,13 @@ rep("fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.
     "fetch('data.json').then(r=>r.json()).then(rows=>{for(const r of rows){if(r.type==='screen')S[r.board]=r;else if(r.type==='ticket')T[r.id]=r;else if(r.type==='draft')for(const q of r.keys)D[q]=r;else if(r.type==='meta'){$('#stamp').textContent=r.stamp;NEWDAY=r.new_day||null}}{const be=Object.keys(S).filter(b=>b.startsWith('BE-'));LANES.push(['Back end: what the screens need (1 of 2)',be.slice(0,7)],['Back end (2 of 2)',be.slice(7)])}LANES.push(['Future and decisions',Object.keys(S).filter(b=>b.startsWith('FU-'))],['Process and tools: tickets that are not a feature',Object.keys(S).filter(b=>b.startsWith('PR-'))]);if(matchMedia('(max-width:700px),(max-height:950px)').matches){const nt=$('#note');if(nt)nt.open=false}build()})")
 rep("const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, not first build'};","const STATE={to_add:'To add to the mockup',to_remove:'Removed',later:'Later, don\\'t build yet',now:'Now',needs_ok:'Planned, needs your approval',decided:'Decided',approved:'Approved, planned',built:'Built on main, needs your check',talk:'Waiting for your answer',old:'Old issue'};")
 rep(".ctl.st-to_add{border-style:dashed;border-color:var(--add)}",".ctl.st-to_add{border-style:dashed;border-color:var(--add)}.ctl.st-now .t.st{color:#0A0A0A;background:#FF7A1A;border-color:#FF7A1A;font-weight:700}.ctl.st-built .t.st{color:var(--add);border-color:var(--add);background:var(--addbg)}")
-rep('<title>gymbro wire diagram</title>','<title>gymbro wire diagram</title><meta name="claude:search" content="A wire diagram of every screen in a gym app, laid out in lanes, with each button tagged by the tickets that build it. Tags are coloured by build status, and filters show what is built, partly built, on a branch, not started or new. A back end lane lists the server parts each screen needs. Also called a screen map, flow map or feature tracker.">')
+rep('<title>gymbro wire diagram</title>','<title>MusclePicker wire diagram</title><meta name="claude:search" content="A wire diagram of every screen in MusclePicker, a gym app, laid out in lanes, with each button tagged by the tickets that build it. Tags are coloured by build status, and filters show what is built, partly built, on a branch, not started or new. A back end lane lists the server parts each screen needs. Also called a screen map, flow map or feature tracker.">')
+# The app was renamed on 2026-12-20 (GYM-313): the heading and the repo link follow the title.
+rep('<h1>gymbro wire diagram <small id="stamp"></small></h1>', '<h1>MusclePicker wire diagram <small id="stamp"></small></h1>')
+rep("const REPO='https://github.com/TheBigOso/gym';", "const REPO='https://github.com/TheBigOso/MusclePicker';")
+# A strip under the note, always on screen, pointing at the archived full flow (GYM-323).
+if AR:
+    rep('</details>', '</details>\n<div class="arch"><b>The full flow before the slim down is kept.</b> Archived on '
+        + AR['day'] + ': ' + AR['what'] + '. Open <a href="' + AR['path'] + '">' + AR['path'] + '</a>, which needs no build step. Nothing hidden was deleted.</div>')
 for ch in '\u2014\u2013\u00a7': assert ch not in h, ch
 open(os.path.join(HERE,'..','index.html'),'w',encoding='utf-8').write(h); print('ok',len(h))
