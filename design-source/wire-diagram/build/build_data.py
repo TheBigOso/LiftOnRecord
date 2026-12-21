@@ -8,6 +8,7 @@ Inputs, all in this folder or the repo:
   tickets-extra.json               ticket text that is not in frontend-tickets.md on main (branch only or issue only)
   rework-<DAY>.json                a change of app flow (GYM-311): new screens, controls removed or changed, and notes on older tickets
   ../../../frontend-tickets.md     ticket text for everything else
+  ../../../backlog-tickets.md      ticket text for the tickets set aside for later
 Do not edit data.json by hand: change an input and run this again, then build_html.py and verify.py.
 
 A control in new_controls goes at the end of its section, or right before or after another control when it has
@@ -41,9 +42,10 @@ R = {r['id']: r for r in load('ticket-status-%s.json' % DAY)}
 RW = load('rework-%s.json' % RWDAY)
 UP = load('update-%s.json' % DAY)
 
-# ticket text: frontend-tickets.md on main first, then the extra file
+# ticket text: frontend-tickets.md and backlog-tickets.md on main first, then the extra file
 T = {}
-parts = re.split(r'(?m)^## (GYM-\d+) (.*)$', open(os.path.join(ROOT, 'frontend-tickets.md'), encoding='utf-8').read())
+TICKETS = '\n'.join(open(os.path.join(ROOT, f), encoding='utf-8').read() for f in ('frontend-tickets.md', 'backlog-tickets.md'))
+parts = re.split(r'(?m)^## (GYM-\d+) (.*)$', TICKETS)
 for i in range(1, len(parts), 3):
     body = re.split(r'(?m)^# ', parts[i + 2])[0].strip()  # a "# Layer N" heading ends the ticket before it
     T[parts[i]] = {'id': parts[i], 'title': parts[i + 1].strip(), 'body': body, 'only_branch': None}
