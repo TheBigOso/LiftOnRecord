@@ -1,8 +1,8 @@
-diff --git a/gymbro/babel.config.js b/gymbro/babel.config.js
+diff --git a/liftonrecord/babel.config.js b/liftonrecord/babel.config.js
 new file mode 100644
 index 0000000..0263f27
 --- /dev/null
-+++ b/gymbro/babel.config.js
++++ b/liftonrecord/babel.config.js
 @@ -0,0 +1,8 @@
 +module.exports = function (api) {
 +  // The test flag changes the output, so Babel's config cache must vary with it.
@@ -12,11 +12,11 @@ index 0000000..0263f27
 +    plugins: ['./build-tools/inline-test-flag'],
 +  };
 +};
-diff --git a/gymbro/build-tools/inline-test-flag.js b/gymbro/build-tools/inline-test-flag.js
+diff --git a/liftonrecord/build-tools/inline-test-flag.js b/liftonrecord/build-tools/inline-test-flag.js
 new file mode 100644
 index 0000000..1b5d5ec
 --- /dev/null
-+++ b/gymbro/build-tools/inline-test-flag.js
++++ b/liftonrecord/build-tools/inline-test-flag.js
 @@ -0,0 +1,15 @@
 +// Replaces process.env.EXPO_PUBLIC_TEST_BUILD with its value at build time in EVERY bundle, the web server
 +// bundle included (Expo inlines EXPO_PUBLIC_ variables only in client bundles). The minifier then drops the
@@ -33,10 +33,10 @@ index 0000000..1b5d5ec
 +    },
 +  };
 +};
-diff --git a/gymbro/src/developer/developer-screen.tsx b/gymbro/src/developer/developer-screen.tsx
+diff --git a/liftonrecord/src/developer/developer-screen.tsx b/liftonrecord/src/developer/developer-screen.tsx
 index c072447..f955c1a 100644
---- a/gymbro/src/developer/developer-screen.tsx
-+++ b/gymbro/src/developer/developer-screen.tsx
+--- a/liftonrecord/src/developer/developer-screen.tsx
++++ b/liftonrecord/src/developer/developer-screen.tsx
 @@ -16,9 +16,15 @@ import { useSession } from '@/state/session';
  import { AddTicket, type AddTicketHandle } from './add-ticket';
  import { useCameFrom } from './came-from';

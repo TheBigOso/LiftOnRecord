@@ -66,7 +66,7 @@ that has the app.
   because the email is already confirmed by the time the page shows.
 - **Expo Go:** the button opens `liftonrecord://`, which only a real Lift On Record build answers to. In Expo Go
   the button does nothing; sign in with the password instead. The email is confirmed either way.
-- **The address in the app** is one constant, `CONFIRMED_PAGE` in `gymbro/src/auth/return-address.ts`. If the
+- **The address in the app** is one constant, `CONFIRMED_PAGE` in `liftonrecord/src/auth/return-address.ts`. If the
   page ever moves, change it there, upload the page at the new place, and add the new address in Supabase.
-- **Checking the page:** from `gymbro/`, `python3 scripts/check-confirmed-page.py phone 1` opens the file in a
+- **Checking the page:** from `liftonrecord/`, `python3 scripts/check-confirmed-page.py phone 1` opens the file in a
   real browser and walks every state.

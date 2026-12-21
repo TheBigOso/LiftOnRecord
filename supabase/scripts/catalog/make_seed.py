@@ -3,7 +3,7 @@
 
 Reads every <repo>/src/exercises/*.json (the RepRig animation files) and sorts each exercise into a muscle group
 and an equipment type with the same rules the app uses today: the group() and equipment() functions are read
-straight out of gymbro/scripts/make-exercise-groups.py, so there is one set of sorting rules, not two.
+straight out of liftonrecord/scripts/make-exercise-groups.py, so there is one set of sorting rules, not two.
 
 Writes one SQL file that inserts or updates every exercise in public.exercises in one transaction (one catalog
 version). Rows whose content did not change are left alone, so their version does not move and apps download
@@ -29,8 +29,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-SORTER = os.path.join(REPO, 'gymbro', 'scripts', 'make-exercise-groups.py')
-APP_GROUPS = os.path.join(REPO, 'gymbro', 'src', 'data', 'exercise-groups.json')
+SORTER = os.path.join(REPO, 'liftonrecord', 'scripts', 'make-exercise-groups.py')
+APP_GROUPS = os.path.join(REPO, 'liftonrecord', 'src', 'data', 'exercise-groups.json')
 
 GROUPS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching']
 EQUIPMENT = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Other']
@@ -177,7 +177,7 @@ def main():
         differ = [r['id'] for r in rows if r['id'] in app
                   and [GROUPS.index(r['muscle_group']), EQUIPMENT.index(r['equipment'])] != app[r['id']]]
         missing = [r['id'] for r in rows if r['id'] not in app]
-        print(f'matches the app file gymbro/src/data/exercise-groups.json: {len(rows) - len(differ) - len(missing)}, '
+        print(f'matches the app file liftonrecord/src/data/exercise-groups.json: {len(rows) - len(differ) - len(missing)}, '
               f'different {len(differ)}, not in app file {len(missing)}')
     for p in problems[:20]:
         print('problem:', p)

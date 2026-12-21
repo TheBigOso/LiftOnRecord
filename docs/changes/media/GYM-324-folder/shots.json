@@ -1,0 +1,11 @@
+{
+  "shots": [
+    { "name": "consent-contacts", "path": "/consent?slim=off", "sizes": ["phone"], "steps": [ {"waitFor": "consent-allow"} ] },
+    { "name": "consent-facebook", "path": "/social?slim=off", "sizes": ["phone"], "steps": [ {"waitFor": "from-facebook"}, {"click": "from-facebook"}, {"waitFor": "consent-facebook"} ] },
+    { "name": "contact-not-on-app", "path": "/consent?slim=off", "sizes": ["phone"], "steps": [ {"click": "consent-allow"}, {"waitFor": "people-you-may-know"}, {"scroll": "invite-contact:Chris P."} ] }
+  ],
+  "checks": [
+    "python3 scripts/check-social.py phone 1",
+    "python3 scripts/check-sign-in.py phone 1"
+  ]
+}

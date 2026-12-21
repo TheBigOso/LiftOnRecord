@@ -624,3 +624,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
   tell them apart, and asking the server would let anyone learn which addresses have confirmed accounts, which
   GYM-97 forbids. The person knows which one they did, so the message names both and they pick. A resend to an
   address that is already confirmed is answered exactly as a sent one, so that answer leaks nothing either.
+
+## 2026-12-21 (chat, the last of the old name)
+- The app folder is renamed from `gymbro/` to `liftonrecord/`, and the lines in the app that still said gymbro say **Lift On Record**. Ryan: "ok can we change the name from gymbro to liftonrecord", then "Yeah, go ahead and do that." to the plan. This replaces the 2026-12-20 line that left the folder alone. Also changed: the sign-in link and sender name in `supabase/config.toml` (the file only, not the live project), and "liftonrecord" is a reserved profile name in the app. Left as gymbro on purpose: the storage names on phones, the server, database login and subscription product names, the EAS slug, and old dated notes. (follow-up to GYM-324)
