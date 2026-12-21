@@ -68,7 +68,7 @@ Read this before doing anything in this repo. It records what Ryan (TheBigOso, t
 - **Design before build.** Changes to screens are made in the mockups first, then built.
 
 ## How work is done
-**Ticket rules (GYM-100):** every ticket has three parts: what Ryan said, how to build it, and how it is tested. Use `docs/tickets/TEMPLATE.md`; a ticket missing a part is sent back. Every function is tested 10 times, and every screen's layout is checked 10 times at phone, tablet and computer sizes, before the check task can pass. Nothing ships until its check task passes.
+**Ticket rules (GYM-100):** every ticket has three parts: what Ryan said, how to build it, and how it is tested. Use `docs/tickets/TEMPLATE.md`; a ticket missing a part is sent back. While building, every function and every screen's layout is checked once per size (phone, tablet, computer). The full 10 runs per function and per size are done once, right before the Approve that merges the work, and the counts go in the change note (see "Cost and pace" below). Nothing ships until its check task passes.
 
 **Wire diagram approved:** Ryan approved the wire diagram on 2026-12-05 (GYM-100), so building has started. The start sequence below is done.
 
@@ -79,7 +79,7 @@ Read this before doing anything in this repo. It records what Ryan (TheBigOso, t
 3. **Granular and specific.** Each sub-task is small enough for one run and has a clear done condition. Check the parent ticket's acceptance boxes when done.
 4. **New ideas** become issues from the "Gym app ticket" template with the `needs-approval` label.
 5. **Dispatch:** every ticket has a ready-to-paste prompt in `dispatch-prompts.md`, so Ryan can start work from his phone.
-6. **Big batch jobs** (e.g. exercise animation batches): use the full set of 20 parallel helper agents end to end across every step, including packaging and video rendering. Render videos on Ryan's PC, not the sandbox.
+6. **Big batch jobs** (e.g. exercise animation batches): at most three helper agents at a time (see "Cost and pace" below). Render videos on Ryan's PC, not the sandbox.
 
 ### Proof of every change
 Every edit, however small, ships with evidence Ryan can look at without running anything.
@@ -164,6 +164,18 @@ Skills that don't exist yet are created in GYM-24 under `.claude/skills/`. Resea
 - Calls the project manager agent **Steve**; Steve checks every push against what Ryan said and asks him via push notification when something isn't decided.
 - Wants an independent validation layer on every change and a daily walkthrough of the whole app, so what he sees is already proven solid.
 - He often adds ideas mid-conversation by voice; capture each one as a ticket or sub-task and update the storyboard.
+- Watches usage closely: he would rather wait for a smaller, finished batch than have ten things running at once. See "Cost and pace".
+
+## Cost and pace (Ryan, 2026-12-19)
+Usage ran out twice in December because too much ran at once and the same runs were paid for twice after restarts. These five rules come first when they clash with anything above.
+
+1. **An approval covers one task only.** Ryan's yes applies to the thing in front of him, not to later work that looks like it. It carries forward only when he says "from now on" or "always". Anything written down as a standing rule is checked with him before it is used again, and a rule meant for one night is deleted when that night is over.
+2. **Size it before starting.** Anything bigger than a single small change gets a plain estimate first (roughly how many hours, how many helpers, how many test runs). Nothing starts until Ryan says go.
+3. **No open-ended work while Ryan is away.** "Do as much as you can" is not a plan. Agree a short named list of jobs, and stop at the end of it rather than finding more.
+4. **Test light while building, heavy before the merge.** Ryan chose this on 2026-12-20, knowing it lets more reach him unchecked, because the checking was most of a batch's cost. While building: ONE run per check, at phone size only, and proof screenshots at phone size only. Only when a batch is about to be merged: the other two sizes, the full 10 runs, and proof at all three. Rebuild the web export as few times as possible and run several checks against one build. Runs that are owed are named in the change note, never skipped quietly, and a check is never deleted or weakened to make a batch pass.
+5. **Small batches.** Three or four tickets at a time, built, checked and merged, then the next batch. Do not open a new batch while an earlier one is waiting for Ryan's Approve.
+
+Also: keep a batch small enough that a surprise shows up within the hour, since batch A spent two hours before anyone learned that eight check scripts were already broken. At most three helper agents at a time; they share one slow test machine, so more helpers means queueing, timeouts and paying twice. A helper that stops is resumed, not restarted from the beginning.
 
 ## Open questions
 - Pricing and free-tier limits.
