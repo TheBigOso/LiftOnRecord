@@ -123,7 +123,7 @@
       {
         "measure": "Trunk rotation",
         "setup": "Facing forward",
-        "peak": "Thoracic rotation ≈56° to each side with the crunch",
+        "peak": "Thoracic rotation ≈49° to each side with the crunch",
         "norm": "About 30-40 degrees to each side (clinical opinion)",
         "sources": []
       },
@@ -675,25 +675,25 @@
       "ch": {
         "spine_l5": {
           "flex": 12.4,
-          "rot": 2.8,
+          "rot": 2.4,
           "latFlex": 0
         },
         "spine_t12": {
           "flex": 10,
-          "rot": 12.5,
+          "rot": 11,
           "latFlex": 0
         },
         "spine_t6": {
           "flex": 6,
-          "rot": 12.5,
+          "rot": 11,
           "latFlex": 0
         },
         "neck_c7": {
-          "rot": 3.9,
+          "rot": 4.4,
           "flex": 3.3
         },
         "head_c1": {
-          "rot": 5.8,
+          "rot": 6.6,
           "flex": 2.7
         },
         "hip_r": {
@@ -786,25 +786,25 @@
       "ch": {
         "spine_l5": {
           "flex": 14.8,
-          "rot": 5.6,
+          "rot": 4.9,
           "latFlex": 0
         },
         "spine_t12": {
           "flex": 14,
-          "rot": 25,
+          "rot": 22,
           "latFlex": 0
         },
         "spine_t6": {
           "flex": 10,
-          "rot": 25,
+          "rot": 22,
           "latFlex": 0
         },
         "neck_c7": {
-          "rot": 7.8,
+          "rot": 8.8,
           "flex": 3.3
         },
         "head_c1": {
-          "rot": 11.7,
+          "rot": 13.2,
           "flex": 2.7
         },
         "hip_r": {
@@ -897,25 +897,25 @@
       "ch": {
         "spine_l5": {
           "flex": 12.4,
-          "rot": -2.8,
+          "rot": -2.4,
           "latFlex": 0
         },
         "spine_t12": {
           "flex": 10,
-          "rot": -12.5,
+          "rot": -11,
           "latFlex": 0
         },
         "spine_t6": {
           "flex": 6,
-          "rot": -12.5,
+          "rot": -11,
           "latFlex": 0
         },
         "neck_c7": {
-          "rot": -3.9,
+          "rot": -4.4,
           "flex": 3.3
         },
         "head_c1": {
-          "rot": -5.8,
+          "rot": -6.6,
           "flex": 2.7
         },
         "hip_r": {
@@ -1008,25 +1008,25 @@
       "ch": {
         "spine_l5": {
           "flex": 14.8,
-          "rot": -5.6,
+          "rot": -4.9,
           "latFlex": 0
         },
         "spine_t12": {
           "flex": 14,
-          "rot": -25,
+          "rot": -22,
           "latFlex": 0
         },
         "spine_t6": {
           "flex": 10,
-          "rot": -25,
+          "rot": -22,
           "latFlex": 0
         },
         "neck_c7": {
-          "rot": -7.8,
+          "rot": -8.8,
           "flex": 3.3
         },
         "head_c1": {
-          "rot": -11.7,
+          "rot": -13.2,
           "flex": 2.7
         },
         "hip_r": {

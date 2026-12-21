@@ -6,14 +6,17 @@
 const B = require('./families/b8-53');
 const { r1, clone, dg, L } = B;
 const meta = B.meta('seated-turn-and-crunch');
-const S = B.src('russian-twist'), C = S.contacts, c0 = S.poses.center, Rk = S.poses.R1000;
+const S = B.src('russian-twist'), C = S.contacts, c0 = S.poses.center;
+// Spine, neck and head rotation (degrees) at a full turn. Kept here, not read from a russian-twist pose: that module's
+// keys were renamed and its turn deepened (GYM-239), and this exercise must not change with it.
+const TURN = { spine_l5: 4.4, spine_t12: 19.8, spine_t6: 19.8, neck_c7: 7.9, head_c1: 11.9 };
 const pose = ({ hip, knee, ank = -30, rot = 0, crunch = 0 }) => { const p = clone(c0);
   for (const s of ['r', 'l']) { p.ik[`leg_${s}`].weight = 0; p.ch[`hip_${s}`] = { flex: r1(hip), abd: c0.ch.hip_r.abd + 3, rot: c0.ch.hip_r.rot }; p.ch[`knee_${s}`] = { flex: r1(knee) }; p.ch[`ankle_${s}`] = { dorsi: ank }; }
-  const k = rot / 19.8;
-  p.ch.spine_l5 = { flex: r1(c0.ch.spine_l5.flex + crunch * 0.6), rot: r1(Rk.ch.spine_l5.rot * k), latFlex: 0 };
-  p.ch.spine_t12 = { flex: r1(c0.ch.spine_t12.flex + crunch), rot: r1(Rk.ch.spine_t12.rot * k), latFlex: 0 };
-  p.ch.spine_t6 = { flex: r1(c0.ch.spine_t6.flex + crunch), rot: r1(Rk.ch.spine_t6.rot * k), latFlex: 0 };
-  p.ch.neck_c7 = { rot: r1(Rk.ch.neck_c7.rot * k), flex: c0.ch.neck_c7.flex }; p.ch.head_c1 = { rot: r1(Rk.ch.head_c1.rot * k), flex: c0.ch.head_c1.flex };
+  const k = rot / TURN.spine_t12;
+  p.ch.spine_l5 = { flex: r1(c0.ch.spine_l5.flex + crunch * 0.6), rot: r1(TURN.spine_l5 * k), latFlex: 0 };
+  p.ch.spine_t12 = { flex: r1(c0.ch.spine_t12.flex + crunch), rot: r1(TURN.spine_t12 * k), latFlex: 0 };
+  p.ch.spine_t6 = { flex: r1(c0.ch.spine_t6.flex + crunch), rot: r1(TURN.spine_t6 * k), latFlex: 0 };
+  p.ch.neck_c7 = { rot: r1(TURN.neck_c7 * k), flex: c0.ch.neck_c7.flex }; p.ch.head_c1 = { rot: r1(TURN.head_c1 * k), flex: c0.ch.head_c1.flex };
   return p; };
 // feet just off the floor in the setup and when the legs extend
 const hover = L.solvePose(pose({ hip: 80, knee: 70 }), ['ch.knee_r.flex'], [(W) => [(B.H.bottomOf(W, 'foot_r') - 4) * 4]], { contacts: C }).pose;
