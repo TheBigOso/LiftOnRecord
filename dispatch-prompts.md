@@ -27,7 +27,7 @@ Before the first one: put `CLAUDE.md`, `frontend-tickets.md`, `create-issues.sh`
 > In my gym repo at C:\Users\ryanr\OneDrive\Documents\gym, read CLAUDE.md and run the GYM-28 daily walkthrough now on web, iPhone and Android with the test account: every screen, button and link; today's video sample; the AI coach chat; comments; the suggestion box; every selection; search; offline; sign-in; docs links. Send me the report with screenshots of any failures and open a bug issue for each new one.
 
 **Work one skill lane across a whole layer**
-> In my gym repo at C:\Users\ryanr\OneDrive\Documents\gym, read CLAUDE.md. Do every open sub-task labelled skill:[lane] in Layer [N], in ticket order. Load only that lane's skills per the routing table. Work on a new branch, run the tests, tick the matching acceptance boxes, capture screenshots, a short recording and a change document for each sub-task as CLAUDE.md describes, open a pull request with them embedded, run a separate fresh validation pass (qa skill only) and fix anything it finds, then have Steve check it against docs/decisions.md and CLAUDE.md (he asks me if anything isn't decided), and only when it's validated and steve-approved stop for my approval with an Approve button. Ask me before doing anything not in the tickets.
+> In my gym repo at C:\Users\ryanr\OneDrive\Documents\gym, read CLAUDE.md. Do every open sub-task labelled skill:[lane] in Layer [N], in ticket order. Load only that lane's skills per the routing table in docs/guide/team.md. Work on a new branch, run the tests, tick the matching acceptance boxes, capture screenshots, a short recording and a change document for each sub-task as CLAUDE.md describes, open a pull request with them embedded, run a separate fresh validation pass (qa skill only) and fix anything it finds, then have Steve check it against docs/decisions.md and CLAUDE.md (he asks me if anything isn't decided), and only when it's validated and steve-approved stop for my approval with an Approve button. Ask me before doing anything not in the tickets.
 
 ---
 
@@ -46,7 +46,7 @@ _Lanes: skill:devops · 2 sub-tasks_
 
 ### GYM-31 Step 3: update the tickets
 _Lanes: skill:research → skill:devops · 3 sub-tasks_
-> In my gym repo at C:\Users\ryanr\OneDrive\Documents\gym, read CLAUDE.md and docs/decisions.md, then do ticket GYM-31: cross-check every ticket against everything I've said, list any gaps or extras for me, tighten any sub-task that isn't specific enough (one skill lane, one deliverable, one done condition), and sync the GitHub issues, labels and milestones to match. Show me the list of changes with an Approve button before syncing.
+> In my gym repo at C:\Users\ryanr\OneDrive\Documents\gym, read CLAUDE.md and docs/decisions-summary.md, then do ticket GYM-31: cross-check every ticket against everything I've said, list any gaps or extras for me, tighten any sub-task that isn't specific enough (one skill lane, one deliverable, one done condition), and sync the GitHub issues, labels and milestones to match. Show me the list of changes with an Approve button before syncing.
 
 ### GYM-38 Workout settings and weekly focus switch
 _Lanes: skill:design → skill:postgres → skill:expo-app → skill:qa · 6 sub-tasks. Do the two design tasks before GYM-32; the rest after Ryan's sign-off._
