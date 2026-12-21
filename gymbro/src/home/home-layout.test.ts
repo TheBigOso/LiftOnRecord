@@ -8,13 +8,19 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  besideTilesFrom,
   hasSavedWorkouts,
   homeLayout,
-  homeSections,
+  hasMore,
+  homeListLimit,
+  leaderGlance,
+  leaderGlanceTop,
+  movedForUnits,
   savedLine,
   savedOnHomeLimit,
   savedOnHomeRows,
+  statsGlanceDays,
+  shownRows,
+  threeColumnsFrom,
   twoColumnsFrom,
 } from './home-layout';
 
@@ -31,37 +37,40 @@ function workout(id: string, exercises: number, groups: string[]) {
   };
 }
 
-test('phone: two tiles a row, one column, never beside the tiles', () => {
+test('phone: one column, never side by side', () => {
   for (let i = 0; i < REPS; i++) {
     for (const width of [0, 358, 640, 1400]) {
-      assert.deepEqual(homeLayout('phone', width), { twoColumns: false, besideTiles: false, tileColumns: 2 });
+      assert.deepEqual(homeLayout('phone', width), { twoColumns: false, threeColumns: false });
     }
   }
 });
 
-test('tablet and computer use the width: 3, then 5 tiles, then Recent beside the tiles', () => {
+test('tablet and computer use the width: two columns from 640, three from 1100', () => {
   for (let i = 0; i < REPS; i++) {
     for (const size of ['tablet', 'desktop'] as const) {
-      assert.deepEqual(homeLayout(size, 0), { twoColumns: false, besideTiles: false, tileColumns: 3 });
-      assert.deepEqual(homeLayout(size, twoColumnsFrom - 1), { twoColumns: false, besideTiles: false, tileColumns: 3 });
-      assert.deepEqual(homeLayout(size, twoColumnsFrom), { twoColumns: true, besideTiles: false, tileColumns: 5 });
-      assert.deepEqual(homeLayout(size, besideTilesFrom - 1), { twoColumns: true, besideTiles: false, tileColumns: 5 });
-      assert.deepEqual(homeLayout(size, besideTilesFrom), { twoColumns: true, besideTiles: true, tileColumns: 5 });
+      assert.deepEqual(homeLayout(size, 0), { twoColumns: false, threeColumns: false });
+      assert.deepEqual(homeLayout(size, twoColumnsFrom - 1), { twoColumns: false, threeColumns: false });
+      assert.deepEqual(homeLayout(size, twoColumnsFrom), { twoColumns: true, threeColumns: false });
+      assert.deepEqual(homeLayout(size, threeColumnsFrom - 1), { twoColumns: true, threeColumns: false });
+      assert.deepEqual(homeLayout(size, threeColumnsFrom), { twoColumns: true, threeColumns: true });
     }
-    // The sizes the App proof check takes: tablet 1024 (content 960) and desktop 1440 (content past 1100).
-    assert.equal(homeLayout('tablet', 960).besideTiles, false);
-    assert.equal(homeLayout('desktop', 1376).besideTiles, true);
+    // The sizes the proof pictures take: tablet 820 (content 684) and desktop 1440 (content past 1100).
+    assert.deepEqual(homeLayout('tablet', 684), { twoColumns: true, threeColumns: false });
+    assert.equal(homeLayout('desktop', 1128).threeColumns, true);
   }
 });
 
-test('a brand new person gets the first workout card, and keeps what they starred or saved', () => {
+test('each Home list shows three rows, and See all only when it holds more (GYM-305)', () => {
   for (let i = 0; i < REPS; i++) {
-    assert.deepEqual(homeSections(0, 0, false), { isNew: true, showFavorites: false, showSaved: false });
-    assert.deepEqual(homeSections(0, 2, false), { isNew: true, showFavorites: true, showSaved: false });
-    assert.deepEqual(homeSections(0, 0, true), { isNew: true, showFavorites: false, showSaved: true });
-    // Someone with history always sees Favorites and Saved workouts (each with its own empty line).
-    assert.deepEqual(homeSections(1, 0, false), { isNew: false, showFavorites: true, showSaved: true });
-    assert.deepEqual(homeSections(30, 5, true), { isNew: false, showFavorites: true, showSaved: true });
+    const rows = ['a', 'b', 'c', 'd', 'e'];
+    assert.equal(homeListLimit, 3);
+    assert.deepEqual(shownRows(rows, false), ['a', 'b', 'c']);
+    assert.deepEqual(shownRows(rows, true), rows);
+    assert.deepEqual(shownRows(rows.slice(0, 2), false), ['a', 'b']);
+    assert.deepEqual(shownRows([], false), []);
+    assert.equal(hasMore(0), false);
+    assert.equal(hasMore(3), false);
+    assert.equal(hasMore(4), true);
   }
 });
 
@@ -84,5 +93,35 @@ test('a saved row says its exercise count and groups', () => {
   for (let i = 0; i < REPS; i++) {
     assert.equal(savedLine(workout('x', 3, ['Back', 'Legs', 'Glutes'])), '3 exercises: Back, Legs, Glutes');
     assert.equal(savedLine(workout('y', 1, ['Chest'])), '1 exercise: Chest');
+  }
+});
+
+test('the small Leaderboards block: your own row and the top three (GYM-304)', () => {
+  for (let i = 0; i < REPS; i++) {
+    const rows = [5, 1, 4, 2, 3].map((rank) => ({ rank, id: `r${rank}`, isMe: rank === 4 }));
+    const glance = leaderGlance(rows);
+    assert.equal(statsGlanceDays, 7);
+    assert.equal(leaderGlanceTop, 3);
+    assert.deepEqual(glance.top.map((row) => row.rank), [1, 2, 3]);
+    assert.equal(glance.mine?.rank, 4);
+    assert.equal(glance.count, 5);
+    // In the top three: listed once, and still named as your own row.
+    const first = leaderGlance(rows.map((row) => ({ ...row, isMe: row.rank === 1 })));
+    assert.equal(first.mine?.rank, 1);
+    assert.deepEqual(first.top.map((row) => row.isMe), [true, false, false]);
+    // Not ranked, a short board and an empty board.
+    assert.equal(leaderGlance(rows.map((row) => ({ ...row, isMe: false }))).mine, null);
+    assert.deepEqual(leaderGlance(rows.slice(0, 2)).top.map((row) => row.rank), [1, 5]);
+    assert.deepEqual(leaderGlance([]), { mine: null, top: [], count: 0 });
+    // The list given is not reordered.
+    assert.deepEqual(rows.map((row) => row.rank), [5, 1, 4, 2, 3]);
+  }
+});
+
+test('leaderboard weight moved in the person\'s unit', () => {
+  for (let i = 0; i < REPS; i++) {
+    assert.equal(movedForUnits(22046, 'lb'), 22046);
+    assert.equal(movedForUnits(22046, 'kg'), 10000);
+    assert.equal(movedForUnits(0, 'kg'), 0);
   }
 });

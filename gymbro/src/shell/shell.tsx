@@ -23,6 +23,7 @@ import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/con
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
+import { hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
 
@@ -66,6 +67,13 @@ export function Shell({ children }: { children: ReactNode }) {
 
   // The Developer panel is for developer accounts only, also by address (GYM-43, GYM-77).
   if (screen?.path === screens.developer.path && !session.isDeveloper) {
+    return <Redirect href={href(screens.home.path)} />;
+  }
+
+  // The slim app (GYM-314): a hidden area's screen opens Home, however the person got to the address. This is the
+  // one address guard for all of them, the way GYM-289 sends /go-pro and /ad Home. Nothing is deleted: one line
+  // in src/slim/slim-loop.ts brings an area back and its screen opens again.
+  if (screen && hiddenAreaForPath(screen.path)) {
     return <Redirect href={href(screens.home.path)} />;
   }
 
@@ -184,11 +192,11 @@ function SideMenu({ screen, part, covered }: FrameProps) {
       <View testID="side-menu" style={[styles.sideMenu, { paddingTop: insets.top + spacing.lg }]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="gymbro, go to Home"
+          accessibilityLabel="MusclePicker, go to Home"
           testID="wordmark"
           onPress={() => goTo(screens.home.path)}
           style={styles.wordmark}>
-          <Text style={styles.wordmarkText}>gymbro</Text>
+          <Text style={styles.wordmarkText}>MusclePicker</Text>
         </Pressable>
         <ScrollView contentContainerStyle={styles.sideMenuLines}>
           <MenuLines where="sideMenu" only="plan" screen={screen} part={part} />
@@ -245,7 +253,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
           accessibilityRole="header"
           numberOfLines={2}
           style={[styles.title, size === 'phone' && back && styles.titleBesideBack]}>
-          {screen?.name ?? 'gymbro'}
+          {screen?.name ?? 'MusclePicker'}
         </Text>
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
         {size !== 'phone' && screen && searchInTopBar.has(screen.number) && <SearchBox floating />}

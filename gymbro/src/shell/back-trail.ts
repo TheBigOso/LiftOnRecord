@@ -76,6 +76,25 @@ export function trailChange(state: TrailState, screen: ScreenInfo | undefined, b
 }
 
 /**
+ * The Muscle group page (GYM-308) is a main place, so it has no back button of its own. In the Start workout flow
+ * (GYM-309: Workout screen, Muscle group page, Pick exercises, Your workout) it goes back one step, to the Workout
+ * screen the Start workout button is on. "Workout" is the name on that screen's main button.
+ */
+export function muscleGroupBack(startWorkoutFlow: boolean): BackTarget | undefined {
+  return startWorkoutFlow ? { label: 'Workout', path: screens.pickExercises.path } : undefined;
+}
+
+/**
+ * Back on the exercise step of Pick exercises returns to the Muscle group page when the step was opened from it and
+ * that page is the screen before Pick exercises on the trail (GYM-308, GYM-309). Otherwise it is the Muscle groups step.
+ */
+export function exercisesBackToMuscleGroup(exercisesFrom: Session['exercisesFrom'], trail: string[]): boolean {
+  if (exercisesFrom !== 'muscle-group') return false;
+  const at = trail.lastIndexOf(screens.pickExercises.path);
+  return at > 0 && trail[at - 1] === screens.muscleGroup.path;
+}
+
+/**
  * Where the back button of `screen` goes, and what it says: the screen the person came from, or the screen's
  * fixed back place when there is none (opened straight from its address, or a screen whose ticket fixes it).
  */

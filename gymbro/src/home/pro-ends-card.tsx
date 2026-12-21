@@ -15,6 +15,7 @@ import { colors, radius, spacing, type } from '@/constants/theme';
 import { refreshPlanFacts, usePlanState } from '@/plan/plan-store';
 import { manageSubscriptionUrl } from '@/plan/purchases';
 import { serverBuild } from '@/server/gate';
+import { areaHidden } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -45,6 +46,8 @@ export function ProEndsCard() {
     else setNote(true);
   };
   const left = session.proEndsInDays;
+  // The slim app (GYM-314): the Pro card is off Home. Nothing is deleted; one line in src/slim/slim-loop.ts brings it back.
+  if (areaHidden('pro')) return null;
   if (session.plan !== 'pro' || left === null) return null;
   return (
     <View style={styles.card} testID="pro-ends-card">

@@ -1,37 +1,37 @@
 /**
- * Home's layout rules (GYM-254), kept free of React so a node unit test can check them (home-layout.test.ts).
- * Which sections a person sees, how wide screens use the width, and what the Saved workouts rows on Home say.
+ * Home's layout rules (GYM-254, GYM-302 to GYM-306), kept free of React so a node unit test can check them
+ * (home-layout.test.ts). How wide screens use the width, how many rows each list shows, what the Saved workouts
+ * rows say, and what the small Leaderboards block lists.
  */
 
 import type { ScreenSize } from '@/hooks/use-screen-size';
 import type { SavedStore, SavedWorkout } from '@/pick/saved/saved-store';
 
-/** From this content width the Today card lays out in a row, the tiles take five a row and the lists two columns. */
+/** From this content width Stats sits beside Leaderboards and Favorites beside Recent workouts. */
 export const twoColumnsFrom = 640;
-/** From this content width (the computer) the Today card sits beside the calendar, tiles and picked day. */
-export const besideTilesFrom = 1100;
+/** From this content width (the computer) Favorites, Recent workouts and Saved workouts share one row. */
+export const threeColumnsFrom = 1100;
+/** How many rows Favorites, Recent workouts and Saved workouts each list on Home before See all (GYM-305). */
+export const homeListLimit = 3;
 /** How many saved workouts Home lists; See all opens the full list. */
-export const savedOnHomeLimit = 3;
+export const savedOnHomeLimit = homeListLimit;
 
-export type HomeLayout = { twoColumns: boolean; besideTiles: boolean; tileColumns: number };
+export type HomeLayout = { twoColumns: boolean; threeColumns: boolean };
 
 /** How Home uses the width: `size` from useScreenSize, `width` the measured content width (0 before layout). */
 export function homeLayout(size: ScreenSize, width: number): HomeLayout {
   const wide = size !== 'phone';
-  const twoColumns = wide && width >= twoColumnsFrom;
-  const besideTiles = wide && width >= besideTilesFrom;
-  return { twoColumns, besideTiles, tileColumns: twoColumns ? 5 : wide ? 3 : 2 };
+  return { twoColumns: wide && width >= twoColumnsFrom, threeColumns: wide && width >= threeColumnsFrom };
 }
 
-export type HomeSections = { isNew: boolean; showFavorites: boolean; showSaved: boolean };
+/** The rows a Home list shows: the first `limit`, or all of them once See all is tapped. */
+export function shownRows<T>(rows: T[], all: boolean, limit: number = homeListLimit): T[] {
+  return all ? rows : rows.slice(0, limit);
+}
 
-/**
- * A brand new person (no history) gets the first workout card in place of Recent workouts, Favorites and Last
- * session. Favorites and Saved workouts still show for them once they have starred or saved something.
- */
-export function homeSections(historyCount: number, starredCount: number, hasSaved: boolean): HomeSections {
-  const isNew = historyCount === 0;
-  return { isNew, showFavorites: !isNew || starredCount > 0, showSaved: !isNew || hasSaved };
+/** Whether a Home list needs See all: only when it holds more than it shows. */
+export function hasMore(count: number, limit: number = homeListLimit): boolean {
+  return count > limit;
 }
 
 /** Whether the person has anything saved, the AI coach workout included. */
@@ -51,4 +51,24 @@ export function savedOnHomeRows(
 export function savedLine(workout: Pick<SavedWorkout, 'exercises' | 'groups'>): string {
   const count = workout.exercises.length;
   return `${count} ${count === 1 ? 'exercise' : 'exercises'}: ${workout.groups.join(', ')}`;
+}
+
+// ---- The small Stats and Leaderboards blocks (GYM-304) ----
+
+/** The small Stats block adds up the last 7 days. */
+export const statsGlanceDays = 7;
+/** The small Leaderboards block lists the top three. */
+export const leaderGlanceTop = 3;
+
+type GlanceRow = { rank: number; isMe: boolean };
+
+/** The person's own row (null when they are not ranked), the top rows, and how many are ranked. */
+export function leaderGlance<T extends GlanceRow>(rows: T[], top: number = leaderGlanceTop): { mine: T | null; top: T[]; count: number } {
+  const ordered = [...rows].sort((a, b) => a.rank - b.rank);
+  return { mine: ordered.find((row) => row.isMe) ?? null, top: ordered.slice(0, top), count: ordered.length };
+}
+
+/** Leaderboard weight moved is kept in lb; this gives it in the person's unit, rounded as the Leaderboard screen does. */
+export function movedForUnits(lb: number, units: 'lb' | 'kg'): number {
+  return units === 'kg' ? Math.round(lb / 2.20462) : lb;
 }

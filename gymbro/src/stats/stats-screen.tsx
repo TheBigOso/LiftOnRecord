@@ -20,6 +20,7 @@ import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { Favorites } from '@/home/exercise-lists';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { openLeaderboardAfterWorkout } from '@/leaderboard/leaderboard-screen';
+import { areaHidden } from '@/slim/slim-loop';
 import { open, useGoBack, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
@@ -144,9 +145,18 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     // "Back to the workout" is a step back (GYM-248): the Workout screen's own back button then names where it came from.
     goBack(screens.workout.path);
   };
+  // GYM-145 (issue 758) with the slim app (GYM-314): the summary's Done used to open the Leaderboard. With the
+  // Leaderboard hidden it would be a dead end, so Done goes Home, which is where the summary's own back button
+  // already goes (GYM-253) and where the finished workout now shows on the week calendar. Nothing is deleted:
+  // one line in src/slim/slim-loop.ts brings the Leaderboard back and Done opens it again as GYM-78 built it.
+  const leaderboardOff = areaHidden('leaderboard');
   const done = () => {
     if (!shown) return;
     finishUp(shown.key);
+    if (leaderboardOff) {
+      goTo(screens.home.path);
+      return;
+    }
     // The Leaderboard as the next step after a finished workout: Back to Stats, Finish, Ask AI for a critique (GYM-78).
     openLeaderboardAfterWorkout();
   };
@@ -251,12 +261,15 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               onDone={done}
             />
             {lockedStats}
-            <LockedCard
-              testID="leaderboard-locked"
-              title="Unlock with Pro to see the Leaderboard"
-              text="Go Pro to see how you rank against friends and the world on weight moved."
-              onGoPro={goPro}
-            />
+            {/* The Leaderboard lock is off while the slim app hides the Leaderboard (GYM-314). Free only, so nobody sees it today. */}
+            {leaderboardOff ? null : (
+              <LockedCard
+                testID="leaderboard-locked"
+                title="Unlock with Pro to see the Leaderboard"
+                text="Go Pro to see how you rank against friends and the world on weight moved."
+                onGoPro={goPro}
+              />
+            )}
           </>
         );
       }
@@ -432,7 +445,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             {body}
             {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
             <NotTrainedCard />
-            {testBuild && !inSheet ? (
+            {testBuild && !inSheet && !leaderboardOff ? (
               <PlaceholderButton
                 label={`Open ${screens.leaderboard.number} ${screens.leaderboard.name}`}
                 testID={`open-${screens.leaderboard.number}`}
@@ -449,7 +462,14 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       </ScrollView>
       {showDone ? (
         <View style={wide ? styles.doneSlotWide : styles.doneSlot} pointerEvents="box-none">
-          <Button label="Done: see how you compare" variant="primary" testID="stats-done" onPress={done} style={styles.doneButton} />
+          {/* With the Leaderboard hidden there is nothing to compare against, so the button says where it goes (GYM-145, GYM-314). */}
+          <Button
+            label={leaderboardOff ? 'Done' : 'Done: see how you compare'}
+            variant="primary"
+            testID="stats-done"
+            onPress={done}
+            style={styles.doneButton}
+          />
         </View>
       ) : null}
     </View>

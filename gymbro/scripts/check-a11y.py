@@ -71,6 +71,9 @@ SCREENS = [
     ('Profile', '/profile', '?noAds=1', '9', []),
     ('Progress photos', '/progress-photos', '?noAds=1&plan=pro', '9a', []),
     ('AI coach', '/ai-coach', '?noAds=1', '10', []),
+    # The Muscle group page (GYM-308), and its "Pick a muscle group first." message (Next with nothing picked).
+    ('Muscle group', '/muscle-group', '?noAds=1', '14', []),
+    ('Muscle group, pick a group first', '/muscle-group', '?noAds=1', '14', ['next-pick']),
     ('Workout settings', '/workout-settings', '?noAds=1', '11', []),
     ('Developer panel', '/developer', '?noAds=1&developer=1', '12', []),
     ('Menu', '/menu', '?noAds=1', '13', []),
@@ -311,7 +314,13 @@ async def tap(pg, testid):
     return False
 
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off, so their screens open Home. Nothing here was
+# deleted, so every screen is audited with ?slim=off, which puts that switch aside in a test build: the readability
+# audit still covers every screen, ready for the day one line in src/slim/slim-loop.ts brings an area back.
+# scripts/check-slim.py checks the other side of it: that none of the hidden screens is reachable with the switch on.
 async def audit(pg, size, name, path, query, number, out, steps=()):
+    if 'slim=' not in path + query:
+        query += ('&' if '?' in path + query else '?') + 'slim=off'
     await pg.goto(BASE + path + query, wait_until='networkidle')
     await pg.wait_for_timeout(900)
     for testid in steps:

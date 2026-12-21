@@ -18,3 +18,11 @@
  * with a half-filled .env stays on the stand-ins too.
  */
 export const serverBuild = process.env.EXPO_PUBLIC_USE_SERVER === '1';
+
+/**
+ * True in a build where sign-in alone talks to the server (GYM-97, src/server/sign-in-switch.ts). It is NOT the
+ * server build: the other fifteen areas are still on their stand-ins, so use `serverBuild` for those and this
+ * only for sign-in. The same inlining rule applies: a require behind a switch writes the literal out in place.
+ */
+export const signInServerBuild =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1';

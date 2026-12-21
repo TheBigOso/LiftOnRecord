@@ -62,6 +62,26 @@ test('a server refusal with its own seconds sets the wait to those seconds, neve
   assert.equal(linkSecondsLeft(waits, 'me@example.com', s(1)), 7, 'the longer wait stays');
 });
 
+test('the sign-in link and the resend share one wait per address (GYM-316, GYM-317)', () => {
+  // Every function 10 times (GYM-100).
+  for (let run = 0; run < 10; run++) {
+    const waits: LinkWaits = new Map();
+    // The email link goes out on the Sign in form.
+    noteLinkSent(waits, 'me@example.com', t0);
+    // "Send the confirmation again", on Sign in or on Check your email, reads the same wait for that address.
+    assert.equal(linkSecondsLeft(waits, 'me@example.com', s(5)), 15, 'the resend can skip the email link wait');
+    assert.equal(linkWaitLabel(linkSecondsLeft(waits, 'me@example.com', s(5))), 'Send again in 15 seconds');
+    // Pressing the resend a second time inside the wait sends nothing and does not stretch the wait.
+    assert.equal(linkSecondsLeft(waits, 'me@example.com', s(6)), 14);
+    assert.equal(linkSecondsLeft(waits, 'me@example.com', s(20)), 0);
+    // Once it is over, the resend sends and starts a fresh 20 seconds for both buttons.
+    noteLinkSent(waits, 'me@example.com', s(20));
+    assert.equal(linkSecondsLeft(waits, 'me@example.com', s(21)), 19);
+    // Check your email names one address; another address is not held back by it.
+    assert.equal(linkSecondsLeft(waits, 'someone.else@example.com', s(21)), 0);
+  }
+});
+
 test('the button and message words', () => {
   assert.equal(linkWaitLabel(15), 'Send again in 15 seconds');
   assert.equal(linkWaitLabel(1), 'Send again in 1 second');

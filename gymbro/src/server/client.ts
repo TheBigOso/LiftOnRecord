@@ -13,14 +13,21 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, processLock, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
-import { isServerOn, serverConfig } from './switch';
+import { signInServerOn } from './sign-in-switch';
+import { serverConfig } from './switch';
 
 let client: SupabaseClient | null = null;
 let watchingAppState = false;
 
-/** The client, or null while the switch is off (every caller must handle null and keep its stand-in). */
+/**
+ * The client, or null while both switches are off (every caller must handle null and keep its stand-in).
+ *
+ * GYM-97: the sign-in switch (./sign-in-switch.ts) also builds the client, so sign-in can be real while the
+ * other fifteen areas stay on their stand-ins. That opens nothing else: each of those areas asks isServerOn()
+ * before it calls getSupabase(), and isServerOn() reads EXPO_PUBLIC_USE_SERVER alone.
+ */
 export function getSupabase(): SupabaseClient | null {
-  if (!isServerOn()) return null;
+  if (!signInServerOn()) return null;
   if (client) return client;
   const config = serverConfig();
   if (!config) return null;

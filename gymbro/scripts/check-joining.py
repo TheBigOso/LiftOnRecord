@@ -81,10 +81,17 @@ async def on(pg, p, wait=3000):
     return await path(pg) == p
 
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off. Nothing here was deleted, so every page below is
+# opened with ?slim=off, which puts that switch aside in a test build: everything this check was written for is
+# still checked, ready for the day one line in src/slim/slim-loop.ts brings an area back. scripts/check-slim.py
+# checks the other side of it: that none of the hidden areas is reachable while the switch is on.
+SLIM_OFF = 'slim=off'
+
 async def go(pg, p, q='', free=False):
     # Everyone is Pro for now (GYM-278, GYM-289), so a page opens as a live account reads today.
     # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
+    if SLIM_OFF not in p + q: q += ('&' if '?' in p + q else '?') + SLIM_OFF
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(800)
 
 
@@ -101,8 +108,9 @@ async def run(size, reps):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         for rep in range(reps):
             # 1 the whole way through, Pro
-            await go(pg, '/', '?plan=pro')
-            ok(await tap(pg, S('group-Chest', 'screen-3')), f'{size} no Chest on Home')
+            # Home has no muscle group picker since GYM-302: the flow starts on the Muscle group page (GYM-308).
+            await go(pg, '/muscle-group', '?plan=pro')
+            ok(await tap(pg, S('group-Chest', 'screen-14')), f'{size} no Chest on the Muscle group page')
             ok(await tap(pg, S('next-pick')), f'{size} no Next: pick your exercises')
             ok(await on(pg, '/pick-exercises') and await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} Next did not open the exercise step: {await path(pg)}')
             picks = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].filter(e=>e.getBoundingClientRect().height>0).slice(0,2).map(e=>e.dataset.testid)""")
@@ -153,8 +161,8 @@ async def run(size, reps):
             ok('From your AI coach' in row, f'{size} coach row not in Saved workouts: {row!r}')
 
             # 2 Resume bar from another screen, and Ask the coach fills About
-            await go(pg, '/', '?plan=pro')
-            await tap(pg, S('group-Back', 'screen-3')); await tap(pg, S('next-pick'))
+            await go(pg, '/muscle-group', '?plan=pro')
+            await tap(pg, S('group-Back', 'screen-14')); await tap(pg, S('next-pick'))
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
@@ -262,8 +270,8 @@ async def run(size, reps):
             ok(await on(pg, '/profile') and 'part=privacy' in await search(pg), f'{size} Privacy line went to {await path(pg)}{await search(pg)}')
 
             # 9 Ryan 2026-12-08: Free gets the Undo too, from the strip Finish, and it goes away after about 8 seconds
-            await go(pg, '/', '?noAds=1&plan=free')
-            await tap(pg, S('group-Chest', 'screen-3')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
+            await go(pg, '/muscle-group', '?noAds=1&plan=free')
+            await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')

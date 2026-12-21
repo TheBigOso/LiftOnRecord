@@ -9,6 +9,7 @@ Browser mode drives the week strip on Home in a real browser with real touch eve
 what the GYM-280 validation run asked for. It would have caught, and now guards, the four defects it found:
   1 a tap on any day with a touch screen jumped to next week, and swipes only ever went forward
   2 on a phone the tapped day's card sat about 1,300 px below the fold, so nothing seemed to happen
+    (since GYM-306, 2026-12-14, a tapped day opens in a sheet over Home, and the check is that the sheet is on screen)
   3 Home opened on the last day trained (yesterday) instead of today
   5 the picked day carried no aria-selected, so a screen reader could not tell which day was picked
 
@@ -174,6 +175,16 @@ async def browser_mode(size, reps):
             await page.wait_for_timeout(450)
             return True
 
+        async def close_sheet():
+            """Closes the day's sheet with its X (a real touch tap) and waits for it to go."""
+            if not await touch_tap('day-sheet-close-x'):
+                return False
+            for _ in range(20):
+                if await box('day-sheet') is None:
+                    return True
+                await page.wait_for_timeout(120)
+            return False
+
         async def in_view(tid):
             """Is the card on screen: its top inside the window and at least 40 px of it showing?"""
             b = await box(tid)
@@ -188,9 +199,9 @@ async def browser_mode(size, reps):
             today_long = f'{WEEKDAYS[dow]}, {MONTHS[month]} {dom}'
             today_index = (dow + 6) % 7  # the strip starts on Monday
 
-            # Defect 3: with no tap at all, the day under the muscle groups is today, not the last day trained.
-            first = await text('day-detail-title')
-            ok(first is not None and first.startswith(today_long), f'{size} Home opens on {first!r}, wanted {today_long!r}')
+            # GYM-303, GYM-306 (Ryan, 2026-12-14): Home has no day section under the calendar any more, and a day
+            # opens in a sheet only when it is tapped. Defect 3 (Home opens on today) is the mark checked below.
+            ok(await box('day-detail') is None and await box('day-sheet') is None, f'{size} a day is showing on Home before any tap')
 
             # Defect 5: the picked day says so in the page, and only one day does.
             marks = [await aria(f'week-day-{i}') for i in range(7)]
@@ -210,8 +221,14 @@ async def browser_mode(size, reps):
                 ok(await aria(f'week-day-{index}') == 'true', f'{size} a touch tap on day {index} did not pick it')
                 ok([await aria(f'week-day-{i}') for i in range(7)].count('true') == 1, f'{size} touch tap on day {index} left two days picked')
 
-                # Defect 2: the card that changed is on screen, wherever the person tapped.
-                ok(await in_view('day-detail') is True, f'{size} after a touch tap on day {index} the day card is off screen ({await box("day-detail")})')
+                # Defect 2: what the tap opened is on screen, wherever the person tapped: the day's sheet (GYM-306).
+                ok(await in_view('day-sheet') is True, f'{size} after a touch tap on day {index} the day sheet is off screen ({await box("day-sheet")})')
+                opened = await text('day-detail-title')
+                if index == today_index:
+                    ok(opened is not None and opened.startswith(today_long), f'{size} today opened as {opened!r}, wanted {today_long!r}')
+                else:
+                    ok(opened is not None and opened.startswith(WEEKDAYS[(index + 1) % 7]), f'{size} day {index} opened as {opened!r}')
+                ok(await close_sheet(), f'{size} the sheet of day {index} did not close')
 
             # Defect 1: a swipe moves one week the way it was made, and a short or an up and down move moves nothing.
             await home()
@@ -237,8 +254,12 @@ async def browser_mode(size, reps):
             await page.wait_for_timeout(400)
             ok(await text('week-title-text') == 'This week', f'{size} a mouse click paged to {await text("week-title-text")!r}')
             ok(await aria('week-day-0') == 'true', f'{size} a mouse click did not pick Monday')
+            ok(await box('day-sheet') is not None and await close_sheet(), f'{size} a mouse click on Monday did not open its sheet, or it did not close')
             await mouse_drag('week-strip', 20, 0)
             ok(await text('week-title-text') == 'This week', f'{size} a 20 px mouse drag paged to {await text("week-title-text")!r}')
+            # A 20 px mouse drag ends as a click on the day under it, which opens that day's sheet (GYM-306): close it.
+            if await box('day-sheet') is not None:
+                ok(await close_sheet(), f'{size} the sheet opened by a small mouse drag did not close')
             await mouse_drag('week-strip', 160, 0)
             ok(await text('week-title-text') == 'Last week', f'{size} a mouse drag right gave {await text("week-title-text")!r}')
             await mouse_drag('week-strip', -160, 0)
@@ -249,12 +270,12 @@ async def browser_mode(size, reps):
                 await home()
                 ok(await touch_tap(f'recent-day-{index}'), f'{size} last two days button {index} not there')
                 ok(await aria(f'recent-day-{index}') == 'true', f'{size} last two days button {index} not marked picked')
-                ok(await in_view('day-detail') is True, f'{size} after tapping last two days button {index} the day card is off screen ({await box("day-detail")})')
+                ok(await in_view('day-sheet') is True, f'{size} after tapping last two days button {index} the day sheet is off screen ({await box("day-sheet")})')
 
-            # The order Ryan asked for is untouched: calendar, muscle groups, then the day.
+            # The order Ryan asked for on 2026-12-14: the calendar, then Stats and Leaderboards under it; no picker.
             await home()
-            tops = await page.evaluate("""()=>['week-strip','muscle-groups','day-detail'].map(t=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);return e?Math.round(e.getBoundingClientRect().top+scrollY):null})""")
-            ok(all(t is not None for t in tops) and tops[0] < tops[1] < tops[2], f'{size} Home order changed: {tops}')
+            tops = await page.evaluate("""()=>['week-strip','home-stats','home-leaderboard','muscle-groups'].map(t=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);return e?Math.round(e.getBoundingClientRect().top+scrollY):null})""")
+            ok(tops[0] is not None and tops[1] is not None and tops[2] is not None and tops[0] < tops[1] <= tops[2] and tops[3] is None, f'{size} Home order changed: {tops}')
             ok(not await page.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll')
 
         ok(not errs, f'{size} errors: {errs[:3]}')

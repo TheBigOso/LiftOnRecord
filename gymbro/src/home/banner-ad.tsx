@@ -15,6 +15,7 @@ import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { ads } from '@/plan/ads';
 import { refreshBannerRule, usePlanState } from '@/plan/plan-store';
+import { areaHidden } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 
 export function BannerAd() {
@@ -25,6 +26,9 @@ export function BannerAd() {
   useEffect(() => {
     refreshBannerRule();
   }, []);
+  // The slim app (GYM-314, Ryan: "no ads"): no banner anywhere. Nothing below is deleted, and one line in
+  // src/slim/slim-loop.ts brings the ad back on Home, the Exercise page and Pick exercises together.
+  if (areaHidden('ads')) return null;
   if (session.plan === 'pro' || session.noAdsToday || plan.bannersOff) return null;
   return (
     <View style={styles.box} testID="banner-ad">

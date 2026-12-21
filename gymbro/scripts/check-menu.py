@@ -22,25 +22,26 @@ from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8082')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
-# The decided order (GYM-188, GYM-190, GYM-95, GYM-02). Developer panel shows for developer accounts (test default).
-WANT = ['plan', 'exercises', 'profile', 'workout-settings', 'saved-workouts', 'coach', 'friends', 'stats',
+# The decided order (GYM-188, GYM-190, GYM-95, GYM-02). Social is a line since it left the bottom bar (GYM-307). Developer panel shows for developer accounts (test default).
+WANT = ['plan', 'exercises', 'profile', 'workout-settings', 'saved-workouts', 'coach', 'social', 'friends', 'stats',
         'settings', 'privacy', 'developer', 'sign-out']
 WANT_PLACE = {'plan': '/go-pro', 'exercises': '/pick-exercises', 'profile': '/profile',
               'workout-settings': '/workout-settings', 'saved-workouts': '/pick-exercises', 'coach': '/ai-coach',
-              'friends': '/social', 'stats': '/stats', 'settings': '/profile?part=settings',
+              'social': '/social', 'friends': '/social', 'stats': '/stats', 'settings': '/profile?part=settings',
               'privacy': '/profile?part=privacy', 'developer': '/developer', 'sign-out': '/sign-in'}
 # The one lit control per screen. Computer: the main button when the screen is one of the five places, else its line.
+# Social has no main button since GYM-307: its line is lit at every size, and no button in the bar or rail.
 # Phone and tablet Menu: the line for the screen under it, or none (Home and Leaderboard have no menu line).
-LIT_DESKTOP = {'/': 'main-home', '/social': 'main-social', '/pick-exercises': 'main-workout', '/stats': 'line-stats',
+LIT_DESKTOP = {'/': 'main-home', '/social': 'line-social', '/muscle-group': 'main-muscle', '/pick-exercises': 'main-workout', '/stats': 'line-stats',
                '/leaderboard': 'main-leaderboard', '/profile': 'line-profile',
                '/profile?part=settings': 'line-settings', '/profile?part=privacy': 'line-privacy',
                '/ai-coach': 'main-coach', '/workout-settings': 'line-workout-settings', '/go-pro': 'line-plan',
                '/developer': 'line-developer'}
-LIT_MENU = {'/': None, '/social': 'line-friends', '/pick-exercises': 'line-exercises', '/stats': 'line-stats',
+LIT_MENU = {'/': None, '/social': 'line-social', '/muscle-group': None, '/pick-exercises': 'line-exercises', '/stats': 'line-stats',
             '/leaderboard': None, '/profile': 'line-profile', '/profile?part=settings': 'line-settings',
             '/profile?part=privacy': 'line-privacy', '/ai-coach': 'line-coach',
             '/workout-settings': 'line-workout-settings', '/go-pro': 'line-plan', '/developer': 'line-developer'}
-LIT_BAR = {'/': 'main-home', '/social': 'main-social', '/pick-exercises': 'main-workout',
+LIT_BAR = {'/': 'main-home', '/muscle-group': 'main-muscle', '/pick-exercises': 'main-workout',
            '/leaderboard': 'main-leaderboard', '/ai-coach': 'main-coach'}
 # The highlight colour of a lit row (colors.accentSoft in src/constants/theme.ts).
 LIT_BG = 'rgba(255, 122, 26, 0.12)'
@@ -78,9 +79,13 @@ async def frame_main_items(pg, frame):
                            frame)
 
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off. Nothing here was deleted, so every page below
+# opens with ?slim=off, which puts that switch aside in a test build: everything this check was written for is
+# still checked, ready for the day one line in src/slim/slim-loop.ts brings an area back. scripts/check-slim.py
+# checks the other side of it: that none of the hidden areas is reachable while the switch is on.
 async def goto(pg, p):
     # Free, so the plan line reads "Go Pro" whichever way the everyone-gets-Pro switch is set (GYM-278).
-    await pg.goto(BASE + p + ('&' if '?' in p else '?') + 'plan=free', wait_until='networkidle')
+    await pg.goto(BASE + p + ('&' if '?' in p else '?') + 'plan=free&slim=off', wait_until='networkidle')
     await pg.wait_for_timeout(700)
 
 

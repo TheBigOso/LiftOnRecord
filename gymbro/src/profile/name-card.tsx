@@ -10,6 +10,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { TextField } from '@/components/text-field';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { areaHidden } from '@/slim/slim-loop';
 import { PRO_FREE_FOR_NOW, proIsFreeForNow } from '@/plan/everyone-pro';
 import { setSession, useSession } from '@/state/session';
 
@@ -134,7 +135,8 @@ export function NameCard({ onShowQr }: { onShowQr: () => void }) {
         </View>
       </View>
       <View style={shared.row}>
-        <SmallButton label="Show my QR code" testID="show-qr" onPress={onShowQr} />
+        {/* The QR code only sends a friend request, and Social is hidden (GYM-314), so the button is off with it. */}
+        {areaHidden('social') ? null : <SmallButton label="Show my QR code" testID="show-qr" onPress={onShowQr} />}
         <SmallButton
           label="Change photo"
           testID="change-photo"

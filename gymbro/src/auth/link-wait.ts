@@ -1,9 +1,13 @@
 /**
- * The wait between two sign-in links to the same email (GYM-107, Ryan 2026-12-05: "Maybe do 20 seconds.").
+ * The wait between two emails to the same address (GYM-107, Ryan 2026-12-05: "Maybe do 20 seconds.").
  *
  * After a link is sent, "Email me a sign-in link" cannot send again to that address for 20 seconds; the button reads
  * "Send again in 15 seconds" while it waits. The wait is per address: a different email in the box can be sent at
  * once, and a different capital letter spelling or a space at the end counts as the same address.
+ *
+ * "Send the confirmation again" shares this very wait, on Sign in and on Check your email (GYM-316, GYM-317). One
+ * wait per address for every button that sends an email is what the server itself does, so pressing one button
+ * cannot be used to get around the other.
  *
  * The server holds the same wait (supabase/config.toml, [auth.email] max_frequency = "20s"), so a second device or a
  * reloaded page cannot skip it. When the server refuses with "you can only request this after N seconds", the app

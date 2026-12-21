@@ -46,7 +46,12 @@ async def on(pg, p, wait=2500):
         await pg.wait_for_timeout(120); waited += 120
     return True
 
+# The slim app (Ryan, 2026-12-19, GYM-314) hides the AI coach, so the coach sheet over the Exercise page is off.
+# Nothing was deleted, so every page below opens with ?slim=off, which puts that switch aside in a test build and
+# keeps GYM-251's sheets checked. scripts/check-slim.py checks that the Exercise page offers no coach link while
+# the switch is on.
 async def go(pg, p, q=''):
+    if 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 async def pick_rows(pg, n, query):
@@ -58,10 +63,14 @@ async def pick_rows(pg, n, query):
     return ids[:n]
 
 async def start_from_home(pg):
-    await tap(pg, T('main-home', None)); await on(pg, '/')
-    for e in reversed(await pg.query_selector_all('[data-testid="start-workout"]')):
-        if await e.is_visible(): await e.click(); break
-    await pg.wait_for_timeout(400)
+    """Home's Start workout button left with the muscle group picker (GYM-302): the workout starts on the
+    Your workout step of Pick exercises now. Walks there by the main buttons, so nothing is reloaded."""
+    await tap(pg, T('main-workout', None)); await on(pg, '/pick-exercises')
+    for tid in ('step-workout', 'start-workout-pick'):
+        for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
+            if await e.is_visible():
+                await e.click(); break
+        await pg.wait_for_timeout(400)
     return await on(pg, '/workout')
 
 SCROLL_TOP = """()=>{const r=[...document.querySelectorAll('[data-testid="screen-5"]')].find(e=>e.offsetParent!==null);if(!r)return null;

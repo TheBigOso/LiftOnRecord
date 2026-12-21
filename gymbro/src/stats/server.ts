@@ -7,10 +7,14 @@
 
 import { currentUserId } from '@/server/auth';
 import { getSupabase } from '@/server/client';
+import { isServerOn } from '@/server/switch';
 
 import * as adapter from './adapter';
 
+// GYM-97: getSupabase() also answers while only the sign-in switch is on, so this file asks isServerOn()
+// itself. Before that switch existed, a client coming back was proof the server switch was on; it no longer is.
 function ready() {
+  if (!isServerOn()) return null;
   const userId = currentUserId();
   const client = getSupabase();
   if (!userId || !client) return null;

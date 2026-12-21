@@ -7,12 +7,16 @@
 
 import { currentUserId } from '@/server/auth';
 import { getSupabase } from '@/server/client';
+import { isServerOn } from '@/server/switch';
 import { getSync, TABLES } from '@/sync';
 
 import { loadSettings, saveSettings, type SaveResult, type ServerSettings, type SettingsClient } from './adapter';
 import type { GoalKey, StyleKey } from './options';
 
+// GYM-97: getSupabase() also answers while only the sign-in switch is on, so this file asks isServerOn()
+// itself. Before that switch existed, a client coming back was proof the server switch was on; it no longer is.
 function ready() {
+  if (!isServerOn()) return null;
   const engine = getSync();
   const userId = currentUserId();
   const client = getSupabase();

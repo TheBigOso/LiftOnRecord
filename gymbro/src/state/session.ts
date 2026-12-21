@@ -87,20 +87,36 @@ export type Session = {
   /** Set by Home's Give me a workout button; Pick exercises makes the workout as it opens, then clears it (GYM-905). */
   giveMeAsk: boolean;
   trail: string[];
+  /**
+   * The Start workout button on Pick exercises opened the Muscle group page (GYM-309). While it is true that page
+   * has a back button to the Workout screen. Opening the page from its own main button clears it.
+   */
+  startWorkoutFlow: boolean;
+  /**
+   * Where the exercise step of Pick exercises was opened from (GYM-308, GYM-309): its own Muscle groups step, or the
+   * Muscle group page. Its Back button goes back there.
+   */
+  exercisesFrom: 'groups' | 'muscle-group';
   /** Workout settings: show Push, Pull, Legs tags on workouts (GYM-933). Off by default; kept on sign out. */
   showPplTags: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
+  /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
+  plannedSaved: Record<string, string>;
 };
 
 /** Test and development builds only: the address switches below and the stand-in developer status never reach a release build. */
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
-/** The auth adapter in a server build, else null (with the switch off it is not in the bundle at all). */
-const live: typeof import('@/auth/server') | null = process.env.EXPO_PUBLIC_USE_SERVER === '1'
-  ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-    require('@/auth/server')
-  : null;
+/** The auth adapter in a server or sign-in build, else null (with both switches off it is not in the bundle). */
+// Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
+// EXPO_PUBLIC_USE_SERVER_AUTH turns on sign-in alone (src/server/sign-in-switch.ts). With both empty the build
+// folds the condition to false and the adapter, supabase-js with it, is not in the bundle.
+const live: typeof import('@/auth/server') | null =
+  process.env.EXPO_PUBLIC_USE_SERVER === '1' || process.env.EXPO_PUBLIC_USE_SERVER_AUTH === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('@/auth/server')
+    : null;
 /** True when this build talks to the server at run time (switch on, address and key set). */
 const fromServer = live !== null && live.serverOn();
 
@@ -149,8 +165,11 @@ function startingSession(): Session {
     coachOpened: false,
     giveMeAsk: false,
     trail: [],
+    startWorkoutFlow: false,
+    exercisesFrom: 'groups',
     showPplTags: false,
     plannedDays: {},
+    plannedSaved: {},
   };
   if (fromServer) {
     // Signed out until the stored sign-in has been read (the root layout waits for that before drawing).
@@ -276,6 +295,7 @@ if (fromServer && live) {
         lastScreen: '',
         trail: [],
         plannedDays: {},
+        plannedSaved: {},
       });
     }
     if (snap.facts && (snap.facts !== lastFacts || userId !== lastUser)) Object.assign(change, snap.facts);

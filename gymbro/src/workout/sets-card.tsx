@@ -11,6 +11,7 @@ import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { areaHidden } from '@/slim/slim-loop';
 import type { PlannedSet } from '@/state/today-workout';
 
 import {
@@ -216,7 +217,11 @@ export function SetsCard({
       ) : inProgress ? (
         <Button label="Finish: see your stats" variant="primary" testID="sets-finish" onPress={onFinish} lines={2} />
       ) : null}
-      <LinkButton label="Ask the coach about this exercise" testID="ask-coach" onPress={onAskCoach} />
+      {/* The slim app (GYM-314) hides the AI coach, so the Exercise page does not offer it. One line in
+          src/slim/slim-loop.ts brings this link and its sheet back. */}
+      {areaHidden('coach') ? null : (
+        <LinkButton label="Ask the coach about this exercise" testID="ask-coach" onPress={onAskCoach} />
+      )}
     </Section>
   );
 }

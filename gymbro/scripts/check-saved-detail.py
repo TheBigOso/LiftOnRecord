@@ -94,9 +94,11 @@ async def checks_once(pg, size, first):
     ok(await text(pg, SD, 'saved-detail-name') == 'Back, Legs, Glutes, 3 Dec', f'{size} unnamed title {await text(pg, SD, "saved-detail-name")}')
     ok(await text(pg, SD, 'saved-detail-last-done') == 'Not done yet', f'{size} never done {await text(pg, SD, "saved-detail-last-done")}')
     ok('3 sets of 8, bodyweight' in (await text(pg, SD, 'saved-detail-exercise-pull-up') or ''), f'{size} bodyweight line')
-    # 4 the coach workout: tag, saved in kg
-    await open_detail(pg, 'coach', '?coach=1')
-    ok('From your AI coach' in (await pg.inner_text(SD)), f'{size} coach tag missing')
+    # 4 the coach workout: tag, saved in kg. The slim app (GYM-314) hides the AI coach, so its saved row never
+    # fills; nothing was deleted, so ?slim=off puts that switch aside and the row and its tag are still checked.
+    await open_detail(pg, 'coach', '?coach=1&slim=off')
+    ok(await shown(pg, SD, 'saved-detail-name'), f'{size} the coach workout did not open: {await path(pg)}')
+    ok('From your AI coach' in (await pg.inner_text(SD) if await shown(pg, SD, 'saved-detail-name') else ''), f'{size} coach tag missing')
     # 5 Edit: rename, reorder, remove, add, Save returns to the detail screen with the changes
     await open_detail(pg, 'saved-push-day')
     await tap(pg, SD, 'saved-edit')

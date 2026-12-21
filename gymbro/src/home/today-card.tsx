@@ -1,5 +1,9 @@
 /**
- * The Today card at the top of Home (GYM-98, GYM-118, GYM-119, GYM-92, GYM-254).
+ * The Today card of Home (GYM-98, GYM-118, GYM-119, GYM-92, GYM-254).
+ * GYM-302 (Ryan, 2026-12-14): Home shows it with `resumeOnly`, so it is only the Resume card: a workout in
+ * progress (Resume, Stop), a workout left unfinished on an earlier day (Resume, Finish it now), or the short line
+ * that says what a stop saved. With nothing to resume and nothing to say it draws nothing: no goal row, no
+ * "Build today's workout" and no Start workout button, because the muscle group picker is off Home.
  * It shows the goal, then either "Build today's workout" with Start workout, or the workout in progress.
  * It is Home's one main action, so its heading is the biggest line on Home. On a wide screen (`wide`) the
  * words sit on the left and the buttons on the right. Orange is kept for what can be tapped.
@@ -17,7 +21,7 @@ import { stopWorkout } from '@/workout/store';
 
 import { comingSoonGroups, groupsWithoutPicks, joinGroups, pickedCount, planSummary } from './groups';
 
-export function TodayCard({ wide = false }: { wide?: boolean }) {
+export function TodayCard({ wide = false, resumeOnly = false }: { wide?: boolean; resumeOnly?: boolean }) {
   const session = useSession();
   const goTo = useGoTo();
   const message = session.todayMessage;
@@ -47,16 +51,21 @@ export function TodayCard({ wide = false }: { wide?: boolean }) {
   // The sets already checked off are saved to Stats, then the workout ends (GYM-92.2).
   const stop = () => stopWorkout(session);
 
+  const resuming = session.workoutInProgress || session.unfinishedEarlier;
+  if (resumeOnly && !resuming && !message) return null;
+
   return (
     <View style={styles.card} testID="today-card">
-      <View style={styles.goalRow}>
-        <View style={styles.goalTag}>
-          <Text style={styles.goalText} testID="goal-tag">
-            Your goal: {session.goal}
-          </Text>
+      {resumeOnly ? null : (
+        <View style={styles.goalRow}>
+          <View style={styles.goalTag}>
+            <Text style={styles.goalText} testID="goal-tag">
+              Your goal: {session.goal}
+            </Text>
+          </View>
+          <TextLink label="Change" testID="goal-change" onPress={() => goTo(`${screens.workoutSettings.path}?from=/`)} />
         </View>
-        <TextLink label="Change" testID="goal-change" onPress={() => goTo(`${screens.workoutSettings.path}?from=/`)} />
-      </View>
+      )}
 
       {session.unfinishedEarlier && !session.workoutInProgress ? (
         <View style={[styles.block, wide && styles.blockWide]} testID="unfinished-card">
@@ -92,7 +101,7 @@ export function TodayCard({ wide = false }: { wide?: boolean }) {
               Workout in progress
             </Text>
             <Text style={styles.sub}>
-              You have a workout going. The muscle groups you picked for it are already selected.
+              {resumeOnly ? 'You have a workout going.' : 'You have a workout going. The muscle groups you picked for it are already selected.'}
             </Text>
           </View>
           <View style={[styles.actions, wide && styles.actionsWide]}>
@@ -100,7 +109,7 @@ export function TodayCard({ wide = false }: { wide?: boolean }) {
             <Button label="Stop workout" variant="quiet" testID="stop-workout" style={styles.stop} onPress={stop} />
           </View>
         </View>
-      ) : (
+      ) : resumeOnly ? null : (
         <View style={[styles.block, wide && !asking && styles.blockWide]}>
           <View style={[styles.text, wide && !asking && styles.textWide]}>
             <Text accessibilityRole="header" style={type.hero}>

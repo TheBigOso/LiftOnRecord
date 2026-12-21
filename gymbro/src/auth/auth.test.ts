@@ -17,12 +17,14 @@ import {
   createAuthServer,
   dbErrorMessage,
   factsFrom,
+  linkProblemMessage,
   proEndsInDays,
   stageFor,
   type AuthClient,
   type AuthParts,
   type AuthSnapshot,
 } from './server';
+import { NOT_CONFIRMED } from './rules';
 
 type Row = Record<string, unknown>;
 type Session = { access_token: string; user: { id: string; email: string } };
@@ -112,6 +114,16 @@ class FakeSupabase {
         async signInWithOtp({ email, options }: { email: string; options?: { emailRedirectTo?: string } }) {
           self.calls.push(`signInWithOtp ${email} ${options?.emailRedirectTo}`);
           await self.net(null);
+          if (self.linkWait > 0) {
+            const message = `For security purposes, you can only request this after ${self.linkWait} seconds.`;
+            return { error: { message, code: 'over_email_send_rate_limit', status: 429 } };
+          }
+          return { error: self.limit() };
+        },
+        async resend({ type, email, options }: { type: string; email: string; options?: { emailRedirectTo?: string } }) {
+          self.calls.push(`resend ${type} ${email} ${options?.emailRedirectTo}`);
+          await self.net(null);
+          // The same per-address wait Auth puts on every email it sends (max_frequency, GYM-107).
           if (self.linkWait > 0) {
             const message = `For security purposes, you can only request this after ${self.linkWait} seconds.`;
             return { error: { message, code: 'over_email_send_rate_limit', status: 429 } };
@@ -528,6 +540,59 @@ test('OAuth on the web hands the page to Supabase; on phones the returned code i
   assert.deepEqual(await cancelled.auth.continueWith('google'), { ok: true, note: '' });
 });
 
+test('GYM-109: a link or provider that comes back with a problem says it in our words, never the server\'s', () => {
+  for (let run = 0; run < 10; run++) {
+    // Nothing wrong in the address: nothing to say.
+    assert.equal(linkProblemMessage(null, null, null), null);
+    assert.equal(linkProblemMessage('', '', ''), null);
+    // Backed out of Apple, Google or Facebook: no message and no error colour (GYM-109).
+    assert.equal(linkProblemMessage('access_denied', null, null), null);
+    assert.equal(linkProblemMessage('access_denied', '', ''), null);
+    // An email link that ran out of its hour, or was already used (GYM-107).
+    assert.equal(
+      linkProblemMessage('access_denied', 'otp_expired', 'Email+link+is+invalid+or+has+expired'),
+      authMessages.linkExpired,
+    );
+    assert.equal(linkProblemMessage(null, null, 'Email link is invalid or has expired'), authMessages.linkExpired);
+    // Opened on another phone or browser than the one that asked for it.
+    assert.equal(linkProblemMessage(null, 'bad_code_verifier', null), authMessages.linkWrongDevice);
+    assert.equal(linkProblemMessage(null, 'flow_state_not_found', null), authMessages.linkWrongDevice);
+    // Limits.
+    assert.equal(linkProblemMessage(null, 'over_email_send_rate_limit', null), authMessages.emailRateLimit);
+    assert.equal(linkProblemMessage(null, 'over_request_rate_limit', null), authMessages.tooMany);
+    // Anything else is the one plain fallback, never the server's own sentence.
+    const raw = 'Unable to exchange external code: 4%2F0AX4XfWi_rawServerText';
+    assert.equal(linkProblemMessage('server_error', 'unexpected_failure', raw), authMessages.generic);
+    assert.equal(linkProblemMessage('server_error', null, raw), authMessages.generic);
+  }
+  // Not one message this screen can show repeats the server's words back.
+  const shown = [authMessages.linkExpired, authMessages.linkWrongDevice, authMessages.generic];
+  for (const text of shown) {
+    assert.ok(text.length > 0 && text.length < 80, `${text} is a short plain message`);
+    assert.ok(!/[%+]|http|code|verifier|token/i.test(text), `${text} has no server wording in it`);
+  }
+});
+
+test('GYM-109: a phone link that comes back refused shows a plain message, and a cancel shows none', async () => {
+  // The address an expired email link returns to on a phone.
+  const expired = harness({
+    native: true,
+    openAuthSession: async () => ({
+      type: 'success',
+      url: 'musclepicker://sign-in?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired',
+    }),
+  });
+  assert.deepEqual(await expired.auth.continueWith('apple'), { ok: false, message: authMessages.linkExpired, code: undefined });
+  assert.ok(!expired.fake.calls.some((c) => c.startsWith('exchangeCodeForSession')), 'nothing is exchanged');
+
+  // Backed out at the provider: the address says access_denied and nothing more, so the screen says nothing.
+  const backedOut = harness({
+    native: true,
+    openAuthSession: async () => ({ type: 'success', url: 'musclepicker://sign-in?error=access_denied' }),
+  });
+  assert.deepEqual(await backedOut.auth.continueWith('google'), { ok: true, note: '' });
+});
+
 test('a stale or foreign link code says to open it on the same device', async () => {
   const { auth } = harness({ native: true });
   const answer = await auth.exchangeCode('other-device');
@@ -595,6 +660,77 @@ test('a second sign-in link inside the 20 second wait: the server refusal reads 
   });
   fake.emailLimited = false;
   assert.deepEqual(await auth.sendSignInLink('a@example.com'), { ok: true });
+});
+
+test('an unconfirmed email cannot sign in, and the message is the one the screen keeps (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  fake.confirmEmails = true;
+  // Every function 10 times (GYM-100).
+  for (let run = 0; run < 10; run++) {
+    const email = `new${run}@example.com`;
+    assert.deepEqual(await auth.signUp(email, 'a long password 1!'), { ok: true, note: authMessages.confirmEmail });
+    const refused = await auth.signIn(email, 'a long password 1!');
+    assert.equal(refused.ok, false);
+    assert.equal(!refused.ok && refused.message, authMessages.notConfirmed);
+    // The screen shows its resend button on this code, so the code must come back with the message.
+    assert.equal(!refused.ok && refused.code, 'email_not_confirmed');
+  }
+  // The screen and the stand-in read the same words from src/auth/rules.ts, with no server adapter in the bundle.
+  assert.equal(authMessages.notConfirmed, NOT_CONFIRMED);
+  assert.equal(authMessages.notConfirmed, 'Confirm your email first: tap the link we sent you.');
+});
+
+test('send the confirmation again: the trimmed address, the return address, and nothing else sent (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  for (let run = 0; run < 10; run++) {
+    fake.calls = [];
+    assert.deepEqual(await auth.resendConfirmation('  Pat@Example.com '), { ok: true });
+    assert.deepEqual(fake.calls, ['resend signup Pat@Example.com https://gymbro.example/sign-in']);
+  }
+});
+
+test('send the confirmation again inside the wait: the seconds come back so the button counts them down (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  fake.linkWait = 17;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), {
+    ok: false,
+    message: 'Wait 17 seconds, then ask for another link.',
+    code: 'over_email_send_rate_limit',
+    retryAfter: 17,
+  });
+  fake.linkWait = 1;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), {
+    ok: false,
+    message: 'Wait 1 second, then ask for another link.',
+    code: 'over_email_send_rate_limit',
+    retryAfter: 1,
+  });
+  fake.linkWait = 0;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), { ok: true });
+});
+
+test('send the confirmation again when the server refuses: the email limit, no signal, and anything else (GYM-316)', async () => {
+  const { fake, auth } = harness();
+  // The hourly email limit has no seconds in it, so it keeps its own plain message.
+  fake.emailLimited = true;
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), {
+    ok: false,
+    message: authMessages.emailRateLimit,
+    code: 'over_email_send_rate_limit',
+  });
+  fake.emailLimited = false;
+  // No signal: the plain offline message, never a dump of the error.
+  fake.offline = true;
+  const off = await auth.resendConfirmation('a@example.com');
+  assert.equal(off.ok, false);
+  assert.equal(!off.ok && off.message, authMessages.offline);
+  fake.offline = false;
+  // Anything the app has no words for says the one plain generic line, and never the server's own text
+  // (GYM-109). Nothing in the answer says whether that address has an account.
+  const odd = authErrorMessage({ message: 'User already confirmed', code: 'something_new', status: 422 }, true);
+  assert.equal(odd, authMessages.generic);
+  assert.equal(odd, 'Something went wrong. Try again.');
+  assert.deepEqual(await auth.resendConfirmation('a@example.com'), { ok: true });
 });
 
 test('everyone gets Pro for now: a Free account reads as Pro, and the switch keeps Free in the code (GYM-278)', () => {

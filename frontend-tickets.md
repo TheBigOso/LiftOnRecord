@@ -7790,3 +7790,177 @@ GYM-301 (where about 9,000 exercise models live: hosting research, written 2026-
 - [x] GYM-255.3 `skill:qa`: scripts/check-a11y.py with a before and an after report, and screenshots at phone, tablet and desktop.
 - [ ] GYM-255.4 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-255.5 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-256 Signing in brings back everything you did before
+**Layer:** 2 (Train and track)
+**Skills:** `skill:auth`, `skill:expo-app`, `skill:postgres`, `skill:qa`
+**Storyboard step:** 1 Sign in, then 3 Home
+**Build**
+- Asked for by Ryan (GitHub issue 889, part of the GYM-261 back end group): when a person signs in, on any phone or the web, the app loads their own data from the server and shows it straight away. Past workouts and logged sets, saved workouts, favorites, stats, profile, workout settings, and a workout in progress with Resume. The person stays signed in between opens until they sign out. While loading, screens show a loading state, not empty boxes. If the server cannot be reached, the app shows what is saved on the phone and says it is offline. The wording for that notice is already decided: "You are offline. Showing what is saved on this phone." (`design-source/wire-diagram/data.json`, Search and focus screen).
+- Restated by Ryan on 2026-12-19 (voice) as the first step of the loop he wants to use today: "logging in then going to home pressing start workout and select the muscle group and then workouts." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- **Part A, staying signed in. Built on `gym-97-real-login` (2026-12-19, GYM-97).** The sign-in switch `EXPO_PUBLIC_USE_SERVER_AUTH` (`gymbro/src/server/sign-in-switch.ts`) makes signing in real on its own. supabase-js keeps the session in AsyncStorage on a phone and in the browser's own storage on the web (`gymbro/src/server/client.ts`), `gymbro/src/auth/server.ts` reads it back at start, and the root layout holds the splash until it has (`useAuthReady`, `gymbro/src/app/_layout.tsx`), so nobody is sent to Sign in by mistake. Signing out clears the stored session and the local store. Not proved against the live project yet: see the change note at `docs/changes/GYM-97-real-login/`.
+- **Part B, bringing the data back. Not built.** Each of past workouts, logged sets, saved workouts, favorites, stats, profile and workout settings reads from its own area, and every one of those areas is behind `EXPO_PUBLIC_USE_SERVER`, which the sign-in switch deliberately leaves off because most of them are not ready. Part B is turning them on one at a time, each with its own loading state and its own check, after GYM-315 (saving on the device).
+- The restore path goes to Supabase directly through supabase-js, not through the Rust service. Only the AI coach, the Developer panel, plans and payments, and Delete account use the Rust api (`gymbro/src/server/api.ts`), so Part B can be proved with Supabase alone while the Rust service is still unlaunched.
+- Open point: the order the areas come back in, and whether any of them may show an empty list rather than a loading state on a slow connection. Ryan has not chosen either.
+- Open point: what happens to work done while signed out on the same device, once somebody signs in. Nothing decided.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: create an account; sign in with email and password; sign out; open the app again while signed in and land where you were, not on Sign in; open the app again after signing out and land on Sign in; sign in on a second device and see the same data; lose the signal while signed in and see what is on the phone with the offline notice; sign in while offline.
+- Each of these comes back after signing in, 10 times each: past workouts, logged sets, saved workouts, favorites, stats, profile, workout settings, and a workout in progress with Resume.
+- Edge cases: a brand new account with nothing to bring back; an account with a workout in progress left on another device; the session expiring while the app is closed; the app killed in the middle of signing in; confirm email on, so the account cannot sign in until the link is tapped; a slow connection, where the loading state must show and never an empty box.
+- Formatting checked 10 times at phone, tablet and desktop: the loading states and the offline notice fit, nothing is cut off, and the splash does not flash before the stored sign-in has been read.
+**Function review** (each is checked before release, per GYM-80)
+- Signing in on a new device brings back past workouts, logged sets, saved workouts, favorites, stats, profile and workout settings.
+- A workout in progress comes back with Resume.
+- Closing and opening the app keeps the person signed in; signing out does not.
+- With no signal, the app shows what is on the phone and says "You are offline. Showing what is saved on this phone."
+- Nothing shows an empty box while it is still loading.
+**Acceptance**
+- [ ] Sign in on a phone you have never used and everything you did before is there.
+- [ ] Close the app and open it again: still signed in, still where you were.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-256.1 has passed.
+**Skill tasks**
+- [x] GYM-256.A `skill:auth`: staying signed in across a restart, behind the sign-in switch (done on `gym-97-real-login`, 2026-12-19; live project not yet proved).
+- [ ] GYM-256.B `skill:expo-app`: bring each area's data back after signing in, one area at a time, each with its loading state.
+- [ ] GYM-256.C `skill:expo-app`: the offline notice with the agreed wording.
+- [ ] GYM-256.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-256.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-315 Keep the whole loop on the device, so closing the app loses nothing
+**Layer:** 2 (Train and track)
+**Skills:** `skill:offline-sync`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 1 Home (the week calendar), 5 the Exercise page, 6 the summary
+**Build**
+- Asked for by Ryan on 2026-12-19 (voice), as the loop he wants to use today: "select the exercise set the reps and weights and then going exercise to exercise till the workout is done then pressing finish and it showing up in my calendar history." And on 2026-12-20 (voice), on where it is kept: "I thought it was on the cloud and the phone." Both are wanted; the phone comes first. Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1036.
+- The whole loop lives in three stores in memory: `gymbro/src/state/today-workout.ts` (the sets, reps, weights, the standard, the finished workouts), the loop fields of `gymbro/src/state/session.ts` (a workout in progress, today's picks, the planned days) and `gymbro/src/pick/saved/saved-store.ts` (the saved workouts, the removed ones, "Last done"). Closing the app loses all three. `getSync()` gives nothing while `EXPO_PUBLIC_USE_SERVER` is off, so the device store is never opened.
+- How to build it: one narrow switch in the shape GYM-289, GYM-314 and GYM-97 already use (`gymbro/src/save/save-on-device.ts`), and one piece of wiring (`gymbro/src/save/saved-loop.ts`) that reads the three stores back from the device at start and writes them again after every change. The device store is the one the sync engine already uses (`gymbro/src/sync/store/local-store.ts`): expo-sqlite on a phone, the browser's localStorage on the web. It is opened in its own area, so signing out of a server build cannot empty it. No account, no network and no server are needed, and no screen changes.
+- A version marker is written with the copy (`savedSchema` in `gymbro/src/save/saved-shape.ts`), so a later change migrates rather than wipes. A copy this build cannot read is left where it is, never deleted.
+- Open point: what happens to work saved on the device when the same person signs in later. Built to keep it on the device and never delete it; whether it is merged into the account is GYM-256 part B and Ryan has not chosen.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times, each one by closing the app and opening it again: a finished workout on its day in the Home calendar with the right exercises, sets, reps and weights; a workout in progress with its checked sets; the standard sets and reps; a planned day; a planned saved workout; the saved workouts list; "Last done"; and the switch off giving a fresh app.
+- Edge cases: nothing saved yet; a copy written by a newer build; a copy belonging to another account on the same device; a half-written copy; a browser that gives no storage (a private window); a device that will not hold the whole copy; a day change between saving and opening again, so the workout must land on the day it was finished on and not on today.
+- Formatting checked 10 times at phone, tablet and desktop: the splash does not flash before the copy has been read, and the day card, the sets card and the planned chips are unchanged.
+**Function review** (each is checked before release, per GYM-80)
+- Finish a workout, close the app, open it again: the workout is on its day in the calendar with the same sets, reps and weights.
+- Leave a workout half done, close the app, open it again: the checked sets are still checked and Home offers to carry it on.
+- Plan a coming day, close the app, open it again: the day is still planned.
+- Signing out of a sign-in-only build does not throw the work saved on the device away.
+- Turning `EXPO_PUBLIC_USE_SERVER` on behaves exactly as it did before this ticket.
+- Nothing but the loop is written to the device.
+**Acceptance**
+- [ ] Ryan can finish a workout, close the app, open it again and see it in his calendar history with the right weights.
+- [ ] A workout left half done comes back half done.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-315.1 has passed.
+**Skill tasks**
+- [x] GYM-315.0 `skill:offline-sync`: the switch, the shape with its version marker and the wiring, on branch `gym-315-save-on-device` (change note `docs/changes/GYM-315-save-on-device/`).
+- [ ] GYM-315.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above, on web, iPhone and Android.
+- [ ] GYM-315.2 Function review: go through each function review line and record the result.
+- [ ] GYM-315.3 `skill:offline-sync`: prove it on a real iPhone and a real Android (expo-sqlite), which the sandbox cannot do.
+
+---
+
+## GYM-316 Send the confirmation email again, so nobody is stuck waiting for one that never came
+**Layer:** 0 (Foundation)
+**Skills:** `skill:auth`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 1 Sign in
+**Build**
+- Asked for by Ryan on 2026-12-20 (voice), on why confirmation stays on at all: "i want to confirm the email that way i know its you and i dont have to deal with people saying someone took my email." And on what has to work before he makes a second account: "ok if i try to sign in without confirming it should say please confirm and i should have the ablility to resend the confermation do we have that working". Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1037. One of the email confirmation group, GYM-316 to GYM-322.
+- The message was already there. `authMessages.notConfirmed` ("Confirm your email first: tap the link we sent you.") shows when an unconfirmed person signs in, and it names a link the person does not have, with nothing on the screen to press.
+- How to build it: `resendConfirmation(email)` in `gymbro/src/auth/server.ts` calls Supabase's `auth.resend({ type: 'signup' })` with the same return address Create account uses. The Sign in form (`gymbro/src/app/sign-in.tsx`) keeps a `notConfirmed` flag, set when a refusal comes back with the code `email_not_confirmed`, and while it is set a "Send the confirmation again" button sits between the message and the Sign in button. The button shares the 20 second per-address wait in `gymbro/src/auth/link-wait.ts` (GYM-107) with "Email me a sign-in link", so it greys out and reads "Send again in 15 seconds". Typing another address puts the button away. A refusal carrying the server's own seconds counts those down instead; `authMessages.emailRateLimit` covers the hourly limit.
+- The words shown to a person never come from the server (GYM-109), and nothing in a refusal says whether an address has an account (GYM-97).
+- Open point: what Supabase answers when the resend goes to an address that is already confirmed. Unknown without the live project, so it falls to the one plain generic line for now. Ryan decides once he has seen it.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: an unconfirmed sign in gives the message and the code; the resend sends with the address trimmed and the right return address; the per-address wait; the label and the greyed-out button; a second press inside the wait; the server's own seconds; the hourly email limit; no signal.
+- Edge cases: an empty or wrong email in the box; another address typed after a refusal; the same address in different capital letters; a reloaded page; a second device; the switch off (the stand-in sends nothing and says so).
+- Formatting checked 10 times at phone, tablet and desktop: the button does not push Sign in off the screen, the countdown label does not change the button's size, nothing cut off.
+**Function review** (each is checked before release, per GYM-80)
+- Sign in with an unconfirmed email: the plain message, with the resend button under it.
+- Press the resend: the email goes and the button counts down from 20.
+- Press it again inside the wait: nothing is sent and the message does not change.
+- Type a different address: the button goes away and the wait does not follow the new address.
+- The hourly email limit reads "Too many emails just now. Try again in a few minutes."
+- No signal reads the plain offline line, never the server's own words.
+**Acceptance**
+- [ ] Ryan signs in without confirming, is told to confirm, and has a button that sends the email again.
+- [ ] A second press inside the wait is refused plainly, with the seconds.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-316.1 has passed.
+**Skill tasks**
+- [x] GYM-316.0 `skill:auth`: the resend, the wait and the button, on branch `gym-316-confirm-emails` (change note `docs/changes/GYM-316-confirm-emails/`).
+- [ ] GYM-316.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above, on web, iPhone and Android.
+- [ ] GYM-316.2 Function review: go through each function review line and record the result.
+- [ ] GYM-316.3 `skill:auth`: prove the resend against the live project, which the sandbox cannot reach, including what a resend to an already confirmed address answers.
+
+---
+
+## GYM-317 A check-your-email screen that names the address, so a typo is there to be seen
+**Layer:** 0 (Foundation)
+**Skills:** `skill:auth`, `skill:expo-app`, `skill:qa`
+**Storyboard step:** 1 Sign in, the step after Create account
+**Build**
+- Asked for by Ryan on 2026-12-20 (voice), as part of keeping confirmation on: "i want to confirm the email that way i know its you and i dont have to deal with people saying someone took my email." Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1038. One of the email confirmation group, GYM-316 to GYM-322.
+- Creating an account showed one line, "Check your email to confirm your account.", on the Create account step. It did not say which address the email went to, so an address typed wrong looked exactly like one typed right, and there was nothing to press.
+- How to build it: a `check-email` step in `gymbro/src/app/sign-in.tsx` (`CheckEmailStep`), opened when `auth.signUp` comes back with no session and the note that says to check the email. It names the address on its own line, in full and exactly as it was typed, says to tap the link and come back, says the account cannot be signed in to until then, points at the spam folder, and says to go back if the address is wrong. It carries the same "Send the confirmation again" button as GYM-316, on the same per-address wait, and a Back to sign in link that puts the address back in the Email box.
+- On the web the step is not in the address, the same as the profile name step: the two steps in the address stay Create account and Forgot password (GYM-227).
+- With the switches off there is no confirmation email to wait for, so Create account goes on to pick a profile name as before, and the Test only box (GYM-93) opens this screen for the address in the box, so it can be walked and checked without a server.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the address shown exactly as typed, capital letters and all; the resend from here; the shared wait; the countdown and the greyed-out button; Back to sign in returning the address to the Email box; the phone's back button doing the same.
+- Edge cases: a long address that has to wrap; an address with capital letters or spaces around it; a reloaded page; the browser's back button; the hourly email limit; no signal.
+- Formatting checked 10 times at phone, tablet and desktop: the address is never cut off and never runs off the side, and the button keeps its size while it counts down.
+**Function review** (each is checked before release, per GYM-80)
+- Create an account: the screen names the address that was typed, in full.
+- A typo in the address is plain to see on this screen.
+- The resend here sends and counts down, on the same clock as the Sign in screen.
+- Back to sign in returns to the sign-in form with the address in the Email box.
+- The spam folder line is there and reads plainly.
+**Acceptance**
+- [ ] Ryan creates an account and sees the address he typed, in full, on the screen that tells him to check his email.
+- [ ] He can send the email again from that screen.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-317.1 has passed.
+**Skill tasks**
+- [x] GYM-317.0 `skill:expo-app`: the screen, the shared wait and the way back, on branch `gym-316-confirm-emails` (change note `docs/changes/GYM-316-confirm-emails/`).
+- [ ] GYM-317.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above, on web, iPhone and Android.
+- [ ] GYM-317.2 Function review: go through each function review line and record the result.
+- [ ] GYM-317.3 `skill:auth`: prove it against the live project, which the sandbox cannot reach: a real Create account landing on this screen with the real address.
+
+---
+
+## GYM-321 Make the confirmation email look and read like MusclePicker
+**Layer:** 0 (Foundation)
+**Skills:** `skill:auth`, `skill:devops`, `skill:qa`
+**Storyboard step:** 1 Sign in (the email that takes the person back to it)
+**Build**
+- Asked for by Ryan on 2026-12-20 (voice): "i want to confirm the email that way i know its you and i dont have to deal with people saying someone took my email." An email that looks like junk works against exactly that. Words in quotation marks come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1042. One of the email confirmation group, GYM-316 to GYM-322.
+- Today the email arrives from "Supabase Auth" at noreply@mail.app.supabase.io with Supabase's own generic wording.
+- How to build it: the four templates live in `docs/email-templates/` (`confirm-signup.html`, `reset-password.html`, `magic-link.html`, `change-email.html`), each with the Supabase variables it needs and a comment naming its dashboard template and its subject line. `docs/email-templates/README.md` says where each one is pasted and what the SMTP step is. Supabase keeps templates in the dashboard, so no code applies them: Ryan pastes them in.
+- The sender address is not something a template can change. It stays noreply@mail.app.supabase.io until custom SMTP is on: smtp.hostinger.com, port 465, support@musclepicker.com. The mailbox password is typed into the dashboard and never written in this repo, which is public.
+- Open point: the emails use a light background with the black wordmark and the orange button, because some email clients turn a dark background inside out. If Ryan wants the app's black, it is a small change.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every template sent to a real inbox and opened 10 times: the link works, the variables are filled in, the sender reads MusclePicker and support@musclepicker.com.
+- Edge cases: an email client that blocks pictures; a client that shows plain text only; a dark mode inbox; a link that has already been used; a link that has run out.
+- Formatting checked 10 times at phone, tablet and desktop: in Gmail, Outlook and Apple Mail, on a phone and on a computer, nothing cut off and the button readable.
+**Function review** (each is checked before release, per GYM-80)
+- The confirm sign up email arrives from support@musclepicker.com and reads as MusclePicker.
+- Its link confirms the account and lands back on Sign in.
+- The reset password, magic link and change email templates each do the same for their own path.
+- No password or key for the mailbox is anywhere in the repo.
+**Acceptance**
+- [ ] Ryan gets a real confirmation email from support@musclepicker.com that reads as MusclePicker.
+- [ ] The four templates are in the repo with a note saying exactly where each one is pasted.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-321.1 has passed.
+**Skill tasks**
+- [x] GYM-321.0 `skill:devops`: the four templates and the README, on branch `gym-316-confirm-emails` (change note `docs/changes/GYM-316-confirm-emails/`).
+- [ ] GYM-321.1 `skill:qa`: follow-up validation, run separately with fresh context, once the emails are real: open each one on a phone and on a computer.
+- [ ] GYM-321.2 Function review: go through each function review line and record the result.
+- [ ] GYM-321.3 Ryan: paste the four templates into the dashboard and turn on custom SMTP, then send himself one of each.

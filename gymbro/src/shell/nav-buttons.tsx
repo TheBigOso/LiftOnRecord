@@ -6,7 +6,7 @@ import { colors, layout, radius, spacing, textSize, touchTarget, type } from '@/
 import { useSaved } from '@/pick/saved/saved-store';
 import { everythingFreeLine, paidPlanScreensGoHome } from '@/plan/hidden-plan-screens';
 import { usePlanState } from '@/plan/plan-store';
-import { useSession } from '@/state/session';
+import { getSession, setSession, useSession } from '@/state/session';
 
 import { useGoTo, useOpenMenuLine } from './navigate';
 import {
@@ -40,7 +40,11 @@ export function MainNavButton({
       accessibilityLabel={button.label}
       aria-current={active ? 'page' : undefined}
       testID={`main-${button.place}`}
-      onPress={() => goTo(pathForMainButton(button, workoutInProgress))}
+      onPress={() => {
+        // The Muscle group button opens the page on its own, so the Start workout flow's back button goes (GYM-309).
+        if (button.place === 'muscle' && getSession().startWorkoutFlow) setSession({ startWorkoutFlow: false });
+        goTo(pathForMainButton(button, workoutInProgress));
+      }}
       style={({ pressed }) => [
         direction === 'stacked' ? styles.stacked : [styles.row, styles.rowCompact],
         active && direction === 'row' && styles.rowActive,

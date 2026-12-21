@@ -5,6 +5,13 @@
  *
  * Nothing here runs at import time: the local database, the network listener and the Supabase client are
  * made on the first getSync() call with the switch on.
+ *
+ * GYM-315 left this file alone on purpose. Saving the loop on the device with no account and no server does not
+ * run the engine: an engine exists to hold an outbox and merge against a server, and with nothing to send to, an
+ * outbox could never empty. src/save/saved-loop.ts therefore uses the same device store the engine would have
+ * used (./store/local-store, in its own area) and nothing else, so turning EXPO_PUBLIC_USE_SERVER on later
+ * behaves exactly as it did before GYM-315, and the account sync that comes after (GYM-256 part B) is free to
+ * read what was saved on the device and send it up.
  */
 
 import { useSyncExternalStore } from 'react';

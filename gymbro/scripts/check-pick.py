@@ -125,26 +125,37 @@ async def run(size, reps):
             ok(await on(pg, '/search-exercises'), f'{size} Search all exercises went to {await path(pg)}')
             await go(pg, '/pick-exercises', '?step=workout'); await click(pg, 'open-5')
             ok(await on(pg, '/workout'), f'{size} Open workout went to {await path(pg)}')
-            # 7 leaving puts it back on the first step, keeps the groups
-            await go(pg, '/', '?selected=Legs')
+            # 7 leaving puts it back on the first step, keeps the groups.
+            # The picker left Home with GYM-302, so Next is pressed on the Muscle group page (GYM-308).
+            await go(pg, '/muscle-group', '?selected=Legs')
             await click(pg, 'next-pick')
-            ok(await on(pg, '/pick-exercises') and await shown(pg, 'pick-exercises-step'), f'{size} Home Next with a group did not open the exercise step')
+            ok(await on(pg, '/pick-exercises') and await shown(pg, 'pick-exercises-step'), f'{size} Muscle group Next with a group did not open the exercise step')
             await click(pg, 'main-home') if size == 'phone' else await click(pg, 'main-home')
             await on(pg, '/'); await click(pg, 'main-workout')
             ok(await on(pg, '/pick-exercises') and await shown(pg, 'step-switch') and await selected(pg, 'groups') == 'true', f'{size} Workout button did not open the first step')
             ok(await checked(pg, 'Legs') == 'true', f'{size} group lost after leaving')
-            # 8 Home with no group opens the first step; search and Add exercises open the exercise step
-            await go(pg, '/')
+            # 8 Next with no group stays on the Muscle group page and asks for one (GYM-308; Home's own Next bar
+            # went with the picker in GYM-302). Search and Add exercises still open the exercise step.
+            await go(pg, '/muscle-group')
             await click(pg, 'next-pick')
-            ok(await on(pg, '/pick-exercises') and await selected(pg, 'groups') == 'true', f'{size} Home Next with none')
+            msg = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="muscle-group-message"]')].find(n=>n.getBoundingClientRect().height>0);return e?e.innerText.trim():null}""")
+            ok(await on(pg, '/muscle-group') and 'Pick a muscle group first' in (msg or ''), f'{size} Next with none: {await path(pg)} {msg!r}')
             await go(pg, '/', '?selected=Chest')
             await pg.fill('[data-testid="home-search"]', 'back'); await click(pg, 'result-group-Back')
             ok(await on(pg, '/pick-exercises') and await selected(pg, 'exercises') == 'true', f'{size} group result did not open the exercise step')
             await click(pg, 'back-to-groups')
             ok(await checked(pg, 'Chest') == 'true' and await checked(pg, 'Back') == 'true', f'{size} group result replaced groups')
-            await go(pg, '/', '?selected=Chest&picked=Back:1')
-            await click(pg, 'start-workout'); await click(pg, 'ask-add-exercises')
-            ok(await on(pg, '/pick-exercises') and await selected(pg, 'exercises') == 'true', f'{size} Add exercises step')
+            # GYM-302 took Home's Today card down to the Resume card, and the "add exercises to the workout you
+            # are doing" question (ask-add-exercises) went with it. Its code is still in src/home/today-card.tsx
+            # but nothing shows it, so there is no way to reach that step today. This records that plainly until
+            # Ryan says where the question should live. With a workout going, Next on the Muscle group page asks
+            # the resume-or-stop question instead (GYM-92), and Stop opens the exercise step.
+            await go(pg, '/muscle-group', '?selected=Chest&picked=Back:1&workout=1')
+            await click(pg, 'next-pick')
+            ok(await pg.evaluate("""()=>![...document.querySelectorAll('[data-testid="ask-add-exercises"]')].some(e=>e.getBoundingClientRect().height>0)"""), f'{size} ask-add-exercises is reachable again: point this check back at it')
+            ok(await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="resume-or-stop-ask"]')].some(e=>e.getBoundingClientRect().height>0)"""), f'{size} Next with a workout going did not ask resume or stop')
+            await click(pg, 'ask-stop')
+            ok(await on(pg, '/pick-exercises') and await selected(pg, 'exercises') == 'true', f'{size} Stop and pick new exercises went to {await path(pg)}')
             # 9 search on this screen
             await go(pg, '/pick-exercises')
             await pg.fill('[data-testid="screen-4"] [data-testid="home-search"], [data-testid="top-bar"] [data-testid="home-search"]', 'curl')
@@ -244,8 +255,11 @@ async def run(size, reps):
             ok(await inner(pg, 'picked-count') == '1 exercise picked', f'{size} pick lost after leaving: {await inner(pg,"picked-count")!r}')
             # banner ad shows on Free and not on Pro. Everyone reads as Pro while GYM-278 is on, so this asks for the
             # Free plan in the address, the same fix check-stats and check-home needed (GYM-279 validation, failure 1).
+            # The slim app (GYM-314) hides the banner everywhere; nothing is deleted, so ?slim=off still shows it.
             await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=free')
-            ok(await shown(pg, 'banner-ad'), f'{size} no banner on Free')
+            ok(not await shown(pg, 'banner-ad'), f'{size} the slim app still shows a banner on Pick exercises')
+            await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=free&slim=off')
+            ok(await shown(pg, 'banner-ad'), f'{size} no banner on Free with ?slim=off')
             await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&plan=pro')
             ok(not await pg.query_selector('[data-testid="screen-4"] [data-testid="banner-ad"]'), f'{size} banner on Pro')
         for rw in (360, 480, 600, 640, 700, 768, 900, 1024, 1280, 1440):

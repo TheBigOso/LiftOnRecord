@@ -76,7 +76,12 @@ async def on(pg, p, wait=3000):
     return await path(pg) == p
 
 
+# The slim app (Ryan, 2026-12-19, GYM-314) switches areas off, so Go Pro, Progress photos, the Developer panel,
+# the Leaderboard, Social, Consent and the AI coach open Home. Nothing was deleted, so every page below opens
+# with ?slim=off, which puts that switch aside in a test build and keeps GYM-248's back rules checked for every
+# screen. scripts/check-slim.py checks that none of those screens is reachable while the switch is on.
 async def go(pg, p, q=''):
+    if 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
     await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(900)
 
 
@@ -111,8 +116,9 @@ async def back_is(pg, size, where, want_label, want_path, then=None, name=None):
 
 
 async def to_exercise_list(pg):
-    await go(pg, '/', '?plan=pro')
-    await tap(pg, S('group-Chest', 'screen-3')); await tap(pg, S('next-pick'))
+    # Home has no muscle group picker since GYM-302: pick the group on the Muscle group page (GYM-308).
+    await go(pg, '/muscle-group', '?plan=pro')
+    await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick'))
     await on(pg, '/pick-exercises')
     return await shown(pg, S('pick-exercises-step', 'screen-4'))
 

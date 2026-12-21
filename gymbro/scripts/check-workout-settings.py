@@ -193,8 +193,10 @@ async def run(size, reps):
             ok((await state(pg))['writes'] == 0, f'{size} changed back wrote {(await state(pg))["writes"]}')
             # 10 leaving by a main button saves too
             await go(pg, '/workout-settings'); await tap(pg, 'goal-one-rep-max')
-            await click(pg, 'main-social'); await on(pg, '/social')
-            ok((await state(pg))['goal'] == 'one-rep-max', f'{size} leaving by Social did not save {await state(pg)}')
+            # The Muscle group button: Social left the bar for the Menu (GYM-307) and the slim app took the
+            # Leaderboard and AI coach buttons off it too (GYM-314), so three buttons are left.
+            await click(pg, 'main-muscle'); await on(pg, '/muscle-group')
+            ok((await state(pg))['goal'] == 'one-rep-max', f'{size} leaving by the Muscle group button did not save {await state(pg)}')
             # 11 Save twice fast: one write
             await go(pg, '/workout-settings'); await tap(pg, 'goal-strength')
             await pg.click(f'{ROOT} [data-testid="settings-save"]', click_count=2, delay=30); await pg.wait_for_timeout(600)

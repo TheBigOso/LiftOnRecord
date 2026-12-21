@@ -15,11 +15,23 @@ export type TextStorage = {
 const PREFIX = 'gymbro.sync.';
 
 export class KeyValueStore implements LocalStore {
-  constructor(private storage: TextStorage) {}
+  private prefix: string;
+
+  /**
+   * `area` keeps a second store's keys apart from the sync engine's (GYM-315 passes 'save'): the keys then read
+   * `gymbro.save.` instead of `gymbro.sync.`, and clear() on one cannot empty the other. No area is the sync
+   * engine's own keys, exactly as before.
+   */
+  constructor(
+    private storage: TextStorage,
+    area?: string
+  ) {
+    this.prefix = area ? `gymbro.${area}.` : PREFIX;
+  }
 
   private read<T>(key: string, empty: T): T {
     try {
-      const text = this.storage.getItem(PREFIX + key);
+      const text = this.storage.getItem(this.prefix + key);
       return text ? (JSON.parse(text) as T) : empty;
     } catch {
       return empty;
@@ -27,9 +39,9 @@ export class KeyValueStore implements LocalStore {
   }
 
   private write(key: string, value: unknown) {
-    this.storage.setItem(PREFIX + key, JSON.stringify(value));
+    this.storage.setItem(this.prefix + key, JSON.stringify(value));
     const known = this.read<string[]>('keys', []);
-    if (!known.includes(key)) this.storage.setItem(PREFIX + 'keys', JSON.stringify([...known, key]));
+    if (!known.includes(key)) this.storage.setItem(this.prefix + 'keys', JSON.stringify([...known, key]));
   }
 
   private rows(table: string) {
@@ -68,7 +80,7 @@ export class KeyValueStore implements LocalStore {
     this.write('meta', { ...this.read<Record<string, string>>('meta', {}), [key]: value });
   }
   async clear() {
-    for (const key of this.read<string[]>('keys', [])) this.storage.removeItem(PREFIX + key);
-    this.storage.removeItem(PREFIX + 'keys');
+    for (const key of this.read<string[]>('keys', [])) this.storage.removeItem(this.prefix + key);
+    this.storage.removeItem(this.prefix + 'keys');
   }
 }

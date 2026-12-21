@@ -97,9 +97,13 @@ async def on(pg, p, wait=3000):
 FREE = '?plan=free'
 
 
-async def go(pg, q=''):
+async def go(pg, q='', slim_off=True):
     # Everyone is Pro for now (GYM-289), so an address that names no plan is checked as the hidden Free plan (#936).
     if 'plan=' not in q and 'proEnds=' not in q: q = (q + '&' if q else '?') + 'plan=free'
+    # The slim app (GYM-314) hides the Leaderboard, the Go Pro screen and the Share to friends toggle. Nothing was
+    # deleted, so these pages open with ?slim=off by default and everything this check was written for is still
+    # checked. Section 0b below checks the slim app's own Stats page, where none of it shows.
+    if slim_off and 'slim=' not in q: q += ('&' if '?' in q else '?') + 'slim=off'
     await pg.goto(BASE + '/stats' + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
 
 
@@ -129,6 +133,16 @@ async def run(size, reps):
             await pg.goto(BASE + '/stats', wait_until='networkidle'); await pg.wait_for_timeout(700)
             ok(await absent(pg, 'stats-locked'), f'{size} default (everyone Pro): locked card shows')
             ok(await shown(pg, 'stats-range'), f'{size} default (everyone Pro): no range buttons')
+            # 0b The slim app (GYM-314): no Leaderboard button, no Leaderboard lock, no Share to friends toggle,
+            # and the summary's Done reads "Done" and goes Home (GYM-145).
+            await go(pg, '?plan=pro&finished=some&from=finish', slim_off=False)
+            for t in ('open-7', 'leaderboard-locked', 'stats-share'):
+                ok(await absent(pg, t), f'{size} the slim app still shows {t} on Stats')
+            ok((await text(pg, 'stats-done')) == 'Done', f'{size} the summary Done reads {await text(pg, "stats-done")!r}')
+            await click(pg, 'stats-done'); ok(await on(pg, '/'), f'{size} the slim app Done went to {await path(pg)} not Home')
+            await go(pg, '?plan=free&finished=some&from=finish', slim_off=False)
+            ok(await absent(pg, 'leaderboard-locked'), f'{size} the slim app still shows the Leaderboard lock on the Free summary')
+
             # 1 Free from the menu: the locked card only, Go Pro opens Go Pro, back goes Home
             await go(pg, FREE)
             ok(await shown(pg, 'stats-locked'), f'{size} free: no locked card')
@@ -223,10 +237,11 @@ async def run(size, reps):
             ok((await attr(pg, 'stats-range-track', 'aria-valuenow')) == '10', f'{size} drag to the end gives {await attr(pg, "stats-range-track", "aria-valuenow")}')
             await pg.mouse.click(box['x'] + box['width'] * 0.3, box['y'] + box['height'] / 2); await pg.wait_for_timeout(200)
             ok((await attr(pg, 'stats-range-track', 'aria-valuenow')) == '3', f'{size} tap on the track at 30% gives {await attr(pg, "stats-range-track", "aria-valuenow")}')
-            # remembered while the app is open: Home and back by the Last session card
+            # remembered while the app is open: Home and back by the small Stats block (GYM-302 took the Last
+            # session card and its See stats link off Home; the Stats block replaced it, GYM-304)
             await click(pg, 'stats-stop-90d'); await click(pg, 'stats-show-for'); await click(pg, 'stats-show-for-push-up')
             await pg.click('[data-testid="back-button"] >> visible=true'); await on(pg, '/')
-            await pg.click('[data-testid="see-stats"] >> visible=true'); await on(pg, '/stats'); await pg.wait_for_timeout(400)
+            await pg.click('[data-testid="home-stats"] >> visible=true'); await on(pg, '/stats'); await pg.wait_for_timeout(400)
             ok((await attr(pg, 'stats-stop-90d', 'aria-pressed')) == 'true' and (await attr(pg, 'stats-show-for', 'aria-label')) == 'Show stats for: Push-up', f'{size} choices not remembered')
             t = await tiles(pg)
             ok(t.get('top') == 'Bodyweight', f'{size} push-up top weight {t}')

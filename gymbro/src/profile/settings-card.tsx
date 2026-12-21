@@ -18,6 +18,7 @@ import { proCard } from '@/plan/copy';
 import { proIsFreeForNow } from '@/plan/everyone-pro';
 import { canBuyForReal, restorePro } from '@/plan/plan-store';
 import { useOpenMenuLine } from '@/shell/navigate';
+import { areaHidden } from '@/slim/slim-loop';
 import { menuLines } from '@/shell/routes';
 import { useSession } from '@/state/session';
 
@@ -103,23 +104,27 @@ export function SettingsCard() {
           />
         </View>
       ) : null}
-      <View style={styles.group}>
-        <Text style={type.fieldLabel}>Leaderboard opens sorted by</Text>
-        <Choice
-          label="Leaderboard opens sorted by"
-          testID="leaderboard-sort"
-          value={profile.leaderboardSort}
-          onChange={(next) => {
-            setProfile({ leaderboardSort: next });
-            // Server on: the opening sort lives in leaderboard_prefs (no-op with the switch off).
-            saveLeaderboardPrefs();
-          }}
-          options={[
-            { key: 'weight', label: 'Weight moved' },
-            { key: 'ratio', label: 'Lift / body weight' },
-          ]}
-        />
-      </View>
+      {/* The Leaderboard's opening sort is a setting for a screen the slim app hides (GYM-314). It comes back
+          with the Leaderboard; the stored choice is untouched meanwhile. */}
+      {areaHidden('leaderboard') ? null : (
+        <View style={styles.group}>
+          <Text style={type.fieldLabel}>Leaderboard opens sorted by</Text>
+          <Choice
+            label="Leaderboard opens sorted by"
+            testID="leaderboard-sort"
+            value={profile.leaderboardSort}
+            onChange={(next) => {
+              setProfile({ leaderboardSort: next });
+              // Server on: the opening sort lives in leaderboard_prefs (no-op with the switch off).
+              saveLeaderboardPrefs();
+            }}
+            options={[
+              { key: 'weight', label: 'Weight moved' },
+              { key: 'ratio', label: 'Lift / body weight' },
+            ]}
+          />
+        </View>
+      )}
       <DownloadsLine />
       <SmallButton
         label={showRemoved ? 'Hide recently removed workouts' : 'Recently removed workouts'}
@@ -175,7 +180,8 @@ export function NoticesCard() {
   return (
     <Card title="Notices" testID="card-notices">
       <Text style={type.small}>Switch off any kind of notice. Reply notices come inside the app and on your phone.</Text>
-      {noticeSwitches.map((item) => (
+      {/* The three friend notices go with Social (GYM-314); replies to comments stay, comments are on the Exercise page. */}
+      {noticeSwitches.filter((item) => !(areaHidden('social') && item.key !== 'commentReplies')).map((item) => (
         <SwitchRow
           key={item.key}
           label={item.label}

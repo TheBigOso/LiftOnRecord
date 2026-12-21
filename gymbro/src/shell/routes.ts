@@ -7,8 +7,13 @@ import type { Href } from 'expo-router';
 
 import type { IconName } from '@/components/icon';
 import { PRO_FREE_FOR_NOW } from '@/plan/everyone-pro';
+import { mainPlaceHidden, menuLineHidden } from '@/slim/slim-loop';
 
-export type MainPlace = 'home' | 'social' | 'workout' | 'leaderboard' | 'coach';
+/**
+ * The places that keep their own history. Five of them have a main button (see mainButtons). Social kept its place
+ * when it left the bar for the Menu (GYM-307), so it still opens where the person left it.
+ */
+export type MainPlace = 'home' | 'muscle' | 'social' | 'workout' | 'leaderboard' | 'coach';
 
 /**
  * How the frame shows around a screen (GYM-02):
@@ -145,6 +150,9 @@ export const screens = {
     back: { label: 'Profile', path: '/profile' },
   },
   coach: { number: '10', name: 'AI coach', path: '/ai-coach', frame: 'full', place: 'coach' },
+  // The Muscle group page (GYM-308). Not on the wire diagram yet: 14 is a new number. Its back button shows only
+  // in the Start workout flow (GYM-309, muscleGroupBack in back-trail.ts), so it has no fixed back place here.
+  muscleGroup: { number: '14', name: 'Muscle group', path: '/muscle-group', frame: 'full', place: 'muscle' },
   workoutSettings: {
     number: '11',
     name: 'Workout settings',
@@ -194,14 +202,24 @@ export function href(path: string): Href {
 
 export type MainButton = { place: MainPlace; label: string; icon: IconName; path: string };
 
-/** The five main buttons, in the decided order (GYM-67, GYM-81). */
-export const mainButtons: MainButton[] = [
+/**
+ * Every main button Ryan decided on 2026-12-14 (GYM-307): Home, Muscle group, Workout, Leaderboard, AI coach.
+ * Social left the bar and is a Menu line. This list is kept whole and is not deleted: GYM-314 switches the
+ * Leaderboard and AI coach buttons off, and one line in src/slim/slim-loop.ts brings either of them back.
+ */
+export const allMainButtons: MainButton[] = [
   { place: 'home', label: 'Home', icon: 'home', path: screens.home.path },
-  { place: 'social', label: 'Social', icon: 'social', path: screens.social.path },
+  { place: 'muscle', label: 'Muscle group', icon: 'list', path: screens.muscleGroup.path },
   { place: 'workout', label: 'Workout', icon: 'workout', path: screens.pickExercises.path },
   { place: 'leaderboard', label: 'Leaderboard', icon: 'trophy', path: screens.leaderboard.path },
   { place: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path },
 ];
+
+/**
+ * The main buttons in the bar today. While the slim switch is on (GYM-314) that is three: Home, Muscle group,
+ * Workout. The bar, the rail and the side menu all draw this one list.
+ */
+export const mainButtons: MainButton[] = allMainButtons.filter((button) => !mainPlaceHidden(button.place));
 
 /** Where the Workout button goes: Pick exercises, or the workout in progress (GYM-81). */
 export function pathForMainButton(button: MainButton, workoutInProgress: boolean): string {
@@ -223,10 +241,11 @@ export type MenuLine = {
 };
 
 /**
- * The Menu lines, in the decided order (GYM-95, GYM-188, GYM-190). The phone Menu, the tablet Menu and the
- * computer side menu all draw this one list, every line, in this order (GYM-02, GYM-252).
+ * Every Menu line, in the decided order (GYM-95, GYM-188, GYM-190). The phone Menu, the tablet Menu and the
+ * computer side menu all draw one list, every line, in this order (GYM-02, GYM-252). This list is kept whole
+ * and is not deleted; what is shown today is `menuLines` below.
  */
-export const menuLines: MenuLine[] = [
+export const allMenuLines: MenuLine[] = [
   { key: 'plan', label: 'Go Pro', icon: 'star', path: screens.goPro.path, planLine: true },
   { key: 'exercises', label: 'Exercises', icon: 'list', path: screens.pickExercises.path },
   { key: 'profile', label: 'Profile', icon: 'user', path: screens.profile.path },
@@ -238,6 +257,8 @@ export const menuLines: MenuLine[] = [
   },
   { key: 'saved-workouts', label: 'Saved workouts', icon: 'save', path: screens.pickExercises.path },
   { key: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path },
+  // Social left the bottom bar for the Menu (Ryan, 2026-12-14, GYM-307). It sits before Friends, so it is the line lit on Social.
+  { key: 'social', label: 'Social', icon: 'social', path: screens.social.path },
   { key: 'friends', label: 'Friends', icon: 'social', path: screens.social.path },
   { key: 'stats', label: 'Stats', icon: 'chart', path: screens.stats.path },
   // Settings and Privacy live in Profile (GYM-95): each opens at its own part, not the top of Profile (GYM-252).
@@ -252,6 +273,13 @@ export const menuLines: MenuLine[] = [
   },
   { key: 'sign-out', label: 'Sign out', icon: 'out', path: screens.signIn.path, signsOut: true },
 ];
+
+/**
+ * The Menu lines shown today. While the slim switch is on (GYM-314) the plan line, AI coach, Social, Friends and
+ * the Developer panel are off. Nothing is deleted: `allMenuLines` above keeps every line, and one line in
+ * src/slim/slim-loop.ts brings an area's line back.
+ */
+export const menuLines: MenuLine[] = allMenuLines.filter((line) => !menuLineHidden(line.key));
 
 /** What the plan line reads. The Pro wording is not decided (GYM-187); "Pro" is a stand-in. */
 /**
@@ -278,7 +306,7 @@ function lineIsFor(line: MenuLine, screenPath: string, part: string | undefined)
 /**
  * The one control lit for the screen showing (GYM-252), so two never light up together.
  * With the main buttons in view (the computer side menu), a screen in one of the five main places lights
- * its main button and no menu line. Otherwise the first menu line for that screen and part is lit.
+ * its main button and no menu line (Social has no main button since GYM-307, so its line is lit). Otherwise the first menu line for that screen and part is lit.
  * Phone and tablet Menu: the main buttons are in the bar or the rail, so the Menu lights its own line.
  */
 export function activeNavKey(
@@ -288,7 +316,9 @@ export function activeNavKey(
   withMainButtons: boolean
 ): { main?: MainPlace; line?: string } {
   if (!screen) return {};
-  if (withMainButtons && screen.place) return { main: screen.place };
+  // Only a place with a main button lights one: Social has a place but no button (GYM-307), so its menu line is lit.
+  const place = screen.place;
+  if (withMainButtons && place && mainButtons.some((button) => button.place === place)) return { main: place };
   const line = lines.find((candidate) => !candidate.signsOut && lineIsFor(candidate, screen.path, part));
   return line ? { line: line.key } : {};
 }
