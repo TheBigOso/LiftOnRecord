@@ -1,7 +1,7 @@
 /**
  * Screen 8, Social (GYM-20, GYM-67, GYM-98, GYM-153, GYM-158 to GYM-162, GYM-204, GYM-205).
- * Friends' activity with kudos, one card that opens the Leaderboard, the Coaches card (coming soon, GYM-310) and the
- * Find friends card.
+ * Friends' activity with kudos, one card that opens the Leaderboard, and the Find friends card.
+ * Coaches was taken out and backlogged (Ryan, 2026-12-21, GYM-310).
  * Challenges are not in the first build (GYM-153): no card, no button, no jump link.
  * Phone: one column with the Activity jump link. Tablet and computer: activity and Find friends side by side
  * when there is room for both.
@@ -71,23 +71,6 @@ export function SocialScreen() {
     </Pressable>
   );
 
-  // Coaches (Ryan, 2026-12-14, GYM-310): shown as coming soon. It is words only, not a button: it opens nothing,
-  // and a screen reader reads "Coaches", the line under it and "Coming soon" in that order.
-  const coaches = (
-    <View style={styles.coaches} testID="coaches-card">
-      <View style={styles.trophy}>
-        <Icon name="user" color={colors.accent} />
-      </View>
-      <View style={styles.leaderboardText}>
-        <Text style={type.heading}>Coaches</Text>
-        <Text style={type.small}>Real life coaches you can hire.</Text>
-      </View>
-      <View style={styles.soon} testID="coaches-soon">
-        <Text style={styles.soonText}>Coming soon</Text>
-      </View>
-    </View>
-  );
-
   const activity = (
     <View onLayout={(event) => (activityTop.current = event.nativeEvent.layout.y)}>
       <Activity onOpenFriend={openFriend} />
@@ -120,7 +103,6 @@ export function SocialScreen() {
           <View style={styles.columns}>
             <View style={styles.main}>
               {leaderboard}
-              {coaches}
               {activity}
             </View>
             <View style={styles.side}>{findFriends}</View>
@@ -128,7 +110,6 @@ export function SocialScreen() {
         ) : (
           <>
             {leaderboard}
-            {coaches}
             {activity}
             {findFriends}
           </>
@@ -180,26 +161,6 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
-  // The Leaderboard card's shape without its press: Coaches opens nothing yet (GYM-310).
-  coaches: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    minHeight: 72,
-    padding: spacing.lg,
-    borderRadius: radius.lg,
-    borderCurve: 'continuous',
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-  },
-  soon: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: radius.full,
-    backgroundColor: colors.accent,
-  },
-  soonText: { ...type.tag },
   trophy: {
     width: touchTarget,
     height: touchTarget,
