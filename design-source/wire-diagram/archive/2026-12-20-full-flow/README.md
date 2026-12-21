@@ -10,6 +10,13 @@ with the Leaderboard, Social, Friends, Coaches, the AI coach, the weight class s
 photos, the joining flow, the Developer panel, the banner ad and the Pro card all still drawn as
 live parts of the product.
 
+## The name on these pages
+
+The pages in this folder call the app **MusclePicker**, the name it carried for one day. The app was
+renamed **Lift On Record** (liftonrecord.com) on 2026-12-20, the same day this snapshot was frozen
+(GYM-324, issue 1050). Nothing in this folder was changed for the rename: it is a record of how the
+diagram stood at the time.
+
 ## How to open it
 
 Double click `index.html`. The page carries its own copy of the data inside it, so it needs no

@@ -69,13 +69,14 @@
  "relabel_everywhere": [
   {
    "find": "gymbro",
-   "replace": "MusclePicker",
+   "replace": "Lift On Record",
    "tickets": [
-    "GYM-313"
+    "GYM-313",
+    "GYM-324"
    ],
    "expect": 23,
    "only_if": "^(?!.*gymbro-dev)",
-   "note": "Renamed on 2026-12-20 by GYM-313: the app is MusclePicker (musclepicker.com). The Supabase project keeps the name gymbro-dev, and the 3D player keeps the name RepRig. Only the screen boards are renamed here: the back end, process and Future lanes are written from the ticket records themselves, and the Supabase project keeps the name gymbro-dev."
+   "note": "Renamed on 2026-12-20: the app is Lift On Record (liftonrecord.com), by GYM-324. It was MusclePicker (GYM-313) for one day, 2026-12-19 to 2026-12-20. The Supabase project keeps the name gymbro-dev, and the 3D player keeps the name RepRig. Only the screen boards are renamed here: the back end, process and Future lanes are written from the ticket records themselves."
   },
   {
    "find": ", Leaderboards, AI coach",

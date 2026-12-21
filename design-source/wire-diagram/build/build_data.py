@@ -226,7 +226,7 @@ for p in BE:
         if grp: secs.append({'name': name, 'controls': [{'label': title[r['id']][:110], 'kind': 'part', 'does': clean(r['evidence']), 'goes_to': None, 'tickets': [r['id']], 'answers': [], 'status': 'covered', 'plan': 'both', 'state': 'backend', 'uses': [x for x in r.get('screens', []) if x in S]} for r in grp]})
     S[b] = {'type': 'screen', 'board': b, 'number': 'B' + str(len(be_boards)), 'title': p, 'purpose': BEP[p], 'sections': secs}
 # process lane
-PR = {'Planning and tickets': ['GYM-00', 'GYM-24', 'GYM-29', 'GYM-30', 'GYM-31', 'GYM-32', 'GYM-69', 'GYM-99', 'GYM-100', 'GYM-154', 'GYM-155', 'GYM-156', 'GYM-211', 'GYM-212', 'GYM-261', 'GYM-271', 'GYM-311', 'GYM-312', 'GYM-313'],
+PR = {'Planning and tickets': ['GYM-00', 'GYM-24', 'GYM-29', 'GYM-30', 'GYM-31', 'GYM-32', 'GYM-69', 'GYM-99', 'GYM-100', 'GYM-154', 'GYM-155', 'GYM-156', 'GYM-211', 'GYM-212', 'GYM-261', 'GYM-271', 'GYM-311', 'GYM-312', 'GYM-313', 'GYM-324'],
     'Testing and checks': ['GYM-28', 'GYM-41', 'GYM-49', 'GYM-59', 'GYM-80', 'GYM-217', 'GYM-220', 'GYM-222', 'GYM-263', 'GYM-322'],
     'Research and the exercise library': ['GYM-23', 'GYM-37', 'GYM-64', 'GYM-193', 'GYM-239', 'GYM-242', 'GYM-259']}
 PRP = {'Planning and tickets': 'How the work is planned: tickets, the project manager, decisions and reviews. Not a feature on a screen.',
