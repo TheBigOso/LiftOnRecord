@@ -95,11 +95,11 @@ async def pick_rows(pg, n, query='?selected=Chest&step=exercises&noAds=1&plan=fr
 async def start_from_home(pg):
     """Starts the workout the way the app starts one today.
 
-    Home's Start workout button went with the muscle group picker (GYM-302). The workout now starts on the
-    Your workout step of Pick exercises, so this walks there by the main buttons, without a page load.
+    Home's Start workout button went with the muscle group picker (GYM-302). The workout now starts with
+    Let's go on the exercise step of Pick exercises (GYM-327), so this walks there by the main buttons, without a page load.
     """
     await tap(pg, 'main-workout', root=False); await on(pg, '/pick-exercises')
-    for tid in ('step-workout', 'start-workout-pick'):
+    for tid in ('step-exercises', 'lets-go'):
         for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
             if await e.is_visible():
                 await e.click(); break
@@ -133,7 +133,7 @@ async def run(size, reps):
             # 2 picks, not started: ready card, every set unchecked
             ids = await pick_rows(pg, 3)
             ok(len(ids) == 3, f'{size} could not pick 3 exercises: {ids}')
-            await tap(pg, 'step-workout', root=False); await tap(pg, 'open-5', root=False)
+            await tap(pg, 'step-exercises', root=False); await tap(pg, 'open-5', root=False)
             ok(await on(pg, '/workout'), f'{size} did not reach workout: {await path(pg)}')
             ok(await shown(pg, 'start-card'), f'{size} no Start card before a workout')
             ok(not await shown(pg, 'finish-workout', 300), f'{size} floating Finish before a workout')

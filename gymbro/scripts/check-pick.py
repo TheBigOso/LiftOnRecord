@@ -86,7 +86,7 @@ async def run(size, reps):
             ok(await shown(pg, 'screen-4'), f'{size} no screen 4')
             ok(await shown(pg, 'step-switch'), f'{size} no step switch')
             labels = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"step-\"][role=tab]')].map(e=>e.getAttribute('aria-label'))")
-            ok(labels == ['Step 1: Muscle groups', 'Step 2: Exercises', 'Step 3: Your workout'], f'{size} step labels {labels}')
+            ok(labels == ['Step 1: Muscle groups', 'Step 2: Exercises'], f'{size} step labels {labels}')
             ok(await selected(pg, 'groups') == 'true' and await selected(pg, 'exercises') == 'false', f'{size} first step not selected')
             order = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid=\"screen-4\"] [data-testid^=\"group-\"]')].map(e=>e.dataset.testid.slice(6))")
             ok(order == GROUPS, f'{size} tile order {order}')
@@ -114,9 +114,8 @@ async def run(size, reps):
             await click(pg, 'back-to-groups')
             ok(await selected(pg, 'groups') == 'true' and await checked(pg, 'Chest') == 'true' and await checked(pg, 'Back') == 'true', f'{size} Back to Muscle groups lost groups')
             # 5 the step switch moves freely
-            await click(pg, 'step-workout')
-            ok(await shown(pg, 'pick-workout-step') and await selected(pg, 'workout') == 'true', f'{size} Your workout step')
-            await click(pg, 'back-to-exercises')
+            ok(not await shown(pg, 'step-workout', 300), f'{size} the Your workout step is still there (GYM-327)')
+            await click(pg, 'step-exercises')
             ok(await shown(pg, 'pick-exercises-step'), f'{size} back to exercises')
             await click(pg, 'step-groups')
             ok(await checked(pg, 'Chest') == 'true', f'{size} selection lost after steps')
@@ -228,9 +227,9 @@ async def run(size, reps):
             # picks survive filters, Lets go, Back, Clear
             ok(await inner(pg, 'picked-count') == '3 exercises picked', f'{size} picks lost by filters: {await inner(pg,"picked-count")!r}')
             await tap(pg, 'lets-go')
-            ok(await shown(pg, 'pick-workout-step') and await selected(pg, 'workout') == 'true', f'{size} Lets go did not open Your workout')
-            await click(pg, 'back-to-exercises')
-            ok(await inner(pg, 'picked-count') == '3 exercises picked', f'{size} picks lost going to Your workout and back')
+            ok(await on(pg, '/workout'), f'{size} Lets go did not open the Workout page (GYM-327): {await path(pg)}')
+            await pg.go_back(); await on(pg, '/pick-exercises'); await shown(pg, 'exercise-bar')
+            ok(await inner(pg, 'picked-count') == '3 exercises picked', f'{size} picks lost going to the Workout page and back')
             await tap(pg, 'clear-picks')
             ok(await inner(pg, 'picked-count') == '0 exercises picked' and await inner(pg, 'today-groups') == 'Chest and Back', f'{size} Clear picks')
             # show more

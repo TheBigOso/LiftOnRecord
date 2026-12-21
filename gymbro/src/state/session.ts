@@ -18,6 +18,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { standInFavorites, standInHistory, type HistoryEntry } from '@/home/history';
+import { yourWorkoutPage } from '@/pick/your-workout/page-switch';
 
 // The flag is read in place in each require condition below, not through serverBuild from @/server/gate: the
 // build folds only a literal condition it can see right there, before it collects require() calls, so an imported
@@ -227,7 +228,9 @@ function startingSession(): Session {
       session.proEndsInDays = proEnds;
     }
     const step = query.get('step');
-    if (step === 'groups' || step === 'exercises' || step === 'workout') session.pickStep = step;
+    if (step === 'groups' || step === 'exercises' || (step === 'workout' && yourWorkoutPage())) session.pickStep = step;
+    // Your workout is off (GYM-327): its address opens the step before it.
+    else if (step === 'workout') session.pickStep = 'exercises';
     const selected = query.get('selected');
     if (selected) session.selectedGroups = selected.split(',').filter(Boolean);
   }

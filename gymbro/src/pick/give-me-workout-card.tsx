@@ -2,11 +2,11 @@
  * Give me a workout on Pick exercises' muscle group step (GYM-905, #905; Ryan, 2026-12-11: "Pick the muscles that I
  * didn't use previously"). One tap picks the muscle groups trained least recently and fills them with exercises not
  * done lately. The groups can be ticked on or off, Shuffle rerolls the list and Swap changes one exercise. Use this
- * workout puts it in Your workout, where the person still taps Start. Runs on the phone: no server or AI call.
+ * workout opens it on the Workout page, where the person still taps Start (GYM-327). Runs on the phone: no server or AI call.
  */
 
 import { Image } from 'expo-image';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -16,6 +16,7 @@ import { nextPictureFor, nextRank } from '@/exercises/top250';
 import { useWorkoutDays } from '@/home/day-workouts';
 import { joinGroups } from '@/home/groups';
 import { getSession, setSession, useSession } from '@/state/session';
+import { setTodayWorkout } from '@/state/today-workout';
 import { Chip } from '@/workout/ui';
 
 import {
@@ -31,6 +32,10 @@ import {
 } from './give-me-workout';
 import { equipmentNames, exerciseById, exercisesIn } from './library';
 import { setPicked } from './picks';
+import { showLoaded } from './show-loaded';
+import { StartAsk } from './start-ask';
+import { addGivenToWorkout, startGivenAsNew } from './your-workout/actions';
+import { yourWorkoutPage } from './your-workout/page-switch';
 
 const lengths: Length[] = [20, 40, 60];
 
@@ -86,10 +91,19 @@ export function GiveMeWorkoutCard() {
     setSwaps(swaps + 1);
     setGiven({ ...given, exercises: swapOne({ current: given.exercises, index, candidates: candidatesFor([given.exercises[index].group]), history, today, roll: roll * 1000 + swaps + 1 }) });
   };
+  const ids = given?.exercises.map((item) => item.id) ?? [];
+  const [asking, setAsking] = useState(false);
+  const cancelAsk = useCallback(() => setAsking(false), []);
   const use = () => {
     if (!given || given.exercises.length === 0) return;
-    setPicked(given.exercises.map((item) => item.id));
-    setSession({ selectedGroups: given.groups, pickStep: 'workout' });
+    if (!yourWorkoutPage() && session.workoutInProgress) {
+      setAsking(true);
+      return;
+    }
+    setPicked(ids);
+    // A plan loaded earlier may have left its name; this workout has none (GYM-327).
+    if (!session.workoutInProgress) setTodayWorkout({ name: '', currentExercise: '' });
+    showLoaded(given.groups);
   };
 
   return (
@@ -163,6 +177,19 @@ export function GiveMeWorkoutCard() {
               );
             })}
           </View>
+          {asking && session.workoutInProgress && ids.length > 0 ? (
+            <StartAsk
+              onAdd={() => {
+                setAsking(false);
+                addGivenToWorkout(ids, given.groups);
+              }}
+              onNew={() => {
+                setAsking(false);
+                startGivenAsNew(ids, given.groups);
+              }}
+              onCancel={cancelAsk}
+            />
+          ) : null}
           <View style={styles.actions}>
             <Button label="Shuffle" variant="secondary" testID="gmw-shuffle" style={styles.action} onPress={() => given && make(given.groups, roll + 1)} />
             <Button label="Use this workout" variant="primary" testID="gmw-use" style={styles.action} onPress={use} />

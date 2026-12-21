@@ -168,15 +168,13 @@ async def run(size, reps):
             await pg.go_back(); await on(pg, '/pick-exercises')
             ok(await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} browser back from How to do it did not land on the exercise list')
 
-            # 3 Start workout from Your workout -> Back says Your workout and lands there
+            # 3 Let's go starts the workout -> Back says Exercises and lands on the exercise step (GYM-327)
             pick = await first_visible(pg, 'ex-pick-')
             if pick: await tap(pg, S(pick, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4'))
-            ok(await shown(pg, S('pick-workout-step', 'screen-4')), f'{size} Your workout not shown')
-            await tap(pg, S('start-workout-pick', 'screen-4'))
             if await shown(pg, S('start-ask'), 400): await tap(pg, '[data-testid="start-ask"] [role="button"]')
             ok(await on(pg, '/workout'), f'{size} Start workout went to {await path(pg)}')
-            await back_is(pg, size, 'Start workout', 'Your workout', '/pick-exercises', S('pick-workout-step', 'screen-4'))
+            await back_is(pg, size, 'Start workout', 'Exercises', '/pick-exercises', S('pick-exercises-step', 'screen-4'))
 
             # 4 Search all exercises from the exercise list -> Close lands on the exercise list
             ok(await to_exercise_list(pg), f'{size} could not reach the exercise list (search)')

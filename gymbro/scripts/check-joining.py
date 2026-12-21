@@ -1,7 +1,7 @@
 """Checks the joining pass (wave 2) in a real browser: the hookups between screens built by different streams.
 
 Flows walked:
-  1 Home -> Pick exercises -> Your workout -> Start -> Workout -> Finish -> Stats (time measured from the start)
+  1 Home -> Pick exercises -> Let's go -> Workout -> Finish -> Stats (time measured from the start)
     -> Save as a workout (Menu count goes up) -> Done -> Leaderboard after a workout (Back to Stats, no Resume bar)
     -> Ask the AI coach (critique card) -> Use this next time -> Saved workouts coach row "From your AI coach".
   2 Resume bar on another screen, clear of the bottom bar, Resume back to the Workout screen; Ask the coach fills "About".
@@ -117,8 +117,6 @@ async def run(size, reps):
             ok(len(picks) == 2, f'{size} fewer than two exercises to pick: {picks}')
             for t in picks: await tap(pg, S(t, 'screen-4'))
             ok(await tap(pg, S('lets-go', 'screen-4')), f'{size} no Let us go to the workout')
-            ok(await shown(pg, S('pick-workout-step', 'screen-4')), f'{size} Your workout not shown')
-            ok(await tap(pg, S('start-workout-pick', 'screen-4')), f'{size} no Start workout')
             ok(await on(pg, '/workout'), f'{size} Start went to {await path(pg)}')
             ok(not await shown(pg, S('resume-bar'), 400), f'{size} Resume bar on the Workout screen')
             await tap(pg, S('set-1', 'screen-5')); await tap(pg, S('set-done-1', 'screen-5'))
@@ -156,7 +154,7 @@ async def run(size, reps):
             await tap(pg, S('main-workout'))
             await on(pg, '/pick-exercises')
             if not await shown(pg, S('saved-workouts', 'screen-4'), 800):
-                await tap(pg, S('back-to-groups', 'screen-4'), 800); await tap(pg, S('back-to-exercises', 'screen-4'), 300); await tap(pg, S('back-to-groups', 'screen-4'), 800)
+                await tap(pg, S('back-to-groups', 'screen-4'), 800);
             row = await text(pg, S('saved-row-coach', 'screen-4')) or ''
             ok('From your AI coach' in row, f'{size} coach row not in Saved workouts: {row!r}')
 
@@ -165,7 +163,7 @@ async def run(size, reps):
             await tap(pg, S('group-Back', 'screen-14')); await tap(pg, S('next-pick'))
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
-            await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
+            await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')
             await tap(pg, S('profile-button')) if size != 'desktop' else await tap(pg, S('line-profile'))
             await on(pg, '/profile')
             ok(await shown(pg, S('resume-bar')), f'{size} no Resume bar on Profile during a workout')
@@ -274,7 +272,7 @@ async def run(size, reps):
             await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
-            await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
+            await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')
             ok(await tap(pg, S('strip-finish', 'screen-5')), f'{size} Free: no strip Finish')
             ok(await on(pg, '/stats'), f'{size} Free: strip Finish went to {await path(pg)}')
             ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the strip Finish')

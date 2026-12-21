@@ -56,7 +56,7 @@ SCREENS = [
     ('Pick exercises, groups', '/pick-exercises', '?noAds=1', '4', []),
     ('Pick exercises, a workout idea opened', '/pick-exercises', '?noAds=1', '4', ['ideas-show-all', 'idea-see-dumbbell-full-body-basics']),
     ('Pick exercises, exercises', '/pick-exercises', '?selected=Chest&step=exercises&noAds=1', '4', []),
-    ('Pick exercises, your workout', '/pick-exercises', '?selected=Chest&step=workout&noAds=1', '4', []),
+    ('Pick exercises, your workout', '/pick-exercises', '?selected=Chest&step=workout&noAds=1&yourWorkout=on', '4', []),
     ('Search all exercises', '/search-exercises', '?noAds=1', '4a', []),
     ('Saved workout', '/saved-workout', '?id=saved-push-day&noAds=1', '4b', []),
     ('Edit workout', '/saved-workout', '?id=saved-push-day&noAds=1', '4c', ['saved-edit']),

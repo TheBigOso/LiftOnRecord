@@ -24,7 +24,8 @@ def ok(c, msg):
     if not c: fails.append(msg)
 
 async def go(pg, q=''):
-    await pg.goto(BASE + '/pick-exercises' + q, wait_until='networkidle'); await pg.wait_for_timeout(600)
+    # The page is switched off in the app (GYM-327); test builds still show it with ?yourWorkout=on.
+    await pg.goto(BASE + '/pick-exercises' + (q + '&' if q else '?') + 'yourWorkout=on', wait_until='networkidle'); await pg.wait_for_timeout(600)
 
 async def path(pg): return await pg.evaluate('location.pathname')
 async def on(pg, p, wait=2500):

@@ -8380,3 +8380,30 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-324.2 Function review: go through each function review line and record the result.
 - [ ] GYM-324.3 Ryan: attach liftonrecord.com to hosting at Hostinger, upload the page, make the support mailbox, add `https://liftonrecord.com/confirmed` and the `liftonrecord://sign-in` lines to Supabase's Redirect URLs (`site/README.md`).
 - [ ] GYM-324.4 Ryan: decide whether the repo is renamed from TheBigOso/MusclePicker.
+
+---
+
+## GYM-327 Go straight from picking exercises to the workout
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises, 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-21 (voice): "Between setting the like selecting the muscle groups and setting the reps, like brought me to another page like confirming my workout. Which I don't think we need", then "I want that removed." and "Save it for another time if we want it."
+- How to build it: one switch, `YOUR_WORKOUT_PAGE` in `gymbro/src/pick/your-workout/page-switch.ts`, off. The page's code stays. Let's go to the workout starts the workout. A saved workout, a workout idea and Give me a workout open the Workout page not started, with Start workout pinned at the bottom. With a workout going, Let's go and Use this workout ask "Add these to it, or start a new one?". A loaded plan's name ends with its own workout.
+- Bringing the page back is GYM-326 (backlog, issue 1056). This ticket replaces the end of the GYM-309 path, and the Your workout parts of GYM-51 and GYM-90, while the switch is off.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Let's go; loading a saved workout, a workout idea and Give me a workout; Start workout on the Workout page; Add to my workout, Start new, Cancel and Escape; Back from the Workout page. `gymbro/scripts/check-straight-to-workout.py` covers them.
+- Edge cases: nothing picked, a workout in progress, a loaded plan cleared and replaced, an old `?step=workout` address.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Let's go to the workout: starts the workout on the first exercise.
+- A loaded plan: opens not started, with Start workout in sight.
+- A running workout: never replaced without asking, and its checked sets are kept.
+**Acceptance**
+- [ ] Does picking exercises lead straight to the Workout page?
+- [ ] Can a saved or suggested workout be looked over before it starts?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-327.1 has passed.
+**Skill tasks**
+- [ ] GYM-327.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-327.2 Function review: go through each function review line and record the result.

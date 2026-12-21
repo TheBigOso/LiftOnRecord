@@ -280,21 +280,15 @@ export function WorkoutScreen() {
     </ScrollView>
   );
 
+  // Start workout is pinned at the bottom, where Finish workout sits once it is going, so a loaded plan shows it at
+  // once (GYM-327). This card says what will start.
+  const canStart = !inProgress && !viewing;
   const startCard =
-    !inProgress && !viewing ? (
+    canStart ? (
       <Section title="Ready when you are" testID="start-card">
         <Text style={type.body}>
           {picks.length} {picks.length === 1 ? 'exercise' : 'exercises'} picked for today. Every set starts unchecked.
         </Text>
-        <Button
-          label="Start workout"
-          variant="primary"
-          testID="workout-start"
-          onPress={() => {
-            startWorkout();
-            setMessage('Workout started.');
-          }}
-        />
       </Section>
     ) : null;
 
@@ -494,7 +488,7 @@ export function WorkoutScreen() {
         scrollEventThrottle={32}
         onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
         onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
-        contentContainerStyle={[styles.body, wide && styles.bodyWide, inProgress && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
+        contentContainerStyle={[styles.body, wide && styles.bodyWide, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
         <View ref={content} style={styles.stack} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {todayPlan}
           {strip}
@@ -505,11 +499,24 @@ export function WorkoutScreen() {
         </View>
       </ScrollView>
       {logBar}
-      {inProgress ? (
+      {inProgress || canStart ? (
         <View
           style={wide ? styles.finishSlotWide : [styles.finishSlot, showLogBar && styles.finishSlotAboveLogBar]}
           pointerEvents="box-none">
-          <Button label="Finish workout" variant="primary" testID="finish-workout" onPress={finish} style={styles.finishButton} />
+          {inProgress ? (
+            <Button label="Finish workout" variant="primary" testID="finish-workout" onPress={finish} style={styles.finishButton} />
+          ) : (
+            <Button
+              label="Start workout"
+              variant="primary"
+              testID="workout-start"
+              onPress={() => {
+                startWorkout();
+                setMessage('Workout started.');
+              }}
+              style={styles.finishButton}
+            />
+          )}
         </View>
       ) : null}
       {/* The one Standard sets and reps panel, shared with Your workout (stream 2). */}

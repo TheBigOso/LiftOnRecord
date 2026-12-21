@@ -214,7 +214,6 @@ async def pick_and_start(pg, picks=2):
     for i in ids:
         await tap(pg, f'ex-pick-{i}', P)
     await tap(pg, 'lets-go', P)
-    await tap(pg, 'start-workout-pick', P)
     await pg.wait_for_timeout(500)
     ok(await on(pg, '/workout'), f'the workout did not start: {await path(pg)}')
     return ids

@@ -6,7 +6,7 @@
  */
 
 import { Image } from 'expo-image';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -18,12 +18,17 @@ import { BannerAd } from '@/home/banner-ad';
 import { joinGroups } from '@/home/groups';
 import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
 import { open, useGoBack } from '@/shell/navigate';
+import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
+import { setTodayWorkout } from '@/state/today-workout';
 
 import { Dropdown } from './dropdown';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { togglePick, toggleStarred } from './picks';
+import { StartAsk } from './start-ask';
+import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
+import { yourWorkoutPage } from './your-workout/page-switch';
 
 /** Top 50 exercises sort by their rank, then the next 200 of the top 250 (GYM-240) by theirs; every other exercise after them. */
 function order(id: string): number {
@@ -32,6 +37,8 @@ function order(id: string): number {
   const next = nextRank(id);
   return next < 0 ? Number.MAX_SAFE_INTEGER : 50 + next;
 }
+
+const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
@@ -233,21 +240,60 @@ export function ExerciseStep() {
           ) : null}
         </View>
       )}
+      {/* Test builds only: the Workout page with these picks, not started. It sat on Your workout before GYM-327. */}
+      {testBuild && !yourWorkoutPage() ? (
+        <PlaceholderButton
+          label={`Open ${screens.workout.number} ${screens.workout.name}`}
+          testID={`open-${screens.workout.number}`}
+          onPress={() => open(screens.workout.path)}
+        />
+      ) : null}
     </View>
   );
 }
 
-/** The bar at the bottom of the exercise step: how many are picked, Clear, and Let's go to the workout. */
+/**
+ * The bar at the bottom of the exercise step: how many are picked, Clear, and Let's go to the workout, which starts
+ * the workout with these picks (GYM-327). With a workout already going it asks first: add these to it, or start new.
+ */
 export function ExerciseBar() {
   const session = useSession();
-  const count = session.pickedExercises.length;
+  const picks = session.pickedExercises;
+  const count = picks.length;
+  const [asking, setAsking] = useState(false);
+  const cancelAsk = useCallback(() => setAsking(false), []);
+  const go = () => {
+    if (count === 0) return;
+    if (yourWorkoutPage()) setSession({ pickStep: 'workout' });
+    else if (session.workoutInProgress) setAsking(true);
+    else startWorkout(picks, session.history);
+  };
+  const clear = () => {
+    if (count === 0) return;
+    setSession({ pickedExercises: [], pickedToday: {} });
+    // The name came with a loaded plan. With its exercises gone, the next workout must not carry it (GYM-327).
+    if (!session.workoutInProgress) setTodayWorkout({ name: '' });
+  };
   return (
     <View style={styles.bar} testID="exercise-bar">
+      {asking && count > 0 && session.workoutInProgress ? (
+        <StartAsk
+          onAdd={() => {
+            setAsking(false);
+            addToWorkout(picks, session.history);
+          }}
+          onNew={() => {
+            setAsking(false);
+            startNewWorkout(session);
+          }}
+          onCancel={cancelAsk}
+        />
+      ) : null}
       <View style={styles.barRow}>
         <Text accessibilityLiveRegion="polite" testID="picked-count" style={styles.count}>
           {count === 1 ? '1 exercise' : `${count} exercises`} picked
         </Text>
-        <Button label="Clear" variant="quiet" testID="clear-picks" style={styles.change} onPress={() => (count > 0 ? setSession({ pickedExercises: [], pickedToday: {} }) : undefined)} />
+        <Button label="Clear" variant="quiet" testID="clear-picks" style={styles.change} onPress={clear} />
       </View>
       <Pressable
         accessibilityRole="button"
@@ -255,7 +301,7 @@ export function ExerciseBar() {
         accessibilityState={{ disabled: count === 0 }}
         disabled={count === 0}
         testID="lets-go"
-        onPress={() => (count > 0 ? setSession({ pickStep: 'workout' }) : undefined)}
+        onPress={go}
         style={({ pressed }) => [styles.go, count === 0 && styles.goOff, pressed && count > 0 && styles.pressed]}>
         <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>Let’s go to the workout</Text>
       </Pressable>

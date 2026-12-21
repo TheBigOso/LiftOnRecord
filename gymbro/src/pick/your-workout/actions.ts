@@ -6,7 +6,8 @@
 import type { HistoryEntry } from '@/home/history';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
-import { setSession, type Session } from '@/state/session';
+import { setPicked } from '@/pick/picks';
+import { getSession, setSession, type Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, setsFor, type PlannedSet, type TodayWorkout } from '@/state/today-workout';
 import { finishWorkout } from '@/workout/store';
 
@@ -120,4 +121,24 @@ export function startNewWorkout(session: Session) {
   setSession({ workoutInProgress: true });
   setView({ openSet: null, panelOpen: false });
   open(screens.workout.path);
+}
+
+/**
+ * Use this workout (Give me a workout) while a workout is going, "Add to my workout" (GYM-327): the running workout
+ * keeps its exercises and the given ones that are not in it yet go after them.
+ */
+export function addGivenToWorkout(given: string[], groups: string[]) {
+  const session = getSession();
+  const picks = [...session.pickedExercises, ...given.filter((id) => !session.pickedExercises.includes(id))];
+  setPicked(picks);
+  setSession({ selectedGroups: [...session.selectedGroups, ...groups.filter((group) => !session.selectedGroups.includes(group))] });
+  addToWorkout(picks, session.history);
+}
+
+/** The same question, "Start new" (GYM-327): the running workout is finished and saved whole, then the given one starts. */
+export function startGivenAsNew(given: string[], groups: string[]) {
+  finishWorkout(getSession());
+  setPicked(given);
+  setSession({ selectedGroups: groups });
+  startWorkout(given, getSession().history);
 }

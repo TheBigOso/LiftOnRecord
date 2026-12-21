@@ -91,6 +91,11 @@ async def start_saved(pg, wid):
     if not await shown(pg, SD, 'saved-start'): return False
     await tap(pg, SD, 'saved-start'); return True
 
+async def loaded(pg):
+    """A loaded plan opens the Workout page, not started (GYM-327). Then back to Pick exercises through its main button."""
+    if not await on(pg, '/workout') or not await shown(pg, '[data-testid="screen-5"]', 'workout-start'): return False
+    await tap(pg, '', 'main-workout'); await on(pg, '/pick-exercises'); return True
+
 async def saved_checks(pg, size):
     # 1 the list sits above the muscle group tiles, with two stand-in workouts and no coach row
     await go(pg, '/pick-exercises')
@@ -112,19 +117,18 @@ async def saved_checks(pg, size):
     await go(pg, '/pick-exercises', '?coach=1')
     rows = await saved_rows(pg)
     ok(rows and rows[0]['id'] == 'coach' and 'From your AI coach' in rows[0]['text'] and len(rows) == 3, f'{size} coach row {rows}')
-    await start_saved(pg, 'coach'); await on(pg, '/pick-exercises')
-    ok(await step(pg) == 'step-workout', f'{size} coach load did not open Your workout: {await step(pg)}')
+    await start_saved(pg, 'coach')
+    ok(await loaded(pg), f'{size} coach load did not open the Workout page: {await path(pg)}')
     ok(await picked_count(pg) == '3 exercises picked', f'{size} coach load count {await text(pg, S4, "picked-count")}')
     # remove the coach row, asking first
     await go(pg, '/pick-exercises', '?coach=1')
     await tap(pg, S4, 'saved-remove-coach'); ok(await shown(pg, S4, 'saved-ask-remove'), f'{size} coach remove did not ask')
     await tap(pg, S4, 'saved-remove-confirm'); ok(await gone(pg, S4, 'saved-row-coach'), f'{size} coach row not removed')
-    # 4 load with nothing picked: at once, Your workout opens, picks and groups replaced
+    # 4 load with nothing picked: at once, the Workout page opens, picks and groups replaced
     await go(pg, '/pick-exercises')
     await start_saved(pg, 'saved-push-day')
     ok(not await el(pg, SD, 'saved-ask-replace'), f'{size} asked with nothing picked')
-    ok(await on(pg, '/pick-exercises'), f'{size} Start did not return to Pick exercises: {await path(pg)}')
-    ok(await step(pg) == 'step-workout' and await shown(pg, S4, 'pick-workout-step'), f'{size} load did not open Your workout: {await step(pg)}')
+    ok(await loaded(pg), f'{size} load did not open the Workout page: {await path(pg)}')
     ok(await picked_count(pg) == '4 exercises picked', f'{size} load count {await text(pg, S4, "picked-count")}')
     ok(await text(pg, S4, 'today-groups') == 'Chest, Shoulders and Arms', f'{size} load groups {await text(pg, S4, "today-groups")}')
     # 5 with picks: asks first, Cancel changes nothing, Replace replaces
@@ -137,8 +141,8 @@ async def saved_checks(pg, size):
     ok(await gone(pg, SD, 'saved-ask-replace'), f'{size} cancel did not close the question')
     await tap(pg, '', 'back-button'); await on(pg, '/pick-exercises')
     ok(await picked_count(pg) == '4 exercises picked', f'{size} cancel changed picks {await text(pg, S4, "picked-count")}')
-    await tap(pg, S4, 'step-groups'); await start_saved(pg, 'saved-back-legs'); await tap(pg, SD, 'saved-replace'); await on(pg, '/pick-exercises')
-    ok(await step(pg) == 'step-workout', f'{size} replace did not open Your workout')
+    await tap(pg, S4, 'step-groups'); await start_saved(pg, 'saved-back-legs'); await tap(pg, SD, 'saved-replace')
+    ok(await loaded(pg), f'{size} replace did not open the Workout page: {await path(pg)}')
     ok(await picked_count(pg) == '3 exercises picked', f'{size} replace count {await text(pg, S4, "picked-count")}')
     ok(await text(pg, S4, 'today-groups') == 'Back, Legs and Glutes', f'{size} replace groups {await text(pg, S4, "today-groups")}')
     # 6 blocked while a workout is in progress
@@ -163,7 +167,7 @@ async def saved_checks(pg, size):
     await (await el(pg, S4, 'saved-load-saved-push-day')).focus(); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
     ok(await on(pg, '/saved-workout'), f'{size} Enter did not open the detail screen')
     await shown(pg, SD, 'saved-start'); await (await el(pg, SD, 'saved-start')).focus(); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
-    ok(await on(pg, '/pick-exercises') and await step(pg) == 'step-workout', f'{size} Enter on Start did not load')
+    ok(await loaded(pg), f'{size} Enter on Start did not load')
 
 async def sheet_checks(pg, size):
     # 9 opens from the exercise step, frame covered

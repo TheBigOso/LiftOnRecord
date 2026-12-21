@@ -624,3 +624,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
   tell them apart, and asking the server would let anyone learn which addresses have confirmed accounts, which
   GYM-97 forbids. The person knows which one they did, so the message names both and they pick. A resend to an
   address that is already confirmed is answered exactly as a sent one, so that answer leaks nothing either.
+
+## 2026-12-21 (voice, one page fewer before a workout)
+- The **Your workout** page comes out of the app. Ryan: "Between setting the like selecting the muscle groups and setting the reps, like brought me to another page like confirming my workout. Which I don't think we need", then "I want that removed." and "Save it for another time if we want it." The path is now muscle groups, exercises, the Workout page. This replaces the end of the GYM-309 path and the Your workout parts of GYM-51 and GYM-90. The page is kept in the code behind one switch, and bringing it back is backlog ticket GYM-326 (issue 1056). (GYM-327)

@@ -285,9 +285,6 @@ async def run(size, reps):
             for t in picks:
                 await tap(pg, S(t, 'screen-4'))
             ok(await tap(pg, S('lets-go', 'screen-4')), f'{size} 6 no Let us go to the workout')
-            ok(await shown(pg, S('pick-workout-step', 'screen-4')), f'{size} 6 Your workout not shown')
-            await shot(pg, size, '05-your-workout', rep)
-            ok(await tap(pg, S('start-workout-pick', 'screen-4')), f'{size} 6 no Start workout')
             ok(await on(pg, '/workout'), f'{size} 6 Start went to {await path(pg)}')
             first_name = await text(pg, S('sets-for', 'screen-5'))
             await shot(pg, size, '06-exercise-page', rep)

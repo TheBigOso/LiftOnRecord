@@ -133,6 +133,8 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   setTodayWorkout({
     finished: [workout, ...today.finished],
     sets: {},
+    // The name belongs to the workout that just ended; the next one starts with none (GYM-327).
+    name: '',
     currentExercise: '',
     startedAt: 0,
   });
@@ -173,6 +175,8 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
   setTodayWorkout({
     finished: workout ? [workout, ...today.finished] : today.finished,
     sets: {},
+    // The name belongs to the workout that just ended; the next one starts with none (GYM-327).
+    name: '',
     currentExercise: '',
     startedAt: 0,
   });

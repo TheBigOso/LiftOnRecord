@@ -1,6 +1,7 @@
 /**
  * Screen 4, Pick exercises (GYM-06, GYM-51, GYM-83, GYM-81). Slice 1: the frame, the step switch
- * and the muscle groups step. Slice 2: the exercise list. Your workout (GYM-90, GYM-89) lives in ./your-workout.
+ * and the muscle groups step. Slice 2: the exercise list. Your workout (GYM-90, GYM-89) lives in
+ * ./your-workout and is switched off (GYM-327, ./your-workout/page-switch.ts).
  */
 
 import { useFocusEffect } from 'expo-router';
@@ -23,12 +24,15 @@ import { useSaved } from './saved/saved-store';
 import { WorkoutIdeas } from './ideas/workout-ideas-list';
 import { SavedWorkouts } from './saved/saved-workouts';
 import { StepSwitch } from './step-switch';
+import { yourWorkoutPage } from './your-workout/page-switch';
 import { YourWorkoutBar, YourWorkoutStep } from './your-workout/your-workout-step';
 
 export function PickScreen() {
   const size = useScreenSize();
   const wide = size !== 'phone';
   const session = useSession();
+  // Your workout is off (GYM-327): anything still asking for it gets the exercise step.
+  const pickStep = session.pickStep === 'workout' && !yourWorkoutPage() ? 'exercises' : session.pickStep;
   const savedAsking = useSaved().asking;
   // The "pick a group first" message shows only while the picks are still the empty set it was raised for.
   const [asked, setAsked] = useState(false);
@@ -39,7 +43,7 @@ export function PickScreen() {
     useCallback(() => () => setSession({ pickStepLeft: getSession().pickStep, pickStep: 'groups', searchText: '' }), [])
   );
 
-  // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then Your workout.
+  // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then the Workout page (GYM-327).
   const goTo = useGoTo();
   const startWorkout = () => {
     setSession({ startWorkoutFlow: true });
@@ -60,7 +64,7 @@ export function PickScreen() {
       <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
           <StepSwitch />
-          {session.pickStep === 'groups' ? (
+          {pickStep === 'groups' ? (
             <>
               {size === 'phone' ? <SearchBox /> : null}
               <Button label="Start workout" variant="primary" testID="start-workout-flow" onPress={startWorkout} />
@@ -74,22 +78,22 @@ export function PickScreen() {
                 </Text>
               ) : null}
             </>
-          ) : session.pickStep === 'exercises' ? (
+          ) : pickStep === 'exercises' ? (
             <ExerciseStep />
           ) : (
             <YourWorkoutStep />
           )}
         </View>
       </ScrollView>
-      {session.pickStep === 'groups' && session.searchText.trim() === '' && !savedAsking ? (
+      {pickStep === 'groups' && session.searchText.trim() === '' && !savedAsking ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
           <NextBar onPick={next} />
         </View>
-      ) : session.pickStep === 'exercises' ? (
+      ) : pickStep === 'exercises' ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
           <ExerciseBar />
         </View>
-      ) : session.pickStep === 'workout' ? (
+      ) : pickStep === 'workout' ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
           <YourWorkoutBar />
         </View>
