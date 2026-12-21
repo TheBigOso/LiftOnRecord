@@ -1,4 +1,4 @@
-# MusclePicker (musclepicker.com)
+# Lift On Record (liftonrecord.com)
 
 The gym app, plus the RepRig exercise animation pipeline it is built on.
 

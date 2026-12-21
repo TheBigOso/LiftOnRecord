@@ -24,6 +24,7 @@ import { planFor } from '../plan/everyone-pro';
 import type { AuthState } from '../server/auth';
 import type { Session as AppSession } from '../state/session';
 import { linkWaitMessage, serverWaitSeconds } from './link-wait';
+import { confirmReturnAddress } from './return-address';
 import { NOT_CONFIRMED } from './rules';
 
 export type Provider = 'apple' | 'google' | 'facebook';
@@ -127,8 +128,13 @@ export type AuthParts = {
   /** The client, or null while the switch is off or the address and key are missing. */
   client: () => AuthClient | null;
   native: boolean;
-  /** Where email links and OAuth come back to: musclepicker://sign-in in phone builds, exp://<host>/--/sign-in in Expo Go, <site>/sign-in on the web. */
+  /** Where email links and OAuth come back to: liftonrecord://sign-in in phone builds, exp://<host>/--/sign-in in Expo Go, <site>/sign-in on the web. */
   redirectUrl: () => string;
+  /**
+   * Where the confirm sign up email comes back to, the first one and every resend (GYM-319): the landing page
+   * https://liftonrecord.com/confirmed on phones, <site>/sign-in on the web. See src/auth/return-address.ts.
+   */
+  confirmUrl: () => string;
   /** Phones: opens the provider's page and gives back the address it returned to (expo-web-browser). */
   openAuthSession: (url: string, redirect: string) => Promise<{ type: string; url?: string }>;
   /** Sends what the outbox still holds, as well as it can in a few seconds (before signing out). */
@@ -439,7 +445,7 @@ export function createAuthServer(parts: AuthParts) {
         const { data, error } = await client.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: parts.redirectUrl() },
+          options: { emailRedirectTo: parts.confirmUrl() },
         });
         if (error) return fail(authErrorMessage(error, true), error.code);
         const identities = data.user?.identities;
@@ -469,7 +475,7 @@ export function createAuthServer(parts: AuthParts) {
 
     /**
      * Sends the confirm sign up email again (GYM-316, GYM-317), to the person who never got the first one.
-     * The same return address as Create account, so the link lands back on Sign in.
+     * The same return address as Create account (GYM-319: the landing page on phones, Sign in on the web).
      *
      * The 20 second wait between two emails to one address (GYM-107) holds here as well, and the server holds it
      * too: when it refuses with its own seconds the answer carries them, so the button counts those down instead
@@ -480,7 +486,7 @@ export function createAuthServer(parts: AuthParts) {
         const { error } = await client.auth.resend({
           type: 'signup',
           email: email.trim(),
-          options: { emailRedirectTo: parts.redirectUrl() },
+          options: { emailRedirectTo: parts.confirmUrl() },
         });
         if (error) {
           const wait = serverWaitSeconds(error.message);
@@ -533,7 +539,7 @@ export function createAuthServer(parts: AuthParts) {
         return finishFromUrl(client, result.url);
       }),
 
-    /** Phones: an email link or OAuth came back to musclepicker://sign-in?code=... */
+    /** Phones: an email link or OAuth came back to liftonrecord://sign-in?code=... */
     exchangeCode: (code: string) =>
       guard(async (client) => {
         const { error } = await client.auth.exchangeCodeForSession(code);
@@ -702,12 +708,14 @@ export function authServer(): AuthServer {
     native,
     redirectUrl: () => {
       if (!native && typeof window !== 'undefined') return `${window.location.origin}/sign-in`;
-      // Phones: expo-linking gives musclepicker://sign-in in a real build and exp://<host>/--/sign-in in Expo Go,
+      // Phones: expo-linking gives liftonrecord://sign-in in a real build and exp://<host>/--/sign-in in Expo Go,
       // so email links and Apple, Google or Facebook can come back to the app in both.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const Linking = require('expo-linking') as typeof import('expo-linking');
       return Linking.createURL('sign-in');
     },
+    // GYM-319: the confirm sign up email is often opened on another device, where the app scheme is a blank tab.
+    confirmUrl: () => confirmReturnAddress({ native, webOrigin: !native && typeof window !== 'undefined' ? window.location.origin : null }),
     openAuthSession: async (url, redirect) => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const WebBrowser = require('expo-web-browser') as typeof import('expo-web-browser');

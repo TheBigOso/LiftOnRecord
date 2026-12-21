@@ -114,7 +114,7 @@ const anonKey = setting('EXPO_PUBLIC_SUPABASE_ANON_KEY');
 
 // A throwaway address and a long random password. Neither is ever printed except the address, at the end.
 const stamp = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-const email = option('--email') || `musclepicker.check.${stamp}@example.com`;
+const email = option('--email') || `liftonrecord.check.${stamp}@example.com`;
 const password = `Check-${stamp}-${Math.random().toString(36).slice(2, 10)}!`;
 
 // ---- storage that survives a restart ---------------------------------------------------------------------
@@ -166,7 +166,7 @@ function plainMessage(error) {
 // ---- the walk ------------------------------------------------------------------------------------------------
 
 async function main() {
-  console.log('MusclePicker: the real sign-in, against the live project (GYM-97, GYM-256)\n');
+  console.log('Lift On Record: the real sign-in, against the live project (GYM-97, GYM-256)\n');
 
   step('The address and the publishable key are set');
   if (!url || !anonKey) {

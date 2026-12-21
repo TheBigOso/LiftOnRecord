@@ -7,14 +7,14 @@ network and no browser. Everything here can be proved from the source and from n
 2. The switch is narrow. Every server area outside the auth path still asks isServerOn(), and only the auth path
    reads the sign-in switch. The sync engine's door checks isServerOn() before anything else, so the local
    database and the outbox never start while only sign-in is on.
-3. The return address is built from the app's own scheme. app.json says musclepicker, src/auth/server.ts builds
+3. The return address is built from the app's own scheme. app.json says liftonrecord, src/auth/server.ts builds
    the phone address with expo-linking's createURL (which reads that scheme) and the web address from
    window.location.origin. No file in src writes a scheme into a redirect by hand.
 4. The wording (GYM-109). Nothing on the Sign in screen shows the server's own words: the address's
    error_description goes through linkProblemMessage, and every message the auth layer can show is short and
    plain.
 5. The switches are written down. .env.example names both, with no value (no secret is ever committed).
-6. Home's Start workout button (GYM-97) and the MusclePicker wordmark (GYM-313 missed it) are in the source.
+6. Home's Start workout button (GYM-97) and the Lift On Record wordmark (GYM-313 missed it) are in the source.
    scripts/check-home.py and scripts/check-shell.py prove them on screen in a browser.
 7. With --bundle DIR, a web export built with the SIGN-IN SWITCH ON: supabase-js is in it (sign-in really is
    wired), and the server adapters of the other fifteen areas are not, because each loads behind the literal
@@ -155,7 +155,7 @@ def strip_comments(text):
 def return_address():
     app = json.loads(read('app.json'))
     scheme = app.get('expo', {}).get('scheme')
-    ok(scheme == 'musclepicker', f'app.json scheme is {scheme!r}, not "musclepicker"')
+    ok(scheme == 'liftonrecord', f'app.json scheme is {scheme!r}, not "liftonrecord"')
 
     server = read('src', 'auth', 'server.ts')
     # The phone address comes from expo-linking, which reads app.json's scheme; the web address from the page.
@@ -252,11 +252,11 @@ def home_button_and_wordmark():
     ok(re.search(r"onAccent:\s*'#000000'", theme) is not None, 'onAccent is no longer black')
 
     shell = read('src', 'shell', 'shell.tsx')
-    ok('<Text style={styles.wordmarkText}>MusclePicker</Text>' in shell, 'the side menu wordmark does not read MusclePicker')
-    ok('"MusclePicker, go to Home"' in shell, 'the side menu wordmark is not read out as MusclePicker')
+    ok('<Text style={styles.wordmarkText}>Lift On Record</Text>' in shell, 'the side menu wordmark does not read Lift On Record')
+    ok('"Lift On Record, go to Home"' in shell, 'the side menu wordmark is not read out as Lift On Record')
     ok("?? 'gymbro'" not in shell, 'the top bar still falls back to the old name')
     sign_in = read('src', 'app', 'sign-in.tsx')
-    ok(sign_in.count('>MusclePicker</Text>') == 2, 'the Sign in screen does not show MusclePicker at both sizes')
+    ok(sign_in.count('>Lift On Record</Text>') == 2, 'the Sign in screen does not show Lift On Record at both sizes')
     ok('>gymbro</Text>' not in sign_in, 'the Sign in screen still shows the old name')
 
 

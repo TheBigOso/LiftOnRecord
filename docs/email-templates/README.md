@@ -1,4 +1,4 @@
-# MusclePicker email templates (GYM-321, issue 1042)
+# Lift On Record email templates (GYM-321, issue 1042)
 
 Four emails Supabase sends on our behalf, written in the app's own voice. Today they arrive from
 "Supabase Auth" at noreply@mail.app.supabase.io with Supabase's generic wording, which works against the trust
@@ -11,17 +11,17 @@ by hand. These files are the source of truth: change them here first, then paste
 
 | File | Dashboard template | Subject line to type above it | Variables it uses |
 |---|---|---|---|
-| `confirm-signup.html` | Confirm signup | Confirm your email for MusclePicker | `{{ .ConfirmationURL }}` |
-| `reset-password.html` | Reset Password | Set a new MusclePicker password | `{{ .ConfirmationURL }}` |
-| `magic-link.html` | Magic Link | Your MusclePicker sign in link | `{{ .ConfirmationURL }}` |
-| `change-email.html` | Change Email Address | Confirm your new MusclePicker email | `{{ .ConfirmationURL }}`, `{{ .Email }}`, `{{ .NewEmail }}` |
+| `confirm-signup.html` | Confirm signup | Confirm your email for Lift On Record | `{{ .ConfirmationURL }}` |
+| `reset-password.html` | Reset Password | Set a new Lift On Record password | `{{ .ConfirmationURL }}` |
+| `magic-link.html` | Magic Link | Your Lift On Record sign in link | `{{ .ConfirmationURL }}` |
+| `change-email.html` | Change Email Address | Confirm your new Lift On Record email | `{{ .ConfirmationURL }}`, `{{ .Email }}`, `{{ .NewEmail }}` |
 
 `{{ .NewEmail }}` works only in the Change Email Address template. The first line of every file is an HTML
 comment naming its template and subject; it is fine to paste the comment in with the rest.
 
 ## Where to paste them
 
-1. Open the MusclePicker project at supabase.com/dashboard.
+1. Open the Lift On Record project at supabase.com/dashboard.
 2. Go to **Authentication**, then **Emails**, then the **Templates** tab. (The dashboard has moved this page
    before. If it is not there, look under Authentication for the page listing Confirm signup, Invite user,
    Magic Link, Change Email Address, Reset Password and Reauthentication.)
@@ -38,11 +38,11 @@ noreply@mail.app.supabase.io until custom SMTP is turned on:
   Authentication, SMTP Settings" on issue 1042. The dashboard has used both places; it is the same panel.)
 - **Host:** smtp.hostinger.com
 - **Port:** 465 (TLS from the start, the Hostinger setting for 465)
-- **Username:** support@musclepicker.com
+- **Username:** support@liftonrecord.com
 - **Password:** the mailbox password, typed straight into the dashboard. **It is never written in this repo.**
   The repo is public.
-- **Sender email:** support@musclepicker.com
-- **Sender name:** MusclePicker
+- **Sender email:** support@liftonrecord.com
+- **Sender name:** Lift On Record
 
 Two more things worth knowing while this is off:
 

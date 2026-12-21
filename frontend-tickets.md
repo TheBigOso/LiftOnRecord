@@ -8276,7 +8276,46 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 
 ---
 
-## GYM-321 Make the confirmation email look and read like MusclePicker
+## GYM-319 The confirmation link lands on a page that says what to do, on any device
+**Layer:** 0 (Foundation)
+**Skills:** `skill:auth`, `skill:devops`, `skill:qa`
+**Storyboard step:** 1 Sign in (the email that takes the person back to it)
+**Build**
+- Asked for by Ryan on 2026-12-20 (voice), as part of keeping confirmation on: "i want to confirm the email that way i know its you and i dont have to deal with people saying someone took my email." And on 2026-12-20 (chat), after clicking the link in his own confirmation email on his computer: "when I click the button, it says untitled and it doesn't go anywhere. It just sits there." Words in quotation marks from voice come from the notes of what he said aloud and may not be word for word.
+- GitHub issue 1040, which asks for "Sensible behaviour when the app is not installed: the browser page should say what to do." One of the email confirmation group, GYM-316 to GYM-322.
+- What happened: the link confirmed the account, then Supabase sent the browser to `musclepicker://sign-in` (the app scheme at the time; it is `liftonrecord://` since GYM-324). A computer has no app of ours, so Chrome sat on a blank tab titled "Untitled". Signing up on a phone and reading email on another device is the normal case.
+- How to build it, the page: `site/confirmed/index.html`, one static file served at https://liftonrecord.com/confirmed. It says "Your email is confirmed. Open Lift On Record and sign in." with an Open Lift On Record button to `liftonrecord://sign-in` that carries the `code` and the rest of the query, plus `from=confirmed`. When the address carries `error`, `error_code` or `error_description` (after the `?` or after the `#`) it says in plain words that the link no longer works and how to get a new email. Nothing redirects by itself, so the words are always there. `site/README.md` has Ryan's steps.
+- How to build it, the app: `gymbro/src/auth/return-address.ts` holds the one constant `CONFIRMED_PAGE` and `confirmReturnAddress()`. `gymbro/src/auth/server.ts` gets a `confirmUrl` part, used by `signUp` and `resendConfirmation` only. On a phone it is the landing page; on the web it stays the page's own origin at `/sign-in`. The sign-in link, the reset password email and Apple, Google and Facebook keep `redirectUrl` as it was.
+- The code in the link can only be exchanged on the phone that signed up (PKCE). On every other device the page tells the person to sign in with their password, which works because the email is confirmed by then.
+- Open point: the reset password email and the sign-in link email still return to `liftonrecord://sign-in` on phones and leave a computer on the same blank tab. They need their own page wording ("open this on the phone you asked from"), so they are not changed here. Ryan decides whether that is a new ticket.
+- Open point: in Expo Go the button cannot open the app, because Expo Go does not answer to `liftonrecord://`. The person signs in with the password instead.
+- Left for GYM-320, in the app itself: when the button hands over a code on a phone that did not sign up, the Sign in screen says "Open the link on the same phone or browser you asked for it on." After a confirmation that is the wrong advice: it should say the email is confirmed and to sign in. The page marks its link with `from=confirmed` so the app can tell. GYM-320 also owns the app's own words for an expired link and the resend from there.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the return address on a phone; the return address on the web; sign up and the resend both using it; the reset and the sign-in link unchanged; the page on a plain arrival; with a code; with an expired link in the query; with the same in the fragment; already used; too old; another problem; the button carrying the query; the app exchanging the code.
+- Edge cases: scripts off; a query that tries to point the button elsewhere or put markup in the page; a token in the fragment; a second phone; Expo Go; a computer; the page reloaded.
+- Formatting checked 10 times at phone, tablet and desktop: the words and the button on the first screen, nothing cut off, nothing sideways, black bold lettering on the orange, keyboard focus visible.
+**Function review** (each is checked before release, per GYM-80)
+- Sign up on a phone, open the email on a computer, click the link: the page says the email is confirmed.
+- Sign in on the phone with the password straight after: it works.
+- Open the email on the phone that signed up and tap Open Lift On Record: the app opens signed in.
+- Click the same link a second time: the page says the link no longer works and what to do.
+- Sign up in the web app at localhost: the link returns to the web app's own Sign in.
+- The page asks for nothing outside itself and prints none of the server's words.
+**Acceptance**
+- [ ] Ryan clicks the confirmation link on his computer and reads "Your email is confirmed." instead of a blank tab.
+- [ ] The same link opened on the phone that signed up gets him into the app.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-319.1 has passed.
+**Skill tasks**
+- [x] GYM-319.0 `skill:auth`: the page, the return address and the checks, on branch `gym-319-confirmed-page` (change note `docs/changes/GYM-319-confirmed-page/`).
+- [ ] GYM-319.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above, on web, iPhone and Android.
+- [ ] GYM-319.2 Function review: go through each function review line and record the result.
+- [ ] GYM-319.3 Ryan: attach liftonrecord.com to hosting at Hostinger, upload the page, add `https://liftonrecord.com/confirmed` to Supabase's Redirect URLs (`site/README.md`).
+- [ ] GYM-319.4 `skill:auth`: prove it against the live project and on a real Pixel, which the sandbox cannot do.
+
+---
+
+## GYM-321 Make the confirmation email look and read like Lift On Record
 **Layer:** 0 (Foundation)
 **Skills:** `skill:auth`, `skill:devops`, `skill:qa`
 **Storyboard step:** 1 Sign in (the email that takes the person back to it)
@@ -8285,19 +8324,19 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - GitHub issue 1042. One of the email confirmation group, GYM-316 to GYM-322.
 - Today the email arrives from "Supabase Auth" at noreply@mail.app.supabase.io with Supabase's own generic wording.
 - How to build it: the four templates live in `docs/email-templates/` (`confirm-signup.html`, `reset-password.html`, `magic-link.html`, `change-email.html`), each with the Supabase variables it needs and a comment naming its dashboard template and its subject line. `docs/email-templates/README.md` says where each one is pasted and what the SMTP step is. Supabase keeps templates in the dashboard, so no code applies them: Ryan pastes them in.
-- The sender address is not something a template can change. It stays noreply@mail.app.supabase.io until custom SMTP is on: smtp.hostinger.com, port 465, support@musclepicker.com. The mailbox password is typed into the dashboard and never written in this repo, which is public.
+- The sender address is not something a template can change. It stays noreply@mail.app.supabase.io until custom SMTP is on: smtp.hostinger.com, port 465, support@liftonrecord.com. The mailbox password is typed into the dashboard and never written in this repo, which is public.
 - Open point: the emails use a light background with the black wordmark and the orange button, because some email clients turn a dark background inside out. If Ryan wants the app's black, it is a small change.
 **Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
-- Every template sent to a real inbox and opened 10 times: the link works, the variables are filled in, the sender reads MusclePicker and support@musclepicker.com.
+- Every template sent to a real inbox and opened 10 times: the link works, the variables are filled in, the sender reads Lift On Record and support@liftonrecord.com.
 - Edge cases: an email client that blocks pictures; a client that shows plain text only; a dark mode inbox; a link that has already been used; a link that has run out.
 - Formatting checked 10 times at phone, tablet and desktop: in Gmail, Outlook and Apple Mail, on a phone and on a computer, nothing cut off and the button readable.
 **Function review** (each is checked before release, per GYM-80)
-- The confirm sign up email arrives from support@musclepicker.com and reads as MusclePicker.
+- The confirm sign up email arrives from support@liftonrecord.com and reads as Lift On Record.
 - Its link confirms the account and lands back on Sign in.
 - The reset password, magic link and change email templates each do the same for their own path.
 - No password or key for the mailbox is anywhere in the repo.
 **Acceptance**
-- [ ] Ryan gets a real confirmation email from support@musclepicker.com that reads as MusclePicker.
+- [ ] Ryan gets a real confirmation email from support@liftonrecord.com that reads as Lift On Record.
 - [ ] The four templates are in the repo with a note saying exactly where each one is pasted.
 - [ ] It holds on phone, tablet and web.
 - [ ] Nothing in this ticket ships to production until GYM-321.1 has passed.
@@ -8306,3 +8345,38 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-321.1 `skill:qa`: follow-up validation, run separately with fresh context, once the emails are real: open each one on a phone and on a computer.
 - [ ] GYM-321.2 Function review: go through each function review line and record the result.
 - [ ] GYM-321.3 Ryan: paste the four templates into the dashboard and turn on custom SMTP, then send himself one of each.
+
+---
+
+## GYM-324 Rename the app to Lift On Record
+**Layer:** 0 (Foundation)
+**Skills:** `skill:devops`, `skill:qa`
+**Storyboard step:** every screen that shows the name (1 Sign in, the side menu), and the emails and the landing page that carry it
+**Build**
+- Asked for by Ryan on 2026-12-20 (chat): "im going to go with `liftonrecord.com` what do you think is there anything out there with this name", then "ok i made the change an got the domain LiftOnRecord.com". He asked for the change because his wife did not like MusclePicker. MusclePicker (GYM-313) had been the name for one day.
+- GitHub issue 1050. Supersedes GYM-313, so most of what changes here is what GYM-313 changed, plus what GYM-319 and GYM-321 built on top of it.
+- How to write it: **Lift On Record** when it is written for people, **LiftOnRecord** where one word is needed (the name under the phone icon, the package name), **liftonrecord** only in addresses, schemes and package names. Never all lowercase in prose or on screen, because "liftonrecord" misreads as "Lifton Record".
+- How to build it: `gymbro/app.json` name and scheme; `gymbro/package.json` name; every `musclepicker://` becomes `liftonrecord://`; `CONFIRMED_PAGE` in `gymbro/src/auth/return-address.ts` becomes `https://liftonrecord.com/confirmed`; the wordmark on the Sign in screen and in the side menu; the landing page `site/confirmed/index.html` and `site/README.md`; the four files in `docs/email-templates/` and their README; `README.md`, `CLAUDE.md`, `docs/decisions.md` and this file; the wire diagram, through its inputs under `design-source/wire-diagram/build/`.
+- Left alone on purpose: the `gymbro/` folder, the EAS slug (renaming it needs the project renamed in the Expo dashboard first), RepRig, and the repo name TheBigOso/MusclePicker. Renaming the repo is Ryan's call; GitHub redirects the old address after a rename.
+- Open point: the name under the phone icon is **LiftOnRecord**, one word. "Lift On Record" is 14 characters and about a tenth wider than MusclePicker, which was already at the practical limit for an iOS home screen label, so it would be cut short. If Ryan would rather see the spaces and accept the cut, it is one line in `app.json`.
+- Open point: `support@musclepicker.com` is the mailbox the emails are meant to come from. A mailbox on the new domain has to be made at Hostinger and typed into Supabase's SMTP settings; until then no email can come from the new address.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the return address on a phone; the return address on the web; the landing page in each of its states; the button's address on that page; the Sign in screen's wordmark; the side menu's wordmark; the app.json scheme the return address is built from.
+- Edge cases: the name wrapping or being cut off under the phone icon, on the Sign in screen and in the side menu; a long screen name beside the wordmark; scripts off on the landing page; an old `musclepicker://` link arriving at a build that no longer answers to it.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping, the wordmark on one line or deliberately on two.
+**Function review** (each is checked before release, per GYM-80)
+- The name under the icon on a real phone reads LiftOnRecord and is not cut short.
+- The Sign in screen and the side menu read Lift On Record, at every size.
+- A confirmation email returns to https://liftonrecord.com/confirmed and its button opens the app.
+- Nothing in the app, the emails or the pages still says MusclePicker.
+**Acceptance**
+- [ ] Ryan sees Lift On Record everywhere the app names itself, and LiftOnRecord under the icon.
+- [ ] The confirmation link lands on the new domain and gets him into the app.
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-324.1 has passed.
+**Skill tasks**
+- [x] GYM-324.0 `skill:devops`: the rename, on branch `gym-324-lift-on-record` (change note `docs/changes/GYM-324-lift-on-record/`).
+- [ ] GYM-324.1 `skill:qa`: follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-324.2 Function review: go through each function review line and record the result.
+- [ ] GYM-324.3 Ryan: attach liftonrecord.com to hosting at Hostinger, upload the page, make the support mailbox, add `https://liftonrecord.com/confirmed` and the `liftonrecord://sign-in` lines to Supabase's Redirect URLs (`site/README.md`).
+- [ ] GYM-324.4 Ryan: decide whether the repo is renamed from TheBigOso/MusclePicker.

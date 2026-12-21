@@ -98,7 +98,7 @@ export function MfaStep({ start, verify, onSignOut, onDone }: Props) {
               source={{ uri: qrSource(enrolling.qr) }}
               style={styles.qr}
               contentFit="contain"
-              accessibilityLabel="QR code to add MusclePicker to your authenticator app"
+              accessibilityLabel="QR code to add Lift On Record to your authenticator app"
               testID="mfa-qr"
             />
           </View>

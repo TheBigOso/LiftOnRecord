@@ -192,11 +192,11 @@ function SideMenu({ screen, part, covered }: FrameProps) {
       <View testID="side-menu" style={[styles.sideMenu, { paddingTop: insets.top + spacing.lg }]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="MusclePicker, go to Home"
+          accessibilityLabel="Lift On Record, go to Home"
           testID="wordmark"
           onPress={() => goTo(screens.home.path)}
           style={styles.wordmark}>
-          <Text style={styles.wordmarkText}>MusclePicker</Text>
+          <Text style={styles.wordmarkText}>Lift On Record</Text>
         </Pressable>
         <ScrollView contentContainerStyle={styles.sideMenuLines}>
           <MenuLines where="sideMenu" only="plan" screen={screen} part={part} />
@@ -253,7 +253,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
           accessibilityRole="header"
           numberOfLines={2}
           style={[styles.title, size === 'phone' && back && styles.titleBesideBack]}>
-          {screen?.name ?? 'MusclePicker'}
+          {screen?.name ?? 'Lift On Record'}
         </Text>
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
         {size !== 'phone' && screen && searchInTopBar.has(screen.number) && <SearchBox floating />}
