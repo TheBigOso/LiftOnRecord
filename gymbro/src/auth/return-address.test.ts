@@ -10,9 +10,9 @@ test('GYM-319: on a phone the confirmation email returns to the landing page, ne
   for (let run = 0; run < 10; run++) {
     const address = confirmReturnAddress({ native: true, webOrigin: null });
     assert.equal(address, CONFIRMED_PAGE);
-    assert.equal(address, 'https://musclepicker.com/confirmed');
+    assert.equal(address, 'https://liftonrecord.com/confirmed');
     assert.ok(address.startsWith('https://'), 'a computer can open it');
-    assert.ok(!address.startsWith('musclepicker://') && !address.startsWith('exp://'));
+    assert.ok(!address.startsWith('liftonrecord://') && !address.startsWith('exp://'));
     // A phone never uses a web origin, even if one is handed in by mistake.
     assert.equal(confirmReturnAddress({ native: true, webOrigin: 'http://localhost:8081' }), CONFIRMED_PAGE);
   }
@@ -30,5 +30,5 @@ test('GYM-319: on the web the confirmation email returns to the page\'s own orig
 });
 
 test('GYM-319: the landing page button opens the app scheme the app registers', () => {
-  assert.equal(APP_SIGN_IN_LINK, 'musclepicker://sign-in');
+  assert.equal(APP_SIGN_IN_LINK, 'liftonrecord://sign-in');
 });

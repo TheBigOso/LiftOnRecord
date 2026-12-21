@@ -282,7 +282,7 @@ export default function SignInScreen() {
     goOnward(getSession(), params.step === 'mfa');
   }, [ready, session.signedIn, params.step]);
 
-  // Phones: an email link or Apple, Google or Facebook came back to musclepicker://sign-in?code=... (the web page
+  // Phones: an email link or Apple, Google or Facebook came back to liftonrecord://sign-in?code=... (the web page
   // finishes this by itself).
   useEffect(() => {
     if (!auth || Platform.OS === 'web' || typeof params.code !== 'string' || !params.code) return;
@@ -376,7 +376,7 @@ export default function SignInScreen() {
     return (
       <View style={[styles.screen, styles.wideRow]} testID="screen-1">
         <View style={[styles.hero, { width: heroWidth }, compactHero && styles.heroCompact]}>
-          <Text style={styles.wordmark}>MusclePicker</Text>
+          <Text style={styles.wordmark}>Lift On Record</Text>
           <View style={styles.heroText}>
             <Text
               accessibilityRole="header"
@@ -406,7 +406,7 @@ export default function SignInScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.scrollBody, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <View style={styles.phoneHead}>
-          <Text style={[styles.wordmark, { fontSize: 44 }]}>MusclePicker</Text>
+          <Text style={[styles.wordmark, { fontSize: 44 }]}>Lift On Record</Text>
           <Text accessibilityRole="header" style={styles.phoneTagline} testID="tagline">
             {taglinePhone}
           </Text>

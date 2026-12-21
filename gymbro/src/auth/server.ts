@@ -128,11 +128,11 @@ export type AuthParts = {
   /** The client, or null while the switch is off or the address and key are missing. */
   client: () => AuthClient | null;
   native: boolean;
-  /** Where email links and OAuth come back to: musclepicker://sign-in in phone builds, exp://<host>/--/sign-in in Expo Go, <site>/sign-in on the web. */
+  /** Where email links and OAuth come back to: liftonrecord://sign-in in phone builds, exp://<host>/--/sign-in in Expo Go, <site>/sign-in on the web. */
   redirectUrl: () => string;
   /**
    * Where the confirm sign up email comes back to, the first one and every resend (GYM-319): the landing page
-   * https://musclepicker.com/confirmed on phones, <site>/sign-in on the web. See src/auth/return-address.ts.
+   * https://liftonrecord.com/confirmed on phones, <site>/sign-in on the web. See src/auth/return-address.ts.
    */
   confirmUrl: () => string;
   /** Phones: opens the provider's page and gives back the address it returned to (expo-web-browser). */
@@ -539,7 +539,7 @@ export function createAuthServer(parts: AuthParts) {
         return finishFromUrl(client, result.url);
       }),
 
-    /** Phones: an email link or OAuth came back to musclepicker://sign-in?code=... */
+    /** Phones: an email link or OAuth came back to liftonrecord://sign-in?code=... */
     exchangeCode: (code: string) =>
       guard(async (client) => {
         const { error } = await client.auth.exchangeCodeForSession(code);
@@ -708,7 +708,7 @@ export function authServer(): AuthServer {
     native,
     redirectUrl: () => {
       if (!native && typeof window !== 'undefined') return `${window.location.origin}/sign-in`;
-      // Phones: expo-linking gives musclepicker://sign-in in a real build and exp://<host>/--/sign-in in Expo Go,
+      // Phones: expo-linking gives liftonrecord://sign-in in a real build and exp://<host>/--/sign-in in Expo Go,
       // so email links and Apple, Google or Facebook can come back to the app in both.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const Linking = require('expo-linking') as typeof import('expo-linking');

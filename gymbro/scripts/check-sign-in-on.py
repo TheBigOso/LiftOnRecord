@@ -14,7 +14,7 @@ What it checks:
     message, never the server's own words, and never a blank screen).
   3 A signed-out person who opens Home is sent to Sign in (GYM-256). With the switch off Home opens straight
     away, so this too only happens because sign-in is real.
-  4 The screen reads MusclePicker, and nothing on it says the old name.
+  4 The screen reads Lift On Record, and nothing on it says the old name.
   5 No page errors.
 
 Build a TEST build with the sign-in switch on and serve it first. The address below does not exist on purpose,
@@ -77,8 +77,9 @@ async def run(size, reps):
             ok(not await seen(pg, 'test-box', 600),
                f'{size} the Test only box is still shown with the sign-in switch on')
             words = await pg.inner_text(T('screen-1'))
-            ok('MusclePicker' in words, f'{size} the Sign in screen does not read MusclePicker')
+            ok('Lift On Record' in words, f'{size} the Sign in screen does not read Lift On Record')
             ok('gymbro' not in words, f'{size} the Sign in screen still says the old name')
+            ok('MusclePicker' not in words, f'{size} the Sign in screen still says MusclePicker')
 
             # 2: Sign in really goes to the server
             await pg.fill(T('email'), 'someone@example.com')

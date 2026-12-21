@@ -527,14 +527,14 @@ test('OAuth on the web hands the page to Supabase; on phones the returned code i
   const opened: string[] = [];
   const phone = harness({
     native: true,
-    redirectUrl: () => 'musclepicker://sign-in',
+    redirectUrl: () => 'liftonrecord://sign-in',
     openAuthSession: async (url, redirect) => {
       opened.push(`${url} ${redirect}`);
-      return { type: 'success', url: 'musclepicker://sign-in?code=good-code' };
+      return { type: 'success', url: 'liftonrecord://sign-in?code=good-code' };
     },
   });
   assert.deepEqual(await phone.auth.continueWith('apple'), { ok: true });
-  assert.deepEqual(opened, ['https://auth.example/authorize?provider=apple musclepicker://sign-in']);
+  assert.deepEqual(opened, ['https://auth.example/authorize?provider=apple liftonrecord://sign-in']);
   assert.ok(phone.fake.calls.includes('exchangeCodeForSession good-code'));
   assert.equal(phone.auth.getSnapshot().stage, 'needs-profile');
 
@@ -584,7 +584,7 @@ test('GYM-109: a phone link that comes back refused shows a plain message, and a
     native: true,
     openAuthSession: async () => ({
       type: 'success',
-      url: 'musclepicker://sign-in?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired',
+      url: 'liftonrecord://sign-in?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired',
     }),
   });
   assert.deepEqual(await expired.auth.continueWith('apple'), { ok: false, message: authMessages.linkExpired, code: undefined });
@@ -593,7 +593,7 @@ test('GYM-109: a phone link that comes back refused shows a plain message, and a
   // Backed out at the provider: the address says access_denied and nothing more, so the screen says nothing.
   const backedOut = harness({
     native: true,
-    openAuthSession: async () => ({ type: 'success', url: 'musclepicker://sign-in?error=access_denied' }),
+    openAuthSession: async () => ({ type: 'success', url: 'liftonrecord://sign-in?error=access_denied' }),
   });
   assert.deepEqual(await backedOut.auth.continueWith('google'), { ok: true, note: '' });
 });
@@ -793,7 +793,7 @@ test('GYM-319: the confirmation email, first and resent, returns to the landing 
   for (let run = 0; run < 10; run++) {
     const { fake, auth } = harness({
       native: true,
-      redirectUrl: () => 'musclepicker://sign-in',
+      redirectUrl: () => 'liftonrecord://sign-in',
       confirmUrl: () => confirmReturnAddress({ native: true, webOrigin: null }),
     });
     fake.confirmEmails = true;
@@ -803,7 +803,7 @@ test('GYM-319: the confirmation email, first and resent, returns to the landing 
     assert.ok(fake.calls.includes(`resend signup new@example.com ${CONFIRMED_PAGE}`));
     // Not changed in this ticket: the sign-in link and the reset still come back to the app itself.
     await auth.sendPasswordReset('new@example.com');
-    assert.ok(fake.calls.includes('resetPasswordForEmail new@example.com musclepicker://sign-in'));
+    assert.ok(fake.calls.includes('resetPasswordForEmail new@example.com liftonrecord://sign-in'));
   }
 });
 
@@ -823,7 +823,7 @@ test('GYM-319: on the web the confirmation email returns to the page\'s own /sig
 
 test('GYM-319: the landing page button hands the code back and the app finishes the sign in', async () => {
   for (let run = 0; run < 10; run++) {
-    // The same phone that signed up: musclepicker://sign-in?code=good-code is exchanged and the person is in.
+    // The same phone that signed up: liftonrecord://sign-in?code=good-code is exchanged and the person is in.
     const same = harness({ native: true });
     same.fake.addUser('new@example.com', 'a good password 1!');
     assert.deepEqual(await same.auth.exchangeCode('good-code'), { ok: true });

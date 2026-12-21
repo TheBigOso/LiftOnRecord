@@ -8,10 +8,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0A0A0A">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Email confirmed | MusclePicker</title>
+<title>Email confirmed | Lift On Record</title>
 <!--
-  MusclePicker: the page the confirm sign up email returns to (GYM-319).
-  Served at https://musclepicker.com/confirmed. One file, no build step, nothing loaded from anywhere else,
+  Lift On Record: the page the confirm sign up email returns to (GYM-319).
+  Served at https://liftonrecord.com/confirmed. One file, no build step, nothing loaded from anywhere else,
   no trackers, no cookies. See site/README.md in the repo for where it goes and the one Supabase setting.
 
   Every word is in the page already. The script only picks which block shows and puts the code from the
@@ -63,21 +63,21 @@
 </head>
 <body>
 <main>
-  <p class="name">Muscle<span>Picker</span></p>
+  <p class="name">Lift On <span>Record</span></p>
 
   <div class="panel">
     <!-- Normal arrival: the email is confirmed. -->
     <section id="state-confirmed">
       <div class="mark" aria-hidden="true">&#10003;</div>
       <h1>Your email is confirmed.</h1>
-      <p class="lead">Open MusclePicker and sign in.</p>
+      <p class="lead">Open Lift On Record and sign in.</p>
     </section>
 
     <!-- The link was already used. -->
     <section id="state-used" hidden>
       <div class="mark" aria-hidden="true">!</div>
       <h1>This link was already used.</h1>
-      <p class="lead">Your email is probably confirmed already. Open MusclePicker and sign in with your email and password.</p>
+      <p class="lead">Your email is probably confirmed already. Open Lift On Record and sign in with your email and password.</p>
       <p>If the app says to confirm your email first, press <strong>Send the confirmation again</strong> there and use the new email.</p>
     </section>
 
@@ -85,7 +85,7 @@
     <section id="state-old" hidden>
       <div class="mark" aria-hidden="true">!</div>
       <h1>This link is too old.</h1>
-      <p class="lead">Confirmation links only work for a short time. Open MusclePicker, sign in with your email and password, and press <strong>Send the confirmation again</strong>.</p>
+      <p class="lead">Confirmation links only work for a short time. Open Lift On Record, sign in with your email and password, and press <strong>Send the confirmation again</strong>.</p>
       <p>Then use the link in the new email.</p>
     </section>
 
@@ -95,32 +95,32 @@
       <h1>This link no longer works.</h1>
       <p class="lead">A confirmation link works once, and only for a short time.</p>
       <h2>Tapped it once already?</h2>
-      <p>Your email is probably confirmed. Open MusclePicker and sign in with your email and password.</p>
+      <p>Your email is probably confirmed. Open Lift On Record and sign in with your email and password.</p>
       <h2>First time, and it is an old email?</h2>
-      <p>Open MusclePicker and sign in. When it says to confirm your email, press <strong>Send the confirmation again</strong> and use the new email.</p>
+      <p>Open Lift On Record and sign in. When it says to confirm your email, press <strong>Send the confirmation again</strong> and use the new email.</p>
     </section>
 
     <!-- Any other problem. -->
     <section id="state-problem" hidden>
       <div class="mark" aria-hidden="true">!</div>
       <h1>This link did not work.</h1>
-      <p class="lead">Open MusclePicker and sign in with your email and password.</p>
+      <p class="lead">Open Lift On Record and sign in with your email and password.</p>
       <p>If the app says to confirm your email first, press <strong>Send the confirmation again</strong> there and use the new email.</p>
     </section>
 
-    <a class="button" id="open-app" href="musclepicker://sign-in">Open MusclePicker</a>
+    <a class="button" id="open-app" href="liftonrecord://sign-in">Open Lift On Record</a>
 
-    <p class="quiet" id="other-device">Reading this on a computer, or on a phone without the app? There is nothing more to do here. Pick up the phone that has MusclePicker, open the app and sign in with your email and password.</p>
-    <p class="quiet">If the button does nothing, MusclePicker is not on this device.</p>
+    <p class="quiet" id="other-device">Reading this on a computer, or on a phone without the app? There is nothing more to do here. Pick up the phone that has Lift On Record, open the app and sign in with your email and password.</p>
+    <p class="quiet">If the button does nothing, Lift On Record is not on this device.</p>
   </div>
 
-  <footer>Need help? <a class="plain" href="mailto:support@musclepicker.com">support@musclepicker.com</a></footer>
+  <footer>Need help? <a class="plain" href="mailto:support@liftonrecord.com">support@liftonrecord.com</a></footer>
 </main>
 
 <script>
 (function () {
   'use strict';
-  var APP_LINK = 'musclepicker://sign-in';
+  var APP_LINK = 'liftonrecord://sign-in';
 
   function read(text) {
     try { return new URLSearchParams(text.replace(/^[?#]/, '')); } catch (e) { return new URLSearchParams(''); }
@@ -146,11 +146,11 @@
   }
 
   var titles = {
-    confirmed: 'Email confirmed | MusclePicker',
-    used: 'Link already used | MusclePicker',
-    old: 'Link too old | MusclePicker',
-    either: 'Link no longer works | MusclePicker',
-    problem: 'Link did not work | MusclePicker'
+    confirmed: 'Email confirmed | Lift On Record',
+    used: 'Link already used | Lift On Record',
+    old: 'Link too old | Lift On Record',
+    either: 'Link no longer works | Lift On Record',
+    problem: 'Link did not work | Lift On Record'
   };
   var names = ['confirmed', 'used', 'old', 'either', 'problem'];
   for (var i = 0; i < names.length; i++) {

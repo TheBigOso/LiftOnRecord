@@ -1,7 +1,7 @@
 """Checks the page the confirm sign up email returns to (GYM-319): site/confirmed/index.html.
 
 Opens the file itself in a real browser (no server, no build) and walks every state the address can put it in:
-  1 Plain arrival: "Your email is confirmed.", and an Open MusclePicker button to musclepicker://sign-in.
+  1 Plain arrival: "Your email is confirmed.", and an Open Lift On Record button to liftonrecord://sign-in.
   2 Arrival with a code: the button carries the code, and anything else in the query, back to the app.
   3 An expired or used link, in the query (Supabase's one answer for both): says so plainly, no code on the button.
   4 The same error in the fragment (after the #), which Supabase also sends.
@@ -31,14 +31,14 @@ checks = 0
 
 # name, what follows the file address, the block that must show, its heading, the tab title, picture name
 STATES = [
-    ('plain', '', 'confirmed', 'Your email is confirmed.', 'Email confirmed | MusclePicker', '01-confirmed'),
-    ('code', '?code=abc-123_XYZ', 'confirmed', 'Your email is confirmed.', 'Email confirmed | MusclePicker', '02-confirmed-with-code'),
-    ('expired in the query', '?' + EXPIRED, 'either', 'This link no longer works.', 'Link no longer works | MusclePicker', '03-link-expired'),
-    ('expired in the fragment', '#' + EXPIRED, 'either', 'This link no longer works.', 'Link no longer works | MusclePicker', ''),
-    ('code only, otp_expired', '?error_code=otp_expired', 'either', 'This link no longer works.', 'Link no longer works | MusclePicker', ''),
-    ('already used', '?error=access_denied&error_description=This+link+has+already+been+used', 'used', 'This link was already used.', 'Link already used | MusclePicker', '04-link-already-used'),
-    ('too old', '?error=access_denied&error_description=Token+has+expired', 'old', 'This link is too old.', 'Link too old | MusclePicker', '05-link-too-old'),
-    ('another problem', '?error=server_error&error_description=%3Cb%3EUnexpected+failure%3C%2Fb%3E', 'problem', 'This link did not work.', 'Link did not work | MusclePicker', '06-other-problem'),
+    ('plain', '', 'confirmed', 'Your email is confirmed.', 'Email confirmed | Lift On Record', '01-confirmed'),
+    ('code', '?code=abc-123_XYZ', 'confirmed', 'Your email is confirmed.', 'Email confirmed | Lift On Record', '02-confirmed-with-code'),
+    ('expired in the query', '?' + EXPIRED, 'either', 'This link no longer works.', 'Link no longer works | Lift On Record', '03-link-expired'),
+    ('expired in the fragment', '#' + EXPIRED, 'either', 'This link no longer works.', 'Link no longer works | Lift On Record', ''),
+    ('code only, otp_expired', '?error_code=otp_expired', 'either', 'This link no longer works.', 'Link no longer works | Lift On Record', ''),
+    ('already used', '?error=access_denied&error_description=This+link+has+already+been+used', 'used', 'This link was already used.', 'Link already used | Lift On Record', '04-link-already-used'),
+    ('too old', '?error=access_denied&error_description=Token+has+expired', 'old', 'This link is too old.', 'Link too old | Lift On Record', '05-link-too-old'),
+    ('another problem', '?error=server_error&error_description=%3Cb%3EUnexpected+failure%3C%2Fb%3E', 'problem', 'This link did not work.', 'Link did not work | Lift On Record', '06-other-problem'),
 ]
 BLOCKS = ['confirmed', 'used', 'old', 'either', 'problem']
 SERVER_WORDS = ['otp_expired', 'access_denied', 'invalid or has expired', 'Unexpected failure', 'server_error', 'Token has expired']
@@ -63,7 +63,7 @@ async def look(page, name, size, block, heading, title):
     ok(h1 == [heading], tag + f'heading is {h1}')
     ok(await page.title() == title, tag + f'tab title is {await page.title()!r}')
     text = await page.locator('body').inner_text()
-    ok('MusclePicker' in text, tag + 'the name is not on the page')
+    ok('Lift On Record' in text, tag + 'the name is not on the page')
     ok(len(text.strip()) > 150, tag + 'the page is close to blank')
     for words in SERVER_WORDS:
         ok(words.lower() not in text.lower(), tag + f'server words on the page: {words}')
@@ -72,7 +72,7 @@ async def look(page, name, size, block, heading, title):
         ok(dash not in text, tag + 'a long dash or section sign is on the page')
     button = page.locator('#open-app')
     ok(await button.is_visible(), tag + 'the button is not visible')
-    ok((await button.inner_text()).strip() == 'Open MusclePicker', tag + 'button words')
+    ok((await button.inner_text()).strip() == 'Open Lift On Record', tag + 'button words')
     box = await button.bounding_box()
     ok(box and box['height'] >= 48 and box['width'] >= 200, tag + f'button too small: {box}')
     view = page.viewport_size
@@ -101,13 +101,13 @@ async def run_once(browser, size, shots):
         await page.goto(PAGE + tail)
         href = await look(page, name, size, block, heading, title)
         if name == 'plain':
-            ok(href == 'musclepicker://sign-in?from=confirmed', f'{size} plain: button goes to {href}')
+            ok(href == 'liftonrecord://sign-in?from=confirmed', f'{size} plain: button goes to {href}')
         elif name == 'code':
             parts = urlsplit(href)
-            ok(href.startswith('musclepicker://sign-in?'), f'{size} code: button goes to {href}')
+            ok(href.startswith('liftonrecord://sign-in?'), f'{size} code: button goes to {href}')
             ok(parse_qs(parts.query).get('code') == ['abc-123_XYZ'], f'{size} code: the code is not on the button: {href}')
         else:
-            ok(href == 'musclepicker://sign-in', f'{size} {name}: after a problem the button should open the app plainly: {href}')
+            ok(href == 'liftonrecord://sign-in', f'{size} {name}: after a problem the button should open the app plainly: {href}')
         if shots and shot:
             await page.screenshot(path=os.path.join(shots, f'{shot}-{size}-{w}x{h}.png'))
 
@@ -116,7 +116,7 @@ async def run_once(browser, size, shots):
     await page.goto(PAGE + '?code=c1&type=signup&next=https%3A%2F%2Fevil.example%2F&x=%22%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E#access_token=secret')
     href = await page.locator('#open-app').get_attribute('href')
     q = parse_qs(urlsplit(href).query)
-    ok(href.startswith('musclepicker://sign-in?'), f'{size} odd query: button goes to {href}')
+    ok(href.startswith('liftonrecord://sign-in?'), f'{size} odd query: button goes to {href}')
     ok(q.get('code') == ['c1'] and q.get('type') == ['signup'] and q.get('from') == ['confirmed'], f'{size} odd query: not passed along: {href}')
     ok('secret' not in href, f'{size} odd query: the fragment was passed to the button')
     ok(await page.locator('script').count() == 1, f'{size} odd query: a script from the address got into the page')
@@ -139,7 +139,7 @@ async def run_once(browser, size, shots):
     page = await context.new_page()
     await page.goto(PAGE + '?code=abc')
     ok(await page.locator('h1:visible').all_inner_texts() == ['Your email is confirmed.'], f'{size} scripts off: heading')
-    ok(await page.locator('#open-app').get_attribute('href') == 'musclepicker://sign-in', f'{size} scripts off: button')
+    ok(await page.locator('#open-app').get_attribute('href') == 'liftonrecord://sign-in', f'{size} scripts off: button')
     ok(await page.locator('#open-app').is_visible(), f'{size} scripts off: the button is not visible')
     await context.close()
 

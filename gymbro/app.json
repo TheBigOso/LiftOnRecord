@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "MusclePicker",
+    "name": "LiftOnRecord",
     "slug": "gymbro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "musclepicker",
+    "scheme": "liftonrecord",
     "userInterfaceStyle": "dark",
     "ios": {
       "icon": "./assets/expo.icon"
