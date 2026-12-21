@@ -1,0 +1,48 @@
+<!-- MusclePicker: Change Email Address (GYM-321).
+     Dashboard: Authentication, then Emails, then the "Change Email Address" template.
+     Subject line to paste above it: Confirm your new MusclePicker email
+     Variables used: {{ .ConfirmationURL }}, {{ .Email }}, {{ .NewEmail }}
+     ({{ .NewEmail }} works only in this template.) -->
+<div style="margin:0;padding:24px 0;background:#F4F4F5;font-family:Helvetica,Arial,sans-serif;">
+  <div style="max-width:520px;margin:0 auto;padding:32px 28px;background:#FFFFFF;border-radius:14px;">
+
+    <p style="margin:0 0 4px;font-size:26px;font-weight:bold;letter-spacing:-0.3px;color:#0A0A0A;">MusclePicker</p>
+    <div style="height:4px;width:56px;margin:0 0 24px;background:#FF7A1A;border-radius:2px;"></div>
+
+    <p style="margin:0 0 16px;font-size:20px;font-weight:bold;color:#0A0A0A;">Confirm your new email</p>
+
+    <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#2A2A2A;">
+      Someone asked to move the MusclePicker account from {{ .Email }} to {{ .NewEmail }}. Tap the button to
+      confirm the new address.
+    </p>
+
+    <p style="margin:0 0 24px;">
+      <a href="{{ .ConfirmationURL }}"
+         style="display:inline-block;padding:14px 28px;background:#FF7A1A;border-radius:10px;font-size:17px;font-weight:bold;color:#0A0A0A;text-decoration:none;">
+        Confirm the new email
+      </a>
+    </p>
+
+    <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#2A2A2A;">
+      The link works once and runs out after an hour. Both addresses get this email, and the change is made only
+      once both links are tapped. Until then you sign in with {{ .Email }} as before.
+    </p>
+
+    <p style="margin:0 0 24px;font-size:16px;line-height:24px;color:#2A2A2A;">
+      If this was not you, ignore this email and change your password in the app. The address is not moved while
+      a link is left alone.
+    </p>
+
+    <p style="margin:0 0 8px;font-size:13px;line-height:20px;color:#5A5A5A;">
+      If the button does nothing, copy this address into your browser:
+    </p>
+    <p style="margin:0 0 24px;font-size:13px;line-height:20px;word-break:break-all;color:#5A5A5A;">
+      {{ .ConfirmationURL }}
+    </p>
+
+    <p style="margin:0;padding-top:16px;border-top:1px solid #E4E4E7;font-size:13px;line-height:20px;color:#5A5A5A;">
+      MusclePicker &middot; musclepicker.com &middot; sent because an email change was asked for on this account.
+    </p>
+
+  </div>
+</div>
