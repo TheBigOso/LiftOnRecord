@@ -9,7 +9,9 @@ What it walks, with the sign-in switch OFF (the Test only box stands in for the 
   5 Check your email names the address in full, exactly as it was typed, with the spam line, its own resend
     button on the same wait, and Back to sign in (GYM-317).
   6 The wait is shared: a resend on Check your email leaves the email link on Sign in waiting too.
-  7 Nothing sideways, no text cut off, no page errors.
+  7 "Change the address" opens Create account with the address filled in and the Email box ready to type in,
+    so a typo is not the end of the road (GYM-318).
+  8 Nothing sideways, no text cut off, no page errors.
 
 Build a TEST build of the web app and serve it first:
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web
@@ -178,6 +180,37 @@ async def run(size, reps):
                f'{size} the address did not come back to the Email box')
             ok((await text(pg, 'email-link')).startswith('Send again in'),
                f'{size} the resend on Check your email did not hold the email link on Sign in')
+
+            # 7 a wrong address is not the end of the road: Change the address reopens Create account with it
+            #   filled in, and the cursor in the Email box rather than the password (GYM-318)
+            wrong = f'  Pat.O{rep}@Exmaple.cmo '
+            await fresh(pg)
+            await pg.fill(T('email'), wrong)
+            await click(pg, 'test-check-email')
+            ok(await seen(pg, 'check-email-step'), f'{size} Check your email did not open for the typo walk')
+            body = await text(pg, 'check-email-step')
+            ok('wrong address' in body.lower(),
+               f'{size} Check your email does not offer a way out of a wrong address')
+            ok(await seen(pg, 'check-email-change-address'), f'{size} no Change the address link')
+            if first:
+                await shot(pg, size, '05-check-your-email-wrong-address')
+            await click(pg, 'check-email-change-address')
+            ok(await seen(pg, 'create-account-step'),
+               f'{size} Change the address did not open Create account')
+            ok((await pg.input_value(T('signup-email'))).strip() == wrong.strip(),
+               f'{size} Create account does not carry the wrong address over to be fixed')
+            focused = await pg.evaluate(
+                "() => document.activeElement?.closest('[data-testid]')?.getAttribute('data-testid') ?? ''")
+            ok(focused == 'signup-email',
+               f'{size} the cursor sits in {focused!r}, not the Email box that is being fixed')
+            # The address really can be replaced, and the account made again at the right one.
+            await pg.fill(T('signup-email'), f'pat.o{rep}@example.com')
+            await pg.wait_for_timeout(250)
+            ok((await pg.input_value(T('signup-email'))) == f'pat.o{rep}@example.com',
+               f'{size} the Email box on Create account would not take the corrected address')
+            await tidy(pg, size, 'create account after a wrong address')
+            if first:
+                await shot(pg, size, '06-create-account-fixing-the-address')
 
         ok(not errs, f'{size} page errors: {errs}')
         await b.close()
