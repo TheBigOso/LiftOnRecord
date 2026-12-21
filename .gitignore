@@ -9,3 +9,12 @@ visual-catalog/pages/
 app/dist/
 .ci/
 yt-thumbs/
+
+# Ryan's Lyfta reference videos, kept on his PC only (GYM-56, 2026-12-14).
+# Every page they came from says "© 2026 Lyfta. All Rights Reserved", so they must not
+# go into this public repo. research/reference-videos/ holds an index of them instead.
+/videos/
+
+# Bundles and scripts passed between the cloud session and Ryan's PC. Delivery only,
+# never part of the project.
+/_handoff/
