@@ -30,13 +30,13 @@ Nothing logged yet, phone and computer:
 | slim | pass |
 | workout (227 checks) | pass |
 | sync and stats unit tests (new one for not saving) | pass |
+| workout-settings (97 checks) | pass, after changing its way in from the Change link that left Home (GYM-302) to the Menu line; it now also reopens the page to see each saved goal and style |
 | joining (74 checks) | pass, after updating 3 checks that also fail on main: they expected the Home from before GYM-302 (goal and Change link) and GYM-305 (See all opened Stats) |
 | TypeScript, lint on the changed folders | clean |
 
 The finish check reopens a workout, logs one more set, finishes again, and sees both sets in one workout.
 
 ## Not done yet
-- `check-workout-settings.py` fails 28 of 88 checks at phone size, all because it saves through the Change link and reads the goal tag that left Home in GYM-302. The new line passes, and so does saving from Profile and with Back. The check needs a new way in.
 - Owed before the merge: tablet and desktop checks, the full 10 runs, proof at all three sizes with before pictures and highlighted diffs, and the independent validation.
 - The mockups still show the old page.
 

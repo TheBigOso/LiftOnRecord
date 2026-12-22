@@ -65,6 +65,12 @@ async def checked(pg, prefix):
 async def ids(pg, prefix):
     return await pg.evaluate(f"""()=>[...document.querySelectorAll('{ROOT} [data-testid^="{prefix}-"][role=radio]')].map(e=>e.dataset.testid.slice({len(prefix) + 1}))""")
 
+async def from_menu(pg, size):
+    """Opens Workout settings the way people do: its line in the Menu, or in the side menu on a computer."""
+    if size != 'desktop' and await path(pg) != '/menu': await click(pg, 'menu-button')
+    await click(pg, 'line-workout-settings')
+    return await on(pg, '/workout-settings') and await shown(pg, 'screen-11')
+
 async def run(size, reps):
     w, h = SIZES[size]
     wide = size in ('tablet', 'desktop')
@@ -130,45 +136,50 @@ async def run(size, reps):
             ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll')
             cut = await pg.evaluate(f"""()=>[...document.querySelectorAll('{ROOT} [role=radio] [dir]')].filter(e=>e.getBoundingClientRect().width>0&&e.scrollWidth>e.clientWidth+0.5).map(e=>e.innerText)""")
             ok(not cut, f'{size} text cut off {cut}')
-            # 7 Save from the Home Change link: back to Home, tag, message, standard filled
+            # 7 The way in today: the Menu line (the side menu on a computer). GYM-302 took the goal and its Change link off
+            # Home. Save goes back there, says so, and the standard is filled
             await go(pg, '/')
-            ok(await click(pg, 'goal-change'), f'{size} no Change on Home')
-            ok(await on(pg, '/workout-settings') and await shown(pg, 'screen-11'), f'{size} Change opened {await path(pg)}')
+            ok(await from_menu(pg, size), f'{size} the Workout settings line opened {await path(pg)}')
             await tap(pg, 'goal-strength'); await tap(pg, 'style-pyramid')
             await tap(pg, 'settings-save')
-            ok(await on(pg, '/'), f'{size} Save from Home landed on {await path(pg)}')
-            ok(await text(pg, 'goal-tag') == 'Your goal: strength', f'{size} Home tag {await text(pg, "goal-tag")!r}')
-            ok(await text(pg, 'today-message') == 'Workout settings saved. Your workouts are set up this way from now on.', f'{size} Home message {await text(pg, "today-message")!r}')
+            home = '/' if size == 'desktop' else '/menu'
+            note = 'today-message' if size == 'desktop' else 'workout-settings-saved-note'
+            ok(await on(pg, home), f'{size} Save landed on {await path(pg)}')
+            ok(await text(pg, note) == 'Workout settings saved. Your workouts are set up this way from now on.', f'{size} saved message {await text(pg, note)!r}')
             st = await state(pg)
             ok(st['goal'] == 'strength' and st['style'] == 'pyramid' and st['writes'] == 1, f'{size} saved {st}')
             ok((st['standardSets'], st['standardReps']) == STANDARD['pyramid'], f'{size} pyramid standard {st}')
             if size == 'desktop':
                 ok('Focus: strength' in (await text(pg, 'account-chip') or ''), f'{size} account chip {await text(pg, "account-chip")!r}')
             # reopening shows the saved picks
-            await click(pg, 'goal-change'); await on(pg, '/workout-settings')
+            await from_menu(pg, size)
             ok(await checked(pg, 'goal') == ['strength'] and await checked(pg, 'style') == ['pyramid'], f'{size} reopen picks {await checked(pg, "goal")} {await checked(pg, "style")}')
-            # every style fills its standard
+            # every style fills its standard, and is the one picked when the page opens again
             for s in STYLES:
-                await tap(pg, f'style-{s}'); await tap(pg, 'settings-save'); await on(pg, '/')
+                await tap(pg, f'style-{s}'); await tap(pg, 'settings-save'); await on(pg, home)
                 st = await state(pg)
                 ok(st['style'] == s and (st['standardSets'], st['standardReps']) == STANDARD[s], f'{size} style {s} standard {st}')
-                await click(pg, 'goal-change'); await on(pg, '/workout-settings')
-            # a goal change alone leaves the standard alone; every goal reaches the Home tag
+                await from_menu(pg, size)
+                ok(await checked(pg, 'style') == [s], f'{size} style {s} reopened as {await checked(pg, "style")}')
+            # a goal change alone leaves the standard alone; every goal is saved and picked when the page opens again
             prev = 'strength'
             for g in GOALS:
                 writes = (await state(pg))['writes']
-                await tap(pg, f'goal-{g}'); await tap(pg, 'settings-save'); await on(pg, '/')
+                await tap(pg, f'goal-{g}'); await tap(pg, 'settings-save'); await on(pg, home)
                 st = await state(pg)
-                ok(await text(pg, 'goal-tag') == f'Your goal: {GOAL_WORDS[g]}', f'{size} tag for {g}: {await text(pg, "goal-tag")!r}')
+                ok(st['goal'] == g, f'{size} goal {g} saved as {st["goal"]}')
+                if size == 'desktop':
+                    ok(f'Focus: {GOAL_WORDS[g]}' in (await text(pg, 'account-chip') or ''), f'{size} account chip for {g}: {await text(pg, "account-chip")!r}')
                 ok((st['standardSets'], st['standardReps']) == STANDARD['super'], f'{size} goal {g} changed the standard {st}')
                 ok(st['writes'] == writes + (0 if g == prev else 1), f'{size} goal {g} writes {st["writes"]} after {writes}')
                 prev = g
-                await click(pg, 'goal-change'); await on(pg, '/workout-settings')
+                await from_menu(pg, size)
+                ok(await checked(pg, 'goal') == [g], f'{size} goal {g} reopened as {await checked(pg, "goal")}')
             # Save with nothing changed: no write, still lands and says saved
             writes = (await state(pg))['writes']
             await tap(pg, 'settings-save')
-            ok(await on(pg, '/') and (await state(pg))['writes'] == writes, f'{size} Save with no change wrote or stayed')
-            ok(await text(pg, 'today-message') == 'Workout settings saved.', f'{size} no change message {await text(pg, "today-message")!r}')
+            ok(await on(pg, home) and (await state(pg))['writes'] == writes, f'{size} Save with no change wrote or stayed')
+            ok(await text(pg, note) == 'Workout settings saved.', f'{size} no change message {await text(pg, note)!r}')
             # 8 Save from Profile lands on Profile
             await go(pg, '/profile')
             ok(await click(pg, 'open-11'), f'{size} no open-11 on Profile')
@@ -184,8 +195,9 @@ async def run(size, reps):
             st = await state(pg)
             ok(st['goal'] == 'hiit' and st['style'] == 'five-by-five' and st['writes'] == 1, f'{size} Back did not save once {st}')
             await click(pg, 'main-home'); await on(pg, '/')
-            ok(await text(pg, 'goal-tag') == 'Your goal: HIIT', f'{size} tag after Back {await text(pg, "goal-tag")!r}')
             ok(await text(pg, 'today-message') == 'Your workouts are set up this way from now on.', f'{size} message after Back {await text(pg, "today-message")!r}')
+            await from_menu(pg, size)
+            ok(await checked(pg, 'goal') == ['hiit'] and await checked(pg, 'style') == ['five-by-five'], f'{size} picks after Back {await checked(pg, "goal")} {await checked(pg, "style")}')
             await go(pg, '/workout-settings'); await click(pg, 'back-button'); await on(pg, '/profile')
             ok((await state(pg))['writes'] == 0, f'{size} Back with no change wrote {(await state(pg))["writes"]}')
             # changed and changed back: nothing to write
