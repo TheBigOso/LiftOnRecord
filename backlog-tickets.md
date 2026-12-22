@@ -2767,7 +2767,8 @@ Set aside by Ryan on 2026-12-21: simplify the app first and build it up from the
 
 # The 2026-12-14 app flow (GYM-302 to GYM-311)
 
-## GYM-310 Social: Coaches, shown as Coming soon
+## GYM-310 Social: Coaches (backlog)
+**Status:** Backlog. Ryan, by voice, 2026-12-21: "So the coach should be just taken out of the project right now. And backlogged." The Coming soon card was removed from Social (`docs/changes/GYM-310-remove.md`). Everything below is kept for when he picks it up again; nothing is built from it until then.
 **Layer:** 4 (Social and AI)
 **Skills:** `skill:design`, `skill:expo-app`, `skill:qa`
 **Storyboard step:** 8 Social

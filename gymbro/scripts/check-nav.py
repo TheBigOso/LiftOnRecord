@@ -10,8 +10,8 @@
   4 GYM-309: the Workout screen has Start workout above Give me a workout. It opens the Muscle group page, then
     Pick exercises, then Your workout, and Back returns one step each time, down to the Workout screen.
     With a workout in progress the existing "resume or stop" question still shows (GYM-92, not a new flow).
-  5 GYM-310: Social holds Coaches marked "Coming soon": not a button, not focusable, a tap opens nothing, and its
-    words are plain text a screen reader reads in order.
+  5 GYM-310: Coaches is out of the app and in the backlog (Ryan, 2026-12-21): Social has no Coaches card and never says
+    Coaches, and keeps the Leaderboard card, the activity and Find friends.
   6 GYM-289: none of this shows a Go Pro line or a paid screen.
 
 Build a test build and serve it, then once per size, with how many times to repeat:
@@ -349,40 +349,14 @@ async def run(size, reps):
             await tap(pg, S('ask-resume', 'screen-14'))
             ok(await on(pg, '/workout'), f'{size} 4 Resume my workout opened {await path(pg)}')
 
-            # 5 GYM-310: Coaches, coming soon
+            # 5 GYM-310: Coaches is out of the app and in the backlog (Ryan, 2026-12-21)
             await go(pg, '/social', '?noAds=1')
-            card = S('coaches-card', 'screen-8')
-            ok(await shown(pg, card), f'{size} 5 no Coaches entry on Social')
-            words = (await text(pg, card) or '').split('\n')
-            ok(words[0] == 'Coaches' and words[-1] == 'Coming soon', f'{size} 5 Coaches words {words}')
-            ok(await text(pg, S('coaches-soon', 'screen-8')) == 'Coming soon', f'{size} 5 no Coming soon tag')
-            facts = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('[data-testid="screen-8"] [data-testid="coaches-card"]')].find(e=>e.getBoundingClientRect().height>0);
-              const inside=[c,...c.querySelectorAll('*')];
-              const tag=c.querySelector('[data-testid="coaches-soon"]');const t=tag.querySelector('[dir]');
-              const top=(id)=>{const e=[...document.querySelectorAll('[data-testid="screen-8"] [data-testid="'+id+'"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.getBoundingClientRect().top:null};
-              return {roles:inside.map(e=>e.getAttribute('role')).filter(Boolean),tab:inside.filter(e=>e.tabIndex>=0).length,
-                hidden:inside.filter(e=>e.getAttribute('aria-hidden')==='true').length,cursor:getComputedStyle(c).cursor,
-                bg:getComputedStyle(tag).backgroundColor,color:getComputedStyle(t).color,weight:getComputedStyle(t).fontFamily+' '+getComputedStyle(t).fontWeight,
-                fits:t.scrollWidth<=t.clientWidth+0.5,inView:c.getBoundingClientRect().right<=innerWidth,
-                leaderboardTop:top('leaderboard-card'),top:c.getBoundingClientRect().top}}""")
-            ok(not any(r in ('button', 'link') for r in facts['roles']) and facts['tab'] == 0, f'{size} 5 Coaches looks tappable to a screen reader or the keyboard: {facts["roles"]}, {facts["tab"]} focusable')
-            ok(facts['hidden'] == 0, f'{size} 5 part of Coaches is hidden from screen readers')
-            ok(facts['cursor'] != 'pointer', f'{size} 5 Coaches shows a pointer')
-            ok(facts['bg'] == 'rgb(255, 122, 26)' and facts['color'] == 'rgb(0, 0, 0)' and 'bold' in facts['weight'].lower().replace('700', 'bold'), f'{size} 5 Coming soon is not black bold on orange: {facts["bg"]} {facts["color"]} {facts["weight"]}')
-            ok(facts['fits'] and facts['inView'], f'{size} 5 Coming soon is cut off')
-            ok(facts['leaderboardTop'] is not None and facts['top'] > facts['leaderboardTop'], f'{size} 5 Coaches is not under the Leaderboard card')
-            await shot(pg, size, '10-social-coaches-coming-soon', rep)
-            # a tap opens nothing
-            before = await pg.evaluate('location.href')
-            e = await el(pg, card)
-            await e.scroll_into_view_if_needed()
-            await e.click()
-            await pg.wait_for_timeout(500)
-            ok(await pg.evaluate('location.href') == before and await shown(pg, S('screen-8')), f'{size} 5 a tap on Coaches went to {await path(pg)}')
-            dialogs = await pg.evaluate("""()=>[...document.querySelectorAll('[role="dialog"],[aria-modal="true"]')].filter(e=>e.getBoundingClientRect().height>0).length""")
-            ok(dialogs == 0, f'{size} 5 a tap on Coaches opened something')
+            ok(await shown(pg, S('screen-8')), f'{size} 5 Social did not open')
+            ok(not await shown(pg, S('coaches-card', 'screen-8'), 500), f'{size} 5 the Coaches card is still on Social')
+            await shot(pg, size, '10-social-without-coaches', rep)
             # nothing about hiring or paying
             body = (await text(pg, S('screen-8')) or '').lower()
+            ok('coaches' not in body, f'{size} 5 Social still says Coaches')
             ok(not any(word in body for word in ('$', 'price', 'pay ', 'payment', 'subscribe', 'book a coach')), f'{size} 5 Social mentions payment')
             ok(await no_sideways(pg), f'{size} 5 sideways scroll on Social')
             # the Leaderboard card and Find friends are still there

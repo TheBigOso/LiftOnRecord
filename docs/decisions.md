@@ -624,3 +624,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
   tell them apart, and asking the server would let anyone learn which addresses have confirmed accounts, which
   GYM-97 forbids. The person knows which one they did, so the message names both and they pick. A resend to an
   address that is already confirmed is answered exactly as a sent one, so that answer leaks nothing either.
+
+## 2026-12-21 (voice, Coaches goes to the backlog)
+- **Coaches comes out of the app for now and is backlogged (GYM-310, issue 1031).** Ryan: "So the coach should be just taken out of the project right now. And backlogged." This replaces "the coaches menu will be shown as coming soon" (2026-12-14). Read as Coaches, the real people to hire, and not the AI coach, which stays as it is: hidden by GYM-314, not removed.

@@ -43,7 +43,7 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   pro: true,
   /** The Leaderboard button, the Leaderboard screen (7) and the small Leaderboards block on Home. */
   leaderboard: true,
-  /** Social (8), its Coaches card, the Friends and Social menu lines and Profile's sharing cards. */
+  /** Social (8), the Friends and Social menu lines and Profile's sharing cards. */
   social: true,
   /** The AI coach button, the AI coach screen (10), its sheet on the Exercise page and its saved workout row. */
   coach: true,
