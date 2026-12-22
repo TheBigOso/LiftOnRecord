@@ -49,7 +49,8 @@ Validated by a separate run: [docs/validation/PR-845-animation-checks.md](../val
 - `build/authors.txt`: 10 scripts added
 
 ## Not done / follow-ups
-- None. Neither model is on the live server's list, so nothing has to be uploaded.
+- Neither model is on the live server's list, so nothing has to be uploaded.
+- Found by validation, already on main and not changed here: in the squat the bar floats about 9 to 10 cm above the arms while standing instead of resting on the shoulders; its first phase is labelled "bar on the upper back" though it is a front squat; and some labels overlap in the library viewer at 390 and 1024 px.
 
 ## How to undo
 Revert PR 845.
