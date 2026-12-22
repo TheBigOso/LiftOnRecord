@@ -17,7 +17,8 @@ Ryan, 2026-12-19: "no ads no leaderboard nothing extra ... I want to streamline 
   7 GYM-145: the summary's Done reads "Done" and goes Home (it opened the Leaderboard before).
   8 The Exercise page has no Ask the coach link and no banner ad; Pick exercises has no banner ad and no AI
     coach row in Saved workouts; the Exercise page has no jump buttons, Easier harder similar, Watch it done,
-    suggestion box or Comments (GYM-330 to GYM-334), and Your stats is still there; Profile has no Progress photos card and no sharing cards.
+    suggestion box or Comments (GYM-330 to GYM-334), and Your stats is still there; the page after Finish has no
+    Records, note, Share, Where you left off or Not trained lately (GYM-335 to GYM-339); Profile has no Progress photos card and no sharing cards.
   9 Nothing was deleted: with ?slim=off a test build still opens every hidden screen.
  10 No console error and no sideways scroll anywhere on the loop.
 
@@ -309,6 +310,11 @@ async def run(size, reps):
             ok(await tap(pg, S('sets-finish', 'screen-5')) or await tap(pg, S('finish-workout', 'screen-5')), f'{size} 6 no Finish')
             ok(await on(pg, '/stats') and await shown(pg, S('screen-6')), f'{size} 6 Finish went to {await path(pg)}')
             await shot(pg, size, '08-summary', rep)
+            # GYM-335 to GYM-339: five parts are off the page after Finish; Save as a workout and its name box stay
+            for gone in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
+                ok(await pg.query_selector(S(gone, 'screen-6')) is None, f'{size} 7 {gone} is still on the page after Finish')
+            for kept in ('stats-save-name', 'stats-save', 'stats-reopen'):
+                ok(await shown(pg, S(kept, 'screen-6')), f'{size} 7 {kept} is missing from the page after Finish')
             # 7 GYM-145: Done reads "Done" and goes Home
             done_label = await text(pg, S('stats-done', 'screen-6'))
             ok(done_label == 'Done', f'{size} 7 the summary Done button reads {done_label!r}')

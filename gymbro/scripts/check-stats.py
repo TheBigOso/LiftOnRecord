@@ -307,14 +307,14 @@ async def run(size, reps):
             await layout(pg, f'{size} pro finish')
             # nothing hidden behind the floating Done at the end of the page
             await pg.evaluate("""()=>{const s=[...document.querySelectorAll('[data-testid="screen-6"] *')].find(e=>e.scrollHeight>e.clientHeight+4&&getComputedStyle(e).overflowY!=='visible');if(s)s.scrollTop=s.scrollHeight}"""); await pg.wait_for_timeout(300)
-            hidden = await pg.evaluate("""()=>{const d=[...document.querySelectorAll('[data-testid="screen-6"] [data-testid="stats-done"]')].pop().getBoundingClientRect();return [...document.querySelectorAll('[data-testid="screen-6"] [role="button"]')].filter(e=>e.dataset.testid!=='stats-done').filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.bottom>d.top+1&&r.top<d.bottom&&r.right>d.left&&r.left<d.right}).map(e=>e.dataset.testid)}""")
+            hidden = await pg.evaluate("""()=>{const d=[...document.querySelectorAll('[data-testid="screen-6"] [data-testid="stats-done"]')].pop().parentElement.getBoundingClientRect();return [...document.querySelectorAll('[data-testid="screen-6"] [role="button"]')].filter(e=>!['stats-done','stats-reopen'].includes(e.dataset.testid)).filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.bottom>d.top+1&&r.top<d.bottom&&r.right>d.left&&r.left<d.right}).map(e=>e.dataset.testid)}""")
             ok(not hidden, f'{size} hidden behind Done at the end: {hidden}')
             await click(pg, 'stats-done'); ok(await on(pg, '/leaderboard'), f'{size} Done went to {await path(pg)}')
             await pg.go_back(); await on(pg, '/stats'); await pg.wait_for_timeout(500)
             ok(await absent(pg, 'stats-finish-up') and await absent(pg, 'stats-done'), f'{size} finish-up still shown after Done')
-            # Back to the workout reopens the same workout
+            # Reopen workout, beside Done, reopens the same workout
             await go(pg, '?plan=pro&finished=some&from=finish')
-            await click(pg, 'stats-back-to-workout'); ok(await on(pg, '/workout'), f'{size} Back to the workout went to {await path(pg)}')
+            await click(pg, 'stats-reopen'); ok(await on(pg, '/workout'), f'{size} Reopen workout went to {await path(pg)}')
             # back on Stats through the menu (no reload): the reopened workout is no longer a finished one
             if not desktop: await pg.click('[data-testid="menu-button"] >> visible=true'); await pg.wait_for_timeout(300)
             await pg.click('[data-testid="line-stats"] >> visible=true'); await on(pg, '/stats'); await pg.wait_for_timeout(500)

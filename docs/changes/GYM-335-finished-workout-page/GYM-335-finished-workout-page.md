@@ -1,0 +1,32 @@
+# GYM-335 to GYM-339: a shorter page after Finish, with Reopen workout
+
+**Tickets (backlog, to bring each part back):** GYM-335 (issue 1066), GYM-336 (1067), GYM-337 (1068), GYM-338 (1069), GYM-339 (1070) · **Skill lane:** `skill:expo-app` · **Branch:** `claude/gym-335-finished-workout-page`, built on GYM-330
+**Date:** 2026-12-21
+
+## What changed
+- Five parts are off the page after Finish: Records, the note, Share this workout, Where you left off, and Not trained lately. Save as a workout stays, with its name box.
+- **Reopen workout** now sits beside Done and stays on screen while scrolling. It opens the same workout, every set kept, at the first exercise with a set not checked off. It replaces "Back to the workout" and "Pick up where you left off" on this page.
+- Stats opened any other way still has Where you left off and Not trained lately, and the Muscle group page still has Not trained lately.
+
+## Why
+Ryan, 2026-12-21, with a screenshot of each: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use, we should keep save as a workout" and "we also need a button to re open the workout before pressing done."
+
+## Screenshots (phone, 390 wide: top and end of the page)
+![](after-phone.jpg)
+
+## How it was tested (phone, one run each)
+| Check | Result |
+|---|---|
+| finish (82 checks; new steps for the five parts and for Reopen workout) | pass |
+| stats (201 checks, with `?slim=off`) | pass |
+| slim (802 checks) | pass |
+| TypeScript, lint on the changed folders | clean |
+
+The finish check reopens a workout, logs one more set, finishes again, and sees both sets in one workout.
+
+## Not done yet
+- Owed before the merge: tablet and desktop checks, the full 10 runs, proof at all three sizes with before pictures and highlighted diffs, and the independent validation.
+- The mockups still show the old page.
+
+## How to undo it
+Each part is one line in `hiddenAreas` in `gymbro/src/slim/slim-loop.ts`: set it to false.

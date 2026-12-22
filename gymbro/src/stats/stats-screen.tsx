@@ -2,7 +2,8 @@
  * Screen 6, Stats (GYM-10, GYM-65, GYM-76, GYM-94, GYM-139 to GYM-146, GYM-202).
  * Shows the first workout finished today, or the last finished one from the history when there is none today.
  * Pro sees the drop-down, the time slider, the tiles, the chart, the table and the score.
- * Opened from Finish (address ?from=finish) it adds the finish-up card and the floating Done.
+ * Opened from Finish (address ?from=finish) it adds Save as a workout and the floating Reopen workout and Done.
+ * Records, the note, Share, Where you left off and Not trained lately are hidden there for now (GYM-335 to GYM-339).
  * Free sees the locked card; after Finish, the short summary with the two locked cards.
  * Anyone who has never finished a workout, Free too, sees "No workouts yet" with Start workout (Ryan, 2026-12-07).
  * The finish path (GYM-253): the records the workout set, a name for Save as a workout with a link on to Saved
@@ -141,8 +142,9 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   };
   const back = () => {
     if (!shown?.today) return;
-    reopenWorkout(shown.today, session.pickedExercises);
-    // "Back to the workout" is a step back (GYM-248): the Workout screen's own back button then names where it came from.
+    // It opens at the first exercise with a set not checked off, as Pick up where you left off does (GYM-338).
+    reopenWorkout(shown.today, session.pickedExercises, leftOff(shown)?.next.exercise.id);
+    // "Reopen workout" and "Back to the workout" are a step back (GYM-248): the Workout screen's own back button then names where it came from.
     goBack(screens.workout.path);
   };
   // GYM-145 (issue 758) with the slim app (GYM-314): the summary's Done used to open the Leaderboard. With the
@@ -392,14 +394,13 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           <RangeSlider value={state.range} onChange={(next) => setStats({ range: next })} rangeWord={rangeWord} />
         </View>
         {numbers}
-        {fromFinish ? <RecordsCard records={recordsIn(shown, workouts)} units={units} /> : null}
+        {fromFinish && !areaHidden('finishRecords') ? <RecordsCard records={recordsIn(shown, workouts)} units={units} /> : null}
         {fromFinish ? (
           <FinishUpCard
             note={state.draftFor === shown.key ? state.draftNote : ''}
             share={state.draftFor === shown.key ? state.draftShare : false}
             onNote={(text) => setStats({ draftFor: shown.key, draftNote: text, draftShare: state.draftFor === shown.key ? state.draftShare : false })}
             onShare={(next) => setStats({ draftFor: shown.key, draftShare: next, draftNote: state.draftFor === shown.key ? state.draftNote : '' })}
-            onBack={back}
             save={saveBlock}
             onShareNow={shareNow}
             shareMessage={shareMessage}
@@ -409,7 +410,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             <SaveButton savedAs={savedAs} onSave={() => save()} />
           </View>
         )}
-        {left ? (
+        {left && !(fromFinish && areaHidden('finishLeftOff')) ? (
           <LeftOffCard
             left={left}
             units={units}
@@ -426,7 +427,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
 
   return (
     <View style={styles.root} testID={`screen-${screens.stats.number}`}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide, showDone && styles.bodyWithDone]}>
+      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide, showDone && (leaderboardOff ? styles.bodyWithDone : styles.bodyWithDoneStacked)]}>
         <View style={[styles.columns, size === 'desktop' && styles.columnsDesktop]}>
           <View style={[styles.main, size === 'desktop' && isPro && styles.mainDesktop]}>
             {inSheet ? null : (
@@ -444,7 +445,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             ) : null}
             {body}
             {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
-            <NotTrainedCard />
+            {fromFinish && areaHidden('finishNotTrained') ? null : <NotTrainedCard />}
             {testBuild && !inSheet && !leaderboardOff ? (
               <PlaceholderButton
                 label={`Open ${screens.leaderboard.number} ${screens.leaderboard.name}`}
@@ -462,6 +463,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       </ScrollView>
       {showDone ? (
         <View style={wide ? styles.doneSlotWide : styles.doneSlot} pointerEvents="box-none">
+          {/* Ryan, 2026-12-21: "we also need a button to re open the workout before pressing done." */}
+          <Button label="Reopen workout" variant="secondary" testID="stats-reopen" onPress={back} style={styles.doneButton} />
           {/* With the Leaderboard hidden there is nothing to compare against, so the button says where it goes (GYM-145, GYM-314). */}
           <Button
             label={leaderboardOff ? 'Done' : 'Done: see how you compare'}
@@ -476,11 +479,16 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   );
 }
 
+/** Reopen workout and Done side by side; they stack when a long label or a narrow phone leaves no room. */
+const doneRow = { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm } as const;
+
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   body: { padding: spacing.lg, paddingBottom: spacing.xxl },
   bodyWide: { padding: spacing.xl },
   bodyWithDone: { paddingBottom: 120 },
+  // The longer Done label puts Reopen workout and Done on two rows on a phone.
+  bodyWithDoneStacked: { paddingBottom: 180 },
   columns: { gap: spacing.xl },
   columnsDesktop: { flexDirection: 'row', alignItems: 'flex-start' },
   main: { flex: 1, minWidth: 0, gap: spacing.lg, maxWidth: 880, width: '100%' },
@@ -511,7 +519,7 @@ const styles = StyleSheet.create({
   },
   undoText: { flex: 1, minWidth: 140 },
   undoButton: { minWidth: 104, paddingHorizontal: spacing.lg },
-  doneSlot: { position: 'absolute', left: spacing.md, right: spacing.md, bottom: spacing.md },
-  doneSlotWide: { position: 'absolute', right: spacing.xl, bottom: spacing.xl },
-  doneButton: { shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  doneSlot: { ...doneRow, position: 'absolute', left: spacing.md, right: spacing.md, bottom: spacing.md },
+  doneSlotWide: { ...doneRow, position: 'absolute', right: spacing.xl, bottom: spacing.xl },
+  doneButton: { flexGrow: 1, paddingHorizontal: spacing.lg, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
 });

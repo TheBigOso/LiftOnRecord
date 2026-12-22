@@ -274,13 +274,15 @@ export function NothingLoggedCard({ onBack, onClose }: { onBack: () => void; onC
   );
 }
 
-/** Shown only when Stats opens from Finish (GYM-76): note, Share, Back to the workout, Save as a workout. */
+/**
+ * Shown only when Stats opens from Finish (GYM-76): note, Save as a workout, Share. The note (GYM-336) and Share
+ * (GYM-337) are hidden for now, which leaves Save as a workout, and then the card needs no title of its own.
+ */
 export function FinishUpCard({
   note,
   share,
   onNote,
   onShare,
-  onBack,
   save,
   onShareNow,
   shareMessage,
@@ -289,33 +291,40 @@ export function FinishUpCard({
   share: boolean;
   onNote: (text: string) => void;
   onShare: (next: boolean) => void;
-  onBack: () => void;
   /** The Save as a workout block (the name box and the button). */
   save: React.ReactNode;
   /** Share this workout through the share sheet (GYM-253). */
   onShareNow: () => void;
   shareMessage: string;
 }) {
+  const showNote = !areaHidden('finishNote');
+  const showShare = !areaHidden('finishShare');
   return (
     <Card testID="stats-finish-up">
-      <Text accessibilityRole="header" style={type.heading}>
-        Finish up this workout
-      </Text>
-      <Text style={type.label}>Note about this workout</Text>
-      <TextInput
-        value={note}
-        onChangeText={onNote}
-        placeholder="How did it feel?"
-        placeholderTextColor={colors.textMuted}
-        multiline
-        maxLength={2000}
-        accessibilityLabel="Note about this workout. Only you can see it."
-        testID="stats-note"
-        style={styles.note}
-      />
-      <Text style={type.small}>Only you can see this note, even when the workout is shared.</Text>
+      {showNote || showShare ? (
+        <Text accessibilityRole="header" style={type.heading}>
+          Finish up this workout
+        </Text>
+      ) : null}
+      {showNote ? (
+        <>
+          <Text style={type.label}>Note about this workout</Text>
+          <TextInput
+            value={note}
+            onChangeText={onNote}
+            placeholder="How did it feel?"
+            placeholderTextColor={colors.textMuted}
+            multiline
+            maxLength={2000}
+            accessibilityLabel="Note about this workout. Only you can see it."
+            testID="stats-note"
+            style={styles.note}
+          />
+          <Text style={type.small}>Only you can see this note, even when the workout is shared.</Text>
+        </>
+      ) : null}
       {/* The slim app (GYM-314) hides Social, so there is no friends' activity to share to. "Share this workout"
-          below sends a link out of the app and stays. One line in src/slim/slim-loop.ts brings the toggle back. */}
+          below, which sends a link out of the app, has its own line (GYM-337). One line in src/slim/slim-loop.ts brings the toggle back. */}
       {areaHidden('social') ? null : (
         <Toggle
           label="Share to friends' activity"
@@ -326,13 +335,12 @@ export function FinishUpCard({
         />
       )}
       {save}
-      <Button label="Share this workout" variant="secondary" testID="stats-share-now" onPress={onShareNow} />
+      {showShare ? <Button label="Share this workout" variant="secondary" testID="stats-share-now" onPress={onShareNow} /> : null}
       {shareMessage ? (
         <Text accessibilityLiveRegion="polite" role="status" style={styles.shareMessage} testID="stats-share-message">
           {shareMessage}
         </Text>
       ) : null}
-      <Button label="Back to the workout" variant="secondary" testID="stats-back-to-workout" onPress={onBack} />
     </Card>
   );
 }

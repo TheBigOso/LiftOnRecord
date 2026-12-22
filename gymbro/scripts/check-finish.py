@@ -1,5 +1,5 @@
-"""Checks the workout finish path (GYM-253) in a real browser: Finish, the summary on Stats, the records, Save with
-a name, Share, Back, Done, and a workout with nothing logged. Pro and Free.
+"""Checks the workout finish path (GYM-253) in a real browser: Finish, the summary on Stats, Save with a name,
+Reopen workout, the hidden parts through ?slim=off, Back, Done, and a workout with nothing logged. Pro and Free.
 
 Build a TEST build and serve it first:
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear && node node_modules/expo/bin/cli serve --port 9570
@@ -127,22 +127,43 @@ async def run(size, reps, shots):
             tiles = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-6"] [data-testid^="stats-tile-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.dataset.testid.slice(11))""")
             ok(set(tiles) == {'moved', 'workouts', 'sets', 'time'}, f'{size} summary tiles {tiles}')
             ok(await shown(pg, 'stats-table', S), f'{size} no exercises table on the summary')
-            ok(await shown(pg, 'stats-records', S), f'{size} no records card on the summary')
-            ok(await shown(pg, 'stats-finish-up', S) and await shown(pg, 'stats-note', S), f'{size} no finish-up card or note')
+            # Ryan, 2026-12-21: these five are off the page for now (GYM-335 to GYM-339); Save as a workout stays
+            for t in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
+                ok(await absent(pg, t, S), f'{size} {t} is still on the summary')
+            ok(await shown(pg, 'stats-finish-up', S) and await shown(pg, 'stats-save', S), f'{size} no Save as a workout on the summary')
+            ok(await shown(pg, 'stats-reopen', S), f'{size} no Reopen workout beside Done')
             ok(await shown(pg, 'stats-done', S), f'{size} no floating Done on the summary')
             ok(not await resume_bar(pg), f'{size} Resume bar on the summary')
             await layout(pg, f'{size} summary')
             if shots and rep == 0:
                 await pg.screenshot(path=os.path.join(shots, f'{size}-1-summary.png'), full_page=True)
+
+            # 2 Reopen workout: the same workout with its set kept; one more set, and Finish counts both
+            before = await text(pg, 'stats-tile-sets', S) or ''
+            await tap(pg, 'stats-reopen', S)
+            ok(await on(pg, '/workout'), f'{size} Reopen workout went to {await path(pg)}')
+            ok('900' in (await text(pg, 'set-numbers-1', W) or ''), f'{size} Reopen lost set 1: {await text(pg, "set-numbers-1", W)!r}')
+            await tap(pg, 'set-2', W); await tap(pg, 'set-done-2', W)
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            after = await text(pg, 'stats-tile-sets', S) or ''
+            ok(before.endswith('1') and after.endswith('2'), f'{size} sets done before and after reopening: {before!r}, {after!r}')
+            ok((await text(pg, 'stats-tile-workouts', S) or '').endswith('1'), f'{size} a reopened workout counts twice')
+
+            # 2b The hidden parts are kept: with ?slim=off they are all back, and Share still works
+            await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off')
+            await tap(pg, 'strip-finish', W); await on(pg, '/stats')
+            for t in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
+                ok(await shown(pg, t, S), f'{size} {t} is gone, not hidden')
             # 900 lb beats the stand-in history, so it is a new record
             ok(await absent(pg, 'stats-records-none', S), f'{size} 900 lb set is not listed as a record')
-
-            # 2 Share: the share sheet or the clipboard, and it says which
+            # Share: the share sheet or the clipboard, and it says which
             await tap(pg, 'stats-share-now', S)
             msg = await text(pg, 'stats-share-message', S) or ''
             ok('Weights are left out' in msg, f'{size} Share said {msg!r}')
 
             # 3 Save as a workout with a name, then Open Saved workouts lists it
+            await start(pg, '?selected=Chest&step=exercises&noAds=1')
+            await tap(pg, 'strip-finish', W); await on(pg, '/stats')
             name = f'Finish check {size} {rep}'
             box = await el(pg, 'stats-save-name', S)
             ok(box is not None, f'{size} no name box above Save as a workout')

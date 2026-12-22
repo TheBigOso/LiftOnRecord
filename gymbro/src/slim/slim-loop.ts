@@ -35,7 +35,12 @@ export type SlimArea =
   | 'exerciseRelated'
   | 'exerciseVideos'
   | 'exerciseSuggestions'
-  | 'exerciseComments';
+  | 'exerciseComments'
+  | 'finishRecords'
+  | 'finishNote'
+  | 'finishShare'
+  | 'finishLeftOff'
+  | 'finishNotTrained';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
@@ -71,6 +76,18 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   exerciseSuggestions: true,
   /** Comments (GYM-334). */
   exerciseComments: true,
+  // Five parts of the page after Finish (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog
+  // ticket. Stats opened any other way keeps Where you left off and Not trained lately.
+  /** Records: the new bests this workout set (GYM-335). */
+  finishRecords: true,
+  /** "Note about this workout" (GYM-336). */
+  finishNote: true,
+  /** "Share this workout" (GYM-337). */
+  finishShare: true,
+  /** "Where you left off" (GYM-338). Reopen workout, beside Done, opens the same exercise. */
+  finishLeftOff: true,
+  /** "Not trained lately" (GYM-339). */
+  finishNotTrained: true,
 };
 
 /**
