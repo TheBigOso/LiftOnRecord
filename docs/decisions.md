@@ -640,3 +640,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-21 (chat with screenshots, a shorter page after Finish)
 - Five parts come off the page after Finish: Records, the note, Share this workout, Where you left off, and Not trained lately. Ryan: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use, we should keep save as a workout". They are hidden in the slim switch with their code kept, and each has a backlog ticket, GYM-335 to GYM-339 (issues 1066 to 1070).
 - Ryan: "we also need a button to re open the workout before pressing done." Built as Reopen workout, beside Done.
+- Ryan, with a drawing on the "Nothing logged yet" page: "we need a done button". Built as a full-width Done under that card. It goes Home and does not count the empty workout, the same as Close without saving; both are kept for now.

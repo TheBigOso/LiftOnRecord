@@ -234,6 +234,17 @@ async def run(size, reps, shots):
             await tap(pg, 'stats-close-empty', S)
             ok(await on(pg, '/'), f'{size} Close without saving went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar after closing an empty workout')
+            # Done under the card goes Home too, and the empty workout is not counted (Ryan, 2026-12-21)
+            await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await text(pg, 'stats-done-empty', S) == 'Done', f'{size} no Done under Nothing logged yet')
+            await tap(pg, 'stats-done-empty', S)
+            ok(await on(pg, '/'), f'{size} Done with nothing logged went to {await path(pg)}')
+            ok(not await resume_bar(pg), f'{size} Resume bar after Done with nothing logged')
+            # Opened from the menu, Stats shows an earlier workout, with its date: the empty one is not listed
+            if size != 'desktop': await tap(pg, 'menu-button')
+            await tap(pg, 'line-stats'); await on(pg, '/stats')
+            ok(await shown(pg, 'stats-date', S), f'{size} Stats still lists the empty workout after Done')
             # Back to the workout from an empty finish continues it
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')

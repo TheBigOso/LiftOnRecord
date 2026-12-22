@@ -256,21 +256,27 @@ export function RecordsCard({ records, units }: { records: FinishRecord[]; units
   );
 }
 
-/** Finish with nothing checked off (GYM-253): nothing counts, so the choice is to go back or close it. */
+/**
+ * Finish with nothing checked off (GYM-253): nothing counts, so the choice is to go back or close it.
+ * Done, full width under the card (Ryan, 2026-12-21: "we need a done button"), does the same as Close without saving.
+ */
 export function NothingLoggedCard({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
   return (
-    <Card testID="stats-nothing-logged">
-      <Text accessibilityRole="header" style={type.title}>
-        Nothing logged yet
-      </Text>
-      <Text style={type.body}>
-        {areaHidden('leaderboard')
-          ? 'No sets were checked off, so this workout does not count toward your stats.'
-          : 'No sets were checked off, so this workout does not count toward your stats or the Leaderboard.'}
-      </Text>
-      <Button label="Back to the workout" variant="primary" testID="stats-back-to-workout" onPress={onBack} />
-      <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
-    </Card>
+    <>
+      <Card testID="stats-nothing-logged">
+        <Text accessibilityRole="header" style={type.title}>
+          Nothing logged yet
+        </Text>
+        <Text style={type.body}>
+          {areaHidden('leaderboard')
+            ? 'No sets were checked off, so this workout does not count toward your stats.'
+            : 'No sets were checked off, so this workout does not count toward your stats or the Leaderboard.'}
+        </Text>
+        <Button label="Back to the workout" variant="primary" testID="stats-back-to-workout" onPress={onBack} />
+        <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
+      </Card>
+      <Button label="Done" variant="primary" testID="stats-done-empty" onPress={onClose} />
+    </>
   );
 }
 
