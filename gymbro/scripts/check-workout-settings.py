@@ -80,7 +80,7 @@ async def run(size, reps):
             ok(await shown(pg, 'screen-11'), f'{size} no screen 11')
             ok((await text(pg, 'top-bar') or '').find('Workout settings') >= 0, f'{size} title: {await text(pg, "top-bar")!r}')
             ok(await pg.get_attribute('[data-testid="back-button"] >> visible=true', 'aria-label') == 'Back to Profile', f'{size} back button label')
-            ok(await text(pg, 'settings-intro', ROOT) == 'Change these anytime. Your goal shows on Home, with a Change link that opens this screen.', f'{size} intro {await text(pg, "settings-intro", ROOT)!r}')
+            ok(await text(pg, 'settings-intro', ROOT) == 'Change these anytime.', f'{size} intro {await text(pg, "settings-intro", ROOT)!r}')
             heads = await pg.evaluate(f"""()=>[...document.querySelectorAll('{ROOT} [role=heading]')].map(e=>e.innerText.trim())""")
             ok(heads[:2] == ['What are you looking for?', 'Style'], f'{size} headings {heads}')
             # 2 goal cards: five, in order, default Muscle size, one at a time

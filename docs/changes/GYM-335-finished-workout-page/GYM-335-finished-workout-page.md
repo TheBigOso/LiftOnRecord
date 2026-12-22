@@ -11,6 +11,7 @@
 - The bar at the top reads **"15 sets unfinished"** (the real count) with **Back to the workout**, in place of "15 sets not checked off were left out" and Undo. It still goes away after about 8 seconds.
 - That button and Reopen workout now run the same code. Before, Undo opened the exercise that was open at Finish and Reopen opened the first one with sets left. Both now stay on the open exercise if it has sets left, else go to the first that does.
 - **Cancel, don't save workout** is under Save as a workout. It asks once, then drops the workout from stats and history and goes Home. Server builds mark the session, its exercises and its sets removed (`discardWorkout`, `src/sync/domain.ts`).
+- Workout settings now opens with "Change these anytime." The rest of that line named a Change link that left Home in GYM-302 (Claude's call, not Ryan's words).
 
 ## Why
 Ryan, 2026-12-21, with a screenshot of each: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use, we should keep save as a workout" and "we also need a button to re open the workout before pressing done." Later the same day, with a drawing on the Nothing logged yet page: "we need a done button". Then, about the bar: "lets put back to the worklout 15 sets unfisinshed", and "we also need a cancle do not save workout button"
@@ -35,6 +36,7 @@ Nothing logged yet, phone and computer:
 The finish check reopens a workout, logs one more set, finishes again, and sees both sets in one workout.
 
 ## Not done yet
+- `check-workout-settings.py` fails 28 of 88 checks at phone size, all because it saves through the Change link and reads the goal tag that left Home in GYM-302. The new line passes, and so does saving from Profile and with Back. The check needs a new way in.
 - Owed before the merge: tablet and desktop checks, the full 10 runs, proof at all three sizes with before pictures and highlighted diffs, and the independent validation.
 - The mockups still show the old page.
 
