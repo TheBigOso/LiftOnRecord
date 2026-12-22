@@ -8,7 +8,7 @@ Flows walked:
   3 Back goes to where the person came from (Leaderboard -> Profile -> Back to Leaderboard), fixed back on a fresh load.
   4 Leaderboard privacy switch and opening sort are Profile's (one source).
   5 Locked card -> Go Pro?from= -> buy (test build) lands back; Menu plan line names the plan.
-  6 Workout settings ?from=: Menu line -> Save -> Menu with "Workout settings saved."; Home Change link carries from=/.
+  6 Workout settings ?from=: Menu line -> Save -> Menu with "Workout settings saved."; Home has no goal row (GYM-302).
   7 Profile Recently removed restores into Saved workouts. ?proEnds=0 reads "Pro ends today."
   8 Tablet and desktop: search box in the top bar on 2a, 7, 8, 10, 11; desktop side menu lines at least 44 px.
 
@@ -215,7 +215,7 @@ async def run(size, reps):
             await open_menu(pg, size)
             ok(await text(pg, S('line-plan')) == 'Pro, yearly', f'{size} plan line after buying yearly: {await text(pg, S("line-plan"))}')
 
-            # 6 Workout settings from= the Menu, the saved note, Home Change link
+            # 6 Workout settings from= the Menu, the saved note, no goal row on Home
             await go(pg, '/', free=True)
             await open_menu(pg, size)
             ok(await tap(pg, S('line-workout-settings')), f'{size} no Workout settings line')
@@ -228,8 +228,8 @@ async def run(size, reps):
                 ok((await text(pg, S('workout-settings-saved-note', 'screen-13')) or '').startswith('Workout settings saved.'), f'{size} no saved note in the Menu')
                 await tap(pg, S('menu-close'))
             await go(pg, '/', free=True)
-            ok(await tap(pg, S('goal-change', 'screen-3')), f'{size} no Change link on Home')
-            ok(await on(pg, '/workout-settings') and 'from=/' in (await search(pg)).replace('%2F', '/'), f'{size} Home Change from {await search(pg)}')
+            # GYM-302 (2026-12-14) took the goal and its Change link off Home; Workout settings is reached from the Menu
+            ok(await shown(pg, S('home-stats', 'screen-3')) and not await shown(pg, S('goal-change', 'screen-3'), 400), f'{size} the goal row is back on Home')
             await go(pg, '/profile', free=True)
             await tap(pg, S('open-11', 'screen-9')); await on(pg, '/workout-settings')
             await tap(pg, S('goal-endurance', 'screen-11')); await tap(pg, S('settings-save', 'screen-11'))
@@ -288,7 +288,11 @@ async def run(size, reps):
             await tap(pg, S('strip-finish', 'screen-5')); await on(pg, '/stats')
             ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the second Finish')
             await tap(pg, S('main-home')); await on(pg, '/')
-            await tap(pg, S('all-history', 'screen-3')); await on(pg, '/stats')
+            # See all beside Recent workouts opens Workout history (GYM-305, 2026-12-14); it opened Stats before
+            ok(await tap(pg, S('recent-all', 'screen-3')) and await on(pg, '/history'), f'{size} See all on Home went to {await path(pg)}')
+            await tap(pg, S('main-home')); await on(pg, '/')
+            await open_menu(pg, size)
+            await tap(pg, S('line-stats')); await on(pg, '/stats')
             ok(await path(pg) == '/stats' and not await shown(pg, S('stats-undo-bar', 'screen-6'), 600), f'{size} Free: Undo still offered after leaving Stats ({await path(pg)})')
 
             # 8 top-bar search and side menu line heights

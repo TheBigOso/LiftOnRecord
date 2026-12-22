@@ -29,7 +29,7 @@ Nothing logged yet, phone and computer:
 | slim | pass |
 | workout (227 checks) | pass |
 | sync and stats unit tests (new one for not saving) | pass |
-| joining (74 checks) | 3 fail, the same 3 as on the commit before the bar and Cancel changes: no Change link on Home (2), and See all on Home not opening Stats |
+| joining (74 checks) | pass, after updating 3 checks that also fail on main: they expected the Home from before GYM-302 (goal and Change link) and GYM-305 (See all opened Stats) |
 | TypeScript, lint on the changed folders | clean |
 
 The finish check reopens a workout, logs one more set, finishes again, and sees both sets in one workout.
