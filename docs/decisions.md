@@ -633,3 +633,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-21 (chat with a screenshot, Pick exercises)
 - Ryan: "there needs to be a search box ablge the serch alll excerisese and we need a dubble arrow in white that shows the user you are going to go back". Built as a search box right above Search all exercises, and a white double arrow pointing left on Back to muscle groups. (GYM-329)
+
+## 2026-12-21 (chat with screenshots, a shorter Exercise page)
+- Five parts come off the Exercise page: the jump buttons; Easier, harder, similar; Watch it done; Something wrong with this exercise?; and Comments. Ryan: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use". They are hidden in the slim switch with their code kept, and each has a backlog ticket, GYM-330 to GYM-334 (issues 1061 to 1065). This replaces, for now, the lower half of the GYM-60 page order.

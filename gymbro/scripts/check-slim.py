@@ -16,7 +16,8 @@ Ryan, 2026-12-19: "no ads no leaderboard nothing extra ... I want to streamline 
     Done, back on Home with the workout in Recent workouts and on the week calendar.
   7 GYM-145: the summary's Done reads "Done" and goes Home (it opened the Leaderboard before).
   8 The Exercise page has no Ask the coach link and no banner ad; Pick exercises has no banner ad and no AI
-    coach row in Saved workouts; Profile has no Progress photos card and no sharing cards.
+    coach row in Saved workouts; the Exercise page has no jump buttons, Easier harder similar, Watch it done,
+    suggestion box or Comments (GYM-330 to GYM-334), and Your stats is still there; Profile has no Progress photos card and no sharing cards.
   9 Nothing was deleted: with ?slim=off a test build still opens every hidden screen.
  10 No console error and no sideways scroll anywhere on the loop.
 
@@ -54,6 +55,7 @@ GONE_IDS = GONE_BUTTONS + GONE_LINES + [
     'home-leaderboard', 'home-leaderboard-locked', 'banner-ad', 'remove-ads', 'pro-ends-card', 'keep-pro',
     'ask-coach', 'leaderboard-locked', 'open-7', 'card-friends', 'card-world', 'card-contacts',
     'profile-privacy-part', 'card-photos', 'saved-row-coach', 'coaches-card', 'leaderboard-card',
+    'jump-chips', 'related', 'videos', 'suggestion-box', 'comments',
     'show-qr', 'stats-share', 'leaderboard-sort', 'notice-friendRequest', 'notice-requestAccepted', 'notice-friendRecord',
 ]
 # Words that name a hidden area. No control on a kept screen may be labelled with one.
@@ -334,6 +336,16 @@ async def run(size, reps):
             if await shown(pg, S('screen-5'), 1200):
                 ok(not await shown(pg, S('ask-coach', 'screen-5'), 400), f'{size} 8 Ask the coach is still on the Exercise page')
                 ok(not await shown(pg, S('banner-ad'), 300), f'{size} 8 a banner ad is on the Exercise page')
+            # GYM-330 to GYM-334, before and during a workout
+            for q in ('?exercises=barbell-bench-press,dumbbell-pendlay-row', '?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row'):
+                await go(pg, '/workout', q)
+                for kept in ('sets-card', 'why-it-works', 'your-stats'):
+                    ok(await shown(pg, S(kept, 'screen-5')), f'{size} 8 {kept} is missing from the Exercise page {q}')
+                for gone in ('jump-chips', 'related', 'videos', 'suggestion-box', 'comments'):
+                    ok(await pg.query_selector(S(gone, 'screen-5')) is None, f'{size} 8 {gone} is still on the Exercise page {q}')
+            await go(pg, '/workout', '?exercises=barbell-bench-press&slim=off')
+            for back in ('jump-chips', 'related', 'videos', 'suggestion-box', 'comments'):
+                ok(await shown(pg, S(back, 'screen-5')), f'{size} 9 {back} is gone, not hidden')
             await go(pg, '/pick-exercises', '?coach=1')
             ok(not await shown(pg, S('saved-row-coach', 'screen-4'), 500), f'{size} 8 the AI coach row is still in Saved workouts')
             ok(not await shown(pg, S('banner-ad'), 300), f'{size} 8 a banner ad is on Pick exercises')

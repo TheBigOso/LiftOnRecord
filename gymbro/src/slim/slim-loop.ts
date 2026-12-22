@@ -30,11 +30,16 @@ export type SlimArea =
   | 'weightClass'
   | 'progressPhotos'
   | 'joining'
-  | 'developer';
+  | 'developer'
+  | 'exerciseJumps'
+  | 'exerciseRelated'
+  | 'exerciseVideos'
+  | 'exerciseSuggestions'
+  | 'exerciseComments';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
- * These are the areas Ryan named. Everything not listed here is part of the core loop and is never hidden.
+ * These are the areas Ryan named, on 2026-12-19 and 2026-12-21. Everything not listed here is part of the core loop and is never hidden.
  */
 const hiddenAreas: Record<SlimArea, boolean> = {
   /** The banner ad on Home and the Free plan ad screen (screen 2). */
@@ -55,6 +60,17 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   joining: true,
   /** The Developer panel (12) and its Menu line. */
   developer: true,
+  // Five parts of the Exercise page (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog ticket.
+  /** The row of jump buttons, Log sets to Comments (GYM-330). */
+  exerciseJumps: true,
+  /** "Easier, harder, similar", with Swap it in and Add it to today's workout (GYM-331). */
+  exerciseRelated: true,
+  /** "Watch it done": the YouTube videos and the box to add a link (GYM-332). */
+  exerciseVideos: true,
+  /** "Something wrong with this exercise?", the suggestion box (GYM-333). */
+  exerciseSuggestions: true,
+  /** Comments (GYM-334). */
+  exerciseComments: true,
 };
 
 /**

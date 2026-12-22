@@ -24,6 +24,7 @@ import { setPicked, toggleStarred } from '@/pick/picks';
 import { open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
+import { areaHidden } from '@/slim/slim-loop';
 import { setSession, useSession } from '@/state/session';
 import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { defaultGoal, goalFromInline } from '@/workout-settings/options';
@@ -272,7 +273,9 @@ export function WorkoutScreen() {
     </View>
   );
 
-  const chips = (
+  // Ryan, 2026-12-21: the jump buttons and the four parts under them are off the page for now. Nothing is deleted:
+  // one line each in src/slim/slim-loop.ts brings them back (GYM-330 to GYM-334).
+  const chips = areaHidden('exerciseJumps') ? null : (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="jump-chips" accessibilityLabel="Jump to a part of the page">
       {jumps.map((item) => (
         <Chip key={item.key} label={item.label} accessibilityLabel={`Jump to ${item.label}`} testID={`jump-${item.key}`} onPress={() => jump(item.key)} />
@@ -394,20 +397,20 @@ export function WorkoutScreen() {
       />
     </View>
   );
-  const related = (
+  const related = areaHidden('exerciseRelated') ? null : (
     <View ref={relatedRef}>
       <Related key={current} related={relatedExercises(exercise)} canChange={!viewing && index >= 0} onSwap={swapIn} onAdd={addToToday} onAll={() => toPick('exercises', exercise?.group)} />
     </View>
   );
-  const videos = (
+  const videos = areaHidden('exerciseVideos') ? null : (
     <View ref={videosRef}>
       <Videos key={current} id={current} name={name}>
         <BannerAd />
       </Videos>
     </View>
   );
-  const suggestion = <SuggestionBox key={current} id={current} name={name} at={model.at} />;
-  const comments = (
+  const suggestion = areaHidden('exerciseSuggestions') ? null : <SuggestionBox key={current} id={current} name={name} at={model.at} />;
+  const comments = areaHidden('exerciseComments') ? null : (
     <View ref={commentsRef}>
       <Comments key={current} id={current} profileName={session.profileName} />
     </View>

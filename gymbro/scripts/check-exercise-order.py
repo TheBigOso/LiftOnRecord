@@ -61,8 +61,7 @@ async def one(pg, size, run):
         ok(all(boxes[k]['x'] < boxes[second[0]]['x'] for k in first), f'{tag}: sets and Picked for today are not in the first column')
         ok([boxes[k]['y'] for k in first] == sorted(boxes[k]['y'] for k in first), f'{tag}: first column order')
         ok([boxes[k]['y'] for k in second] == sorted(boxes[k]['y'] for k in second), f'{tag}: second column order')
-    chips = boxes.get('jump-chips')
-    ok(chips is not None and chips['y'] > sets['y'], f'{tag}: jump buttons are above sets and reps')
+    ok(not boxes.get('jump-chips'), f'{tag}: the jump buttons are back on the page (GYM-330)')
     # Colours: sets orange, weight and reps white.
     ok(await color(pg, 'set-label-1') == ORANGE, f'{tag}: set label colour {await color(pg, "set-label-1")}')
     ok(await color(pg, 'sets-count') == ORANGE, f'{tag}: set count colour {await color(pg, "sets-count")}')

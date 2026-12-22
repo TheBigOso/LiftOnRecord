@@ -200,6 +200,10 @@ test('each hidden area is one line of its own, so one can come back without the 
   const areaOfScreen = new Set(Object.values(hiddenScreenAreas));
   assert.equal(areaOfScreen.size, areas.length, 'every area owns at least one screen of its own');
   assert.equal(Object.keys(hiddenScreenAreas).length, 9, 'nine screens are hidden');
+  // Parts of the Exercise page have no screen of their own (GYM-330 to GYM-334).
+  for (const area of ['exerciseJumps', 'exerciseRelated', 'exerciseVideos', 'exerciseSuggestions', 'exerciseComments'] as const) {
+    assert.equal(areaHidden(area), true, `${area} is hidden while the slim switch is on`);
+  }
 });
 
 test('the Muscle group page goes back to the Workout screen only in the Start workout flow (GYM-309)', () => {
