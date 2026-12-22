@@ -2859,3 +2859,13 @@ build/author-safety-bar-lunge.js
 build/author-single-leg-heel-touch-squat.js
 build/author-sumo-air-squat.js
 build/author-sumo-squat-m.js
+build/author-four-cone-single-foot-lateral-hops.js
+build/author-one-to-two-jump-box.js
+build/author-one-two-stick-drill.js
+build/author-one-two-three-back-drill.js
+build/author-three-leg-chaturanga-pose.js
+build/author-three-leg-dog-pose.js
+build/author-three-point-standing-hops.js
+build/author-three-quarter-sit-up.js
+build/author-three-second-sumo-squat.js
+build/author-two-to-one-jump-box.js
