@@ -8407,3 +8407,27 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-327.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-327.2 Function review: go through each function review line and record the result.
+
+## GYM-329 Search box and double back arrow on Pick exercises
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-21 (chat, with a screenshot of the Exercises step): "there needs to be a search box ablge the serch alll excerisese and we need a dubble arrow in white that shows the user you are going to go back"
+- How to build it: `gymbro/src/pick/find-box.tsx`, right above the Picked only and Search all exercises row. Typing narrows the list on the page to matches from the whole library, so a result is picked in place. Name matches come before nickname matches, and today's muscle groups come first in each. The equipment, muscle group, starred and picked filters still apply. On tablet and computer the top bar's search box steps aside on this step, so there is one box. Search all exercises stays as it is.
+- The double arrow is the `backDouble` icon, on Back to muscle groups here and on the Workout page.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: typing, Clear, Escape, picking a result, each filter with a search, Back to muscle groups. `gymbro/scripts/check-find-box.py` covers them.
+- Edge cases: no match, no muscle group chosen, Picked only with a search.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Search box: finds exercises outside today's muscle groups and picks them in place.
+- Back to muscle groups: goes back and keeps the picks.
+**Acceptance**
+- [ ] Is there one search box, right above Search all exercises?
+- [ ] Does the white double arrow show on Back to muscle groups?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-329.1 has passed.
+**Skill tasks**
+- [ ] GYM-329.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-329.2 Function review: go through each function review line and record the result.

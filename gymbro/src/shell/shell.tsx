@@ -226,6 +226,7 @@ function SideMenu({ screen, part, covered }: FrameProps) {
 }
 
 function TopBar({ screen, size, covered }: FrameProps) {
+  const { pickStep } = useSession();
   const insets = useSafeAreaInsets();
   // The screen the person came from, or the fixed back place on a fresh load.
   const back = useBackTarget(screen);
@@ -256,7 +257,8 @@ function TopBar({ screen, size, covered }: FrameProps) {
           {screen?.name ?? 'Lift On Record'}
         </Text>
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
-        {size !== 'phone' && screen && searchInTopBar.has(screen.number) && <SearchBox floating />}
+        {/* The exercise step of Pick exercises has its own search box above Search all exercises (GYM-329), so one is enough. */}
+        {size !== 'phone' && screen && searchInTopBar.has(screen.number) && !(screen.number === screens.pickExercises.number && pickStep !== 'groups') && <SearchBox floating />}
         {size === 'phone' && <ProfileButton />}
       </View>
     </Coverable>

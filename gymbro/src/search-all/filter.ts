@@ -63,15 +63,25 @@ export type SheetList = { starred: Exercise[]; recent: Exercise[]; rest: Exercis
 /** How many days back Recent reaches (GYM-129). */
 export const recentDays = 30;
 
-export function sheetList(text: string, groups: readonly string[], starredIds: readonly string[], history: readonly HistoryEntry[]): SheetList {
+/** Tests an exercise against typed words: every word must start a word of the name, a nickname or a muscle word. */
+export function matcher(text: string): (exercise: Exercise) => boolean {
   const typed = words(text);
+  if (typed.length === 0) return () => true;
   const lookup = searchText();
-  const matching = exercisesIn(groups).filter((exercise) => {
-    if (typed.length === 0) return true;
+  return (exercise) => {
     const haystack = lookup.get(exercise.id) ?? '';
-    // Every typed word must start a word of the name, a nickname or a muscle word.
     return typed.every((word) => haystack.includes(` ${word}`));
-  });
+  };
+}
+
+/** Whether every typed word starts a word of the name itself, not only of a nickname or muscle word. */
+export function nameMatches(exercise: Exercise, text: string): boolean {
+  const name = ` ${words(exercise.name).join(' ')}`;
+  return words(text).every((word) => name.includes(` ${word}`));
+}
+
+export function sheetList(text: string, groups: readonly string[], starredIds: readonly string[], history: readonly HistoryEntry[]): SheetList {
+  const matching = exercisesIn(groups).filter(matcher(text));
   const byId = new Map(matching.map((exercise) => [exercise.id, exercise]));
   const starred = matching.filter((exercise) => starredIds.includes(exercise.id));
   // Recent: each exercise done in the last 30 days once, newest first. A starred one shows under Starred only.

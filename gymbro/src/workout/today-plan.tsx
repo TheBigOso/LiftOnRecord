@@ -17,7 +17,7 @@ export function TodayPlan({ line, onBack }: { line: string; onBack: () => void }
         <Text style={styles.label}>Today: </Text>
         {line || 'No muscle groups picked yet'}
       </Text>
-      <Button label="Back to muscle groups" variant="secondary" testID="today-plan-back" onPress={onBack} />
+      <Button label="Back to muscle groups" icon="backDouble" variant="secondary" testID="today-plan-back" onPress={onBack} />
     </View>
   );
 }

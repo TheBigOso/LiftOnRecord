@@ -23,7 +23,10 @@ import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { setTodayWorkout } from '@/state/today-workout';
 
+import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
+
 import { Dropdown } from './dropdown';
+import { FindBox } from './find-box';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
@@ -118,6 +121,9 @@ export function ExerciseStep() {
   const [equipment, setEquipment] = useState('all');
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
+  // What is typed in the search box (GYM-329). It looks through the whole library unless one muscle group is chosen.
+  const [find, setFind] = useState('');
+  const finding = find.trim() !== '';
   const [shown, setShown] = useState(pageSize);
 
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
@@ -127,8 +133,9 @@ export function ExerciseStep() {
     if (pickedOnly) {
       list = session.pickedExercises.map((id) => exerciseById(id)).filter((e): e is Exercise => Boolean(e));
     } else {
-      list = exercisesIn(group === 'all' ? listable : [group]);
+      list = group !== 'all' ? exercisesIn([group]) : finding ? libraryAll() : exercisesIn(listable);
     }
+    if (finding) list = list.filter(matcher(find));
     if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
@@ -137,10 +144,15 @@ export function ExerciseStep() {
       const star = list.filter((exercise) => session.starredExercises.includes(exercise.id));
       list = [...star, ...list.filter((exercise) => !session.starredExercises.includes(exercise.id))];
     }
+    // Search results: matches in the name before matches in a nickname, and today's muscle groups first in each.
+    if (finding && !pickedOnly) {
+      const rank = new Map(list.map((e) => [e.id, (nameMatches(e, find) ? 0 : 2) + (listable.includes(e.group) ? 0 : 1)]));
+      list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
+    }
     return list;
-  }, [group, equipment, starredOnly, pickedOnly, listable, session.pickedExercises, session.starredExercises]);
+  }, [group, equipment, starredOnly, pickedOnly, find, finding, listable, session.pickedExercises, session.starredExercises]);
 
-  const groupOptions = [{ key: 'all', label: listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
+  const groupOptions = [{ key: 'all', label: finding ? 'All muscle groups' : listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
   const equipmentOptions = [
     { key: 'all', label: 'All equipment' },
     ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
@@ -166,6 +178,7 @@ export function ExerciseStep() {
       {/* Opened from the Muscle group page (GYM-308, GYM-309), Back returns to that page; otherwise to the Muscle groups step. */}
       <Button
         label="Back to muscle groups"
+        icon="backDouble"
         variant="secondary"
         testID="back-to-groups"
         onPress={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
@@ -178,6 +191,7 @@ export function ExerciseStep() {
         )}
         <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
       </View>
+      <FindBox value={find} onChange={(text) => reset(() => setFind(text))} />
       <View style={styles.filters}>
         <Pressable
           accessibilityRole="button"
@@ -207,17 +221,17 @@ export function ExerciseStep() {
 
       <BannerAd />
 
-      {soon.length > 0 && !pickedOnly ? (
+      {soon.length > 0 && !pickedOnly && !finding ? (
         <View style={styles.soon} testID="coming-soon">
           <Text style={type.small}>{soon.join(' and ')} {soon.length === 1 ? 'is' : 'are'} coming soon.</Text>
         </View>
       ) : null}
-      {session.selectedGroups.length === 0 && !pickedOnly ? (
+      {session.selectedGroups.length === 0 && !pickedOnly && !finding ? (
         <Text style={type.small} testID="no-groups">Pick a muscle group first to see its exercises.</Text>
       ) : filtered.length === 0 ? (
-        listable.length === 0 && !pickedOnly ? null : (
+        listable.length === 0 && !pickedOnly && !finding ? null : (
           <Text accessibilityLiveRegion="polite" style={styles.none} testID="nothing-matches">
-            {pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
+            {finding ? `No exercises match “${find.trim()}”.` : pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
           </Text>
         )
       ) : (

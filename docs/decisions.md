@@ -630,3 +630,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-21 (chat, a simpler home page)
 - Favorites comes off Home, and Saved workouts goes above Recent workouts. Ryan: "remove the favorites and keep recent workouts and saved workouts. save workouts shoul be above recentwokouts. it also shouldnt say start workout it should say build a workout." Told that stars keep working elsewhere and that only the Home button is renamed, he said "yes build it". This replaces the list order of GYM-305 and the button words of GYM-97. (GYM-328)
+
+## 2026-12-21 (chat with a screenshot, Pick exercises)
+- Ryan: "there needs to be a search box ablge the serch alll excerisese and we need a dubble arrow in white that shows the user you are going to go back". Built as a search box right above Search all exercises, and a white double arrow pointing left on Back to muscle groups. (GYM-329)
