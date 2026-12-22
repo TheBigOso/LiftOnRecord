@@ -1,0 +1,78 @@
+# Decisions summary: what stands today
+
+One page of what Ryan's decisions add up to, so nobody has to read the full log. The log, `docs/decisions.md`, holds his words, dates and reasons, and its newest entry wins over this page. For detail, grep the GYM number there. Keep this page under 150 lines: change lines, don't add history.
+
+Last brought up to date: 2026-12-21.
+
+## Direction
+- Simplify the app, then build up from there (2026-12-21).
+- Hidden and in the backlog: Social, Leaderboard, AI coach, Coaches (real people to hire), Pro, payments and ads, progress photos, the Developer panel (GYM-314). Also in the backlog: comments, the suggestion box and user videos, AI team routines, Apple Health, history import and export, more ready-made workouts. Nothing hidden is deleted.
+- Cardio and Stretching stay active work, and show "Coming soon" until their lists are built (GYM-123).
+- No Pro for now: everything is free, including history. The paid plan's code stays behind its switch (GYM-289).
+- Sign-in is required; there is no guest mode.
+- Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list out of the repo and get a legal check. No license is added yet.
+- Daily walkthrough and daily meetup are off. The app build on pull requests stays on.
+
+## Sign in
+- Password: 12 or more characters with a letter, a number and a symbol (GYM-101). Email must be confirmed first (GYM-102).
+- One message for a wrong email or password (GYM-108). An existing account gets the "already has an account" message (GYM-103).
+- Email links open the app, or the browser if it isn't installed (GYM-105), last 1 hour (GYM-106), and can be resent after 20 seconds (GYM-107).
+- A dead link says it "has expired or was already used" and offers both ways forward (GYM-320). A mistyped address can be changed; nothing is deleted (GYM-318).
+- Forgot password exists (GYM-110). Minimum age is 13, by a tick box (GYM-148).
+- Two-factor is required for owner and developer accounts only.
+- Profile name plus #tag, 1 to 9999, unique together (GYM-66).
+
+## Home
+- Order: week calendar (the last two days, and future days can be planned), muscle groups, today, favorites, recents (GYM-280).
+- Nine muscle groups: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio, Stretching. Several can be picked at once; tapping one only selects it (GYM-86).
+- The app never plans which muscle groups a day is for: no push, pull or leg days (GYM-118). The tag reads "Your goal: muscle size" with Change (GYM-195).
+- Nothing picked: "Build today's workout" and no Start button. Tiles ticked but not added: Start asks first (GYM-119).
+- During a workout: Resume at the top and Stop workout (GYM-92). Starting another asks "add to current or start new".
+
+## Picking exercises
+- Favorites come first everywhere. Today's picks have a thin orange border. The star never covers the name (GYM-131).
+- Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).
+- Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
+- A saved workout replaces today's picks after asking (GYM-125), then opens Your workout (GYM-126).
+- No Download for offline button (GYM-124). Equipment types and My gym are not approved (#910).
+
+## Sets, reps and weight
+- Tap a set to open it, with big plus and minus. One exercise open at a time (GYM-51).
+- Steps: 5 lb or 2.5 kg, and 1 rep. Limits: 9,999 lb, 4,500 kg, 999 reps, 10 standard sets (GYM-137, GYM-138).
+- One decimal digit can be typed; it is a hidden feature with no hint. Sets are whole or end in .5, and the last row is then a "half set" (GYM-138).
+- The standard starts at 4 sets of 10. Six styles: Straight sets, Pyramid 10-8-6-4-2, Reverse pyramid, 5x5, Drop sets, Supersets (GYM-180).
+- Last time's numbers are remembered per set, from checked-off sets only (GYM-89, GYM-257). Each set shows a suggested weight (GYM-282).
+- Set checks start unchecked; checking the first one starts the workout (GYM-88).
+
+## Exercise page
+- Order: sets and reps, picked for today, the 3D model, how to, why it works, your stats (GYM-283). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
+- On the phone, weight and reps sit side by side, in a different color from the sets.
+- Previous and Next go round in a circle. The big Finish workout button always floats above the bottom bar (GYM-72).
+- No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).
+- Videos play inside the page (GYM-56).
+
+## Finish and Stats
+- Finish opens Stats, with "Workout finished. Undo" for a few seconds (GYM-76). There is a way back to the workout.
+- Save as a workout saves and stays on Stats (GYM-141). Notes stay private (GYM-140).
+- Time ranges on a slider: 1, 7, 30, 90, 180 and 275 days, then 1 to 5 years and all time. Check GYM-65 and GYM-88 before changing them.
+- Pounds are bars and reps are a line on top (GYM-84). The year calendar is for looking; a month opens to tap days.
+- Stats from the menu opens on the last finished workout (GYM-144).
+
+## Settings and data
+- Switching units converts past workouts too (GYM-202). Removed saved workouts stay 30 days in Recently removed (GYM-201).
+- "Erase everything on this phone" is in Settings, with a confirm step (GYM-257). Delete account asks twice (GYM-208).
+- Logging works offline and syncs later without duplicates. There are no offline downloads.
+
+## Servers
+- Supabase: a free dev project now, a paid one before real users (GYM-214). Exercise models stay on Supabase Storage.
+- Rust services on Fly.io in San Jose (GYM-215, GYM-219). Resend sends the email (GYM-216).
+
+## Look and wording
+- Black, white and orange. Lettering on orange is black and bold (GYM-255).
+- Phone 390, tablet 1024 and desktop 1440 px. The bottom bar stays fixed on every screen, and an open sheet covers it (GYM-130).
+
+## Backlog rules worth knowing before anything comes back
+- Sharing is off by default, with separate switches for the ratio, weight class and age group (GYM-21, GYM-148).
+- A lift more than 20 lb over a previous best is held for review on leaderboards.
+- Photo AI may keep photos up to 30 days for abuse checks only, never for training (GYM-175).
+- The AI coach has a $100 monthly cap, with alerts to Ryan only at $50, $80 and $95 (#924).

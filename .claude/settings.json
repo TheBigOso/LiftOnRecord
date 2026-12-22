@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/player.html)",
+      "Read(/exports/**)",
+      "Read(/visual-catalog/*.csv)",
+      "Read(/research/exercise-studies/by-exercise.json)",
+      "Read(/research/exercise-studies/studies.csv)",
+      "Read(/design-source/wire-diagram/data.json)",
+      "Read(/design-source/wire-diagram/archive/**)",
+      "Read(/design-source/wire-diagram/build/ticket-status-*.json)",
+      "Read(/supabase/scripts/catalog/seed.sql)",
+      "Read(/reviews/**/*.html)",
+      "Read(/build/authors.txt)"
+    ]
+  }
+}
