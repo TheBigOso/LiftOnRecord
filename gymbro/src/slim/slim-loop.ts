@@ -40,7 +40,8 @@ export type SlimArea =
   | 'finishNote'
   | 'finishShare'
   | 'finishLeftOff'
-  | 'finishNotTrained';
+  | 'finishNotTrained'
+  | 'finishCloseEmpty';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
@@ -88,6 +89,8 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   finishLeftOff: true,
   /** "Not trained lately" (GYM-339). */
   finishNotTrained: true,
+  /** "Close without saving" on Nothing logged yet: Done under the card does the same (2026-12-21). */
+  finishCloseEmpty: true,
 };
 
 /**

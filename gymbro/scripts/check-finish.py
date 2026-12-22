@@ -231,7 +231,11 @@ async def run(size, reps, shots):
             await layout(pg, f'{size} nothing logged')
             if shots and rep == 0:
                 await pg.screenshot(path=os.path.join(shots, f'{size}-3-nothing-logged.png'))
-            await tap(pg, 'stats-close-empty', S)
+            ok(await absent(pg, 'stats-close-empty', S), f'{size} Close without saving is still beside Done, which does the same')
+            # kept, not deleted: with ?slim=off it is back and still goes Home
+            await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off', log=False)
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await tap(pg, 'stats-close-empty', S), f'{size} Close without saving is gone, not hidden')
             ok(await on(pg, '/'), f'{size} Close without saving went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar after closing an empty workout')
             # Done under the card goes Home too, and the empty workout is not counted (Ryan, 2026-12-21)

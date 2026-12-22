@@ -258,7 +258,8 @@ export function RecordsCard({ records, units }: { records: FinishRecord[]; units
 
 /**
  * Finish with nothing checked off (GYM-253): nothing counts, so the choice is to go back or close it.
- * Done, full width under the card (Ryan, 2026-12-21: "we need a done button"), does the same as Close without saving.
+ * Done, full width under the card (Ryan, 2026-12-21: "we need a done button"), does the same as Close without saving,
+ * which is hidden so there is only one of them.
  */
 export function NothingLoggedCard({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
   return (
@@ -273,7 +274,9 @@ export function NothingLoggedCard({ onBack, onClose }: { onBack: () => void; onC
             : 'No sets were checked off, so this workout does not count toward your stats or the Leaderboard.'}
         </Text>
         <Button label="Back to the workout" variant="primary" testID="stats-back-to-workout" onPress={onBack} />
-        <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
+        {areaHidden('finishCloseEmpty') ? null : (
+          <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
+        )}
       </Card>
       <Button label="Done" variant="primary" testID="stats-done-empty" onPress={onClose} />
     </>

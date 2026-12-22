@@ -7,7 +7,7 @@
 - Five parts are off the page after Finish: Records, the note, Share this workout, Where you left off, and Not trained lately. Save as a workout stays, with its name box.
 - **Reopen workout** now sits beside Done and stays on screen while scrolling. It opens the same workout, every set kept, at the first exercise with a set not checked off. It replaces "Back to the workout" and "Pick up where you left off" on this page.
 - Stats opened any other way still has Where you left off and Not trained lately, and the Muscle group page still has Not trained lately.
-- **Done** is now under the "Nothing logged yet" card too, full width. It goes Home and drops the empty workout, exactly what "Close without saving" does.
+- **Done** is now under the "Nothing logged yet" card too, full width. It goes Home and drops the empty workout, exactly what "Close without saving" does, so that button is hidden (`finishCloseEmpty`). Hiding it was Claude's call, not Ryan's words.
 
 ## Why
 Ryan, 2026-12-21, with a screenshot of each: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use, we should keep save as a workout" and "we also need a button to re open the workout before pressing done." Later the same day, with a drawing on the Nothing logged yet page: "we need a done button"
