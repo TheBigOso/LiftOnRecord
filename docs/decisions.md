@@ -627,3 +627,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-21 (voice, one page fewer before a workout)
 - The **Your workout** page comes out of the app. Ryan: "Between setting the like selecting the muscle groups and setting the reps, like brought me to another page like confirming my workout. Which I don't think we need", then "I want that removed." and "Save it for another time if we want it." The path is now muscle groups, exercises, the Workout page. This replaces the end of the GYM-309 path and the Your workout parts of GYM-51 and GYM-90. The page is kept in the code behind one switch, and bringing it back is backlog ticket GYM-326 (issue 1056). (GYM-327)
+
+## 2026-12-21 (chat, a simpler home page)
+- Favorites comes off Home, and Saved workouts goes above Recent workouts. Ryan: "remove the favorites and keep recent workouts and saved workouts. save workouts shoul be above recentwokouts. it also shouldnt say start workout it should say build a workout." Told that stars keep working elsewhere and that only the Home button is renamed, he said "yes build it". This replaces the list order of GYM-305 and the button words of GYM-97. (GYM-328)

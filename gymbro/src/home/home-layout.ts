@@ -7,21 +7,19 @@
 import type { ScreenSize } from '@/hooks/use-screen-size';
 import type { SavedStore, SavedWorkout } from '@/pick/saved/saved-store';
 
-/** From this content width Stats sits beside Leaderboards and Favorites beside Recent workouts. */
+/** From this content width Stats sits beside Leaderboards and Saved workouts beside Recent workouts. */
 export const twoColumnsFrom = 640;
-/** From this content width (the computer) Favorites, Recent workouts and Saved workouts share one row. */
-export const threeColumnsFrom = 1100;
-/** How many rows Favorites, Recent workouts and Saved workouts each list on Home before See all (GYM-305). */
+/** How many rows Saved workouts, Recent workouts and Favorites (on Stats) each list on Home before See all (GYM-305). */
 export const homeListLimit = 3;
 /** How many saved workouts Home lists; See all opens the full list. */
 export const savedOnHomeLimit = homeListLimit;
 
-export type HomeLayout = { twoColumns: boolean; threeColumns: boolean };
+export type HomeLayout = { twoColumns: boolean };
 
 /** How Home uses the width: `size` from useScreenSize, `width` the measured content width (0 before layout). */
 export function homeLayout(size: ScreenSize, width: number): HomeLayout {
   const wide = size !== 'phone';
-  return { twoColumns: wide && width >= twoColumnsFrom, threeColumns: wide && width >= threeColumnsFrom };
+  return { twoColumns: wide && width >= twoColumnsFrom };
 }
 
 /** The rows a Home list shows: the first `limit`, or all of them once See all is tapped. */
