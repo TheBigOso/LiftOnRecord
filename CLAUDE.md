@@ -106,24 +106,9 @@ Every edit, however small, ships with evidence Ryan can look at without running 
 ### The team: one named specialist per lane
 Each specialist does only their own job and loads only their own skills. Names are short and easy to spell; refer to them as "Title / Name".
 
-| Specialist | Lane | Job | File |
-|---|---|---|---|
-| Project Manager / Steve | — | Checks every change against what Ryan asked for, asks Ryan when something isn't decided, keeps GitHub in sync. | `.claude/agents/steve-l1/l2/l3.md` |
-| Designer / Jane | `skill:design` | Storyboard, mockups, design tokens and screen layouts; design only, Amy builds it | `.claude/agents/jane-l1/l2/l3.md` |
-| Note Taker / Nancy | — | Captures every idea Ryan gives (voice or chat) as a dated entry in docs/decisions.md and a draft ticket, then hands it to Steve to confirm. Only takes notes; never builds. | `.claude/agents/nancy-l1/l2/l3.md` |
-| Database / Dave | `skill:postgres` | Supabase Postgres: tables, migrations, row-level security, indexes, SQL views, RPCs, storage buckets, cron. | `.claude/agents/dave-l1/l2/l3.md` |
-| App Screens / Amy | `skill:expo-app` | Builds the screens: Expo Router navigation, tab bar, responsive layouts, design tokens from the mockups, black/orange/white look. | `.claude/agents/amy-l1/l2/l3.md` |
-| Sign-in and Security / Sam | `skill:auth` | Email, magic link, OAuth (Apple, Facebook, Google), two-factor, account linking, profile name#tag rules on the auth side. | `.claude/agents/sam-l1/l2/l3.md` |
-| Builds and Releases / Mike | `skill:devops` | GitHub labels and board, CI, EAS builds, app store releases, schedules, plugin and skill installs. | `.claude/agents/mike-l1/l2/l3.md` |
-| 3D Animation / Tom | `skill:3d-player` | Studio clay GLB models, animation playback, muscle highlights, camera angles, looping previews, frame rate on old phones. | `.claude/agents/tom-l1/l2/l3.md` |
-| Exercise Expert / Kate | `skill:gym-domain` | Exercise names, the seven everyday muscle groups, muscle mapping, push/pull classification, exercise science. | `.claude/agents/kate-l1/l2/l3.md` |
-| Offline and Sync / Ben | `skill:offline-sync` | Exercise catalog versions, media cache, offline downloads, local storage, sync queue without duplicates. | `.claude/agents/ben-l1/l2/l3.md` |
-| Phone Features / Lisa | `skill:device` | Contacts hashing, camera and photos, video upload, share sheet, deep links, notifications, voice input. | `.claude/agents/lisa-l1/l2/l3.md` |
-| Charts and Stats / Emma | `skill:charts` | Stats charts and numbers: weight moved, strength ÷ body weight, every time range from 30 days to all time. | `.claude/agents/emma-l1/l2/l3.md` |
-| AI Coach / Max | `skill:ai` | Claude API in edge functions: the AI coach, the daily feedback report, prompts, safety, limits. | `.claude/agents/max-l1/l2/l3.md` |
-| Tester / Jill | `skill:qa` | Writes and runs the tests while building: unit, Playwright on Chrome and Edge, Maestro on phones, visual diffs, proof of every change. | `.claude/agents/jill-l1/l2/l3.md` |
-| Validator / Rachel | — | The independent second check. Didn't build the change; physically tries every button, link, video, selection, form and document it touches on web, iPhone and Android, then writes the validation report. Also runs the daily walkthrough. | `.claude/agents/rachel-l1/l2/l3.md` |
-| Researcher / Rob | `skill:research` | Competitor research (including the stats other apps track), web crawling, feasibility studies, writing new skills. | `.claude/agents/rob-l1/l2/l3.md` |
+Everyone's job is in their own helper description, which loads at the start of every session, so it isn't repeated here. Files are in `.claude/agents/`.
+- **By lane label:** `design` Jane (design only, Amy builds it) · `postgres` Dave · `expo-app` Amy · `auth` Sam · `devops` Mike · `3d-player` Tom · `gym-domain` Kate · `offline-sync` Ben · `device` Lisa · `charts` Emma · `ai` Max · `qa` Jill · `research` Rob
+- **No lane:** Steve (project manager, also keeps GitHub in sync) · Nancy (note taker) · Rachel (validator)
 
 ### Levels: every specialist has an L1, L2 and L3
 | Level | Model | Used for |
