@@ -39,6 +39,7 @@ import {
   saveWorkoutInProgress,
   stableId,
   stopWorkout,
+  discardWorkout,
   todayPicks,
   unlikeComment,
   workoutInProgress,
@@ -570,6 +571,28 @@ test('GYM-92.3: the workout in progress survives a restart, and stopping twice n
   await drain(third.engine, third.clock);
   assert.equal(db.table(TABLES.setLogs).size, 4);
   assert.equal(checked(), 3);
+});
+
+test("Cancel, don't save workout: a finished workout and its sets are removed on the server too", async () => {
+  const db = new FakeDb();
+  const phone = setup({ db });
+  const at = phone.clock.now();
+  const sets = { bench: [{ weight: 60, unit: 'kg' as const, reps: 10, done: true }, { weight: 65, unit: 'kg' as const, reps: 8, done: false }] };
+  const ids = ['00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000000a2'];
+  for (const id of ids) {
+    await saveWorkoutInProgress(phone.engine, USER, { id, day: '2026-12-21', name: '', groups: ['Chest'], startedAt: at, currentExercise: 'bench', sets });
+    await stopWorkout(phone.engine, USER, id, 'finished', at + 1000);
+  }
+  await drain(phone.engine, phone.clock);
+  await discardWorkout(phone.engine, USER, ids[0], phone.clock.now());
+  await discardWorkout(phone.engine, USER, ids[0], phone.clock.now());
+  await drain(phone.engine, phone.clock);
+  const live = (table: string, key: string, id: string) => [...db.table(table).values()].filter((r) => r[key] === id && !r.deleted_at).length;
+  assert.equal(live(TABLES.workoutInProgress, 'id', ids[0]), 0);
+  assert.equal(live(TABLES.setLogs, 'session_id', ids[0]), 0);
+  assert.equal(live(TABLES.sessionExercises, 'session_id', ids[0]), 0);
+  assert.equal(live(TABLES.workoutInProgress, 'id', ids[1]), 1, 'the other workout stays');
+  assert.equal(live(TABLES.setLogs, 'session_id', ids[1]), 2);
 });
 
 test('GYM-44.2 and GYM-89.5: picks and the standard pulled on a new device', async () => {

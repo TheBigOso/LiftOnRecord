@@ -7,7 +7,7 @@
  * Free sees the locked card; after Finish, the short summary with the two locked cards.
  * Anyone who has never finished a workout, Free too, sees "No workouts yet" with Start workout (Ryan, 2026-12-07).
  * The finish path (GYM-253): the records the workout set, a name for Save as a workout with a link on to Saved
- * workouts, Share this workout, the count of sets left unchecked on the Undo bar, and a "Nothing logged yet" card
+ * workouts, Share this workout, the count of unfinished sets on the bar at the top, and a "Nothing logged yet" card
  * when no set was checked off. Back from the summary goes Home, because Finish opens the summary on top of Home
  * (openAfterFinish in src/shell/navigate.ts), so it never reopens the workout just finished.
  */
@@ -34,6 +34,7 @@ import { NotTrainedCard } from '@/home/not-trained-card';
 import { discardFinished, finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
 import { BarChart } from './bar-chart';
 import {
+  DontSaveSheet,
   ExercisesTable,
   FinishUpCard,
   FreeSummary,
@@ -104,6 +105,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
   const logged = !(fromFinish && !!shown && nothingLogged(shown));
   const [shareMessage, setShareMessage] = useState('');
+  const [askDontSave, setAskDontSave] = useState(false);
   const shareNow = () => {
     if (!shown) return;
     setShareMessage('');
@@ -135,17 +137,11 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       setSession({ trail: want });
     }, [fromFinish])
   );
-  const closeEmpty = () => {
+  // Nothing logged, or Cancel, don't save workout: the workout is thrown away and the way on is Home.
+  const discard = () => {
     if (!shown?.today) return;
     discardFinished(shown.today);
     goTo(screens.home.path);
-  };
-  const back = () => {
-    if (!shown?.today) return;
-    // It opens at the first exercise with a set not checked off, as Pick up where you left off does (GYM-338).
-    reopenWorkout(shown.today, session.pickedExercises, leftOff(shown)?.next.exercise.id);
-    // "Reopen workout" and "Back to the workout" are a step back (GYM-248): the Workout screen's own back button then names where it came from.
-    goBack(screens.workout.path);
   };
   // GYM-145 (issue 758) with the slim app (GYM-314): the summary's Done used to open the Leaderboard. With the
   // Leaderboard hidden it would be a dead end, so Done goes Home, which is where the summary's own back button
@@ -162,7 +158,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     // The Leaderboard as the next step after a finished workout: Back to Stats, Finish, Ask AI for a critique (GYM-78).
     openLeaderboardAfterWorkout();
   };
-  // "Workout finished. Undo" for about 8 seconds after any Finish, and until the person leaves Stats (Ryan, 2026-12-08).
+  // "15 sets unfinished, Back to the workout" for about 8 seconds after any Finish, and until the person leaves Stats
+  // (Ryan, 2026-12-08 and 2026-12-21). Reopen workout stays after the bar goes, so what Finish kept stays with it.
   const [undoShown, setUndoShown] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -174,10 +171,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
         return;
       }
       setUndoShown(true);
-      const timer = setTimeout(() => {
-        clearFinishUndo();
-        setUndoShown(false);
-      }, left);
+      const timer = setTimeout(() => setUndoShown(false), left);
       return () => {
         clearTimeout(timer);
         clearFinishUndo();
@@ -185,10 +179,14 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       };
     }, [])
   );
-  const undo = () => {
+  // One way back for Back to the workout (the bar and the cards) and Reopen workout, so they always do the same.
+  const back = () => {
+    if (!shown?.today) return;
     setUndoShown(false);
-    if (!undoFinish(session.pickedExercises)) return;
-    goTo(screens.workout.path);
+    const unfinished = leftOff(shown)?.next.exercise.id;
+    if (!undoFinish(session.pickedExercises, unfinished)) reopenWorkout(shown.today, session.pickedExercises, unfinished);
+    // A step back (GYM-248): the Workout screen's own back button then names where it came from.
+    goBack(screens.workout.path);
     // Keyboard focus follows to the reopened workout: its first set, else its sets card (validation, GYM-144).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       let tries = 0;
@@ -214,7 +212,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const goPro = useOpenGoPro();
   const isPro = session.plan === 'pro';
   const showDone = isPro && fromFinish && logged;
-  // How many planned sets were never checked off, named on the Undo bar in place of a confirm step (GYM-72).
+  // How many planned sets were never checked off, named on the bar in place of a confirm step (GYM-72).
   const leftOut = undoShown && shown ? unloggedSets(shown) : 0;
 
   // Server build: the range shown, asked of the server (null answers keep the numbers added up on the device).
@@ -239,7 +237,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     // Never finished a workout: the same "No workouts yet" for Free and Pro; Free gets the locked card once there is one.
     if (!shown) return empty;
     // Finish with nothing checked off: a plain message with a way back, Free or Pro (GYM-253).
-    if (!logged) return <NothingLoggedCard onBack={back} onClose={closeEmpty} />;
+    if (!logged) return <NothingLoggedCard onBack={back} onClose={discard} />;
 
     if (!isPro) {
       const lockedStats = (
@@ -410,6 +408,10 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             <SaveButton savedAs={savedAs} onSave={() => save()} />
           </View>
         )}
+        {/* Ryan, 2026-12-21: "we also need a cancle do not save workout button". It loses checked sets, so it asks once. */}
+        {fromFinish ? (
+          <Button label="Cancel, don't save workout" variant="secondary" testID="stats-dont-save" onPress={() => setAskDontSave(true)} />
+        ) : null}
         {left && !(fromFinish && areaHidden('finishLeftOff')) ? (
           <LeftOffCard
             left={left}
@@ -440,7 +442,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
                 <Text style={[type.bodyBold, styles.undoText]} testID="stats-undo-text">
                   {undoBarText(leftOut)}
                 </Text>
-                <Button label="Undo" variant="secondary" testID="stats-undo" onPress={undo} style={styles.undoButton} />
+                <Button label="Back to the workout" variant="secondary" testID="stats-undo" onPress={back} style={styles.undoButton} />
               </View>
             ) : null}
             {body}
@@ -461,6 +463,16 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           ) : null}
         </View>
       </ScrollView>
+      {askDontSave && showDone && shown ? (
+        <DontSaveSheet
+          sets={shown.exercises.reduce((sum, exercise) => sum + exercise.sets.filter((set) => set.done).length, 0)}
+          onKeep={() => setAskDontSave(false)}
+          onDiscard={() => {
+            setAskDontSave(false);
+            discard();
+          }}
+        />
+      ) : null}
       {showDone ? (
         <View style={wide ? styles.doneSlotWide : styles.doneSlot} pointerEvents="box-none">
           {/* Ryan, 2026-12-21: "we also need a button to re open the workout before pressing done." */}
@@ -517,8 +529,8 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
     backgroundColor: colors.accentSoft,
   },
-  undoText: { flex: 1, minWidth: 140 },
-  undoButton: { minWidth: 104, paddingHorizontal: spacing.lg },
+  undoText: { flex: 1, minWidth: 124 },
+  undoButton: { paddingHorizontal: spacing.md },
   doneSlot: { ...doneRow, position: 'absolute', left: spacing.md, right: spacing.md, bottom: spacing.md },
   doneSlotWide: { ...doneRow, position: 'absolute', right: spacing.xl, bottom: spacing.xl },
   doneButton: { flexGrow: 1, paddingHorizontal: spacing.lg, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },

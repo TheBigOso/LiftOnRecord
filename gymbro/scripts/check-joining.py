@@ -124,7 +124,7 @@ async def run(size, reps):
             ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
             # Ryan 2026-12-08: "Workout finished. Undo" on Stats after Finish; Undo reopens the workout as it was (Pro)
             bar = await text(pg, S('stats-undo-bar', 'screen-6')) or ''
-            ok('Workout finished.' in bar and 'Undo' in bar, f'{size} no Workout finished. Undo on Stats: {bar!r}')
+            ok('unfinished' in bar and 'Back to the workout' in bar, f'{size} no unfinished sets and Back to the workout on Stats: {bar!r}')
             ok(await tap(pg, S('stats-undo', 'screen-6')), f'{size} no Undo on Stats')
             ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
             done_marks = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-5"] [data-testid^="set-row-"]')].filter(e=>e.getBoundingClientRect().height>0&&e.innerText.includes('\u2713')).length""")

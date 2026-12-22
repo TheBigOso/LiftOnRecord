@@ -7,7 +7,7 @@ import { setPicked } from '@/pick/picks';
 import { addSaved } from '@/pick/saved/saved-store';
 import { setSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
-import { clearFinishUndo, getFinishUndo, markSwappedOut, restoreRemoved } from '@/workout/store';
+import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, restoreRemoved } from '@/workout/store';
 
 import type { StatsWorkout } from './data';
 import { getStats, setStats } from './store';
@@ -37,15 +37,18 @@ export function reopenWorkout(workout: FinishedWorkout, picked: string[], exerci
 }
 
 /**
- * Undo after Finish (Ryan, 2026-12-08): reopens the workout just finished, exactly as it was, with the same
- * reopenWorkout that Back to the workout uses, plus the open exercise and the removed sets Finish cleared.
- * Returns false when there is nothing to undo (the caller then stays on Stats).
+ * Back to the workout right after Finish (Ryan, 2026-12-08 and 2026-12-21): reopens the workout just finished with
+ * reopenWorkout, plus the removed sets Finish cleared. It opens on the exercise that was open at Finish, unless that
+ * one is all checked off and another has sets left: then on that one (`unfinishedId`).
+ * Returns false when Stats was left since Finish; the caller then uses reopenWorkout on its own.
  */
-export function undoFinish(picked: string[]): boolean {
+export function undoFinish(picked: string[], unfinishedId?: string): boolean {
   const undo = getFinishUndo();
   clearFinishUndo();
   if (!undo || getTodayWorkout().finished[0] !== undo.workout) return false;
-  reopenWorkout(undo.workout, picked, undo.currentExercise);
+  const openAtFinish = undo.workout.exercises.find((exercise) => exercise.id === undo.currentExercise);
+  const stay = !unfinishedId || !!openAtFinish?.sets.some((set) => !set.done);
+  reopenWorkout(undo.workout, picked, stay ? undo.currentExercise : unfinishedId);
   restoreRemoved(undo.removed);
   return true;
 }
@@ -72,14 +75,15 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg', typedNa
 }
 
 /**
- * Close a workout with nothing logged (GYM-253): it leaves today's finished list, so Stats, Home and the
- * Leaderboard never count an empty workout. The picks stay, the same as after any Finish.
- * Server build: Finish already marked the session finished with no sets; the server keeps that empty row.
+ * Throws a finished workout away: Done with nothing logged (GYM-253), and Cancel, don't save workout (Ryan,
+ * 2026-12-21). It leaves today's finished list, so Stats, Home, the records and the Leaderboard never count it. The
+ * picks stay, the same as after any Finish. Server build: the session Finish saved is removed there too.
  */
 export function discardFinished(workout: FinishedWorkout) {
   clearFinishUndo();
   const today = getTodayWorkout();
   setTodayWorkout({ finished: today.finished.filter((item) => item !== workout) });
+  discardOnServer(workout);
 }
 
 /** Done (GYM-73, GYM-76, GYM-139, GYM-140): keeps the note and the Share choice, and closes the finish-up. */

@@ -26,6 +26,7 @@ import { isServerOn } from '@/server/switch';
 import {
   TABLES,
   compareFromRows,
+  discardWorkout,
   getSync,
   localDay,
   logPickedSet,
@@ -302,6 +303,20 @@ export function workoutEnded(how: 'stopped' | 'finished', state: { session: Sess
   if (!ready || !userId || !state.today.startedAt) return;
   const sessionId = sessionIdFor(state.today.startedAt);
   endSession(sessionId, how, state.at, { session: state.session, today: state.today, swappedOut: [...state.swappedOut] });
+}
+
+/** A finished workout the person chose not to save: its row, exercises and sets are marked removed, after Finish's own save. */
+export function workoutDiscarded(startedAt: number) {
+  const id = userId;
+  const sessionId = sessionByStart.get(startedAt);
+  if (!ready || !id || !sessionId) return;
+  void run(async () => {
+    const sync = engine();
+    if (!sync) return;
+    await discardWorkout(sync, id, sessionId, Date.now());
+    await sync.sync();
+    await refreshHistory(id);
+  });
 }
 
 // ---- reads for screens ---------------------------------------------------------------------------------------------

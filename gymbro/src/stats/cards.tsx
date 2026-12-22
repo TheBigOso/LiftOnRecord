@@ -9,6 +9,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { areaHidden } from '@/slim/slim-loop';
+import { Sheet } from '@/social/sheet';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import { Toggle } from './controls';
@@ -351,6 +352,19 @@ export function FinishUpCard({
         </Text>
       ) : null}
     </Card>
+  );
+}
+
+/** Asks once before a finished workout with checked sets is thrown away (Ryan, 2026-12-21). */
+export function DontSaveSheet({ sets, onKeep, onDiscard }: { sets: number; onKeep: () => void; onDiscard: () => void }) {
+  return (
+    <Sheet title="Don't save this workout?" onClose={onKeep} closeLabel="Keep the workout" closeTestID="dont-save-keep" testID="dont-save-sheet">
+      <Text style={type.body} testID="dont-save-text">
+        {sets === 1 ? 'The set you checked off' : `The ${sets} sets you checked off`} will be lost, and this workout {"won't"} count in your stats or history.
+      </Text>
+      <Button label="Keep the workout" variant="primary" testID="dont-save-keep" onPress={onKeep} />
+      <Button label="Don't save it" variant="secondary" testID="dont-save-yes" onPress={onDiscard} />
+    </Sheet>
   );
 }
 

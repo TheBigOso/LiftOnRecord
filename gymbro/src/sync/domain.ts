@@ -402,6 +402,19 @@ export async function stopWorkout(engine: SyncEngine, userId: string, workoutId:
   return { saved };
 }
 
+/**
+ * "Cancel, don't save workout" on the page after Finish (Ryan, 2026-12-21): the session, its exercises and its sets are
+ * marked removed with deleted_at, so history, stats and records on every device leave them out. Twice is harmless.
+ */
+export async function discardWorkout(engine: SyncEngine, userId: string, workoutId: string, at: number) {
+  const workout = await engine.row(TABLES.workoutInProgress, workoutId);
+  if (!workout) return;
+  const deleted_at = new Date(at).toISOString();
+  for (const row of await sessionSets(engine, workoutId)) await engine.write(TABLES.setLogs, { ...row, deleted_at });
+  for (const row of await sessionExercises(engine, workoutId)) await engine.write(TABLES.sessionExercises, { ...row, deleted_at });
+  if (!workout.deleted_at) await engine.write(TABLES.workoutInProgress, { id: workoutId, user_id: userId, deleted_at });
+}
+
 // ---- server wave 2 (s7): stars, history, last time, records, sign-in pull -------------------------------------
 
 /** The person's own day as YYYY-MM-DD on this phone (workout_sessions.day, GYM-44.1). */

@@ -69,8 +69,8 @@ export function nothingLogged(workout: FinishWorkout): boolean {
   return workout.exercises.every((exercise) => exercise.sets.every((set) => !set.done));
 }
 
-/** "Workout finished. 3 sets not checked off were left out.", or just "Workout finished." when none were. */
+/** "15 sets unfinished" (Ryan, 2026-12-21), or "Workout finished." when every set was checked off. */
 export function undoBarText(leftOut: number): string {
   if (leftOut <= 0) return 'Workout finished.';
-  return `Workout finished. ${leftOut} ${leftOut === 1 ? 'set' : 'sets'} not checked off ${leftOut === 1 ? 'was' : 'were'} left out.`;
+  return `${leftOut} ${leftOut === 1 ? 'set' : 'sets'} unfinished`;
 }

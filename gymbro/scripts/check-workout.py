@@ -293,7 +293,7 @@ async def run(size, reps):
             # Ryan 2026-12-08: Finish: see your stats can be undone on Stats; Undo reopens the workout as it was
             before = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             await tap(pg, 'sets-finish'); ok(await on(pg, '/stats'), f'{size} Finish: see your stats went to {await path(pg)}')
-            ok(await shown(pg, 'stats-undo-bar', root=False) and 'Workout finished.' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no Workout finished. Undo after Finish: see your stats')
+            ok(await shown(pg, 'stats-undo-bar', root=False) and 'unfinished' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no unfinished sets bar after Finish: see your stats')
             await tap(pg, 'stats-undo', root=False); ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
             after = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             ok(after == before, f'{size} Undo did not reopen the workout as it was: {before} then {after}')

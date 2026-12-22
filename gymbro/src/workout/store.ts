@@ -194,6 +194,11 @@ export type FinishUndo = { workout: FinishedWorkout; currentExercise: string; re
 
 let lastFinish: FinishUndo | null = null;
 
+/** Server builds: a finished workout that is not to be saved is removed there too. */
+export function discardOnServer(workout: FinishedWorkout) {
+  if (workout.startedAt) live()?.workoutDiscarded(workout.startedAt);
+}
+
 /** How long Undo stays on Stats after Finish, in milliseconds. */
 export const undoMs = 8000;
 

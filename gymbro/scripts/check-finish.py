@@ -11,7 +11,7 @@ which is only reachable in a test build until #936 turns Free back on.
 Prints the number of checks and every failure.
 """
 import os
-import asyncio, sys, json
+import asyncio, sys, json, re
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:9570')
@@ -115,13 +115,14 @@ async def run(size, reps, shots):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         for rep in range(reps):
-            # 1 Finish on the strip lands on the summary, with the sets left out named on the Undo bar (GYM-72)
+            # 1 Finish on the strip lands on the summary, with the unfinished sets counted on the bar (GYM-72)
             await start(pg, '?selected=Chest&step=exercises&noAds=1')
             ok(await shown(pg, 'strip-finish', W), f'{size} no Finish on the workout strip')
             await tap(pg, 'strip-finish', W)
             ok(await on(pg, '/stats'), f'{size} Finish on the strip went to {await path(pg)}')
             undo = await text(pg, 'stats-undo-text', S) or ''
-            ok('not checked off' in undo and 'were left out' in undo, f'{size} Undo bar does not name the sets left out: {undo!r}')
+            ok(re.fullmatch(r'\d+ sets? unfinished', undo), f'{size} the bar does not count the unfinished sets: {undo!r}')
+            ok(await text(pg, 'stats-undo', S) == 'Back to the workout', f'{size} the bar button reads {await text(pg, "stats-undo", S)!r}')
             ok(await absent(pg, 'stats-confirm-finish', S), f'{size} a confirm step on Finish (GYM-72 says none)')
             # The summary: time, exercises, sets, weight moved, records, a note
             tiles = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-6"] [data-testid^="stats-tile-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.dataset.testid.slice(11))""")
@@ -148,6 +149,29 @@ async def run(size, reps, shots):
             after = await text(pg, 'stats-tile-sets', S) or ''
             ok(before.endswith('1') and after.endswith('2'), f'{size} sets done before and after reopening: {before!r}, {after!r}')
             ok((await text(pg, 'stats-tile-workouts', S) or '').endswith('1'), f'{size} a reopened workout counts twice')
+
+            # 2a The bar's Back to the workout and Reopen workout land in the same place, with the same sets, also
+            # after the bar is gone: Finish on exercise 2 with sets left on both, then with exercise 2 all checked off
+            for finish_all in (False, True):
+                seen = []
+                for how in ('stats-undo', 'stats-reopen', 'late'):
+                    await start(pg, '?selected=Chest&step=exercises&noAds=1')
+                    await tap(pg, 'sets-next', W); await pg.wait_for_timeout(400)
+                    second = await text(pg, 'sets-for', W)
+                    n = 1
+                    while finish_all and await shown(pg, f'set-{n}', W, 500):
+                        if await absent(pg, f'set-done-{n}', W): await tap(pg, f'set-{n}', W)
+                        await tap(pg, f'set-done-{n}', W); n += 1
+                    await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+                    if how == 'late':
+                        await pg.wait_for_timeout(8600)
+                        ok(await absent(pg, 'stats-undo-bar', S), f'{size} the bar is still there after 8 seconds')
+                    await tap(pg, 'stats-reopen' if how == 'late' else how, S)
+                    ok(await on(pg, '/workout'), f'{size} {how} went to {await path(pg)}')
+                    await pg.wait_for_timeout(400)
+                    seen.append((await text(pg, 'sets-for', W), await text(pg, 'strip-count', W)))
+                ok(len(set(seen)) == 1, f'{size} the two ways back differ: {seen}')
+                ok((seen[0][0] == second) is (not finish_all), f'{size} back to the workout opened {seen[0]}, exercise 2 is {second!r}, all checked off: {finish_all}')
 
             # 2b The hidden parts are kept: with ?slim=off they are all back, and Share still works
             await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off')
@@ -221,6 +245,25 @@ async def run(size, reps, shots):
             await tap(pg, 'stats-done', S)
             ok(await on(pg, '/leaderboard'), f'{size} with ?slim=off Done went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar on the Leaderboard after Done')
+
+            # 6b Cancel, don't save workout (Ryan, 2026-12-21): asks once; Keep changes nothing; Don't save goes Home and
+            # the workout is gone from Stats
+            await start(pg, '?selected=Chest&step=exercises&noAds=1')
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await text(pg, 'stats-dont-save', S) == "Cancel, don't save workout", f'{size} no Cancel button on the summary')
+            await tap(pg, 'stats-dont-save', S)
+            asks = await text(pg, 'dont-save-text') or ''
+            ok('The set you checked off will be lost' in asks, f'{size} the question reads {asks!r}')
+            await layout(pg, f'{size} do not save question', '[data-testid="dont-save-sheet"]')
+            if shots and rep == 0: await pg.screenshot(path=os.path.join(shots, f'{size}-5-dont-save.png'))
+            await tap(pg, 'dont-save-keep')
+            ok(await path(pg) == '/stats' and await absent(pg, 'dont-save-sheet') and await shown(pg, 'stats-done', S), f'{size} Keep the workout did not stay on the summary')
+            await tap(pg, 'stats-dont-save', S); await tap(pg, 'dont-save-yes')
+            ok(await on(pg, '/'), f'{size} Do not save went to {await path(pg)}')
+            ok(not await resume_bar(pg), f'{size} Resume bar after not saving')
+            if size != 'desktop': await tap(pg, 'menu-button')
+            await tap(pg, 'line-stats'); await on(pg, '/stats')
+            ok(await shown(pg, 'stats-date', S), f'{size} Stats still lists the workout that was not saved')
 
             # 7 Nothing logged: a plain message with a way back, and nothing counted
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
