@@ -27,7 +27,7 @@ One run each at phone size, against one test build:
 - `gymbro/src/social/social-screen.tsx`: the card and its styles removed.
 - `gymbro/src/slim/slim-loop.ts`: one comment that named the card.
 - `gymbro/scripts/check-nav.py`: the Coaches part now checks that it is gone.
-- `docs/decisions.md`, `frontend-tickets.md`: the decision, and GYM-310 marked as backlog.
+- `docs/decisions.md`, `backlog-tickets.md`: the decision, and GYM-310 marked as backlog.
 
 ## Not done / follow-ups
 - Owed before the merge: tablet and desktop sizes, the 10 runs, independent validation and Steve's check.
