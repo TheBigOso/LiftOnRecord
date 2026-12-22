@@ -111,11 +111,9 @@ Everyone's job is in their own helper description, which loads at the start of e
 - **No lane:** Steve (project manager, also keeps GitHub in sync) · Nancy (note taker) · Rachel (validator)
 
 ### Levels: every specialist has an L1, L2 and L3
-| Level | Model | Used for |
-|---|---|---|
-| **L1** | Haiku (the base model), low effort | Quick, simple, fully-specified tasks: small edits, routine tests, renames, filling in data. Unclear or failed twice → hand up to L2. |
-| **L2** | Sonnet (one model up), **high effort** | The main builder for most sub-tasks. Design questions → hand up to L3. |
-| **L3** | Fable (Mythos is not publicly available) | Designs the approach and lays the groundwork for the lane, makes sure the lane's tickets are correct, specific and complete before L1 and L2 start, reviews the hard parts, and **works with Steve so every worker always has a ready ticket and no one sits idle.** |
+- **L1** (Haiku, low effort): quick, simple, fully-specified tasks. Unclear or failed twice → hand up to L2.
+- **L2** (Sonnet, high effort): the main builder. Design questions → hand up to L3.
+- **L3** (Fable): designs the approach, gets the lane's tickets right before L1 and L2 start, reviews the hard parts, and works with Steve so no one sits idle.
 
 Each run starts with the lane's L3 checking the tickets, then L2 builds (L1 takes the simple pieces). Files are named `<name>-l1.md`, `<name>-l2.md`, `<name>-l3.md` in `.claude/agents/`.
 
