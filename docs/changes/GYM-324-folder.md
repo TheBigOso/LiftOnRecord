@@ -16,6 +16,8 @@ Ryan, 2026-12-21: "ok can we change the name from gymbro to liftonrecord", then 
 - `src/auth/rules.ts`: "liftonrecord" is a reserved profile name; "gymbro" stays reserved.
 - `supabase/config.toml`: project id, sign-in link and email sender. The file only; the live project was not touched.
 
+- 2026-12-22, after pull requests 1057 and 1058: main merged in. The short CLAUDE.md from main is kept, with the new folder path in it, in `docs/guide/product.md` and in the wire diagram build script.
+
 ## Left as gymbro on purpose
 - Storage names on phones (`gymbro-save.db`, `gymbro.save.`, `gymbro.sync.`): renaming them would hide saved workouts.
 - Server packages, the `gymbro_service` database login, `gymbro-dev`, and subscription product names.
@@ -27,7 +29,7 @@ Ryan, 2026-12-21: "ok can we change the name from gymbro to liftonrecord", then 
 - `check-auth-server`, `check-social-server`, `check-stats-server`, `check-profile-server`: 0 failures.
 - `check-sign-in-switch`: 4 failures, and the same 4 appear on the code before this change.
 - The contacts consent screen and Find friends looked at in a browser at 390 x 844.
-- `check-social.py` and `check-sign-in.py` could not run on this PC (Python Playwright is not installed). They are listed in `media/GYM-324-folder/shots.json` for the App proof workflow, which also takes the pictures.
+- `check-social.py` (169 checks) and `check-sign-in.py` (200 checks), once at phone size in the App proof workflow on 2026-12-21: 0 failures.
 
 ## Not done / follow-ups
 - Owed before the merge: tablet and desktop sizes, the 10 runs, independent validation and Steve's check.
