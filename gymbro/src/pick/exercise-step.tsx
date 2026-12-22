@@ -6,7 +6,7 @@
  */
 
 import { Image } from 'expo-image';
-import { useCallback, useMemo, useState } from 'react';
+import { useEffect, useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -114,7 +114,7 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
   );
 }
 
-export function ExerciseStep() {
+export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: string) => void }) {
   const session = useSession();
   const goBack = useGoBack();
   const [group, setGroup] = useState('all');
@@ -122,8 +122,9 @@ export function ExerciseStep() {
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
   // What is typed in the search box (GYM-329). It looks through the whole library unless one muscle group is chosen.
-  const [find, setFind] = useState('');
   const finding = find.trim() !== '';
+  // Leaving the step empties the box for the next visit.
+  useEffect(() => () => onFind(''), [onFind]);
   const [shown, setShown] = useState(pageSize);
 
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
@@ -191,7 +192,7 @@ export function ExerciseStep() {
         )}
         <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
       </View>
-      <FindBox value={find} onChange={(text) => reset(() => setFind(text))} />
+      <FindBox value={find} onChange={(text) => reset(() => onFind(text))} />
       <View style={styles.filters}>
         <Pressable
           accessibilityRole="button"
@@ -269,8 +270,9 @@ export function ExerciseStep() {
 /**
  * The bar at the bottom of the exercise step: how many are picked, Clear, and Let's go to the workout, which starts
  * the workout with these picks (GYM-327). With a workout already going it asks first: add these to it, or start new.
+ * While someone is searching it is one slim row without Clear, so it does not cover the results (GYM-329).
  */
-export function ExerciseBar() {
+export function ExerciseBar({ slim }: { slim: boolean }) {
   const session = useSession();
   const picks = session.pickedExercises;
   const count = picks.length;
@@ -289,7 +291,7 @@ export function ExerciseBar() {
     if (!session.workoutInProgress) setTodayWorkout({ name: '' });
   };
   return (
-    <View style={styles.bar} testID="exercise-bar">
+    <View style={[styles.bar, slim && styles.barSlim]} testID="exercise-bar">
       {asking && count > 0 && session.workoutInProgress ? (
         <StartAsk
           onAdd={() => {
@@ -303,22 +305,24 @@ export function ExerciseBar() {
           onCancel={cancelAsk}
         />
       ) : null}
-      <View style={styles.barRow}>
-        <Text accessibilityLiveRegion="polite" testID="picked-count" style={styles.count}>
-          {count === 1 ? '1 exercise' : `${count} exercises`} picked
-        </Text>
-        <Button label="Clear" variant="quiet" testID="clear-picks" style={styles.change} onPress={clear} />
+      <View style={slim ? styles.barSlimRow : styles.barFull}>
+        <View style={[styles.barRow, slim && styles.barRowSlim]}>
+          <Text accessibilityLiveRegion="polite" testID="picked-count" style={styles.count}>
+            {count === 1 ? '1 exercise' : `${count} exercises`} picked
+          </Text>
+          {slim ? null : <Button label="Clear" variant="quiet" testID="clear-picks" style={styles.change} onPress={clear} />}
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Let’s go to the workout"
+          accessibilityState={{ disabled: count === 0 }}
+          disabled={count === 0}
+          testID="lets-go"
+          onPress={go}
+          style={({ pressed }) => [styles.go, slim && styles.goSlim, count === 0 && styles.goOff, pressed && count > 0 && styles.pressed]}>
+          <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>{slim ? 'Let’s go' : 'Let’s go to the workout'}</Text>
+        </Pressable>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Let’s go to the workout"
-        accessibilityState={{ disabled: count === 0 }}
-        disabled={count === 0}
-        testID="lets-go"
-        onPress={go}
-        style={({ pressed }) => [styles.go, count === 0 && styles.goOff, pressed && count > 0 && styles.pressed]}>
-        <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>Let’s go to the workout</Text>
-      </Pressable>
     </View>
   );
 }
@@ -390,6 +394,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,122,26,0.55)',
   },
+  barFull: { gap: spacing.sm },
+  barSlim: { paddingVertical: spacing.sm },
+  barSlimRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  barRowSlim: { flex: 1, minWidth: 0 },
+  goSlim: { minHeight: touchTarget },
   barRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   count: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#FFA35C' },
   go: { minHeight: 52, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.accent, paddingHorizontal: spacing.xl },

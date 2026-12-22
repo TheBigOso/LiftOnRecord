@@ -33,6 +33,8 @@ export function PickScreen() {
   const session = useSession();
   // Your workout is off (GYM-327): anything still asking for it gets the exercise step.
   const pickStep = session.pickStep === 'workout' && !yourWorkoutPage() ? 'exercises' : session.pickStep;
+  // What is typed in the exercise step's search box (GYM-329). The bar at the bottom slims down while it has text.
+  const [find, setFind] = useState('');
   const savedAsking = useSaved().asking;
   // The "pick a group first" message shows only while the picks are still the empty set it was raised for.
   const [asked, setAsked] = useState(false);
@@ -79,7 +81,7 @@ export function PickScreen() {
               ) : null}
             </>
           ) : pickStep === 'exercises' ? (
-            <ExerciseStep />
+            <ExerciseStep find={find} onFind={setFind} />
           ) : (
             <YourWorkoutStep />
           )}
@@ -91,7 +93,7 @@ export function PickScreen() {
         </View>
       ) : pickStep === 'exercises' ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
-          <ExerciseBar />
+          <ExerciseBar slim={find.trim() !== ''} />
         </View>
       ) : pickStep === 'workout' ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
