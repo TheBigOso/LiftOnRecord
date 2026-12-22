@@ -142,10 +142,6 @@ Skills that don't exist yet are created in GYM-24 under `.claude/skills/`. Resea
 ## How Ryan likes to work
 - Never use the section symbol; write "section".
 - When Ryan's approval is needed (e.g. a diff preview), end with a clickable Approve button instead of asking him to type "approve".
-- Tickets must be very specific so a build run can follow them exactly.
-- Wants to see every edit: screenshots and/or a video, a visual diff of what changed, and a document describing each change.
-- Calls the project manager agent **Steve**; Steve checks every push against what Ryan said and asks him via push notification when something isn't decided.
-- Wants an independent validation layer on every change and a daily walkthrough of the whole app, so what he sees is already proven solid.
 - He often adds ideas mid-conversation by voice; capture each one as a ticket or sub-task and update the storyboard.
 - Watches usage closely: he would rather wait for a smaller, finished batch than have ten things running at once. See "Cost and pace".
 
