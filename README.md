@@ -72,4 +72,4 @@ Muscle glow strength follows illustrative activation curves, not EMG data.
 | Backend services | Rust | `services/` (created with the first service) |
 | Data, sign-in, storage | Postgres on Supabase, row-level security on every table | Supabase project |
 
-Tickets live in `frontend-tickets.md`, one GitHub issue per ticket. New tickets follow `docs/tickets/TEMPLATE.md`. The wire diagram of every screen and button was approved by Ryan on 2026-12-05 (GYM-100).
+Tickets live in `frontend-tickets.md`, one GitHub issue per ticket. Tickets set aside for later live in `backlog-tickets.md`, and their issues carry the `backlog` label. New tickets follow `docs/tickets/TEMPLATE.md`. The wire diagram of every screen and button was approved by Ryan on 2026-12-05 (GYM-100).
