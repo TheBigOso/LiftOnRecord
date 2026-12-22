@@ -18,6 +18,14 @@ Top row before, bottom row after: front standing, front at the bottom, side stan
 
 Recording, before on the left and after on the right: [squat-before-after.mp4](media/PR-845-animation-checks/squat-before-after.mp4)
 
+Before, after and what changed (orange) in the library viewer. The list and the play button differ only because of what was clicked before each picture.
+
+![Phone](media/PR-845-animation-checks/squat-phone-before-after-diff.jpg)
+![Tablet](media/PR-845-animation-checks/squat-tablet-before-after-diff.jpg)
+![Desktop](media/PR-845-animation-checks/squat-desktop-before-after-diff.jpg)
+
+Seated Turn and Crunch (unchanged): [phone](media/PR-845-animation-checks/twist-phone.jpg) · [tablet](media/PR-845-animation-checks/twist-tablet.jpg) · [desktop](media/PR-845-animation-checks/twist-desktop.jpg)
+
 | Squat | On main | Regenerated only | Now |
 |---|---|---|---|
 | Closest the bar gets to the arms | 1.0 cm | 4.2 cm inside | 1.1 cm clear |
@@ -27,10 +35,12 @@ Recording, before on the left and after on the right: [squat-before-after.mp4](m
 - [x] Both scripts exit 0; Seated Turn and Crunch regenerates with no change to its file
 - [x] The 10 newly listed scripts exit 0 with no change to their files
 - [x] `node build/validate.js`, and `tools/batch/vids.mjs` for both exercises: all pass
-- [ ] Phone, tablet and desktop pictures in the app, and the 10 runs per size: owed before the merge
+- [x] 10 runs of each exercise at each size in the exercise library viewer (`npm run app`), 2026-12-22, all in Chrome: phone 390x844, tablet 1024x1366, desktop 1440x900. Each run opens the exercise from search, plays and pauses it, draws the whole loop, presses every camera button, and checks that nothing is cut off. 10 of 10 on every check, both exercises, all three sizes; no page errors
+- [x] The 178 other scripts in the group that stopped at the crash on main: all pass, no saved file changes
+- Not run: Edge, or a real iPhone or Android phone. Neither exercise has a model in the phone app's list yet (`gymbro/src/data/model-manifest.json`), so nothing in the phone app changes
 
 ## Validation
-Not done yet: independent validation and Steve's check are owed before the merge.
+Validated by a separate run: [docs/validation/PR-845-animation-checks.md](../validation/PR-845-animation-checks.md)
 
 ## Files touched
 - `build/author-seated-turn-and-crunch.js`: turn angles kept in the script
@@ -39,7 +49,7 @@ Not done yet: independent validation and Steve's check are owed before the merge
 - `build/authors.txt`: 10 scripts added
 
 ## Not done / follow-ups
-- If the squat model is already on the live server, the new `.glb` has to be uploaded there after the merge.
+- None. Neither model is on the live server's list, so nothing has to be uploaded.
 
 ## How to undo
 Revert PR 845.
