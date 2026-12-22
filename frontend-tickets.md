@@ -8415,6 +8415,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Build**
 - Asked for by Ryan on 2026-12-21 (chat, with a screenshot of the Exercises step): "there needs to be a search box ablge the serch alll excerisese and we need a dubble arrow in white that shows the user you are going to go back"
 - How to build it: `gymbro/src/pick/find-box.tsx`, right above the Picked only and Search all exercises row. Typing narrows the list on the page to matches from the whole library, so a result is picked in place. Name matches come before nickname matches, and today's muscle groups come first in each. The equipment, muscle group, starred and picked filters still apply. On tablet and computer the top bar's search box steps aside on this step, so there is one box. Search all exercises stays as it is.
+- While there is text in the box, the bar at the bottom is one slim row without Clear, so it does not cover the results (Claude's suggestion).
 - The double arrow is the `backDouble` icon, on Back to muscle groups here and on the Workout page.
 **Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
 - Every function tested 10 times: typing, Clear, Escape, picking a result, each filter with a search, Back to muscle groups. `gymbro/scripts/check-find-box.py` covers them.
