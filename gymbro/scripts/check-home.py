@@ -251,7 +251,7 @@ async def run(size, reps):
             star = await attr(pg, 'recent-star-push-up', 'aria-label')
             await click(pg, 'recent-star-push-up')
             starred = await attr(pg, 'recent-star-push-up', 'aria-label')
-            ok(star == 'Add Push-Up to Favorites' and starred == 'Remove Push-Up from Favorites', f'{size} the star went from {star!r} to {starred!r}')
+            ok(star == 'Add Push-up to Favorites' and starred == 'Remove Push-up from Favorites', f'{size} the star went from {star!r} to {starred!r}')
             ok(await path(pg) == '/', f'{size} a star opened {await path(pg)}')
             ok(not await shown(pg, 'favorites', 300), f'{size} a star brought Favorites back to Home')
             await click(pg, 'recent-row-push-up')
