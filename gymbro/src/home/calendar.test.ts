@@ -190,12 +190,13 @@ test('the line under each exercise and weight moved', () => {
 test('the day title, the last two days and planning future days (GYM-280)', () => {
   assert.equal(fullDay('2026-12-11'), 'Friday, December 11');
   assert.equal(fullDay('2025-12-31', '2026-01-02'), 'Wednesday, December 31, 2025');
-  assert.deepEqual(lastTwoDays('2026-12-11'), ['2026-12-10', '2026-12-09']);
+  assert.deepEqual(lastTwoDays('2026-12-11'), ['2026-12-10', '2026-12-11']);
   // Across a month, a year and a Monday (the week strip starts Monday, the last two days still show).
-  assert.deepEqual(lastTwoDays('2026-03-01'), ['2026-02-28', '2026-02-27']);
-  assert.deepEqual(lastTwoDays('2027-01-01'), ['2026-12-31', '2026-12-30']);
-  assert.deepEqual(lastTwoDays('2026-12-14'), ['2026-12-13', '2026-12-12']);
+  assert.deepEqual(lastTwoDays('2026-03-01'), ['2026-02-28', '2026-03-01']);
+  assert.deepEqual(lastTwoDays('2027-01-01'), ['2026-12-31', '2027-01-01']);
+  assert.deepEqual(lastTwoDays('2026-12-14'), ['2026-12-13', '2026-12-14']);
   assert.equal(recentDayName('2026-12-10', '2026-12-11'), 'Yesterday');
+  assert.equal(recentDayName('2026-12-11', '2026-12-11'), 'Today');
   assert.equal(recentDayName('2026-12-09', '2026-12-11'), 'Wednesday');
   assert.equal(canPlan('2026-12-12', '2026-12-11'), true);
   assert.equal(canPlan('2026-12-13', '2026-12-11'), true);

@@ -643,3 +643,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Ryan, with a drawing on the "Nothing logged yet" page: "we need a done button". Built as a full-width Done under that card. It goes Home and does not count the empty workout, the same as Close without saving, which is hidden as a duplicate (Claude's call, not Ryan's words; easy to bring back).
 - Ryan, asked about "15 sets not checked off were left out": "lets put back to the worklout 15 sets unfisinshed". The bar now reads "15 sets unfinished" with Back to the workout in place of Undo.
 - Ryan: "we also need a cancle do not save workout button". Built as Cancel, don't save workout, on the page after Finish. It asks once, because checked sets are lost.
+
+## 2026-12-22 (voice, trying the app on the Pixel)
+- The two day cards under the Home calendar are Yesterday, then Today. Ryan: "I should have yesterday and today. Right now it has Sunday. Rest day. It should be yesterday and then today." With no workout logged, the Today card says "Nothing yet" (our wording) instead of Rest day. (GYM-340)
