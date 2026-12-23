@@ -41,3 +41,33 @@ export function moreLine(count: number): string {
   if (more <= 0) return '';
   return `Plus ${more} more ${more === 1 ? 'record' : 'records'}`;
 }
+
+/** A checked set done before the one just checked: earlier workouts, and earlier sets of this one (daysAgo 0). */
+export type EarlierSet = { weight: number; reps: number; daysAgo: number };
+
+/**
+ * The records a set beats, worked out on the device the way set_records (migration 2040) does on the server: best
+ * ever and the last 90 days; heaviest, heaviest for these reps and most weight in one set. A record needs an earlier
+ * set to beat and must be strictly bigger, so a tie or a first time gives nothing. Bodyweight sets beat nothing.
+ * Used by the test build's stand-in server (./server-stand-in.ts); weights are all in `unit`.
+ */
+export function recordsFromEarlier(set: { weight: number; reps: number }, earlier: readonly EarlierSet[], unit: 'lb' | 'kg'): BeatenRecord[] {
+  if (!(set.weight > 0)) return [];
+  const out: BeatenRecord[] = [];
+  for (const [scope, within] of [
+    ['best_ever', Infinity],
+    ['90_days', 90],
+  ] as const) {
+    const pool = earlier.filter((e) => e.daysAgo <= within);
+    const max = (values: number[]) => (values.length ? Math.max(...values) : null);
+    const candidates: [string, number, number | null][] = [
+      ['heaviest', set.weight, max(pool.map((e) => e.weight))],
+      ['heaviest_for_reps', set.weight, max(pool.filter((e) => e.reps === set.reps).map((e) => e.weight))],
+      ['most_volume', set.weight * set.reps, max(pool.map((e) => e.weight * e.reps))],
+    ];
+    for (const [kind, value, previous] of candidates) {
+      if (previous !== null && value > previous) out.push({ kind, scope, value, previousBest: previous, unit });
+    }
+  }
+  return out;
+}
