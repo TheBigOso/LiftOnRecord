@@ -66,7 +66,7 @@ async def start_from_home(pg):
     """Home's Start workout button left with the muscle group picker (GYM-302): the workout starts with
     Let's go on the exercise step of Pick exercises now (GYM-327). Walks there by the main buttons, so nothing is reloaded."""
     await tap(pg, T('main-workout', None)); await on(pg, '/pick-exercises')
-    for tid in ('step-exercises', 'lets-go'):
+    for tid in ('next-pick', 'lets-go'):
         for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
             if await e.is_visible():
                 await e.click(); break
@@ -168,7 +168,7 @@ async def run(size, reps):
             # Outside a workout (picked, not started): the screens open as before
             await pick_rows(pg, 2, '?selected=Back&step=exercises&noAds=1&plan=pro')
             async def to_workout():
-                await tap(pg, T('step-exercises', None)); await tap(pg, T('open-5', None)); return await on(pg, '/workout')
+                await tap(pg, T('next-pick', None)); await tap(pg, T('open-5', None)); return await on(pg, '/workout')
             ok(await to_workout(), f'{size} did not reach the workout: {await path(pg)}')
             ok(await visible(pg, T('start-card')) is not None, f'{size} workout already in progress')
             ok(await tap(pg, T('ask-coach')), f'{size} no Ask the coach outside a workout')

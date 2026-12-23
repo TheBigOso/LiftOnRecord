@@ -77,7 +77,7 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg', typedNa
 /**
  * Throws a finished workout away: Done with nothing logged (GYM-253), and Cancel, don't save workout (Ryan,
  * 2026-12-21). It leaves today's finished list, so Stats, Home, the records and the Leaderboard never count it. The
- * picks stay, the same as after any Finish. Server build: the session Finish saved is removed there too.
+ * picks were cleared by Finish. Server build: the session Finish saved is removed there too.
  */
 export function discardFinished(workout: FinishedWorkout) {
   clearFinishUndo();

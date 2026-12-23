@@ -139,7 +139,8 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
     startedAt: 0,
   });
   set({ removed: {}, swappedOut: [] });
-  setSession({ workoutInProgress: false });
+  // The picks belonged to this workout: the next one starts with nothing selected (Ryan, 2026-12-22, GYM-341).
+  setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {} });
   return true;
 }
 
@@ -147,8 +148,8 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
  * Stop workout (GYM-92.2): Stop workout on Home, "Stop it and pick new exercises" on Home's Next bar, and
  * "Finish it now" on the Unfinished workout card (`how: 'finished'`). The sets already checked off go to the
  * front of today's finished list for Stats (only the checked ones; nothing is saved when none were checked), the
- * workout in progress ends and Home shows `message`. The muscle groups and picks stay as they were, so Home keeps
- * the groups selected. Returns how many checked sets were saved.
+ * workout in progress ends and Home shows `message`. The muscle groups stay as they were, so Home keeps the
+ * groups selected; the picked exercises are cleared, as after Finish (GYM-341). Returns how many checked sets were saved.
  */
 export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished' } = {}): number {
   const how = options.how ?? 'stopped';
@@ -181,7 +182,7 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
     startedAt: 0,
   });
   set({ removed: {}, swappedOut: [] });
-  setSession({ workoutInProgress: false, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
+  setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
   return saved;
 }
 

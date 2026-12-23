@@ -30,11 +30,12 @@ async def shot(pg, n, size):
 async def one(pg, size):
     go = lambda q: pg.goto(BASE + '/pick-exercises?noAds=1&step=exercises' + q, wait_until='networkidle')
     await go('&selected=Chest,Back'); await pg.wait_for_timeout(500)
+    ok(await pg.locator(T('find-box')).count() == 0, f'{size} the filters start open'); await pg.click(T('filters-toggle'))
     box = await pg.locator(T('find-box')).bounding_box(); button = await pg.locator(T('search-all')).bounding_box()
     gap = button['y'] - box['y'] - box['height']
     ok(0 <= gap <= 24, f'{size} box is {gap} px above Search all exercises')
     ok(await main_boxes(pg) == 0, f'{size} a second search box shows')
-    ok(await pg.locator(T('back-to-groups') + ' img').count() == 1, f'{size} no arrow on Back to muscle groups')
+    ok(await pg.locator(T('today-bar-back') + ' img').count() == 1, f'{size} no arrow on Back to muscle groups')
     await shot(pg, 'find-1', size)
     before = await rows(pg)
     await typed(pg, 'curl'); found = await rows(pg)
@@ -61,10 +62,10 @@ async def one(pg, size):
     await typed(pg, ''); await pg.click(T('picked-only'))
     await pg.click(T('filter-group')); await pg.click(T('filter-group-Back')); await typed(pg, 'row'); found = await rows(pg)
     ok(found and all('. Back,' in r for r in found), f'{size} the muscle group filter is ignored {found[:2]}')
-    await pg.click(T('back-to-groups')); await pg.wait_for_timeout(300)
+    await pg.click(T('today-bar-back')); await pg.wait_for_timeout(300)
     ok(await pg.locator(T('muscle-groups')).count() == 1, f'{size} Back did not go back')
     ok(await main_boxes(pg) == 1, f'{size} the main search box is gone from step 1')
-    await go(''); await typed(pg, 'squat'); ok(len(await rows(pg)) > 0, f'{size} no results without a muscle group')
+    await go(''); await pg.click(T('filters-toggle')); await typed(pg, 'squat'); ok(len(await rows(pg)) > 0, f'{size} no results without a muscle group')
     await pg.locator(P + '[data-testid^="ex-pick-"]').first.click(); await pg.click(T('lets-go')); await pg.wait_for_timeout(600)
     ok(await pg.locator('[data-testid="today-plan-back"] img').count() == 1, f'{size} no arrow on the Workout page')
 

@@ -646,3 +646,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-22 (voice, trying the app on the Pixel)
 - The two day cards under the Home calendar are Yesterday, then Today. Ryan: "I should have yesterday and today. Right now it has Sunday. Rest day. It should be yesterday and then today." With no workout logged, the Today card says "Nothing yet" (our wording) instead of Rest day. (GYM-340)
+
+## 2026-12-22 (voice, going through Start workout on the Pixel: Pick exercises)
+- Ryan: "for whatever reason, there was two that was already selected: the barbell bench press and the pull up. Nothing should be selected there." "There's too much clutter up top." "No, remove groups and exercises. That whole line up there." "it should say chest and back or whatever today is. And then change should be in the middle. And then another button to the right that brings me back to the muscles." "have a button that will collapse this filter." "I want to be able to see my starred items up top." Starred only "could just be like a button. Just like picked only." (GYM-341)

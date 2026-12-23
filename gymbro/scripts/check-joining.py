@@ -154,7 +154,7 @@ async def run(size, reps):
             await tap(pg, S('main-workout'))
             await on(pg, '/pick-exercises')
             if not await shown(pg, S('saved-workouts', 'screen-4'), 800):
-                await tap(pg, S('back-to-groups', 'screen-4'), 800);
+                await tap(pg, S('today-bar-back', 'screen-4'), 800);
             row = await text(pg, S('saved-row-coach', 'screen-4')) or ''
             ok('From your AI coach' in row, f'{size} coach row not in Saved workouts: {row!r}')
 

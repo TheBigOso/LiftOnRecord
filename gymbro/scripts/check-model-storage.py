@@ -194,7 +194,7 @@ async def run(size, dist):
                 await el.click()
                 await pg.wait_for_timeout(150)
         # Picks live in memory, so the Workout screen is opened inside the app (as check-workout.py does).
-        for tid in ('step-exercises', 'open-5'):
+        for tid in ('next-pick', 'open-5'):
             for el in await pg.query_selector_all(f'[data-testid="{tid}"]'):
                 if await el.is_visible():
                     await el.click()

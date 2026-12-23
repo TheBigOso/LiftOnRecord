@@ -83,7 +83,9 @@ async def today_count(pg):
     """
     await tap(pg, 'main-workout', scoped=False)
     await pg.wait_for_timeout(500)
-    await tap(pg, 'step-exercises', scoped=False)
+    # Next needs a muscle group when nothing is picked; there is no step line to go round it (GYM-341).
+    if await pg.locator('[data-testid="screen-4"] [aria-checked="true"]').count() == 0: await tap(pg, 'group-Chest', scoped=False)
+    await tap(pg, 'next-pick', scoped=False)
     await pg.wait_for_timeout(500)
     return await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid="picked-count"]');return e?parseInt(e.innerText):-1}""")
 

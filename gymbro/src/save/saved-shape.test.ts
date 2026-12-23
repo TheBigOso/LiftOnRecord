@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { migrate, packLoop, savedSchema, trimLoop, unpackLoop, type SavedLoop } from './saved-shape';
+import { migrate, packLoop, savedSchema, sessionAtStart, trimLoop, unpackLoop, type SavedLoop } from './saved-shape';
 
 const aSet = (weight: number, reps: number, done = true) => ({ weight, reps, done });
 
@@ -142,4 +142,22 @@ test('migrate passes this version through and refuses what it cannot bring up', 
   assert.equal(migrate({ ...loop, schema: savedSchema + 1 }), null);
   assert.equal(migrate({ ...loop, schema: 0 }), null);
   assert.equal(migrate({ ...loop, schema: 'one' }), null);
+});
+
+test('a new day starts with nothing picked, unless a workout is going (GYM-341)', () => {
+  const loop = aLoop();
+  const day = 24 * 60 * 60 * 1000;
+  const idle: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false } };
+  const going: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: true } };
+  assert.deepEqual(sessionAtStart(idle, idle.savedAt + day).pickedExercises, []);
+  assert.deepEqual(sessionAtStart(idle, idle.savedAt + day).pickedToday, {});
+  assert.deepEqual(sessionAtStart(idle, idle.savedAt).pickedExercises, loop.session.pickedExercises);
+  assert.deepEqual(sessionAtStart(going, going.savedAt + day).pickedExercises, loop.session.pickedExercises);
+});
+
+test('stars come back, and a copy from before they were saved does not touch them (GYM-341)', () => {
+  const loop = aLoop();
+  const starred: SavedLoop = { ...loop, session: { ...loop.session, starredExercises: ['push-up'] } };
+  assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredExercises, ['push-up']);
+  assert.equal('starredExercises' in sessionAtStart(loop, loop.savedAt), false);
 });

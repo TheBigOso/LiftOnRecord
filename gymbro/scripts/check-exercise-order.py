@@ -102,7 +102,7 @@ async def today_plan(pg, tag):
     ok(text.startswith('Today: ') and 'Chest' in text and 'Back' in text, f'{tag}: today line reads {text!r}')
     ok(info['line']['top'] < info['back']['top'] < info['sets']['top'], f'{tag}: today line, button and sets not in that order')
     await pg.click(f'{ROOT} [data-testid="today-plan-back"]'); await pg.wait_for_timeout(900)
-    on = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="step-groups"]'); return e ? e.getAttribute('aria-selected') : null; }""")
+    on = await pg.evaluate("""() => String([...document.querySelectorAll('[data-testid="screen-4"] [data-testid="muscle-groups"]')].some(e => e.getBoundingClientRect().height > 0))""")
     ok(on == 'true', f'{tag}: Back to muscle groups did not open the muscle group step ({on})')
     kept = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="picked-count"]'); return e ? e.innerText : ''; }""")
     ok('4' in kept or kept == '', f'{tag}: today\'s exercises not kept ({kept!r})')

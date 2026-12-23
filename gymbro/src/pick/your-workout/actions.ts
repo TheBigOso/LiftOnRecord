@@ -117,6 +117,8 @@ export function startNewWorkout(session: Session) {
     planned[id] = rows.map((row) => ({ ...row, done: false }));
   }
   finishWorkout({ ...session, pickedExercises: done.length > 0 ? done : picks });
+  // Finish clears the picks; these are the new workout's.
+  setPicked(picks);
   setTodayWorkout({ sets: planned, startedAt: Date.now(), currentExercise: picks[0] });
   setSession({ workoutInProgress: true });
   setView({ openSet: null, panelOpen: false });

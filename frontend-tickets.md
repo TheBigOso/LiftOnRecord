@@ -8432,3 +8432,27 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-329.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-329.2 Function review: go through each function review line and record the result.
+
+## GYM-341 Pick exercises: nothing selected at the start, and a shorter top
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-22 (voice, on the Pixel): "for whatever reason, there was two that was already selected: the barbell bench press and the pull up. Nothing should be selected there." "There's too much clutter up top." "No, remove groups and exercises. That whole line up there." "it should say chest and back or whatever today is. And then change should be in the middle. And then another button to the right that brings me back to the muscles." "have a button that will collapse this filter." "I want to be able to see my starred items up top." Starred only "could just be like a button. Just like picked only."
+- How to build it: the step line is gone while Your workout is hidden. The shared `DayRow` (GYM-343) shows today's muscles, Change and Muscles. "Search and filters" opens and closes the muscle group, equipment, search box, Picked only, Starred only and Search all; it starts closed, and closing keeps what is set.
+- The sample stars are only in builds for the check scripts. Stars are kept on the phone. Finish and Stop clear the picks, and picks from an earlier day are dropped at start unless a workout is going. Back to the workout after Finish brings its picks back.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Change, Muscles, opening and closing the filters, each filter, a star after a restart, picks after Finish and Stop. `gymbro/scripts/check-pick-top.py` covers them.
+- Edge cases: closing the filters with a search on, picks from an earlier day, a workout in progress overnight.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Top row: names today's muscles, and both buttons lead back to them.
+- Search and filters: starts closed and never loses what is set.
+**Acceptance**
+- [ ] Does a new workout start with nothing selected and no stars the person did not add?
+- [ ] Are starred exercises near the top?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-341.1 has passed.
+**Skill tasks**
+- [ ] GYM-341.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-341.2 Function review: go through each function review line and record the result.
