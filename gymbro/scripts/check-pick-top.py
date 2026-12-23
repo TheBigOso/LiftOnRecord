@@ -4,7 +4,8 @@
   2 Search and filters starts closed; opening shows the filters, closing keeps them on, says how many, and shows results.
   3 Picked only, Starred only and Search all sit on one line.
   4 Finishing or stopping a workout leaves nothing picked for the next one; Back to the workout brings the picks back.
-  5 REAL=http://... (an export WITHOUT EXPO_PUBLIC_TEST_BUILD): no star and no pick at first; a star survives a reload.
+  5 REAL=http://... (an export WITHOUT EXPO_PUBLIC_TEST_BUILD): no star and no pick at first, on
+    exercises or muscle groups; both kinds of star survive a reload.
 
     GYM_BASE=http://localhost:8102 REAL=http://localhost:8103 python3 scripts/check-pick-top.py phone 1 [screenshots folder]
 """
@@ -69,6 +70,11 @@ async def one(pg, size):
 
 async def real(pg, size):
     await pg.goto(REAL + '/pick-exercises', wait_until='networkidle'); await pg.wait_for_timeout(600)
+    group_stars = lambda: pg.locator('[data-testid="screen-4"] [data-testid^="star-"][aria-label^="Unstar"]').count()
+    ok(await pg.locator(T('star-Legs')).count() == 1 and await group_stars() == 0, f'{size} real build starts with {await group_stars()} starred muscle groups')
+    await pg.click(T('star-Legs')); await pg.wait_for_timeout(200)
+    ok(await group_stars() == 1, f'{size} starring Legs did not show')
+    await shot(pg, 'real-groups', size)
     async def open_chest():
         await pg.click(T('group-Chest')); await pg.click(T('group-Back')); await pg.click(T('next-pick')); await pg.wait_for_timeout(400)
     stars = lambda: pg.locator('[data-testid="screen-4"] [data-testid^="ex-star-"][aria-label^="Remove"]').count()
@@ -77,7 +83,10 @@ async def real(pg, size):
     bar = await box(pg, 'today-bar'); ok(0 <= bar['y'] < 200, f"{size} the step opens scrolled down: the top row is at {bar['y']}")
     await shot(pg, 'real-start', size)
     third = pg.locator('[data-testid="screen-4"] [data-testid^="ex-star-"]').nth(3); name = await third.get_attribute('data-testid'); await third.click()
-    await pg.wait_for_timeout(700); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(700); await open_chest()
+    await pg.wait_for_timeout(700); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(700)
+    first = await pg.locator('[data-testid="screen-4"] [data-testid^="group-"]').first.get_attribute('data-testid')
+    ok(await group_stars() == 1 and first == 'group-Legs', f'{size} the starred muscle group did not survive a reload at the top: {first}')
+    await open_chest()
     ok(await stars() == 1 and await pg.locator('[data-testid="screen-4"] [data-testid^="ex-star-"]').first.get_attribute('data-testid') == name, f'{size} the star did not survive a reload at the top')
 
 async def run(size, reps):

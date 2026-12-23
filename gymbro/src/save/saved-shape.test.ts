@@ -157,7 +157,9 @@ test('a new day starts with nothing picked, unless a workout is going (GYM-341)'
 
 test('stars come back, and a copy from before they were saved does not touch them (GYM-341)', () => {
   const loop = aLoop();
-  const starred: SavedLoop = { ...loop, session: { ...loop.session, starredExercises: ['push-up'] } };
+  const starred: SavedLoop = { ...loop, session: { ...loop.session, starredExercises: ['push-up'], starredGroups: ['Legs'] } };
   assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredExercises, ['push-up']);
+  assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredGroups, ['Legs']);
+  assert.equal('starredGroups' in sessionAtStart(loop, loop.savedAt), false);
   assert.equal('starredExercises' in sessionAtStart(loop, loop.savedAt), false);
 });

@@ -83,6 +83,7 @@ function snapshotNow(): SavedLoop {
       plannedDays: session.plannedDays,
       plannedSaved: session.plannedSaved,
       starredExercises: session.starredExercises,
+      starredGroups: session.starredGroups,
     },
     saved: { saved: saved.saved, removed: saved.removed, lastDone: saved.lastDone },
   });

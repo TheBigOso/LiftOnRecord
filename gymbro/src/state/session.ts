@@ -149,7 +149,8 @@ function startingSession(): Session {
     goal: 'muscle size',
     noAdsToday: false,
     selectedGroups: [],
-    starredGroups: ['Chest', 'Back'],
+    // Sample stars are for the check scripts only, the same as starredExercises below (GYM-341).
+    starredGroups: builtForChecks ? ['Chest', 'Back'] : [],
     pickedToday: {},
     pickedExercises: [],
     addExercisesAsk: false,
