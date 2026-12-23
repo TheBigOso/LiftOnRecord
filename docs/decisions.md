@@ -655,3 +655,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-22 and 2026-12-23 (voice on the Pixel, then a tap: naming workouts)
 - Ryan likes the names under Saved workouts ("push day", "leg back glutes day"). At Recent workouts: "we're gonna have to have a way to name our workouts." Asked where, he chose "Build it, name at the finish": an optional name box after Finish, and Recent workouts lists whole workouts. This replaces single exercises in that list (GYM-14, GYM-87, GYM-305). (GYM-344)
+
+## 2026-12-23 (merging what he tried in Expo Go)
+- After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).
