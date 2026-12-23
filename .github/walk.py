@@ -82,29 +82,52 @@ tap('Build a workout|start-workout')
 tap('group-Chest')
 tap('group-Back')
 tap('next-pick', scrolls=0)
-picked = 0
+seen = set()
 for _ in range(8):
     for a in nodes():
-        if a.get('resource-id', '').startswith('ex-pick-') and a['b'][3] < 1750 and picked < 3:
+        rid = a.get('resource-id', '')
+        if rid.startswith('ex-pick-') and rid not in seen and a['b'][1] > 300 and a['b'][3] < 1750 and len(seen) < 3:
             l, t, r, b = a['b']
-            adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1)
-            picked += 1
-            print('picked', a['resource-id'])
-    if picked >= 3: break
-    adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '300'); time.sleep(1)
+            adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
+            seen.add(rid)
+            print('picked', rid)
+            break
+    else:
+        adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '300'); time.sleep(1)
+    if len(seen) >= 3: break
 shot('picked')
 alive('picking exercises')
 tap('lets-go', scrolls=0, wait=8)
 for i in range(4):
     time.sleep(6); shot(f'exercise-page-{i}'); alive('opening the exercise page')
 print('memory', adb('shell', 'dumpsys', 'meminfo', APP)[:1800])
+def scroll(times, up=False):
+    y = ('900', '1500') if up else ('1500', '900')
+    for _ in range(times): adb('shell', 'input', 'swipe', '540', y[0], '540', y[1], '300'); time.sleep(0.7)
+
 for e in range(3):
-    for s in range(3): tap(r'Log set \d.*|log-set', scrolls=0, must=(e == 0 and s == 0), wait=2)
-    if e < 2:
-        tap(r'Next exercise.*|strip-next', scrolls=0, wait=12)
-tap('strip-finish|finish-workout|Finish the workout', wait=5)
+    print('exercise', e + 1, [a.get('text') for a in nodes() if a.get('resource-id') in ('exercise-name', 'strip-count')])
+    for s in (1, 2, 3): tap(f'set-{s}', scrolls=4, wait=2)
+    print('sets', [a.get('text') for a in nodes() if a.get('resource-id') in ('sets-summary', 'logbar-all-done')])
+    for i in range(12):
+        if find('model-player|model-drag'): break
+        scroll(1)
+    scroll(1); time.sleep(6); shot(f'model-{e + 1}a'); time.sleep(1); shot(f'model-{e + 1}b')
+    print('model error shown:', bool(find('model-error')), '| model on screen:', bool(find('model-player|model-drag')))
+    alive('playing the 3D animation')
+    scroll(10, up=True)
+    if e < 2: tap('strip-next', scrolls=0, wait=8)
+tap('strip-finish|finish-workout', wait=5)
 shot('after-finish')
-print([a.get('text') for a in nodes() if a.get('text')])
-time.sleep(5)
+print('after finish', [a.get('text') for a in nodes() if a.get('text')])
 alive('finishing')
+adb('shell', 'am', 'force-stop', APP); time.sleep(2)
+adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+for _ in range(20):
+    time.sleep(2)
+    if find('week-summary'): break
+start_pid = pid()
+shot('reopened')
+print('reopened', [a.get('text') or a.get('content-desc') for a in nodes() if a.get('text') or a.get('content-desc')])
+alive('reopening')
 finish(0, 'the whole walk finished with the app still running')
