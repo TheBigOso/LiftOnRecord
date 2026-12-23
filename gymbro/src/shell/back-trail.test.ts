@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { backTargetFor, exercisesBackToMuscleGroup, longest, muscleGroupBack, nextTrail, pickStepNames, trailChange } from './back-trail';
+import { backTargetFor, exercisesBackToMuscleGroup, longest, muscleGroupBack, nextTrail, phoneBack, pickStepNames, trailChange } from './back-trail';
 import { activeNavKey, allMainButtons, allMenuLines, mainButtons, menuLines, screens, type ScreenInfo } from './routes';
 import { areaHidden, hiddenAreaForPath, hiddenScreenAreas, mainPlaceHidden, menuLineHidden } from '@/slim/slim-loop';
 
@@ -221,4 +221,35 @@ test('Back on the exercise step returns to the Muscle group page only when it wa
   assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.pick]), false, 'a fresh load');
   // Going back to the page cuts the trail, so Back never loops.
   assert.deepEqual(nextTrail(trail, P.muscle, 'back'), [P.muscle]);
+});
+
+/** What the phone's back button does on `screen`, with nothing special going on unless `over` says so. */
+const pressBack = (screen: ScreenInfo | undefined, trail: string[], over: Partial<Parameters<typeof phoneBack>[1]> = {}) =>
+  phoneBack(screen, { ...state(trail), exercisesFrom: 'groups', startWorkoutFlow: false, ...over });
+
+test("the phone's back button goes where the back button on the screen goes, and never closes the app there (GYM-248.3)", () => {
+  assert.deepEqual(pressBack(s.stats, [P.home, P.stats]), { path: P.home }, 'the bug: Stats from Home closed the app');
+  for (const screen of Object.values(s)) {
+    if (!screen.back) continue;
+    for (const trail of [[], [screen.path], [P.home, screen.path], [P.home, P.profile, P.stats, screen.path]]) {
+      const target = backTargetFor(screen, trail, 'groups');
+      assert.deepEqual(pressBack(screen, trail), { path: target?.path }, `${screen.name} from ${trail.join(' ')}`);
+    }
+  }
+});
+
+test("the phone's back button on a main place goes Home, and only Home itself is left to the phone (GYM-248.3)", () => {
+  for (const button of allMainButtons) {
+    if (button.path === P.home) continue;
+    assert.deepEqual(pressBack(s[Object.keys(s).find((key) => s[key].path === button.path) ?? ''], [P.home, button.path]), { path: P.home }, button.label);
+  }
+  assert.deepEqual(pressBack(undefined, [P.home]), { path: P.home }, 'an address that is no screen');
+  for (const screen of [s.home, s.menu, s.signIn, s.ad]) assert.equal(pressBack(screen, [P.home]), undefined, `${screen.name} is left to the phone`);
+});
+
+test("the phone's back button goes back one step inside Start workout (GYM-248.3)", () => {
+  assert.deepEqual(pressBack(s.muscleGroup, [P.pick, P.muscle], { startWorkoutFlow: true }), { path: P.pick });
+  assert.deepEqual(pressBack(s.pickExercises, [P.pick], { pickStep: 'exercises' }), { pickStep: 'groups' });
+  assert.deepEqual(pressBack(s.pickExercises, [P.muscle, P.pick], { pickStep: 'exercises', exercisesFrom: 'muscle-group' }), { path: P.muscle });
+  assert.deepEqual(pressBack(s.pickExercises, [P.pick], { pickStep: 'workout' }), { pickStep: 'exercises' });
 });

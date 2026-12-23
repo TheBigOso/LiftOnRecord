@@ -4667,7 +4667,7 @@ Ideas for later; explore before committing.
 **Skill tasks**
 - [x] GYM-248.1 `skill:expo-app` Trail moves forward and cuts back; Pick exercises remembers the step it was left on; sheets and in-screen backs go back through the trail.
 - [x] GYM-248.2 `skill:qa` scripts/check-back.py walks every screen and sheet and asserts each Back target and label.
-- [ ] GYM-248.3 `skill:qa` Follow-up validation on a phone build: the Android back button and the iOS back swipe do the same as the back button (built from the same trail; only checked on the web so far).
+- [ ] GYM-248.3 `skill:qa` Follow-up validation on a phone build: the Android back button and the iOS back swipe do the same as the back button (built from the same trail; only checked on the web so far). Android half built and checked on an emulator 2026-12-23 (`docs/changes/GYM-248-android-back/`); the iOS back swipe is still open.
 
 ---
 

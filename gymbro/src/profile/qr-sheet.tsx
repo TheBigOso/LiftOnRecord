@@ -12,6 +12,7 @@ import { Icon } from '@/components/icon';
 import { colors, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useCoverFrame } from '@/shell/frame-cover';
+import { useCloseOnPhoneBack } from '@/shell/phone-back';
 import { useSession } from '@/state/session';
 
 import { setProfile, useProfile } from './store';
@@ -49,6 +50,7 @@ export function QrSheet({ onClose }: { onClose: () => void }) {
   const size = useScreenSize();
   const [message, setMessage] = useState('');
   useCoverFrame(true);
+  useCloseOnPhoneBack(onClose);
   const dialogRef = useDialogFocus(onClose);
   const cells = pattern(`${session.profileName}:${profile.qrVersion}`);
   const cell = size === 'phone' ? 9 : 10;
