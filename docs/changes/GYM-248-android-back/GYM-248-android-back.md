@@ -14,7 +14,9 @@ Opening Stats, Profile or Workout history from Home uses `dismissTo`, which repl
 - On the exercise step of Pick exercises it goes back to muscle groups, like the button on the page. Before, it jumped to Home.
 - Only Home closes the app. The Menu and the sheets close first, as before; My QR code in Profile now does too.
 
-![](before-after-phone.jpg)
+The new version: Stats, then Home after pressing back. There is no picture of the old version closing, because the emulator hung on that run.
+
+![](after-phone.jpg)
 
 ## Files
 `src/shell/phone-back.ts` (new), `src/shell/back-trail.ts`, `src/shell/back-trail.test.ts`, `src/shell/shell.tsx`, `src/profile/qr-sheet.tsx`, all in `gymbro/`.
@@ -25,6 +27,7 @@ Opening Stats, Profile or Workout history from Home uses `dismissTo`, which repl
 
 ## Not done yet
 - My QR code was not pressed on the emulator.
+- No side by side picture with the old version.
 - Not tried on a real phone. The back swipe was not tried separately; Android sends it as the same back press.
 - iPhone: the back swipe is not covered by this change, so GYM-248.3 stays open for it.
 - Owed before the merge: tablet size, the full 10 runs, and the independent validation.
