@@ -79,6 +79,9 @@ def front():
 def where():
     if not front(): return 'APP CLOSED'
     ns = nodes()
+    if any(a.get('resource-id') == 'android:id/aerr_wait' for a in ns):  # the emulator itself was slow
+        w = find('android:id/aerr_wait'); l, t, r, b = w['b']
+        adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(5); return where()
     ids = [a.get('resource-id', '') for a in ns]
     if 'screen-13' in ids: return 'Menu'
     if 'day-sheet' in ids: return 'Day sheet'
@@ -122,8 +125,9 @@ def one(name, want, *taps):
 adb('install', sys.argv[1], check=True)
 adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
 adb('logcat', '-b', 'all', '-c')
-launch(); shot('home')
+launch(); where(); shot('home')
 if where() != 'Home': finish(1, 'Home did not open: ' + where())
+one('Stats block on Home', 'Home', 'home-stats')
 one('Menu', 'Home', 'menu-button')
 one('Stats from the Menu', 'Home', 'menu-button', 'line-stats')
 one('Profile', 'Home', 'profile-button')
@@ -133,6 +137,7 @@ one('History', 'Home', 'week-title')
 one('Day sheet', 'Home', 'week-day-3')
 one('Muscle group tab', 'Home', 'main-muscle')
 one('Workout tab', 'Home', 'main-workout')
+one('Muscle group opened from the Workout tab', 'Pick exercises, groups step', 'main-workout', 'start-workout-flow')
 # The whole way into a workout, then back out of it one press at a time.
 home()
 if step('home-start-workout', 'group-Chest', 'next-pick'):
@@ -147,14 +152,13 @@ if step('home-start-workout', 'group-Chest', 'next-pick'):
     back('Workout', 'Pick exercises, exercise step')
     back('Exercise step', 'Muscle group')
     back('Muscle group opened from Home', 'Home')
-one('Muscle group opened from the Workout tab', 'Pick exercises, groups step', 'main-workout', 'start-workout-flow')
 # Log one set and finish, then the case Ryan hit: the stats on Home, then back.
 home()
 step('main-workout'); time.sleep(5)
 if not find('set-done-1'): tap('set-1', scrolls=5, wait=1.5, low=1900, must=False)
 tap('set-done-1', scrolls=5, wait=2, low=1850, must=False)
 if step('strip-finish|finish-workout'): time.sleep(3); back('Page after Finish', 'Home')
-one('Stats from See stats on Home', 'Home', 'see-stats')
+one('Stats block on Home after a workout', 'Home', 'home-stats')
 home(); back('Home', 'APP CLOSED')
 print('SUMMARY')
 for ok, name, a, b, want in rows: print('ok ' if ok else 'BAD', '|', name, '|', a, '->', b, '| want', want)
