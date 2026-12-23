@@ -28,7 +28,8 @@ EXERCISES = {
     'dumbbell-pendlay-row': ['SePa6ADv1gM', 'fFdEw3f6WaA'],
 }
 IDS = list(EXERCISES)
-URL = f'{BASE}/workout?exercises={",".join(IDS)}'
+# "Watch it done" is off the page for now (GYM-332); ?slim=off shows it in a test build so it stays checked.
+URL = f'{BASE}/workout?exercises={",".join(IDS)}&slim=off'
 OFFLINE = 'No connection. The video will play when you are back online.'
 LOADING = 'Loading the video...'
 STANDIN = os.environ.get('GYM_YT_STANDIN') == '1'

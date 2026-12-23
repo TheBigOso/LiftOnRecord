@@ -21,6 +21,8 @@ import {
   favoriteId,
   lastTimeFromRows,
   loadHistory,
+  renameWorkout,
+  workoutsFromSessions,
   logPickedSet,
   recordsFromRows,
   sessionExerciseId,
@@ -39,6 +41,7 @@ import {
   saveWorkoutInProgress,
   stableId,
   stopWorkout,
+  discardWorkout,
   todayPicks,
   unlikeComment,
   workoutInProgress,
@@ -572,6 +575,38 @@ test('GYM-92.3: the workout in progress survives a restart, and stopping twice n
   assert.equal(checked(), 3);
 });
 
+test("Cancel, don't save workout: a finished workout and its sets are removed on the server too", async () => {
+  const db = new FakeDb();
+  const phone = setup({ db });
+  const at = phone.clock.now();
+  const sets = { bench: [{ weight: 60, unit: 'kg' as const, reps: 10, done: true }, { weight: 65, unit: 'kg' as const, reps: 8, done: false }] };
+  const ids = ['00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000000a2'];
+  for (const id of ids) {
+    await saveWorkoutInProgress(phone.engine, USER, { id, day: '2026-12-21', name: '', groups: ['Chest'], startedAt: at, currentExercise: 'bench', sets });
+    await stopWorkout(phone.engine, USER, id, 'finished', at + 1000);
+  }
+  await drain(phone.engine, phone.clock);
+  // GYM-344: a name typed after Finish reaches the server and changes nothing else.
+  const session = () => db.table(TABLES.workoutInProgress).get(ids[1]) as Row;
+  const before = { ...session() };
+  await renameWorkout(phone.engine, USER, ids[1], ' Push day ');
+  await drain(phone.engine, phone.clock);
+  assert.equal(session().name, 'Push day');
+  for (const key of ['status', 'finished_at', 'started_at', 'day']) assert.equal(session()[key], before[key], `${key} stays`);
+  await discardWorkout(phone.engine, USER, ids[0], phone.clock.now());
+  await discardWorkout(phone.engine, USER, ids[0], phone.clock.now());
+  await drain(phone.engine, phone.clock);
+  const live = (table: string, key: string, id: string) => [...db.table(table).values()].filter((r) => r[key] === id && !r.deleted_at).length;
+  assert.equal(live(TABLES.workoutInProgress, 'id', ids[0]), 0);
+  assert.equal(live(TABLES.setLogs, 'session_id', ids[0]), 0);
+  assert.equal(live(TABLES.sessionExercises, 'session_id', ids[0]), 0);
+  await renameWorkout(phone.engine, USER, ids[0], 'Too late');
+  await drain(phone.engine, phone.clock);
+  assert.equal(live(TABLES.workoutInProgress, 'id', ids[0]), 0, 'a name typed too late does not bring it back');
+  assert.equal(live(TABLES.workoutInProgress, 'id', ids[1]), 1, 'the other workout stays');
+  assert.equal(live(TABLES.setLogs, 'session_id', ids[1]), 2);
+});
+
 test('GYM-44.2 and GYM-89.5: picks and the standard pulled on a new device', async () => {
   const db = new FakeDb();
   const phone = setup({ db });
@@ -788,6 +823,23 @@ test('s7: history reads finished workouts page by page, newest first, one line p
   const failed = await loadHistory(async () => ({ data: null, error: { message: 'offline' } }), { today: '2026-12-08' });
   assert.deepEqual(failed, { ok: false, error: 'offline' });
   assert.equal(daysBetween('2026-11-30', '2026-12-08'), 8);
+});
+
+test('GYM-344: past workouts come back whole, with their names, whatever was done since', async () => {
+  const set = (id: string, exercise_id: string, set_number: number, more = {}) => ({ id, exercise_id, set_number, weight: 100, unit: 'lb', reps: 8, done: true, ...more });
+  const sessions = [
+    { id: 's2', day: '2026-12-08', name: ' Push day ', started_at: '2026-12-08T10:00:00Z', finished_at: '2026-12-08T10:40:00Z', set_logs: [set('b', 'bench', 2), set('a', 'bench', 1), set('c', 'dip', 1, { done: false })] },
+    { id: 's1', day: '2026-12-06', name: '', set_logs: [set('d', 'bench', 1), set('e', 'row', 1), set('f', 'curl', 1)], session_exercises: [{ exercise_id: 'curl', deleted_at: '2026-12-06' }] },
+    { id: 's0', day: '2026-12-05', name: 'Empty', set_logs: [set('g', 'bench', 1, { done: false })] },
+  ];
+  const past = workoutsFromSessions(sessions, '2026-12-08');
+  assert.deepEqual(past.map((w) => [w.id, w.name, w.daysAgo]), [['s2', 'Push day', 0], ['s1', '', 2]], 'one with nothing checked off is left out');
+  assert.equal(past[0].finishedAt - past[0].startedAt, 40 * 60000);
+  assert.deepEqual(past[0].exercises.map((e) => [e.exerciseId, e.sets.length]), [['bench', 2]]);
+  assert.deepEqual(past[1].exercises.map((e) => e.exerciseId), ['bench', 'row'], 'bench stays in the older workout too');
+  const loaded = await loadHistory(async () => ({ data: sessions, error: null }), { today: '2026-12-08' });
+  assert.ok(loaded.ok);
+  assert.deepEqual(loaded.workouts, past);
 });
 
 test('s7: last time, compare with last and records map from the server functions', () => {

@@ -30,11 +30,22 @@ export type SlimArea =
   | 'weightClass'
   | 'progressPhotos'
   | 'joining'
-  | 'developer';
+  | 'developer'
+  | 'exerciseJumps'
+  | 'exerciseRelated'
+  | 'exerciseVideos'
+  | 'exerciseSuggestions'
+  | 'exerciseComments'
+  | 'finishRecords'
+  | 'finishNote'
+  | 'finishShare'
+  | 'finishLeftOff'
+  | 'finishNotTrained'
+  | 'finishCloseEmpty';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
- * These are the areas Ryan named. Everything not listed here is part of the core loop and is never hidden.
+ * These are the areas Ryan named, on 2026-12-19 and 2026-12-21. Everything not listed here is part of the core loop and is never hidden.
  */
 const hiddenAreas: Record<SlimArea, boolean> = {
   /** The banner ad on Home and the Free plan ad screen (screen 2). */
@@ -55,6 +66,31 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   joining: true,
   /** The Developer panel (12) and its Menu line. */
   developer: true,
+  // Five parts of the Exercise page (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog ticket.
+  /** The row of jump buttons, Log sets to Comments (GYM-330). */
+  exerciseJumps: true,
+  /** "Easier, harder, similar", with Swap it in and Add it to today's workout (GYM-331). */
+  exerciseRelated: true,
+  /** "Watch it done": the YouTube videos and the box to add a link (GYM-332). */
+  exerciseVideos: true,
+  /** "Something wrong with this exercise?", the suggestion box (GYM-333). */
+  exerciseSuggestions: true,
+  /** Comments (GYM-334). */
+  exerciseComments: true,
+  // Five parts of the page after Finish (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog
+  // ticket. Stats opened any other way keeps Where you left off and Not trained lately.
+  /** Records: the new bests this workout set (GYM-335). */
+  finishRecords: true,
+  /** "Note about this workout" (GYM-336). */
+  finishNote: true,
+  /** "Share this workout" (GYM-337). */
+  finishShare: true,
+  /** "Where you left off" (GYM-338). Reopen workout, beside Done, opens the same exercise. */
+  finishLeftOff: true,
+  /** "Not trained lately" (GYM-339). */
+  finishNotTrained: true,
+  /** "Close without saving" on Nothing logged yet: Done under the card does the same (2026-12-21). */
+  finishCloseEmpty: true,
 };
 
 /**

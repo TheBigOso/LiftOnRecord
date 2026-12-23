@@ -5599,3 +5599,101 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-324.2 Function review: go through each function review line and record the result.
 - [ ] GYM-324.3 Ryan: attach liftonrecord.com to hosting at Hostinger, upload the page, make the support mailbox, add `https://liftonrecord.com/confirmed` and the `liftonrecord://sign-in` lines to Supabase's Redirect URLs (`site/README.md`).
 - [ ] GYM-324.4 Ryan: decide whether the repo is renamed from TheBigOso/MusclePicker.
+
+---
+
+## GYM-327 Go straight from picking exercises to the workout
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises, 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-21 (voice): "Between setting the like selecting the muscle groups and setting the reps, like brought me to another page like confirming my workout. Which I don't think we need", then "I want that removed." and "Save it for another time if we want it."
+- How to build it: one switch, `YOUR_WORKOUT_PAGE` in `gymbro/src/pick/your-workout/page-switch.ts`, off. The page's code stays. Let's go to the workout starts the workout. A saved workout, a workout idea and Give me a workout open the Workout page not started, with Start workout pinned at the bottom. With a workout going, Let's go and Use this workout ask "Add these to it, or start a new one?". A loaded plan's name ends with its own workout.
+- Bringing the page back is GYM-326 (backlog, issue 1056). This ticket replaces the end of the GYM-309 path, and the Your workout parts of GYM-51 and GYM-90, while the switch is off.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Let's go; loading a saved workout, a workout idea and Give me a workout; Start workout on the Workout page; Add to my workout, Start new, Cancel and Escape; Back from the Workout page. `gymbro/scripts/check-straight-to-workout.py` covers them.
+- Edge cases: nothing picked, a workout in progress, a loaded plan cleared and replaced, an old `?step=workout` address.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Let's go to the workout: starts the workout on the first exercise.
+- A loaded plan: opens not started, with Start workout in sight.
+- A running workout: never replaced without asking, and its checked sets are kept.
+**Acceptance**
+- [ ] Does picking exercises lead straight to the Workout page?
+- [ ] Can a saved or suggested workout be looked over before it starts?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-327.1 has passed.
+**Skill tasks**
+- [ ] GYM-327.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-327.2 Function review: go through each function review line and record the result.
+
+## GYM-329 Search box and double back arrow on Pick exercises
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-21 (chat, with a screenshot of the Exercises step): "there needs to be a search box ablge the serch alll excerisese and we need a dubble arrow in white that shows the user you are going to go back"
+- How to build it: `gymbro/src/pick/find-box.tsx`, right above the Picked only and Search all exercises row. Typing narrows the list on the page to matches from the whole library, so a result is picked in place. Name matches come before nickname matches, and today's muscle groups come first in each. The equipment, muscle group, starred and picked filters still apply. On tablet and computer the top bar's search box steps aside on this step, so there is one box. Search all exercises stays as it is.
+- While there is text in the box, the bar at the bottom is one slim row without Clear, so it does not cover the results (Claude's suggestion).
+- The double arrow is the `backDouble` icon, on Back to muscle groups here and on the Workout page.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: typing, Clear, Escape, picking a result, each filter with a search, Back to muscle groups. `gymbro/scripts/check-find-box.py` covers them.
+- Edge cases: no match, no muscle group chosen, Picked only with a search.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Search box: finds exercises outside today's muscle groups and picks them in place.
+- Back to muscle groups: goes back and keeps the picks.
+**Acceptance**
+- [ ] Is there one search box, right above Search all exercises?
+- [ ] Does the white double arrow show on Back to muscle groups?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-329.1 has passed.
+**Skill tasks**
+- [ ] GYM-329.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-329.2 Function review: go through each function review line and record the result.
+
+## GYM-341 Pick exercises: nothing selected at the start, and a shorter top
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-22 (voice, on the Pixel): "for whatever reason, there was two that was already selected: the barbell bench press and the pull up. Nothing should be selected there." "There's too much clutter up top." "No, remove groups and exercises. That whole line up there." "it should say chest and back or whatever today is. And then change should be in the middle. And then another button to the right that brings me back to the muscles." "have a button that will collapse this filter." "I want to be able to see my starred items up top." Starred only "could just be like a button. Just like picked only."
+- How to build it: the step line is gone while Your workout is hidden. The shared `DayRow` (GYM-343) shows today's muscles, Change and Muscles. "Search and filters" opens and closes the muscle group, equipment, search box, Picked only, Starred only and Search all; it starts closed, and closing keeps what is set.
+- The sample stars are only in builds for the check scripts. Stars are kept on the phone. Finish and Stop clear the picks, and picks from an earlier day are dropped at start unless a workout is going. Back to the workout after Finish brings its picks back.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: Change, Muscles, opening and closing the filters, each filter, a star after a restart, picks after Finish and Stop. `gymbro/scripts/check-pick-top.py` covers them.
+- Edge cases: closing the filters with a search on, picks from an earlier day, a workout in progress overnight.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Top row: names today's muscles, and both buttons lead back to them.
+- Search and filters: starts closed and never loses what is set.
+**Acceptance**
+- [ ] Does a new workout start with nothing selected and no stars the person did not add?
+- [ ] Are starred exercises near the top?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-341.1 has passed.
+**Skill tasks**
+- [ ] GYM-341.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-341.2 Function review: go through each function review line and record the result.
+
+## GYM-344 Name a workout, and see it in Recent workouts
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 6 Stats (after Finish) and 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-22 (voice): "we're gonna have to have a way to name our workouts." On 2026-12-23 he tapped "Build it, name at the finish".
+- How to build it: one optional box, "Name this workout", above Save as a workout. It names the finished workout itself (`renameFinished`, src/workout/store.ts), and in a server build `workout_sessions.name`. Recent workouts lists whole workouts by name, or by muscle groups and date when blank; a row opens its day in the sheet over Home.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: type a name and tap Done; clear it; name and Save as a workout; start from a named saved workout; Reopen workout and finish again; tap a recent workout; See all.
+- Edge cases: blank, 60 letters, offline, leaving without Done, Cancel right after typing, two workouts in one day, a second device, Free and Pro.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The name typed after Finish is the name on Home, on its day and after signing in again.
+- Recent workouts shows each workout once, newest first, with the right number of exercises.
+**Acceptance**
+- [ ] Can I name a workout after Finish and see that name in Recent workouts?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-344.1 has passed.
+**Skill tasks**
+- [ ] GYM-344.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-344.2 Function review: go through each function review line and record the result.

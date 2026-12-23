@@ -14,7 +14,7 @@ network and no browser. Everything here can be proved from the source and from n
    error_description goes through linkProblemMessage, and every message the auth layer can show is short and
    plain.
 5. The switches are written down. .env.example names both, with no value (no secret is ever committed).
-6. Home's Start workout button (GYM-97) and the Lift On Record wordmark (GYM-313 missed it) are in the source.
+6. Home's Build a workout button (GYM-97, GYM-328) and the Lift On Record wordmark (GYM-313 missed it) are in the source.
    scripts/check-home.py and scripts/check-shell.py prove them on screen in a browser.
 7. With --bundle DIR, a web export built with the SIGN-IN SWITCH ON: supabase-js is in it (sign-in really is
    wired), and the server adapters of the other fifteen areas are not, because each loads behind the literal
@@ -239,9 +239,10 @@ def env_example():
 
 def home_button_and_wordmark():
     home = read('src', 'app', '(main)', '(home)', 'index.tsx')
-    ok("testID=\"home-start-workout\"" in home, 'Home has no Start workout button (GYM-97)')
-    ok("variant=\"primary\"" in home, 'Home\'s Start workout is not the primary (orange) button')
-    ok('screens.muscleGroup.path' in home, 'Home\'s Start workout does not open the Muscle group page')
+    ok("testID=\"home-start-workout\"" in home, 'Home has no Build a workout button (GYM-97, GYM-328)')
+    ok('label="Build a workout"' in home, 'Home\'s button does not say Build a workout (GYM-328)')
+    ok("variant=\"primary\"" in home, 'Home\'s Build a workout is not the primary (orange) button')
+    ok('screens.muscleGroup.path' in home, 'Home\'s Build a workout does not open the Muscle group page')
     # The same first step as the Workout screen's own Start workout.
     pick = read('src', 'pick', 'pick-screen.tsx')
     ok('screens.muscleGroup.path' in pick, 'the Workout screen\'s Start workout no longer opens the Muscle group page')

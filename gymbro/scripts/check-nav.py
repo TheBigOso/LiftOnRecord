@@ -146,8 +146,8 @@ async def menu_lines(pg):
 
 async def step_on(pg):
     """Which step of Pick exercises is selected."""
-    for step in ('groups', 'exercises', 'workout'):
-        if await attr(pg, S('step-' + step, 'screen-4'), 'aria-selected', 600) == 'true':
+    for step, part in (('groups', 'muscle-groups'), ('exercises', 'pick-exercises-step')):
+        if await shown(pg, S(part, 'screen-4'), 600):
             return step
     return None
 
@@ -249,12 +249,12 @@ async def run(size, reps):
             await shot(pg, size, '04-muscle-group-chest-picked', rep)
             ok(await tap(pg, S('next-pick', 'screen-14')), f'{size} 3 no Next')
             ok(await on(pg, '/pick-exercises') and await step_on(pg) == 'exercises', f'{size} 3 Next opened {await path(pg)} step {await step_on(pg)}')
-            ok(await text(pg, S('today-groups', 'screen-4')) == 'Chest', f'{size} 3 exercises are for {await text(pg, S("today-groups", "screen-4"))!r}')
+            ok(await text(pg, S('today-bar-line', 'screen-4')) == 'Chest', f'{size} 3 exercises are for {await text(pg, S("today-bar-line", "screen-4"))!r}')
             rows = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-row-"]')].filter(e=>e.getBoundingClientRect().height>0).length""")
             ok(rows > 0, f'{size} 3 no exercise rows for Chest')
             await shot(pg, size, '05-chest-exercises', rep)
             # Back returns to the Muscle group page, Chest still ticked, and still no back button there
-            ok(await tap(pg, S('back-to-groups', 'screen-4')), f'{size} 3 no Back on the exercise step')
+            ok(await tap(pg, S('today-bar-back', 'screen-4')), f'{size} 3 no Back on the exercise step')
             ok(await on(pg, '/muscle-group') and await shown(pg, S('screen-14')), f'{size} 3 Back from exercises opened {await path(pg)}')
             ok(await attr(pg, S('group-Chest', 'screen-14'), 'aria-checked') == 'true', f'{size} 3 Chest lost its tick after Back')
             ok(not await shown(pg, S('back-button'), 300), f'{size} 3 a back button shows outside the Start workout flow')
@@ -263,14 +263,14 @@ async def run(size, reps):
             if ok(first is not None, f'{size} 3 no group row under Not trained lately'):
                 await tap(pg, S(first, 'screen-14'))
                 ok(await on(pg, '/pick-exercises') and await step_on(pg) == 'exercises', f'{size} 3 {first} opened {await path(pg)} step {await step_on(pg)}')
-                await tap(pg, S('back-to-groups', 'screen-4'))
+                await tap(pg, S('today-bar-back', 'screen-4'))
                 ok(await on(pg, '/muscle-group'), f'{size} 3 Back from {first} opened {await path(pg)}')
             # the Workout button's own Muscle groups step still goes back to itself, not to the page
             await tap(pg, S('main-workout', frame))
             ok(await on(pg, '/pick-exercises') and await step_on(pg) == 'groups', f'{size} 3 Workout button opened {await path(pg)} step {await step_on(pg)}')
             await tap(pg, S('next-pick', 'screen-4'))
             ok(await step_on(pg) == 'exercises', f'{size} 3 Next on the Workout screen: step {await step_on(pg)}')
-            await tap(pg, S('back-to-groups', 'screen-4'))
+            await tap(pg, S('today-bar-back', 'screen-4'))
             ok(await path(pg) == '/pick-exercises' and await step_on(pg) == 'groups', f'{size} 3 Back on the Workout screen went to {await path(pg)} step {await step_on(pg)}')
             # by address, and a star still moves a group first
             await go(pg, '/muscle-group', '?noAds=1')
@@ -298,7 +298,7 @@ async def run(size, reps):
               const t=e.querySelector('[dir]');const s=getComputedStyle(t);return [getComputedStyle(e).backgroundColor,s.color,s.fontFamily+' '+s.fontWeight]}""")
             ok(look[0] == 'rgb(255, 122, 26)' and look[1] == 'rgb(0, 0, 0)' and 'bold' in look[2].lower().replace('700', 'bold'), f'{size} 4 Start workout look {look}')
             # the rest of the Workout screen is as it was
-            for part in ('step-switch', 'give-me-workout-card', 'muscle-groups', 'next-bar'):
+            for part in ('give-me-workout-card', 'muscle-groups', 'next-bar'):
                 ok(await shown(pg, S(part, 'screen-4'), 800), f'{size} 4 the Workout screen lost {part}')
             await shot(pg, size, '06-workout-start-workout', rep)
             ok(await tap(pg, S('start-workout-flow', 'screen-4')), f'{size} 4 Start workout not tappable')
@@ -310,19 +310,19 @@ async def run(size, reps):
             await tap(pg, S('group-Legs', 'screen-14'))
             ok(await tap(pg, S('next-pick', 'screen-14')), f'{size} 4 no Next')
             ok(await on(pg, '/pick-exercises') and await step_on(pg) == 'exercises', f'{size} 4 Next opened {await path(pg)} step {await step_on(pg)}')
-            ok(await text(pg, S('today-groups', 'screen-4')) == 'Legs', f'{size} 4 exercises are for {await text(pg, S("today-groups", "screen-4"))!r}')
+            ok(await text(pg, S('today-bar-line', 'screen-4')) == 'Legs', f'{size} 4 exercises are for {await text(pg, S("today-bar-line", "screen-4"))!r}')
             await shot(pg, size, '08-start-flow-pick-exercises', rep)
-            # pick the first exercise, then Your workout
+            # pick the first exercise; there is no step line (GYM-341)
             row = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             picked = row is not None and await tap(pg, S(row, 'screen-4'))
             ok(picked, f'{size} 4 no exercise row to pick ({row})')
-            ok(await tap(pg, S('step-workout', 'screen-4')), f'{size} 4 no Your workout step')
-            ok(await step_on(pg) == 'workout' and await shown(pg, S('back-to-exercises', 'screen-4')), f'{size} 4 Your workout did not open: step {await step_on(pg)}')
-            await shot(pg, size, '09-start-flow-your-workout', rep)
-            # Back, one step each time
-            ok(await tap(pg, S('back-to-exercises', 'screen-4')), f'{size} 4 no Back on Your workout')
-            ok(await path(pg) == '/pick-exercises' and await step_on(pg) == 'exercises', f'{size} 4 Back from Your workout: {await path(pg)} step {await step_on(pg)}')
-            ok(await tap(pg, S('back-to-groups', 'screen-4')), f'{size} 4 no Back on Pick exercises')
+            ok(not await shown(pg, S('step-switch', 'screen-4'), 300), f'{size} 4 the step line is still there')
+            # Let's go starts the workout; Back returns to the exercise step
+            ok(await tap(pg, S('lets-go', 'screen-4')) and await on(pg, '/workout'), f'{size} 4 Lets go opened {await path(pg)}')
+            await shot(pg, size, '09-start-flow-workout', rep)
+            ok(await tap(pg, S('back-button')), f'{size} 4 no back button on the Workout page')
+            ok(await on(pg, '/pick-exercises') and await step_on(pg) == 'exercises', f'{size} 4 Back from the Workout page: {await path(pg)} step {await step_on(pg)}')
+            ok(await tap(pg, S('today-bar-back', 'screen-4')), f'{size} 4 no Back on Pick exercises')
             ok(await on(pg, '/muscle-group') and await shown(pg, S('screen-14')), f'{size} 4 Back from Pick exercises opened {await path(pg)}')
             ok(await attr(pg, S('group-Legs', 'screen-14'), 'aria-checked') == 'true', f'{size} 4 Legs lost its tick')
             ok(await attr(pg, S('back-button'), 'aria-label') == 'Back to Workout', f'{size} 4 the Muscle group page lost its back button after one round')
@@ -334,6 +334,9 @@ async def run(size, reps):
             ok(await on(pg, '/muscle-group') and not await shown(pg, S('back-button'), 300), f'{size} 4 the page keeps a back button after the flow ended')
             # Start workout a second time opens the page again
             await tap(pg, S('main-workout', frame))
+            # Let's go started a workout above (GYM-327), so the button opens it; its Back to muscle groups opens Pick exercises
+            ok(await on(pg, '/workout'), f'{size} 4 Workout button with a workout going opened {await path(pg)}')
+            await tap(pg, S('today-plan-back', 'screen-5'))
             await on(pg, '/pick-exercises')
             await tap(pg, S('start-workout-flow', 'screen-4'))
             ok(await on(pg, '/muscle-group'), f'{size} 4 second Start workout opened {await path(pg)}')

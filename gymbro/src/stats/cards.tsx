@@ -4,11 +4,11 @@
  * (GYM-65, GYM-76, GYM-94, GYM-139 to GYM-146, GYM-202).
  */
 
-import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { areaHidden } from '@/slim/slim-loop';
+import { Sheet } from '@/social/sheet';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
 import { Toggle } from './controls';
@@ -168,29 +168,43 @@ export function SaveButton({ savedAs, onSave }: { savedAs: string | undefined; o
 }
 
 /**
- * Save as a workout on the finish path (GYM-253, GYM-192): an optional name, then the button. Blank keeps the
- * name from Your workout, else the list shows the muscle groups and date. Once saved, a link opens Saved workouts.
+ * The finish path (GYM-344, Ryan, 2026-12-22: "we're gonna have to have a way to name our workouts"): one optional
+ * name for the workout just finished, then Save as a workout, which uses the same name. The name is kept as it is
+ * typed, so Done, Back or the bottom bar never lose it. Blank shows the muscle groups and date.
  */
 export function SaveAsWorkout({
   savedAs,
-  startName,
+  name,
   fallbackName,
+  onName,
   onSave,
   onOpenSaved,
 }: {
   savedAs: string | undefined;
-  /** The name typed on Your workout, if any. */
-  startName: string;
-  /** What the list shows when the name is left blank. */
+  /** The workout's own name, already filled in when it was started from a named saved workout. */
+  name: string;
+  /** What the lists show when the name is left blank. */
   fallbackName: string;
-  onSave: (name: string) => void;
+  onName: (name: string) => void;
+  onSave: () => void;
   onOpenSaved: () => void;
 }) {
-  const [name, setName] = useState(startName);
-  if (savedAs) {
-    return (
-      <View style={styles.saveWrap}>
-        <SaveButton savedAs={savedAs} onSave={() => {}} />
+  return (
+    <View style={styles.saveWrap}>
+      <Text style={type.label}>Name this workout (optional)</Text>
+      <TextInput
+        value={name}
+        onChangeText={onName}
+        placeholder={fallbackName}
+        placeholderTextColor={colors.textMuted}
+        maxLength={60}
+        accessibilityLabel={`Name this workout. Leave it blank to list it as ${fallbackName}.`}
+        testID="stats-save-name"
+        returnKeyType="done"
+        style={styles.nameInput}
+      />
+      <SaveButton savedAs={savedAs} onSave={onSave} />
+      {savedAs ? (
         <Pressable
           accessibilityRole="link"
           accessibilityLabel="Open Saved workouts"
@@ -199,25 +213,7 @@ export function SaveAsWorkout({
           style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
           <Text style={styles.linkText}>Open Saved workouts</Text>
         </Pressable>
-      </View>
-    );
-  }
-  return (
-    <View style={styles.saveWrap}>
-      <Text style={type.label}>Name it (optional)</Text>
-      <TextInput
-        value={name}
-        onChangeText={setName}
-        placeholder={fallbackName}
-        placeholderTextColor={colors.textMuted}
-        maxLength={60}
-        accessibilityLabel={`Workout name. Leave it blank to save it as ${fallbackName}.`}
-        testID="stats-save-name"
-        returnKeyType="done"
-        onSubmitEditing={() => onSave(name)}
-        style={styles.nameInput}
-      />
-      <Button label="Save as a workout" variant="secondary" testID="stats-save" onPress={() => onSave(name)} />
+      ) : null}
     </View>
   );
 }
@@ -256,31 +252,42 @@ export function RecordsCard({ records, units }: { records: FinishRecord[]; units
   );
 }
 
-/** Finish with nothing checked off (GYM-253): nothing counts, so the choice is to go back or close it. */
+/**
+ * Finish with nothing checked off (GYM-253): nothing counts, so the choice is to go back or close it.
+ * Done, full width under the card (Ryan, 2026-12-21: "we need a done button"), does the same as Close without saving,
+ * which is hidden so there is only one of them.
+ */
 export function NothingLoggedCard({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
   return (
-    <Card testID="stats-nothing-logged">
-      <Text accessibilityRole="header" style={type.title}>
-        Nothing logged yet
-      </Text>
-      <Text style={type.body}>
-        {areaHidden('leaderboard')
-          ? 'No sets were checked off, so this workout does not count toward your stats.'
-          : 'No sets were checked off, so this workout does not count toward your stats or the Leaderboard.'}
-      </Text>
-      <Button label="Back to the workout" variant="primary" testID="stats-back-to-workout" onPress={onBack} />
-      <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
-    </Card>
+    <>
+      <Card testID="stats-nothing-logged">
+        <Text accessibilityRole="header" style={type.title}>
+          Nothing logged yet
+        </Text>
+        <Text style={type.body}>
+          {areaHidden('leaderboard')
+            ? 'No sets were checked off, so this workout does not count toward your stats.'
+            : 'No sets were checked off, so this workout does not count toward your stats or the Leaderboard.'}
+        </Text>
+        <Button label="Back to the workout" variant="primary" testID="stats-back-to-workout" onPress={onBack} />
+        {areaHidden('finishCloseEmpty') ? null : (
+          <Button label="Close without saving" variant="secondary" testID="stats-close-empty" onPress={onClose} />
+        )}
+      </Card>
+      <Button label="Done" variant="primary" testID="stats-done-empty" onPress={onClose} />
+    </>
   );
 }
 
-/** Shown only when Stats opens from Finish (GYM-76): note, Share, Back to the workout, Save as a workout. */
+/**
+ * Shown only when Stats opens from Finish (GYM-76): note, Save as a workout, Share. The note (GYM-336) and Share
+ * (GYM-337) are hidden for now, which leaves Save as a workout, and then the card needs no title of its own.
+ */
 export function FinishUpCard({
   note,
   share,
   onNote,
   onShare,
-  onBack,
   save,
   onShareNow,
   shareMessage,
@@ -289,33 +296,40 @@ export function FinishUpCard({
   share: boolean;
   onNote: (text: string) => void;
   onShare: (next: boolean) => void;
-  onBack: () => void;
   /** The Save as a workout block (the name box and the button). */
   save: React.ReactNode;
   /** Share this workout through the share sheet (GYM-253). */
   onShareNow: () => void;
   shareMessage: string;
 }) {
+  const showNote = !areaHidden('finishNote');
+  const showShare = !areaHidden('finishShare');
   return (
     <Card testID="stats-finish-up">
-      <Text accessibilityRole="header" style={type.heading}>
-        Finish up this workout
-      </Text>
-      <Text style={type.label}>Note about this workout</Text>
-      <TextInput
-        value={note}
-        onChangeText={onNote}
-        placeholder="How did it feel?"
-        placeholderTextColor={colors.textMuted}
-        multiline
-        maxLength={2000}
-        accessibilityLabel="Note about this workout. Only you can see it."
-        testID="stats-note"
-        style={styles.note}
-      />
-      <Text style={type.small}>Only you can see this note, even when the workout is shared.</Text>
+      {showNote || showShare ? (
+        <Text accessibilityRole="header" style={type.heading}>
+          Finish up this workout
+        </Text>
+      ) : null}
+      {showNote ? (
+        <>
+          <Text style={type.label}>Note about this workout</Text>
+          <TextInput
+            value={note}
+            onChangeText={onNote}
+            placeholder="How did it feel?"
+            placeholderTextColor={colors.textMuted}
+            multiline
+            maxLength={2000}
+            accessibilityLabel="Note about this workout. Only you can see it."
+            testID="stats-note"
+            style={styles.note}
+          />
+          <Text style={type.small}>Only you can see this note, even when the workout is shared.</Text>
+        </>
+      ) : null}
       {/* The slim app (GYM-314) hides Social, so there is no friends' activity to share to. "Share this workout"
-          below sends a link out of the app and stays. One line in src/slim/slim-loop.ts brings the toggle back. */}
+          below, which sends a link out of the app, has its own line (GYM-337). One line in src/slim/slim-loop.ts brings the toggle back. */}
       {areaHidden('social') ? null : (
         <Toggle
           label="Share to friends' activity"
@@ -326,14 +340,26 @@ export function FinishUpCard({
         />
       )}
       {save}
-      <Button label="Share this workout" variant="secondary" testID="stats-share-now" onPress={onShareNow} />
+      {showShare ? <Button label="Share this workout" variant="secondary" testID="stats-share-now" onPress={onShareNow} /> : null}
       {shareMessage ? (
         <Text accessibilityLiveRegion="polite" role="status" style={styles.shareMessage} testID="stats-share-message">
           {shareMessage}
         </Text>
       ) : null}
-      <Button label="Back to the workout" variant="secondary" testID="stats-back-to-workout" onPress={onBack} />
     </Card>
+  );
+}
+
+/** Asks once before a finished workout with checked sets is thrown away (Ryan, 2026-12-21). */
+export function DontSaveSheet({ sets, onKeep, onDiscard }: { sets: number; onKeep: () => void; onDiscard: () => void }) {
+  return (
+    <Sheet title="Don't save this workout?" onClose={onKeep} closeLabel="Keep the workout" closeTestID="dont-save-keep" testID="dont-save-sheet">
+      <Text style={type.body} testID="dont-save-text">
+        {sets === 1 ? 'The set you checked off' : `The ${sets} sets you checked off`} will be lost, and this workout {"won't"} count in your stats or history.
+      </Text>
+      <Button label="Keep the workout" variant="primary" testID="dont-save-keep" onPress={onKeep} />
+      <Button label="Don't save it" variant="secondary" testID="dont-save-yes" onPress={onDiscard} />
+    </Sheet>
   );
 }
 

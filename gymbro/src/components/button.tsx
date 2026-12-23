@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
+import { Icon, type IconName } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 
 type Variant = 'primary' | 'secondary' | 'quiet' | 'test';
@@ -12,6 +13,7 @@ export function Button({
   testID,
   style,
   lines,
+  icon,
   disabled = false,
 }: {
   label: string;
@@ -21,6 +23,8 @@ export function Button({
   style?: StyleProp<ViewStyle>;
   /** How many lines the label may take before it is cut. One by default (two for test buttons). */
   lines?: number;
+  /** A white picture before the label, such as the double arrow on a back button (GYM-329). */
+  icon?: IconName;
   /** Greyed out and not pressable (for example while "Send the confirmation again" waits, GYM-316). */
   disabled?: boolean;
 }) {
@@ -32,7 +36,8 @@ export function Button({
       testID={testID}
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [styles.base, styles[variant], pressed && !disabled && styles.pressed, disabled && styles.disabled, style]}>
+      style={({ pressed }) => [styles.base, styles[variant], icon && styles.withIcon, pressed && !disabled && styles.pressed, disabled && styles.disabled, style]}>
+      {icon ? <Icon name={icon} size={22} color={colors.text} /> : null}
       <Text
         numberOfLines={lines ?? (variant === 'test' ? 2 : 1)}
         style={[
@@ -83,6 +88,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  withIcon: { flexDirection: 'row', gap: spacing.sm },
   primary: { backgroundColor: colors.accent },
   secondary: { backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.line },
   quiet: { backgroundColor: colors.surface },

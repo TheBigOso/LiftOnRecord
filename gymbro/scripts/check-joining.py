@@ -1,20 +1,21 @@
 """Checks the joining pass (wave 2) in a real browser: the hookups between screens built by different streams.
 
 Flows walked:
-  1 Home -> Pick exercises -> Your workout -> Start -> Workout -> Finish -> Stats (time measured from the start)
+  1 Home -> Pick exercises -> Let's go -> Workout -> Finish -> Stats (time measured from the start)
     -> Save as a workout (Menu count goes up) -> Done -> Leaderboard after a workout (Back to Stats, no Resume bar)
     -> Ask the AI coach (critique card) -> Use this next time -> Saved workouts coach row "From your AI coach".
   2 Resume bar on another screen, clear of the bottom bar, Resume back to the Workout screen; Ask the coach fills "About".
   3 Back goes to where the person came from (Leaderboard -> Profile -> Back to Leaderboard), fixed back on a fresh load.
   4 Leaderboard privacy switch and opening sort are Profile's (one source).
   5 Locked card -> Go Pro?from= -> buy (test build) lands back; Menu plan line names the plan.
-  6 Workout settings ?from=: Menu line -> Save -> Menu with "Workout settings saved."; Home Change link carries from=/.
+  6 Workout settings ?from=: Menu line -> Save -> Menu with "Workout settings saved."; Home has no goal row (GYM-302).
   7 Profile Recently removed restores into Saved workouts. ?proEnds=0 reads "Pro ends today."
   8 Tablet and desktop: search box in the top bar on 2a, 7, 8, 10, 11; desktop side menu lines at least 44 px.
 
 Build a test build and serve it, then once per size:
     GYM_BASE=http://localhost:8130 python3 scripts/check-joining.py phone 1
 """
+import re
 import asyncio
 import json
 import os
@@ -51,6 +52,8 @@ async def el(pg, sel, wait=3000):
 async def tap(pg, sel, wait=3000):
     e = await el(pg, sel, wait)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(350)
     return True
 
@@ -117,8 +120,6 @@ async def run(size, reps):
             ok(len(picks) == 2, f'{size} fewer than two exercises to pick: {picks}')
             for t in picks: await tap(pg, S(t, 'screen-4'))
             ok(await tap(pg, S('lets-go', 'screen-4')), f'{size} no Let us go to the workout')
-            ok(await shown(pg, S('pick-workout-step', 'screen-4')), f'{size} Your workout not shown')
-            ok(await tap(pg, S('start-workout-pick', 'screen-4')), f'{size} no Start workout')
             ok(await on(pg, '/workout'), f'{size} Start went to {await path(pg)}')
             ok(not await shown(pg, S('resume-bar'), 400), f'{size} Resume bar on the Workout screen')
             await tap(pg, S('set-1', 'screen-5')); await tap(pg, S('set-done-1', 'screen-5'))
@@ -126,7 +127,7 @@ async def run(size, reps):
             ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
             # Ryan 2026-12-08: "Workout finished. Undo" on Stats after Finish; Undo reopens the workout as it was (Pro)
             bar = await text(pg, S('stats-undo-bar', 'screen-6')) or ''
-            ok('Workout finished.' in bar and 'Undo' in bar, f'{size} no Workout finished. Undo on Stats: {bar!r}')
+            ok('unfinished' in bar and 'Back to the workout' in bar, f'{size} no unfinished sets and Back to the workout on Stats: {bar!r}')
             ok(await tap(pg, S('stats-undo', 'screen-6')), f'{size} no Undo on Stats')
             ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
             done_marks = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-5"] [data-testid^="set-row-"]')].filter(e=>e.getBoundingClientRect().height>0&&e.innerText.includes('\u2713')).length""")
@@ -156,7 +157,7 @@ async def run(size, reps):
             await tap(pg, S('main-workout'))
             await on(pg, '/pick-exercises')
             if not await shown(pg, S('saved-workouts', 'screen-4'), 800):
-                await tap(pg, S('back-to-groups', 'screen-4'), 800); await tap(pg, S('back-to-exercises', 'screen-4'), 300); await tap(pg, S('back-to-groups', 'screen-4'), 800)
+                await tap(pg, S('today-bar-back', 'screen-4'), 800);
             row = await text(pg, S('saved-row-coach', 'screen-4')) or ''
             ok('From your AI coach' in row, f'{size} coach row not in Saved workouts: {row!r}')
 
@@ -165,7 +166,7 @@ async def run(size, reps):
             await tap(pg, S('group-Back', 'screen-14')); await tap(pg, S('next-pick'))
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
-            await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
+            await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')
             await tap(pg, S('profile-button')) if size != 'desktop' else await tap(pg, S('line-profile'))
             await on(pg, '/profile')
             ok(await shown(pg, S('resume-bar')), f'{size} no Resume bar on Profile during a workout')
@@ -217,7 +218,7 @@ async def run(size, reps):
             await open_menu(pg, size)
             ok(await text(pg, S('line-plan')) == 'Pro, yearly', f'{size} plan line after buying yearly: {await text(pg, S("line-plan"))}')
 
-            # 6 Workout settings from= the Menu, the saved note, Home Change link
+            # 6 Workout settings from= the Menu, the saved note, no goal row on Home
             await go(pg, '/', free=True)
             await open_menu(pg, size)
             ok(await tap(pg, S('line-workout-settings')), f'{size} no Workout settings line')
@@ -230,8 +231,8 @@ async def run(size, reps):
                 ok((await text(pg, S('workout-settings-saved-note', 'screen-13')) or '').startswith('Workout settings saved.'), f'{size} no saved note in the Menu')
                 await tap(pg, S('menu-close'))
             await go(pg, '/', free=True)
-            ok(await tap(pg, S('goal-change', 'screen-3')), f'{size} no Change link on Home')
-            ok(await on(pg, '/workout-settings') and 'from=/' in (await search(pg)).replace('%2F', '/'), f'{size} Home Change from {await search(pg)}')
+            # GYM-302 (2026-12-14) took the goal and its Change link off Home; Workout settings is reached from the Menu
+            ok(await shown(pg, S('home-stats', 'screen-3')) and not await shown(pg, S('goal-change', 'screen-3'), 400), f'{size} the goal row is back on Home')
             await go(pg, '/profile', free=True)
             await tap(pg, S('open-11', 'screen-9')); await on(pg, '/workout-settings')
             await tap(pg, S('goal-endurance', 'screen-11')); await tap(pg, S('settings-save', 'screen-11'))
@@ -274,7 +275,7 @@ async def run(size, reps):
             await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
-            await tap(pg, S('lets-go', 'screen-4')); await tap(pg, S('start-workout-pick', 'screen-4')); await on(pg, '/workout')
+            await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')
             ok(await tap(pg, S('strip-finish', 'screen-5')), f'{size} Free: no strip Finish')
             ok(await on(pg, '/stats'), f'{size} Free: strip Finish went to {await path(pg)}')
             ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the strip Finish')
@@ -290,7 +291,11 @@ async def run(size, reps):
             await tap(pg, S('strip-finish', 'screen-5')); await on(pg, '/stats')
             ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the second Finish')
             await tap(pg, S('main-home')); await on(pg, '/')
-            await tap(pg, S('all-history', 'screen-3')); await on(pg, '/stats')
+            # See all beside Recent workouts opens Workout history (GYM-305, 2026-12-14); it opened Stats before
+            ok(await tap(pg, S('recent-all', 'screen-3')) and await on(pg, '/history'), f'{size} See all on Home went to {await path(pg)}')
+            await tap(pg, S('main-home')); await on(pg, '/')
+            await open_menu(pg, size)
+            await tap(pg, S('line-stats')); await on(pg, '/stats')
             ok(await path(pg) == '/stats' and not await shown(pg, S('stats-undo-bar', 'screen-6'), 600), f'{size} Free: Undo still offered after leaving Stats ({await path(pg)})')
 
             # 8 top-bar search and side menu line heights

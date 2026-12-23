@@ -16,7 +16,9 @@ Ryan, 2026-12-19: "no ads no leaderboard nothing extra ... I want to streamline 
     Done, back on Home with the workout in Recent workouts and on the week calendar.
   7 GYM-145: the summary's Done reads "Done" and goes Home (it opened the Leaderboard before).
   8 The Exercise page has no Ask the coach link and no banner ad; Pick exercises has no banner ad and no AI
-    coach row in Saved workouts; Profile has no Progress photos card and no sharing cards.
+    coach row in Saved workouts; the Exercise page has no jump buttons, Easier harder similar, Watch it done,
+    suggestion box or Comments (GYM-330 to GYM-334), and Your stats is still there; the page after Finish has no
+    Records, note, Share, Where you left off or Not trained lately (GYM-335 to GYM-339); Profile has no Progress photos card and no sharing cards.
   9 Nothing was deleted: with ?slim=off a test build still opens every hidden screen.
  10 No console error and no sideways scroll anywhere on the loop.
 
@@ -25,6 +27,7 @@ Build a test build and serve it, then once per size, with how many times to repe
 Add --shots <folder> to save the proof pictures (first repeat only).
 Needs Python with Playwright and Chrome. Prints JSON with the number of checks and every failure.
 """
+import re
 import asyncio
 import json
 import os
@@ -54,6 +57,7 @@ GONE_IDS = GONE_BUTTONS + GONE_LINES + [
     'home-leaderboard', 'home-leaderboard-locked', 'banner-ad', 'remove-ads', 'pro-ends-card', 'keep-pro',
     'ask-coach', 'leaderboard-locked', 'open-7', 'card-friends', 'card-world', 'card-contacts',
     'profile-privacy-part', 'card-photos', 'saved-row-coach', 'coaches-card', 'leaderboard-card',
+    'jump-chips', 'related', 'videos', 'suggestion-box', 'comments',
     'show-qr', 'stats-share', 'leaderboard-sort', 'notice-friendRequest', 'notice-requestAccepted', 'notice-friendRecord',
 ]
 # Words that name a hidden area. No control on a kept screen may be labelled with one.
@@ -95,6 +99,8 @@ async def tap(pg, sel, wait=3000):
     e = await el(pg, sel, wait)
     if not e:
         return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed()
     await e.click()
     await pg.wait_for_timeout(400)
@@ -285,9 +291,6 @@ async def run(size, reps):
             for t in picks:
                 await tap(pg, S(t, 'screen-4'))
             ok(await tap(pg, S('lets-go', 'screen-4')), f'{size} 6 no Let us go to the workout')
-            ok(await shown(pg, S('pick-workout-step', 'screen-4')), f'{size} 6 Your workout not shown')
-            await shot(pg, size, '05-your-workout', rep)
-            ok(await tap(pg, S('start-workout-pick', 'screen-4')), f'{size} 6 no Start workout')
             ok(await on(pg, '/workout'), f'{size} 6 Start went to {await path(pg)}')
             first_name = await text(pg, S('sets-for', 'screen-5'))
             await shot(pg, size, '06-exercise-page', rep)
@@ -310,6 +313,11 @@ async def run(size, reps):
             ok(await tap(pg, S('sets-finish', 'screen-5')) or await tap(pg, S('finish-workout', 'screen-5')), f'{size} 6 no Finish')
             ok(await on(pg, '/stats') and await shown(pg, S('screen-6')), f'{size} 6 Finish went to {await path(pg)}')
             await shot(pg, size, '08-summary', rep)
+            # GYM-335 to GYM-339: five parts are off the page after Finish; Save as a workout and its name box stay
+            for gone in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
+                ok(await pg.query_selector(S(gone, 'screen-6')) is None, f'{size} 7 {gone} is still on the page after Finish')
+            for kept in ('stats-save-name', 'stats-save', 'stats-reopen'):
+                ok(await shown(pg, S(kept, 'screen-6')), f'{size} 7 {kept} is missing from the page after Finish')
             # 7 GYM-145: Done reads "Done" and goes Home
             done_label = await text(pg, S('stats-done', 'screen-6'))
             ok(done_label == 'Done', f'{size} 7 the summary Done button reads {done_label!r}')
@@ -337,6 +345,16 @@ async def run(size, reps):
             if await shown(pg, S('screen-5'), 1200):
                 ok(not await shown(pg, S('ask-coach', 'screen-5'), 400), f'{size} 8 Ask the coach is still on the Exercise page')
                 ok(not await shown(pg, S('banner-ad'), 300), f'{size} 8 a banner ad is on the Exercise page')
+            # GYM-330 to GYM-334, before and during a workout
+            for q in ('?exercises=barbell-bench-press,dumbbell-pendlay-row', '?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row'):
+                await go(pg, '/workout', q)
+                for kept in ('sets-card', 'why-it-works', 'your-stats'):
+                    ok(await shown(pg, S(kept, 'screen-5')), f'{size} 8 {kept} is missing from the Exercise page {q}')
+                for gone in ('jump-chips', 'related', 'videos', 'suggestion-box', 'comments'):
+                    ok(await pg.query_selector(S(gone, 'screen-5')) is None, f'{size} 8 {gone} is still on the Exercise page {q}')
+            await go(pg, '/workout', '?exercises=barbell-bench-press&slim=off')
+            for back in ('jump-chips', 'related', 'videos', 'suggestion-box', 'comments'):
+                ok(await shown(pg, S(back, 'screen-5')), f'{size} 9 {back} is gone, not hidden')
             await go(pg, '/pick-exercises', '?coach=1')
             ok(not await shown(pg, S('saved-row-coach', 'screen-4'), 500), f'{size} 8 the AI coach row is still in Saved workouts')
             ok(not await shown(pg, S('banner-ad'), 300), f'{size} 8 a banner ad is on Pick exercises')

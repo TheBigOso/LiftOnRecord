@@ -1,12 +1,13 @@
 /**
  * Loads a Workout idea (GYM-909, #909) into Pick exercises: its exercises become today's picks, each with the idea's
- * sets and reps, at last time's weight for that exercise (0 when never done). It goes to the Your workout step, where
- * everything can be changed before Start. Same rules as loading a saved workout: blocked during a workout, and asks
+ * sets and reps, at last time's weight for that exercise (0 when never done). It opens the Workout page, where
+ * everything can be changed before Start (GYM-327). Same rules as loading a saved workout: blocked during a workout, and asks
  * before replacing exercises already picked.
  */
 
 import { setPicked } from '@/pick/picks';
-import { setSession, type Session } from '@/state/session';
+import { showLoaded } from '@/pick/show-loaded';
+import type { Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type PlannedSet } from '@/state/today-workout';
 import { lastTime } from '@/workout/store';
 
@@ -25,6 +26,6 @@ export function loadIdea(idea: WorkoutIdea, session: Session, replace = false): 
   }
   setTodayWorkout({ name: idea.name, sets, currentExercise: '' });
   setPicked(idea.exercises.map((exercise) => exercise.id));
-  setSession({ selectedGroups: [...idea.groups], pickStep: 'workout', searchText: '' });
+  showLoaded([...idea.groups]);
   return 'loaded';
 }

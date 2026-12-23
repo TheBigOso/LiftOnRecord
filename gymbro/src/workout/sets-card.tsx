@@ -1,7 +1,7 @@
 /**
  * Sets and reps for the exercise on screen (GYM-55, GYM-88, GYM-91, GYM-138, GYM-90).
- * Every set starts unchecked; the first unchecked set is "Up next". Tap a set to open its editor,
- * one at a time. A checked set cannot be unchecked, only corrected. One fewer set keeps the removed
+ * Every set starts unchecked; the first unchecked set is "Up next" and is already open (Ryan, 2026-12-23, GYM-343).
+ * Tap a set to open its editor, one at a time; a closed set is one line. A checked set cannot be unchecked, only corrected. One fewer set keeps the removed
  * set so One more set brings it back exactly as it was.
  */
 
@@ -75,7 +75,8 @@ export function SetsCard({
   /** The suggested weight and reps for each set (GYM-282). */
   suggested?: Suggestion[];
 }) {
-  const [open, setOpen] = useState(-1);
+  // The set that is up next is open when the page opens, and the next one opens as each is done (GYM-343).
+  const [open, setOpen] = useState(() => upNextIndex(rows));
   // Only a new request opens a set; later changes to the rows do not.
   const [seenRequest, setSeenRequest] = useState(openRequest?.stamp ?? 0);
   if (openRequest && openRequest.stamp !== seenRequest) {
@@ -137,9 +138,9 @@ export function SetsCard({
     onBeforeLog();
     const next = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
     save(next);
-    setOpen(-1);
     onChecked?.(index + 1);
     const after = upNextIndex(next);
+    setOpen(after);
     // The Done button goes away, so keyboard focus moves on: the next set, else Next or Finish (validation, GYM-88).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
@@ -152,10 +153,17 @@ export function SetsCard({
   };
 
   return (
-    <Section
-      title="Sets and reps"
-      testID="sets-card"
-      right={
+    <Section testID="sets-card" style={styles.card}>
+      {/* The exercise's name sits under the heading, beside the gear, to save a line (GYM-343). */}
+      <View style={styles.head}>
+        <View style={styles.headText}>
+          <Text accessibilityRole="header" style={type.heading}>
+            Sets and reps
+          </Text>
+          <Text style={styles.forName} numberOfLines={2} testID="sets-for">
+            {name}
+          </Text>
+        </View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Standard sets and reps"
@@ -164,13 +172,7 @@ export function SetsCard({
           style={({ pressed }) => [styles.gear, pressed && ui.pressed]}>
           <Icon name="gear" size={22} color={colors.accent} />
         </Pressable>
-      }>
-      <Text style={styles.forName} numberOfLines={2} testID="sets-for">
-        {name}
-      </Text>
-      <Text style={type.small} testID="sets-summary">
-        {done.length === 0 ? 'No sets done yet.' : `${done.length} of ${rows.length} sets done, ${formatNumber(moved)} ${units} moved.`}
-      </Text>
+      </View>
 
       <View style={styles.countRow}>
         <StepButton sign="-" label="One fewer set" testID="sets-fewer" onPress={fewer} />
@@ -188,7 +190,12 @@ export function SetsCard({
           style={styles.countBox}
         />
         <StepButton sign="+" label="One more set" testID="sets-more" onPress={more} />
-        <Text style={[type.bodyBold, styles.countWord]}>sets</Text>
+        <View style={styles.countText}>
+          <Text style={[type.bodyBold, styles.countWord]}>sets</Text>
+          <Text style={styles.summary} testID="sets-summary">
+            {done.length === 0 ? 'No sets done yet.' : `${done.length} of ${rows.length} sets done, ${formatNumber(moved)} ${units} moved.`}
+          </Text>
+        </View>
       </View>
       <Note text={message} testID="sets-message" onPress={() => setMessage('')} />
 
@@ -276,9 +283,12 @@ function SetRow({
         </View>
         <View style={styles.rowText}>
           <View style={styles.rowTitleLine}>
-            {/* Sets in orange, weight and reps in white, so they read apart (GYM-283). */}
+            {/* One line per set: sets in orange, weight and reps in white, so they read apart (GYM-283, GYM-343). */}
             <Text style={styles.setLabel} testID={`set-label-${index + 1}`}>
               {label}
+            </Text>
+            <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
+              {numbers}
             </Text>
             {upNext ? (
               <View style={styles.badge} testID={`set-up-next-${index + 1}`}>
@@ -286,10 +296,8 @@ function SetRow({
               </View>
             ) : null}
           </View>
-          <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
-            {numbers}
-          </Text>
-          {suggestion ? (
+          {/* The suggestion and last time show on the open set only, so the other sets stay one line (GYM-343). */}
+          {open && suggestion ? (
             // The suggested weight beside the suggested reps, from the goal and style (GYM-282).
             // The pair keeps the weight and the reps on one line, even at 320 px (GYM-282.1).
             <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
@@ -304,12 +312,13 @@ function SetRow({
               </View>
             </View>
           ) : null}
-          <Text style={type.small}>{lastLine}</Text>
+          {open ? <Text style={type.small}>{lastLine}</Text> : null}
         </View>
       </Pressable>
       {open ? (
         <View style={styles.editor} testID={`set-editor-${index + 1}`}>
-          {/* Weight and reps side by side, on a phone too (GYM-283). */}
+          {/* Minus, the number and plus share one line, with big buttons (GYM-343). Weight and reps sit side by side
+              where both fit, and one under the other on a phone. */}
           <View style={styles.numberPair} testID={`set-number-pair-${index + 1}`}>
             <NumberLine
               what="weight"
@@ -386,21 +395,21 @@ function NumberLine({
   return (
     <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
       <Text style={[type.label, styles.numberLabel]}>{label}</Text>
-      <TextInput
-        accessibilityLabel={`${label}, set ${index + 1}`}
-        testID={`set-${what}-${index + 1}`}
-        value={draft ?? String(value)}
-        onChangeText={setDraft}
-        onFocus={() => setDraft(String(value))}
-        onBlur={commit}
-        onSubmitEditing={commit}
-        inputMode="decimal"
-        keyboardType="decimal-pad"
-        selectTextOnFocus
-        style={styles.numberBox}
-      />
       <View style={styles.numberControls}>
         <StepButton sign="-" label={lessLabel} testID={`set-${what}-less-${index + 1}`} onPress={() => onStep(-1)} />
+        <TextInput
+          accessibilityLabel={`${label}, set ${index + 1}`}
+          testID={`set-${what}-${index + 1}`}
+          value={draft ?? String(value)}
+          onChangeText={setDraft}
+          onFocus={() => setDraft(String(value))}
+          onBlur={commit}
+          onSubmitEditing={commit}
+          inputMode="decimal"
+          keyboardType="decimal-pad"
+          selectTextOnFocus
+          style={styles.numberBox}
+        />
         <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => onStep(1)} />
       </View>
     </View>
@@ -408,11 +417,14 @@ function NumberLine({
 }
 
 const styles = StyleSheet.create({
+  card: { padding: spacing.md, gap: spacing.sm },
   gear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full, backgroundColor: colors.surfaceRaised },
-  forName: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.accent },
-  countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
+  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  headText: { flex: 1, minWidth: 0 },
+  forName: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
+  countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   countBox: {
-    width: 72,
+    width: 60,
     minHeight: touchTarget + 4,
     textAlign: 'center',
     fontFamily: fonts.bodyBold,
@@ -423,17 +435,19 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
     backgroundColor: colors.background,
   },
-  countWord: { marginLeft: spacing.xs, color: colors.accent },
-  rows: { gap: spacing.sm },
+  countText: { flex: 1, minWidth: 0 },
+  countWord: { color: colors.accent },
+  summary: { ...type.small, fontSize: 13 },
+  rows: { gap: 6 },
   row: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceRaised, overflow: 'hidden' },
   rowDone: { borderColor: '#3A3A3A' },
   rowNext: { borderColor: colors.accent },
   rowOpen: { backgroundColor: '#202020' },
-  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, minHeight: touchTarget + 12 },
-  check: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
+  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 10, paddingVertical: 6, minHeight: touchTarget },
+  check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   checkOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  checkMark: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.onAccent },
-  checkNumber: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
+  checkMark: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.onAccent },
+  checkNumber: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.accent },
   setLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.accent },
   setNumbers: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.text },
   rowText: { flex: 1, minWidth: 0, gap: 2 },
@@ -445,13 +459,15 @@ const styles = StyleSheet.create({
   suggestedPair: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'nowrap', columnGap: spacing.md, flexShrink: 0 },
   suggestedLabel: { ...type.small, color: colors.textMuted },
   suggestedValue: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
-  editor: { gap: spacing.md, padding: spacing.md, paddingTop: 0 },
-  numberPair: { flexDirection: 'row', gap: spacing.md },
-  numberLine: { flex: 1, minWidth: 0, gap: spacing.xs },
-  numberLabel: { color: colors.text },
-  numberControls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  editor: { gap: spacing.sm, padding: 10, paddingTop: 0 },
+  numberPair: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  // Wide enough that two only share a line where both fit; it still shrinks on the narrowest phone.
+  numberLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: spacing.sm, rowGap: spacing.xs, flexGrow: 1, flexShrink: 1, flexBasis: 250, minWidth: 0 },
+  // Where the label and the buttons do not fit on one line (a small window), the label goes above.
+  numberControls: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexGrow: 1, flexShrink: 1, flexBasis: 184, minWidth: 0 },
+  numberLabel: { color: colors.text, width: 54 },
   numberBox: {
-    alignSelf: 'stretch',
+    flex: 1,
     minWidth: 0,
     minHeight: touchTarget + 4,
     textAlign: 'center',
@@ -464,5 +480,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   editorButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  grow: { flexGrow: 1, flexBasis: 140 },
+  grow: { flexGrow: 1, flexBasis: 130, paddingHorizontal: spacing.sm },
 });

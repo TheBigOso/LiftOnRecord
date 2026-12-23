@@ -6,24 +6,34 @@
  */
 
 import { Image } from 'expo-image';
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { DayRow } from '@/components/day-row';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
 import { joinGroups } from '@/home/groups';
 import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
 import { open, useGoBack } from '@/shell/navigate';
+import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
+import { setTodayWorkout } from '@/state/today-workout';
+
+import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
 
 import { Dropdown } from './dropdown';
+import { FindBox } from './find-box';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { togglePick, toggleStarred } from './picks';
+import { StartAsk } from './start-ask';
+import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
+import { yourWorkoutPage } from './your-workout/page-switch';
 
 /** Top 50 exercises sort by their rank, then the next 200 of the top 250 (GYM-240) by theirs; every other exercise after them. */
 function order(id: string): number {
@@ -32,6 +42,8 @@ function order(id: string): number {
   const next = nextRank(id);
   return next < 0 ? Number.MAX_SAFE_INTEGER : 50 + next;
 }
+
+const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
@@ -104,14 +116,39 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
   );
 }
 
-export function ExerciseStep() {
+/** Picked only and Starred only: on is orange. */
+function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; testID: string; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: on }}
+      aria-pressed={on}
+      testID={testID}
+      onPress={onPress}
+      style={({ pressed }) => [styles.chip, on && styles.chipOn, pressed && styles.pressed]}>
+      <Text numberOfLines={1} style={[styles.chipText, on && { color: colors.onAccent }]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: string) => void }) {
   const session = useSession();
   const goBack = useGoBack();
   const [group, setGroup] = useState('all');
   const [equipment, setEquipment] = useState('all');
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
+  // What is typed in the search box (GYM-329). It looks through the whole library unless one muscle group is chosen.
+  const finding = find.trim() !== '';
+  // Leaving the step empties the box for the next visit.
+  useEffect(() => () => onFind(''), [onFind]);
   const [shown, setShown] = useState(pageSize);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const phone = useScreenSize() === 'phone';
+  const inUse = [group !== 'all' && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly, finding].filter(Boolean).length;
 
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
   const soon = session.selectedGroups.filter((name) => comingSoonNames.includes(name));
@@ -120,8 +157,9 @@ export function ExerciseStep() {
     if (pickedOnly) {
       list = session.pickedExercises.map((id) => exerciseById(id)).filter((e): e is Exercise => Boolean(e));
     } else {
-      list = exercisesIn(group === 'all' ? listable : [group]);
+      list = group !== 'all' ? exercisesIn([group]) : finding ? libraryAll() : exercisesIn(listable);
     }
+    if (finding) list = list.filter(matcher(find));
     if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
@@ -130,10 +168,15 @@ export function ExerciseStep() {
       const star = list.filter((exercise) => session.starredExercises.includes(exercise.id));
       list = [...star, ...list.filter((exercise) => !session.starredExercises.includes(exercise.id))];
     }
+    // Search results: matches in the name before matches in a nickname, and today's muscle groups first in each.
+    if (finding && !pickedOnly) {
+      const rank = new Map(list.map((e) => [e.id, (nameMatches(e, find) ? 0 : 2) + (listable.includes(e.group) ? 0 : 1)]));
+      list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
+    }
     return list;
-  }, [group, equipment, starredOnly, pickedOnly, listable, session.pickedExercises, session.starredExercises]);
+  }, [group, equipment, starredOnly, pickedOnly, find, finding, listable, session.pickedExercises, session.starredExercises]);
 
-  const groupOptions = [{ key: 'all', label: listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
+  const groupOptions = [{ key: 'all', label: finding ? 'All muscle groups' : listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
   const equipmentOptions = [
     { key: 'all', label: 'All equipment' },
     ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
@@ -145,72 +188,70 @@ export function ExerciseStep() {
 
   return (
     <View style={styles.step} testID="pick-exercises-step">
-      <View style={styles.todayBar} testID="today-bar">
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={type.label}>Today</Text>
-          <Text numberOfLines={2} style={styles.todayText} testID="today-groups">
-            {/* The same wording as the Exercise page: "Chest and Back", not "Chest, Back" (GYM-281 validation, finding 2). */}
-            {session.selectedGroups.length > 0 ? joinGroups(session.selectedGroups) : 'No muscle groups picked yet'}
-          </Text>
-        </View>
-        <Button label="Change" variant="quiet" testID="change-groups" style={styles.change} onPress={() => setSession({ pickStep: 'groups' })} />
-      </View>
-      {/* The same wording as the Exercise page's button (GYM-281 validation, finding 2). */}
+      {/* One row (Ryan, 2026-12-22, GYM-341): today's muscles, Change, and the way back to the muscles. */}
       {/* Opened from the Muscle group page (GYM-308, GYM-309), Back returns to that page; otherwise to the Muscle groups step. */}
-      <Button
-        label="Back to muscle groups"
-        variant="secondary"
-        testID="back-to-groups"
-        onPress={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
+      <DayRow
+        testID="today-bar"
+        line={joinGroups(session.selectedGroups)}
+        onChange={() => setSession({ pickStep: 'groups' })}
+        onBack={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
       />
 
-      <View style={styles.filters}>
-        {/* Picked only lists every pick across all groups, so the group filter steps aside while it is on. */}
-        {pickedOnly ? null : (
-          <Dropdown label="Muscle group" testID="filter-group" options={groupOptions} value={group} onChange={(key) => reset(() => setGroup(key))} />
-        )}
-        <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
-      </View>
-      <View style={styles.filters}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Picked only"
-          accessibilityState={{ selected: pickedOnly }}
-          aria-pressed={pickedOnly}
-          testID="picked-only"
-          onPress={() => reset(() => setPickedOnly(!pickedOnly))}
-          style={({ pressed }) => [styles.chip, pickedOnly && styles.chipOn, pressed && styles.pressed]}>
-          <Text style={[styles.chipText, pickedOnly && { color: colors.onAccent }]}>Picked only</Text>
-        </Pressable>
-        <Button label="Search all exercises" variant="secondary" testID="search-all" style={styles.searchAll} onPress={() => open(screens.searchExercises.path)} />
-      </View>
+      {/* Closed at first, so starred exercises are near the top. Closing it keeps what is set, and says how much is. */}
       <Pressable
-        accessibilityRole="switch"
-        accessibilityLabel="Starred only"
-        accessibilityState={{ checked: starredOnly }}
-        aria-checked={starredOnly}
-        testID="starred-only"
-        onPress={() => reset(() => setStarredOnly(!starredOnly))}
-        style={({ pressed }) => [styles.switchRow, pressed && styles.pressed]}>
-        <View style={[styles.track, starredOnly && styles.trackOn]}>
-          <View style={[styles.knob, starredOnly && styles.knobOn]} />
-        </View>
-        <Text style={styles.switchText}>Starred only</Text>
+        accessibilityRole="button"
+        accessibilityLabel={`Search and filters${inUse > 0 ? `, ${inUse} on` : ''}`}
+        accessibilityState={{ expanded: filtersOpen }}
+        aria-expanded={filtersOpen}
+        testID="filters-toggle"
+        onPress={() => setFiltersOpen(!filtersOpen)}
+        style={({ pressed }) => [styles.filtersToggle, pressed && styles.pressed]}>
+        <Icon name="search" size={20} color={colors.textMuted} />
+        <Text numberOfLines={1} style={styles.filtersToggleText}>
+          Search and filters{inUse > 0 ? ` · ${inUse} on` : ''}
+        </Text>
+        <Text style={styles.caret}>{filtersOpen ? '▲' : '▼'}</Text>
       </Pressable>
+      {filtersOpen ? (
+        <View style={styles.step} testID="filters-area">
+          <View style={styles.filters}>
+            {/* Picked only lists every pick across all groups, so the group filter steps aside while it is on. */}
+            {pickedOnly ? null : (
+              <Dropdown label="Muscle group" testID="filter-group" options={groupOptions} value={group} onChange={(key) => reset(() => setGroup(key))} />
+            )}
+            <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
+          </View>
+          <FindBox value={find} onChange={(text) => reset(() => onFind(text))} />
+          <View style={styles.chips}>
+            <OnlyChip label="Picked only" testID="picked-only" on={pickedOnly} onPress={() => reset(() => setPickedOnly(!pickedOnly))} />
+            <OnlyChip label="Starred only" testID="starred-only" on={starredOnly} onPress={() => reset(() => setStarredOnly(!starredOnly))} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Search all exercises"
+              testID="search-all"
+              onPress={() => open(screens.searchExercises.path)}
+              style={({ pressed }) => [styles.chip, styles.searchAll, pressed && styles.pressed]}>
+              <Text numberOfLines={1} style={styles.chipText}>
+                {phone ? 'Search all' : 'Search all exercises'}
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
 
       <BannerAd />
 
-      {soon.length > 0 && !pickedOnly ? (
+      {soon.length > 0 && !pickedOnly && !finding ? (
         <View style={styles.soon} testID="coming-soon">
           <Text style={type.small}>{soon.join(' and ')} {soon.length === 1 ? 'is' : 'are'} coming soon.</Text>
         </View>
       ) : null}
-      {session.selectedGroups.length === 0 && !pickedOnly ? (
+      {session.selectedGroups.length === 0 && !pickedOnly && !finding ? (
         <Text style={type.small} testID="no-groups">Pick a muscle group first to see its exercises.</Text>
       ) : filtered.length === 0 ? (
-        listable.length === 0 && !pickedOnly ? null : (
+        listable.length === 0 && !pickedOnly && !finding ? null : (
           <Text accessibilityLiveRegion="polite" style={styles.none} testID="nothing-matches">
-            {pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
+            {finding ? `No exercises match “${find.trim()}”.` : pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
           </Text>
         )
       ) : (
@@ -233,49 +274,80 @@ export function ExerciseStep() {
           ) : null}
         </View>
       )}
+      {/* Test builds only: the Workout page with these picks, not started. It sat on Your workout before GYM-327. */}
+      {testBuild && !yourWorkoutPage() ? (
+        <PlaceholderButton
+          label={`Open ${screens.workout.number} ${screens.workout.name}`}
+          testID={`open-${screens.workout.number}`}
+          onPress={() => open(screens.workout.path)}
+        />
+      ) : null}
     </View>
   );
 }
 
-/** The bar at the bottom of the exercise step: how many are picked, Clear, and Let's go to the workout. */
-export function ExerciseBar() {
+/**
+ * The bar at the bottom of the exercise step: how many are picked, Clear, and Let's go to the workout, which starts
+ * the workout with these picks (GYM-327). With a workout already going it asks first: add these to it, or start new.
+ * While someone is searching it is one slim row without Clear, so it does not cover the results (GYM-329).
+ */
+export function ExerciseBar({ slim }: { slim: boolean }) {
   const session = useSession();
-  const count = session.pickedExercises.length;
+  const picks = session.pickedExercises;
+  const count = picks.length;
+  const [asking, setAsking] = useState(false);
+  const cancelAsk = useCallback(() => setAsking(false), []);
+  const go = () => {
+    if (count === 0) return;
+    if (yourWorkoutPage()) setSession({ pickStep: 'workout' });
+    else if (session.workoutInProgress) setAsking(true);
+    else startWorkout(picks, session.history);
+  };
+  const clear = () => {
+    if (count === 0) return;
+    setSession({ pickedExercises: [], pickedToday: {} });
+    // The name came with a loaded plan. With its exercises gone, the next workout must not carry it (GYM-327).
+    if (!session.workoutInProgress) setTodayWorkout({ name: '' });
+  };
   return (
-    <View style={styles.bar} testID="exercise-bar">
-      <View style={styles.barRow}>
-        <Text accessibilityLiveRegion="polite" testID="picked-count" style={styles.count}>
-          {count === 1 ? '1 exercise' : `${count} exercises`} picked
-        </Text>
-        <Button label="Clear" variant="quiet" testID="clear-picks" style={styles.change} onPress={() => (count > 0 ? setSession({ pickedExercises: [], pickedToday: {} }) : undefined)} />
+    <View style={[styles.bar, slim && styles.barSlim]} testID="exercise-bar">
+      {asking && count > 0 && session.workoutInProgress ? (
+        <StartAsk
+          onAdd={() => {
+            setAsking(false);
+            addToWorkout(picks, session.history);
+          }}
+          onNew={() => {
+            setAsking(false);
+            startNewWorkout(session);
+          }}
+          onCancel={cancelAsk}
+        />
+      ) : null}
+      <View style={slim ? styles.barSlimRow : styles.barFull}>
+        <View style={[styles.barRow, slim && styles.barRowSlim]}>
+          <Text accessibilityLiveRegion="polite" testID="picked-count" style={styles.count}>
+            {count === 1 ? '1 exercise' : `${count} exercises`} picked
+          </Text>
+          {slim ? null : <Button label="Clear" variant="quiet" testID="clear-picks" style={styles.change} onPress={clear} />}
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Let’s go to the workout"
+          accessibilityState={{ disabled: count === 0 }}
+          disabled={count === 0}
+          testID="lets-go"
+          onPress={go}
+          style={({ pressed }) => [styles.go, slim && styles.goSlim, count === 0 && styles.goOff, pressed && count > 0 && styles.pressed]}>
+          <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>{slim ? 'Let’s go' : 'Let’s go to the workout'}</Text>
+        </Pressable>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Let’s go to the workout"
-        accessibilityState={{ disabled: count === 0 }}
-        disabled={count === 0}
-        testID="lets-go"
-        onPress={() => (count > 0 ? setSession({ pickStep: 'workout' }) : undefined)}
-        style={({ pressed }) => [styles.go, count === 0 && styles.goOff, pressed && count > 0 && styles.pressed]}>
-        <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>Let’s go to the workout</Text>
-      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   step: { gap: spacing.md },
-  todayBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.md,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-  },
-  todayText: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
   change: { minWidth: 88, paddingHorizontal: spacing.md },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, alignItems: 'flex-start' },
   chip: {
@@ -289,13 +361,21 @@ const styles = StyleSheet.create({
   },
   chipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   chipText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
-  searchAll: { flex: 1, minWidth: 160, minHeight: touchTarget + 4 },
-  switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: touchTarget },
-  track: { width: 46, height: 26, borderRadius: 13, backgroundColor: colors.line, justifyContent: 'center', paddingHorizontal: 3 },
-  trackOn: { backgroundColor: colors.accent },
-  knob: { width: 20, height: 20, borderRadius: 10, backgroundColor: colors.text },
-  knobOn: { alignSelf: 'flex-end', backgroundColor: colors.onAccent },
-  switchText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
+  searchAll: { flexGrow: 1 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  filtersToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    minHeight: touchTarget + 4,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
+  },
+  filtersToggleText: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
+  caret: { fontSize: 12, color: colors.textMuted },
   soon: { padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   none: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.textMuted, padding: spacing.md },
   list: { gap: spacing.sm },
@@ -330,6 +410,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,122,26,0.55)',
   },
+  barFull: { gap: spacing.sm },
+  barSlim: { paddingVertical: spacing.sm },
+  barSlimRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  barRowSlim: { flex: 1, minWidth: 0 },
+  goSlim: { minHeight: touchTarget },
   barRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   count: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#FFA35C' },
   go: { minHeight: 52, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.accent, paddingHorizontal: spacing.xl },
