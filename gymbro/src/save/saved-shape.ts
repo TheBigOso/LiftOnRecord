@@ -35,8 +35,9 @@ export type SavedWorkoutPart = Pick<
 
 /** The session's loop fields, and no others. */
 export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExercises' | 'pickedToday' | 'plannedDays' | 'plannedSaved'> & {
-  /** Starred exercises (GYM-341). Not in a copy written before then. */
+  /** Starred exercises and muscle groups (GYM-341). Not in a copy written before then. */
   starredExercises?: string[];
+  starredGroups?: string[];
 };
 
 /** The saved workouts store's kept fields. `asking`, `loaded` and `viewing` are about the screen, not the data. */
@@ -98,8 +99,11 @@ export function trimLoop(loop: SavedLoop, keep: number): SavedLoop {
  * new day starts with nothing selected (GYM-341). Picks made today, and a workout in progress, stay.
  */
 export function sessionAtStart(loop: SavedLoop, now: number): SavedSessionPart {
-  const { starredExercises, ...session } = loop.session;
-  const stars = Array.isArray(starredExercises) ? { starredExercises } : {};
+  const { starredExercises, starredGroups, ...session } = loop.session;
+  const stars = {
+    ...(Array.isArray(starredExercises) ? { starredExercises } : {}),
+    ...(Array.isArray(starredGroups) ? { starredGroups } : {}),
+  };
   const sameDay = new Date(loop.savedAt).toDateString() === new Date(now).toDateString();
   if (session.workoutInProgress || sameDay) return { ...session, ...stars };
   return { ...session, ...stars, pickedExercises: [], pickedToday: {} };
