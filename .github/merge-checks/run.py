@@ -38,7 +38,6 @@ def work():
             try: got = json.JSONDecoder().raw_decode(txt[m.start():])[0]
             except Exception: pass
         if got: fails = got.get('fails') or ([f"failed {got['failed']}: " + txt[-600:]] if got.get('failed') else [])
-        except Exception: pass
         if fails: code = f'{len(fails)} fails'
         elif code == 0 and fails is None and size != 'unit': code = 'no result'
         if code != 0 and not fails: fails = [txt[-600:]]
