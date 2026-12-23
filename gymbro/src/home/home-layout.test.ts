@@ -15,6 +15,7 @@ import {
   leaderGlance,
   leaderGlanceTop,
   movedForUnits,
+  recentLine,
   savedLine,
   savedOnHomeLimit,
   savedOnHomeRows,
@@ -35,6 +36,12 @@ function workout(id: string, exercises: number, groups: string[]) {
     exercises: Array.from({ length: exercises }, (_, i) => ({ id: `${id}-${i}`, sets: [] })),
   };
 }
+
+test('GYM-344: the line under a recent workout', () => {
+  const exercise = (done: boolean) => ({ sets: [{ done }] });
+  assert.equal(recentLine('Yesterday', { typedName: 'Push day', groups: ['Chest', 'Shoulders'], exercises: [exercise(true), exercise(true)] }), 'Yesterday · Chest, Shoulders · 2 exercises');
+  assert.equal(recentLine('Today', { groups: ['Chest'], exercises: [exercise(true), exercise(false)] }), 'Today · 1 exercise', 'no name: the groups are the title; an unchecked exercise is not counted');
+});
 
 test('phone: one column, never side by side', () => {
   for (let i = 0; i < REPS; i++) {

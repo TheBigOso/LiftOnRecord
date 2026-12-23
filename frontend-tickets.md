@@ -8456,3 +8456,25 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-341.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-341.2 Function review: go through each function review line and record the result.
+
+## GYM-344 Name a workout, and see it in Recent workouts
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 6 Stats (after Finish) and 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-22 (voice): "we're gonna have to have a way to name our workouts." On 2026-12-23 he tapped "Build it, name at the finish".
+- How to build it: one optional box, "Name this workout", above Save as a workout. It names the finished workout itself (`renameFinished`, src/workout/store.ts), and in a server build `workout_sessions.name`. Recent workouts lists whole workouts by name, or by muscle groups and date when blank; a row opens its day in the sheet over Home.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: type a name and tap Done; clear it; name and Save as a workout; start from a named saved workout; Reopen workout and finish again; tap a recent workout; See all.
+- Edge cases: blank, 60 letters, offline, leaving without Done, Cancel right after typing, two workouts in one day, a second device, Free and Pro.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The name typed after Finish is the name on Home, on its day and after signing in again.
+- Recent workouts shows each workout once, newest first, with the right number of exercises.
+**Acceptance**
+- [ ] Can I name a workout after Finish and see that name in Recent workouts?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-344.1 has passed.
+**Skill tasks**
+- [ ] GYM-344.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-344.2 Function review: go through each function review line and record the result.

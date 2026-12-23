@@ -652,3 +652,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-23 (voice, trying the app on a phone, a more compact Exercise page)
 - Ryan wants the Exercise page "more squished up": today's muscles and the way back to them on one row, and the sets more compact. "The set one, it should be opened." "The plus and minus buttons should be on the same line as the numbers, and they should be kind of big and easy to choose from and definitive." The gear's settings are good as they are. To make room for the big buttons, weight and reps are one under the other on a phone, which replaces the side by side part of GYM-283 there (Claude's call). (GYM-343)
+
+## 2026-12-22 and 2026-12-23 (voice on the Pixel, then a tap: naming workouts)
+- Ryan likes the names under Saved workouts ("push day", "leg back glutes day"). At Recent workouts: "we're gonna have to have a way to name our workouts." Asked where, he chose "Build it, name at the finish": an optional name box after Finish, and Recent workouts lists whole workouts. This replaces single exercises in that list (GYM-14, GYM-87, GYM-305). (GYM-344)

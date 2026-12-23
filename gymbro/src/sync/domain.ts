@@ -402,6 +402,13 @@ export async function stopWorkout(engine: SyncEngine, userId: string, workoutId:
   return { saved };
 }
 
+/** The name typed on the page after Finish (GYM-344). Only the name is sent. A workout that was thrown away is left alone. */
+export async function renameWorkout(engine: SyncEngine, userId: string, workoutId: string, name: string) {
+  const workout = await engine.row(TABLES.workoutInProgress, workoutId);
+  if (!workout || workout.deleted_at) return;
+  await engine.write(TABLES.workoutInProgress, { id: workoutId, user_id: userId, name: name.trim().slice(0, 80) });
+}
+
 /**
  * "Cancel, don't save workout" on the page after Finish (Ryan, 2026-12-21): the session, its exercises and its sets are
  * marked removed with deleted_at, so history, stats and records on every device leave them out. Twice is harmless.
@@ -529,9 +536,25 @@ export type HistorySession = {
   id: string;
   day: string;
   status?: string;
+  name?: string | null;
+  started_at?: string | null;
+  finished_at?: string | null;
   set_logs?: DoneSet[] | null;
   session_exercises?: { exercise_id?: unknown; deleted_at?: unknown }[] | null;
 };
+
+/** A workout's checked sets by exercise, without removed sets and removed exercises. */
+function doneSetsByExercise(session: HistorySession): Map<string, DoneSet[]> {
+  const removed = new Set((session.session_exercises ?? []).filter((e) => e.deleted_at).map((e) => String(e.exercise_id)));
+  const byExercise = new Map<string, DoneSet[]>();
+  for (const set of session.set_logs ?? []) {
+    if (!set.done || set.deleted_at) continue;
+    const id = String(set.exercise_id);
+    if (removed.has(id)) continue;
+    (byExercise.get(id) ?? byExercise.set(id, []).get(id)!).push(set);
+  }
+  return byExercise;
+}
 
 /**
  * Turns finished workouts (newest first) into one history line per exercise, most recent first. An exercise
@@ -541,21 +564,51 @@ export type HistorySession = {
 export function historyFromSessions(sessions: HistorySession[], today: string, seen: Set<string> = new Set()): HistoryItem[] {
   const out: HistoryItem[] = [];
   for (const session of sessions) {
-    const removed = new Set((session.session_exercises ?? []).filter((e) => e.deleted_at).map((e) => String(e.exercise_id)));
-    const byExercise = new Map<string, DoneSet[]>();
-    for (const set of session.set_logs ?? []) {
-      if (!set.done || set.deleted_at) continue;
-      const id = String(set.exercise_id);
-      if (removed.has(id)) continue;
-      (byExercise.get(id) ?? byExercise.set(id, []).get(id)!).push(set);
-    }
-    for (const [exerciseId, sets] of byExercise) {
+    for (const [exerciseId, sets] of doneSetsByExercise(session)) {
       if (seen.has(exerciseId)) continue;
       const summary = summarizeSets(sets);
       if (!summary) continue;
       seen.add(exerciseId);
       out.push({ exerciseId, sessionId: session.id, day: session.day, daysAgo: daysBetween(session.day, today), ...summary });
     }
+  }
+  return out;
+}
+
+/** One whole finished workout, with every checked set (GYM-344). The history lines above keep only an exercise's latest one. */
+export type PastSession = {
+  id: string;
+  /** The name the person gave it, or empty. */
+  name: string;
+  day: string;
+  daysAgo: number;
+  /** Date.getTime() numbers, 0 when the server has none. */
+  startedAt: number;
+  finishedAt: number;
+  exercises: { exerciseId: string; sets: { weight: number; unit: WeightUnit; reps: number; half: boolean }[] }[];
+};
+
+/** Turns finished workouts into whole workouts, in the order given. One with no checked set left is skipped (GYM-344). */
+export function workoutsFromSessions(sessions: HistorySession[], today: string): PastSession[] {
+  const time = (value: unknown) => (typeof value === 'string' ? Date.parse(value) || 0 : 0);
+  const out: PastSession[] = [];
+  for (const session of sessions) {
+    const exercises = [...doneSetsByExercise(session)].map(([exerciseId, sets]) => ({
+      exerciseId,
+      sets: [...sets]
+        .sort((a, b) => Number(a.set_number) - Number(b.set_number))
+        .map((set) => ({ weight: Number(set.weight), unit: (set.unit === 'kg' ? 'kg' : 'lb') as WeightUnit, reps: Number(set.reps), half: Boolean(set.half) })),
+    }));
+    if (exercises.length === 0) continue;
+    out.push({
+      id: session.id,
+      name: String(session.name ?? '').trim(),
+      day: session.day,
+      daysAgo: daysBetween(session.day, today),
+      startedAt: time(session.started_at),
+      finishedAt: time(session.finished_at),
+      exercises,
+    });
   }
   return out;
 }
@@ -570,11 +623,12 @@ export type FetchSessions = (from: number, to: number) => PromiseLike<{ data: un
 export async function loadHistory(
   fetchPage: FetchSessions,
   options: { today: string; pageSize?: number; want?: number; maxPages?: number; startPage?: number; seen?: Set<string> }
-): Promise<{ ok: true; items: HistoryItem[]; nextPage: number; more: boolean } | { ok: false; error: string }> {
+): Promise<{ ok: true; items: HistoryItem[]; workouts: PastSession[]; nextPage: number; more: boolean } | { ok: false; error: string }> {
   const size = options.pageSize ?? 20;
   const want = options.want ?? 30;
   const seen = options.seen ?? new Set<string>();
   const items: HistoryItem[] = [];
+  const workouts: PastSession[] = [];
   let page = options.startPage ?? 0;
   const last = page + (options.maxPages ?? 5);
   let more = true;
@@ -583,10 +637,11 @@ export async function loadHistory(
     if (answer.error) return { ok: false, error: answer.error.message ?? 'history read failed' };
     const rows = (Array.isArray(answer.data) ? answer.data : []) as HistorySession[];
     items.push(...historyFromSessions(rows, options.today, seen));
+    workouts.push(...workoutsFromSessions(rows, options.today));
     more = rows.length === size;
     page++;
   }
-  return { ok: true, items, nextPage: page, more };
+  return { ok: true, items, workouts, nextPage: page, more };
 }
 
 /** GYM-10.1: compare_with_last rows, each checked set next to the same set last time (prev null when none). */

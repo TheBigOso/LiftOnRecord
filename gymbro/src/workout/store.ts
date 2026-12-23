@@ -200,6 +200,20 @@ export function discardOnServer(workout: FinishedWorkout) {
   if (workout.startedAt) live()?.workoutDiscarded(workout.startedAt);
 }
 
+/**
+ * Names a finished workout (GYM-344). The name is part of the workout itself, so Home, the calendar and Save as a
+ * workout all read the same one, and Reopen workout keeps it.
+ */
+export function renameFinished(workout: FinishedWorkout, name: string) {
+  const today = getTodayWorkout();
+  if (!today.finished.includes(workout) || workout.name === name) return;
+  const renamed = { ...workout, name };
+  // Back to the workout checks that it holds the same workout as the list.
+  if (lastFinish?.workout === workout) lastFinish = { ...lastFinish, workout: renamed };
+  setTodayWorkout({ finished: today.finished.map((item) => (item === workout ? renamed : item)) });
+  if (workout.startedAt) live()?.workoutRenamed(workout.startedAt, name);
+}
+
 /** How long Undo stays on Stats after Finish, in milliseconds. */
 export const undoMs = 8000;
 

@@ -17,7 +17,7 @@ import { planFor } from '@/plan/everyone-pro';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
-import { standInFavorites, standInHistory, type HistoryEntry } from '@/home/history';
+import { standInFavorites, standInHistory, type HistoryEntry, type PastWorkout } from '@/home/history';
 import { yourWorkoutPage } from '@/pick/your-workout/page-switch';
 
 // The flag is read in place in each require condition below, not through serverBuild from @/server/gate: the
@@ -63,6 +63,8 @@ export type Session = {
   openedExercise: string;
   /** Stand-in workout history, most recent first (GYM-86). */
   history: HistoryEntry[];
+  /** Whole finished workouts read from the server, newest first (GYM-344). Empty in a build without the server. */
+  pastWorkouts: PastWorkout[];
   /** Starred exercises, by id (GYM-14, GYM-87). They show under Favorites on Home. */
   starredExercises: string[];
   /** A workout from an earlier day was left unfinished (GYM-93). A test sets it with ?unfinished=1. */
@@ -159,6 +161,7 @@ function startingSession(): Session {
     searchText: '',
     openedExercise: '',
     history: standInHistory,
+    pastWorkouts: [],
     // The sample stars are for the check scripts only. Anyone using the app starts with none, so nothing looks chosen
     // before they choose it (GYM-341).
     starredExercises: builtForChecks ? standInFavorites : [],

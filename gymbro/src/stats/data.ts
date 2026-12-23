@@ -5,7 +5,7 @@
  * The server (GYM-10.1, GYM-65.2) replaces this with real queries on workout_sessions and set_logs.
  */
 
-import type { HistoryEntry } from '@/home/history';
+import type { HistoryEntry, PastWorkout } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
@@ -19,6 +19,8 @@ export type StatsWorkout = {
   key: string;
   /** The typed name, or the muscle groups and the date when it was left blank (GYM-141, GYM-192). */
   name: string;
+  /** Only the typed name, when there is one (GYM-344). */
+  typedName?: string;
   groups: string[];
   daysAgo: number;
   /** Minutes training. Stand-in: today's workouts measure it when the start is known, else 2.5 minutes a set. */
@@ -125,6 +127,7 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     return {
       key: `today-${workout.finishedAt}`,
       name: workoutName(workout.name, workout.groups, daysAgo, now),
+      typedName: workout.name.trim() || undefined,
       groups: workout.groups,
       daysAgo,
       minutes,
@@ -153,6 +156,39 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
   });
 
   return [...today, ...past].sort((a, b) => a.daysAgo - b.daysAgo);
+}
+
+/**
+ * The same list with the whole workouts read from the server in place of the days put together from the history
+ * lines, which only know each exercise's latest workout (GYM-344). One finished on this device is kept once, by the
+ * moment it was finished. Newest first.
+ */
+export function withPastWorkouts(all: StatsWorkout[], past: PastWorkout[], units: Units, now = new Date()): StatsWorkout[] {
+  if (past.length === 0) return all;
+  const onDevice = new Set(all.flatMap((item) => (item.today ? [item.today.finishedAt] : [])));
+  const pastDays = new Set(past.map((workout) => workout.daysAgo));
+  const whole: (StatsWorkout & { at: number })[] = past
+    .filter((workout) => !onDevice.has(workout.finishedAt))
+    .map((workout) => {
+      const exercises = workout.exercises.map((exercise) => ({
+        id: exercise.id,
+        name: exercise.name,
+        sets: exercise.sets.map((set) => ({ weight: convert(set.weight, set.unit, units), reps: set.reps, done: true, half: set.half })),
+      }));
+      const measured = workout.startedAt > 0 && workout.finishedAt > workout.startedAt;
+      return {
+        key: `past-${workout.id}`,
+        name: workoutName(workout.name, workout.groups, workout.daysAgo, now),
+        typedName: workout.name.trim() || undefined,
+        groups: workout.groups,
+        daysAgo: workout.daysAgo,
+        minutes: Math.round(measured ? (workout.finishedAt - workout.startedAt) / 60000 : setCount(exercises.flatMap((exercise) => exercise.sets)) * 2.5),
+        exercises,
+        at: workout.finishedAt,
+      };
+    });
+  const kept = all.filter((item) => item.today || !pastDays.has(item.daysAgo)).map((item) => ({ ...item, at: item.today?.finishedAt ?? 0 }));
+  return [...kept, ...whole].sort((a, b) => a.daysAgo - b.daysAgo || b.at - a.at).map(({ at: _at, ...item }) => item);
 }
 
 /** Total workout and the exercises of one workout, for the "Show stats for" drop-down. */

@@ -11,6 +11,7 @@ Saved workouts, Recent workouts.
 - GYM-304: the small Stats block (last 7 days) and the small Leaderboards block (your rank, the top three); each opens
   its full screen, and the Leaderboards block agrees with the Leaderboard screen.
 - GYM-305: Saved workouts and Recent workouts: three rows each, See all, empty lines.
+- GYM-344: Recent workouts lists whole workouts; a row opens its day. Naming one is in check-finish.py.
 - GYM-306: tapping a calendar day opens it in a sheet: a day gone by shows its workouts, today and days still to
   come can be scheduled with a saved workout plus muscle groups.
 Also what Home kept: the search box, the Resume card (workout in progress, unfinished workout), the banner ad on
@@ -245,17 +246,16 @@ async def run(size, reps):
             # 4 GYM-305 the two lists: three rows each, See all, rows still open and star
             await home(pg, '?noAds=1')
             recent = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"recent-row-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid.slice(11))")
-            ok(recent == ['barbell-bench-press', 'push-up', 'barbell-deadlift'], f'{size} Recent workouts rows {recent}')
-            ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')
-            # Starring still works from a recent row, and never brings a Favorites list back (GYM-328).
-            star = await attr(pg, 'recent-star-push-up', 'aria-label')
-            await click(pg, 'recent-star-push-up')
-            starred = await attr(pg, 'recent-star-push-up', 'aria-label')
-            ok(star == 'Add Push-up to Favorites' and starred == 'Remove Push-up from Favorites', f'{size} the star went from {star!r} to {starred!r}')
-            ok(await path(pg) == '/', f'{size} a star opened {await path(pg)}')
-            ok(not await shown(pg, 'favorites', 300), f'{size} a star brought Favorites back to Home')
-            await click(pg, 'recent-row-push-up')
-            ok(await on(pg, '/workout'), f'{size} recent row went to {await path(pg)}')
+            # GYM-344 (Ryan, 2026-12-22): a row is a whole workout, not one exercise. Unnamed: its muscle groups and date.
+            ok(recent == ['0', '1', '2'], f'{size} Recent workouts rows {recent}')
+            row = (await text(pg, 'recent-row-0') or '').split('\n')
+            ok(row[0].startswith('Chest, ') and row[-1] == 'Yesterday · 2 exercises', f'{size} recent row {row}')
+            # Stars are for exercises, so a workout row has none, and no Favorites list comes back (GYM-328).
+            ok(await pg.locator('[data-testid^="recent-star-"]').count() == 0 and not await shown(pg, 'favorites', 300), f'{size} a star or Favorites on Home')
+            await click(pg, 'recent-row-0')
+            ok(await path(pg) == '/' and await shown(pg, 'day-exercise-barbell-bench-press') and await shown(pg, 'day-exercise-push-up'), f'{size} a recent row did not open its workout')
+            await click(pg, 'day-exercise-push-up')
+            ok(await on(pg, '/workout'), f'{size} an exercise of a recent workout went to {await path(pg)}')
             await home(pg, '?noAds=1')
             ok(await text(pg, 'recent-all') == 'See all', f'{size} no See all on Recent workouts')
             await click(pg, 'recent-all')
