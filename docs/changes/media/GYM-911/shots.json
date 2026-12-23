@@ -1,0 +1,27 @@
+{
+  "shots": [
+    { "name": "search-typo", "path": "/", "steps": [ { "waitFor": "home-search" }, { "fill": ["home-search", "benhc pres"] }, { "waitFor": "search-results" }, { "wait": 700 } ] },
+    { "name": "search-rdl", "path": "/", "steps": [ { "waitFor": "home-search" }, { "fill": ["home-search", "rdl"] }, { "waitFor": "search-results" }, { "wait": 700 } ] },
+    { "name": "search-chest", "path": "/", "steps": [ { "waitFor": "home-search" }, { "fill": ["home-search", "chest"] }, { "waitFor": "search-results" }, { "wait": 700 } ] },
+    { "name": "search-shorthand", "path": "/", "steps": [ { "waitFor": "home-search" }, { "fill": ["home-search", "db bench"] }, { "waitFor": "search-results" }, { "wait": 700 } ] },
+    {
+      "name": "search-flow",
+      "path": "/",
+      "record": true,
+      "sizes": ["phone"],
+      "steps": [
+        { "waitFor": "home-search" },
+        { "click": "home-search" },
+        { "fill": ["home-search", "benhc pres"] }, { "waitFor": "search-results" }, { "wait": 1800 },
+        { "fill": ["home-search", "rdl"] }, { "wait": 1800 },
+        { "fill": ["home-search", "chest"] }, { "wait": 1800 },
+        { "fill": ["home-search", "ohp"] }, { "wait": 1800 },
+        { "fill": ["home-search", "curls"] }, { "wait": 1800 }
+      ]
+    }
+  ],
+  "checks": [
+    "python3 scripts/check-smart-search.py 10",
+    "python3 scripts/check-home.py phone 1"
+  ]
+}
