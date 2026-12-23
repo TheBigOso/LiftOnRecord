@@ -27,6 +27,7 @@ import { timeText, youTubeId, type Comment } from './stand-in';
 import { suggestionKinds } from './suggestion-limit';
 import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
+import { LastSessions } from './last-sessions-view';
 import { openingStop, rangeStats, sessionsFor } from './your-stats';
 import { WatchItDone } from './watch-it-done';
 
@@ -82,7 +83,8 @@ export function YourStats({
     setStopState(next);
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
-  const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows), days, units);
+  const sessions = sessionsFor(allWorkouts(today.finished, session.history, units), id, rows);
+  const stats = rangeStats(sessions, days, units);
   const { bars, best, bodyweight } = stats;
   const spokenSet = (weight: number, reps: number) => (weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
   const what = bodyweight ? 'Reps in the top set' : 'Top set';
@@ -118,6 +120,8 @@ export function YourStats({
           spoken: `${bar.label}${bar.today && bar.label !== 'Today' ? ', today' : ''}: ${spokenSet(bar.weight, bar.reps)}`,
         }))}
       />
+      {/* The newest 10 sessions and their curve, whatever the range (GYM-913). */}
+      <LastSessions sessions={sessions} units={units} />
       <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} />
     </Section>
   );
