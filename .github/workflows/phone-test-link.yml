@@ -1,0 +1,87 @@
+# Phone test link: publishes an EAS Update of the pushed branch so Ryan can open it in Expo Go
+# on his phone with no PC. This is the GitHub Actions route, used because the repo (TheBigOso/gym)
+# belongs to a personal GitHub account and Expo only links organization repos to an Expo organization
+# (thebigosos-team), so the Expo-side workflow (gymbro/.eas/workflows/preview-update.yml) cannot run.
+# It does nothing until the EXPO_TOKEN repository secret exists. Steps: docs/changes/phone-test-link.md
+name: Phone test link
+on:
+  push:
+    branches: ['**']
+    paths: ['gymbro/**', '.github/workflows/phone-test-link.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: phone-test-link-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  EXPO_PROJECT_ID: a0ca400a-272a-4dc8-aaad-8f844505f4ad
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: gymbro
+    steps:
+      - name: Is the EXPO_TOKEN secret set?
+        id: token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::EXPO_TOKEN is not set, so no phone test link was made. See docs/changes/phone-test-link.md, step A."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gymbro/package-lock.json
+      - name: Install the app packages
+        if: steps.token.outputs.ok == 'true'
+        run: npm ci --no-audit --no-fund
+      - name: Publish the update (update branch name = git branch name)
+        id: publish
+        if: steps.token.outputs.ok == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          npx --yes eas-cli@latest update \
+            --branch "$BRANCH" \
+            --message "Phone test link: $BRANCH ${SHA:0:7}" \
+            --platform all \
+            --environment development \
+            --non-interactive --json > update.json
+          group=$(jq -r '.[0].group' update.json)
+          echo "group=$group" >> "$GITHUB_OUTPUT"
+      - name: Show the links
+        if: steps.token.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          GROUP: ${{ steps.publish.outputs.group }}
+          REPO: ${{ github.repository }}
+        run: |
+          page="https://expo.dev/accounts/thebigosos-team/projects/gymbro/updates/$GROUP"
+          qr="https://qr.expo.dev/eas-update?projectId=$EXPO_PROJECT_ID&groupId=$GROUP"
+          exp="exp://u.expo.dev/$EXPO_PROJECT_ID/group/$GROUP"
+          body=$(printf '<!-- phone-test-link -->\n**Phone test link for `%s`**\n\n1. Open this on your phone: [update page on expo.dev](%s) and tap **Preview**, or scan the QR code: %s\n2. Or in Expo Go choose **Enter URL manually** and paste `%s`\n\n(Updated on every push to this branch.)' "$BRANCH" "$page" "$qr" "$exp")
+          printf '%s\n' "$body" >> "$GITHUB_STEP_SUMMARY"
+          pr=$(gh api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&state=open" --jq '.[0].number // empty' || true)
+          if [ -n "$pr" ]; then
+            existing=$(gh api "repos/$REPO/issues/$pr/comments" --jq '[.[] | select(.body | startswith("<!-- phone-test-link -->"))][0].id // empty' || true)
+            if [ -n "$existing" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$existing" -f body="$body" > /dev/null
+            else
+              gh api "repos/$REPO/issues/$pr/comments" -f body="$body" > /dev/null
+            fi
+          fi

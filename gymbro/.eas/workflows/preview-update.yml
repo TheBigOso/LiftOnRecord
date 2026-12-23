@@ -1,0 +1,20 @@
+# Phone test link: publishes an EAS Update of this branch so it can be opened
+# in Expo Go on a phone with no PC (see docs/changes/phone-test-link.md).
+#
+# Runs on every push to any branch (the update branch name = the git branch
+# name), and can also be started by hand from expo.dev ("Run workflow").
+name: Preview update (open any branch in Expo Go)
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch: {}
+
+jobs:
+  publish_preview_update:
+    name: Publish preview update
+    type: update
+    environment: development
+    params:
+      branch: ${{ github.ref_name || 'test' }}
+      message: "Phone test link: ${{ github.ref_name || 'test' }}"
