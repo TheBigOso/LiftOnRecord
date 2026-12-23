@@ -74,11 +74,11 @@ test('the summary line reads the pyramid set by set', () => {
 test('every style fits the limits of the standard: 1 to 10 sets, 1 to 100 reps', () => {
   for (const style of styles) {
     const { standardSets, standardReps, standardRepsPerSet } = standardFor(style.key);
-    assert.deepEqual(checkSets(standardSets), { value: standardSets }, style.label);
+    assert.deepEqual(checkSets(standardSets, limits.maxStandardSets), { value: standardSets }, style.label);
     for (const reps of standardRepsPerSet ?? [standardReps]) {
       assert.deepEqual(checkStandardReps(reps), { value: reps }, `${style.label} ${reps} reps`);
     }
-    assert.ok(standardSets <= limits.maxSets && standardReps <= limits.maxStandardReps);
+    assert.ok(standardSets <= limits.maxStandardSets && standardReps <= limits.maxStandardReps);
   }
 });
 

@@ -26,6 +26,30 @@ test('each record is named with its level, kind, value and the old best', () => 
   assert.equal(recordLine(r('heaviest', 'best_ever', 135.04, null)), 'New record for you: heaviest weight, 135 lb.');
 });
 
+test('GYM-915: the four record kinds come in order and read in plain words', () => {
+  const sorted = biggestFirst([
+    r('most_volume', 'best_ever', 2000, 1800),
+    r('best_one_rep_max', 'best_ever', 247.5, 240),
+    { kind: 'most_reps_at_weight', scope: 'best_ever', value: 10, previousBest: 8, unit: 'reps' },
+    r('heaviest', '90_days', 225, 220),
+    r('heaviest', 'best_ever', 225, 215),
+  ]);
+  assert.deepEqual(
+    sorted.map((x) => `${x.scope}/${x.kind}`),
+    ['best_ever/heaviest', 'best_ever/most_reps_at_weight', 'best_ever/best_one_rep_max', 'best_ever/most_volume', '90_days/heaviest']
+  );
+  assert.equal(
+    recordLine({ kind: 'most_reps_at_weight', scope: 'best_ever', value: 10, previousBest: 8, unit: 'reps' }),
+    'New record for you: most reps at this weight, 10 reps (was 8 reps).'
+  );
+  assert.equal(
+    recordLine({ kind: 'most_reps_at_weight', scope: '90_days', value: 2, previousBest: 1, unit: 'reps' }),
+    'New 90 day record: most reps at this weight, 2 reps (was 1 rep).'
+  );
+  assert.equal(recordLine(r('best_one_rep_max', 'best_ever', 247.5, 240)), 'New record for you: best estimated one-rep max, 247.5 lb (was 240 lb).');
+  assert.equal(recordLine(r('most_volume', '90_days', 1350, 1080)), 'New 90 day record: most weight in one set, 1,350 lb (was 1,080 lb).');
+});
+
 test('the more line counts the records after the first', () => {
   assert.equal(moreLine(1), '');
   assert.equal(moreLine(0), '');

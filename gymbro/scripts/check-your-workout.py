@@ -209,8 +209,9 @@ async def run(size, reps):
             await typein(pg, f'yw-sets-{BENCH}-value', '4.3')
             ok(await txt(pg, f'yw-message-{BENCH}') == 'Sets can be a whole number or a half.', f'{size} 4.3 sets message {await txt(pg, f"yw-message-{BENCH}")!r}')
             ok(await sets_value(pg, BENCH) == '3.5', f'{size} 4.3 changed the sets')
-            await typein(pg, f'yw-sets-{BENCH}-value', '11')
-            ok(await txt(pg, f'yw-message-{BENCH}') == 'The most is 10 sets.', f'{size} 11 sets message')
+            # GYM-915: up to 20 sets of one exercise (the standard in Workout settings stays 1 to 10).
+            await typein(pg, f'yw-sets-{BENCH}-value', '21')
+            ok(await txt(pg, f'yw-message-{BENCH}') == 'The most is 20 sets.', f'{size} 21 sets message')
             await typein(pg, f'yw-sets-{BENCH}-value', '1.5'); await tap(pg, f'yw-sets-{BENCH}-less')
             ok(await sets_value(pg, BENCH) == '1.5', f'{size} minus on 1.5 did something: {await sets_value(pg, BENCH)}')
             await typein(pg, f'yw-sets-{BENCH}-value', '5')

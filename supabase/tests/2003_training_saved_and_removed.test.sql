@@ -28,7 +28,7 @@ insert into public.saved_workout_exercises (saved_workout_id, exercise_id, posit
 select pg_temp.ok(pg_temp.fails($$insert into public.saved_workouts (id, saved_on, unit, source_session_id)
   values ('20030000-0000-0000-0000-00000000aaa9', '2026-12-07', 'lb', '20030000-0000-0000-0000-0000000005a1')$$, 'second copy') = '23505', 'one copy per finished workout');
 
--- Sets must be valid rows: 1 to 10, weight 0 to 9999 and reps 1 to 999 with one decimal, only the last a half set.
+-- Sets must be valid rows: 1 to 20 (GYM-915), weight 0 to 9999 and reps 1 to 999 with one decimal, only the last a half set.
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets) values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, '[]')$$, 'no sets');
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets) values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, '{"weight": 0, "reps": 5}')$$, 'not a list');
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets) values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, '[{"weight": 0, "reps": 5, "half": true}, {"weight": 0, "reps": 5}]')$$, 'half set not last');
@@ -37,7 +37,7 @@ select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets) values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, '[{"weight": 10000, "reps": 5}]')$$, 'too heavy');
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets) values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, '[{"reps": 5}]')$$, 'no weight');
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets)
-  values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, (select jsonb_agg(jsonb_build_object('weight', 0, 'reps', 5)) from generate_series(1, 11)))$$, '11 sets');
+  values ('20030000-0000-0000-0000-00000000aaa1', 'pull-up', 2, (select jsonb_agg(jsonb_build_object('weight', 0, 'reps', 5)) from generate_series(1, 21)))$$, '21 sets');
 select pg_temp.fails($$insert into public.saved_workout_exercises (saved_workout_id, exercise_id, position, sets) values ('20030000-0000-0000-0000-00000000aaa1', 'Pull Up!', 2, '[{"weight": 0, "reps": 5}]')$$, 'bad exercise id');
 
 -- One coach row (GYM-177): a second is refused while the first is in the list.

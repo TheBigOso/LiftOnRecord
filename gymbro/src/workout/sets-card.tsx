@@ -18,6 +18,7 @@ import {
   addOne,
   countText,
   formatNumber,
+  maxSets,
   parseCount,
   parseReps,
   parseWeight,
@@ -103,8 +104,8 @@ export function SetsCard({
   };
 
   const more = () => {
-    if (setCount(rows) + 1 > 10) {
-      setMessage('The most is 10 sets.');
+    if (setCount(rows) + 1 > maxSets) {
+      setMessage(`The most is ${maxSets} sets.`);
       return;
     }
     const comeBack = popRemoved(id);

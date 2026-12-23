@@ -243,6 +243,59 @@ async fn suspicious_new_sets_are_held_for_review_once() {
     assert_eq!(count, 4);
 }
 
+// GYM-915: a warm-up set is never held and never counts as the previous best.
+#[tokio::test]
+async fn warm_up_sets_are_never_held_or_the_previous_best() {
+    let (pool, _g) = fresh(DB).await;
+    let u = user(&pool, None).await;
+    let t = now();
+    let s1 = session(&pool, u, t - days(3)).await;
+    set(&pool, u, s1, "bench", 200.0, "lb", 5.0, t - days(3)).await;
+    let s2 = session(&pool, u, t - days(1)).await;
+    // 300 lb is far over 220, but it is a warm-up.
+    let warm_up = set(&pool, u, s2, "bench", 300.0, "lb", 5.0, t - days(1)).await;
+    sqlx::query("update public.set_logs set warm_up = true where id = $1")
+        .bind(warm_up)
+        .execute(&pool)
+        .await
+        .unwrap();
+    // 215 lb is within 20 lb of 200 (the warm-up is not the best to beat).
+    let fine = set(
+        &pool,
+        u,
+        s2,
+        "bench",
+        215.0,
+        "lb",
+        5.0,
+        t - days(1) + Duration::minutes(4),
+    )
+    .await;
+    // 245 lb is more than 20 over 215.
+    let jump = set(
+        &pool,
+        u,
+        s2,
+        "bench",
+        245.0,
+        "lb",
+        5.0,
+        t - days(1) + Duration::minutes(9),
+    )
+    .await;
+
+    let report = stamp::run(&pool).await.unwrap();
+    assert_eq!(report.held, 1);
+    let held: Vec<Uuid> =
+        sqlx::query_scalar("select id from public.set_logs where held_for_review order by id")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(held, vec![jump]);
+    assert!(!held.contains(&warm_up));
+    assert!(!held.contains(&fine));
+}
+
 // ---------- GYM-68.1 leaderboard rows ----------
 
 #[derive(Debug, sqlx::FromRow, PartialEq)]

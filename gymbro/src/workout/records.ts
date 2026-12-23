@@ -44,7 +44,7 @@ export function noteSetChecked(exerciseId: string, setNumber: number) {
     adapter
       .recordsAfterCheck(exerciseId, setNumber)
       .then((records) => {
-        if (records.length) showRecords(exerciseId, setNumber, records.map((r) => ({ ...r, unit: r.unit === 'kg' ? 'kg' : 'lb' })));
+        if (records.length) showRecords(exerciseId, setNumber, records.map((r) => ({ ...r, unit: r.unit === 'kg' || r.unit === 'reps' ? r.unit : 'lb' })));
       })
       .catch((error: unknown) => console.warn('Records could not be read', error));
   }, 0);

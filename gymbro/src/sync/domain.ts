@@ -32,7 +32,7 @@ export type WeightUnit = 'lb' | 'kg';
 export type SetLogInput = {
   sessionId: string;
   exerciseId: string;
-  /** Set number within the exercise, 1 to 10 (a half set is the last number). */
+  /** Set number within the exercise, 1 to 20 (a half set is the last number; GYM-915, was 10). */
   setNumber: number;
   /** Weight as typed, in `unit`. 0 is body weight. */
   weight: number;
@@ -40,6 +40,10 @@ export type SetLogInput = {
   /** 1 to 999, one decimal allowed. */
   reps: number;
   half?: boolean;
+  /** A warm-up set (GYM-915): left out of weight moved, records and the 20 lb hold. Sent only when given. */
+  warmUp?: boolean;
+  /** How long a hold lasted, 1 to 3600 seconds (planks, dead hangs; GYM-915). Sent only when given. */
+  seconds?: number | null;
   /** Checked off (default true). An unchecked row is a planned set. */
   done?: boolean;
   /** When the set was checked off (milliseconds). */
@@ -47,6 +51,16 @@ export type SetLogInput = {
   /** Device-made id, when the screen already has one. Defaults to one made from session, exercise and set number. */
   id?: string;
 };
+
+/** Up to 20 set rows per exercise (set_logs.set_number 1 to 20, migration 11915; GYM-915, was 10). */
+export const MAX_SETS = 20;
+
+/** A hold time as set_logs.seconds takes it: a whole number 1 to 3600, else null. */
+export function cleanSeconds(value: number | null | undefined): number | null {
+  if (value == null || !Number.isFinite(value)) return null;
+  const whole = Math.round(value);
+  return whole >= 1 && whole <= 3600 ? whole : null;
+}
 
 /** The id of a set row: the same on every device for the same session, exercise and set number. */
 export function setId(sessionId: string, exerciseId: string, setNumber: number) {
@@ -71,6 +85,8 @@ export function logSet(engine: SyncEngine, userId: string, set: SetLogInput) {
     unit: set.unit,
     reps: set.reps,
     half: set.half ?? false,
+    ...(set.warmUp === undefined ? {} : { warm_up: set.warmUp }),
+    ...(set.seconds === undefined ? {} : { seconds: cleanSeconds(set.seconds) }),
     done,
     logged_at: done ? new Date(set.doneAt ?? Date.now()).toISOString() : null,
   });
@@ -300,7 +316,7 @@ export async function saveWorkoutInProgress(
   const existing = await sessionSets(engine, workout.id, true);
   for (const exerciseId of [...picks, ...swapped]) {
     const rows = workout.sets[exerciseId] ?? [];
-    for (let i = 0; i < rows.length && i < 10; i++) {
+    for (let i = 0; i < rows.length && i < MAX_SETS; i++) {
       const set = rows[i];
       const before = existing.find((r) => r.id === setId(workout.id, exerciseId, i + 1));
       const keptTime = set.done && before?.done && typeof before.logged_at === 'string' ? before.logged_at : null;
@@ -327,7 +343,7 @@ export async function saveWorkoutInProgress(
   for (const row of existing) {
     if (row.deleted_at) continue;
     const exerciseId = String(row.exercise_id);
-    const count = live.has(exerciseId) ? Math.min(10, (workout.sets[exerciseId] ?? []).length) : 0;
+    const count = live.has(exerciseId) ? Math.min(MAX_SETS, (workout.sets[exerciseId] ?? []).length) : 0;
     if (Number(row.set_number) > count) await engine.write(TABLES.setLogs, { ...row, deleted_at: new Date(now).toISOString() });
   }
   return session;
@@ -473,14 +489,18 @@ export async function pullTraining(engine: SyncEngine, maxPages = 20): Promise<{
 }
 
 /** One set as get_last_session and the history read it from the server. */
-export type DoneSet = { exercise_id?: unknown; set_number?: unknown; weight?: unknown; unit?: unknown; reps?: unknown; half?: unknown; done?: unknown; deleted_at?: unknown };
+export type DoneSet = { exercise_id?: unknown; set_number?: unknown; weight?: unknown; unit?: unknown; reps?: unknown; half?: unknown; done?: unknown; deleted_at?: unknown; warm_up?: unknown };
 
-/** Last time's numbers from some checked sets: how many sets (a half set is 0.5) and the heaviest set's weight and reps. */
+/**
+ * Last time's numbers from some checked sets: how many sets (a half set is 0.5) and the heaviest set's weight and reps.
+ * A warm-up set (warm_up true, GYM-915) still counts as a set but is never the heaviest set, unless every set was one.
+ */
 export function summarizeSets(sets: DoneSet[]): { sets: number; reps: number; weight: number; unit: WeightUnit; kg: number } | undefined {
   const done = sets.filter((s) => s.done !== false && !s.deleted_at);
   if (done.length === 0) return undefined;
   const kgOf = (s: DoneSet) => (s.unit === 'lb' ? Number(s.weight) * 0.45359237 : Number(s.weight));
-  const top = done.reduce((a, b) => (kgOf(b) > kgOf(a) || (kgOf(b) === kgOf(a) && Number(b.reps) > Number(a.reps)) ? b : a));
+  const working = done.filter((s) => s.warm_up !== true);
+  const top = (working.length ? working : done).reduce((a, b) => (kgOf(b) > kgOf(a) || (kgOf(b) === kgOf(a) && Number(b.reps) > Number(a.reps)) ? b : a));
   const count = done.reduce((n, s) => n + (s.half ? 0.5 : 1), 0);
   return {
     sets: count,
@@ -591,7 +611,8 @@ export function compareFromRows(rows: Row[] | unknown[]) {
   }));
 }
 
-export type SetRecord = { kind: string; scope: 'best_ever' | 'best_90_days' | string; value: number; previousBest: number | null; unit: WeightUnit };
+/** unit is 'reps' for most_reps_at_weight (GYM-915), else the set's weight unit. */
+export type SetRecord = { kind: string; scope: 'best_ever' | 'best_90_days' | string; value: number; previousBest: number | null; unit: WeightUnit | 'reps' };
 
 /** GYM-203: set_records(p_set_id) rows, biggest first (best ever, then 90 days). Empty when the set beats nothing. */
 export function recordsFromRows(rows: unknown[]): SetRecord[] {
@@ -600,6 +621,6 @@ export function recordsFromRows(rows: unknown[]): SetRecord[] {
     scope: String(r.scope),
     value: Number(r.value),
     previousBest: r.previous_best == null ? null : Number(r.previous_best),
-    unit: r.unit === 'kg' ? 'kg' : 'lb',
+    unit: r.unit === 'kg' ? 'kg' : r.unit === 'reps' ? 'reps' : 'lb',
   }));
 }

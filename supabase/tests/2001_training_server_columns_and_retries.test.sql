@@ -115,12 +115,12 @@ reset role;
 select pg_temp.ok((select weight from public.set_logs where id = '20010000-0000-0000-0000-00000000a002') = 250, 'A''s set unchanged by B');
 select pg_temp.ok((select user_id from public.set_logs where id = '20010000-0000-0000-0000-00000000a002') = '20010000-0000-0000-0000-00000000000a', 'A''s set still hers');
 
--- Value rules match the app (GYM-137, GYM-138): limits per unit, reps 1 to 999, set numbers 1 to 10.
+-- Value rules match the app (GYM-137, GYM-138): limits per unit, reps 1 to 999, set numbers 1 to 20 (GYM-915).
 select test_as('20010000-0000-0000-0000-00000000000b');
 select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'barbell-deadlift', 2, 10000, 'lb', 5)$$, '10000 lb');
 select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'barbell-deadlift', 2, 4501, 'kg', 5)$$, '4501 kg');
 select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'barbell-deadlift', 2, 100, 'lb', 0)$$, '0 reps');
-select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'barbell-deadlift', 11, 100, 'lb', 5)$$, 'set 11');
+select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'barbell-deadlift', 21, 100, 'lb', 5)$$, 'set 21');
 select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'barbell-deadlift', 2, 100, 'stone', 5)$$, 'unknown unit');
 select pg_temp.fails($$insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps) values (gen_random_uuid(), '20010000-0000-0000-0000-0000000005b1', 'pull-up', 2, 0, 'lb', 5)$$, 'set for an exercise not picked');
 insert into public.set_logs (id, session_id, exercise_id, set_number, weight, unit, reps, half)
