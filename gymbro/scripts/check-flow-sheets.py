@@ -9,6 +9,7 @@ Then run, once per size, with how many times to repeat:
 Optional: SHOTS=<folder> saves screenshots of each sheet open and of the page after Close.
 Prints the number of checks and every failure.
 """
+import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
@@ -36,6 +37,8 @@ def T(tid, root=ROOT): return f'{root} [data-testid="{tid}"]' if root else f'[da
 async def tap(pg, sel, wait=2500):
     e = await visible(pg, sel, wait)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300); return True
 
 async def path(pg): return await pg.evaluate('location.pathname')

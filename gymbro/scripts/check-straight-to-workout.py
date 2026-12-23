@@ -12,7 +12,7 @@ Build a TEST build and serve it first (see check-your-workout.py), then once per
     GYM_BASE=http://localhost:8102 python3 scripts/check-straight-to-workout.py phone 1 [folder for screenshots]
 Prints the number of checks and every failure.
 """
-import asyncio, json, os, sys
+import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
@@ -30,6 +30,8 @@ async def shown(pg, sel, wait=2500):
     except Exception: return False
 async def tap(pg, sel):
     if not await shown(pg, sel): fails.append(f'not there to tap: {sel}'); return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await pg.get_attribute(sel, 'aria-expanded') == 'true': return True
     await pg.eval_on_selector(sel, "e=>e.scrollIntoView({block:'center'})"); await pg.wait_for_timeout(200)
     await pg.click(sel, timeout=5000); await pg.wait_for_timeout(250); return True
 async def on(pg, p):

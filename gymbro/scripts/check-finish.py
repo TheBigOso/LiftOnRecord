@@ -44,6 +44,8 @@ async def absent(pg, tid, root=''): return (await el(pg, tid, root, 400)) is Non
 async def tap(pg, tid, root=''):
     e = await el(pg, tid, root)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300); return True
 
 

@@ -8,6 +8,7 @@ Prints the number of checks and every failure.
 Note: the Resume bar is checked only when the frame shows it (after the integrator wires ResumeBarSlot);
 until then the check notes it as not wired instead of failing.
 """
+import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
@@ -41,6 +42,8 @@ async def tap(pg, tid, root=True):
     sel = f'{ROOT} [data-testid="{tid}"]' if root else f'[data-testid="{tid}"]'
     for e in reversed(await pg.query_selector_all(sel)):
         if await e.is_visible():
+            # A set that is already open stays open (the one up next opens by itself, GYM-343).
+            if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
             await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return True
     return False
 

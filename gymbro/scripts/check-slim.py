@@ -27,6 +27,7 @@ Build a test build and serve it, then once per size, with how many times to repe
 Add --shots <folder> to save the proof pictures (first repeat only).
 Needs Python with Playwright and Chrome. Prints JSON with the number of checks and every failure.
 """
+import re
 import asyncio
 import json
 import os
@@ -98,6 +99,8 @@ async def tap(pg, sel, wait=3000):
     e = await el(pg, sel, wait)
     if not e:
         return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed()
     await e.click()
     await pg.wait_for_timeout(400)
