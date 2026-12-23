@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         # arm64-v8a is the phone; x86_64 is only for the emulator start-up check below.
-        abi: [x86_64]
+        abi: [arm64-v8a, x86_64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,15 +39,17 @@ jobs:
         run: |
           node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.package='com.liftonrecord.trial';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
+      # The code shrinker (R8) is off: it removes the constructor of expo-gl's GLView, which extends TextureView and
+      # so misses Expo's keep rules, and the app then dies as soon as a 3D model is shown.
       - name: Build the app file
         working-directory: gymbro/android
-        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=${{ matrix.abi }}
+        run: ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=${{ matrix.abi }}
       - name: Check the app file
         run: |
           apk=gymbro/android/app/build/outputs/apk/release/app-release.apk
           ls -l "$apk"; sha256sum "$apk"
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/aapt2" dump badging "$apk" | grep -E "^package|sdkVersion|targetSdk|native-code|application-label:"
           mkdir -p out && cp "$apk" out/LiftOnRecord-${{ matrix.abi }}.apk
       - uses: actions/upload-artifact@v4
