@@ -107,7 +107,9 @@ def scroll(times, up=False):
 
 for e in range(3):
     print('exercise', e + 1, [a.get('text') for a in nodes() if a.get('resource-id') in ('exercise-name', 'strip-count')])
-    for s in (1, 2, 3): tap(f'set-{s}', scrolls=4, wait=2)
+    for s in (1, 2, 3):
+        if not find(f'set-done-{s}'): tap(f'set-{s}', scrolls=4, wait=1.5)
+        tap(f'set-done-{s}', scrolls=4, wait=2)
     print('sets', [a.get('text') for a in nodes() if a.get('resource-id') in ('sets-summary', 'logbar-all-done')])
     for i in range(12):
         if find('model-player|model-drag'): break

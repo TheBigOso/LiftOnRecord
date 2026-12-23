@@ -3,7 +3,7 @@ name: Android walk
 on:
   push:
     branches: ['claude/project-thread-gpam24']
-    paths: ['.github/walk-run-id']
+    paths: ['.github/walk-run-id', '.github/walk.py']
 permissions:
   contents: read
   actions: read
