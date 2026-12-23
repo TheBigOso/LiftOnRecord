@@ -108,7 +108,7 @@ async def today_plan(pg, tag):
     ok(abs(info['line']['mid'] - info['back']['mid']) < 2 and info['back']['top'] < info['sets']['top'], f'{tag}: today line and button not on one row above the sets')
     ok(info['plan']['h'] <= 60, f'{tag}: the today row is {info["plan"]["h"]:.0f} px tall')
     await pg.click(f'{ROOT} [data-testid="today-plan-back"]'); await pg.wait_for_timeout(900)
-    on = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="step-groups"]'); return e ? e.getAttribute('aria-selected') : null; }""")
+    on = await pg.evaluate("""() => String([...document.querySelectorAll('[data-testid="screen-4"] [data-testid="muscle-groups"]')].some(e => e.getBoundingClientRect().height > 0))""")
     ok(on == 'true', f'{tag}: Back to muscle groups did not open the muscle group step ({on})')
     kept = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="picked-count"]'); return e ? e.innerText : ''; }""")
     ok('4' in kept or kept == '', f'{tag}: today\'s exercises not kept ({kept!r})')

@@ -312,12 +312,22 @@ async def run(size, reps):
             await click(pg, 'recent-day-0'); await click(pg, 'day-exercise-barbell-bench-press')
             ok(await on(pg, '/workout') and not await shown(pg, 'day-sheet', 0), f'{size} an exercise in the sheet went to {await path(pg)} or left the sheet open')
             await home(pg, '?noAds=1')
+            # GYM-340 (Ryan, 2026-12-22): the two cards under the calendar are Yesterday, then Today, never a weekday.
+            ok((await text(pg, 'recent-day-0') or '').split('\n')[0] == 'Yesterday', f'{size} the first day card says {await text(pg,"recent-day-0")!r}')
+            ok((await text(pg, 'recent-day-1') or '').split() == ['Today', 'Nothing', 'yet'], f'{size} the second day card says {await text(pg,"recent-day-1")!r}')
+            first, second = await box(pg, 'recent-day-0'), await box(pg, 'recent-day-1')
+            ok(first and second and abs(first[1] - second[1]) < 4 and first[0] < second[0], f'{size} Yesterday is not to the left of Today: {first} {second}')
             await click(pg, 'recent-day-1')
+            ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} the Today card opened {await attr(pg,"day-sheet","aria-label")!r}')
+            ok(await close_sheet(pg), f'{size} the sheet from the Today card did not close')
+            # Two days ago, a rest day, from the calendar itself (it can be in last week).
+            if today_index < 2: await click(pg, 'week-prev')
+            await click(pg, f'week-day-{(today_index - 2) % 7}')
             ok(await text(pg, 'day-rest') == 'Rest day', f'{size} two days ago says {await text(pg,"day-rest")!r}')
             ok(await close_sheet(pg, 'escape'), f'{size} Escape did not close the sheet')
 
             # 7 GYM-306 today: schedule a saved workout plus muscle groups
-            # (the last two days buttons page the strip to their week, as before, so start from a fresh Home)
+            # (the day cards page the strip to their week, as before, so start from a fresh Home)
             await home(pg, '?noAds=1')
             await click(pg, f'week-day-{today_index}')
             ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} today sheet name {await attr(pg,"day-sheet","aria-label")!r}')

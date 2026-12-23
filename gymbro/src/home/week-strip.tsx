@@ -5,10 +5,10 @@
  * history goes and one week ahead. Tapping a day opens it; tapping the title opens the Workout history
  * calendar (mockup C).
  * GYM-280 (Ryan, 2026-12-11): today and days still to come can be planned (an orange ring marks a planned day) and
- * the last two days sit under the strip. The strip's state lives in useWeek on Home.
+ * yesterday and today sit under the strip (GYM-340). The strip's state lives in useWeek on Home.
  * GYM-303 (Ryan, 2026-12-14): Home no longer shows the picked day in a section under the calendar. The planned days
  * (session.plannedDays, togglePlan) are kept.
- * GYM-306 (Ryan, 2026-12-14): tapping a day, or one of the last two days, opens that day in a sheet over Home.
+ * GYM-306 (Ryan, 2026-12-14): tapping a day, or the Yesterday or Today card, opens that day in a sheet over Home.
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -142,7 +142,7 @@ export function useWeek() {
     setPicked(key);
     setOpened(key);
   };
-  /** Shows a day: pages to its week and picks it (the last two days under the strip). */
+  /** Shows a day: pages to its week and picks it (the Yesterday and Today cards under the strip). */
   const show = (key: string) => {
     setOffset(Math.min(planAheadWeeks, Math.max(earliest, weekOffsetOf(key, today))));
     setPicked(key);
@@ -304,7 +304,8 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
       <View style={styles.recent} testID="recent-days">
         {lastTwoDays(today).map((key, index) => {
           const groups = dayGroups(days.get(key) ?? []);
-          const what = groups || (days.has(key) ? 'Workout' : 'Rest day');
+          // Today is not a rest day until it is over (GYM-340).
+          const what = groups || (days.has(key) ? 'Workout' : key === today ? 'Nothing yet' : 'Rest day');
           return (
             <Pressable
               key={key}

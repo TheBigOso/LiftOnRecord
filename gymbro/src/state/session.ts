@@ -107,7 +107,8 @@ export type Session = {
 };
 
 /** Test and development builds only: the address switches below and the stand-in developer status never reach a release build. */
-const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
+const builtForChecks = process.env.EXPO_PUBLIC_TEST_BUILD === '1';
+const testBuild = __DEV__ || builtForChecks;
 
 /** The auth adapter in a server or sign-in build, else null (with both switches off it is not in the bundle). */
 // Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
@@ -157,7 +158,9 @@ function startingSession(): Session {
     searchText: '',
     openedExercise: '',
     history: standInHistory,
-    starredExercises: standInFavorites,
+    // The sample stars are for the check scripts only. Anyone using the app starts with none, so nothing looks chosen
+    // before they choose it (GYM-341).
+    starredExercises: builtForChecks ? standInFavorites : [],
     unfinishedEarlier: false,
     pickStep: 'groups',
     pickStepLeft: 'groups',

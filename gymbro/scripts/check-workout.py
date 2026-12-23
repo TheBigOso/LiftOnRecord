@@ -102,7 +102,10 @@ async def start_from_home(pg):
     Let's go on the exercise step of Pick exercises (GYM-327), so this walks there by the main buttons, without a page load.
     """
     await tap(pg, 'main-workout', root=False); await on(pg, '/pick-exercises')
-    for tid in ('step-exercises', 'lets-go'):
+    for tid in ('next-pick', 'lets-go'):
+        if tid == 'lets-go' and (await text_any(pg, 'picked-count') or '').startswith('0 '):
+            # Finish leaves nothing picked for the next workout (GYM-341), so pick three again.
+            for row in (await pg.query_selector_all('[data-testid="screen-4"] [data-testid^="ex-pick-"]'))[:3]: await row.click()
         for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
             if await e.is_visible():
                 await e.click(); break
@@ -136,7 +139,7 @@ async def run(size, reps):
             # 2 picks, not started: ready card, every set unchecked
             ids = await pick_rows(pg, 3)
             ok(len(ids) == 3, f'{size} could not pick 3 exercises: {ids}')
-            await tap(pg, 'step-exercises', root=False); await tap(pg, 'open-5', root=False)
+            await tap(pg, 'next-pick', root=False); await tap(pg, 'open-5', root=False)
             ok(await on(pg, '/workout'), f'{size} did not reach workout: {await path(pg)}')
             ok(await shown(pg, 'start-card'), f'{size} no Start card before a workout')
             ok(not await shown(pg, 'finish-workout', 300), f'{size} floating Finish before a workout')
@@ -472,7 +475,7 @@ async def run(size, reps):
             # Free sees the coach's locked card (no message box); check-joining.py checks the About text on Pro.
             ok(box is None or box.startswith('About '), f'{size} Ask the coach did not start the message with About: {box!r}')
             await tap(pg, 'workout-sheet-close', root=False); ok(not await shown(pg, 'workout-sheet-coach', 300, root=False), f'{size} coach sheet did not close')
-            await tap(pg, 'change-groups'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'step-switch', root=False), f'{size} Change groups went to {await path(pg)}')
+            await tap(pg, 'change-groups'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'next-bar', root=False), f'{size} Change groups went to {await path(pg)}')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
             await tap(pg, 'tiles-edit'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'pick-exercises-step', root=False), f'{size} Edit did not open the exercise step')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
