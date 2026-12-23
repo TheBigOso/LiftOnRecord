@@ -145,6 +145,8 @@ async def tap(pg, tid, root=''):
     e = await el(pg, tid, root)
     if not e:
         return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed()
     await e.click()
     await pg.wait_for_timeout(300)
@@ -214,7 +216,6 @@ async def pick_and_start(pg, picks=2):
     for i in ids:
         await tap(pg, f'ex-pick-{i}', P)
     await tap(pg, 'lets-go', P)
-    await tap(pg, 'start-workout-pick', P)
     await pg.wait_for_timeout(500)
     ok(await on(pg, '/workout'), f'the workout did not start: {await path(pg)}')
     return ids

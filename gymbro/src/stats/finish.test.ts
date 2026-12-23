@@ -89,9 +89,9 @@ test('nothingLogged is true only when no set at all was checked off', () => {
   assert.equal(nothingLogged(todayWorkout('today-3', 3, [])), true);
 });
 
-test('the Undo bar names the sets left out, one set in the singular (GYM-72: no confirm step)', () => {
+test('the bar after Finish counts the unfinished sets, one set in the singular (GYM-72: no confirm step)', () => {
   assert.equal(undoBarText(0), 'Workout finished.');
   assert.equal(undoBarText(-1), 'Workout finished.');
-  assert.equal(undoBarText(1), 'Workout finished. 1 set not checked off was left out.');
-  assert.equal(undoBarText(3), 'Workout finished. 3 sets not checked off were left out.');
+  assert.equal(undoBarText(1), '1 set unfinished');
+  assert.equal(undoBarText(3), '3 sets unfinished');
 });

@@ -1,10 +1,11 @@
 /**
  * Screen 4, Pick exercises (GYM-06, GYM-51, GYM-83, GYM-81). Slice 1: the frame, the step switch
- * and the muscle groups step. Slice 2: the exercise list. Your workout (GYM-90, GYM-89) lives in ./your-workout.
+ * and the muscle groups step. Slice 2: the exercise list. Your workout (GYM-90, GYM-89) lives in
+ * ./your-workout and is switched off (GYM-327, ./your-workout/page-switch.ts).
  */
 
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
@@ -23,12 +24,17 @@ import { useSaved } from './saved/saved-store';
 import { WorkoutIdeas } from './ideas/workout-ideas-list';
 import { SavedWorkouts } from './saved/saved-workouts';
 import { StepSwitch } from './step-switch';
+import { yourWorkoutPage } from './your-workout/page-switch';
 import { YourWorkoutBar, YourWorkoutStep } from './your-workout/your-workout-step';
 
 export function PickScreen() {
   const size = useScreenSize();
   const wide = size !== 'phone';
   const session = useSession();
+  // Your workout is off (GYM-327): anything still asking for it gets the exercise step.
+  const pickStep = session.pickStep === 'workout' && !yourWorkoutPage() ? 'exercises' : session.pickStep;
+  // What is typed in the exercise step's search box (GYM-329). The bar at the bottom slims down while it has text.
+  const [find, setFind] = useState('');
   const savedAsking = useSaved().asking;
   // The "pick a group first" message shows only while the picks are still the empty set it was raised for.
   const [asked, setAsked] = useState(false);
@@ -39,15 +45,20 @@ export function PickScreen() {
     useCallback(() => () => setSession({ pickStepLeft: getSession().pickStep, pickStep: 'groups', searchText: '' }), [])
   );
 
-  // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then Your workout.
+  // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then the Workout page (GYM-327).
   const goTo = useGoTo();
   const startWorkout = () => {
     setSession({ startWorkoutFlow: true });
     goTo(screens.muscleGroup.path);
   };
 
+  // Each step starts at its top, so the starred exercises are in sight however far down Muscle groups was (GYM-341).
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => scroller.current?.scrollTo({ y: 0, animated: false }), [pickStep]);
+
   const next = () => {
-    if (session.selectedGroups.length === 0) {
+    // With exercises already picked (by the coach, say) the exercise step opens without a muscle group too.
+    if (session.selectedGroups.length === 0 && session.pickedExercises.length === 0) {
       setAsked(true);
       return;
     }
@@ -57,10 +68,11 @@ export function PickScreen() {
 
   return (
     <View style={styles.root} testID={`screen-${screens.pickExercises.number}`}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
+      <ScrollView ref={scroller} contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
-          <StepSwitch />
-          {session.pickStep === 'groups' ? (
+          {/* The Groups and Exercises line is gone (Ryan, 2026-12-22, GYM-341). The three-step one comes back with Your workout. */}
+          {yourWorkoutPage() ? <StepSwitch /> : null}
+          {pickStep === 'groups' ? (
             <>
               {size === 'phone' ? <SearchBox /> : null}
               <Button label="Start workout" variant="primary" testID="start-workout-flow" onPress={startWorkout} />
@@ -74,22 +86,22 @@ export function PickScreen() {
                 </Text>
               ) : null}
             </>
-          ) : session.pickStep === 'exercises' ? (
-            <ExerciseStep />
+          ) : pickStep === 'exercises' ? (
+            <ExerciseStep find={find} onFind={setFind} />
           ) : (
             <YourWorkoutStep />
           )}
         </View>
       </ScrollView>
-      {session.pickStep === 'groups' && session.searchText.trim() === '' && !savedAsking ? (
+      {pickStep === 'groups' && session.searchText.trim() === '' && !savedAsking ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
           <NextBar onPick={next} />
         </View>
-      ) : session.pickStep === 'exercises' ? (
+      ) : pickStep === 'exercises' ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
-          <ExerciseBar />
+          <ExerciseBar slim={find.trim() !== ''} />
         </View>
-      ) : session.pickStep === 'workout' ? (
+      ) : pickStep === 'workout' ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
           <YourWorkoutBar />
         </View>

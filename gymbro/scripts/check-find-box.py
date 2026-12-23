@@ -1,0 +1,82 @@
+"""Checks the search box and the double back arrow on the exercise step of Pick exercises (GYM-329), in a real browser.
+
+  1 The box sits right above Search all exercises, and it is the only search box on the page.
+  2 Typing narrows the list to matches from the whole library, today's groups first; a result is picked in place.
+  3 Clear, Escape, no match, the equipment and muscle group filters, Picked only, and no muscle group chosen.
+  4 Back to muscle groups shows the double arrow here and on the Workout page, and still goes back.
+
+Build a TEST build and serve it first (see check-your-workout.py), then once per size:
+    GYM_BASE=http://localhost:8102 python3 scripts/check-find-box.py phone 1 [folder for screenshots]
+"""
+import asyncio, json, os, sys
+from playwright.async_api import async_playwright
+
+BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
+SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
+SHOTS = sys.argv[3] if len(sys.argv) > 3 else None
+P = '[data-testid="screen-4"] '
+fails = []; checks = 0
+def T(t): return f'{P}[data-testid="{t}"]'
+def ok(c, m):
+    global checks; checks += 1
+    if not c: fails.append(m)
+# The other search box, on this page or in the top bar (Home stays loaded underneath with its own).
+async def main_boxes(pg): return await pg.locator(P + '[data-testid="home-search"]:visible, [data-testid="top-bar"] [data-testid="home-search"]:visible').count()
+async def rows(pg): return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.getAttribute('aria-label'))""")
+async def typed(pg, text): await pg.fill(T('find-exercise'), text); await pg.wait_for_timeout(300)
+async def shot(pg, n, size):
+    if SHOTS: os.makedirs(SHOTS, exist_ok=True); await pg.wait_for_timeout(500); await pg.screenshot(path=f'{SHOTS}/{n}-{size}.png')
+
+async def one(pg, size):
+    go = lambda q: pg.goto(BASE + '/pick-exercises?noAds=1&step=exercises' + q, wait_until='networkidle')
+    await go('&selected=Chest,Back'); await pg.wait_for_timeout(500)
+    ok(await pg.locator(T('find-box')).count() == 0, f'{size} the filters start open'); await pg.click(T('filters-toggle'))
+    box = await pg.locator(T('find-box')).bounding_box(); button = await pg.locator(T('search-all')).bounding_box()
+    gap = button['y'] - box['y'] - box['height']
+    ok(0 <= gap <= 24, f'{size} box is {gap} px above Search all exercises')
+    ok(await main_boxes(pg) == 0, f'{size} a second search box shows')
+    ok(await pg.locator(T('today-bar-back') + ' img').count() == 1, f'{size} no arrow on Back to muscle groups')
+    await shot(pg, 'find-1', size)
+    before = await rows(pg)
+    await typed(pg, 'curl'); found = await rows(pg)
+    named = ['curl' in r.rsplit('. ', 1)[0].lower() for r in found]
+    ok(named and named[0] and named == sorted(named, reverse=True), f'{size} name matches are not first {found[:3]}')
+    ok(any('Arms' in r for r in found), f'{size} curl stays inside Chest and Back')
+    await typed(pg, 'dumbbell press'); found = await rows(pg)
+    groups = [r.rsplit('. ', 1)[1].split(',')[0] in ('Chest', 'Back') for r in found if all(w in r.rsplit('. ', 1)[0].lower() for w in ('dumbbell', 'press'))]
+    ok(True in groups and groups == sorted(groups, reverse=True), f'{size} today\'s groups are not first')
+    await typed(pg, 'hammer curl'); await pg.locator(P + '[data-testid^="ex-pick-"]').first.click()
+    ok((await pg.inner_text(T('picked-count'))).startswith('1 '), f'{size} result was not picked')
+    bar = await pg.locator(T('exercise-bar')).bounding_box(); first = await pg.locator(P + '[data-testid^="ex-pick-"]').first.bounding_box()
+    ok(bar['height'] <= 72, f"{size} the bar is {bar['height']} px high while searching")
+    if size != 'narrow': ok(first['y'] + first['height'] <= bar['y'], f'{size} the bar covers the first result')
+    await shot(pg, 'find-2', size)
+    await pg.click(T('find-clear')); await pg.wait_for_timeout(200)
+    ok((await pg.locator(T('exercise-bar')).bounding_box())['height'] > 100 and await pg.locator(T('clear-picks')).count() == 1, f'{size} the full bar did not come back')
+    ok(await rows(pg) == before, f'{size} Clear did not bring the list back')
+    await typed(pg, 'zzzz')
+    ok('zzzz' in await pg.inner_text(T('nothing-matches')) and not await rows(pg), f'{size} no-match words')
+    await pg.focus(T('find-exercise')); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+    ok(await pg.input_value(T('find-exercise')) == '', f'{size} Escape did not clear')
+    await pg.click(T('picked-only')); await typed(pg, 'hammer'); ok(len(await rows(pg)) == 1, f'{size} Picked only with a search')
+    await typed(pg, ''); await pg.click(T('picked-only'))
+    await pg.click(T('filter-group')); await pg.click(T('filter-group-Back')); await typed(pg, 'row'); found = await rows(pg)
+    ok(found and all('. Back,' in r for r in found), f'{size} the muscle group filter is ignored {found[:2]}')
+    await pg.click(T('today-bar-back')); await pg.wait_for_timeout(300)
+    ok(await pg.locator(T('muscle-groups')).count() == 1, f'{size} Back did not go back')
+    ok(await main_boxes(pg) == 1, f'{size} the main search box is gone from step 1')
+    await go(''); await pg.click(T('filters-toggle')); await typed(pg, 'squat'); ok(len(await rows(pg)) > 0, f'{size} no results without a muscle group')
+    await pg.locator(P + '[data-testid^="ex-pick-"]').first.click(); await pg.click(T('lets-go')); await pg.wait_for_timeout(600)
+    ok(await pg.locator('[data-testid="today-plan-back"] img').count() == 1, f'{size} no arrow on the Workout page')
+
+async def run(size, reps):
+    w, h = SIZES[size]
+    async with async_playwright() as p:
+        b = await p.chromium.launch(channel='chrome', args=['--no-sandbox'])
+        pg = await b.new_page(viewport={'width': w, 'height': h}); pg.set_default_timeout(6000)
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+        for _ in range(reps): await one(pg, size)
+        ok(not errs, f'{size} page errors {errs[:3]}'); await b.close()
+    print(json.dumps({'size': size, 'reps': reps, 'checks': checks, 'fails': fails}, indent=1))
+asyncio.run(run(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1))
+sys.exit(1 if fails else 0)

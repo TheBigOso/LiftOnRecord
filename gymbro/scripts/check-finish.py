@@ -1,5 +1,5 @@
-"""Checks the workout finish path (GYM-253) in a real browser: Finish, the summary on Stats, the records, Save with
-a name, Share, Back, Done, and a workout with nothing logged. Pro and Free.
+"""Checks the workout finish path (GYM-253) in a real browser: Finish, the summary on Stats, Save with a name,
+Reopen workout, the hidden parts through ?slim=off, Back, Done, and a workout with nothing logged. Pro and Free.
 
 Build a TEST build and serve it first:
     EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear && node node_modules/expo/bin/cli serve --port 9570
@@ -11,7 +11,7 @@ which is only reachable in a test build until #936 turns Free back on.
 Prints the number of checks and every failure.
 """
 import os
-import asyncio, sys, json
+import asyncio, sys, json, re
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:9570')
@@ -44,6 +44,8 @@ async def absent(pg, tid, root=''): return (await el(pg, tid, root, 400)) is Non
 async def tap(pg, tid, root=''):
     e = await el(pg, tid, root)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300); return True
 
 
@@ -81,7 +83,7 @@ async def start(pg, query, picks=2, log=True, weight='900'):
     """Picks exercises, starts the workout, and checks off set 1 of the first exercise (heavy, for a record).
 
     Home lost its Start workout button with the muscle group picker (GYM-302), so the workout starts where it
-    starts today: Your workout on Pick exercises, the last step of the loop before the Exercise page.
+    starts today: Let's go on the exercise step of Pick exercises (GYM-327).
     """
     await pg.goto(BASE + '/pick-exercises' + query, wait_until='networkidle'); await pg.wait_for_timeout(700)
     ids = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
@@ -89,7 +91,6 @@ async def start(pg, query, picks=2, log=True, weight='900'):
     for i in ids:
         await tap(pg, f'ex-pick-{i}', P)
     await tap(pg, 'lets-go', P)
-    await tap(pg, 'start-workout-pick', P)
     await pg.wait_for_timeout(500)
     ok(await on(pg, '/workout'), f'start did not open the Workout screen: {await path(pg)}')
     if log:
@@ -116,34 +117,79 @@ async def run(size, reps, shots):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         for rep in range(reps):
-            # 1 Finish on the strip lands on the summary, with the sets left out named on the Undo bar (GYM-72)
+            # 1 Finish on the strip lands on the summary, with the unfinished sets counted on the bar (GYM-72)
             await start(pg, '?selected=Chest&step=exercises&noAds=1')
             ok(await shown(pg, 'strip-finish', W), f'{size} no Finish on the workout strip')
             await tap(pg, 'strip-finish', W)
             ok(await on(pg, '/stats'), f'{size} Finish on the strip went to {await path(pg)}')
             undo = await text(pg, 'stats-undo-text', S) or ''
-            ok('not checked off' in undo and 'were left out' in undo, f'{size} Undo bar does not name the sets left out: {undo!r}')
+            ok(re.fullmatch(r'\d+ sets? unfinished', undo), f'{size} the bar does not count the unfinished sets: {undo!r}')
+            ok(await text(pg, 'stats-undo', S) == 'Back to the workout', f'{size} the bar button reads {await text(pg, "stats-undo", S)!r}')
             ok(await absent(pg, 'stats-confirm-finish', S), f'{size} a confirm step on Finish (GYM-72 says none)')
             # The summary: time, exercises, sets, weight moved, records, a note
             tiles = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-6"] [data-testid^="stats-tile-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.dataset.testid.slice(11))""")
             ok(set(tiles) == {'moved', 'workouts', 'sets', 'time'}, f'{size} summary tiles {tiles}')
             ok(await shown(pg, 'stats-table', S), f'{size} no exercises table on the summary')
-            ok(await shown(pg, 'stats-records', S), f'{size} no records card on the summary')
-            ok(await shown(pg, 'stats-finish-up', S) and await shown(pg, 'stats-note', S), f'{size} no finish-up card or note')
+            # Ryan, 2026-12-21: these five are off the page for now (GYM-335 to GYM-339); Save as a workout stays
+            for t in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
+                ok(await absent(pg, t, S), f'{size} {t} is still on the summary')
+            ok(await shown(pg, 'stats-finish-up', S) and await shown(pg, 'stats-save', S), f'{size} no Save as a workout on the summary')
+            ok(await shown(pg, 'stats-reopen', S), f'{size} no Reopen workout beside Done')
             ok(await shown(pg, 'stats-done', S), f'{size} no floating Done on the summary')
             ok(not await resume_bar(pg), f'{size} Resume bar on the summary')
             await layout(pg, f'{size} summary')
             if shots and rep == 0:
                 await pg.screenshot(path=os.path.join(shots, f'{size}-1-summary.png'), full_page=True)
+
+            # 2 Reopen workout: the same workout with its set kept; one more set, and Finish counts both
+            before = await text(pg, 'stats-tile-sets', S) or ''
+            await tap(pg, 'stats-reopen', S)
+            ok(await on(pg, '/workout'), f'{size} Reopen workout went to {await path(pg)}')
+            ok('900' in (await text(pg, 'set-numbers-1', W) or ''), f'{size} Reopen lost set 1: {await text(pg, "set-numbers-1", W)!r}')
+            await tap(pg, 'set-2', W); await tap(pg, 'set-done-2', W)
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            after = await text(pg, 'stats-tile-sets', S) or ''
+            ok(before.endswith('1') and after.endswith('2'), f'{size} sets done before and after reopening: {before!r}, {after!r}')
+            ok((await text(pg, 'stats-tile-workouts', S) or '').endswith('1'), f'{size} a reopened workout counts twice')
+
+            # 2a The bar's Back to the workout and Reopen workout land in the same place, with the same sets, also
+            # after the bar is gone: Finish on exercise 2 with sets left on both, then with exercise 2 all checked off
+            for finish_all in (False, True):
+                seen = []
+                for how in ('stats-undo', 'stats-reopen', 'late'):
+                    await start(pg, '?selected=Chest&step=exercises&noAds=1')
+                    await tap(pg, 'sets-next', W); await pg.wait_for_timeout(400)
+                    second = await text(pg, 'sets-for', W)
+                    n = 1
+                    while finish_all and await shown(pg, f'set-{n}', W, 500):
+                        if await absent(pg, f'set-done-{n}', W): await tap(pg, f'set-{n}', W)
+                        await tap(pg, f'set-done-{n}', W); n += 1
+                    await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+                    if how == 'late':
+                        await pg.wait_for_timeout(8600)
+                        ok(await absent(pg, 'stats-undo-bar', S), f'{size} the bar is still there after 8 seconds')
+                    await tap(pg, 'stats-reopen' if how == 'late' else how, S)
+                    ok(await on(pg, '/workout'), f'{size} {how} went to {await path(pg)}')
+                    await pg.wait_for_timeout(400)
+                    seen.append((await text(pg, 'sets-for', W), await text(pg, 'strip-count', W)))
+                ok(len(set(seen)) == 1, f'{size} the two ways back differ: {seen}')
+                ok((seen[0][0] == second) is (not finish_all), f'{size} back to the workout opened {seen[0]}, exercise 2 is {second!r}, all checked off: {finish_all}')
+
+            # 2b The hidden parts are kept: with ?slim=off they are all back, and Share still works
+            await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off')
+            await tap(pg, 'strip-finish', W); await on(pg, '/stats')
+            for t in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
+                ok(await shown(pg, t, S), f'{size} {t} is gone, not hidden')
             # 900 lb beats the stand-in history, so it is a new record
             ok(await absent(pg, 'stats-records-none', S), f'{size} 900 lb set is not listed as a record')
-
-            # 2 Share: the share sheet or the clipboard, and it says which
+            # Share: the share sheet or the clipboard, and it says which
             await tap(pg, 'stats-share-now', S)
             msg = await text(pg, 'stats-share-message', S) or ''
             ok('Weights are left out' in msg, f'{size} Share said {msg!r}')
 
             # 3 Save as a workout with a name, then Open Saved workouts lists it
+            await start(pg, '?selected=Chest&step=exercises&noAds=1')
+            await tap(pg, 'strip-finish', W); await on(pg, '/stats')
             name = f'Finish check {size} {rep}'
             box = await el(pg, 'stats-save-name', S)
             ok(box is not None, f'{size} no name box above Save as a workout')
@@ -158,6 +204,9 @@ async def run(size, reps, shots):
                 if e: await e.scroll_into_view_if_needed()
                 await pg.wait_for_timeout(250)
                 await pg.screenshot(path=os.path.join(shots, f'{size}-2-saved.png'))
+            # GYM-344: the name is the workout's own, so the box stays after saving
+            box = await el(pg, 'stats-save-name', S)
+            ok(box is not None and await box.input_value() == name, f'{size} the name box went away or changed after saving')
             await tap(pg, 'stats-open-saved', S)
             ok(await on(pg, '/pick-exercises'), f'{size} Open Saved workouts went to {await path(pg)}')
             rows = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="saved-row-"]')].map(e=>e.innerText).join(' | ')""")
@@ -168,6 +217,35 @@ async def run(size, reps, shots):
                 ok(await on(pg, '/saved-workout'), f'{size} the saved row went to {await path(pg)}')
             else:
                 ok(False, f'{size} no row to open for the saved workout')
+
+            # 3b GYM-344 (Ryan, 2026-12-22): a name without saving. Done keeps it, Home lists it, its day shows it.
+            for typed in ('Leg back glutes day', ''):
+                await start(pg, '?selected=Chest&step=exercises&noAds=1')
+                await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+                box = await el(pg, 'stats-save-name', S)
+                blank = await box.get_attribute('placeholder') if box else ''
+                ok(blank.startswith('Chest, '), f'{size} a blank name would be listed as {blank!r}')
+                if box: await box.type(typed or 'Oops')
+                if box and not typed: await box.fill('')
+                want = typed or blank
+                ok(await text(pg, 'stats-workout-name', S) == want, f'{size} the summary is titled {await text(pg, "stats-workout-name", S)!r}, not {want!r}')
+                # Reopen workout and Finish again: the name is still there
+                await tap(pg, 'stats-reopen', S); await on(pg, '/workout')
+                await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+                box = await el(pg, 'stats-save-name', S)
+                ok(box is not None and await box.input_value() == typed, f'{size} Reopen workout lost the name {typed!r}')
+                if shots and rep == 0 and typed:
+                    await box.scroll_into_view_if_needed(); await pg.wait_for_timeout(250)
+                    await pg.screenshot(path=os.path.join(shots, f'{size}-6-name.png'))
+                await tap(pg, 'stats-done', S); await on(pg, '/')
+                row = (await text(pg, 'recent-row-0') or '').split('\n')
+                ok(row[0] == want and row[-1] == ('Today · Chest · 1 exercise' if typed else 'Today · 1 exercise'), f'{size} Recent workouts starts with {row}, not {want!r}')
+                if shots and rep == 0 and typed:
+                    e = await el(pg, 'recent-workouts'); await e.scroll_into_view_if_needed(); await pg.wait_for_timeout(250)
+                    await pg.screenshot(path=os.path.join(shots, f'{size}-7-recent.png'))
+                await tap(pg, 'recent-row-0')
+                ok(await text(pg, 'day-workout-name-0') == (typed or None), f'{size} its day names it {await text(pg, "day-workout-name-0")!r}')
+                if shots and rep == 0 and typed: await pg.screenshot(path=os.path.join(shots, f'{size}-8-day.png'))
 
             # 4 Back from the summary: labelled Home, goes Home, never the workout just finished
             await start(pg, '?selected=Chest&step=exercises&noAds=1')
@@ -202,6 +280,25 @@ async def run(size, reps, shots):
             ok(await on(pg, '/leaderboard'), f'{size} with ?slim=off Done went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar on the Leaderboard after Done')
 
+            # 6b Cancel, don't save workout (Ryan, 2026-12-21): asks once; Keep changes nothing; Don't save goes Home and
+            # the workout is gone from Stats
+            await start(pg, '?selected=Chest&step=exercises&noAds=1')
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await text(pg, 'stats-dont-save', S) == "Cancel, don't save workout", f'{size} no Cancel button on the summary')
+            await tap(pg, 'stats-dont-save', S)
+            asks = await text(pg, 'dont-save-text') or ''
+            ok('The set you checked off will be lost' in asks, f'{size} the question reads {asks!r}')
+            await layout(pg, f'{size} do not save question', '[data-testid="dont-save-sheet"]')
+            if shots and rep == 0: await pg.screenshot(path=os.path.join(shots, f'{size}-5-dont-save.png'))
+            await tap(pg, 'dont-save-keep')
+            ok(await path(pg) == '/stats' and await absent(pg, 'dont-save-sheet') and await shown(pg, 'stats-done', S), f'{size} Keep the workout did not stay on the summary')
+            await tap(pg, 'stats-dont-save', S); await tap(pg, 'dont-save-yes')
+            ok(await on(pg, '/'), f'{size} Do not save went to {await path(pg)}')
+            ok(not await resume_bar(pg), f'{size} Resume bar after not saving')
+            if size != 'desktop': await tap(pg, 'menu-button')
+            await tap(pg, 'line-stats'); await on(pg, '/stats')
+            ok(await shown(pg, 'stats-date', S), f'{size} Stats still lists the workout that was not saved')
+
             # 7 Nothing logged: a plain message with a way back, and nothing counted
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
@@ -211,9 +308,24 @@ async def run(size, reps, shots):
             await layout(pg, f'{size} nothing logged')
             if shots and rep == 0:
                 await pg.screenshot(path=os.path.join(shots, f'{size}-3-nothing-logged.png'))
-            await tap(pg, 'stats-close-empty', S)
+            ok(await absent(pg, 'stats-close-empty', S), f'{size} Close without saving is still beside Done, which does the same')
+            # kept, not deleted: with ?slim=off it is back and still goes Home
+            await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off', log=False)
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await tap(pg, 'stats-close-empty', S), f'{size} Close without saving is gone, not hidden')
             ok(await on(pg, '/'), f'{size} Close without saving went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar after closing an empty workout')
+            # Done under the card goes Home too, and the empty workout is not counted (Ryan, 2026-12-21)
+            await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+            ok(await text(pg, 'stats-done-empty', S) == 'Done', f'{size} no Done under Nothing logged yet')
+            await tap(pg, 'stats-done-empty', S)
+            ok(await on(pg, '/'), f'{size} Done with nothing logged went to {await path(pg)}')
+            ok(not await resume_bar(pg), f'{size} Resume bar after Done with nothing logged')
+            # Opened from the menu, Stats shows an earlier workout, with its date: the empty one is not listed
+            if size != 'desktop': await tap(pg, 'menu-button')
+            await tap(pg, 'line-stats'); await on(pg, '/stats')
+            ok(await shown(pg, 'stats-date', S), f'{size} Stats still lists the empty workout after Done')
             # Back to the workout from an empty finish continues it
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')

@@ -4,7 +4,7 @@
  * The gear opens the Standard sets and reps panel. The bar at the bottom has Add more and Start workout.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -18,6 +18,7 @@ import { setSession, useSession } from '@/state/session';
 import { setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 
 import { exerciseById } from '../library';
+import { StartAsk } from '../start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './actions';
 import { ExerciseCard } from './exercise-card';
 import { StandardPanel } from './standard-panel';
@@ -106,20 +107,10 @@ export function YourWorkoutBar() {
   const [asking, setAsking] = useState(false);
   const startRef = useRef<{ focus?: () => void } | null>(null);
   // Cancel or Escape closes the question and puts keyboard focus back on Start workout (validation, GYM-90).
-  const cancelAsk = () => {
+  const cancelAsk = useCallback(() => {
     setAsking(false);
     if (Platform.OS === 'web') setTimeout(() => startRef.current?.focus?.(), 0);
-  };
-  useEffect(() => {
-    if (!asking || Platform.OS !== 'web' || typeof document === 'undefined') return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setAsking(false);
-      setTimeout(() => startRef.current?.focus?.(), 0);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [asking]);
+  }, []);
   // A workout already going: ask whether these join it or a new one starts (Ryan, 2026-12-08).
   const start = () => {
     if (session.workoutInProgress) setAsking(true);
@@ -128,32 +119,17 @@ export function YourWorkoutBar() {
   return (
     <View style={styles.bar} testID="workout-bar">
       {asking && count > 0 ? (
-        <View style={styles.ask} testID="start-ask" role="alertdialog" aria-label="You have a workout going">
-          <Text style={type.bodyBold}>You have a workout going. Add these to it, or start a new one?</Text>
-          <View style={styles.askRow}>
-            <Button
-              label="Add to my workout"
-              variant="primary"
-              testID="start-ask-add"
-              style={styles.askButton}
-              onPress={() => {
-                setAsking(false);
-                addToWorkout(picks, session.history);
-              }}
-            />
-            <Button
-              label="Start new"
-              variant="secondary"
-              testID="start-ask-new"
-              style={styles.askButton}
-              onPress={() => {
-                setAsking(false);
-                startNewWorkout(session);
-              }}
-            />
-            <Button label="Cancel" variant="quiet" testID="start-ask-cancel" style={styles.askButton} onPress={cancelAsk} />
-          </View>
-        </View>
+        <StartAsk
+          onAdd={() => {
+            setAsking(false);
+            addToWorkout(picks, session.history);
+          }}
+          onNew={() => {
+            setAsking(false);
+            startNewWorkout(session);
+          }}
+          onCancel={cancelAsk}
+        />
       ) : null}
       <Text accessibilityLiveRegion="polite" style={styles.count} testID="workout-count">
         {count === 1 ? '1 exercise' : `${count} exercises`} in today&apos;s workout
@@ -201,10 +177,6 @@ const styles = StyleSheet.create({
   },
   count: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: '#FFA35C' },
   barRow: { flexDirection: 'row', gap: spacing.sm },
-  ask: { gap: spacing.sm, paddingBottom: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.line },
-  askRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  // 200 wide: on a phone each button takes its own line, so Add to my workout is never cut.
-  askButton: { flexGrow: 1, flexBasis: 200, paddingHorizontal: spacing.md },
   addMore: { flexBasis: 120, flexShrink: 0, paddingHorizontal: spacing.md },
   go: { flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.accent, paddingHorizontal: spacing.md },
   goOff: { backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.line },

@@ -1,14 +1,17 @@
 """Checks the new Home (Ryan, 2026-12-14: GYM-302, GYM-303, GYM-304, GYM-305, GYM-306) in a real browser.
 
-The order, top to bottom: week calendar, Start workout (GYM-97), small Stats, small Leaderboards, Favorites,
-Recent workouts, Saved workouts.
+The order, top to bottom: week calendar, Build a workout (GYM-97, GYM-328), small Stats, small Leaderboards,
+Saved workouts, Recent workouts.
+- GYM-328 (Ryan, 2026-12-21): Favorites is off Home, Saved workouts comes before Recent workouts, and the button
+  says Build a workout. Starring still works.
 - GYM-302: the muscle group picker and its Next bar are off Home.
-- GYM-97 (Ryan, 2026-12-19): a Start workout button sits under the week calendar and walks the same three
+- GYM-97 (Ryan, 2026-12-19): the button (first called Start workout) sits under the week calendar and walks the same three
   steps as the Workout screen's own: the Muscle group page, then Pick exercises, then Your workout.
 - GYM-303: the day section under the calendar is off Home.
 - GYM-304: the small Stats block (last 7 days) and the small Leaderboards block (your rank, the top three); each opens
   its full screen, and the Leaderboards block agrees with the Leaderboard screen.
-- GYM-305: Favorites, Recent workouts and Saved workouts: three rows each, See all, empty lines.
+- GYM-305: Saved workouts and Recent workouts: three rows each, See all, empty lines.
+- GYM-344: Recent workouts lists whole workouts; a row opens its day. Naming one is in check-finish.py.
 - GYM-306: tapping a calendar day opens it in a sheet: a day gone by shows its workouts, today and days still to
   come can be scheduled with a saved workout plus muscle groups.
 Also what Home kept: the search box, the Resume card (workout in progress, unfinished workout), the banner ad on
@@ -72,11 +75,12 @@ async def home(pg, q='', slim_off=False):
     await shown(pg, 'screen-3')
 
 GONE = ['muscle-groups', 'group-Chest', 'next-bar', 'next-pick', 'groups-count', 'picked-day-slot', 'day-detail', 'day-plan',
-        'today-card', 'start-workout', 'home-give-me-workout', 'goal-tag', 'not-trained', 'home-welcome', 'last-session', 'last-session-locked']
+        'today-card', 'start-workout', 'home-give-me-workout', 'goal-tag', 'not-trained', 'home-welcome', 'last-session', 'last-session-locked',
+        'favorites', 'favorites-all', 'favorites-empty']
 # The sections Home shows in the slim app (GYM-314), and the whole GYM-304 order with ?slim=off.
 # GYM-97 (Ryan, 2026-12-19) put a Start workout button back on Home, right under the week calendar.
-ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'favorites', 'recent-workouts', 'home-saved']
-FULL_ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-leaderboard', 'favorites', 'recent-workouts', 'home-saved']
+ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-saved', 'recent-workouts']
+FULL_ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-leaderboard', 'home-saved', 'recent-workouts']
 # Hidden on Home while the slim app is on (GYM-314). Their code stays and ?slim=off brings each one back.
 SLIM_GONE = ['home-leaderboard', 'home-leaderboard-note', 'banner-ad', 'remove-ads', 'pro-ends-card', 'home-saved-coach']
 BOX = """(t)=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]}"""
@@ -117,10 +121,10 @@ async def run(size, reps):
                 ok(not await shown(pg, tid, 0), f'{size} {tid} is still on Home')
             page_text = await pg.evaluate("()=>document.querySelector('[data-testid=\"screen-3\"]').innerText")
             # GYM-302 took the picker off Home; GYM-97 put only the Start workout button back, not the picker.
-            for words in ('No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout'):
+            for words in ('No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout', 'Favorites', 'Start workout'):
                 ok(words not in page_text, f'{size} Home still says {words!r}')
-            ok('Start workout' in page_text, f'{size} Home has no Start workout button (GYM-97)')
-            # The slim order: week calendar, Start workout, Stats, Favorites, Recent workouts, Saved workouts
+            ok(await text(pg, 'home-start-workout') == 'Build a workout', f'{size} the Home button says {await text(pg, "home-start-workout")!r} (GYM-328)')
+            # The slim order: week calendar, Build a workout, Stats, Saved workouts, Recent workouts
             # (GYM-314, with GYM-97's button). Sections are read by name, so adding one does not shift the rest.
             boxes = [await box(pg, tid) for tid in ORDER]
             ok(all(boxes), f'{size} a section is missing: {dict(zip(ORDER, boxes))}')
@@ -130,17 +134,15 @@ async def run(size, reps):
                     ok(before(boxes[i], boxes[i + 1]), f'{size} {ORDER[i]} is not before {ORDER[i + 1]}: {boxes[i]} {boxes[i + 1]}')
                 # the calendar is the first thing on Home (under the search box on a phone), full width
                 ok(at['week-strip'][1] < at['home-stats'][1], f'{size} the calendar is not above Stats')
-                ok(at['home-stats'][1] + at['home-stats'][3] <= at['favorites'][1] + 1, f'{size} Favorites is not under Stats')
+                ok(at['home-stats'][1] + at['home-stats'][3] <= at['home-saved'][1] + 1, f'{size} Saved workouts is not under Stats')
                 if size == 'phone':
                     tops = [bx[1] for bx in boxes]
                     ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
                 else:
-                    fav, recent, saved = at['favorites'], at['recent-workouts'], at['home-saved']
-                    ok(abs(fav[1] - recent[1]) < 4 and fav[0] < recent[0], f'{size} Favorites is not beside Recent workouts: {fav} {recent}')
-                    if size == 'desktop':
-                        ok(abs(recent[1] - saved[1]) < 4 and recent[0] < saved[0], f'{size} Saved workouts is not beside Recent workouts: {recent} {saved}')
-                    else:
-                        ok(saved[1] > recent[1] + 40, f'{size} Saved workouts is not under the two lists: {recent} {saved}')
+                    recent, saved, lists = at['recent-workouts'], at['home-saved'], await box(pg, 'home-lists')
+                    ok(abs(saved[1] - recent[1]) < 4 and saved[0] < recent[0], f'{size} Saved workouts is not to the left of Recent workouts: {saved} {recent}')
+                    ok(abs(saved[2] - recent[2]) <= 2, f'{size} the two lists are not the same width: {saved} {recent}')
+                    ok(lists and saved[0] <= lists[0] + 2 and recent[0] + recent[2] >= lists[0] + lists[2] - 2, f'{size} an empty column is left beside the lists: {saved} {recent} in {lists}')
             ok(await no_sideways(pg), f'{size} sideways scroll')
             ok(await shown(pg, 'recent-days') and await shown(pg, 'week-summary') and await shown(pg, 'week-title'), f'{size} the calendar lost a part')
 
@@ -148,30 +150,30 @@ async def run(size, reps):
             # screen's own Start workout: the Muscle group page, then Pick exercises, then Your workout.
             start_box = await box(pg, 'home-start-workout')
             week_box = await box(pg, 'week-strip')
-            ok(bool(start_box), f'{size} no Start workout button on Home')
+            ok(bool(start_box), f'{size} no Build a workout button on Home')
             if start_box and week_box:
-                ok(start_box[1] >= week_box[1] + week_box[3] - 1, f'{size} Start workout is not under the week calendar')
-                ok(start_box[3] >= 44, f'{size} Start workout is too short to tap: {start_box[3]}')
-                ok(start_box[2] >= week_box[2] - 2, f'{size} Start workout does not fill the width: {start_box} {week_box}')
+                ok(start_box[1] >= week_box[1] + week_box[3] - 1, f'{size} Build a workout is not under the week calendar')
+                ok(start_box[3] >= 44, f'{size} Build a workout is too short to tap: {start_box[3]}')
+                ok(start_box[2] >= week_box[2] - 2, f'{size} Build a workout does not fill the width: {start_box} {week_box}')
             # Black bold text on the orange button, like every other primary button.
             tone = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="home-start-workout"]')].find(x=>x.offsetParent);
               if(!e)return null;const t=e.querySelector('div,span,p')||e;const s=getComputedStyle(e),ts=getComputedStyle(t);
               return {back:s.backgroundColor,color:ts.color,weight:ts.fontWeight,family:ts.fontFamily}}""")
-            ok(tone is not None, f'{size} Start workout has no style to read')
+            ok(tone is not None, f'{size} Build a workout has no style to read')
             if tone:
-                ok(tone['color'] in ('rgb(0, 0, 0)', 'rgba(0, 0, 0, 1)'), f"{size} Start workout text is not black: {tone['color']}")
-                ok(tone['back'] not in ('rgba(0, 0, 0, 0)', 'rgb(0, 0, 0)'), f"{size} Start workout has no orange behind it: {tone['back']}")
-                ok('Bold' in tone['family'] or int(tone['weight'] or 400) >= 600, f"{size} Start workout text is not bold: {tone}")
+                ok(tone['color'] in ('rgb(0, 0, 0)', 'rgba(0, 0, 0, 1)'), f"{size} Build a workout text is not black: {tone['color']}")
+                ok(tone['back'] not in ('rgba(0, 0, 0, 0)', 'rgb(0, 0, 0)'), f"{size} Build a workout has no orange behind it: {tone['back']}")
+                ok('Bold' in tone['family'] or int(tone['weight'] or 400) >= 600, f"{size} Build a workout text is not bold: {tone}")
             await click(pg, 'home-start-workout')
             await pg.wait_for_timeout(600)
-            ok(await shown(pg, 'screen-14'), f'{size} Start workout did not open the Muscle group page')
-            ok('/muscle-group' in pg.url, f'{size} Start workout went to {pg.url}')
+            ok(await shown(pg, 'screen-14'), f'{size} Build a workout did not open the Muscle group page')
+            ok('/muscle-group' in pg.url, f'{size} Build a workout went to {pg.url}')
             # No "Back to Workout" chip: the person came from Home, not from the Workout screen (GYM-309).
             back_label = await attr(pg, 'back-button', 'aria-label')
             ok(back_label != 'Back to Workout', f'{size} the Muscle group page offers to go back to a screen the person was never on')
             await home(pg, '?noAds=1')
 
-            # 1b GYM-304, GYM-305 with the slim switch put aside: the whole six-section order is still built,
+            # 1b GYM-304, GYM-305 with the slim switch put aside: the whole order is still built,
             # with Stats beside Leaderboards. Nothing was deleted when GYM-314 switched the block off.
             await home(pg, '?noAds=1', slim_off=True)
             boxes = [await box(pg, tid) for tid in FULL_ORDER]
@@ -182,7 +184,7 @@ async def run(size, reps):
                 for i in range(len(FULL_ORDER) - 1):
                     ok(before(boxes[i], boxes[i + 1]), f'{size} with ?slim=off {FULL_ORDER[i]} is not before {FULL_ORDER[i + 1]}')
                 ok(at['week-strip'][1] < stats[1] and at['week-strip'][1] < board[1], f'{size} the calendar is not above Stats and Leaderboards')
-                ok(board[1] + board[3] <= at['favorites'][1] + 1, f'{size} Favorites is not under Leaderboards')
+                ok(board[1] + board[3] <= at['home-saved'][1] + 1, f'{size} Saved workouts is not under Leaderboards')
                 if size == 'phone':
                     tops = [bx[1] for bx in boxes]
                     ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
@@ -241,29 +243,19 @@ async def run(size, reps):
                     row = (rows[i] or '').replace('\n', ' ')
                     ok(row.startswith(full[i]['rank']) and full[i]['name'] in row and f'{full[i]["moved"]} lb' in row, f'{size} Home row {i} {row!r} is not the Leaderboard row {full[i]}')
 
-            # 4 GYM-305 the three lists: three rows each, See all, rows still open and star
+            # 4 GYM-305 the two lists: three rows each, See all, rows still open and star
             await home(pg, '?noAds=1')
             recent = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"recent-row-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid.slice(11))")
-            ok(recent == ['barbell-bench-press', 'push-up', 'barbell-deadlift'], f'{size} Recent workouts rows {recent}')
-            ok('Yesterday: 4 sets of 8 at 154.3 lb' in (await text(pg, 'fav-row-barbell-bench-press') or ''), f'{size} fav line {await text(pg,"fav-row-barbell-bench-press")!r}')
-            ok('Not done yet' in (await text(pg, 'fav-row-dumbbell-lateral-raise') or ''), f'{size} fav never line')
-            ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')
-            favs = "()=>[...document.querySelectorAll('[data-testid^=\"fav-row-\"]')].filter(e=>e.offsetParent).length"
-            ok(await pg.evaluate(favs) == 3 and not await shown(pg, 'favorites-all', 0), f'{size} three favorites should show with no See all')
-            await click(pg, 'recent-star-push-up'); await click(pg, 'recent-star-barbell-deadlift')
-            ok(await path(pg) == '/', f'{size} a star opened {await path(pg)}')
-            ok(await pg.evaluate(favs) == 3 and await text(pg, 'favorites-all') == 'See all', f'{size} five favorites: {await pg.evaluate(favs)} rows, link {await text(pg,"favorites-all")!r}')
-            ok(await attr(pg, 'favorites-all', 'aria-label') == 'See all 5 favorites', f'{size} See all label {await attr(pg,"favorites-all","aria-label")!r}')
-            await click(pg, 'favorites-all')
-            ok(await pg.evaluate(favs) == 5 and await text(pg, 'favorites-all') == 'Show fewer' and await path(pg) == '/', f'{size} See all favorites did not open out')
-            await click(pg, 'favorites-all')
-            ok(await pg.evaluate(favs) == 3, f'{size} Show fewer left {await pg.evaluate(favs)} favorites')
-            await click(pg, 'fav-unstar-pull-up')
-            ok(not await shown(pg, 'fav-row-pull-up', 300) and await path(pg) == '/', f'{size} unstar left the row or opened {await path(pg)}')
-            await click(pg, 'recent-row-push-up')
-            ok(await on(pg, '/workout'), f'{size} recent row went to {await path(pg)}')
-            await home(pg, '?noAds=1'); await click(pg, 'fav-row-barbell-bench-press')
-            ok(await on(pg, '/workout'), f'{size} favorite row went to {await path(pg)}')
+            # GYM-344 (Ryan, 2026-12-22): a row is a whole workout, not one exercise. Unnamed: its muscle groups and date.
+            ok(recent == ['0', '1', '2'], f'{size} Recent workouts rows {recent}')
+            row = (await text(pg, 'recent-row-0') or '').split('\n')
+            ok(row[0].startswith('Chest, ') and row[-1] == 'Yesterday · 2 exercises', f'{size} recent row {row}')
+            # Stars are for exercises, so a workout row has none, and no Favorites list comes back (GYM-328).
+            ok(await pg.locator('[data-testid^="recent-star-"]').count() == 0 and not await shown(pg, 'favorites', 300), f'{size} a star or Favorites on Home')
+            await click(pg, 'recent-row-0')
+            ok(await path(pg) == '/' and await shown(pg, 'day-exercise-barbell-bench-press') and await shown(pg, 'day-exercise-push-up'), f'{size} a recent row did not open its workout')
+            await click(pg, 'day-exercise-push-up')
+            ok(await on(pg, '/workout'), f'{size} an exercise of a recent workout went to {await path(pg)}')
             await home(pg, '?noAds=1')
             ok(await text(pg, 'recent-all') == 'See all', f'{size} no See all on Recent workouts')
             await click(pg, 'recent-all')
@@ -289,10 +281,9 @@ async def run(size, reps):
             ok(all(boxes), f'{size} a new person lost a section: {dict(zip(ORDER, boxes))}')
             ok(await text(pg, 'home-stats-empty') == 'No workouts yet. Finish your first workout to see your numbers here.', f'{size} stats empty {await text(pg,"home-stats-empty")!r}')
             ok(not await shown(pg, 'home-stats-moved', 0), f'{size} a new person sees stats numbers')
-            ok(await text(pg, 'favorites-empty') == 'Star an exercise and it stays here.', f'{size} favorites empty {await text(pg,"favorites-empty")!r}')
             ok(await text(pg, 'recent-empty') == 'Your workouts show up here once you finish your first one.', f'{size} recent empty {await text(pg,"recent-empty")!r}')
             ok(await text(pg, 'home-saved-empty') == 'Finish a workout and tap Save as a workout to keep it here.', f'{size} saved empty {await text(pg,"home-saved-empty")!r}')
-            ok(not await shown(pg, 'recent-all', 0) and not await shown(pg, 'favorites-all', 0) and not await shown(pg, 'home-saved-all', 0), f'{size} See all on an empty list')
+            ok(not await shown(pg, 'recent-all', 0) and not await shown(pg, 'home-saved-all', 0), f'{size} See all on an empty list')
             ok(await no_sideways(pg), f'{size} sideways scroll for a new person')
             await click(pg, 'home-stats')
             ok(await on(pg, '/stats'), f'{size} the empty Stats block went to {await path(pg)}')
@@ -321,12 +312,22 @@ async def run(size, reps):
             await click(pg, 'recent-day-0'); await click(pg, 'day-exercise-barbell-bench-press')
             ok(await on(pg, '/workout') and not await shown(pg, 'day-sheet', 0), f'{size} an exercise in the sheet went to {await path(pg)} or left the sheet open')
             await home(pg, '?noAds=1')
+            # GYM-340 (Ryan, 2026-12-22): the two cards under the calendar are Yesterday, then Today, never a weekday.
+            ok((await text(pg, 'recent-day-0') or '').split('\n')[0] == 'Yesterday', f'{size} the first day card says {await text(pg,"recent-day-0")!r}')
+            ok((await text(pg, 'recent-day-1') or '').split() == ['Today', 'Nothing', 'yet'], f'{size} the second day card says {await text(pg,"recent-day-1")!r}')
+            first, second = await box(pg, 'recent-day-0'), await box(pg, 'recent-day-1')
+            ok(first and second and abs(first[1] - second[1]) < 4 and first[0] < second[0], f'{size} Yesterday is not to the left of Today: {first} {second}')
             await click(pg, 'recent-day-1')
+            ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} the Today card opened {await attr(pg,"day-sheet","aria-label")!r}')
+            ok(await close_sheet(pg), f'{size} the sheet from the Today card did not close')
+            # Two days ago, a rest day, from the calendar itself (it can be in last week).
+            if today_index < 2: await click(pg, 'week-prev')
+            await click(pg, f'week-day-{(today_index - 2) % 7}')
             ok(await text(pg, 'day-rest') == 'Rest day', f'{size} two days ago says {await text(pg,"day-rest")!r}')
             ok(await close_sheet(pg, 'escape'), f'{size} Escape did not close the sheet')
 
             # 7 GYM-306 today: schedule a saved workout plus muscle groups
-            # (the last two days buttons page the strip to their week, as before, so start from a fresh Home)
+            # (the day cards page the strip to their week, as before, so start from a fresh Home)
             await home(pg, '?noAds=1')
             await click(pg, f'week-day-{today_index}')
             ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} today sheet name {await attr(pg,"day-sheet","aria-label")!r}')

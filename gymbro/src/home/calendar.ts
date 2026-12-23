@@ -302,14 +302,14 @@ export function fullDay(key: string, today?: string): string {
   return `${WEEKDAYS[weekday(key)]}, ${MONTHS_LONG[m]} ${d}${year}`;
 }
 
-/** The two days before today, newest first: yesterday, then the day before (GYM-280). */
+/** The two day cards under the week strip, left to right: yesterday, then today (GYM-280, GYM-340). */
 export function lastTwoDays(today: string): [string, string] {
-  return [addDays(today, -1), addDays(today, -2)];
+  return [addDays(today, -1), today];
 }
 
-/** "Yesterday", "Wednesday": how the last two days are named under the week strip (GYM-280). */
+/** "Yesterday" or "Today": how the two day cards are named under the week strip (GYM-280, GYM-340). */
 export function recentDayName(key: string, today: string): string {
-  return daysFrom(key, today) === 1 ? 'Yesterday' : WEEKDAYS[weekday(key)];
+  return key === today ? 'Today' : daysFrom(key, today) === 1 ? 'Yesterday' : WEEKDAYS[weekday(key)];
 }
 
 /** Today and days still to come can have a workout planned on them (GYM-280). */

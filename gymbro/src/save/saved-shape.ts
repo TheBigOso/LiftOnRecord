@@ -34,7 +34,11 @@ export type SavedWorkoutPart = Pick<
 >;
 
 /** The session's loop fields, and no others. */
-export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExercises' | 'pickedToday' | 'plannedDays' | 'plannedSaved'>;
+export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExercises' | 'pickedToday' | 'plannedDays' | 'plannedSaved'> & {
+  /** Starred exercises and muscle groups (GYM-341). Not in a copy written before then. */
+  starredExercises?: string[];
+  starredGroups?: string[];
+};
 
 /** The saved workouts store's kept fields. `asking`, `loaded` and `viewing` are about the screen, not the data. */
 export type SavedSavedPart = Pick<SavedStore, 'saved' | 'removed' | 'lastDone'>;
@@ -88,6 +92,33 @@ export function packLoop(parts: { workout: SavedWorkoutPart; session: SavedSessi
 export function trimLoop(loop: SavedLoop, keep: number): SavedLoop {
   const newest = [...loop.workout.finished].sort((a, b) => b.finishedAt - a.finishedAt).slice(0, Math.max(1, keep));
   return { ...loop, trimmed: true, workout: { ...loop.workout, finished: newest } };
+}
+
+/**
+ * The session part to start with. Exercises picked on an earlier day for a workout that is not going are dropped, so a
+ * new day starts with nothing selected (GYM-341). Picks made today, and a workout in progress, stay.
+ */
+export function sessionAtStart(loop: SavedLoop, now: number): SavedSessionPart {
+  const { starredExercises, starredGroups, ...session } = loop.session;
+  const stars = {
+    ...(Array.isArray(starredExercises) ? { starredExercises } : {}),
+    ...(Array.isArray(starredGroups) ? { starredGroups } : {}),
+  };
+  const sameDay = new Date(loop.savedAt).toDateString() === new Date(now).toDateString();
+  if (session.workoutInProgress || sameDay) return { ...session, ...stars };
+  return { ...session, ...stars, pickedExercises: [], pickedToday: {} };
+}
+
+/**
+ * The workout part to start with. The name belongs to the picks it came with, so with no picks left the next workout
+ * starts without one (GYM-344). A copy from before stars were kept (GYM-341) also still holds the name of a workout
+ * that was already finished, so its name is only kept while that workout is going.
+ */
+export function workoutAtStart(loop: SavedLoop, now: number): SavedWorkoutPart {
+  if (loop.session.workoutInProgress) return loop.workout;
+  const olderCopy = !Array.isArray(loop.session.starredExercises);
+  if (!olderCopy && sessionAtStart(loop, now).pickedExercises.length > 0) return loop.workout;
+  return { ...loop.workout, name: '' };
 }
 
 export type ReadResult =

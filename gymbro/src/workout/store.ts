@@ -133,11 +133,14 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   setTodayWorkout({
     finished: [workout, ...today.finished],
     sets: {},
+    // The name belongs to the workout that just ended; the next one starts with none (GYM-327).
+    name: '',
     currentExercise: '',
     startedAt: 0,
   });
   set({ removed: {}, swappedOut: [] });
-  setSession({ workoutInProgress: false });
+  // The picks belonged to this workout: the next one starts with nothing selected (Ryan, 2026-12-22, GYM-341).
+  setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {} });
   return true;
 }
 
@@ -145,8 +148,8 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
  * Stop workout (GYM-92.2): Stop workout on Home, "Stop it and pick new exercises" on Home's Next bar, and
  * "Finish it now" on the Unfinished workout card (`how: 'finished'`). The sets already checked off go to the
  * front of today's finished list for Stats (only the checked ones; nothing is saved when none were checked), the
- * workout in progress ends and Home shows `message`. The muscle groups and picks stay as they were, so Home keeps
- * the groups selected. Returns how many checked sets were saved.
+ * workout in progress ends and Home shows `message`. The muscle groups stay as they were, so Home keeps the
+ * groups selected; the picked exercises are cleared, as after Finish (GYM-341). Returns how many checked sets were saved.
  */
 export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished' } = {}): number {
   const how = options.how ?? 'stopped';
@@ -173,11 +176,13 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
   setTodayWorkout({
     finished: workout ? [workout, ...today.finished] : today.finished,
     sets: {},
+    // The name belongs to the workout that just ended; the next one starts with none (GYM-327).
+    name: '',
     currentExercise: '',
     startedAt: 0,
   });
   set({ removed: {}, swappedOut: [] });
-  setSession({ workoutInProgress: false, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
+  setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
   return saved;
 }
 
@@ -189,6 +194,25 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
 export type FinishUndo = { workout: FinishedWorkout; currentExercise: string; removed: Record<string, PlannedSet[]>; at: number };
 
 let lastFinish: FinishUndo | null = null;
+
+/** Server builds: a finished workout that is not to be saved is removed there too. */
+export function discardOnServer(workout: FinishedWorkout) {
+  if (workout.startedAt) live()?.workoutDiscarded(workout.startedAt);
+}
+
+/**
+ * Names a finished workout (GYM-344). The name is part of the workout itself, so Home, the calendar and Save as a
+ * workout all read the same one, and Reopen workout keeps it.
+ */
+export function renameFinished(workout: FinishedWorkout, name: string) {
+  const today = getTodayWorkout();
+  if (!today.finished.includes(workout) || workout.name === name) return;
+  const renamed = { ...workout, name };
+  // Back to the workout checks that it holds the same workout as the list.
+  if (lastFinish?.workout === workout) lastFinish = { ...lastFinish, workout: renamed };
+  setTodayWorkout({ finished: today.finished.map((item) => (item === workout ? renamed : item)) });
+  if (workout.startedAt) live()?.workoutRenamed(workout.startedAt, name);
+}
 
 /** How long Undo stays on Stats after Finish, in milliseconds. */
 export const undoMs = 8000;

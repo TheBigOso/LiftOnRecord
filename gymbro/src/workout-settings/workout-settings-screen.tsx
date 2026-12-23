@@ -160,7 +160,7 @@ export function WorkoutSettingsScreen() {
       <View style={[styles.page, wide && styles.pageWide]}>
         <View style={styles.main}>
           <Text style={type.body} testID="settings-intro">
-            Change these anytime. Your goal shows on Home, with a Change link that opens this screen.
+            Change these anytime.
           </Text>
 
           <View style={styles.section}>

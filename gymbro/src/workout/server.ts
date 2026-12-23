@@ -26,11 +26,13 @@ import { isServerOn } from '@/server/switch';
 import {
   TABLES,
   compareFromRows,
+  discardWorkout,
   getSync,
   localDay,
   logPickedSet,
   pullTraining,
   recordsFromRows,
+  renameWorkout,
   saveStandard,
   saveWorkoutInProgress,
   setId,
@@ -62,6 +64,8 @@ let saveTimer: ReturnType<typeof setTimeout> | null = null;
 const sessionByStart = new Map<number, string>();
 /** Sessions already marked finished or stopped on this device. */
 const ended = new Set<string>();
+/** Names still being typed on the page after Finish, by session id. */
+const renameTimers = new Map<string, ReturnType<typeof setTimeout>>();
 let queue: Promise<unknown> = Promise.resolve();
 
 function run(task: () => Promise<unknown>) {
@@ -122,7 +126,7 @@ async function signedIn(id: string) {
   const sync = engine();
   if (!sync) return;
   // The stand-in history and stars are never the person's: clear them at once.
-  setSession({ history: [], starredExercises: [] });
+  setSession({ history: [], pastWorkouts: [], starredExercises: [] });
   const pulled = await pullTraining(sync);
   if (!pulled.ok) console.warn('[training sync] pull failed, using what is on this device:', pulled.error);
   if (userId !== id) return;
@@ -302,6 +306,41 @@ export function workoutEnded(how: 'stopped' | 'finished', state: { session: Sess
   if (!ready || !userId || !state.today.startedAt) return;
   const sessionId = sessionIdFor(state.today.startedAt);
   endSession(sessionId, how, state.at, { session: state.session, today: state.today, swappedOut: [...state.swappedOut] });
+}
+
+/** A finished workout the person chose not to save: its row, exercises and sets are marked removed, after Finish's own save. */
+export function workoutDiscarded(startedAt: number) {
+  const id = userId;
+  const sessionId = sessionByStart.get(startedAt);
+  if (!ready || !id || !sessionId) return;
+  void run(async () => {
+    const sync = engine();
+    if (!sync) return;
+    await discardWorkout(sync, id, sessionId, Date.now());
+    await sync.sync();
+    await refreshHistory(id);
+  });
+}
+
+/** A name typed on the page after Finish (GYM-344): saved a moment after the last letter, after Finish's own save. */
+export function workoutRenamed(startedAt: number, name: string) {
+  const id = userId;
+  const sessionId = sessionByStart.get(startedAt);
+  if (!ready || !id || !sessionId) return;
+  const waiting = renameTimers.get(sessionId);
+  if (waiting) clearTimeout(waiting);
+  const timer = setTimeout(() => {
+    renameTimers.delete(sessionId);
+    if (userId !== id) return;
+    void run(async () => {
+      const sync = engine();
+      if (!sync) return;
+      await renameWorkout(sync, id, sessionId, name);
+      await sync.sync();
+      await refreshHistory(id);
+    });
+  }, SAVE_MS);
+  renameTimers.set(sessionId, timer);
 }
 
 // ---- reads for screens ---------------------------------------------------------------------------------------------

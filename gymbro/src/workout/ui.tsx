@@ -40,7 +40,7 @@ export function Chip({
   );
 }
 
-/** A round minus or plus button. */
+/** A minus or plus button: big, with an orange edge, so it is easy to hit between sets (Ryan, 2026-12-23, GYM-343). */
 export function StepButton({
   sign,
   label,
@@ -187,16 +187,16 @@ export const styles = StyleSheet.create({
   disabled: { opacity: 0.4 },
   pressed: { opacity: 0.7 },
   step: {
-    width: touchTarget + 4,
+    width: touchTarget + 12,
     height: touchTarget + 4,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surfaceRaised,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepText: { fontFamily: fonts.bodyBold, fontSize: 24, color: colors.accent, lineHeight: 28 },
+  stepText: { fontFamily: fonts.bodyBold, fontSize: 30, color: colors.text, lineHeight: 34 },
   switchRow: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   track: { width: 46, height: 28, borderRadius: 14, backgroundColor: colors.line, padding: 3 },
   trackOn: { backgroundColor: colors.accent },

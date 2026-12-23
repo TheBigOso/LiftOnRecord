@@ -21,6 +21,19 @@ export type HistoryEntry = {
   unit?: 'lb' | 'kg';
 };
 
+/** A whole finished workout read from the server, with every checked set (GYM-344). */
+export type PastWorkout = {
+  id: string;
+  /** The name the person gave it, or empty. */
+  name: string;
+  groups: string[];
+  daysAgo: number;
+  /** Date.getTime() numbers, 0 when not known. */
+  startedAt: number;
+  finishedAt: number;
+  exercises: { id: string; name: string; sets: { weight: number; unit: Units; reps: number; half: boolean }[] }[];
+};
+
 /**
  * Last time's weight in the person's unit: exactly as typed when the server gave it in that unit, else from kg
  * on the plates (5 lb or 2.5 kg), as the stand-in always did.
