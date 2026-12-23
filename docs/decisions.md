@@ -627,3 +627,37 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-21 (chat, the last of the old name)
 - The app folder is renamed from `gymbro/` to `liftonrecord/`, and the lines in the app that still said gymbro say **Lift On Record**. Ryan: "ok can we change the name from gymbro to liftonrecord", then "Yeah, go ahead and do that." to the plan. This replaces the 2026-12-20 line that left the folder alone. Also changed: the sign-in link and sender name in `supabase/config.toml` (the file only, not the live project), and "liftonrecord" is a reserved profile name in the app. Left as gymbro on purpose: the storage names on phones, the server, database login and subscription product names, the EAS slug, and old dated notes. (follow-up to GYM-324)
+
+## 2026-12-21 (voice, one page fewer before a workout)
+- The **Your workout** page comes out of the app. Ryan: "Between setting the like selecting the muscle groups and setting the reps, like brought me to another page like confirming my workout. Which I don't think we need", then "I want that removed." and "Save it for another time if we want it." The path is now muscle groups, exercises, the Workout page. This replaces the end of the GYM-309 path and the Your workout parts of GYM-51 and GYM-90. The page is kept in the code behind one switch, and bringing it back is backlog ticket GYM-326 (issue 1056). (GYM-327)
+
+## 2026-12-21 (chat, a simpler home page)
+- Favorites comes off Home, and Saved workouts goes above Recent workouts. Ryan: "remove the favorites and keep recent workouts and saved workouts. save workouts shoul be above recentwokouts. it also shouldnt say start workout it should say build a workout." Told that stars keep working elsewhere and that only the Home button is renamed, he said "yes build it". This replaces the list order of GYM-305 and the button words of GYM-97. (GYM-328)
+
+## 2026-12-21 (chat with a screenshot, Pick exercises)
+- Ryan: "there needs to be a search box ablge the serch alll excerisese and we need a dubble arrow in white that shows the user you are going to go back". Built as a search box right above Search all exercises, and a white double arrow pointing left on Back to muscle groups. (GYM-329)
+
+## 2026-12-21 (chat with screenshots, a shorter Exercise page)
+- Five parts come off the Exercise page: the jump buttons; Easier, harder, similar; Watch it done; Something wrong with this exercise?; and Comments. Ryan: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use". They are hidden in the slim switch with their code kept, and each has a backlog ticket, GYM-330 to GYM-334 (issues 1061 to 1065). This replaces, for now, the lower half of the GYM-60 page order.
+
+## 2026-12-21 (chat with screenshots, a shorter page after Finish)
+- Five parts come off the page after Finish: Records, the note, Share this workout, Where you left off, and Not trained lately. Ryan: "ok remove these items for now. make each of them as a ticket and put them in the backlog for later review or use, we should keep save as a workout". They are hidden in the slim switch with their code kept, and each has a backlog ticket, GYM-335 to GYM-339 (issues 1066 to 1070).
+- Ryan: "we also need a button to re open the workout before pressing done." Built as Reopen workout, beside Done.
+- Ryan, with a drawing on the "Nothing logged yet" page: "we need a done button". Built as a full-width Done under that card. It goes Home and does not count the empty workout, the same as Close without saving, which is hidden as a duplicate (Claude's call, not Ryan's words; easy to bring back).
+- Ryan, asked about "15 sets not checked off were left out": "lets put back to the worklout 15 sets unfisinshed". The bar now reads "15 sets unfinished" with Back to the workout in place of Undo.
+- Ryan: "we also need a cancle do not save workout button". Built as Cancel, don't save workout, on the page after Finish. It asks once, because checked sets are lost.
+
+## 2026-12-22 (voice, trying the app on the Pixel)
+- The two day cards under the Home calendar are Yesterday, then Today. Ryan: "I should have yesterday and today. Right now it has Sunday. Rest day. It should be yesterday and then today." With no workout logged, the Today card says "Nothing yet" (our wording) instead of Rest day. (GYM-340)
+
+## 2026-12-22 (voice, going through Start workout on the Pixel: Pick exercises)
+- Ryan: "for whatever reason, there was two that was already selected: the barbell bench press and the pull up. Nothing should be selected there." "There's too much clutter up top." "No, remove groups and exercises. That whole line up there." "it should say chest and back or whatever today is. And then change should be in the middle. And then another button to the right that brings me back to the muscles." "have a button that will collapse this filter." "I want to be able to see my starred items up top." Starred only "could just be like a button. Just like picked only." (GYM-341)
+
+## 2026-12-23 (voice, trying the app on a phone, a more compact Exercise page)
+- Ryan wants the Exercise page "more squished up": today's muscles and the way back to them on one row, and the sets more compact. "The set one, it should be opened." "The plus and minus buttons should be on the same line as the numbers, and they should be kind of big and easy to choose from and definitive." The gear's settings are good as they are. To make room for the big buttons, weight and reps are one under the other on a phone, which replaces the side by side part of GYM-283 there (Claude's call). (GYM-343)
+
+## 2026-12-22 and 2026-12-23 (voice on the Pixel, then a tap: naming workouts)
+- Ryan likes the names under Saved workouts ("push day", "leg back glutes day"). At Recent workouts: "we're gonna have to have a way to name our workouts." Asked where, he chose "Build it, name at the finish": an optional name box after Finish, and Recent workouts lists whole workouts. This replaces single exercises in that list (GYM-14, GYM-87, GYM-305). (GYM-344)
+
+## 2026-12-23 (merging what he tried in Expo Go)
+- After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).

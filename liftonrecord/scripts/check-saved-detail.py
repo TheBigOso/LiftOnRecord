@@ -157,12 +157,13 @@ async def checks_once(pg, size, first):
     # 9 Start loads it as the row used to and marks it done today
     await go(pg, '/pick-exercises')
     await tap(pg, S4, 'saved-load-saved-back-legs'); await tap(pg, SD, 'saved-start')
-    ok(await on(pg, '/pick-exercises'), f'{size} Start did not open Your workout: {await path(pg)}')
-    await shown(pg, S4, 'today-groups')
-    st = await pg.evaluate("""()=>{const t=[...document.querySelectorAll('[data-testid="screen-4"] [role=tab]')].find(e=>e.getAttribute('aria-selected')==='true');return t?t.dataset.testid:null}""")
-    ok(st == 'step-workout', f'{size} Start did not open the Your workout step: {st}')
-    ok(await text(pg, S4, 'today-groups') == 'Back, Legs and Glutes', f'{size} Start groups {await text(pg, S4, "today-groups")}')
-    await tap(pg, S4, 'step-groups')
+    # GYM-327: the Workout page, not started, instead of Your workout.
+    ok(await on(pg, '/workout'), f'{size} Start did not open the Workout page: {await path(pg)}')
+    ok(await shown(pg, '[data-testid="screen-5"]', 'workout-start'), f'{size} no Start workout on the loaded workout')
+    await tap(pg, '', 'main-workout'); await on(pg, '/pick-exercises'); await tap(pg, S4, 'next-pick')
+    await shown(pg, S4, 'today-bar-line')
+    ok(await text(pg, S4, 'today-bar-line') == 'Back, Legs and Glutes', f'{size} Start groups {await text(pg, S4, "today-bar-line")}')
+    await tap(pg, S4, 'today-bar-back')
     ok(f'Last done {today_text}' in (await text(pg, S4, 'saved-row-saved-back-legs') or ''), f'{size} last done not today {await text(pg, S4, "saved-row-saved-back-legs")}')
     # 10 missing and empty states
     await go(pg, '/saved-workout', '?id=not-a-workout')

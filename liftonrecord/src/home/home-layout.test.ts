@@ -15,12 +15,12 @@ import {
   leaderGlance,
   leaderGlanceTop,
   movedForUnits,
+  recentLine,
   savedLine,
   savedOnHomeLimit,
   savedOnHomeRows,
   statsGlanceDays,
   shownRows,
-  threeColumnsFrom,
   twoColumnsFrom,
 } from './home-layout';
 
@@ -37,26 +37,30 @@ function workout(id: string, exercises: number, groups: string[]) {
   };
 }
 
+test('GYM-344: the line under a recent workout', () => {
+  const exercise = (done: boolean) => ({ sets: [{ done }] });
+  assert.equal(recentLine('Yesterday', { typedName: 'Push day', groups: ['Chest', 'Shoulders'], exercises: [exercise(true), exercise(true)] }), 'Yesterday · Chest, Shoulders · 2 exercises');
+  assert.equal(recentLine('Today', { groups: ['Chest'], exercises: [exercise(true), exercise(false)] }), 'Today · 1 exercise', 'no name: the groups are the title; an unchecked exercise is not counted');
+});
+
 test('phone: one column, never side by side', () => {
   for (let i = 0; i < REPS; i++) {
     for (const width of [0, 358, 640, 1400]) {
-      assert.deepEqual(homeLayout('phone', width), { twoColumns: false, threeColumns: false });
+      assert.deepEqual(homeLayout('phone', width), { twoColumns: false });
     }
   }
 });
 
-test('tablet and computer use the width: two columns from 640, three from 1100', () => {
+test('tablet and computer use the width: two columns from 640 (GYM-328)', () => {
   for (let i = 0; i < REPS; i++) {
     for (const size of ['tablet', 'desktop'] as const) {
-      assert.deepEqual(homeLayout(size, 0), { twoColumns: false, threeColumns: false });
-      assert.deepEqual(homeLayout(size, twoColumnsFrom - 1), { twoColumns: false, threeColumns: false });
-      assert.deepEqual(homeLayout(size, twoColumnsFrom), { twoColumns: true, threeColumns: false });
-      assert.deepEqual(homeLayout(size, threeColumnsFrom - 1), { twoColumns: true, threeColumns: false });
-      assert.deepEqual(homeLayout(size, threeColumnsFrom), { twoColumns: true, threeColumns: true });
+      assert.deepEqual(homeLayout(size, 0), { twoColumns: false });
+      assert.deepEqual(homeLayout(size, twoColumnsFrom - 1), { twoColumns: false });
+      assert.deepEqual(homeLayout(size, twoColumnsFrom), { twoColumns: true });
     }
-    // The sizes the proof pictures take: tablet 820 (content 684) and desktop 1440 (content past 1100).
-    assert.deepEqual(homeLayout('tablet', 684), { twoColumns: true, threeColumns: false });
-    assert.equal(homeLayout('desktop', 1128).threeColumns, true);
+    // The sizes the proof pictures take: tablet 820 (content 684) and desktop 1440 (content 1128).
+    assert.deepEqual(homeLayout('tablet', 684), { twoColumns: true });
+    assert.deepEqual(homeLayout('desktop', 1128), { twoColumns: true });
   }
 });
 

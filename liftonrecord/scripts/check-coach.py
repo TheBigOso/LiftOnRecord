@@ -78,15 +78,16 @@ async def today_count(pg):
     """How many exercises are picked for today, without losing what the coach has said.
 
     Home's Today card (today-sub) went with the muscle group picker (GYM-302), so this reads the same thing
-    where it still shows: the Your workout step of Pick exercises. It walks there by the main buttons, never by
+    where it still shows: the count on the exercise step of Pick exercises (GYM-327). It walks there by the main buttons, never by
     a fresh page load, so the conversation on the coach screen is still there when the check goes back.
     """
     await tap(pg, 'main-workout', scoped=False)
     await pg.wait_for_timeout(500)
-    if not await shown(pg, 'pick-workout-step', wait=500):
-        await tap(pg, 'step-workout', scoped=False)
-        await pg.wait_for_timeout(500)
-    return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="yw-card-"]')].filter(e=>e.getBoundingClientRect().height>0&&!e.dataset.testid.startsWith('yw-card-toggle-')).length""")
+    # Next needs a muscle group when nothing is picked; there is no step line to go round it (GYM-341).
+    if await pg.locator('[data-testid="screen-4"] [aria-checked="true"]').count() == 0: await tap(pg, 'group-Chest', scoped=False)
+    await tap(pg, 'next-pick', scoped=False)
+    await pg.wait_for_timeout(500)
+    return await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid="picked-count"]');return e?parseInt(e.innerText):-1}""")
 
 
 async def typeinto(pg, words):

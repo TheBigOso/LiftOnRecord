@@ -17,7 +17,8 @@ import { planFor } from '@/plan/everyone-pro';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
-import { standInFavorites, standInHistory, type HistoryEntry } from '@/home/history';
+import { standInFavorites, standInHistory, type HistoryEntry, type PastWorkout } from '@/home/history';
+import { yourWorkoutPage } from '@/pick/your-workout/page-switch';
 
 // The flag is read in place in each require condition below, not through serverBuild from @/server/gate: the
 // build folds only a literal condition it can see right there, before it collects require() calls, so an imported
@@ -62,6 +63,8 @@ export type Session = {
   openedExercise: string;
   /** Stand-in workout history, most recent first (GYM-86). */
   history: HistoryEntry[];
+  /** Whole finished workouts read from the server, newest first (GYM-344). Empty in a build without the server. */
+  pastWorkouts: PastWorkout[];
   /** Starred exercises, by id (GYM-14, GYM-87). They show under Favorites on Home. */
   starredExercises: string[];
   /** A workout from an earlier day was left unfinished (GYM-93). A test sets it with ?unfinished=1. */
@@ -106,7 +109,8 @@ export type Session = {
 };
 
 /** Test and development builds only: the address switches below and the stand-in developer status never reach a release build. */
-const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
+const builtForChecks = process.env.EXPO_PUBLIC_TEST_BUILD === '1';
+const testBuild = __DEV__ || builtForChecks;
 
 /** The auth adapter in a server or sign-in build, else null (with both switches off it is not in the bundle). */
 // Two literals, both read in place (GYM-97): EXPO_PUBLIC_USE_SERVER turns on all sixteen server areas, and
@@ -147,7 +151,8 @@ function startingSession(): Session {
     goal: 'muscle size',
     noAdsToday: false,
     selectedGroups: [],
-    starredGroups: ['Chest', 'Back'],
+    // Sample stars are for the check scripts only, the same as starredExercises below (GYM-341).
+    starredGroups: builtForChecks ? ['Chest', 'Back'] : [],
     pickedToday: {},
     pickedExercises: [],
     addExercisesAsk: false,
@@ -156,7 +161,10 @@ function startingSession(): Session {
     searchText: '',
     openedExercise: '',
     history: standInHistory,
-    starredExercises: standInFavorites,
+    pastWorkouts: [],
+    // The sample stars are for the check scripts only. Anyone using the app starts with none, so nothing looks chosen
+    // before they choose it (GYM-341).
+    starredExercises: builtForChecks ? standInFavorites : [],
     unfinishedEarlier: false,
     pickStep: 'groups',
     pickStepLeft: 'groups',
@@ -227,7 +235,9 @@ function startingSession(): Session {
       session.proEndsInDays = proEnds;
     }
     const step = query.get('step');
-    if (step === 'groups' || step === 'exercises' || step === 'workout') session.pickStep = step;
+    if (step === 'groups' || step === 'exercises' || (step === 'workout' && yourWorkoutPage())) session.pickStep = step;
+    // Your workout is off (GYM-327): its address opens the step before it.
+    else if (step === 'workout') session.pickStep = 'exercises';
     const selected = query.get('selected');
     if (selected) session.selectedGroups = selected.split(',').filter(Boolean);
   }

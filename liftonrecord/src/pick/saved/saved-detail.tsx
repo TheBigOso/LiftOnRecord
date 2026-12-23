@@ -2,7 +2,7 @@
  * Screen 4b, Saved workout (GYM-249). Tapping a saved workout on Pick exercises opens this page instead of loading
  * it at once: its name, muscle groups, exercises with their sets, reps and weights, and when it was last done, with
  * Start, Edit and Share. Start loads it as today's workout exactly as tapping the row did before (GYM-125, GYM-126):
- * blocked while a workout is in progress, asks first when exercises are already picked, then opens Your workout.
+ * blocked while a workout is in progress, asks first when exercises are already picked, then opens the Workout page (GYM-327).
  * Works from the stand-in list (switch off) and from the server list (switch on) through saved-store.ts.
  */
 
@@ -23,6 +23,7 @@ import { exerciseName } from '@/workout/store';
 import { lastDoneText, setsLine } from './detail-text';
 import { dayText, findSaved, loadSaved, markStarted, savedTitle, setViewing, useSaved } from './saved-store';
 import { shareSaved } from './share';
+import { yourWorkoutPage } from '../your-workout/page-switch';
 
 /** The id from ?id=, else the workout last opened. */
 export function useViewingId(): string {
@@ -96,7 +97,8 @@ export function SavedDetailScreen() {
       setAsking(false);
       setMessage('');
       markStarted(id);
-      goTo(screens.pickExercises.path);
+      // loadSaved has already opened the Workout page (GYM-327).
+      if (yourWorkoutPage()) goTo(screens.pickExercises.path);
     }
   };
 

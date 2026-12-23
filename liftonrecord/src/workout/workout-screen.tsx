@@ -24,6 +24,7 @@ import { setPicked, toggleStarred } from '@/pick/picks';
 import { open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
+import { areaHidden } from '@/slim/slim-loop';
 import { setSession, useSession } from '@/state/session';
 import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { defaultGoal, goalFromInline } from '@/workout-settings/options';
@@ -272,7 +273,9 @@ export function WorkoutScreen() {
     </View>
   );
 
-  const chips = (
+  // Ryan, 2026-12-21: the jump buttons and the four parts under them are off the page for now. Nothing is deleted:
+  // one line each in src/slim/slim-loop.ts brings them back (GYM-330 to GYM-334).
+  const chips = areaHidden('exerciseJumps') ? null : (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} testID="jump-chips" accessibilityLabel="Jump to a part of the page">
       {jumps.map((item) => (
         <Chip key={item.key} label={item.label} accessibilityLabel={`Jump to ${item.label}`} testID={`jump-${item.key}`} onPress={() => jump(item.key)} />
@@ -280,21 +283,15 @@ export function WorkoutScreen() {
     </ScrollView>
   );
 
+  // Start workout is pinned at the bottom, where Finish workout sits once it is going, so a loaded plan shows it at
+  // once (GYM-327). This card says what will start.
+  const canStart = !inProgress && !viewing;
   const startCard =
-    !inProgress && !viewing ? (
+    canStart ? (
       <Section title="Ready when you are" testID="start-card">
         <Text style={type.body}>
           {picks.length} {picks.length === 1 ? 'exercise' : 'exercises'} picked for today. Every set starts unchecked.
         </Text>
-        <Button
-          label="Start workout"
-          variant="primary"
-          testID="workout-start"
-          onPress={() => {
-            startWorkout();
-            setMessage('Workout started.');
-          }}
-        />
       </Section>
     ) : null;
 
@@ -400,20 +397,20 @@ export function WorkoutScreen() {
       />
     </View>
   );
-  const related = (
+  const related = areaHidden('exerciseRelated') ? null : (
     <View ref={relatedRef}>
       <Related key={current} related={relatedExercises(exercise)} canChange={!viewing && index >= 0} onSwap={swapIn} onAdd={addToToday} onAll={() => toPick('exercises', exercise?.group)} />
     </View>
   );
-  const videos = (
+  const videos = areaHidden('exerciseVideos') ? null : (
     <View ref={videosRef}>
       <Videos key={current} id={current} name={name}>
         <BannerAd />
       </Videos>
     </View>
   );
-  const suggestion = <SuggestionBox key={current} id={current} name={name} at={model.at} />;
-  const comments = (
+  const suggestion = areaHidden('exerciseSuggestions') ? null : <SuggestionBox key={current} id={current} name={name} at={model.at} />;
+  const comments = areaHidden('exerciseComments') ? null : (
     <View ref={commentsRef}>
       <Comments key={current} id={current} profileName={session.profileName} />
     </View>
@@ -494,8 +491,8 @@ export function WorkoutScreen() {
         scrollEventThrottle={32}
         onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
         onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
-        contentContainerStyle={[styles.body, wide && styles.bodyWide, inProgress && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
-        <View ref={content} style={styles.stack} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
+        contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
+        <View ref={content} style={[styles.stack, !wide && styles.stackPhone]} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {todayPlan}
           {strip}
           {heading}
@@ -505,11 +502,24 @@ export function WorkoutScreen() {
         </View>
       </ScrollView>
       {logBar}
-      {inProgress ? (
+      {inProgress || canStart ? (
         <View
           style={wide ? styles.finishSlotWide : [styles.finishSlot, showLogBar && styles.finishSlotAboveLogBar]}
           pointerEvents="box-none">
-          <Button label="Finish workout" variant="primary" testID="finish-workout" onPress={finish} style={styles.finishButton} />
+          {inProgress ? (
+            <Button label="Finish workout" variant="primary" testID="finish-workout" onPress={finish} style={styles.finishButton} />
+          ) : (
+            <Button
+              label="Start workout"
+              variant="primary"
+              testID="workout-start"
+              onPress={() => {
+                startWorkout();
+                setMessage('Workout started.');
+              }}
+              style={styles.finishButton}
+            />
+          )}
         </View>
       ) : null}
       {/* The one Standard sets and reps panel, shared with Your workout (stream 2). */}
@@ -544,9 +554,12 @@ function TestButtons() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   body: { padding: spacing.lg, paddingBottom: spacing.xxl },
+  bodyPhone: { paddingTop: spacing.sm },
   bodyWide: { padding: spacing.xl, paddingBottom: spacing.xxl },
   bodyWithFinish: { paddingBottom: 120 },
   stack: { gap: spacing.lg, width: '100%', maxWidth: 1180, alignSelf: 'center' },
+  // Less space between the parts on a phone, so the sets sit higher (GYM-343).
+  stackPhone: { gap: spacing.sm },
   strip: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -558,7 +571,8 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
-  stripCount: { flexGrow: 1, flexBasis: 140, gap: spacing.xs },
+  // Narrow enough that Previous, Next and Finish stay on the same line on a phone (GYM-343).
+  stripCount: { flexGrow: 1, flexBasis: 100, gap: spacing.xs },
   stripButtons: { flexDirection: 'row', gap: spacing.sm },
   dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.line },

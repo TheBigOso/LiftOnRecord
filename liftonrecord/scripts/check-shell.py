@@ -204,12 +204,12 @@ async def run(size,reps):
                 await goto(pg,'/consent',slim_off=True); ok(await click(pg,btn), f'{size} no {btn}'); ok(await shows(pg,'8'), f'{size} {btn} shows {await cur(pg)}')
             # in-app flow with browser back
             # Home has no picker since GYM-302, so the flow starts on the Muscle group page (GYM-308).
-            await goto(pg,'/muscle-group'); await click(pg,'group-Chest'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'open-6')
+            await goto(pg,'/muscle-group'); await click(pg,'group-Chest'); await click(pg,'next-pick'); await click(pg,'open-5'); await click(pg,'open-6')
             ok(await shows(pg,'6'), f'{size} flow to stats shows {await cur(pg)}')
             await pg.go_back(); await pg.wait_for_timeout(400); ok(await shows(pg,'5'), f'{size} browser back from stats shows {await cur(pg)}')
             # place remembers: go to the workout screen, switch away by a main button the slim app still has
             # (GYM-314 took the Leaderboard button off the bar), then come back by the Workout button.
-            await goto(pg,'/muscle-group'); await click(pg,'group-Chest'); await click(pg,'next-pick'); await click(pg,'step-workout'); await click(pg,'open-5'); await click(pg,'main-home'); await click(pg,'main-workout')
+            await goto(pg,'/muscle-group'); await click(pg,'group-Chest'); await click(pg,'next-pick'); await click(pg,'open-5'); await click(pg,'main-home'); await click(pg,'main-workout')
             ok(await shows(pg,'4'), f'{size} Workout button after leaving shows {await cur(pg)}')
             # 6 signed out, sign out, sign in
             await goto(pg,'/stats','?signedOut=1',free=True); ok(await shows(pg,'1'), f'{size} signed out address shows {await cur(pg)}')

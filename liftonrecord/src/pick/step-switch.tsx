@@ -1,5 +1,6 @@
 /**
- * The three steps of Pick exercises (GYM-51, GYM-83, GYM-81): muscle groups, exercises, Your workout.
+ * The steps of Pick exercises (GYM-51, GYM-83, GYM-81): muscle groups and exercises. The third, Your workout, shows
+ * only while its page is switched on (GYM-327).
  * It is one flow: moving between steps loses no groups, picks or numbers.
  */
 
@@ -9,14 +10,18 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 import { setSession, useSession, type Session } from '@/state/session';
 
-const steps: { key: Session['pickStep']; label: string }[] = [
+import { yourWorkoutPage } from './your-workout/page-switch';
+
+const allSteps: { key: Session['pickStep']; label: string }[] = [
   { key: 'groups', label: 'Muscle groups' },
   { key: 'exercises', label: 'Exercises' },
   { key: 'workout', label: 'Your workout' },
 ];
+const steps = yourWorkoutPage() ? allSteps : allSteps.filter((step) => step.key !== 'workout');
 
 export function StepSwitch() {
-  const { pickStep } = useSession();
+  const session = useSession();
+  const pickStep = session.pickStep === 'workout' && !yourWorkoutPage() ? 'exercises' : session.pickStep;
   const phone = useScreenSize() === 'phone';
   return (
     <View accessibilityRole="tablist" style={styles.row} testID="step-switch">

@@ -14,7 +14,7 @@ import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
-import { allWorkouts, type StatsWorkout } from '@/stats/data';
+import { allWorkouts, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 
 import { Chip } from '@/workout/ui';
 
@@ -49,23 +49,23 @@ export function useToday(): string {
   return today;
 }
 
-/** Today, the unit, and every finished workout by its local day. */
-export function useWorkoutDays(): { today: string; units: 'lb' | 'kg'; days: Map<string, DayWorkout[]> } {
+/** Today, the unit, and every finished workout: by its local day, and as one list, newest first. */
+export function useWorkoutDays(): { today: string; units: 'lb' | 'kg'; days: Map<string, DayWorkout[]>; list: DayWorkout[] } {
   const session = useSession();
   const workout = useTodayWorkout();
   const today = useToday();
   const units = workout.units;
-  const all = allWorkouts(workout.finished, session.history, units);
+  const all = withPastWorkouts(allWorkouts(workout.finished, session.history, units), session.pastWorkouts, units);
   // A workout finished on this device today can also come back in the history after sync: list it once.
   const doneToday = new Set(all.filter((item) => item.today && item.daysAgo === 0).flatMap((item) => item.exercises.map((exercise) => exercise.id)));
-  const synced = (item: StatsWorkout) => !item.today && item.daysAgo === 0 && doneToday.size > 0 && item.exercises.every((exercise) => doneToday.has(exercise.id));
+  const synced = (item: StatsWorkout) => !item.today && !item.key.startsWith('past-') && item.daysAgo === 0 && doneToday.size > 0 && item.exercises.every((exercise) => doneToday.has(exercise.id));
   const list: DayWorkout[] = all.filter((item) => !synced(item)).map((item) => ({
     ...item,
     // A workout finished on this device keeps the exact moment, so it lands on its own local day; the history
     // gives whole days ago.
     day: item.today ? dayKeyAt(item.today.finishedAt) : addDays(today, -item.daysAgo),
   }));
-  return { today, units, days: byDay(list) };
+  return { today, units, days: byDay(list), list };
 }
 
 /** The muscle groups of a day's workouts: "Chest and Arms". */
@@ -149,6 +149,11 @@ export function DayDetail({
             {workouts.length > 1 ? (
               <Text style={type.label}>
                 Workout {index + 1} of {workouts.length}
+              </Text>
+            ) : null}
+            {workout.typedName ? (
+              <Text style={styles.name} testID={`day-workout-name-${index}`}>
+                {workout.typedName}
               </Text>
             ) : null}
             {workout.exercises.map((exercise) => {

@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { migrate, packLoop, savedSchema, trimLoop, unpackLoop, type SavedLoop } from './saved-shape';
+import { migrate, packLoop, savedSchema, sessionAtStart, trimLoop, unpackLoop, workoutAtStart, type SavedLoop } from './saved-shape';
 
 const aSet = (weight: number, reps: number, done = true) => ({ weight, reps, done });
 
@@ -142,4 +142,42 @@ test('migrate passes this version through and refuses what it cannot bring up', 
   assert.equal(migrate({ ...loop, schema: savedSchema + 1 }), null);
   assert.equal(migrate({ ...loop, schema: 0 }), null);
   assert.equal(migrate({ ...loop, schema: 'one' }), null);
+});
+
+test('a new day starts with nothing picked, unless a workout is going (GYM-341)', () => {
+  const loop = aLoop();
+  const day = 24 * 60 * 60 * 1000;
+  const idle: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false } };
+  const going: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: true } };
+  assert.deepEqual(sessionAtStart(idle, idle.savedAt + day).pickedExercises, []);
+  assert.deepEqual(sessionAtStart(idle, idle.savedAt + day).pickedToday, {});
+  assert.deepEqual(sessionAtStart(idle, idle.savedAt).pickedExercises, loop.session.pickedExercises);
+  assert.deepEqual(sessionAtStart(going, going.savedAt + day).pickedExercises, loop.session.pickedExercises);
+});
+
+test('a leftover name does not reach the next workout (GYM-344)', () => {
+  const loop = aLoop();
+  const day = 24 * 60 * 60 * 1000;
+  const idle: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false, starredExercises: [], starredGroups: [] } };
+  const going: SavedLoop = { ...idle, session: { ...idle.session, workoutInProgress: true } };
+  const older: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false } };
+  // A plan loaded today keeps its name with its picks; the next day both are gone.
+  assert.equal(workoutAtStart(idle, idle.savedAt).name, 'Push day');
+  assert.equal(workoutAtStart(idle, idle.savedAt + day).name, '');
+  // A workout that is going keeps its name, whenever it is opened again and whichever build wrote it.
+  assert.equal(workoutAtStart(going, going.savedAt + day).name, 'Push day');
+  assert.equal(workoutAtStart(loop, loop.savedAt + day).name, 'Push day');
+  // An older copy still held the name of a workout already finished.
+  assert.equal(workoutAtStart(older, older.savedAt).name, '');
+  // Nothing else changes, and the finished workouts keep theirs.
+  assert.deepEqual({ ...workoutAtStart(idle, idle.savedAt + day), name: 'Push day' }, idle.workout);
+});
+
+test('stars come back, and a copy from before they were saved does not touch them (GYM-341)', () => {
+  const loop = aLoop();
+  const starred: SavedLoop = { ...loop, session: { ...loop.session, starredExercises: ['push-up'], starredGroups: ['Legs'] } };
+  assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredExercises, ['push-up']);
+  assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredGroups, ['Legs']);
+  assert.equal('starredGroups' in sessionAtStart(loop, loop.savedAt), false);
+  assert.equal('starredExercises' in sessionAtStart(loop, loop.savedAt), false);
 });

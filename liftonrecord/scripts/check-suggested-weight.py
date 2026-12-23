@@ -63,9 +63,21 @@ READ = """() => {
   });
 }"""
 
+async def read(pg):
+    """Every set, each read while it is open: a closed set is one line without its suggestion (GYM-343)."""
+    out = []
+    for n in range(1, len(await pg.evaluate(READ)) + 1):
+        e = await pg.query_selector(f'{ROOT} [data-testid="set-{n}"]')
+        if await e.get_attribute('aria-expanded') != 'true':
+            await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(150)
+        out.append((await pg.evaluate(READ))[n - 1])
+    e = await pg.query_selector(f'{ROOT} [data-testid="set-1"]')
+    if e and await e.get_attribute('aria-expanded') != 'true': await e.click(); await pg.wait_for_timeout(150)
+    return out
+
 async def load(pg, path):
     await pg.goto(BASE + path, wait_until='networkidle'); await pg.wait_for_timeout(700)
-    return await pg.evaluate(READ)
+    return await read(pg)
 
 async def shown(pg, tid, wait=2500):
     waited = 0
@@ -138,9 +150,10 @@ async def one(pg, size, run):
         ok(r['weight'] != row_weight, f'{tag}: set {i} suggestion {r["weight"]!r} only repeats the row {row_weight!r}')
     # Changing the weight leaves the suggestion as it was, and then the row says what last time was.
     before = rows[0]['weight']
-    e = await pg.query_selector(f'{ROOT} [data-testid="set-1"]'); await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250)
+    e = await pg.query_selector(f'{ROOT} [data-testid="set-1"]'); await e.scroll_into_view_if_needed()
+    ok(await e.get_attribute('aria-expanded') == 'true', f'{tag}: set 1 is not open')
     more = await pg.query_selector(f'{ROOT} [data-testid="set-weight-more-1"]'); await more.click(); await pg.wait_for_timeout(250)
-    after = await pg.evaluate(READ)
+    after = await read(pg)
     ok(after[0]['weight'] == before and after[0]['numbers'] != rows[0]['numbers'], f'{tag}: suggestion moved with the typed weight ({before!r} -> {after[0]["weight"]!r})')
     ok(after[0]['last'] is not None and not after[0]['sameAsLast'], f'{tag}: a changed row does not show last time {after[0]["text"]!r}')
 
@@ -148,7 +161,7 @@ async def one(pg, size, run):
     rows = await load(pg, WITH)
     problem = await settings(pg, 'muscle-size', 'pyramid')
     ok(problem == '', f'{tag} pyramid: {problem}')
-    pyramid = await pg.evaluate(READ)
+    pyramid = await read(pg)
     ok(len(pyramid) == len(rows), f'{tag} pyramid: {len(pyramid)} sets, wanted {len(rows)}')
     layout(f'{tag} pyramid', pyramid)
     want = ['10', '8', '6', '4', '2'][:len(pyramid)]
@@ -161,14 +174,14 @@ async def one(pg, size, run):
     # Changing the goal alone updates the suggested weight and leaves the reps as the style set them.
     problem = await settings(pg, 'endurance', 'pyramid')
     ok(problem == '', f'{tag} endurance: {problem}')
-    light = await pg.evaluate(READ)
+    light = await read(pg)
     layout(f'{tag} endurance', light)
     ok(reps_numbers(light) == want, f'{tag} endurance: reps {reps_numbers(light)}, wanted {want}')
     lighter = weight_numbers(f'{tag} endurance', light)
     ok(all(a is not None and b is not None and a < b for a, b in zip(lighter, heavy)), f'{tag} endurance: weights {lighter} not under {heavy}')
     problem = await settings(pg, 'one-rep-max', 'pyramid')
     ok(problem == '', f'{tag} one-rep max: {problem}')
-    top = weight_numbers(f'{tag} one-rep max', await pg.evaluate(READ))
+    top = weight_numbers(f'{tag} one-rep max', await read(pg))
     ok(all(a is not None and b is not None and a > b for a, b in zip(top, heavy)), f'{tag} one-rep max: weights {top} not over {heavy}')
 
     # A bodyweight exercise: "Bodyweight" and its reps stay on one line, at 320 px too (GYM-282.1, problem 3).

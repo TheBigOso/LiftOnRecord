@@ -9,6 +9,7 @@
  * group and then workouts." It walks the same three steps as the Start workout button on the Workout screen
  * (src/pick/pick-screen.tsx): the Muscle group page, then Pick exercises, then Your workout. The picker itself is
  * still not on Home; the button only opens the page that holds it.
+ * GYM-328 (Ryan, 2026-12-21): that button now says Build a workout. What it does is the same.
  *
  * The Today card stays only as the Resume card: while a workout is in progress, or one from an earlier day was
  * left unfinished, it sits under the calendar with Resume and Stop or Finish (the Resume bar of the frame is
@@ -18,14 +19,14 @@
  */
 
 import { useFocusEffect, usePathname } from 'expo-router';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
 import { DaySheet } from '@/home/day-sheet';
-import { Favorites, RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
+import { RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
 import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
 import { SearchBox } from '@/home/search-box';
@@ -53,11 +54,11 @@ export default function Screen() {
   }, [pathname]);
   const [width, setWidth] = useState(0);
   const wide = size !== 'phone';
-  const { twoColumns, threeColumns } = homeLayout(size, width);
+  const { twoColumns } = homeLayout(size, width);
   const week = useWeek();
 
-  // Start workout (Ryan, 2026-12-19, GYM-97): the Muscle group page, then Pick exercises, then Your workout, the
-  // same three steps the Workout screen's own Start workout walks (src/pick/pick-screen.tsx).
+  // Build a workout (Ryan, 2026-12-19, GYM-97; renamed from Start workout in GYM-328): the Muscle group page, then
+  // Pick exercises, the same steps the Workout screen's own Start workout walks (src/pick/pick-screen.tsx).
   //
   // One difference, on purpose: that button also sets `startWorkoutFlow`, which gives the Muscle group page a
   // "Back to Workout" chip returning to the Workout screen (GYM-309). Started from Home, that chip would send the
@@ -93,45 +94,23 @@ export default function Screen() {
       </View>
     </View>
   );
-  // GYM-305 (Ryan, 2026-12-14): Favorites, Recent workouts and Saved workouts go at the bottom, in the order he
-  // said them. All three always show, each with its own empty line, so the order never changes from person to
-  // person. Three columns on a computer, Favorites beside Recent workouts on a tablet, one column on a phone.
-  let lists: ReactNode;
-  if (threeColumns) {
-    lists = (
-      <View style={styles.row} testID="home-lists">
-        <View style={styles.part}><Favorites /></View>
-        <View style={styles.part}><RecentWorkouts /></View>
-        <View style={styles.part}><SavedOnHome /></View>
-      </View>
-    );
-  } else if (twoColumns) {
-    lists = (
-      <View style={styles.section} testID="home-lists">
-        <View style={styles.row}>
-          <View style={styles.part}><Favorites /></View>
-          <View style={styles.part}><RecentWorkouts /></View>
-        </View>
-        <SavedOnHome />
-      </View>
-    );
-  } else {
-    lists = (
-      <View style={styles.section} testID="home-lists">
-        <Favorites />
-        <RecentWorkouts />
-        <SavedOnHome />
-      </View>
-    );
-  }
+  // GYM-328 (Ryan, 2026-12-21): Saved workouts, then Recent workouts, and no Favorites. Both always show, each with
+  // its own empty line, so the order never changes from person to person. Side by side on a tablet and a computer,
+  // one column on a phone. Stars still work; starred exercises are found in Pick exercises and the search.
+  const lists = (
+    <View style={twoColumns ? styles.row : styles.section} testID="home-lists">
+      <View style={twoColumns ? styles.part : undefined}><SavedOnHome /></View>
+      <View style={twoColumns ? styles.part : undefined}><RecentWorkouts onOpenDay={week.show} /></View>
+    </View>
+  );
 
-  // The order, top to bottom: week calendar, Start workout, small Stats, small Leaderboards, Favorites, Recent
-  // workouts, Saved workouts. The Resume card only shows while there is a workout to resume. The banner ad (Free plan only) and
+  // The order, top to bottom: week calendar, Build a workout, small Stats, small Leaderboards, Saved workouts,
+  // Recent workouts. The Resume card only shows while there is a workout to resume. The banner ad (Free plan only) and
   // the Pro ends card (a cancelled Pro's last 14 days) are notices about the plan, so they come after everything.
   const body = (
     <>
       {top}
-      <Button label="Start workout" variant="primary" testID="home-start-workout" onPress={startWorkout} />
+      <Button label="Build a workout" variant="primary" testID="home-start-workout" onPress={startWorkout} />
       <TodayCard wide={twoColumns} resumeOnly />
       {glances}
       {lists}
