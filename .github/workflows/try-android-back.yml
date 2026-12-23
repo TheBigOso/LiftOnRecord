@@ -1,0 +1,56 @@
+# Test only, never merged: builds the app before and after GYM-248.3 and presses back on every page on an emulator.
+name: Android back button
+on:
+  push:
+    branches: ['claude/try-android-back']
+permissions:
+  contents: read
+concurrency:
+  group: try-android-back
+  cancel-in-progress: true
+jobs:
+  back:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: before, ref: '2e8239eb59269d4336c9eda7ae52996c70057df2' }
+          - { name: after, ref: 'claude/gym-248-android-back' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - uses: actions/checkout@v4
+        with: { path: app, ref: '${{ matrix.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - working-directory: app/gymbro
+        run: |
+          npm ci
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.package='com.liftonrecord.trial';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          CI=1 npx expo prebuild --platform android --no-install
+      - working-directory: app/gymbro/android
+        run: |
+          ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=x86_64
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/app.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'emulator-app-${{ matrix.name }}', path: app.apk, retention-days: 1, compression-level: 0 }
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          ram-size: 4096M
+          script: python3 tools/.github/walk_back.py app.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'proof-${{ matrix.name }}', path: proof, retention-days: 3 }
