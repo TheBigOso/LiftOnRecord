@@ -1,0 +1,85 @@
+# One-off installable Android build for Ryan's own phone. Runs only on this branch; not meant to be merged.
+# No secrets and no .env: the server switches stay off, so workouts are kept on the phone and models are bundled.
+name: Android app file
+on:
+  push:
+    branches: ['claude/project-thread-gpam24']
+permissions:
+  contents: read
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Build (${{ matrix.abi }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # arm64-v8a is the phone; x86_64 is only for the emulator start-up check below.
+        abi: [arm64-v8a, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gymbro/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Install
+        working-directory: gymbro
+        run: npm ci
+      - name: Make the Android project
+        working-directory: gymbro
+        run: |
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.package='com.liftonrecord.trial';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          CI=1 npx expo prebuild --platform android --no-install
+      - name: Build the app file
+        working-directory: gymbro/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=${{ matrix.abi }}
+      - name: Check the app file
+        run: |
+          apk=gymbro/android/app/build/outputs/apk/release/app-release.apk
+          ls -l "$apk"; sha256sum "$apk"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/aapt2" dump badging "$apk" | grep -E "^package|sdkVersion|targetSdk|native-code|application-label:"
+          mkdir -p out && cp "$apk" out/LiftOnRecord-${{ matrix.abi }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.abi }}
+          path: out/*.apk
+          retention-days: 1
+          compression-level: 0
+  start:
+    name: Start it on an emulator
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-x86_64
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          script: bash .github/start-apk.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: start-proof
+          path: proof
+          retention-days: 1
