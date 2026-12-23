@@ -1,0 +1,86 @@
+# Temporary: the full 10 runs at three sizes before the GYM-327 to GYM-344 merge. Removed before the merge.
+name: Merge checks
+on:
+  push:
+    branches: ['claude/project-thread-atexw6']
+    paths: ['.github/workflows/merge-checks.yml', '.github/merge-checks/**', 'gymbro/**']
+concurrency: { group: merge-checks, cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - { name: new-test, ref: '', flag: '1' }
+          - { name: new-real, ref: '', flag: '' }
+          - { name: main-test, ref: main, flag: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ matrix.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: gymbro
+        run: |
+          npm ci --no-audit --no-fund
+          if [ -n "${{ matrix.flag }}" ]; then export EXPO_PUBLIC_TEST_BUILD=1; fi
+          npx expo export -p web --clear --output-dir dist && echo '{}' > dist/package.json
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.name }}', path: gymbro/dist, include-hidden-files: true, retention-days: 1 }
+  check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        reps: ['1 5', '6 10']
+        checks: [finish, home, workout, pick, 'stats pick-top', shell, slim, your-workout, nav, 'coach find-box', back, straight-to-workout, 'flow-sheets saved-detail', 'a11y saved-search', joining, save-on-device, 'exercise-order suggested-weight:phone,tablet,desktop', 'watch-it-done calendar', 'workout-settings menu:desktop', 'back-trail:unit home-layout:unit sync:unit today-plan:unit not-trained:unit workout-ideas:unit give-me-a-workout:unit calendar:unit sign-in-switch:unit']
+        side: [new]
+        include:
+          - { side: main, reps: '1 1', checks: 'finish saved-detail saved-search calendar' }
+          - { side: main, reps: '1 1', checks: 'joining watch-it-done sign-in-switch:unit your-workout' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ matrix.side == 'main' && 'main' || '' }}" }
+      - uses: actions/checkout@v4
+        with: { path: tools, sparse-checkout: .github/merge-checks }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: '${{ matrix.side }}-test', path: dist-test }
+      - uses: actions/download-artifact@v4
+        with: { name: new-real, path: dist-real }
+      - run: pip install -q playwright==1.49.1 && cd gymbro && npm ci --no-audit --no-fund
+      - name: Run
+        env: { GYM_YT_STANDIN: '1' }
+        run: |
+          cd gymbro
+          node node_modules/expo/bin/cli serve "$GITHUB_WORKSPACE/dist-test" --port 9301 > /dev/null 2>&1 &
+          node node_modules/expo/bin/cli serve "$GITHUB_WORKSPACE/dist-real" --port 9303 > /dev/null 2>&1 &
+          for p in 9301 9303; do for i in $(seq 40); do curl -sf -o /dev/null http://localhost:$p/ && break; sleep 1; done; done
+          [ "${{ matrix.side }}" = new ] && export REAL=http://localhost:9303
+          export WORK="$RUNNER_TEMP/w" APP="$PWD"; mkdir -p "$WORK/logs"
+          python ../tools/.github/merge-checks/run.py ${{ matrix.side }} http://localhost:9301 3 ${{ matrix.reps }} 900 ${{ matrix.checks }}
+          echo RESULTS; cat "$WORK/logs/${{ matrix.side }}.jsonl"
+  storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q playwright==1.49.1 pillow && cd gymbro && npm ci --no-audit --no-fund
+          EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_MODEL_SOURCE=storage EXPO_PUBLIC_SUPABASE_URL=http://localhost:8721 npx expo export -p web --clear --output-dir dist
+          python scripts/storage-stand-in.py --port 8721 --chunk-ms 15 > /dev/null 2>&1 &
+          node node_modules/expo/bin/cli serve --port 8722 > /dev/null 2>&1 &
+          for i in $(seq 40); do curl -sf -o /dev/null http://localhost:8722/ && break; sleep 1; done
+          export GYM_BASE=http://localhost:8722 GYM_STORAGE=http://localhost:8721
+          for s in phone tablet desktop; do timeout 500 python scripts/check-model-storage.py $s || true; done
