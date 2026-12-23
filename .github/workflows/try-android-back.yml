@@ -43,6 +43,7 @@ jobs:
       - name: Print the main screenshots
         if: always()
         run: |
+          sudo apt-get install -y -q imagemagick >/dev/null
           for f in proof/*home-stats.png proof/*back-Stats-block-on-Home*.png; do
             echo "SHOT ${{ matrix.name }}-$(basename "$f" .png) $(convert "$f" -resize 390x -quality 75 jpg:- | base64 -w0)"
           done
