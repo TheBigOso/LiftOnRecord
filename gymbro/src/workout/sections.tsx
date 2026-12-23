@@ -10,7 +10,6 @@ import { Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
-import type { Exercise } from '@/pick/library';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
@@ -23,7 +22,7 @@ import { formatNumber } from './sets';
 import { useAppTeamAdmin } from './app-team';
 import { appTeamDraft, appTeamPostedText, appTeamReply, canReplyAsAppTeam, commentThreads } from './comment-threads';
 import { addWaiting, commentsFor, newCommentId, setComments, toggleLike, useCommunity } from './community';
-import { timeText, youTubeId, type Comment } from './stand-in';
+import { timeText, youTubeId, type Comment, type RelatedCard, type RelatedExercises } from './stand-in';
 import { suggestionKinds } from './suggestion-limit';
 import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
@@ -140,7 +139,7 @@ export function Related({
   onAdd,
   canChange,
 }: {
-  related: { easier: Exercise[]; harder: Exercise[]; similar: Exercise[] };
+  related: RelatedExercises;
   onLayout?: Layout;
   onAll: () => void;
   onSwap: (id: string) => void;
@@ -151,13 +150,13 @@ export function Related({
 }) {
   const [chosen, setChosen] = useState('');
   const [message, setMessage] = useState('');
-  const card = (exercise: Exercise, kind: string) => {
+  const card = ({ exercise, kind, detail }: RelatedCard) => {
     const on = chosen === exercise.id;
     return (
       <Pressable
         key={exercise.id}
         accessibilityRole="button"
-        accessibilityLabel={`${kind}: ${exercise.name}`}
+        accessibilityLabel={`${kind}: ${exercise.name}${detail ? `, ${detail}` : ''}`}
         accessibilityState={{ selected: on }}
         aria-pressed={on}
         testID={`related-${exercise.id}`}
@@ -170,18 +169,21 @@ export function Related({
         <Text numberOfLines={2} style={type.bodyBold}>
           {exercise.name}
         </Text>
+        {detail ? <Text style={type.small}>{detail}</Text> : null}
       </Pressable>
     );
   };
+  const steps = [...related.easier, ...related.harder];
   return (
     <Section title="Easier, harder, similar" testID="related" onLayout={onLayout}>
-      <View style={styles.relGrid}>
-        {related.easier.map((e) => card(e, 'Easier'))}
-        {related.harder.map((e) => card(e, 'Harder'))}
+      {steps.length ? <View style={styles.relGrid}>{steps.map(card)}</View> : null}
+      <Text style={type.bodyBold}>Variations of this</Text>
+      <View style={styles.relGrid} testID="variations">
+        {related.variations.map(card)}
       </View>
-      <Text style={type.bodyBold}>Similar exercises</Text>
-      <View style={styles.relGrid}>{related.similar.map((e) => card(e, 'Similar'))}</View>
-      <Text style={type.small}>Stand-in picks from the same muscle group until the catalog links exercises (GYM-54).</Text>
+      <Text style={type.small}>
+        Same main muscle with the same equipment first, then other equipment, then one step easier or harder.
+      </Text>
       <Note text={message} testID="related-message" />
       <View style={ui.row}>
         <Button
