@@ -31,6 +31,7 @@ import { useFrameCovered } from './frame-cover';
 import { MenuOverlay } from './menu-overlay';
 import { Divider, MainNavButtons, MenuLines } from './nav-buttons';
 import { open, useGoBack, useGoTo } from './navigate';
+import { usePhoneBack } from './phone-back';
 import { href, screenForPath, screens, type ScreenInfo } from './routes';
 import { useBackTarget, useTrailKeeper } from './trail';
 
@@ -47,6 +48,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const part = typeof partParam === 'string' ? partParam : undefined;
   const [underMenuPart, setUnderMenuPart] = useState<string | undefined>(undefined);
   useTrailKeeper();
+  usePhoneBack();
 
   // On the web the server does not know the window width or who is signed in,
   // so the frame is drawn only once the page is running in the browser.
