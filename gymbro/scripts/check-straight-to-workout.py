@@ -110,6 +110,21 @@ async def one(pg, size):
         second = await finish_name(pg)
         ok(second == '', f'{size} the idea name {first!r} reached the next workout {second!r}')
 
+    # 4 the same with a loaded plan never started: every pick unticked by hand (GYM-344)
+    await go(pg, '?noAds=1')
+    if idea:
+        await tap(pg, S(idea, 4)); await not_started(pg, size, 'idea again')
+        await pg.go_back(); await pg.wait_for_timeout(500)
+        if await shown(pg, S('next-pick', 4), 400): await tap(pg, S('next-pick', 4))
+        await tap(pg, S('filters-toggle', 4)); await tap(pg, S('picked-only', 4))
+        ticked = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid=\"screen-4\"] [data-testid^=\"ex-pick-\"][aria-checked=\"true\"]')].map(e=>e.dataset.testid)")
+        for t in ticked: await tap(pg, S(t, 4))
+        ok(bool(ticked) and (await text(pg, S('picked-count', 4))).startswith('0 '), f'{size} could not untick the loaded plan: {ticked}')
+        await tap(pg, S('picked-only', 4)); await pick(pg, (await ids_listed(pg))[:1]); await tap(pg, S('lets-go', 4))
+        ok(await started(pg), f'{size} the workout after unticking did not start')
+        third = await finish_name(pg)
+        ok(third == '', f'{size} an unticked plan gave its name to the next workout: {third!r}')
+
     # 2 a saved workout
     await go(pg, '?noAds=1')
     row = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="saved-load-"]');return e&&e.dataset.testid}""")

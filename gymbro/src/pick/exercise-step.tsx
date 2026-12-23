@@ -23,14 +23,13 @@ import { open, useGoBack } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
-import { setTodayWorkout } from '@/state/today-workout';
 
 import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
 
 import { Dropdown } from './dropdown';
 import { FindBox } from './find-box';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
-import { togglePick, toggleStarred } from './picks';
+import { setPicked, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';
@@ -305,9 +304,7 @@ export function ExerciseBar({ slim }: { slim: boolean }) {
   };
   const clear = () => {
     if (count === 0) return;
-    setSession({ pickedExercises: [], pickedToday: {} });
-    // The name came with a loaded plan. With its exercises gone, the next workout must not carry it (GYM-327).
-    if (!session.workoutInProgress) setTodayWorkout({ name: '' });
+    setPicked([]);
   };
   return (
     <View style={[styles.bar, slim && styles.barSlim]} testID="exercise-bar">

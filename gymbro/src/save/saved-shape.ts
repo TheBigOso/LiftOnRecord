@@ -109,6 +109,18 @@ export function sessionAtStart(loop: SavedLoop, now: number): SavedSessionPart {
   return { ...session, ...stars, pickedExercises: [], pickedToday: {} };
 }
 
+/**
+ * The workout part to start with. The name belongs to the picks it came with, so with no picks left the next workout
+ * starts without one (GYM-344). A copy from before stars were kept (GYM-341) also still holds the name of a workout
+ * that was already finished, so its name is only kept while that workout is going.
+ */
+export function workoutAtStart(loop: SavedLoop, now: number): SavedWorkoutPart {
+  if (loop.session.workoutInProgress) return loop.workout;
+  const olderCopy = !Array.isArray(loop.session.starredExercises);
+  if (!olderCopy && sessionAtStart(loop, now).pickedExercises.length > 0) return loop.workout;
+  return { ...loop.workout, name: '' };
+}
+
 export type ReadResult =
   | { ok: true; loop: SavedLoop }
   /** Nothing to apply. `keep` true means a copy is there but is not this person's or not this version: leave it. */

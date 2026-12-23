@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { migrate, packLoop, savedSchema, sessionAtStart, trimLoop, unpackLoop, type SavedLoop } from './saved-shape';
+import { migrate, packLoop, savedSchema, sessionAtStart, trimLoop, unpackLoop, workoutAtStart, type SavedLoop } from './saved-shape';
 
 const aSet = (weight: number, reps: number, done = true) => ({ weight, reps, done });
 
@@ -153,6 +153,24 @@ test('a new day starts with nothing picked, unless a workout is going (GYM-341)'
   assert.deepEqual(sessionAtStart(idle, idle.savedAt + day).pickedToday, {});
   assert.deepEqual(sessionAtStart(idle, idle.savedAt).pickedExercises, loop.session.pickedExercises);
   assert.deepEqual(sessionAtStart(going, going.savedAt + day).pickedExercises, loop.session.pickedExercises);
+});
+
+test('a leftover name does not reach the next workout (GYM-344)', () => {
+  const loop = aLoop();
+  const day = 24 * 60 * 60 * 1000;
+  const idle: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false, starredExercises: [], starredGroups: [] } };
+  const going: SavedLoop = { ...idle, session: { ...idle.session, workoutInProgress: true } };
+  const older: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false } };
+  // A plan loaded today keeps its name with its picks; the next day both are gone.
+  assert.equal(workoutAtStart(idle, idle.savedAt).name, 'Push day');
+  assert.equal(workoutAtStart(idle, idle.savedAt + day).name, '');
+  // A workout that is going keeps its name, whenever it is opened again and whichever build wrote it.
+  assert.equal(workoutAtStart(going, going.savedAt + day).name, 'Push day');
+  assert.equal(workoutAtStart(loop, loop.savedAt + day).name, 'Push day');
+  // An older copy still held the name of a workout already finished.
+  assert.equal(workoutAtStart(older, older.savedAt).name, '');
+  // Nothing else changes, and the finished workouts keep theirs.
+  assert.deepEqual({ ...workoutAtStart(idle, idle.savedAt + day), name: 'Push day' }, idle.workout);
 });
 
 test('stars come back, and a copy from before they were saved does not touch them (GYM-341)', () => {

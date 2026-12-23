@@ -31,7 +31,7 @@ import { makeLocalStore } from '@/sync/store/local-store';
 import type { LocalStore } from '@/sync/types';
 
 import { saveOnDeviceOn } from './save-on-device';
-import { packLoop, sessionAtStart, trimLoop, unpackLoop, type SavedLoop } from './saved-shape';
+import { packLoop, sessionAtStart, trimLoop, unpackLoop, workoutAtStart, type SavedLoop } from './saved-shape';
 
 /** The one key the copy is kept under, inside this module's own area. */
 const KEY = 'loop';
@@ -164,9 +164,10 @@ async function read(): Promise<void> {
     if (answer.keep && text) console.warn('The loop saved on this device was not used and was left where it is: ' + answer.why);
     return;
   }
-  const { workout, saved } = answer.loop;
-  setTodayWorkout(workout);
-  setSession(sessionAtStart(answer.loop, Date.now()));
+  const { saved } = answer.loop;
+  const now = Date.now();
+  setTodayWorkout(workoutAtStart(answer.loop, now));
+  setSession(sessionAtStart(answer.loop, now));
   hydrateSaved(saved);
   // Written by the start, not by the person: do not write it straight back.
   lastWritten = JSON.stringify({ ...answer.loop, savedAt: 0 });
