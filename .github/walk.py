@@ -15,7 +15,7 @@ def finish(code, why):
     log = adb('logcat', '-d', '-b', 'all')
     open('proof/logcat.txt', 'w').write(log)
     print('RESULT', why)
-    keep = [l for l in log.splitlines() if re.search(r'ReactNativeJS|AndroidRuntime: |F DEBUG|libc\s+: Fatal|lowmemorykiller.*liftonrecord|am_crash|am_proc_died.*liftonrecord|EXGL|has died', l)]
+    keep = [l for l in log.splitlines() if re.search(r'ReactNativeJS|E AndroidRuntime|F DEBUG|libc\s+: Fatal|lowmemorykiller.*liftonrecord|am_crash|am_proc_died.*liftonrecord|EXGL|has died', l)]
     print('\n'.join(l[:300] for l in keep[-160:]))
     sys.exit(code)
 
@@ -77,7 +77,7 @@ for _ in range(40):
     if find('Build a workout|start-workout'): break
 start_pid = pid()
 shot('home')
-if not start_pid: finish(1, 'the app died at start-up')
+if not start_pid or not find('Build a workout|start-workout'): finish(1, 'the app died at start-up')
 tap('Build a workout|start-workout')
 tap('group-Chest')
 tap('group-Back')
