@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        reps: ['1 5', '6 10']
+        reps: ['1 3', '4 6', '7 10']
         checks: [finish, home, workout, pick, 'stats pick-top', shell, slim, your-workout, nav, 'coach find-box', back, straight-to-workout, 'flow-sheets saved-detail', 'a11y saved-search', joining, save-on-device, 'exercise-order suggested-weight:phone,tablet,desktop', 'watch-it-done calendar', 'workout-settings menu:desktop', 'back-trail:unit home-layout:unit sync:unit today-plan:unit not-trained:unit workout-ideas:unit give-me-a-workout:unit calendar:unit sign-in-switch:unit']
         side: [new]
         include:
@@ -56,6 +56,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: new-real, path: dist-real }
       - run: pip install -q playwright==1.49.1 && cd gymbro && npm ci --no-audit --no-fund
+      - name: Software 3D graphics for Chrome (the runner has no graphics card)
+        run: |
+          sudo mv /opt/google/chrome/chrome /opt/google/chrome/chrome-real
+          printf '#!/bin/bash\nexec /opt/google/chrome/chrome-real --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist "$@"\n' | sudo tee /opt/google/chrome/chrome > /dev/null
+          sudo chmod +x /opt/google/chrome/chrome
       - name: Run
         env: { GYM_YT_STANDIN: '1' }
         run: |
@@ -70,12 +75,19 @@ jobs:
   storage:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy: { matrix: { side: ['', main] } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ matrix.side }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Software 3D graphics for Chrome (the runner has no graphics card)
+        run: |
+          sudo mv /opt/google/chrome/chrome /opt/google/chrome/chrome-real
+          printf '#!/bin/bash\nexec /opt/google/chrome/chrome-real --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist "$@"\n' | sudo tee /opt/google/chrome/chrome > /dev/null
+          sudo chmod +x /opt/google/chrome/chrome
       - run: |
           pip install -q playwright==1.49.1 pillow && cd gymbro && npm ci --no-audit --no-fund
           EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_MODEL_SOURCE=storage EXPO_PUBLIC_SUPABASE_URL=http://localhost:8721 npx expo export -p web --clear --output-dir dist

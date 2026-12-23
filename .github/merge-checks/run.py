@@ -1,6 +1,6 @@
 """run.py <label> <base url> <workers> <first rep> <last rep> <timeout s> <job[:size]>...
 Runs each check once per size per repeat, several at a time. One log per run in logs/<label>/; results in logs/<label>.jsonl"""
-import sys, os, subprocess, time, json, threading, queue, pathlib
+import re, sys, os, subprocess, time, json, threading, queue, pathlib
 S = pathlib.Path(os.environ['WORK'])
 label, base, workers, r0, r1, tmo = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:7])
 app = pathlib.Path(os.environ['APP'])
@@ -33,12 +33,17 @@ def work():
             except subprocess.TimeoutExpired:
                 p.kill(); code = 'timeout'
         txt = open(S / 'logs' / label / f'{name}-{size}-{rep}.log', encoding='utf-8', errors='replace').read(); fails = None
-        try: fails = json.loads(txt[txt.index('{'):txt.rindex('}') + 1]).get('fails')
+        got = None
+        for m in re.finditer(r'^\{', txt, re.M):
+            try: got = json.JSONDecoder().raw_decode(txt[m.start():])[0]
+            except Exception: pass
+        if got: fails = got.get('fails') or ([f"failed {got['failed']}: " + txt[-600:]] if got.get('failed') else [])
         except Exception: pass
         if fails: code = f'{len(fails)} fails'
         elif code == 0 and fails is None and size != 'unit': code = 'no result'
+        if code != 0 and not fails: fails = [txt[-600:]]
         with lock:
-            row = dict(name=name, size=size, rep=rep, code=code, fails=[str(f)[:300] for f in (fails or [])][:12], secs=round(time.time() - t)); out.write(json.dumps(row) + '\n'); out.flush()
+            row = dict(name=name, size=size, rep=rep, code=code, fails=[str(f)[:600] for f in (fails or [])][:12], secs=round(time.time() - t)); out.write(json.dumps(row) + '\n'); out.flush()
             if code != 0: print(row, flush=True)
 t0 = time.time(); ts = [threading.Thread(target=work) for _ in range(workers)]
 [t.start() for t in ts]; [t.join() for t in ts]
