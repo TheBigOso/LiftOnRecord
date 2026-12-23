@@ -1,0 +1,31 @@
+# Walks the exact phone app file through a workout on an emulator (which translates the phone's arm64 code).
+name: Android walk
+on:
+  push:
+    branches: ['claude/project-thread-gpam24']
+    paths: ['.github/walk-run-id', '.github/walk.py', '.github/workflows/android-walk.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh run download "$(cat .github/walk-run-id)" -n apk-arm64-v8a -D .
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          ram-size: 4096M
+          script: python3 .github/walk.py LiftOnRecord-arm64-v8a.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: walk-proof, path: proof, retention-days: 1 }

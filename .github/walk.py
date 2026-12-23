@@ -1,0 +1,110 @@
+"""Walk the phone app through a whole workout on an emulator with the network off. Fails if the app dies on the way."""
+import os, re, subprocess, sys, time
+APP = 'com.liftonrecord.trial'
+os.makedirs('proof', exist_ok=True)
+n = 0
+
+def adb(*a, text=True, check=False):
+    r = subprocess.run(['adb', *a], capture_output=True, text=text, timeout=90)
+    if check and r.returncode: sys.exit(f'adb {a} failed: {r.stdout} {r.stderr}')
+    return r.stdout
+
+def pid(): return adb('shell', 'pidof', APP).strip()
+
+def finish(code, why):
+    log = adb('logcat', '-d', '-b', 'all')
+    open('proof/logcat.txt', 'w').write(log)
+    print('RESULT', why)
+    keep = [l for l in log.splitlines() if re.search(r'ReactNativeJS|AndroidRuntime: |F DEBUG|libc\s+: Fatal|lowmemorykiller.*liftonrecord|am_crash|am_proc_died.*liftonrecord|EXGL|has died', l)]
+    print('\n'.join(l[:300] for l in keep[-160:]))
+    sys.exit(code)
+
+def shot(name):
+    global n
+    n += 1
+    open(f'proof/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', text=False))
+
+start_pid = ''
+def alive(after):
+    if pid() != start_pid: finish(1, f'the app died after: {after}')
+
+def nodes():
+    for _ in range(4):
+        adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')
+        xml = adb('shell', 'cat', '/sdcard/ui.xml')
+        if '<node' in xml: break
+        time.sleep(1)
+    out = []
+    for tag in re.findall(r'<node [^>]*>', xml):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+        a['b'] = list(map(int, re.findall(r'\d+', a.get('bounds', '0 0 0 0'))))
+        out.append(a)
+    return out
+
+def find(pattern):
+    for a in nodes():
+        l, t, r, b = a['b']
+        if r - l < 4 or b - t < 4: continue
+        if any(re.fullmatch(pattern, a.get(k, '')) for k in ('resource-id', 'text', 'content-desc')): return a
+    return None
+
+def tap(pattern, scrolls=8, must=True, wait=3):
+    for i in range(scrolls + 1):
+        a = find(pattern)
+        if a:
+            l, t, r, b = a['b']
+            adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2))
+            time.sleep(wait)
+            print('tapped', pattern, '->', a.get('resource-id') or a.get('text') or a.get('content-desc'), 'pid', pid())
+            shot(re.sub(r'\W+', '-', pattern)[:30])
+            alive(f'tapping {pattern}')
+            return True
+        alive(f'looking for {pattern}')
+        if i < scrolls: adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '300'); time.sleep(1)
+    print('not found', pattern)
+    shot('missing')
+    if must:
+        print([a.get('resource-id') or a.get('text') for a in nodes() if a.get('resource-id') or a.get('text')])
+        finish(2, f'could not find {pattern}')
+    return False
+
+adb('install', sys.argv[1], check=True)
+adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
+adb('logcat', '-b', 'all', '-c')
+adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+for _ in range(40):
+    time.sleep(2)
+    if find('Build a workout|start-workout'): break
+start_pid = pid()
+shot('home')
+if not start_pid: finish(1, 'the app died at start-up')
+tap('Build a workout|start-workout')
+tap('group-Chest')
+tap('group-Back')
+tap('next-pick', scrolls=0)
+picked = 0
+for _ in range(8):
+    for a in nodes():
+        if a.get('resource-id', '').startswith('ex-pick-') and a['b'][3] < 1750 and picked < 3:
+            l, t, r, b = a['b']
+            adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1)
+            picked += 1
+            print('picked', a['resource-id'])
+    if picked >= 3: break
+    adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '300'); time.sleep(1)
+shot('picked')
+alive('picking exercises')
+tap('lets-go', scrolls=0, wait=8)
+for i in range(4):
+    time.sleep(6); shot(f'exercise-page-{i}'); alive('opening the exercise page')
+print('memory', adb('shell', 'dumpsys', 'meminfo', APP)[:1800])
+for e in range(3):
+    for s in range(3): tap(r'Log set \d.*|log-set', scrolls=0, must=(e == 0 and s == 0), wait=2)
+    if e < 2:
+        tap(r'Next exercise.*|strip-next', scrolls=0, wait=12)
+tap('strip-finish|finish-workout|Finish the workout', wait=5)
+shot('after-finish')
+print([a.get('text') for a in nodes() if a.get('text')])
+time.sleep(5)
+alive('finishing')
+finish(0, 'the whole walk finished with the app still running')

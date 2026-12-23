@@ -4,6 +4,7 @@ name: Android app file
 on:
   push:
     branches: ['claude/project-thread-gpam24']
+    paths: ['gymbro/**', '.github/workflows/android-apk.yml']
 permissions:
   contents: read
 concurrency:
