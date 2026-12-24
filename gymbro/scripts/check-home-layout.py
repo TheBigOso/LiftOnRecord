@@ -1,4 +1,5 @@
-"""Runs the Home layout unit test (GYM-254): compiles src/home/home-layout.ts and home-layout.test.ts to plain
+"""Runs the Home layout unit test (GYM-254) and the one for the day's muscle groups after a pick (GYM-348,
+day-after-picks.test.ts): compiles them to plain
 JavaScript in a temporary folder and runs the test with `node --test`, `times` times (default 10, per GYM-100).
 
 Usage (from gymbro/):  python3 scripts/check-home-layout.py [times]
@@ -8,6 +9,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
+TESTS = ['home-layout', 'day-after-picks']
 
 
 def main():
@@ -20,7 +22,7 @@ def main():
                 'target': 'es2022', 'module': 'nodenext', 'moduleResolution': 'nodenext', 'rootDir': SRC, 'outDir': out,
                 'noCheck': True, 'isolatedModules': True, 'skipLibCheck': True, 'esModuleInterop': True,
             },
-            'files': [os.path.join(SRC, 'home', 'home-layout.test.ts')],
+            'files': [os.path.join(SRC, 'home', f'{name}.test.ts') for name in TESTS],
         }
         path = os.path.join(out, 'tsconfig.json')
         with open(path, 'w') as f:
@@ -30,9 +32,9 @@ def main():
         if r.returncode != 0:
             fails.append('compile failed: ' + r.stdout[-2000:] + r.stderr[-2000:])
         else:
-            test_file = os.path.join(out, 'home', 'home-layout.test.js')
+            test_files = [os.path.join(out, 'home', f'{name}.test.js') for name in TESTS]
             for i in range(times):
-                r = subprocess.run(['node', '--test', '--test-reporter=tap', test_file], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
+                r = subprocess.run(['node', '--test', '--test-reporter=tap', *test_files], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
                 passed = int((re.search(r'^# pass (\d+)', r.stdout, re.M) or [0, 0])[1])
                 failed = int((re.search(r'^# fail (\d+)', r.stdout, re.M) or [0, 0])[1])
                 passed_total += passed

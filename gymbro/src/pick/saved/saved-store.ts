@@ -15,7 +15,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { setPicked } from '@/pick/picks';
-import { showLoaded } from '@/pick/show-loaded';
+import { showSavedLoaded } from '@/pick/show-loaded';
 import { areaHidden } from '@/slim/slim-loop';
 import { useAuth } from '@/server/auth';
 import type { Session } from '@/state/session';
@@ -434,7 +434,7 @@ export type LoadResult = 'blocked' | 'ask' | 'loaded';
 /**
  * Loads a saved workout as today's workout (GYM-125, GYM-126): blocked while a workout is in progress,
  * asks first when exercises are already picked (unless `replace`), else replaces today's picks, their sets
- * and today's muscle groups with the saved ones and opens the Workout page (GYM-327). The saved workout is not changed.
+ * and today's muscle groups with the saved ones and opens the Muscle group page with those groups on (GYM-362). The saved workout is not changed.
  */
 export function loadSaved(workout: SavedWorkout, session: Pick<Session, 'workoutInProgress' | 'pickedExercises'>, replace = false): LoadResult {
   if (session.workoutInProgress) return 'blocked';
@@ -447,6 +447,6 @@ export function loadSaved(workout: SavedWorkout, session: Pick<Session, 'workout
   }
   setTodayWorkout({ name: workout.name.trim(), sets: loaded, currentExercise: '' });
   setPicked(ids);
-  showLoaded([...workout.groups]);
+  showSavedLoaded([...workout.groups], ids);
   return 'loaded';
 }

@@ -662,3 +662,12 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-23 (voice, trying build 1.1 on the Pixel: Home)
 - Ryan: "yesterday and today need to be moved below stats. And above save workouts." (GYM-345)
 - Ryan: "The search for muscle groups and exercises don't need to be there. On the homepage." The search on Pick exercises stays, because he asked for that one on 2026-12-21. (GYM-346)
+
+## 2026-12-23 (voice, trying build 1.1 on the Pixel: Pick exercises)
+- The Muscle group filter is a drop-down of checkboxes with today's muscles checked. Ryan: "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise." (GYM-347)
+- Picking an exercise adds its muscle to the day. Ryan: "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day." Our choice: taking off the last chest exercise takes Chest off again, unless it was chosen by hand. (GYM-348)
+
+## 2026-12-23 (voice, trying build 1.1 on the Pixel: opening a saved workout)
+- Ryan, after saving "test one" and tapping it on Home: "it's all screwed up." Then: "when I hit the saved workout, so test one, it should bring me to the muscles. Right? And then I select, and then I go, okay, that's what I selected, and then hit next, and then it shows me all the workouts that I did that day." We read "workouts" there as that workout's exercises. This replaces opening the Workout page (GYM-327) and the saved workout page (GYM-249). (GYM-362)
+- Ryan: "on the home menu under saved workouts, I should be able to click it, and then it should expand, and show everything I did for that day, and then I could press a button, and then it will upload that workout." The button says Load workout. Edit, Share and Remove are in the opened row: our choice, because their page is hidden. (GYM-362)
+- Ryan: "When you click on saved workouts right now, it just says pick exercises. That whole page needs to be removed from the app." Then: "maybe just archived, right? We don't want to remove anything yet." "Or flagged as removal." Told that Give me a workout and Workout ideas are only on that page and that the Workout button would open the muscles, he tapped "Build it, hide the whole page". Hidden behind one switch and flagged for removal; nothing deleted. (GYM-362)

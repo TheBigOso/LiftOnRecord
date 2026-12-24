@@ -5697,3 +5697,68 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-344.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-344.2 Function review: go through each function review line and record the result.
+
+## GYM-347 Pick exercises: check several muscle groups in the Muscle group drop-down
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-23 (voice, trying build 1.1 on the Pixel): "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise."
+- How to build it: the checkbox drop-down of Search all exercises (`GroupFilter`) replaces the single choice on the exercise step. Today's muscles start checked; checking another adds its exercises to the list. Checking alone does not change the day (GYM-348 does, on a pick). Cardio and Stretching are left out until they have exercises.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: check, uncheck, All muscle groups, none checked, a search with the checks changed and not changed. `gymbro/scripts/check-pick-muscles.py` covers them.
+- Edge cases: no muscle chosen for the day, Picked only, closing the filters with checks changed.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Muscle group: opens with today's muscles checked, stays open while checking, and the list always matches the checks.
+**Acceptance**
+- [ ] Coming in with Shoulders, is Shoulders checked, and can I check others there?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-347.1 has passed.
+**Skill tasks**
+- [ ] GYM-347.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-347.2 Function review: go through each function review line and record the result.
+
+## GYM-348 Picking an exercise adds its muscle group to the day
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises, 5 Workout and 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-23 (voice, trying build 1.1 on the Pixel): "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day."
+- How to build it: picking or unpicking by hand (`togglePick`, src/pick/picks.ts) updates today's muscle groups with `dayAfterPicks` (src/home/groups.ts), from the list, its search box and Search all exercises. Our choice, not Ryan's words: a muscle that joined this way leaves again when its last exercise is taken off; one chosen by hand stays.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: pick and unpick from the list, from a search and from Search all exercises; Clear; finish and look at Home. `src/home/day-after-picks.test.ts` and `gymbro/scripts/check-pick-muscles.py` cover the rule and the screens.
+- Edge cases: two exercises of the new muscle, a muscle taken off by hand while its exercise is picked, no muscle chosen for the day.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The top row, the checkboxes, Muscle groups and the finished workout all name the same muscles.
+**Acceptance**
+- [ ] On a shoulders day, does picking a chest exercise make it a shoulders and chest day, and is it recorded that way?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-348.1 has passed.
+**Skill tasks**
+- [ ] GYM-348.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-348.2 Function review: go through each function review line and record the result.
+
+## GYM-362 Saved workouts open up on Home, load by muscles first, and the old Pick exercises first page is hidden
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 3 Home, 14 Muscle group and 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-23 (voice, trying build 1.1 on the Pixel; his words are in docs/decisions.md): a saved workout on Home expands and shows everything in it, a button loads it, it goes to the muscles already selected, then Next shows its exercises. "That whole page needs to be removed from the app." "Maybe just archived." "Or flagged as removal." He tapped "Build it, hide the whole page".
+- How to build it: `SavedOnHome` (src/home/saved-on-home.tsx) opens a row in place, with Load workout, Edit, Share and Remove. `showSavedLoaded` (src/pick/show-loaded.ts) opens the Muscle group page with the groups on; `loadedExercises` in the session puts the saved exercises first on the exercise list, already picked.
+- Flagged for removal: the first page of Pick exercises, hidden by `src/pick/first-page-switch.ts`. Whatever opened it opens the Muscle group page (`goTo`, src/shell/navigate.ts); Saved workouts in the Menu and after Finish opens Home at that list. Give me a workout and Workout ideas are hidden with it.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: open and close a row, Load workout, Next, Muscles, Change, Let's go, Replace, Edit, Share, Remove, See all, the Workout button, and both Menu lines. `gymbro/scripts/check-saved-on-home.py`; the hidden page's own checks run with `?pickFirst=on`.
+- Edge cases: a workout in progress, exercises already picked, a muscle taken off or added after loading, more than three saved, nothing saved, a long name.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The exercises picked after Load are the ones the opened row lists, in the same order, with the same sets and weights.
+- Nothing in the app opens the hidden page.
+**Acceptance**
+- [ ] Does tapping a saved workout on Home show everything in it, and does Load workout go to the muscles, then to its exercises, already picked?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-362.1 has passed.
+**Skill tasks**
+- [ ] GYM-362.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-362.2 Function review: go through each function review line and record the result.

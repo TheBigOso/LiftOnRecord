@@ -13,9 +13,10 @@ import { TextField } from '@/components/text-field';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { search } from '@/home/search';
 import { useScreenSize } from '@/hooks/use-screen-size';
+import { pickFirstPage } from '@/pick/first-page-switch';
 import { exerciseById } from '@/pick/library';
 import { useGoTo } from '@/shell/navigate';
-import { screens } from '@/shell/routes';
+import { savedWorkoutsPath, screens } from '@/shell/routes';
 import { startingSets } from '@/state/today-workout';
 import { exerciseName } from '@/workout/store';
 
@@ -86,7 +87,8 @@ function EditForm({ id, workout, wide }: { id: string; workout: SavedWorkout; wi
   const [query, setQuery] = useState('');
   const [message, setMessage] = useState('');
 
-  const backToDetail = () => goTo(screens.savedWorkout.path);
+  // Back to Home, where it was opened from; the saved workout page went with the page before it (GYM-362).
+  const backToDetail = () => goTo(pickFirstPage() ? screens.savedWorkout.path : savedWorkoutsPath);
 
   const change = (next: Partial<Draft>) => {
     setMessage('');

@@ -16,9 +16,10 @@ import { MuscleGroups } from '@/home/muscle-groups';
 import { SearchBox } from '@/home/search-box';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
-import { getSession, setSession, useSession } from '@/state/session';
+import { getSession, setSession, useSession, type Session } from '@/state/session';
 
 import { ExerciseBar, ExerciseStep } from './exercise-step';
+import { pickFirstPage } from './first-page-switch';
 import { GiveMeWorkoutCard } from './give-me-workout-card';
 import { useSaved } from './saved/saved-store';
 import { WorkoutIdeas } from './ideas/workout-ideas-list';
@@ -27,12 +28,18 @@ import { StepSwitch } from './step-switch';
 import { yourWorkoutPage } from './your-workout/page-switch';
 import { YourWorkoutBar, YourWorkoutStep } from './your-workout/your-workout-step';
 
+function stepShown(step: Session['pickStep']): Session['pickStep'] {
+  if (step === 'workout' && !yourWorkoutPage()) return 'exercises';
+  if (step === 'groups' && !pickFirstPage()) return 'exercises';
+  return step;
+}
+
 export function PickScreen() {
   const size = useScreenSize();
   const wide = size !== 'phone';
   const session = useSession();
-  // Your workout is off (GYM-327): anything still asking for it gets the exercise step.
-  const pickStep = session.pickStep === 'workout' && !yourWorkoutPage() ? 'exercises' : session.pickStep;
+  // Your workout (GYM-327) and the first page (GYM-362) are off: anything still asking for one gets the exercise step.
+  const pickStep = stepShown(session.pickStep);
   // What is typed in the exercise step's search box (GYM-329). The bar at the bottom slims down while it has text.
   const [find, setFind] = useState('');
   const savedAsking = useSaved().asking;
@@ -42,7 +49,7 @@ export function PickScreen() {
   // Leaving Pick exercises puts it back on the first step and empties the search box for the next visit. The step it was
   // left on is kept, so Back from the screen it opened (How to do it, Start workout, Search all) returns there (GYM-248).
   useFocusEffect(
-    useCallback(() => () => setSession({ pickStepLeft: getSession().pickStep, pickStep: 'groups', searchText: '' }), [])
+    useCallback(() => () => setSession({ pickStepLeft: stepShown(getSession().pickStep), pickStep: 'groups', searchText: '' }), [])
   );
 
   // Start workout (Ryan, 2026-12-14, GYM-309): the Muscle group page, then Pick exercises, then the Workout page (GYM-327).

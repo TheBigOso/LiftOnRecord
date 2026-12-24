@@ -9,6 +9,7 @@ import { test } from 'node:test';
 
 import { backTargetFor, exercisesBackToMuscleGroup, longest, muscleGroupBack, nextTrail, phoneBack, pickStepNames, trailChange } from './back-trail';
 import { activeNavKey, allMainButtons, allMenuLines, mainButtons, menuLines, screens, type ScreenInfo } from './routes';
+import { pickFirstPage } from '@/pick/first-page-switch';
 import { areaHidden, hiddenAreaForPath, hiddenScreenAreas, mainPlaceHidden, menuLineHidden } from '@/slim/slim-loop';
 
 const s = screens as Record<string, ScreenInfo>;
@@ -216,9 +217,11 @@ test('Back on the exercise step returns to the Muscle group page only when it wa
   const trail = walk([[P.pick, 'forward'], [P.muscle, 'forward'], [P.pick, 'forward']]);
   assert.deepEqual(trail, [P.muscle, P.pick]);
   assert.equal(exercisesBackToMuscleGroup('muscle-group', trail), true);
-  assert.equal(exercisesBackToMuscleGroup('groups', trail), false, 'opened from its own Muscle groups step');
-  assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.muscle, P.home, P.pick]), false, 'opened from Home');
-  assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.pick]), false, 'a fresh load');
+  // With the first page of Pick exercises hidden (GYM-362) there is no Muscle groups step, so it is always the page.
+  const own = !pickFirstPage();
+  assert.equal(exercisesBackToMuscleGroup('groups', trail), own, 'opened from its own Muscle groups step');
+  assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.muscle, P.home, P.pick]), own, 'opened from Home');
+  assert.equal(exercisesBackToMuscleGroup('muscle-group', [P.pick]), own, 'a fresh load');
   // Going back to the page cuts the trail, so Back never loops.
   assert.deepEqual(nextTrail(trail, P.muscle, 'back'), [P.muscle]);
 });
@@ -249,7 +252,7 @@ test("the phone's back button on a main place goes Home, and only Home itself is
 
 test("the phone's back button goes back one step inside Start workout (GYM-248.3)", () => {
   assert.deepEqual(pressBack(s.muscleGroup, [P.pick, P.muscle], { startWorkoutFlow: true }), { path: P.pick });
-  assert.deepEqual(pressBack(s.pickExercises, [P.pick], { pickStep: 'exercises' }), { pickStep: 'groups' });
+  assert.deepEqual(pressBack(s.pickExercises, [P.pick], { pickStep: 'exercises' }), pickFirstPage() ? { pickStep: 'groups' } : { path: P.muscle });
   assert.deepEqual(pressBack(s.pickExercises, [P.muscle, P.pick], { pickStep: 'exercises', exercisesFrom: 'muscle-group' }), { path: P.muscle });
   assert.deepEqual(pressBack(s.pickExercises, [P.pick], { pickStep: 'workout' }), { pickStep: 'exercises' });
 });

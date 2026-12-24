@@ -95,7 +95,8 @@ async def go(pg, p, q='', free=False):
     # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     if SLIM_OFF not in p + q: q += ('&' if '?' in p + q else '?') + SLIM_OFF
-    await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(800)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(800)
 
 
 async def open_menu(pg, size):

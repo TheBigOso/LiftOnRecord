@@ -25,6 +25,20 @@ export function toggled(list: string[], group: string): string[] {
   return list.includes(group) ? list.filter((item) => item !== group) : [...list, group];
 }
 
+/**
+ * The day's muscle groups after the picked exercises change (GYM-348). The group of a picked exercise joins the day by
+ * itself. A group that joined that way leaves again with its last exercise; one the person chose stays.
+ * `picked` is how many exercises are picked in each group, and `joined` the groups that came from picks.
+ */
+export function dayAfterPicks(selected: string[], joined: string[], picked: Record<string, number>): { selected: string[]; joined: string[] } {
+  const has = (group: string) => picked[group] > 0;
+  const added = Object.keys(picked).filter((group) => has(group) && !selected.includes(group));
+  return {
+    selected: [...selected.filter((group) => has(group) || !joined.includes(group)), ...added],
+    joined: [...joined.filter((group) => has(group) && selected.includes(group)), ...added],
+  };
+}
+
 export function pickedCount(picked: Record<string, number>): number {
   return Object.values(picked).reduce((sum, n) => sum + n, 0);
 }

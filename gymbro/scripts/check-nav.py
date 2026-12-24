@@ -105,7 +105,8 @@ async def on(pg, p, wait=3000):
 # checks the other side of it: that none of the hidden areas is reachable while the switch is on.
 async def go(pg, p, q=''):
     if 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
-    await pg.goto(BASE + p + q, wait_until='networkidle')
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle')
     await pg.wait_for_timeout(900)
 
 
