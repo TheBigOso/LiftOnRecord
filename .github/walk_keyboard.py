@@ -39,6 +39,11 @@ def nodes():
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
         a['b'] = list(map(int, re.findall(r'\d+', a.get('bounds', '0 0 0 0'))))
         out.append(a)
+    # The emulator's own launcher can stall and put a box over the app: wave it away and look again.
+    stuck = next((a for a in out if a.get('resource-id') == 'android:id/aerr_wait'), None)
+    if stuck:
+        l, t, r, b = stuck['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(3)
+        return nodes()
     return out
 
 def find(pattern):
@@ -117,19 +122,30 @@ def typing(name, box, text='abc', low=1900, scrolls=14, hides=()):
 
 adb('install', sys.argv[1], check=True)
 adb('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '1')
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
 adb('logcat', '-b', 'all', '-c')
 launch(); shot('home')
 # A finished workout, then naming it: what Ryan was doing.
-tap('main-workout', must=False); time.sleep(5)
-if not find('set-done-1'): tap('set-1', scrolls=5, wait=1.5, low=1900, must=False)
+def to_exercises():
+    home(); tap('home-start-workout', must=False); tap('group-Chest', must=False); tap('next-pick', must=False)
+
+to_exercises()
+typing('Search on Pick exercises', 'find-exercise', 'cable', low=2100, scrolls=0)
+to_exercises()
+for _ in range(6):
+    a = next((a for a in nodes() if a.get('resource-id', '').startswith('ex-pick-') and 300 < a['b'][1] and a['b'][3] < 1700), None)
+    if a: break
+    adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '300'); time.sleep(1)
+if a:
+    l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
+tap('lets-go', must=False, scrolls=1); time.sleep(6); shot('workout')
+typing('Weight on the Workout page', 'set-weight-1', '100', low=1850, scrolls=8)
 tap('set-done-1', scrolls=5, wait=2, low=1850, must=False)
-tap('strip-finish|finish-workout', must=False); time.sleep(3)
+tap('finish-workout|strip-finish', scrolls=1, must=False); time.sleep(3)
 typing('Workout name after Finish', 'stats-save-name', 'Test1', hides=('stats-done', 'bottom-bar'))
 home(); tap('profile-button', must=False)
 typing('Year of birth on Profile', 'birth-year', '1984', low=2100, scrolls=20, hides=('bottom-bar',))
-home(); tap('home-start-workout', must=False); tap('group-Chest', must=False); tap('next-pick', must=False)
-typing('Search on Pick exercises', 'find-exercise', 'cable', low=2100)
 print('SUMMARY')
 for r in rows: print('ok ' if r[0] else 'BAD', *r[1:], sep=' | ')
 finish(1 if any(not r[0] for r in rows) else 0, f'{sum(r[0] for r in rows)} of {len(rows)} right')

@@ -18,22 +18,30 @@ jobs:
       matrix:
         include:
           - { name: before, ref: 'main' }
-          - { name: after, ref: 'claude/gym-360-keyboard' }
+          - { name: after, ref: 'claude/gym-359-stats-lines' }
+          - { name: together, ref: 'claude/try-together' }
     steps:
       - uses: actions/checkout@v4
         with: { path: tools }
       - uses: actions/checkout@v4
         with: { path: app, ref: '${{ matrix.ref }}' }
+      - id: sha
+        run: echo "sha=$(git -C app rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: apk
+        uses: actions/cache@v4
+        with: { path: app.apk, key: 'apk-${{ steps.sha.outputs.sha }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - working-directory: app/gymbro
+      - if: steps.apk.outputs.cache-hit != 'true'
+        working-directory: app/gymbro
         run: |
           npm ci
           node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.package='com.liftonrecord.trial';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
-      - working-directory: app/gymbro/android
+      - if: steps.apk.outputs.cache-hit != 'true'
+        working-directory: app/gymbro/android
         run: |
           ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=x86_64
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/app.apk"
@@ -53,6 +61,6 @@ jobs:
         if: always()
         run: |
           sudo apt-get install -y -q imagemagick >/dev/null
-          for f in proof/*typing-*.png proof/*closed-Workout*.png proof/*missing*.png; do
+          for f in proof/*typing-*.png proof/*closed-Workout*.png proof/*missing*.png proof/*-workout.png; do
             [ -f "$f" ] && echo "SHOT ${{ matrix.name }}-$(basename "$f" .png) $(convert "$f" -resize 390x -quality 75 jpg:- | base64 -w0)" || true
           done
