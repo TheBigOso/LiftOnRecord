@@ -24,6 +24,7 @@ import { useSyncExternalStore } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import { getSaved, hydrateSaved, subscribeSaved } from '@/pick/saved/saved-store';
+import { getProfile, setProfile, subscribeProfile } from '@/profile/store';
 import { currentUserId } from '@/server/auth';
 import { getSession, setSession, subscribeSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, subscribeTodayWorkout } from '@/state/today-workout';
@@ -31,7 +32,7 @@ import { makeLocalStore } from '@/sync/store/local-store';
 import type { LocalStore } from '@/sync/types';
 
 import { saveOnDeviceOn } from './save-on-device';
-import { packLoop, sessionAtStart, trimLoop, unpackLoop, workoutAtStart, type SavedLoop } from './saved-shape';
+import { packLoop, sessionAtStart, trimLoop, unpackLoop, weighInsAtStart, workoutAtStart, type SavedLoop } from './saved-shape';
 
 /** The one key the copy is kept under, inside this module's own area. */
 const KEY = 'loop';
@@ -55,7 +56,7 @@ function tellReady() {
   readyListeners.forEach((listener) => listener());
 }
 
-/** What the three stores hold now, as the copy to write. */
+/** What the stores hold now, as the copy to write. */
 function snapshotNow(): SavedLoop {
   const workout = getTodayWorkout();
   const session = getSession();
@@ -86,6 +87,7 @@ function snapshotNow(): SavedLoop {
       starredGroups: session.starredGroups,
     },
     saved: { saved: saved.saved, removed: saved.removed, lastDone: saved.lastDone },
+    weighIns: getProfile().weighIns,
   });
 }
 
@@ -147,7 +149,7 @@ function watchForLeaving() {
 }
 
 /**
- * Reads the copy back and puts it into the three stores. Anything the copy does not hold is left as it was, and a
+ * Reads the copy back and puts it into the stores. Anything the copy does not hold is left as it was, and a
  * copy that is not this person's or not this version is left on the device untouched (unpackLoop says which).
  */
 async function read(): Promise<void> {
@@ -169,6 +171,8 @@ async function read(): Promise<void> {
   setTodayWorkout(workoutAtStart(answer.loop, now));
   setSession(sessionAtStart(answer.loop, now));
   hydrateSaved(saved);
+  const weighIns = weighInsAtStart(answer.loop);
+  if (weighIns) setProfile({ weighIns });
   // Written by the start, not by the person: do not write it straight back.
   lastWritten = JSON.stringify({ ...answer.loop, savedAt: 0 });
 }
@@ -192,6 +196,7 @@ export function startSavedLoop(): void {
       subscribeSession(writeSoon);
       subscribeTodayWorkout(writeSoon);
       subscribeSaved(writeSoon);
+      subscribeProfile(writeSoon);
       watchForLeaving();
     });
 }
