@@ -51,6 +51,8 @@ import {
 } from './cards';
 import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
 import { shareFinished } from './share';
+import { LineChart } from './line-chart';
+import { exerciseLines, timesDone } from './lines';
 import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
 import { dayKey } from './adapter';
@@ -70,7 +72,7 @@ import {
   weightText,
   workoutName,
 } from './data';
-import { setStats, useBodyWeight, useLiveExercise, useLiveTotal, useStats } from './store';
+import { setStats, useBodyWeight, useLiveExercise, useLiveTimes, useLiveTotal, useStats } from './store';
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
@@ -225,6 +227,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const liveQuery =
     shown && isPro ? { today: dayKey(dateFor(shown.daysAgo)), days: rangeStops[state.range].days, unit: units, version: `${today.finished.length}/${session.history.length}` } : null;
   const liveTotal = useLiveTotal(liveView === 'total' ? liveQuery : null);
+  const liveTimes = useLiveTimes(liveView === 'total' ? liveQuery : null, shown ? shown.exercises.map((item) => item.id) : []);
   const liveExercise = useLiveExercise(liveView === 'total' ? null : liveQuery, liveView === 'total' ? undefined : liveView);
   const bodyWeight = useBodyWeight(units, String(today.finished.length));
 
@@ -303,22 +306,30 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               { key: 'time', label: 'Time training', value: minutesText(total.minutes) },
             ]}
           />
-          <BarChart
-            title="Weight moved, by exercise"
-            testID="stats-chart"
-            barLegend={`Bars: weight moved (${units})`}
-            lineLegend="Line: reps"
-            summary={`Weight moved by exercise, ${rangeWord}: ${total.bars.map((bar) => `${bar.name} ${weightText(bar.moved, units)}, ${numberText(bar.reps)} reps`).join('; ')}`}
-            bars={total.bars.map((bar) => ({
-              key: bar.id,
-              label: bar.name,
-              value: bar.moved,
-              // The same one decimal as the Weight moved tile (weightText without the unit, which the legend carries).
-              valueText: numberText(bar.moved),
-              line: bar.reps,
-              spoken: `${bar.name}: ${weightText(bar.moved, units)}, ${numberText(bar.reps)} reps`,
-            }))}
+          <LineChart
+            testID="stats-lines"
+            units={units}
+            rangeWord={rangeWord}
+            lines={exerciseLines(shown.exercises, liveTimes ?? timesDone(range, shown.exercises.map((item) => item.id)))}
           />
+          {areaHidden('statsMovedBars') ? null : (
+            <BarChart
+              title="Weight moved, by exercise"
+              testID="stats-chart"
+              barLegend={`Bars: weight moved (${units})`}
+              lineLegend="Line: reps"
+              summary={`Weight moved by exercise, ${rangeWord}: ${total.bars.map((bar) => `${bar.name} ${weightText(bar.moved, units)}, ${numberText(bar.reps)} reps`).join('; ')}`}
+              bars={total.bars.map((bar) => ({
+                key: bar.id,
+                label: bar.name,
+                value: bar.moved,
+                // The same one decimal as the Weight moved tile (weightText without the unit, which the legend carries).
+                valueText: numberText(bar.moved),
+                line: bar.reps,
+                spoken: `${bar.name}: ${weightText(bar.moved, units)}, ${numberText(bar.reps)} reps`,
+              }))}
+            />
+          )}
           <ExercisesTable workouts={workouts} shown={shown} units={units} />
           <ScoreCard moved={total.moved} bestLift={total.bestLift} bodyWeight={bodyWeight} units={units} rangeWord={rangeWord} />
         </>
