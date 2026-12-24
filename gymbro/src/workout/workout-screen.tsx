@@ -17,6 +17,7 @@ import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/
 import { pictureFor } from '@/exercises/top50';
 import { BannerAd } from '@/home/banner-ad';
 import { openCoach, prepareCoach } from '@/coach/actions';
+import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { exerciseById } from '@/pick/library';
 import { StandardPanel } from '@/pick/your-workout/standard-panel';
@@ -62,6 +63,7 @@ const jumps: { key: Jump; label: string }[] = [
 
 export function WorkoutScreen() {
   const session = useSession();
+  const keyboardOpen = useKeyboardOpen();
   const today = useTodayWorkout();
   const size = useScreenSize();
   const wide = size !== 'phone';
@@ -502,7 +504,7 @@ export function WorkoutScreen() {
         </View>
       </ScrollView>
       {logBar}
-      {inProgress || canStart ? (
+      {(inProgress || canStart) && !keyboardOpen ? (
         <View
           style={wide ? styles.finishSlotWide : [styles.finishSlot, showLogBar && styles.finishSlotAboveLogBar]}
           pointerEvents="box-none">
