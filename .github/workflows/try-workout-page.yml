@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: before, ref: '4862203a' }
+          - { name: before, ref: '4862203a2b839264dff8080280785978cd548022' }
           - { name: after, ref: 'claude/gym-349-workout-page' }
     steps:
       - uses: actions/checkout@v4
