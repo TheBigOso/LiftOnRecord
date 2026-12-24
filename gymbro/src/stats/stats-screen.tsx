@@ -19,6 +19,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { Favorites } from '@/home/exercise-lists';
+import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { openLeaderboardAfterWorkout } from '@/leaderboard/leaderboard-screen';
 import { areaHidden } from '@/slim/slim-loop';
@@ -214,6 +215,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const goPro = useOpenGoPro();
   const isPro = session.plan === 'pro';
   const showDone = isPro && fromFinish && logged;
+  // Reopen workout and Done float over the page, so they step aside while the workout is being named (GYM-360).
+  const keyboardOpen = useKeyboardOpen();
   // How many planned sets were never checked off, named on the bar in place of a confirm step (GYM-72).
   const leftOut = undoShown && shown ? unloggedSets(shown) : 0;
 
@@ -475,7 +478,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           }}
         />
       ) : null}
-      {showDone ? (
+      {showDone && !keyboardOpen ? (
         <View style={wide ? styles.doneSlotWide : styles.doneSlot} pointerEvents="box-none">
           {/* Ryan, 2026-12-21: "we also need a button to re open the workout before pressing done." */}
           <Button label="Reopen workout" variant="secondary" testID="stats-reopen" onPress={back} style={styles.doneButton} />
