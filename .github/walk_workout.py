@@ -102,6 +102,8 @@ def orange_star():
 adb('install', sys.argv[1], check=True)
 adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
 adb('logcat', '-b', 'all', '-c')
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+tap_wait()
 adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
 for _ in range(30):
     time.sleep(1.5)
@@ -119,9 +121,19 @@ for i in range(3):
     if not got: break
     l, t, r, b = got['b']; rows.append(got['resource-id'])
     adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
+picks = [r[len('ex-pick-'):] for r in rows]
 print('picked', rows); rows.clear()
+for i in (0, 2):
+    a = find('ex-star-' + picks[i])
+    l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
 shot('picked'); tap('lets-go'); time.sleep(6); shot('workout')
 print('strip', strip())
+# Starred on the list (first and third), then shown here while moving between exercises
+listed = [(strip(), orange_star(), words('exercise-star'))]
+for button in ('strip-next', 'strip-next', 'strip-previous', 'strip-previous'):
+    tap(button, wait=2); listed.append((strip(), orange_star(), words('exercise-star')))
+print('LISTED', listed)
+ok(all((share > .01) == label.startswith('Remove') for _, share, label in listed) and {l.split()[0] for _, _, l in listed} == {'Add', 'Remove'}, f'the star matches what was starred on the list: {[(a, b) for a, b, _ in listed]}')
 # The star: off and on again, and it must look different each time.
 seen = [orange_star()]
 for i in range(3):
