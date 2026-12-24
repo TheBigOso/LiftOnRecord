@@ -85,6 +85,10 @@ def swipe(x0, x1, name):
     adb('shell', 'input', 'swipe', str(x0), '1250', str(x1), '1270', '250'); time.sleep(2); shot(name); alive(name)
     return strip()
 
+def tap_wait():
+    a = find('android:id/aerr_wait')  # the emulator itself was slow
+    if a: l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(4)
+
 def orange_star():
     """Share of orange pixels where the star is drawn."""
     from PIL import Image
@@ -101,7 +105,8 @@ adb('logcat', '-b', 'all', '-c')
 adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
 for _ in range(30):
     time.sleep(1.5)
-    if find('home-start-workout|top-bar'): break
+    if find('android:id/aerr_wait'): tap_wait()
+    if find('home-start-workout'): break
 start_pid = pid()
 tap('home-start-workout'); tap('group-Chest'); tap('next-pick')
 for i in range(3):
@@ -140,4 +145,5 @@ if tap('set-weight-1', must=False, wait=2, low=1700):
     ok(find('finish-workout'), 'Finish workout is back when the keyboard goes')
     tap('set-done-1', must=False, wait=2, low=1900); shot('set-1-done')
     ok(find('Set 1 done.*|sets-message'), 'set 1 is done')
+    ok(find('45 lb × 10'), 'set 1 kept the typed 45 lb: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
 finish(0 if rows and all(rows) else 1, f'{sum(rows)} of {len(rows)} right')
