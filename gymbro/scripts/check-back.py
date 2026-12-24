@@ -178,7 +178,7 @@ async def run(size, reps):
 
             # 4 Search all exercises from the exercise list -> Close lands on the exercise list
             ok(await to_exercise_list(pg), f'{size} could not reach the exercise list (search)')
-            await tap(pg, S('search-all', 'screen-4')); await on(pg, '/search-exercises')
+            await tap(pg, S('filters-toggle', 'screen-4')); await tap(pg, S('search-all', 'screen-4')); await on(pg, '/search-exercises')
             await tap(pg, S('sheet-close'))
             ok(await on(pg, '/pick-exercises') and await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} Search all Close did not land on the exercise list')
 

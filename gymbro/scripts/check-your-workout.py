@@ -7,6 +7,7 @@ Then run, once per size, with how many times to repeat:
     GYM_BASE=http://localhost:8102 python3 scripts/check-your-workout.py phone 1
 Prints the number of checks and every failure.
 """
+import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
@@ -52,6 +53,8 @@ async def center(e):
 async def tap(pg, tid, scope='[data-testid="screen-4"]'):
     e = await el(pg, tid, scope)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
     await center(e); await e.click(); await pg.wait_for_timeout(180); return True
 async def ptap(pg, tid): return await tap(pg, tid, PANEL)
 async def txt(pg, tid, scope='[data-testid="screen-4"]'):

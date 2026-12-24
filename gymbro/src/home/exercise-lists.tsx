@@ -3,7 +3,8 @@
  * GYM-305 (Ryan, 2026-12-14): they are the bottom of Home, in that order. Each lists three rows at most and has
  * See all when it holds more: Favorites opens out in place (there is no Favorites screen), Recent workouts opens
  * Workout history, Saved workouts opens the Saved workouts list. Each has its own empty line.
- * A row opens that exercise on the Workout screen. The star on a row stars or unstars it and never opens it.
+ * A favorite opens that exercise on the Workout screen. Its star stars or unstars it and never opens it.
+ * A recent workout opens its day in the sheet over Home (GYM-344).
  * A saved workout row opens the Saved workouts list on Pick exercises, where loading it asks first (GYM-125).
  */
 
@@ -21,9 +22,11 @@ import { useTodayWorkout } from '@/state/today-workout';
 
 import { savedTitle, useSaved } from '@/pick/saved/saved-store';
 
-import { hasMore, savedLine, savedOnHomeRows, shownRows } from './home-layout';
+import { daysFrom } from './calendar';
+import { useWorkoutDays } from './day-workouts';
+import { hasMore, recentLine, savedLine, savedOnHomeRows, shownRows } from './home-layout';
 
-import { favoriteLine, setsText, standInNames, whenDone } from './history';
+import { favoriteLine, standInNames, whenDone } from './history';
 
 function useOpenExercise() {
   const goTo = useGoTo();
@@ -42,13 +45,10 @@ function Row({
   starTestID,
   onOpen,
   onStar,
-  groups,
 }: {
   testID: string;
   name: string;
   line: string;
-  /** Recent workouts (GYM-929): the groups the row trains, drawn as a small body picture. */
-  groups?: string[];
   starred: boolean;
   starLabel: string;
   starTestID: string;
@@ -72,7 +72,6 @@ function Row({
               {line}
             </Text>
           </View>
-          {groups && groups.length > 0 ? <BodyPicture groups={groups} height={44} testID={`${testID}-body`} /> : null}
         </View>
       </Pressable>
       <Pressable
@@ -142,16 +141,14 @@ export function Favorites() {
   );
 }
 
-/** The muscle group of a recent exercise, for its body picture (GYM-929); none when the library doesn't know it. */
-function groupsOf(id: string): string[] {
-  const group = exerciseById(id)?.group;
-  return group ? [group] : [];
-}
-
-export function RecentWorkouts() {
-  const session = useSession();
-  const { units } = useTodayWorkout();
-  const open = useOpenExercise();
+/**
+ * Recent workouts (GYM-344): whole workouts, newest first, by the name given after Finish or else the muscle groups
+ * and date. It used to list single exercises, where a workout's name had nowhere to show. A row opens that day.
+ */
+export function RecentWorkouts({ onOpenDay }: { onOpenDay: (day: string) => void }) {
+  const { today, list: all } = useWorkoutDays();
+  // One finished with nothing checked off is not a workout done.
+  const list = all.filter((workout) => workout.exercises.some((exercise) => exercise.sets.some((set) => set.done)));
   const goTo = useGoTo();
   return (
     <View style={styles.section} testID="recent-workouts">
@@ -159,7 +156,7 @@ export function RecentWorkouts() {
         <Text accessibilityRole="header" style={type.title}>
           Recent workouts
         </Text>
-        {hasMore(session.history.length) ? (
+        {hasMore(list.length) ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="See all workouts in Workout history"
@@ -170,26 +167,33 @@ export function RecentWorkouts() {
           </Pressable>
         ) : null}
       </View>
-      {session.history.length === 0 ? (
+      {list.length === 0 ? (
         <Text style={type.small} testID="recent-empty">
           Your workouts show up here once you finish your first one.
         </Text>
       ) : (
-        shownRows(session.history, false).map((entry) => {
-          const starred = session.starredExercises.includes(entry.id);
+        shownRows(list, false).map((workout, index) => {
+          const line = recentLine(whenDone(daysFrom(workout.day, today)), workout);
           return (
-            <Row
-              key={entry.id}
-              testID={`recent-row-${entry.id}`}
-              name={entry.name}
-              line={`${whenDone(entry.daysAgo)}: ${setsText(entry, units)}`}
-              starred={starred}
-              starLabel={starred ? `Remove ${entry.name} from Favorites` : `Add ${entry.name} to Favorites`}
-              starTestID={`recent-star-${entry.id}`}
-              groups={groupsOf(entry.id)}
-              onOpen={() => open(entry.id)}
-              onStar={() => setSession({ starredExercises: toggleStar(session.starredExercises, entry.id) })}
-            />
+            <Pressable
+              key={workout.key}
+              accessibilityRole="button"
+              accessibilityLabel={`${workout.name}. ${line}. Opens that day`}
+              testID={`recent-row-${index}`}
+              onPress={() => onOpenDay(workout.day)}
+              style={({ pressed }) => [styles.savedRow, pressed && styles.pressed]}>
+              <View style={styles.rowInner}>
+                <View style={styles.rowText}>
+                  <Text style={styles.rowName} numberOfLines={2}>
+                    {workout.name}
+                  </Text>
+                  <Text style={type.small} numberOfLines={2}>
+                    {line}
+                  </Text>
+                </View>
+                {workout.groups.length > 0 ? <BodyPicture groups={workout.groups} height={44} testID={`recent-row-${index}-body`} /> : null}
+              </View>
+            </Pressable>
           );
         })
       )}

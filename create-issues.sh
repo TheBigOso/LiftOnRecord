@@ -48,7 +48,7 @@ for f in "$tmp"/t*.md; do
     cat > "$tmp/sub.md" <<SUB
 Part of $tid: $parent_url
 
-**Skill lane:** \`skill:$lane\` (load only this lane's skills; see the routing table in CLAUDE.md)
+**Skill lane:** \`skill:$lane\` (load only this lane's skills; see the routing table in docs/guide/team.md)
 
 **Task:** $desc
 

@@ -12,7 +12,7 @@ Build a TEST build and serve it first (see check-your-workout.py), then once per
     GYM_BASE=http://localhost:8102 python3 scripts/check-straight-to-workout.py phone 1 [folder for screenshots]
 Prints the number of checks and every failure.
 """
-import asyncio, json, os, sys
+import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
@@ -30,6 +30,8 @@ async def shown(pg, sel, wait=2500):
     except Exception: return False
 async def tap(pg, sel):
     if not await shown(pg, sel): fails.append(f'not there to tap: {sel}'); return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await pg.get_attribute(sel, 'aria-expanded') == 'true': return True
     await pg.eval_on_selector(sel, "e=>e.scrollIntoView({block:'center'})"); await pg.wait_for_timeout(200)
     await pg.click(sel, timeout=5000); await pg.wait_for_timeout(250); return True
 async def on(pg, p):
@@ -67,7 +69,7 @@ async def finish_name(pg):
 async def one(pg, size):
     # 1 pick by hand
     await go(pg, '?selected=Chest&step=exercises&noAds=1')
-    ok(await pg.locator(S('step-switch', 4) + ' [role="tab"]').count() == 2, f'{size} step switch is not two steps')
+    ok(await pg.locator(S('step-switch', 4)).count() == 0, f'{size} the step line is still there (GYM-341)')
     three = (await ids_listed(pg))[:3]
     await pick(pg, three[:2]); await shot(pg, '1-pick-exercises', size)
     await tap(pg, S('lets-go', 4))
@@ -102,11 +104,26 @@ async def one(pg, size):
         first = await finish_name(pg)
         ok(bool(first), f'{size} idea: no name on the summary')
         await tap(pg, '[data-testid="main-workout"]')
-        await tap(pg, S('step-exercises', 4)); await tap(pg, S('clear-picks', 4)); await tap(pg, S('step-groups', 4)); await tap(pg, S('clear-groups', 4))
-        await tap(pg, S('group-Chest', 4)); await tap(pg, S('step-exercises', 4)); await pick(pg, three[:1]); await tap(pg, S('lets-go', 4))
+        await tap(pg, S('next-pick', 4)); await tap(pg, S('clear-picks', 4)); await tap(pg, S('today-bar-back', 4)); await tap(pg, S('clear-groups', 4))
+        await tap(pg, S('group-Chest', 4)); await tap(pg, S('next-pick', 4)); await pick(pg, three[:1]); await tap(pg, S('lets-go', 4))
         ok(await started(pg), f'{size} second workout did not start')
         second = await finish_name(pg)
         ok(second == '', f'{size} the idea name {first!r} reached the next workout {second!r}')
+
+    # 4 the same with a loaded plan never started: every pick unticked by hand (GYM-344)
+    await go(pg, '?noAds=1')
+    if idea:
+        await tap(pg, S(idea, 4)); await not_started(pg, size, 'idea again')
+        await pg.go_back(); await pg.wait_for_timeout(500)
+        if await shown(pg, S('next-pick', 4), 400): await tap(pg, S('next-pick', 4))
+        await tap(pg, S('filters-toggle', 4)); await tap(pg, S('picked-only', 4))
+        ticked = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid=\"screen-4\"] [data-testid^=\"ex-pick-\"][aria-checked=\"true\"]')].map(e=>e.dataset.testid)")
+        for t in ticked: await tap(pg, S(t, 4))
+        ok(bool(ticked) and (await text(pg, S('picked-count', 4))).startswith('0 '), f'{size} could not untick the loaded plan: {ticked}')
+        await tap(pg, S('picked-only', 4)); await pick(pg, (await ids_listed(pg))[:1]); await tap(pg, S('lets-go', 4))
+        ok(await started(pg), f'{size} the workout after unticking did not start')
+        third = await finish_name(pg)
+        ok(third == '', f'{size} an unticked plan gave its name to the next workout: {third!r}')
 
     # 2 a saved workout
     await go(pg, '?noAds=1')
@@ -124,12 +141,12 @@ async def one(pg, size):
     # 3 Give me a workout with one going: nothing moves until the question is answered
     for answer in ('add', 'new'):
         await go(pg, f'?selected=Chest&step=exercises&noAds=1'); await pick(pg, three[:2]); await tap(pg, S('lets-go', 4)); await on(pg, '/workout')
-        await pg.go_back(); await pg.wait_for_timeout(500); await tap(pg, S('step-groups', 4)); await tap(pg, S('give-me-workout', 4))
+        await pg.go_back(); await pg.wait_for_timeout(500); await tap(pg, S('today-bar-back', 4)); await tap(pg, S('give-me-workout', 4))
         names = await pg.locator('[data-testid^="gmw-row-"]').count()
         await tap(pg, S('gmw-use', 4)); ok(await shown(pg, S('start-ask', 4)), f'{size} give me: no question')
-        await tap(pg, S('start-ask-cancel', 4)); await tap(pg, S('step-exercises', 4))
+        await tap(pg, S('start-ask-cancel', 4)); await tap(pg, S('next-pick', 4))
         ok((await text(pg, S('picked-count', 4))).startswith('2 '), f'{size} give me: Cancel changed the picks')
-        await tap(pg, S('step-groups', 4))
+        await tap(pg, S('today-bar-back', 4))
         # The card is made again after leaving the step.
         if not await shown(pg, S('gmw-use', 4), 400): await tap(pg, S('give-me-workout', 4)); names = await pg.locator('[data-testid^="gmw-row-"]').count()
         await tap(pg, S('gmw-use', 4)); await tap(pg, S(f'start-ask-{answer}', 4))

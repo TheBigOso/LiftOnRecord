@@ -491,8 +491,8 @@ export function WorkoutScreen() {
         scrollEventThrottle={32}
         onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
         onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
-        contentContainerStyle={[styles.body, wide && styles.bodyWide, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
-        <View ref={content} style={styles.stack} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
+        contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
+        <View ref={content} style={[styles.stack, !wide && styles.stackPhone]} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {todayPlan}
           {strip}
           {heading}
@@ -554,9 +554,12 @@ function TestButtons() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   body: { padding: spacing.lg, paddingBottom: spacing.xxl },
+  bodyPhone: { paddingTop: spacing.sm },
   bodyWide: { padding: spacing.xl, paddingBottom: spacing.xxl },
   bodyWithFinish: { paddingBottom: 120 },
   stack: { gap: spacing.lg, width: '100%', maxWidth: 1180, alignSelf: 'center' },
+  // Less space between the parts on a phone, so the sets sit higher (GYM-343).
+  stackPhone: { gap: spacing.sm },
   strip: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -568,7 +571,8 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
-  stripCount: { flexGrow: 1, flexBasis: 140, gap: spacing.xs },
+  // Narrow enough that Previous, Next and Finish stay on the same line on a phone (GYM-343).
+  stripCount: { flexGrow: 1, flexBasis: 100, gap: spacing.xs },
   stripButtons: { flexDirection: 'row', gap: spacing.sm },
   dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.line },

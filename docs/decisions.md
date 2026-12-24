@@ -643,3 +643,18 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Ryan, with a drawing on the "Nothing logged yet" page: "we need a done button". Built as a full-width Done under that card. It goes Home and does not count the empty workout, the same as Close without saving, which is hidden as a duplicate (Claude's call, not Ryan's words; easy to bring back).
 - Ryan, asked about "15 sets not checked off were left out": "lets put back to the worklout 15 sets unfisinshed". The bar now reads "15 sets unfinished" with Back to the workout in place of Undo.
 - Ryan: "we also need a cancle do not save workout button". Built as Cancel, don't save workout, on the page after Finish. It asks once, because checked sets are lost.
+
+## 2026-12-22 (voice, trying the app on the Pixel)
+- The two day cards under the Home calendar are Yesterday, then Today. Ryan: "I should have yesterday and today. Right now it has Sunday. Rest day. It should be yesterday and then today." With no workout logged, the Today card says "Nothing yet" (our wording) instead of Rest day. (GYM-340)
+
+## 2026-12-22 (voice, going through Start workout on the Pixel: Pick exercises)
+- Ryan: "for whatever reason, there was two that was already selected: the barbell bench press and the pull up. Nothing should be selected there." "There's too much clutter up top." "No, remove groups and exercises. That whole line up there." "it should say chest and back or whatever today is. And then change should be in the middle. And then another button to the right that brings me back to the muscles." "have a button that will collapse this filter." "I want to be able to see my starred items up top." Starred only "could just be like a button. Just like picked only." (GYM-341)
+
+## 2026-12-23 (voice, trying the app on a phone, a more compact Exercise page)
+- Ryan wants the Exercise page "more squished up": today's muscles and the way back to them on one row, and the sets more compact. "The set one, it should be opened." "The plus and minus buttons should be on the same line as the numbers, and they should be kind of big and easy to choose from and definitive." The gear's settings are good as they are. To make room for the big buttons, weight and reps are one under the other on a phone, which replaces the side by side part of GYM-283 there (Claude's call). (GYM-343)
+
+## 2026-12-22 and 2026-12-23 (voice on the Pixel, then a tap: naming workouts)
+- Ryan likes the names under Saved workouts ("push day", "leg back glutes day"). At Recent workouts: "we're gonna have to have a way to name our workouts." Asked where, he chose "Build it, name at the finish": an optional name box after Finish, and Recent workouts lists whole workouts. This replaces single exercises in that list (GYM-14, GYM-87, GYM-305). (GYM-344)
+
+## 2026-12-23 (merging what he tried in Expo Go)
+- After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).

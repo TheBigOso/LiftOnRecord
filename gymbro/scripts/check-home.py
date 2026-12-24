@@ -11,6 +11,7 @@ Saved workouts, Recent workouts.
 - GYM-304: the small Stats block (last 7 days) and the small Leaderboards block (your rank, the top three); each opens
   its full screen, and the Leaderboards block agrees with the Leaderboard screen.
 - GYM-305: Saved workouts and Recent workouts: three rows each, See all, empty lines.
+- GYM-344: Recent workouts lists whole workouts; a row opens its day. Naming one is in check-finish.py.
 - GYM-306: tapping a calendar day opens it in a sheet: a day gone by shows its workouts, today and days still to
   come can be scheduled with a saved workout plus muscle groups.
 Also what Home kept: the search box, the Resume card (workout in progress, unfinished workout), the banner ad on
@@ -245,17 +246,16 @@ async def run(size, reps):
             # 4 GYM-305 the two lists: three rows each, See all, rows still open and star
             await home(pg, '?noAds=1')
             recent = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"recent-row-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid.slice(11))")
-            ok(recent == ['barbell-bench-press', 'push-up', 'barbell-deadlift'], f'{size} Recent workouts rows {recent}')
-            ok('Yesterday: 3 sets of 15, bodyweight' in (await text(pg, 'recent-row-push-up') or ''), f'{size} recent line {await text(pg,"recent-row-push-up")!r}')
-            # Starring still works from a recent row, and never brings a Favorites list back (GYM-328).
-            star = await attr(pg, 'recent-star-push-up', 'aria-label')
-            await click(pg, 'recent-star-push-up')
-            starred = await attr(pg, 'recent-star-push-up', 'aria-label')
-            ok(star == 'Add Push-up to Favorites' and starred == 'Remove Push-up from Favorites', f'{size} the star went from {star!r} to {starred!r}')
-            ok(await path(pg) == '/', f'{size} a star opened {await path(pg)}')
-            ok(not await shown(pg, 'favorites', 300), f'{size} a star brought Favorites back to Home')
-            await click(pg, 'recent-row-push-up')
-            ok(await on(pg, '/workout'), f'{size} recent row went to {await path(pg)}')
+            # GYM-344 (Ryan, 2026-12-22): a row is a whole workout, not one exercise. Unnamed: its muscle groups and date.
+            ok(recent == ['0', '1', '2'], f'{size} Recent workouts rows {recent}')
+            row = (await text(pg, 'recent-row-0') or '').split('\n')
+            ok(row[0].startswith('Chest, ') and row[-1] == 'Yesterday · 2 exercises', f'{size} recent row {row}')
+            # Stars are for exercises, so a workout row has none, and no Favorites list comes back (GYM-328).
+            ok(await pg.locator('[data-testid^="recent-star-"]').count() == 0 and not await shown(pg, 'favorites', 300), f'{size} a star or Favorites on Home')
+            await click(pg, 'recent-row-0')
+            ok(await path(pg) == '/' and await shown(pg, 'day-exercise-barbell-bench-press') and await shown(pg, 'day-exercise-push-up'), f'{size} a recent row did not open its workout')
+            await click(pg, 'day-exercise-push-up')
+            ok(await on(pg, '/workout'), f'{size} an exercise of a recent workout went to {await path(pg)}')
             await home(pg, '?noAds=1')
             ok(await text(pg, 'recent-all') == 'See all', f'{size} no See all on Recent workouts')
             await click(pg, 'recent-all')
@@ -312,12 +312,22 @@ async def run(size, reps):
             await click(pg, 'recent-day-0'); await click(pg, 'day-exercise-barbell-bench-press')
             ok(await on(pg, '/workout') and not await shown(pg, 'day-sheet', 0), f'{size} an exercise in the sheet went to {await path(pg)} or left the sheet open')
             await home(pg, '?noAds=1')
+            # GYM-340 (Ryan, 2026-12-22): the two cards under the calendar are Yesterday, then Today, never a weekday.
+            ok((await text(pg, 'recent-day-0') or '').split('\n')[0] == 'Yesterday', f'{size} the first day card says {await text(pg,"recent-day-0")!r}')
+            ok((await text(pg, 'recent-day-1') or '').split() == ['Today', 'Nothing', 'yet'], f'{size} the second day card says {await text(pg,"recent-day-1")!r}')
+            first, second = await box(pg, 'recent-day-0'), await box(pg, 'recent-day-1')
+            ok(first and second and abs(first[1] - second[1]) < 4 and first[0] < second[0], f'{size} Yesterday is not to the left of Today: {first} {second}')
             await click(pg, 'recent-day-1')
+            ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} the Today card opened {await attr(pg,"day-sheet","aria-label")!r}')
+            ok(await close_sheet(pg), f'{size} the sheet from the Today card did not close')
+            # Two days ago, a rest day, from the calendar itself (it can be in last week).
+            if today_index < 2: await click(pg, 'week-prev')
+            await click(pg, f'week-day-{(today_index - 2) % 7}')
             ok(await text(pg, 'day-rest') == 'Rest day', f'{size} two days ago says {await text(pg,"day-rest")!r}')
             ok(await close_sheet(pg, 'escape'), f'{size} Escape did not close the sheet')
 
             # 7 GYM-306 today: schedule a saved workout plus muscle groups
-            # (the last two days buttons page the strip to their week, as before, so start from a fresh Home)
+            # (the day cards page the strip to their week, as before, so start from a fresh Home)
             await home(pg, '?noAds=1')
             await click(pg, f'week-day-{today_index}')
             ok(await attr(pg, 'day-sheet', 'aria-label') == 'Schedule a workout', f'{size} today sheet name {await attr(pg,"day-sheet","aria-label")!r}')

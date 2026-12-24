@@ -15,6 +15,7 @@ Flows walked:
 Build a test build and serve it, then once per size:
     GYM_BASE=http://localhost:8130 python3 scripts/check-joining.py phone 1
 """
+import re
 import asyncio
 import json
 import os
@@ -51,6 +52,8 @@ async def el(pg, sel, wait=3000):
 async def tap(pg, sel, wait=3000):
     e = await el(pg, sel, wait)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.search(r'"set-\d+"\]$', sel) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(350)
     return True
 
@@ -154,7 +157,7 @@ async def run(size, reps):
             await tap(pg, S('main-workout'))
             await on(pg, '/pick-exercises')
             if not await shown(pg, S('saved-workouts', 'screen-4'), 800):
-                await tap(pg, S('back-to-groups', 'screen-4'), 800);
+                await tap(pg, S('today-bar-back', 'screen-4'), 800);
             row = await text(pg, S('saved-row-coach', 'screen-4')) or ''
             ok('From your AI coach' in row, f'{size} coach row not in Saved workouts: {row!r}')
 

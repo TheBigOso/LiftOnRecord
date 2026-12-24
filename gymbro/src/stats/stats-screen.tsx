@@ -28,7 +28,7 @@ import { screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { statsFocusKey } from '@/workout/sheet-rules';
-import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
+import { clearFinishUndo, getFinishUndo, renameFinished, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
 
 import { discardFinished, finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
@@ -67,6 +67,7 @@ import {
   showForOptions,
   totalStats,
   weightText,
+  workoutName,
 } from './data';
 import { setStats, useBodyWeight, useLiveExercise, useLiveTotal, useStats } from './store';
 
@@ -101,7 +102,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   }, [focusKey]);
   const fromFinish = from === 'finish' && !!shown?.today && !state.closed.includes(shown.key);
   const savedAs = shown ? state.savedAs[shown.key] : undefined;
-  const save = (name?: string) => shown && saveAsWorkout(shown, units, name);
+  const save = () => shown && saveAsWorkout(shown, units);
   // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
   const logged = !(fromFinish && !!shown && nothingLogged(shown));
   const [shareMessage, setShareMessage] = useState('');
@@ -120,9 +121,10 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     <SaveAsWorkout
       key={shown.key}
       savedAs={savedAs}
-      startName={shown.today?.name.trim() ?? ''}
-      fallbackName={shown.name}
-      onSave={(name) => save(name)}
+      name={shown.today?.name ?? ''}
+      fallbackName={workoutName('', shown.groups, shown.daysAgo)}
+      onName={(name) => shown.today && renameFinished(shown.today, name)}
+      onSave={save}
       onOpenSaved={openSaved}
     />
   ) : null;

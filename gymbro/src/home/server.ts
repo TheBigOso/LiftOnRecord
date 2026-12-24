@@ -10,18 +10,18 @@
 
 import { getSupabase } from '@/server/client';
 import { isServerOn } from '@/server/switch';
-import { daysBetween, lastTimeFromRows, loadHistory, localDay, type HistoryItem } from '@/sync';
+import { daysBetween, lastTimeFromRows, loadHistory, localDay, type HistoryItem, type PastSession } from '@/sync';
 import { exerciseById } from '@/pick/library';
 import { getSession, setSession } from '@/state/session';
 
-import type { HistoryEntry } from './history';
+import type { HistoryEntry, PastWorkout } from './history';
 
 const PAGE = 20;
 
 // The foreign key names pick the direct link from a workout to its rows (set_logs could also join a workout to
 // session_exercises, which PostgREST would otherwise call ambiguous).
 const COLUMNS =
-  'id, day, status, finished_at, ' +
+  'id, day, status, name, started_at, finished_at, ' +
   'set_logs!set_logs_session_id_user_id_fkey(exercise_id, set_number, weight, unit, reps, half, done, deleted_at), ' +
   'session_exercises!session_exercises_session_id_user_id_fkey(exercise_id, deleted_at)';
 
@@ -34,6 +34,13 @@ function nameOf(id: string) {
 /** One history line as Home and the Workout screen read it. */
 export function toEntry(item: HistoryItem): HistoryEntry {
   return { id: item.exerciseId, name: nameOf(item.exerciseId), daysAgo: item.daysAgo, sets: item.sets, reps: item.reps, kg: item.kg, weight: item.weight, unit: item.unit };
+}
+
+/** One whole workout as Home's Recent workouts and the calendar read it (GYM-344). */
+export function toPastWorkout(item: PastSession): PastWorkout {
+  const exercises = item.exercises.map((exercise) => ({ id: exercise.exerciseId, name: nameOf(exercise.exerciseId), sets: exercise.sets }));
+  const groups = [...new Set(exercises.map((exercise) => exerciseById(exercise.id)?.group).filter((group): group is string => !!group))];
+  return { id: item.id, name: item.name, groups, daysAgo: item.daysAgo, startedAt: item.startedAt, finishedAt: item.finishedAt, exercises };
 }
 
 function fetcher(userId: string) {
@@ -60,7 +67,7 @@ export async function refreshHistory(userId: string): Promise<boolean> {
   const answer = await loadHistory(fetchPage, { today: localDay(), pageSize: PAGE, want: 30, maxPages: 3, seen });
   if (!answer.ok) return false;
   paging = { userId, nextPage: answer.nextPage, more: answer.more, seen };
-  setSession({ history: answer.items.map(toEntry) });
+  setSession({ history: answer.items.map(toEntry), pastWorkouts: answer.workouts.map(toPastWorkout) });
   return true;
 }
 
@@ -72,7 +79,13 @@ export async function loadMoreHistory(userId: string): Promise<boolean> {
   const answer = await loadHistory(fetchPage, { today: localDay(), pageSize: PAGE, want: 20, startPage: paging.nextPage, seen: paging.seen });
   if (!answer.ok) return false;
   paging = { ...paging, nextPage: answer.nextPage, more: answer.more };
-  if (answer.items.length) setSession({ history: [...getSession().history, ...answer.items.map(toEntry)] });
+  const session = getSession();
+  if (answer.workouts.length) {
+    setSession({
+      history: [...session.history, ...answer.items.map(toEntry)],
+      pastWorkouts: [...session.pastWorkouts, ...answer.workouts.map(toPastWorkout)],
+    });
+  }
   return answer.more;
 }
 

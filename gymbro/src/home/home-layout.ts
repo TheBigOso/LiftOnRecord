@@ -51,6 +51,16 @@ export function savedLine(workout: Pick<SavedWorkout, 'exercises' | 'groups'>): 
   return `${count} ${count === 1 ? 'exercise' : 'exercises'}: ${workout.groups.join(', ')}`;
 }
 
+/**
+ * The second line of a recent workout (GYM-344): "Yesterday · Chest, Shoulders · 5 exercises". Without a typed name the
+ * title already lists the muscle groups, so they are not said twice. Only exercises with a checked set count.
+ */
+export function recentLine(when: string, workout: { typedName?: string; groups: string[]; exercises: { sets: { done: boolean }[] }[] }): string {
+  const count = workout.exercises.filter((exercise) => exercise.sets.some((set) => set.done)).length;
+  const groups = workout.typedName && workout.groups.length > 0 ? [workout.groups.join(', ')] : [];
+  return [when, ...groups, `${count} ${count === 1 ? 'exercise' : 'exercises'}`].join(' · ');
+}
+
 // ---- The small Stats and Leaderboards blocks (GYM-304) ----
 
 /** The small Stats block adds up the last 7 days. */

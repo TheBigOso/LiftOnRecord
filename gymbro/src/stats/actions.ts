@@ -55,13 +55,13 @@ export function undoFinish(picked: string[], unfinishedId?: string): boolean {
 
 /**
  * Save as a workout (GYM-141): saved once into Saved workouts (src/pick/saved/saved-store.ts), and the button
- * then reads Saved. The name is the one typed on Your workout, else the list shows its muscle groups and date.
+ * then reads Saved. The name is the workout's own (GYM-344), else the list shows its muscle groups and date.
  */
-export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg', typedName?: string) {
+export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
   const state = getStats();
   if (state.savedAs[workout.key]) return;
-  // A name typed on the summary wins (GYM-253); blank keeps the Your workout name, else the groups and date.
-  const name = typedName?.trim() || (workout.today ? workout.today.name.trim() : workout.name);
+  // The box on the page after Finish names the workout itself (GYM-344), so its name is the one to save.
+  const name = workout.today ? workout.today.name.trim() : workout.name;
   addSaved({
     name,
     groups: workout.groups,
@@ -77,7 +77,7 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg', typedNa
 /**
  * Throws a finished workout away: Done with nothing logged (GYM-253), and Cancel, don't save workout (Ryan,
  * 2026-12-21). It leaves today's finished list, so Stats, Home, the records and the Leaderboard never count it. The
- * picks stay, the same as after any Finish. Server build: the session Finish saved is removed there too.
+ * picks were cleared by Finish. Server build: the session Finish saved is removed there too.
  */
 export function discardFinished(workout: FinishedWorkout) {
   clearFinishUndo();

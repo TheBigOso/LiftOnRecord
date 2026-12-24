@@ -4,7 +4,6 @@
  * (GYM-65, GYM-76, GYM-94, GYM-139 to GYM-146, GYM-202).
  */
 
-import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -169,29 +168,43 @@ export function SaveButton({ savedAs, onSave }: { savedAs: string | undefined; o
 }
 
 /**
- * Save as a workout on the finish path (GYM-253, GYM-192): an optional name, then the button. Blank keeps the
- * name from Your workout, else the list shows the muscle groups and date. Once saved, a link opens Saved workouts.
+ * The finish path (GYM-344, Ryan, 2026-12-22: "we're gonna have to have a way to name our workouts"): one optional
+ * name for the workout just finished, then Save as a workout, which uses the same name. The name is kept as it is
+ * typed, so Done, Back or the bottom bar never lose it. Blank shows the muscle groups and date.
  */
 export function SaveAsWorkout({
   savedAs,
-  startName,
+  name,
   fallbackName,
+  onName,
   onSave,
   onOpenSaved,
 }: {
   savedAs: string | undefined;
-  /** The name typed on Your workout, if any. */
-  startName: string;
-  /** What the list shows when the name is left blank. */
+  /** The workout's own name, already filled in when it was started from a named saved workout. */
+  name: string;
+  /** What the lists show when the name is left blank. */
   fallbackName: string;
-  onSave: (name: string) => void;
+  onName: (name: string) => void;
+  onSave: () => void;
   onOpenSaved: () => void;
 }) {
-  const [name, setName] = useState(startName);
-  if (savedAs) {
-    return (
-      <View style={styles.saveWrap}>
-        <SaveButton savedAs={savedAs} onSave={() => {}} />
+  return (
+    <View style={styles.saveWrap}>
+      <Text style={type.label}>Name this workout (optional)</Text>
+      <TextInput
+        value={name}
+        onChangeText={onName}
+        placeholder={fallbackName}
+        placeholderTextColor={colors.textMuted}
+        maxLength={60}
+        accessibilityLabel={`Name this workout. Leave it blank to list it as ${fallbackName}.`}
+        testID="stats-save-name"
+        returnKeyType="done"
+        style={styles.nameInput}
+      />
+      <SaveButton savedAs={savedAs} onSave={onSave} />
+      {savedAs ? (
         <Pressable
           accessibilityRole="link"
           accessibilityLabel="Open Saved workouts"
@@ -200,25 +213,7 @@ export function SaveAsWorkout({
           style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
           <Text style={styles.linkText}>Open Saved workouts</Text>
         </Pressable>
-      </View>
-    );
-  }
-  return (
-    <View style={styles.saveWrap}>
-      <Text style={type.label}>Name it (optional)</Text>
-      <TextInput
-        value={name}
-        onChangeText={setName}
-        placeholder={fallbackName}
-        placeholderTextColor={colors.textMuted}
-        maxLength={60}
-        accessibilityLabel={`Workout name. Leave it blank to save it as ${fallbackName}.`}
-        testID="stats-save-name"
-        returnKeyType="done"
-        onSubmitEditing={() => onSave(name)}
-        style={styles.nameInput}
-      />
-      <Button label="Save as a workout" variant="secondary" testID="stats-save" onPress={() => onSave(name)} />
+      ) : null}
     </View>
   );
 }

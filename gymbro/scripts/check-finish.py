@@ -44,6 +44,8 @@ async def absent(pg, tid, root=''): return (await el(pg, tid, root, 400)) is Non
 async def tap(pg, tid, root=''):
     e = await el(pg, tid, root)
     if not e: return False
+    # A set that is already open stays open (the one up next opens by itself, GYM-343).
+    if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300); return True
 
 
@@ -202,6 +204,9 @@ async def run(size, reps, shots):
                 if e: await e.scroll_into_view_if_needed()
                 await pg.wait_for_timeout(250)
                 await pg.screenshot(path=os.path.join(shots, f'{size}-2-saved.png'))
+            # GYM-344: the name is the workout's own, so the box stays after saving
+            box = await el(pg, 'stats-save-name', S)
+            ok(box is not None and await box.input_value() == name, f'{size} the name box went away or changed after saving')
             await tap(pg, 'stats-open-saved', S)
             ok(await on(pg, '/pick-exercises'), f'{size} Open Saved workouts went to {await path(pg)}')
             rows = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="saved-row-"]')].map(e=>e.innerText).join(' | ')""")
@@ -212,6 +217,35 @@ async def run(size, reps, shots):
                 ok(await on(pg, '/saved-workout'), f'{size} the saved row went to {await path(pg)}')
             else:
                 ok(False, f'{size} no row to open for the saved workout')
+
+            # 3b GYM-344 (Ryan, 2026-12-22): a name without saving. Done keeps it, Home lists it, its day shows it.
+            for typed in ('Leg back glutes day', ''):
+                await start(pg, '?selected=Chest&step=exercises&noAds=1')
+                await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+                box = await el(pg, 'stats-save-name', S)
+                blank = await box.get_attribute('placeholder') if box else ''
+                ok(blank.startswith('Chest, '), f'{size} a blank name would be listed as {blank!r}')
+                if box: await box.type(typed or 'Oops')
+                if box and not typed: await box.fill('')
+                want = typed or blank
+                ok(await text(pg, 'stats-workout-name', S) == want, f'{size} the summary is titled {await text(pg, "stats-workout-name", S)!r}, not {want!r}')
+                # Reopen workout and Finish again: the name is still there
+                await tap(pg, 'stats-reopen', S); await on(pg, '/workout')
+                await tap(pg, 'finish-workout', W); await on(pg, '/stats')
+                box = await el(pg, 'stats-save-name', S)
+                ok(box is not None and await box.input_value() == typed, f'{size} Reopen workout lost the name {typed!r}')
+                if shots and rep == 0 and typed:
+                    await box.scroll_into_view_if_needed(); await pg.wait_for_timeout(250)
+                    await pg.screenshot(path=os.path.join(shots, f'{size}-6-name.png'))
+                await tap(pg, 'stats-done', S); await on(pg, '/')
+                row = (await text(pg, 'recent-row-0') or '').split('\n')
+                ok(row[0] == want and row[-1] == ('Today · Chest · 1 exercise' if typed else 'Today · 1 exercise'), f'{size} Recent workouts starts with {row}, not {want!r}')
+                if shots and rep == 0 and typed:
+                    e = await el(pg, 'recent-workouts'); await e.scroll_into_view_if_needed(); await pg.wait_for_timeout(250)
+                    await pg.screenshot(path=os.path.join(shots, f'{size}-7-recent.png'))
+                await tap(pg, 'recent-row-0')
+                ok(await text(pg, 'day-workout-name-0') == (typed or None), f'{size} its day names it {await text(pg, "day-workout-name-0")!r}')
+                if shots and rep == 0 and typed: await pg.screenshot(path=os.path.join(shots, f'{size}-8-day.png'))
 
             # 4 Back from the summary: labelled Home, goes Home, never the workout just finished
             await start(pg, '?selected=Chest&step=exercises&noAds=1')

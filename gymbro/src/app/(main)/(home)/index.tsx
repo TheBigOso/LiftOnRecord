@@ -100,7 +100,7 @@ export default function Screen() {
   const lists = (
     <View style={twoColumns ? styles.row : styles.section} testID="home-lists">
       <View style={twoColumns ? styles.part : undefined}><SavedOnHome /></View>
-      <View style={twoColumns ? styles.part : undefined}><RecentWorkouts /></View>
+      <View style={twoColumns ? styles.part : undefined}><RecentWorkouts onOpenDay={week.show} /></View>
     </View>
   );
 

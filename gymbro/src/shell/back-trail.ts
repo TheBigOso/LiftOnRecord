@@ -110,3 +110,26 @@ export function backTargetFor(screen: ScreenInfo | undefined, trail: string[], p
   if (came.path === screens.pickExercises.path) return { label: pickStepNames[pickStepLeft], path: came.path };
   return { label: came.name, path: came.path };
 }
+
+/** What the phone's back button does: opens a screen, or shows an earlier step of Pick exercises. */
+export type PhoneBack = { path: string } | { pickStep: Session['pickStep'] };
+
+/**
+ * The phone's own back button (GYM-248.3) does what the back button on the screen does. Without this the router
+ * decides, and it closes the app: goTo often replaces the screen it leaves (dismissTo), so nothing is left under
+ * Stats, Profile or History. A main place has no back button of its own, so it goes Home.
+ * Undefined: left to the phone. Home closes the app, the Menu closes, Sign in and the ad do what they did.
+ */
+export function phoneBack(
+  screen: ScreenInfo | undefined,
+  state: Pick<Session, 'trail' | 'pickStep' | 'pickStepLeft' | 'exercisesFrom' | 'startWorkoutFlow'>
+): PhoneBack | undefined {
+  if (screen && (screen.path === screens.home.path || screen.path === screens.menu.path || screen.frame === 'none')) return undefined;
+  if (screen?.path === screens.pickExercises.path && state.pickStep !== 'groups') {
+    if (state.pickStep === 'workout') return { pickStep: 'exercises' };
+    return exercisesBackToMuscleGroup(state.exercisesFrom, state.trail) ? { path: screens.muscleGroup.path } : { pickStep: 'groups' };
+  }
+  const target =
+    screen?.path === screens.muscleGroup.path ? muscleGroupBack(state.startWorkoutFlow) : backTargetFor(screen, state.trail, state.pickStepLeft);
+  return { path: target?.path ?? screens.home.path };
+}

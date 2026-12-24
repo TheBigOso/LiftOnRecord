@@ -66,20 +66,25 @@ async def one(pg, size, run):
     ok(await color(pg, 'set-label-1') == ORANGE, f'{tag}: set label colour {await color(pg, "set-label-1")}')
     ok(await color(pg, 'sets-count') == ORANGE, f'{tag}: set count colour {await color(pg, "sets-count")}')
     ok(await color(pg, 'set-numbers-1') == WHITE, f'{tag}: weight and reps colour {await color(pg, "set-numbers-1")}')
-    # Weight and reps side by side in the open set, nothing cut off.
+    # Minus, the number and plus on one line in the open set, big buttons, nothing cut off (Ryan, 2026-12-23, GYM-343).
     e = await pg.query_selector(f'{ROOT} [data-testid="set-1"]')
-    await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300)
+    await e.scroll_into_view_if_needed()
+    ok(await e.get_attribute('aria-expanded') == 'true', f'{tag}: set 1 is not open when the page opens (GYM-343)')
     pair = await pg.evaluate("""() => {
       const root = document.querySelector('[data-testid="screen-5"]');
       const r = (t) => { const e = root.querySelector(`[data-testid="${t}"]`); return e ? e.getBoundingClientRect() : null; };
       const row = r('set-row-1'), wl = r('set-weight-line-1'), rl = r('set-reps-line-1');
       const parts = ['set-weight-1', 'set-weight-less-1', 'set-weight-more-1', 'set-reps-1', 'set-reps-less-1', 'set-reps-more-1'].map(r);
       return { row: row && {l: row.left, r: row.right}, wl: wl && {l: wl.left, t: wl.top, r: wl.right}, rl: rl && {l: rl.left, t: rl.top, r: rl.right},
-               parts: parts.map(p => p && {l: p.left, r: p.right, w: p.width}) };
+               parts: parts.map(p => p && {l: p.left, r: p.right, w: p.width, h: p.height, m: p.top + p.height / 2}) };
     }""")
     ok(pair['wl'] and pair['rl'], f'{tag}: weight or reps missing in the open set')
     if pair['wl'] and pair['rl']:
-        ok(abs(pair['wl']['t'] - pair['rl']['t']) < 2 and pair['wl']['r'] <= pair['rl']['l'], f'{tag}: weight and reps not side by side {pair["wl"]} {pair["rl"]}')
+        for what, (box, less, more) in (('weight', pair['parts'][:3]), ('reps', pair['parts'][3:])):
+            ok(abs(less['m'] - box['m']) < 2 and abs(more['m'] - box['m']) < 2, f'{tag}: {what} minus, number and plus not on one line {box} {less} {more}')
+            ok(less['r'] <= box['l'] and box['r'] <= more['l'], f'{tag}: {what} is not minus, number, plus in order')
+            ok(min(less['w'], less['h'], more['w'], more['h']) >= 48, f'{tag}: {what} buttons are under 48 px')
+            ok(box['w'] >= 56, f'{tag}: {what} number box is only {box["w"]:.0f} px wide')
         inside = all(p and p['w'] > 0 and p['l'] >= pair['row']['l'] - 0.5 and p['r'] <= pair['row']['r'] + 0.5 for p in pair['parts'])
         ok(inside, f'{tag}: a weight or reps control is cut off {pair["parts"]} row {pair["row"]}')
     # The page must not scroll sideways.
@@ -88,21 +93,22 @@ async def one(pg, size, run):
     await nine_groups(pg, tag)
 
 async def today_plan(pg, tag):
-    """GYM-281 (#971): "Today: Chest and Back" at the very top, Back to muscle groups right under it, which opens the
+    """GYM-281 (#971): "Today: Chest and Back" at the very top with Back to muscle groups on the same row (GYM-343), which opens the
     muscle group step with today's exercises kept."""
     await pg.goto(BASE + PATH, wait_until='networkidle'); await pg.wait_for_timeout(700)
     info = await pg.evaluate("""() => {
       const root = document.querySelector('[data-testid="screen-5"]');
-      const r = (t) => { const e = [...root.querySelectorAll(`[data-testid="${t}"]`)].find(x => x.offsetParent !== null); return e ? {top: e.getBoundingClientRect().top + window.scrollY, text: e.innerText} : null; };
+      const r = (t) => { const e = [...root.querySelectorAll(`[data-testid="${t}"]`)].find(x => x.offsetParent !== null); return e ? {top: e.getBoundingClientRect().top + window.scrollY, mid: e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2, h: e.getBoundingClientRect().height, text: e.innerText} : null; };
       return { plan: r('today-plan'), line: r('today-plan-line'), back: r('today-plan-back'), sets: r('sets-card'), strip: r('workout-strip') };
     }""")
     ok(info['plan'] and info['line'] and info['back'], f'{tag}: today plan or its button missing')
     if not (info['plan'] and info['line'] and info['back']): return
     text = info['line']['text'].strip()
     ok(text.startswith('Today: ') and 'Chest' in text and 'Back' in text, f'{tag}: today line reads {text!r}')
-    ok(info['line']['top'] < info['back']['top'] < info['sets']['top'], f'{tag}: today line, button and sets not in that order')
+    ok(abs(info['line']['mid'] - info['back']['mid']) < 2 and info['back']['top'] < info['sets']['top'], f'{tag}: today line and button not on one row above the sets')
+    ok(info['plan']['h'] <= 60, f'{tag}: the today row is {info["plan"]["h"]:.0f} px tall')
     await pg.click(f'{ROOT} [data-testid="today-plan-back"]'); await pg.wait_for_timeout(900)
-    on = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="step-groups"]'); return e ? e.getAttribute('aria-selected') : null; }""")
+    on = await pg.evaluate("""() => String([...document.querySelectorAll('[data-testid="screen-4"] [data-testid="muscle-groups"]')].some(e => e.getBoundingClientRect().height > 0))""")
     ok(on == 'true', f'{tag}: Back to muscle groups did not open the muscle group step ({on})')
     kept = await pg.evaluate("""() => { const e = document.querySelector('[data-testid="picked-count"]'); return e ? e.innerText : ''; }""")
     ok('4' in kept or kept == '', f'{tag}: today\'s exercises not kept ({kept!r})')

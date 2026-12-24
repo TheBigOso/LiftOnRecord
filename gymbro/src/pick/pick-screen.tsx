@@ -5,7 +5,7 @@
  */
 
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
@@ -52,8 +52,13 @@ export function PickScreen() {
     goTo(screens.muscleGroup.path);
   };
 
+  // Each step starts at its top, so the starred exercises are in sight however far down Muscle groups was (GYM-341).
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => scroller.current?.scrollTo({ y: 0, animated: false }), [pickStep]);
+
   const next = () => {
-    if (session.selectedGroups.length === 0) {
+    // With exercises already picked (by the coach, say) the exercise step opens without a muscle group too.
+    if (session.selectedGroups.length === 0 && session.pickedExercises.length === 0) {
       setAsked(true);
       return;
     }
@@ -63,9 +68,10 @@ export function PickScreen() {
 
   return (
     <View style={styles.root} testID={`screen-${screens.pickExercises.number}`}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
+      <ScrollView ref={scroller} contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
-          <StepSwitch />
+          {/* The Groups and Exercises line is gone (Ryan, 2026-12-22, GYM-341). The three-step one comes back with Your workout. */}
+          {yourWorkoutPage() ? <StepSwitch /> : null}
           {pickStep === 'groups' ? (
             <>
               {size === 'phone' ? <SearchBox /> : null}
