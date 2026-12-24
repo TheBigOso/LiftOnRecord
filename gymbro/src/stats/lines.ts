@@ -67,7 +67,7 @@ export function linesFrame(lines: ExerciseLine[]): LinesFrame | null {
   const min = Math.min(...weights);
   const max = Math.max(...weights);
   // A little air above and below, on round numbers. One weight only still gets a band to sit in.
-  const step = [1, 2, 5, 10, 20, 50, 100, 200].find((size) => (max - min) / size <= 6) ?? 500;
+  const step = [1, 2, 5, 10, 20, 50, 100, 200].find((size) => (max - min) / size <= 10) ?? 500;
   return { from: Math.max(...days), to: Math.min(...days), low: Math.max(0, Math.floor(min / step - 0.5) * step), high: Math.ceil(max / step + 0.5) * step };
 }
 

@@ -658,3 +658,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-23 (merging what he tried in Expo Go)
 - After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).
+
+## 2026-12-24 (voice, trying build 1.1 on the Pixel: Stats after Finish)
+- The chart should show each exercise's progress over the range picked. Ryan: "I've done 10 times, and it should show up 10 different little bars, and it should show me my progression." "if I click 5 years, it should show me all the times I've ever done it". "it should be like maybe five different line graphs with all different colored, depending on like if I had five different workouts." "Workout" here means an exercise. What each point measures (heaviest weight or total lifted) is still open; built with heaviest weight. (GYM-359)
+- "when I bring up the keyboard, the app doesn't slide up. Um, so it covers the text. Make that a ticket." (GYM-360)
+- Things taken out of the app are hidden, not deleted: "We don't want to remove anything yet." At the end of the walkthrough: "you can go and do that work, and then if you need any approvals, let me know."
