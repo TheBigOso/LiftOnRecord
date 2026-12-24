@@ -1,5 +1,6 @@
 /**
- * The Muscle groups drop-down on Search all exercises (GYM-70): a button that opens a list of checkboxes.
+ * The Muscle groups drop-down on Search all exercises (GYM-70) and Pick exercises (GYM-347): a button that opens a
+ * list of checkboxes.
  * All muscle groups first, then today's groups (tagged Picked for today), then the others.
  */
 
@@ -49,44 +50,60 @@ function Check({ label, checked, onToggle, testID, tag }: { label: string; check
 }
 
 /** What the drop-down button says: the checked groups, All muscle groups, or No muscle group checked. */
-export function groupsText(checked: readonly string[]): string {
+export function groupsText(checked: readonly string[], groups: readonly string[] = muscleGroups): string {
   if (checked.length === 0) return 'No muscle group checked';
-  if (checked.length === muscleGroups.length) return 'All muscle groups';
-  return muscleGroups.filter((group) => checked.includes(group)).join(', ');
+  if (groups.every((group) => checked.includes(group))) return 'All muscle groups';
+  return groups.filter((group) => checked.includes(group)).join(', ');
 }
 
-export function GroupFilter({ checked, today, onChange }: { checked: string[]; today: string[]; onChange: (next: string[]) => void }) {
+export function GroupFilter({
+  checked,
+  today,
+  onChange,
+  groups = muscleGroups,
+  testID = 'sa-group',
+  inRow = false,
+}: {
+  checked: string[];
+  today: string[];
+  onChange: (next: string[]) => void;
+  /** The muscle groups to list. */
+  groups?: readonly string[];
+  testID?: string;
+  /** Beside another filter: shares the line while closed and takes the whole line while open, so the names fit. */
+  inRow?: boolean;
+}) {
   const [open, setOpen] = useState(false);
-  const all = checked.length === muscleGroups.length;
-  const ordered = [...muscleGroups.filter((group) => today.includes(group)), ...muscleGroups.filter((group) => !today.includes(group))];
-  const text = groupsText(checked);
+  const all = groups.every((group) => checked.includes(group));
+  const ordered = [...groups.filter((group) => today.includes(group)), ...groups.filter((group) => !today.includes(group))];
+  const text = groupsText(checked, groups);
   const toggle = (group: string) => onChange(checked.includes(group) ? checked.filter((item) => item !== group) : [...checked, group]);
   return (
-    <View style={styles.wrap}>
-      <Text style={type.label}>Muscle groups</Text>
+    <View style={[styles.wrap, inRow && styles.inRow, inRow && open && styles.inRowOpen]}>
+      <Text style={inRow ? type.fieldLabel : type.label}>Muscle groups</Text>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Muscle groups: ${text}`}
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
-        testID="sa-groups"
+        testID={`${testID}s`}
         onPress={() => setOpen(!open)}
         style={({ pressed }) => [styles.button, open && styles.buttonOpen, pressed && styles.pressed]}>
-        <Text numberOfLines={2} style={styles.value} testID="sa-groups-text">
+        <Text numberOfLines={2} style={styles.value} testID={`${testID}s-text`}>
           {text}
         </Text>
         <Text style={styles.caret}>{open ? '▲' : '▼'}</Text>
       </Pressable>
       {open ? (
-        <View style={styles.panel} testID="sa-groups-options">
-          <Check label="All muscle groups" checked={all} testID="sa-group-all" onToggle={() => onChange(all ? [] : [...muscleGroups])} />
+        <View style={styles.panel} testID={`${testID}s-options`}>
+          <Check label="All muscle groups" checked={all} testID={`${testID}-all`} onToggle={() => onChange(all ? [] : [...groups])} />
           {ordered.map((group) => (
             <Check
               key={group}
               label={group}
               checked={checked.includes(group)}
               tag={today.includes(group) ? 'Picked for today' : undefined}
-              testID={`sa-group-${group}`}
+              testID={`${testID}-${group}`}
               onToggle={() => toggle(group)}
             />
           ))}
@@ -98,6 +115,8 @@ export function GroupFilter({ checked, today, onChange }: { checked: string[]; t
 
 const styles = StyleSheet.create({
   wrap: { gap: 4 },
+  inRow: { flex: 1, minWidth: 140 },
+  inRowOpen: { flexBasis: '100%' },
   button: {
     minHeight: touchTarget + 4,
     flexDirection: 'row',
