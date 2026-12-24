@@ -8,7 +8,7 @@
 - The top button is orange and reads "Add more exercises", with its arrow. It always opens the exercise list, also when the workout was opened from Home. On a phone the word Workout sits under it as plain text (GYM-350).
 - "Today: Shoulders" and the Muscles button moved under the sets (GYM-351).
 - The small Finish left the Previous and Next row (GYM-352).
-- The star is drawn again when its color changes (GYM-353).
+- The star is drawn again when its color changes, as a precaution (GYM-353, see Not done yet).
 - A done set has a green check mark (GYM-354).
 - Finish workout is white and stays in place while scrolling. It hides only while the Android keyboard is up. The bar with "All 4 sets done", Log set and Next is hidden (GYM-355).
 - "Next: (exercise)" and "Finish: see your stats" show only when every set is checked (GYM-356).
@@ -34,7 +34,8 @@ Checks that changed with the page: workout, finish, joining, slim, back, save-on
 
 ## Not done yet
 - Owed before the merge: tablet and desktop checks, the full 10 runs, proof at all three sizes with highlighted diffs and a recording, and the independent validation.
-- Android 14 emulator, phone size: the star changes color on every tap, the swipe and its end stops work, and Finish workout hides for the keyboard. Whether build 1.1 shows the star bug there is not known yet, so the cause is likely, not proven.
+- GYM-353 is open. On an Android 14 emulator the star showed orange for starred exercises in main too, set on the list or tapped here, so Ryan's bug was not reproduced. "On" is only a thin orange outline; a filled star is waiting for his answer.
+- The same emulator run on this branch, phone size, 8 of 8: star, swipe and its end stops, scrolling, Finish workout and the keyboard, and a typed 45 lb kept. Main loses the typed weight there (GYM-363).
 - The mockups still show the old page.
 - `src/hooks/use-keyboard-open.ts` is the same file as on `claude/gym-360-keyboard`.
 

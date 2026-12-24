@@ -36,7 +36,8 @@ export function Icon({
   color?: string;
 }) {
   return (
-    // A new image for each color: on Android a drawn icon can keep its old color when only the tint changes (GYM-353).
+    // A new image for each color: on Android a drawn icon may keep its old color when only the tint changes.
+    // A precaution from reading expo-image; build 1.1's star worked on the emulator (GYM-353).
     <Image
       key={color}
       source={sources[name]}
