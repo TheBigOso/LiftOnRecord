@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { backTargetFor, exercisesBackToMuscleGroup, longest, muscleGroupBack, nextTrail, phoneBack, pickStepNames, trailChange } from './back-trail';
+import { backTargetFor, workoutBack, exercisesBackToMuscleGroup, longest, muscleGroupBack, nextTrail, phoneBack, pickStepNames, trailChange } from './back-trail';
 import { activeNavKey, allMainButtons, allMenuLines, mainButtons, menuLines, screens, type ScreenInfo } from './routes';
 import { areaHidden, hiddenAreaForPath, hiddenScreenAreas, mainPlaceHidden, menuLineHidden } from '@/slim/slim-loop';
 
@@ -74,6 +74,18 @@ test('Back from How to do it names the step Pick exercises was left on: "Exercis
   assert.deepEqual(backTargetFor(s.workout, trail, 'workout'), { label: 'Your workout', path: P.pick });
   assert.deepEqual(backTargetFor(s.workout, trail, 'groups'), { label: 'Muscle groups', path: P.pick });
   assert.equal(pickStepNames.exercises, 'Exercises', 'GYM-83 keeps the word Exercises');
+});
+
+test('on the Workout page the way back to the exercise list says Add more exercises (GYM-350)', () => {
+  const list = { label: 'Exercises', path: P.pick };
+  const add = { label: 'Add more exercises', path: P.pick, action: true };
+  assert.deepEqual(workoutBack(list, { pickedExercises: ['a'], openedExercise: '' }), add);
+  assert.deepEqual(workoutBack(list, { pickedExercises: ['a'], openedExercise: 'a' }), add);
+  assert.deepEqual(workoutBack(list, { pickedExercises: ['a'], openedExercise: 'b' }), list, 'only looking at an exercise');
+  assert.deepEqual(workoutBack(list, { pickedExercises: [], openedExercise: '' }), list, 'nothing picked yet');
+  const home = { label: 'Home', path: P.home };
+  assert.deepEqual(workoutBack(home, { pickedExercises: ['a'], openedExercise: '' }), add, 'a workout opened from Home');
+  assert.deepEqual(workoutBack(home, { pickedExercises: ['a'], openedExercise: 'b' }), home);
 });
 
 test('going back into Pick exercises lands on the step it was left on; going forward opens step 1', () => {

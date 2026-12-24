@@ -219,7 +219,8 @@ export function SetsCard({
         ))}
       </View>
 
-      {nextName ? (
+      {/* Only once every set is checked (Ryan, 2026-12-23, GYM-356). Before that, Previous, Next and swiping move on. */}
+      {upNext !== -1 ? null : nextName ? (
         <Button label={`Next: ${nextName}`} variant="primary" testID="sets-next" onPress={onNext} lines={3} />
       ) : inProgress ? (
         <Button label="Finish: see your stats" variant="primary" testID="sets-finish" onPress={onFinish} lines={2} />
@@ -379,6 +380,13 @@ function NumberLine({
   moreLabel: string;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  // Going into the box or typing clears the old line, so a refusal never sits over a good number (GYM-283 validation,
+  // problem 1). Not on leaving it: the page then moved up under a finger already on "Set 2 done", and the tap was
+  // lost (GYM-355).
+  const typeNumber = (typed: string) => {
+    onMessage('');
+    setDraft(typed);
+  };
   const commit = () => {
     if (draft === null) return;
     const parsed = parse(draft);
@@ -388,8 +396,6 @@ function NumberLine({
       onMessage(parsed.error);
       return;
     }
-    // An accepted number clears the old line, so a refusal message never sits over a good number (GYM-283 validation, problem 1).
-    onMessage('');
     onValue(parsed.value);
   };
   return (
@@ -401,8 +407,8 @@ function NumberLine({
           accessibilityLabel={`${label}, set ${index + 1}`}
           testID={`set-${what}-${index + 1}`}
           value={draft ?? String(value)}
-          onChangeText={setDraft}
-          onFocus={() => setDraft(String(value))}
+          onChangeText={typeNumber}
+          onFocus={() => typeNumber(String(value))}
           onBlur={commit}
           onSubmitEditing={commit}
           inputMode="decimal"
@@ -445,8 +451,9 @@ const styles = StyleSheet.create({
   rowOpen: { backgroundColor: '#202020' },
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 10, paddingVertical: 6, minHeight: touchTarget },
   check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
-  checkOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  checkMark: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.onAccent },
+  // Green once the set is done (Ryan, 2026-12-23, GYM-354).
+  checkOn: { backgroundColor: colors.done, borderColor: colors.done },
+  checkMark: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.background },
   checkNumber: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.accent },
   setLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.accent },
   setNumbers: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.text },

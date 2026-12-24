@@ -95,6 +95,9 @@ async def to_profile(pg, size):
     return await on(pg, '/profile')
 
 
+ADD_MORE = 'Add more exercises'
+
+
 async def label(pg):
     return await attr(pg, S('back-button'), 'aria-label', 2000)
 
@@ -106,9 +109,9 @@ async def shot(pg, size, name):
 
 
 async def back_is(pg, size, where, want_label, want_path, then=None, name=None):
-    """The back button reads `Back to <want_label>`, and pressing it lands on `want_path` (and `then` shows)."""
+    """The back button reads `Back to <want_label>` (or just "Add more exercises" on the Workout page, GYM-350), and pressing it lands on `want_path` (and `then` shows)."""
     got = await label(pg)
-    ok(got == f'Back to {want_label}', f'{size} {where}: back label {got!r}, wanted {want_label!r}')
+    ok(got == (want_label if want_label == ADD_MORE else f'Back to {want_label}'), f'{size} {where}: back label {got!r}, wanted {want_label!r}')
     if name: await shot(pg, size, name)
     ok(await tap(pg, S('back-button')), f'{size} {where}: no back button')
     ok(await on(pg, want_path), f'{size} {where}: back went to {await path(pg)}, wanted {want_path}')
@@ -168,13 +171,13 @@ async def run(size, reps):
             await pg.go_back(); await on(pg, '/pick-exercises')
             ok(await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} browser back from How to do it did not land on the exercise list')
 
-            # 3 Let's go starts the workout -> Back says Exercises and lands on the exercise step (GYM-327)
+            # 3 Let's go starts the workout -> Back says Add more exercises (GYM-350) and lands on the exercise step (GYM-327)
             pick = await first_visible(pg, 'ex-pick-')
             if pick: await tap(pg, S(pick, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4'))
             if await shown(pg, S('start-ask'), 400): await tap(pg, '[data-testid="start-ask"] [role="button"]')
             ok(await on(pg, '/workout'), f'{size} Start workout went to {await path(pg)}')
-            await back_is(pg, size, 'Start workout', 'Exercises', '/pick-exercises', S('pick-exercises-step', 'screen-4'))
+            await back_is(pg, size, 'Start workout', ADD_MORE, '/pick-exercises', S('pick-exercises-step', 'screen-4'))
 
             # 4 Search all exercises from the exercise list -> Close lands on the exercise list
             ok(await to_exercise_list(pg), f'{size} could not reach the exercise list (search)')

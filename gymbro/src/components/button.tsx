@@ -3,9 +3,9 @@ import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'rea
 import { Icon, type IconName } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 
-type Variant = 'primary' | 'secondary' | 'quiet' | 'test';
+type Variant = 'primary' | 'white' | 'secondary' | 'quiet' | 'test';
 
-/** One button for the whole app: a primary, a secondary, a quiet one and the dashed test-only one. */
+/** One button for the whole app: a primary, a white one (Finish workout only, Ryan, 2026-12-23, GYM-355), a secondary, a quiet one and the dashed test-only one. */
 export function Button({
   label,
   onPress,
@@ -42,7 +42,7 @@ export function Button({
         numberOfLines={lines ?? (variant === 'test' ? 2 : 1)}
         style={[
           styles.label,
-          variant === 'primary' && { color: colors.onAccent },
+          (variant === 'primary' || variant === 'white') && { color: colors.onAccent },
           variant === 'test' && styles.testLabel,
           disabled && styles.labelDisabled,
         ]}>
@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
   },
   withIcon: { flexDirection: 'row', gap: spacing.sm },
   primary: { backgroundColor: colors.accent },
+  white: { backgroundColor: colors.text },
   secondary: { backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.line },
   quiet: { backgroundColor: colors.surface },
   test: { minHeight: touchTarget, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderWidth: 1, borderStyle: 'dashed', borderColor: '#5A5A5A' },

@@ -22,7 +22,7 @@ ROOT = '[data-testid="screen-5"]'
 ORANGE = 'rgb(255, 122, 26)'
 WHITE = 'rgb(255, 255, 255)'
 # The section order Ryan asked for, by testID. How to is the "How to do it" bar under Picked for today's tiles.
-ORDER = ['sets-card', 'today-tiles', 'model', 'how-to', 'why-it-works', 'your-stats']
+ORDER = ['sets-card', 'today-plan', 'model', 'how-to', 'why-it-works', 'your-stats']
 fails = []; checks = 0
 
 def ok(c, msg):
@@ -33,7 +33,7 @@ BOXES = """(ids) => {
   const root = document.querySelector('[data-testid="screen-5"]');
   const box = (sel) => { const e = [...root.querySelectorAll(sel)].find(x => x.offsetParent !== null); if (!e) return null; const r = e.getBoundingClientRect(); return {x: r.left, y: r.top + window.scrollY, top: r.top, w: r.width, h: r.height, right: r.right}; };
   const sel = {
-    'sets-card': '[data-testid="sets-card"]', 'today-tiles': '[data-testid="today-tiles"]',
+    'sets-card': '[data-testid="sets-card"]', 'today-plan': '[data-testid="today-plan"]',
     'model': '[data-testid="model-box"]', 'how-to': '[data-testid="how-to"]',
     'why-it-works': '[data-testid="why-it-works"]', 'your-stats': '[data-testid="your-stats"]', 'jump-chips': '[data-testid="jump-chips"]',
   };
@@ -58,7 +58,7 @@ async def one(pg, size, run):
         ok(ys == sorted(ys), f'{tag}: order {[k for k, _ in sorted(zip(ORDER, ys), key=lambda p: p[1])]}')
     else:
         first, second = ORDER[:2], ORDER[2:]
-        ok(all(boxes[k]['x'] < boxes[second[0]]['x'] for k in first), f'{tag}: sets and Picked for today are not in the first column')
+        ok(all(boxes[k]['x'] < boxes[second[0]]['x'] for k in first), f'{tag}: sets and Today are not in the first column')
         ok([boxes[k]['y'] for k in first] == sorted(boxes[k]['y'] for k in first), f'{tag}: first column order')
         ok([boxes[k]['y'] for k in second] == sorted(boxes[k]['y'] for k in second), f'{tag}: second column order')
     ok(not boxes.get('jump-chips'), f'{tag}: the jump buttons are back on the page (GYM-330)')
@@ -105,7 +105,7 @@ async def today_plan(pg, tag):
     if not (info['plan'] and info['line'] and info['back']): return
     text = info['line']['text'].strip()
     ok(text.startswith('Today: ') and 'Chest' in text and 'Back' in text, f'{tag}: today line reads {text!r}')
-    ok(abs(info['line']['mid'] - info['back']['mid']) < 2 and info['back']['top'] < info['sets']['top'], f'{tag}: today line and button not on one row above the sets')
+    ok(abs(info['line']['mid'] - info['back']['mid']) < 2 and info['back']['top'] > info['sets']['top'], f'{tag}: today line and button not on one row under the sets (GYM-351)')
     ok(info['plan']['h'] <= 60, f'{tag}: the today row is {info["plan"]["h"]:.0f} px tall')
     await pg.click(f'{ROOT} [data-testid="today-plan-back"]'); await pg.wait_for_timeout(900)
     on = await pg.evaluate("""() => String([...document.querySelectorAll('[data-testid="screen-4"] [data-testid="muscle-groups"]')].some(e => e.getBoundingClientRect().height > 0))""")
