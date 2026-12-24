@@ -41,7 +41,8 @@ export type SlimArea =
   | 'finishShare'
   | 'finishLeftOff'
   | 'finishNotTrained'
-  | 'finishCloseEmpty';
+  | 'finishCloseEmpty'
+  | 'homeSearch';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
@@ -91,6 +92,8 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   finishNotTrained: true,
   /** "Close without saving" on Nothing logged yet: Done under the card does the same (2026-12-21). */
   finishCloseEmpty: true,
+  /** The search box on Home, in the page on a phone and in the top bar on tablet and computer (GYM-346, Ryan, 2026-12-23). */
+  homeSearch: true,
 };
 
 /**

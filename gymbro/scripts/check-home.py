@@ -14,7 +14,7 @@ Saved workouts, Recent workouts.
 - GYM-344: Recent workouts lists whole workouts; a row opens its day. Naming one is in check-finish.py.
 - GYM-306: tapping a calendar day opens it in a sheet: a day gone by shows its workouts, today and days still to
   come can be scheduled with a saved workout plus muscle groups.
-- GYM-345 (Ryan, 2026-12-23): Yesterday and Today sit under Stats and above Saved workouts. GYM-346: no search box.
+- GYM-345 (Ryan, 2026-12-23): Yesterday and Today sit under Stats and above Saved workouts. GYM-346: the search box is hidden.
 Also what Home kept: the Resume card (workout in progress, unfinished workout), the banner ad on
 Free and the Pro ends card.
 
@@ -421,10 +421,15 @@ async def run(size, reps):
             pe = await box(pg, 'pro-ends-card'); sv = await box(pg, 'home-saved')
             ok(pe and sv and pe[1] >= sv[1] + sv[3] - 1, f'{size} the Pro ends card is not after the lists')
 
-            # 11 GYM-346 (Ryan, 2026-12-23): no search box on Home, in the page or the top bar. The search itself is
+            # 11 GYM-346 (Ryan, 2026-12-23): the search box is hidden on Home, in the page or the top bar. The search itself is
             # checked on Pick exercises (check-pick.py, check-find-box.py).
             await home(pg, '?noAds=1')
             ok(not await shown(pg, 'home-search', 300), f'{size} the search box is still on Home')
+            # hidden, not deleted: with the slim switch put aside it is back and finds a muscle group
+            await home(pg, '?noAds=1', slim_off=True)
+            ok(await shown(pg, 'home-search'), f'{size} ?slim=off does not bring the Home search box back')
+            await pg.fill('[data-testid="home-search"]', 'che'); await pg.wait_for_timeout(300)
+            ok(await shown(pg, 'result-group-Chest'), f'{size} Chest not found for che on Home with ?slim=off')
         # every width: nothing cut off, the order holds, and the sheet fits
         for rw in (360, 390, 600, 640, 700, 768, 820, 900, 1024, 1100, 1280, 1440):
             await pg.set_viewport_size({'width': rw, 'height': 800}); await home(pg, '?noAds=1')

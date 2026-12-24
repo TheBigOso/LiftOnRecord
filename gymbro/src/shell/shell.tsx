@@ -23,7 +23,7 @@ import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/con
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
-import { hiddenAreaForPath } from '@/slim/slim-loop';
+import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
 
@@ -111,8 +111,9 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Screens with the search box in the tablet and computer top bar: Pick exercises, Go Pro, Leaderboard, Social, AI coach, Workout settings. Not Home (GYM-346). */
+/** Screens with the search box in the tablet and computer top bar: Home (hidden for now, GYM-346), Pick exercises, Go Pro, Leaderboard, Social, AI coach, Workout settings. */
 const searchInTopBar = new Set<string>([
+  ...(areaHidden('homeSearch') ? [] : [screens.home.number]),
   screens.pickExercises.number,
   screens.goPro.number,
   screens.leaderboard.number,

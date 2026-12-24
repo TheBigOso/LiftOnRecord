@@ -15,8 +15,8 @@
  * left unfinished, it sits under the calendar with Resume and Stop or Finish (the Resume bar of the frame is
  * hidden on Home because Home has its own Resume, GYM-92). At any other time it is not on Home.
  *
- * GYM-345 and GYM-346 (Ryan, 2026-12-23): the Yesterday and Today cards sit between Stats and Saved workouts, and Home
- * has no search box. Exercises are searched on Pick exercises.
+ * GYM-345 and GYM-346 (Ryan, 2026-12-23): the Yesterday and Today cards sit between Stats and Saved workouts, and Home's
+ * search box is hidden, not deleted: `homeSearch` in src/slim/slim-loop.ts brings it back. Pick exercises keeps its own.
  */
 
 import { useFocusEffect, usePathname } from 'expo-router';
@@ -30,6 +30,7 @@ import { DaySheet } from '@/home/day-sheet';
 import { RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
 import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
+import { SearchBox } from '@/home/search-box';
 import { TodayCard } from '@/home/today-card';
 import { RecentDays, useWeek, WeekStrip } from '@/home/week-strip';
 import { homeLayout } from '@/home/home-layout';
@@ -128,6 +129,7 @@ export default function Screen() {
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
       <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
+          {size === 'phone' && !areaHidden('homeSearch') ? <SearchBox /> : null}
           {body}
         </View>
       </ScrollView>

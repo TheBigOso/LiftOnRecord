@@ -662,3 +662,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-23 (voice, trying build 1.1 on the Pixel: Home)
 - Ryan: "yesterday and today need to be moved below stats. And above save workouts." (GYM-345)
 - Ryan: "The search for muscle groups and exercises don't need to be there. On the homepage." The search on Pick exercises stays, because he asked for that one on 2026-12-21. (GYM-346)
+- Ryan, about the Pick exercises page a saved workout opens: "maybe just archived, right? We don't want to remove anything yet." Applied to the Home search box as well: hidden with one switch, code kept. (GYM-346)
