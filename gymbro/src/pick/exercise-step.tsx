@@ -17,7 +17,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { joinGroups } from '@/home/groups';
+import { joinGroups, muscleGroups } from '@/home/groups';
 import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
 import { open, useGoBack } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
@@ -25,11 +25,12 @@ import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 
 import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
+import { GroupFilter } from '@/search-all/group-filter';
 
 import { Dropdown } from './dropdown';
 import { FindBox } from './find-box';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
-import { setPicked, togglePick, toggleStarred } from './picks';
+import { clearPicks, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';
@@ -43,6 +44,9 @@ function order(id: string): number {
 }
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
+
+/** The muscle groups that have exercises to list. */
+const listedGroups = muscleGroups.filter((name) => !comingSoonNames.includes(name));
 
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
@@ -136,27 +140,29 @@ function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; 
 export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: string) => void }) {
   const session = useSession();
   const goBack = useGoBack();
-  const [group, setGroup] = useState('all');
+  // The muscle groups checked in the filter (GYM-347). Until the person changes them they follow today's.
+  const [ownChecks, setOwnChecks] = useState<string[] | null>(null);
   const [equipment, setEquipment] = useState('all');
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
-  // What is typed in the search box (GYM-329). It looks through the whole library unless one muscle group is chosen.
+  // What is typed in the search box (GYM-329). It looks through the whole library until the checks are changed.
   const finding = find.trim() !== '';
   // Leaving the step empties the box for the next visit.
   useEffect(() => () => onFind(''), [onFind]);
   const [shown, setShown] = useState(pageSize);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const phone = useScreenSize() === 'phone';
-  const inUse = [group !== 'all' && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly, finding].filter(Boolean).length;
-
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
+  const checked = ownChecks ?? (finding ? [...listedGroups] : listable);
+  const checksDiffer = ownChecks !== null && (ownChecks.length !== listable.length || ownChecks.some((name) => !listable.includes(name)));
+  const inUse = [checksDiffer && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly, finding].filter(Boolean).length;
   const soon = session.selectedGroups.filter((name) => comingSoonNames.includes(name));
   const filtered = useMemo(() => {
     let list: Exercise[];
     if (pickedOnly) {
       list = session.pickedExercises.map((id) => exerciseById(id)).filter((e): e is Exercise => Boolean(e));
     } else {
-      list = group !== 'all' ? exercisesIn([group]) : finding ? libraryAll() : exercisesIn(listable);
+      list = ownChecks ? exercisesIn(ownChecks) : finding ? libraryAll() : exercisesIn(listable);
     }
     if (finding) list = list.filter(matcher(find));
     if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
@@ -173,9 +179,8 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
     return list;
-  }, [group, equipment, starredOnly, pickedOnly, find, finding, listable, session.pickedExercises, session.starredExercises]);
+  }, [ownChecks, equipment, starredOnly, pickedOnly, find, finding, listable, session.pickedExercises, session.starredExercises]);
 
-  const groupOptions = [{ key: 'all', label: finding ? 'All muscle groups' : listable.length > 1 ? 'All today’s groups' : 'All' }, ...listable.map((name) => ({ key: name, label: name }))];
   const equipmentOptions = [
     { key: 'all', label: 'All equipment' },
     ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
@@ -216,7 +221,14 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
           <View style={styles.filters}>
             {/* Picked only lists every pick across all groups, so the group filter steps aside while it is on. */}
             {pickedOnly ? null : (
-              <Dropdown label="Muscle group" testID="filter-group" options={groupOptions} value={group} onChange={(key) => reset(() => setGroup(key))} />
+              <GroupFilter
+                inRow
+                testID="filter-group"
+                groups={listedGroups}
+                checked={checked}
+                today={session.selectedGroups}
+                onChange={(next) => reset(() => setOwnChecks(next))}
+              />
             )}
             <Dropdown label="Equipment" testID="filter-equipment" options={equipmentOptions} value={equipment} onChange={(key) => reset(() => setEquipment(key))} />
           </View>
@@ -245,12 +257,12 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
           <Text style={type.small}>{soon.join(' and ')} {soon.length === 1 ? 'is' : 'are'} coming soon.</Text>
         </View>
       ) : null}
-      {session.selectedGroups.length === 0 && !pickedOnly && !finding ? (
+      {session.selectedGroups.length === 0 && checked.length === 0 && !pickedOnly && !finding ? (
         <Text style={type.small} testID="no-groups">Pick a muscle group first to see its exercises.</Text>
       ) : filtered.length === 0 ? (
-        listable.length === 0 && !pickedOnly && !finding ? null : (
+        listable.length === 0 && !ownChecks && !pickedOnly && !finding ? null : (
           <Text accessibilityLiveRegion="polite" style={styles.none} testID="nothing-matches">
-            {finding ? `No exercises match “${find.trim()}”.` : pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
+            {finding ? `No exercises match “${find.trim()}”.` : pickedOnly ? 'Nothing picked yet.' : checked.length === 0 ? 'No muscle group checked.' : 'No exercises match these filters.'}
           </Text>
         )
       ) : (
@@ -304,7 +316,7 @@ export function ExerciseBar({ slim }: { slim: boolean }) {
   };
   const clear = () => {
     if (count === 0) return;
-    setPicked([]);
+    clearPicks();
   };
   return (
     <View style={[styles.bar, slim && styles.barSlim]} testID="exercise-bar">

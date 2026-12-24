@@ -44,6 +44,8 @@ export type Session = {
   noAdsToday: boolean;
   /** Muscle groups ticked on Home today (GYM-86). Kept while the person moves between screens. */
   selectedGroups: string[];
+  /** Those of `selectedGroups` that joined because an exercise was picked, not chosen by the person (GYM-348). */
+  groupsFromPicks: string[];
   /** Muscle groups starred on Home (GYM-87). Starred groups come first. */
   starredGroups: string[];
   /**
@@ -151,6 +153,7 @@ function startingSession(): Session {
     goal: 'muscle size',
     noAdsToday: false,
     selectedGroups: [],
+    groupsFromPicks: [],
     // Sample stars are for the check scripts only, the same as starredExercises below (GYM-341).
     starredGroups: builtForChecks ? ['Chest', 'Back'] : [],
     pickedToday: {},
@@ -299,6 +302,7 @@ if (fromServer && live) {
         signedIn: userId !== null && snap.stage === 'ready',
         workoutInProgress: false,
         selectedGroups: [],
+        groupsFromPicks: [],
         pickedToday: {},
         pickedExercises: [],
         unfinishedEarlier: false,

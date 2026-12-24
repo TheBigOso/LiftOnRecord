@@ -658,3 +658,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-23 (merging what he tried in Expo Go)
 - After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).
+
+## 2026-12-23 (voice, trying build 1.1 on the Pixel: Pick exercises)
+- The Muscle group filter is a drop-down of checkboxes with today's muscles checked. Ryan: "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise." (GYM-347)
+- Picking an exercise adds its muscle to the day. Ryan: "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day." Our choice: taking off the last chest exercise takes Chest off again, unless it was chosen by hand. (GYM-348)

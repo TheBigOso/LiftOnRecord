@@ -31,6 +31,7 @@ Last brought up to date: 2026-12-21.
 
 ## Picking exercises
 - Favorites come first everywhere. Today's picks have a thin orange border. The star never covers the name (GYM-131).
+- On Pick exercises, Muscle group is a list of checkboxes with today's muscles checked (GYM-347). Picking an exercise adds its muscle to the day (GYM-348).
 - Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).
 - Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
 - A saved workout replaces today's picks after asking (GYM-125), then opens Your workout (GYM-126).

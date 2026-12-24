@@ -1,3 +1,4 @@
+import { dayAfterPicks } from '@/home/groups';
 import { getSession, setSession, useSession } from '@/state/session';
 import { setTodayWorkout } from '@/state/today-workout';
 
@@ -19,8 +20,20 @@ export function setPicked(ids: string[]) {
   if (ids.length === 0 && !getSession().workoutInProgress) setTodayWorkout({ name: '' });
 }
 
+/** Picks chosen by hand: their muscle groups join today's, so a chest exercise on a shoulders day makes it both (GYM-348). */
+function pickByHand(ids: string[]) {
+  setPicked(ids);
+  const session = getSession();
+  const day = dayAfterPicks(session.selectedGroups, session.groupsFromPicks, session.pickedToday);
+  setSession({ selectedGroups: day.selected, groupsFromPicks: day.joined });
+}
+
 export function togglePick(current: string[], id: string) {
-  setPicked(current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  pickByHand(current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+}
+
+export function clearPicks() {
+  pickByHand([]);
 }
 
 export function toggleStarred(current: string[], id: string): string[] {
