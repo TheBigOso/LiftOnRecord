@@ -1,4 +1,5 @@
-"""Walk the phone app through a whole workout on an emulator with the network off. Fails if the app dies on the way."""
+"""Walk a whole workout on an emulator with the network off, in the old app, then install the new one over it, check the
+workout is still there, and walk another. Fails if the app dies or a workout is missing. Usage: walk.py OLD.apk NEW.apk"""
 import os, re, subprocess, sys, time
 APP = 'com.liftonrecord.trial'
 os.makedirs('proof', exist_ok=True)
@@ -69,68 +70,93 @@ def tap(pattern, scrolls=8, must=True, wait=3, low=2400):
         finish(2, f'could not find {pattern}')
     return False
 
-adb('install', sys.argv[1], check=True)
-adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
-adb('logcat', '-b', 'all', '-c')
-adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
-for _ in range(40):
-    time.sleep(2)
-    if find('Build a workout|start-workout'): break
-start_pid = pid()
-shot('home')
-if not start_pid or not find('Build a workout|start-workout'): finish(1, 'the app died at start-up')
-tap('Build a workout|start-workout')
-tap('group-Chest')
-tap('group-Back')
-tap('next-pick', scrolls=0)
-seen = set()
-for _ in range(8):
-    for a in nodes():
-        rid = a.get('resource-id', '')
-        if rid.startswith('ex-pick-') and rid not in seen and a['b'][1] > 300 and a['b'][3] < 1750 and len(seen) < 3:
-            l, t, r, b = a['b']
-            adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
-            seen.add(rid)
-            print('picked', rid)
-            break
-    else:
-        adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '300'); time.sleep(1)
-    if len(seen) >= 3: break
-shot('picked')
-alive('picking exercises')
-tap('lets-go', scrolls=0, wait=8)
-for i in range(4):
-    time.sleep(6); shot(f'exercise-page-{i}'); alive('opening the exercise page')
-print('memory', adb('shell', 'dumpsys', 'meminfo', APP)[:1800])
+def launch():
+    global start_pid
+    adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+    for _ in range(40):
+        time.sleep(2)
+        if find('Build a workout|home-start-workout|start-workout'): break
+    start_pid = pid()
+    if not start_pid or not find('Build a workout|home-start-workout|start-workout'): finish(1, 'the app died at start-up')
+
 def scroll(times, up=False):
     y = ('900', '1500') if up else ('1500', '900')
     for _ in range(times): adb('shell', 'input', 'swipe', '540', y[0], '540', y[1], '300'); time.sleep(0.7)
 
-for e in range(3):
-    print('exercise', e + 1, [a.get('text') for a in nodes() if a.get('resource-id') in ('exercise-name', 'strip-count')])
-    for s in (1, 2, 3):
-        if not find(f'set-done-{s}'): tap(f'set-{s}', scrolls=5, wait=1.5, low=1900)
-        tap(f'set-done-{s}', scrolls=5, wait=2, low=1850)
-    print('sets', [a.get('text') for a in nodes() if a.get('resource-id') in ('sets-summary', 'logbar-all-done')])
-    for i in range(12):
-        if find('model-player|model-drag'): break
+def texts(): return [a.get('text') or a.get('content-desc') for a in nodes() if a.get('text') or a.get('content-desc')]
+
+def walk(label, picks):
+    tap('Build a workout|home-start-workout|start-workout')
+    tap('group-Chest')
+    tap('group-Back')
+    tap('next-pick', scrolls=0)
+    seen = set()
+    for _ in range(8 if picks else 0):
+        for a in nodes():
+            rid = a.get('resource-id', '')
+            if rid.startswith('ex-pick-') and rid not in seen and a['b'][1] > 300 and a['b'][3] < 1750 and len(seen) < 3:
+                l, t, r, b = a['b']
+                adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
+                seen.add(rid)
+                print('picked', rid)
+                break
+        else:
+            scroll(1)
+        if len(seen) >= 3: break
+    shot(label + '-picked')
+    alive('picking exercises')
+    tap('lets-go', scrolls=0, wait=8)
+    for i in range(3):
+        time.sleep(5); shot(f'{label}-exercise-page-{i}'); alive('opening the exercise page')
+    for e in range(3):
+        print('exercise', e + 1, [a.get('text') for a in nodes() if a.get('resource-id') in ('exercise-name', 'strip-count')])
+        for s in (1, 2, 3):
+            # The open set can have its Done button below the screen: a tap on its row would close it.
+            if not find(f'set-done-{s}|set-editor-{s}|set-weight-{s}'): tap(f'set-{s}', scrolls=5, wait=1.5, low=1900)
+            tap(f'set-done-{s}', scrolls=5, wait=2, low=1850)
+        print('sets', [a.get('text') for a in nodes() if a.get('resource-id') in ('sets-summary', 'logbar-all-done')])
+        for i in range(12):
+            if find('model-player|model-drag'): break
+            scroll(1)
+        scroll(1); time.sleep(6); shot(f'{label}-model-{e + 1}')
+        shown = bool(find('model-player|model-drag'))
+        print('model error shown:', bool(find('model-error')), '| model on screen:', shown)
+        alive('playing the 3D animation')
+        scroll(10, up=True)
+        if e < 2: tap('strip-next', scrolls=0, wait=8)
+    tap('strip-finish|finish-workout', wait=5)
+    shot(label + '-after-finish')
+    print('after finish', texts())
+    alive('finishing')
+    adb('shell', 'am', 'force-stop', APP); time.sleep(2)
+
+def saved(label, want):
+    """Home's Recent workouts must list this many finished today with three exercises."""
+    launch(); shot(label + '-home')
+    print(label, 'home', texts())
+    for _ in range(10):
+        if find('recent-row-1'): break
         scroll(1)
-    scroll(1); time.sleep(6); shot(f'model-{e + 1}a'); time.sleep(1); shot(f'model-{e + 1}b')
-    print('model error shown:', bool(find('model-error')), '| model on screen:', bool(find('model-player|model-drag')))
-    alive('playing the 3D animation')
-    scroll(10, up=True)
-    if e < 2: tap('strip-next', scrolls=0, wait=8)
-tap('strip-finish|finish-workout', wait=5)
-shot('after-finish')
-print('after finish', [a.get('text') for a in nodes() if a.get('text')])
-alive('finishing')
-adb('shell', 'am', 'force-stop', APP); time.sleep(2)
-adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
-for _ in range(20):
-    time.sleep(2)
-    if find('week-summary'): break
-start_pid = pid()
-shot('reopened')
-print('reopened', [a.get('text') or a.get('content-desc') for a in nodes() if a.get('text') or a.get('content-desc')])
-alive('reopening')
-finish(0, 'the whole walk finished with the app still running')
+    scroll(1); shot(label + '-recent')
+    # Counted in the rows' labels or in their lines, whichever the dump shows.
+    now = nodes()
+    got = max(([a[k] for a in now if re.search(r'Today \S+ 3 exercises', a.get(k, ''))] for k in ('content-desc', 'text')), key=len)
+    print(label, 'recent', texts())
+    if len(got) != want: finish(1, f'{label}: expected {want} workouts from today in Recent workouts, found {got}')
+    scroll(12, up=True)
+
+def version(): return re.findall(r'version(?:Name|Code)=\S+', adb('shell', 'dumpsys', 'package', APP))
+
+adb('install', sys.argv[1], check=True)
+adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
+adb('logcat', '-b', 'all', '-c')
+print('old', version())
+launch(); shot('old-home')
+walk('old', picks=True)
+adb('install', '-r', sys.argv[2], check=True)
+print('new, installed over it', version())
+saved('updated', 1)
+# The old app kept today's picks after Finish, so on the same day they are still picked in the new one.
+walk('new', picks=False)
+saved('new', 2)
+finish(0, 'both walks finished, and the old workout was kept')

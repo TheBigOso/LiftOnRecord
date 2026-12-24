@@ -1,4 +1,5 @@
 # One-off installable Android build for Ryan's own phone. Runs only on this branch; not meant to be merged.
+# The version shows in the app's name on the phone and in the file name; the number after it lets it install over the last one.
 # No secrets and no .env: the server switches stay off, so workouts are kept on the phone and models are bundled.
 name: Android app file
 on:
@@ -10,18 +11,27 @@ permissions:
 concurrency:
   group: android-apk
   cancel-in-progress: true
+env:
+  APP_VERSION: '1.1'
+  APP_VERSION_CODE: '2'
 jobs:
   build:
-    name: Build (${{ matrix.abi }})
+    name: Build (${{ matrix.file }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        # arm64-v8a is the phone; x86_64 is only for the emulator start-up check below.
-        abi: [arm64-v8a, x86_64]
+        # arm64-v8a is the phone; x86_64 is only for the emulator check below. "old" is the code of the build already on
+        # the phone (2026-12-23), to check that the new one installs over it and keeps the workouts.
+        include:
+          - { file: phone, abi: arm64-v8a, ref: '' }
+          - { file: emulator, abi: x86_64, ref: '' }
+          - { file: old, abi: x86_64, ref: 2e8239eb59269d4336c9eda7ae52996c70057df2 }
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,8 +46,10 @@ jobs:
         run: npm ci
       - name: Make the Android project
         working-directory: gymbro
+        env:
+          KIND: ${{ matrix.file }}
         run: |
-          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.package='com.liftonrecord.trial';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';if(process.env.KIND!=='old'){e.name='LiftOnRecord '+process.env.APP_VERSION;e.version=process.env.APP_VERSION+'.0';e.android.versionCode=Number(process.env.APP_VERSION_CODE)}require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
       # The code shrinker (R8) is off: it removes the constructor of expo-gl's GLView, which extends TextureView and
       # so misses Expo's keep rules, and the app then dies as soon as a 3D model is shown.
@@ -51,24 +63,25 @@ jobs:
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/aapt2" dump badging "$apk" | grep -E "^package|sdkVersion|targetSdk|native-code|application-label:"
-          mkdir -p out && cp "$apk" out/LiftOnRecord-${{ matrix.abi }}.apk
+          mkdir -p out && cp "$apk" "out/LiftOnRecord-${{ matrix.file == 'phone' && env.APP_VERSION || matrix.file }}.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: apk-${{ matrix.abi }}
+          name: ${{ matrix.file == 'phone' && format('LiftOnRecord-{0}', env.APP_VERSION) || format('check-{0}', matrix.file) }}
           path: out/*.apk
-          retention-days: 1
+          retention-days: ${{ matrix.file == 'phone' && 3 || 1 }}
           compression-level: 0
   start:
     name: Walk a workout on an emulator
     needs: build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: apk-x86_64
+          pattern: check-*
+          merge-multiple: true
       - name: Allow KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -80,7 +93,7 @@ jobs:
           target: google_apis
           profile: pixel_7
           ram-size: 4096M
-          script: python3 .github/walk.py LiftOnRecord-x86_64.apk
+          script: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
