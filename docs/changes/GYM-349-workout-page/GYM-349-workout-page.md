@@ -15,6 +15,7 @@
 - Picked for today is hidden, and with it its set counts and Edit (GYM-357).
 - Your stats opens on 7 days. 1 day shows today's sets, 7 days shows seven days with the empty ones blank, and longer ranges show one bar for each time the exercise was done, with its top set (GYM-358).
 - Found while checking, also on main: typing a weight and then tapping "Set 2 done" could lose the tap, because a line above went away under the finger. That line now goes when typing starts.
+- Found on the Android emulator: a weight or reps typed in was lost when the keyboard was closed with its own button before tapping "Set 1 done", and the set was saved as Bodyweight. A good number now counts as it is typed. The number of sets has the same fix when the keyboard closes.
 
 Nothing is deleted: the hidden parts are `exercisePicked` and `exerciseLogBar` in `gymbro/src/slim/slim-loop.ts`.
 
@@ -33,7 +34,7 @@ Checks that changed with the page: workout, finish, joining, slim, back, save-on
 
 ## Not done yet
 - Owed before the merge: tablet and desktop checks, the full 10 runs, proof at all three sizes with highlighted diffs and a recording, and the independent validation.
-- The star bug does not show in a browser, so its fix needs an Android phone or emulator.
+- Android 14 emulator, phone size: the star changes color on every tap, the swipe and its end stops work, and Finish workout hides for the keyboard. Whether build 1.1 shows the star bug there is not known yet, so the cause is likely, not proven.
 - The mockups still show the old page.
 - `src/hooks/use-keyboard-open.ts` is the same file as on `claude/gym-360-keyboard`.
 

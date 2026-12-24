@@ -5,8 +5,8 @@
  * set so One more set brings it back exactly as it was.
  */
 
-import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
@@ -90,6 +90,13 @@ export function SetsCard({
   const moved = done.reduce((sum, row) => sum + row.weight * row.reps, 0);
 
   const save = (next: PlannedSet[]) => saveRows(id, next);
+
+  // Closing Android's keyboard with its own button leaves the box "being typed in", and a typed count was not used.
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const hidden = Keyboard.addListener('keyboardDidHide', () => Keyboard.dismiss());
+    return () => hidden.remove();
+  }, []);
 
   const fewer = () => {
     const result = removeOne(rows);
@@ -383,9 +390,26 @@ function NumberLine({
   // Going into the box or typing clears the old line, so a refusal never sits over a good number (GYM-283 validation,
   // problem 1). Not on leaving it: the page then moved up under a finger already on "Set 2 done", and the tap was
   // lost (GYM-355).
+  // A good number counts as it is typed: on Android neither closing the keyboard nor tapping "Set 1 done" leaves the
+  // box, so a number kept until then was lost. Nothing typed, or a refused number, puts back the one before.
+  const before = useRef(value);
   const typeNumber = (typed: string) => {
+    if (draft === null) before.current = value;
     onMessage('');
     setDraft(typed);
+    const parsed = parse(typed);
+    const next = parsed && 'value' in parsed ? parsed.value : before.current;
+    if (next !== value) onValue(next);
+  };
+  const enter = () => {
+    before.current = value;
+    onMessage('');
+    setDraft(String(value));
+  };
+  // Plus and minus go on from the saved number, also while the box is still being typed in.
+  const step = (direction: 1 | -1) => {
+    setDraft(null);
+    onStep(direction);
   };
   const commit = () => {
     if (draft === null) return;
@@ -402,13 +426,13 @@ function NumberLine({
     <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
       <Text style={[type.label, styles.numberLabel]}>{label}</Text>
       <View style={styles.numberControls}>
-        <StepButton sign="-" label={lessLabel} testID={`set-${what}-less-${index + 1}`} onPress={() => onStep(-1)} />
+        <StepButton sign="-" label={lessLabel} testID={`set-${what}-less-${index + 1}`} onPress={() => step(-1)} />
         <TextInput
           accessibilityLabel={`${label}, set ${index + 1}`}
           testID={`set-${what}-${index + 1}`}
           value={draft ?? String(value)}
           onChangeText={typeNumber}
-          onFocus={() => typeNumber(String(value))}
+          onFocus={enter}
           onBlur={commit}
           onSubmitEditing={commit}
           inputMode="decimal"
@@ -416,7 +440,7 @@ function NumberLine({
           selectTextOnFocus
           style={styles.numberBox}
         />
-        <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => onStep(1)} />
+        <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => step(1)} />
       </View>
     </View>
   );

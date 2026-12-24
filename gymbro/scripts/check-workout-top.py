@@ -135,6 +135,12 @@ async def run(size, reps, shots):
             ok(await style(T('finish-workout'), 'backgroundColor') == WHITE, f'{size} Finish workout is not white')
             await scroll_to(0)
 
+            # A typed number counts at once: a phone's keyboard can close without leaving the box
+            box = T('set-weight-1'); was = await pg.input_value(box)
+            await pg.fill(box, '45'); ok((await pg.inner_text(T('set-numbers-1'))).startswith('45 lb'), f'{size} 45 is not saved while typing')
+            await pg.fill(box, ''); ok((await pg.inner_text(T('set-numbers-1'))).startswith(was), f'{size} an emptied box did not put {was} back')
+            await pg.fill(box, was); await pg.evaluate('document.activeElement.blur()')
+
             # Green check mark (GYM-354) and Next only when every set is checked (GYM-356)
             mark = lambda n: pg.locator(T(f'set-{n}')).evaluate('e => getComputedStyle(e.firstElementChild).backgroundColor')
             ok(await mark(1) != GREEN, f'{size} set 1 is green before it is done')
