@@ -36,7 +36,9 @@ export function Icon({
   color?: string;
 }) {
   return (
+    // A new image for each color: on Android a drawn icon can keep its old color when only the tint changes (GYM-353).
     <Image
+      key={color}
       source={sources[name]}
       style={{ width: size, height: size }}
       tintColor={color}

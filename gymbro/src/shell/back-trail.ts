@@ -18,7 +18,8 @@ export const longest = 20;
 
 export type Move = 'forward' | 'back';
 
-export type BackTarget = { label: string; path: string };
+/** `action`: the button says what the person does there instead of the screen's name, and is orange (GYM-350). */
+export type BackTarget = { label: string; path: string; action?: boolean };
 
 /** Sheets, the Menu, Sign in and the ad are never back places. */
 export function isBackPlace(screen: ScreenInfo): boolean {
@@ -109,6 +110,20 @@ export function backTargetFor(screen: ScreenInfo | undefined, trail: string[], p
   if (!came || came.path === screen.path) return fixed;
   if (came.path === screens.pickExercises.path) return { label: pickStepNames[pickStepLeft], path: came.path };
   return { label: came.name, path: came.path };
+}
+
+/**
+ * While one of today's exercises shows on the Workout page, its back button is "Add more exercises" (Ryan, 2026-12-23,
+ * GYM-350). It always opens the exercise list, also when the workout was opened from Home: with Picked for today gone
+ * it is the only way there. An exercise just being looked at keeps the plain back button.
+ */
+export function workoutBack(
+  target: BackTarget | undefined,
+  state: Pick<Session, 'pickedExercises' | 'openedExercise'>
+): BackTarget | undefined {
+  const viewing = state.openedExercise !== '' && !state.pickedExercises.includes(state.openedExercise);
+  if (!target || state.pickedExercises.length === 0 || viewing) return target;
+  return { label: 'Add more exercises', path: screens.pickExercises.path, action: true };
 }
 
 /** What the phone's back button does: opens a screen, or shows an earlier step of Pick exercises. */

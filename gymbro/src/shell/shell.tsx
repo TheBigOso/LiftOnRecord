@@ -30,7 +30,7 @@ import { ResumeBar } from '@/workout/resume-bar';
 import { useFrameCovered } from './frame-cover';
 import { MenuOverlay } from './menu-overlay';
 import { Divider, MainNavButtons, MenuLines } from './nav-buttons';
-import { open, useGoBack, useGoTo } from './navigate';
+import { backToExerciseList, open, useGoBack, useGoTo } from './navigate';
 import { usePhoneBack } from './phone-back';
 import { href, screenForPath, screens, type ScreenInfo } from './routes';
 import { useBackTarget, useTrailKeeper } from './trail';
@@ -233,6 +233,9 @@ function TopBar({ screen, size, covered }: FrameProps) {
   // The screen the person came from, or the fixed back place on a fresh load.
   const back = useBackTarget(screen);
   const goBack = useGoBack();
+  const pathname = usePathname();
+  // On a phone the Workout page's name sits under the row: beside the back button it looked like a button (GYM-350).
+  const titleBelow = size === 'phone' && back !== undefined && screen?.path === screens.workout.path;
   return (
     <Coverable covered={covered} style={styles.topBarLayer}>
       <View
@@ -242,27 +245,34 @@ function TopBar({ screen, size, covered }: FrameProps) {
         {back && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Back to ${back.label}`}
+            accessibilityLabel={back.action ? back.label : `Back to ${back.label}`}
             testID="back-button"
-            onPress={() => goBack(back.path)}
-            style={({ pressed }) => [styles.backChip, pressed && styles.pressed]}>
-            <Icon name="back" size={20} />
-            <Text numberOfLines={1} style={type.bodyBold}>
+            onPress={() => (back.action ? backToExerciseList(pathname) : goBack(back.path))}
+            style={({ pressed }) => [styles.backChip, back.action && styles.backChipAction, pressed && styles.pressed]}>
+            <Icon name="back" size={20} color={back.action ? colors.onAccent : colors.text} />
+            <Text numberOfLines={1} style={[type.bodyBold, back.action && styles.backActionText]}>
               {back.label}
             </Text>
           </Pressable>
         )}
-        <Text
-          accessibilityRole="header"
-          numberOfLines={2}
-          style={[styles.title, size === 'phone' && back && styles.titleBesideBack]}>
-          {screen?.name ?? 'Lift On Record'}
-        </Text>
+        {titleBelow ? <View style={styles.titleGap} /> : (
+          <Text
+            accessibilityRole="header"
+            numberOfLines={2}
+            style={[styles.title, size === 'phone' && back && styles.titleBesideBack]}>
+            {screen?.name ?? 'Lift On Record'}
+          </Text>
+        )}
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
         {/* The exercise step of Pick exercises has its own search box above Search all exercises (GYM-329), so one is enough. */}
         {size !== 'phone' && screen && searchInTopBar.has(screen.number) && !(screen.number === screens.pickExercises.number && pickStep !== 'groups') && <SearchBox floating />}
         {size === 'phone' && <ProfileButton />}
       </View>
+      {titleBelow ? (
+        <Text accessibilityRole="header" style={styles.titleBelow} testID="title-below">
+          {screen?.name}
+        </Text>
+      ) : null}
     </Coverable>
   );
 }
@@ -358,6 +368,10 @@ const styles = StyleSheet.create({
   title: { ...type.title, flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0 },
   // On a phone the title shares the bar with the back button, so it is smaller and may wrap.
   titleBesideBack: { fontSize: 18, lineHeight: 21 },
+  titleGap: { flex: 1 },
+  titleBelow: { ...type.title, fontSize: 18, lineHeight: 21, paddingHorizontal: spacing.lg },
+  backChipAction: { maxWidth: 220, flexShrink: 1, backgroundColor: colors.accent },
+  backActionText: { flexShrink: 1, fontSize: 15, color: colors.onAccent },
   backChip: {
     minHeight: touchTarget,
     flexDirection: 'row',

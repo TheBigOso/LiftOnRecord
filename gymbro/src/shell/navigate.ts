@@ -77,6 +77,12 @@ export function goBack(path: string, fromPath: string) {
   move(path, fromPath);
 }
 
+/** Goes back to the exercise step of Pick exercises, whichever step it was left on (Add more exercises, GYM-350). */
+export function backToExerciseList(fromPath: string) {
+  setSession({ pickStepLeft: 'exercises' });
+  goBack(screens.pickExercises.path, fromPath);
+}
+
 export function openMenuLine(line: MenuLine, fromPath: string) {
   if (line.signsOut) {
     // Sign out asks nothing and loses nothing (GYM-95): a workout in progress is kept.

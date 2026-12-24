@@ -345,7 +345,7 @@ async def run(size, reps):
             await tap(pg, 'set-1', W); await tap(pg, 'set-done-1', W)
             ok(await marks() == 1, f'{size} could not check a set on the Workout screen')
             async def pick_one_more():
-                await tap(pg, 'tiles-add-more', W); await on(pg, '/pick-exercises')
+                await tap(pg, 'back-button', 'body'); await on(pg, '/pick-exercises')
                 if not await present(pg, 'pick-exercises-step'): await tap(pg, 'back-to-exercises')
                 more = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].filter(e=>e.getBoundingClientRect().height>0&&e.getAttribute('aria-checked')!=='true'&&e.getAttribute('aria-selected')!=='true'&&e.getAttribute('aria-pressed')!=='true').map(e=>e.dataset.testid.slice(8))""")
                 more = [i for i in more if i not in picks]

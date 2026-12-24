@@ -27,7 +27,7 @@ import { timeText, youTubeId, type Comment } from './stand-in';
 import { suggestionKinds } from './suggestion-limit';
 import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
-import { openingStop, rangeStats, sessionsFor } from './your-stats';
+import { openingStop, rangeStats, sessionsFor, type StatsBar } from './your-stats';
 import { WatchItDone } from './watch-it-done';
 
 type Layout = (event: LayoutChangeEvent) => void;
@@ -86,6 +86,13 @@ export function YourStats({
   const { bars, best, bodyweight } = stats;
   const spokenSet = (weight: number, reps: number) => (weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
   const what = bodyweight ? 'Reps in the top set' : 'Top set';
+  const logged = bars.filter((bar) => !bar.blank);
+  // Many sessions make thin bars with no room for words: the first and last date go under them instead (GYM-358).
+  const crowded = bars.length > 8;
+  const hasBlank = logged.length < bars.length;
+  const valueText = (bar: StatsBar) => (bar.blank || crowded ? '' : formatNumber(bodyweight ? bar.reps : bar.weight));
+  // A blank day has no reps, so with blanks the reps go under the date and not on a line.
+  const labelText = (bar: StatsBar) => (crowded ? '' : hasBlank && !bar.blank && !bodyweight ? `${bar.label}\n${formatNumber(bar.reps)} reps` : bar.label);
   return (
     <Section title="Your stats" testID="your-stats" onLayout={onLayout}>
       {stats.comparison ? (
@@ -102,22 +109,29 @@ export function YourStats({
       <BarChart
         framed={false}
         testID="stats-chart"
-        title={stats.enoughHistory ? `${what}, ${name}` : `Today's sets, ${name}`}
+        title={days <= 1 ? `Today's sets, ${name}` : `${what}, ${name}`}
         note={stats.enoughHistory ? undefined : 'Do this exercise again to see your progress'}
         emptyText={stats.enoughHistory ? 'Nothing logged in this range.' : 'Check off a set to see it here.'}
         barLegend={bodyweight ? 'Bars: reps (bodyweight), today in orange' : `${units === 'lb' ? 'Pounds' : 'Kilograms'} (bars), today in orange`}
-        lineLegend={bodyweight ? undefined : 'Reps (line)'}
-        summary={`${what} of ${name}, ${rangeWord}: ${bars.length ? bars.map((bar) => `${bar.label} ${spokenSet(bar.weight, bar.reps)}`).join('; ') : 'nothing logged'}`}
+        lineLegend={bodyweight || crowded || hasBlank ? undefined : 'Reps (line)'}
+        summary={`${what} of ${name}, ${rangeWord}: ${logged.length ? logged.map((bar) => `${bar.label} ${spokenSet(bar.weight, bar.reps)}`).join('; ') : 'nothing logged'}`}
         bars={bars.map((bar) => ({
           key: bar.key,
-          label: bar.label,
+          label: labelText(bar),
+          blank: bar.blank,
           value: bodyweight ? bar.reps : bar.weight,
-          valueText: formatNumber(bodyweight ? bar.reps : bar.weight),
-          ...(bodyweight ? {} : { line: bar.reps }),
+          valueText: valueText(bar),
+          ...(bodyweight || crowded || hasBlank ? {} : { line: bar.reps }),
           highlight: bar.today,
-          spoken: `${bar.label}${bar.today && bar.label !== 'Today' ? ', today' : ''}: ${spokenSet(bar.weight, bar.reps)}`,
+          spoken: `${bar.label}${bar.today && bar.label !== 'Today' ? ', today' : ''}: ${bar.blank ? 'nothing logged' : spokenSet(bar.weight, bar.reps)}`,
         }))}
       />
+      {crowded ? (
+        <View style={styles.chartDates} testID="stats-chart-dates">
+          <Text style={type.small}>{bars[0].label}</Text>
+          <Text style={type.small}>{bars[bars.length - 1].label}</Text>
+        </View>
+      ) : null}
       <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} />
     </Section>
   );
@@ -462,6 +476,7 @@ function AppTeamBadge({ testID }: { testID?: string }) {
 }
 
 const styles = StyleSheet.create({
+  chartDates: { flexDirection: 'row', justifyContent: 'space-between' },
   center: { textAlign: 'center' },
   locked: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accent, backgroundColor: colors.accentSoft },
   numbers: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
