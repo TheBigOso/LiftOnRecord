@@ -111,9 +111,8 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Screens with the search box in the tablet and computer top bar: Home, Pick exercises, Go Pro, Leaderboard, Social, AI coach, Workout settings. */
+/** Screens with the search box in the tablet and computer top bar: Pick exercises, Go Pro, Leaderboard, Social, AI coach, Workout settings. Not Home (GYM-346). */
 const searchInTopBar = new Set<string>([
-  screens.home.number,
   screens.pickExercises.number,
   screens.goPro.number,
   screens.leaderboard.number,

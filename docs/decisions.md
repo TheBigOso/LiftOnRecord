@@ -658,3 +658,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-23 (merging what he tried in Expo Go)
 - After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).
+
+## 2026-12-23 (voice, trying build 1.1 on the Pixel: Home)
+- Ryan: "yesterday and today need to be moved below stats. And above save workouts." (GYM-345)
+- Ryan: "The search for muscle groups and exercises don't need to be there. On the homepage." The search on Pick exercises stays, because he asked for that one on 2026-12-21. (GYM-346)
