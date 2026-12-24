@@ -131,7 +131,8 @@ def to_exercises():
     home(); tap('home-start-workout', must=False); tap('group-Chest', must=False); tap('next-pick', must=False)
 
 to_exercises()
-typing('Search on Pick exercises', 'find-exercise', 'cable', low=2100, scrolls=0)
+tap('filters-toggle', must=False)
+typing('Search on Pick exercises', 'find-exercise', 'cable', low=2100, scrolls=0, hides=('bottom-bar',))
 to_exercises()
 for _ in range(6):
     a = next((a for a in nodes() if a.get('resource-id', '').startswith('ex-pick-') and 300 < a['b'][1] and a['b'][3] < 1700), None)
@@ -140,7 +141,7 @@ for _ in range(6):
 if a:
     l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
 tap('lets-go', must=False, scrolls=1); time.sleep(6); shot('workout')
-typing('Weight on the Workout page', 'set-weight-1', '100', low=1850, scrolls=8)
+typing('Weight on the Workout page', 'set-weight-1', '100', low=1850, scrolls=8, hides=('finish-workout',))
 tap('set-done-1', scrolls=5, wait=2, low=1850, must=False)
 tap('finish-workout|strip-finish', scrolls=1, must=False); time.sleep(3)
 typing('Workout name after Finish', 'stats-save-name', 'Test1', hides=('stats-done', 'bottom-bar'))
