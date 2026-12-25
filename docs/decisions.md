@@ -625,6 +625,9 @@ Steve (the project manager) checks every change against this file. Newest entry 
   GYM-97 forbids. The person knows which one they did, so the message names both and they pick. A resend to an
   address that is already confirmed is answered exactly as a sent one, so that answer leaks nothing either.
 
+## 2026-12-21 (chat, the last of the old name)
+- The app folder is renamed from `gymbro/` to `liftonrecord/`, and the lines in the app that still said gymbro say **Lift On Record**. Ryan: "ok can we change the name from gymbro to liftonrecord", then "Yeah, go ahead and do that." to the plan. This replaces the 2026-12-20 line that left the folder alone. Also changed: the sign-in link and sender name in `supabase/config.toml` (the file only, not the live project), and "liftonrecord" is a reserved profile name in the app. Left as gymbro on purpose: the storage names on phones, the server, database login and subscription product names, the EAS slug, and old dated notes. (follow-up to GYM-324)
+
 ## 2026-12-21 (voice, one page fewer before a workout)
 - The **Your workout** page comes out of the app. Ryan: "Between setting the like selecting the muscle groups and setting the reps, like brought me to another page like confirming my workout. Which I don't think we need", then "I want that removed." and "Save it for another time if we want it." The path is now muscle groups, exercises, the Workout page. This replaces the end of the GYM-309 path and the Your workout parts of GYM-51 and GYM-90. The page is kept in the code behind one switch, and bringing it back is backlog ticket GYM-326 (issue 1056). (GYM-327)
 

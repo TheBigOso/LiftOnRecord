@@ -14,7 +14,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-app="${APP_DIR:-$repo/gymbro}"
+app="${APP_DIR:-$repo/liftonrecord}"
 lock="${HEAVY_LOCK:-/tmp/gym-heavy.lock}"
 scanner="$here/scan_bundles.py"
 
