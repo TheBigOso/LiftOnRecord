@@ -1,4 +1,4 @@
-// Lever Graviton Assisted Dip:
+// Machine Graviton Assisted Dip:
 // kneeling on the counterweighted knee pad of a Graviton-style assisted
 // dip / chin machine (dip_station params.assist, src/gear/g3-benches-assist.js: the pad rides with the knees), hands on
 // the parallel dip handles, a moderate forward lean (about 8 to 20 degrees) that shares the work between the triceps and
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-03');
 const ID = 'lever-graviton-assisted-dip';
 const meta = B7.meta({
-  id: ID, name: 'Lever Graviton Assisted Dip', url: B7.gv(ID, 23121), aliases: ['Graviton assisted dip', 'Machine assisted dip', 'Counterweight assisted dip (kneeling)'],
+  id: ID, name: 'Machine Graviton Assisted Dip', url: B7.gv(ID, 23121), aliases: ['Graviton assisted dip', 'Machine assisted dip', 'Counterweight assisted dip (kneeling)'],
   bodyPart: 'Upper Arms (triceps)', secondary: ['Chest', 'Shoulders (front)'], equipment: ['Lever (assisted dip machine with knee pad)', 'Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (elbow extension and shoulder flexion, closed chain)',
   muscles: { target: ['triceps*'], synergist: ['pec*', 'ant_deltoid*'], stabilizer: ['lats*', 'rhomboids_midtrap*', 'forearm_flexors*', 'core'], lengthened: ['pec*', 'ant_deltoid*'] },

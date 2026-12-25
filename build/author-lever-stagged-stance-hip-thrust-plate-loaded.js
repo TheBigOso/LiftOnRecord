@@ -1,4 +1,4 @@
-// Lever Stagged Stance Hip Thrust (plate loaded):
+// Machine Stagged Stance Hip Thrust (plate loaded):
 // staggered-stance hip thrust on a plate-loaded hip thrust lever (prop kind 'lever_machine', a single lever arm whose
 // roller pad rides across the front of the hips, pivot low toward the feet, plates on the horn). Upper back on the 45 cm pad edge,
 // the right (working) foot flat under the knee, the left foot flat a step further forward with the leg straighter, hands
@@ -9,7 +9,7 @@
 const F = require('./families/b8-06');
 const ID = 'lever-stagged-stance-hip-thrust-plate-loaded';
 F.meta({
-  id: ID, name: 'Lever Stagged Stance Hip Thrust (plate loaded)', base: 'dumbbell-hip-thrust', url: F.gv('videos', 24188, 'lever-stagged-stance-hip-thrust-plate-loaded-female'),
+  id: ID, name: 'Machine Stagged Stance Hip Thrust (plate loaded)', base: 'dumbbell-hip-thrust', url: F.gv('videos', 24188, 'lever-stagged-stance-hip-thrust-plate-loaded-female'),
   aliases: ['Staggered-stance machine hip thrust', 'Plate-loaded hip thrust, staggered stance', 'Lever hip thrust (B-stance)'], difficulty: 'Intermediate',
   equipment: ['Plate-loaded hip thrust machine (lever with hip roller, back pad)', 'Weight plates'],
   set: { 'exercise.laterality': 'Bilateral, staggered (right leg working)', 'exercise.authoredSide': 'right', 'exercise.safety.regressions': ['Lever hip thrust, feet even.', 'Glute bridge.'], 'exercise.safety.progressions': ['Single-leg hip thrust.', 'Heavier plates with a 2 s squeeze.'] },

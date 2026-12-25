@@ -133,7 +133,7 @@
  },
  {
   "slug": "lever-chest-press",
-  "name": "Lever Chest Press",
+  "name": "Machine Chest Press",
   "group": "Chest",
   "rankInGroup": 7,
   "main": [
@@ -296,7 +296,7 @@
  },
  {
   "slug": "lever-t-bar-row-plate-loaded",
-  "name": "Lever T-bar Row (plate loaded)",
+  "name": "Machine T-bar Row (plate loaded)",
   "group": "Back",
   "rankInGroup": 7,
   "main": [
@@ -716,7 +716,7 @@
  },
  {
   "slug": "lever-leg-extension",
-  "name": "Lever Leg Extension",
+  "name": "Machine Leg Extension",
   "group": "Legs",
   "rankInGroup": 5,
   "main": [
@@ -733,7 +733,7 @@
  },
  {
   "slug": "lever-seated-leg-curl",
-  "name": "Lever Seated Leg Curl",
+  "name": "Machine Seated Leg Curl",
   "group": "Legs",
   "rankInGroup": 6,
   "main": [
@@ -927,7 +927,7 @@
  },
  {
   "slug": "lever-seated-hip-abduction",
-  "name": "Lever Seated Hip Abduction",
+  "name": "Machine Seated Hip Abduction",
   "group": "Glutes",
   "rankInGroup": 6,
   "main": [

@@ -1,4 +1,4 @@
-// Lever T bar Scapular Retraction Shrug (chest supported):
+// Machine T bar Scapular Retraction Shrug (chest supported):
 // face down on the chest-supported T-bar row machine (set-up of author-lever-lying-t-bar-row.js via
 // b7-01 proneRow: chest on the 40 degree pad, chin over its top edge, balls of the feet planted), neutral handles, arms
 // hanging straight. Only the shoulder blades move: from spread forward (protracted) they squeeze together (retracted) and
@@ -16,7 +16,7 @@ const EQ = require('./families/equip');
 const B7 = require('./families/b7-01');
 const ID = 'lever-t-bar-scapular-retraction-shrug-chest-supported';
 const meta = B7.metaFrom({
-  id: ID, name: 'Lever T bar Scapular Retraction Shrug (chest supported)', base: 'lever-lying-t-bar-row',
+  id: ID, name: 'Machine T bar Scapular Retraction Shrug (chest supported)', base: 'lever-lying-t-bar-row',
   url: '',
   aliases: ['Chest-supported scapular retraction', 'T-bar scap retraction (chest supported)', 'Prone lever scapular squeeze'],
   cues: ['Lie face down on the incline pad with the chest supported and the balls of the feet planted; take the handles, arms hanging straight and the shoulder blades spread.',

@@ -1,4 +1,4 @@
-// Lever Bent Over Single Arm Lats Focused Row: bent well
+// Machine Bent Over Single Arm Lats Focused Row: bent well
 // over with the chest supported on a low-angled pad (25 degrees from horizontal; body set-up of
 // author-lever-lying-t-bar-row.js, balls of the feet planted behind), the right hand on the vertical (neutral) handle of
 // a plate-loaded iso-lateral lever. Lats focus: from the arm hanging long the handle is pulled back in an arc toward the
@@ -7,7 +7,7 @@
 // Family build/families/b7-01.js proneRow.
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-bent-over-single-arm-lats-focused-row', name: 'Lever Bent Over Single Arm Lats Focused Row', base: 'lever-lying-t-bar-row',
+  id: 'lever-bent-over-single-arm-lats-focused-row', name: 'Machine Bent Over Single Arm Lats Focused Row', base: 'lever-lying-t-bar-row',
   url: '',
   aliases: ['One-arm chest-supported lat row', 'Single-arm lever row to the hip', 'Iso-lateral lat-focused row'],
   uni: true, addStab: ['obliques_r', 'obliques_l', 'core'], keepLeft: ['obliques_l'],
@@ -31,4 +31,4 @@ const meta = B7.metaFrom({
 });
 const RR = B7.proneRow(meta, { ANG: 25, handles: 'neutral', GZ: 4, G0: [-30, 8, 4], elbow0: [-0.85, -0.45, 0.15], NK: 14, FOOT: [-40, 26], uni: true });
 B7.rowKin(RR, { grip: 'Right palm facing in on the vertical handle; left arm hanging', trunk: `Chest on the ${RR.ANG}° pad, feet planted` });
-console.log(require('./families/gear-g3m').summary('Lever Bent Over Single Arm Lats Focused Row', RR));
+console.log(require('./families/gear-g3m').summary('Machine Bent Over Single Arm Lats Focused Row', RR));

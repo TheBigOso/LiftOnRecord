@@ -1,4 +1,4 @@
-// Lever Calf Raise (Bench Press Machine): a standing
+// Machine Calf Raise (Bench Press Machine): a standing
 // calf raise using the lever of a plate-loaded press machine as the load: standing under the lever, its handle bar across
 // the upper back (prop kind 'lever_machine', type calf_raise re-fitted as the press machine's single lever with handles,
 // pivot ahead of and below the shoulders), hands on the handles. The body motion is the authored barbell standing calf raise
@@ -8,7 +8,7 @@
 // the barbell standing calf raise (b7-01 metaFrom).
 const B7 = require('./families/b7-01');
 B7.metaFrom({
-  id: 'lever-calf-raise-bench-press-machine', name: 'Lever Calf Raise (Bench Press Machine)', base: 'barbell-standing-leg-calf-raise',
+  id: 'lever-calf-raise-bench-press-machine', name: 'Machine Calf Raise (Bench Press Machine)', base: 'barbell-standing-leg-calf-raise',
   url: '',
   aliases: ['Standing calf raise on a press machine', 'Lever standing calf raise (press machine)', 'Plate-loaded lever calf raise'],
   cues: ['Stand under the press machine lever with its handle bar across the upper back, hands on the handles; feet hip width, toes forward, knees straight but soft.',

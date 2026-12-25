@@ -1,4 +1,4 @@
-// Lever One Arm Side Chest Press:
+// Machine One Arm Side Chest Press:
 // seated on a selectorized chest press (prop kind 'lever_machine', type
 // chest_press, weight stack, back on the 10 degree pad), feet flat, working one arm with a neutral grip (palm facing in on
 // a vertical handle) set in front of the right chest, inside the shoulder line. The right handle rides the lever arc from
@@ -12,7 +12,7 @@ const CH = require('./families/b3-chest');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-one-arm-side-chest-press', name: 'Lever One Arm Side Chest Press', base: 'lever-single-arm-chest-press-plate-loaded',
+  id: 'lever-one-arm-side-chest-press', name: 'Machine One Arm Side Chest Press', base: 'lever-single-arm-chest-press-plate-loaded',
   url: '',
   aliases: ['One-arm machine chest press, neutral grip', 'Single-arm side chest press (weight stack)', 'Unilateral neutral-grip chest press machine'],
   set: {
@@ -42,4 +42,4 @@ const R = G3.arcPress(meta, {
   uni: (p) => { const q = clone(p); for (const j of ['shoulder', 'elbow', 'wrist']) q.ch[`${j}_l`] = clone(rest.ch[`${j}_l`]); return q; },
 });
 G3.kinPress(R, { grip: 'Right palm facing in on the vertical handle; left hand on the left thigh', bottom: 'with the hand beside the chest', rows: { 'Anti-rotation': ['Both shoulder blades on the pad', 'Trunk square, hips level'] } });
-console.log(G3.summary('Lever One Arm Side Chest Press', R));
+console.log(G3.summary('Machine One Arm Side Chest Press', R));

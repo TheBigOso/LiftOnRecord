@@ -1,4 +1,4 @@
-// Lever Neck Extension (Plate Loaded): seated on a
+// Machine Neck Extension (Plate Loaded): seated on a
 // plate-loaded neck machine (prop kind 'lever_machine', type calf_raise re-fitted: a seat, a static chest pad in front, side
 // handles, and one lever with a head pad against the back of the head, plates on the horn). The lever pivot is put on the
 // lower neck joint (C7) axis, so the head pad swings with the head and never slides. Trunk still against the chest pad,
@@ -16,7 +16,7 @@ const B = require('./families/b8-05');
 const B7 = require('./families/b7-01');
 const CH = require('./families/b3-chest');
 const m = B.meta({
-  id: 'lever-neck-extension-plate-loaded', name: 'Lever Neck Extension (Plate Loaded)', base: 'lying-neck-flexion',
+  id: 'lever-neck-extension-plate-loaded', name: 'Machine Neck Extension (Plate Loaded)', base: 'lying-neck-flexion',
   url: '',
   aliases: ['Plate-loaded neck extension machine', 'Seated machine neck extension', '4-way neck machine, extension'],
   bodyPart: 'Neck', difficulty: 'Intermediate',

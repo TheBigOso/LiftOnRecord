@@ -1,4 +1,4 @@
-// Lever Stack Seated Low Row: seated, chest
+// Machine Stack Seated Low Row: seated, chest
 // against the pad of a selectorized low row (prop kind 'lever_machine', type seated_row, iso-lateral arms on a pivot above,
 // weight stack in front), feet flat. Palms facing in on vertical handles set low: from the arms long in front and below
 // the chest, the handles are rowed back and slightly up to beside the waist, elbows close to the body, then return.
@@ -7,7 +7,7 @@
 // ahead of the chest pad, so the handles travel back and slightly up and the lever arms stay in front of the arms.
 const F = require('./families/b8-06');
 const meta = F.meta({
-  id: 'lever-stack-seated-low-row', name: 'Lever Stack Seated Low Row', base: 'lever-lying-t-bar-row', url: F.gv('videos', 23995, 'lever-stack-seated-low-row-male'),
+  id: 'lever-stack-seated-low-row', name: 'Machine Stack Seated Low Row', base: 'lever-lying-t-bar-row', url: F.gv('videos', 23995, 'lever-stack-seated-low-row-male'),
   aliases: ['Selectorized low row', 'Seated low row machine (weight stack)', 'Machine low row'],
   equipment: ['Selectorized low row machine (weight stack, chest pad, iso-lateral arms, vertical handles)'],
   set: Object.assign(F.ROW_SET('Stack'), { 'exercise.prescription.load': 'Stack load is user-chosen: set the pin to a weight you can row for the target reps with the chest on the pad and 1-3 reps in reserve.' }),

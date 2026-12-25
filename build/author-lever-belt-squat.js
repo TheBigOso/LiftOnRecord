@@ -1,4 +1,4 @@
-// Lever Belt Squat: the authored bodyweight-squat
+// Machine Belt Squat: the authored bodyweight-squat
 // movement on a plate-loaded belt squat machine (prop kind 'lever_machine', custom geometry on the calf_raise preset): the load
 // hangs from a hip belt (held item kind 'sled', item 'belt', riding on the pelvis so it tips with it) whose front ring sits on
 // the end of a lever pivoting in front of and below the athlete; the arm runs back along the midline. The base loop is

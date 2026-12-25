@@ -1,4 +1,4 @@
-// Lever T-bar Row (plate loaded): the standing
+// Machine T-bar Row (plate loaded): the standing
 // plate-loaded T-bar row: standing on the machine's low platform astride the beam, feet hip width and planted, knees
 // bent about 25 degrees, hip hinge with a flat back until the trunk is about 40 degrees above level. Hands on the neutral
 // (palms facing) handles of the T at the front end of the beam. The machine (prop kind 'lever_machine', style
@@ -11,7 +11,7 @@
 // rebuilt (it had two lever arms outside the hips and the plates on the pivot behind the lifter).
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-t-bar-row-plate-loaded', name: 'Lever T-bar Row (plate loaded)', base: 'lever-lying-t-bar-row',
+  id: 'lever-t-bar-row-plate-loaded', name: 'Machine T-bar Row (plate loaded)', base: 'lever-lying-t-bar-row',
   url: '',
   aliases: ['Standing T-bar row machine', 'Plate-loaded T-bar row', 'T-bar row, neutral handles'],
   cues: ['Stand on the platform over the lever, feet hip width; bend the knees, hinge at the hips with a flat back until the trunk is about 40 degrees above level and take the neutral handles, arms hanging straight.',
@@ -109,4 +109,4 @@ function tbarParts(deg) {
 }
 B7.rowKin(RR, { grip: `Neutral handles ${Math.round(2 * Math.abs(end[2]))} cm apart`, trunk: 'Hinged, trunk about 40° above level, feet planted on the platform' });
 RR.set('Lever', 'setup', `Pivot ${pivot[1]} cm high, ${r1(RR.S[0] - pivot[0])} cm behind the shoulders; one beam between the legs`);
-console.log(G3.summary('Lever T-bar Row (plate loaded)', RR));
+console.log(G3.summary('Machine T-bar Row (plate loaded)', RR));

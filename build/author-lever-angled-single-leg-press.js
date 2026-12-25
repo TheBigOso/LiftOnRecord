@@ -1,4 +1,4 @@
-// Lever Angled Single Leg Press: single-leg press on an
+// Machine Angled Single Leg Press: single-leg press on an
 // angled plate-loaded lever leg press (back pad 45 degrees back from vertical, push 30 degrees up from the floor; prop kind
 // 'sled', type leg_press in lever mode, the footplate on an arm swinging about a pivot above it). The right foot presses the
 // middle of the plate from a knee at about 95 degrees to nearly straight; the left foot rests flat on the floor beside the

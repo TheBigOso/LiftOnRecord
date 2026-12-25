@@ -1,4 +1,4 @@
-// Lever Full Squat: full-depth squat on a plate-loaded lever
+// Machine Full Squat: full-depth squat on a plate-loaded lever
 // squat machine (prop kind 'lever_machine', custom geometry on the calf_raise preset): a shoulder yoke (the lever's end, with
 // handles where the hands are) rests on the upper traps, and the lever pivots behind the athlete. The body motion
 // is the authored barbell full squat (high bar, hands just outside the shoulders, feet planted), resampled densely; the

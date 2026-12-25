@@ -1,4 +1,4 @@
-// Lever Single Arm Reverse Grip High Row (plate loaded):
+// Machine Single Arm Reverse Grip High Row (plate loaded):
 // seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: a
 // lever arm from a pivot high in front, only the right lever drawn, chest pad), feet flat, chest against the pad. The
 // right hand holds the horizontal handle with a reverse (underhand) grip, palm up toward the face, arm reaching up and
@@ -14,7 +14,7 @@ const K = require('./families/b7-06');
 
 const ID = 'lever-single-arm-reverse-grip-high-row-plate-loaded';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever Single Arm Reverse Grip High Row (plate loaded)', url: '', uni: true, noCable: true,
+  id: ID, name: 'Machine Single Arm Reverse Grip High Row (plate loaded)', url: '', uni: true, noCable: true,
   aliases: ['Plate-loaded one-arm underhand high row', 'Iso-lateral high row, reverse grip', 'Machine single-arm supinated high row'],
   bodyPart: 'Back (lats)', secondary: ['Biceps', 'Rear shoulders'], equipment: ['Plate-loaded high row machine (iso-lateral lever arms, chest pad)', 'Weight plates'],
   difficulty: 'Beginner', mechanics: 'Compound', plane: 'Sagittal',
@@ -57,4 +57,4 @@ K.fill(R.ex, {
   Trunk: ['Upright, chest on the pad', 'Unchanged'], Tempo: ['Pause 0.5 s with the arm long', '1.3 s down, 0.4 s squeeze, 2 s up'],
 });
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Single Arm Reverse Grip High Row (plate loaded)', R));
+console.log(G3.summary('Machine Single Arm Reverse Grip High Row (plate loaded)', R));

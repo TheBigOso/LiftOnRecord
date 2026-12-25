@@ -1,4 +1,4 @@
-// Lever Seated Single Calf Press: the lever seated
+// Machine Seated Single Calf Press: the lever seated
 // calf press done one leg at a time on the seated lever leg press (seat 46 cm, back pad 20 degrees back from vertical; prop
 // kind 'sled', type leg_press in lever mode). The right leg is nearly straight (knee held at about 12 degrees) with the ball
 // of the foot on the bottom edge of the footplate; the left foot rests flat on the floor in front of the seat; hands on
@@ -13,10 +13,10 @@ const ID = 'lever-seated-single-calf-press';
 const URL = '';
 K.metaVariant('lever-seated-calf-press', ID, (m) => {
   const e = m.exercise;
-  e.name = 'Lever Seated Single Calf Press';
+  e.name = 'Machine Seated Single Calf Press';
   e.aliases = ['Single-leg seated calf press', 'One-leg lever calf press', 'Unilateral calf press on the leg press'];
-  e.reference = K.refBlock(URL, 'Lever Seated Single Calf Press (female)');
-  e.sources = [K.gvSource(URL, 'Lever Seated Single Calf Press (female)'), ...e.sources.filter((s) => s.id !== 'movement-reference')];
+  e.reference = K.refBlock(URL, 'Machine Seated Single Calf Press (female)');
+  e.sources = [K.gvSource(URL, 'Machine Seated Single Calf Press (female)'), ...e.sources.filter((s) => s.id !== 'movement-reference')];
   e.laterality = 'Unilateral'; e.authoredSide = 'right';
   e.equipment = ['Seated leg press (plate-loaded lever)'];
   e.cues[0].text = 'Sit with the hips and back on the pads, hold the handles. Press the plate out with the right leg nearly straight, then slide the right foot down so only its ball is on the bottom edge of the plate, heel off. Rest the left foot flat on the floor.';

@@ -10,6 +10,8 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Cardio and Stretching stay active work, and show "Coming soon" until their lists are built (GYM-123).
 - No Pro for now: everything is free, including history. The paid plan's code stays behind its switch (GYM-289).
 - Sign-in is required; there is no guest mode.
+- Exercise names that began with "Lever" now begin with "Machine" (GYM-367). This is the one exception to never renaming library exercises.
+- The new red-muscle 3D models go into the phone app together as one group, later. Until then they are reviewed in the demo (2026-12-25).
 - Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list (`visual-catalog/`) out of the repo and get a legal check. The exercises themselves carry no GymVisual name or links (GYM-365). No license is added yet.
 - Daily walkthrough and daily meetup are off. The app build on pull requests stays on.
 

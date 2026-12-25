@@ -1,4 +1,4 @@
-// Lever Seated Single Leg Squat Calf Raise on Leg Press Machine:
+// Machine Seated Single Leg Squat Calf Raise on Leg Press Machine:
 // a single-leg press finished with a calf press, on the seated lever leg press (seat 46 cm, back pad 25 degrees back
 // from vertical; prop kind 'sled', type leg_press in lever mode, the footplate on a 95 cm arm). The right foot sits on the
 // lower part of the plate; the left foot rests on the floor beside the seat; hands on the side handles. From a knee bent to

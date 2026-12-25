@@ -1,4 +1,4 @@
-// Lever Seated Hip Adduction: seated hip adduction
+// Machine Seated Hip Adduction: seated hip adduction
 // machine (prop kind 'lever_machine', type hip_adduction: two lever arms on vertical axles), back on the pad, hands on the
 // side handles, knees bent about 90 degrees. Each axle is put under its hip joint, so the pad on the inside of the knee and
 // the footrest under the foot turn with the thigh about the hip and never slide. From the legs open about 35 degrees each
@@ -45,4 +45,4 @@ set('Hip flexion', 'setup', `${d(armed.ch.hip_r.flex)}, knees ${d(H.kneeOf(Wc, '
 set('Lever', 'setup', `Axles under the hips (${M.P.pivot[0]}, ±${M.P.pivot[2]} cm), pads inside the knees`); set('Lever', 'peak', `Arms turn ${r1(rep.arms.arm_r.range[1] - rep.arms.arm_r.range[0])}°; pads within ${rep.arms.arm_r.offArc} cm of the knees' arc`);
 set('Muscles', 'setup', '–'); set('Muscles', 'peak', 'Adductors working hardest near the closed position (illustrative)');
 set('Tempo', 'setup', 'Pause 0.5 s open'); set('Tempo', 'peak', '1.2 s in, 0.6 s hold, 2.3 s out');
-console.log(`Lever Seated Hip Adduction: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} kneeIn ${kneeIn}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Seated Hip Adduction: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} kneeIn ${kneeIn}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

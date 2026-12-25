@@ -1,4 +1,4 @@
-// Lever Seated Right Side Crunch: the seated ab
+// Machine Seated Right Side Crunch: the seated ab
 // crunch machine (as lever-seated-full-crunch: pad on the upper chest, a handle each side, feet hooked under a fixed foot
 // roller, planted leg contacts) used for an oblique crunch: from sitting tall the trunk curls forward while turning
 // toward the right (spine flexion with about 12 degrees of rotation), so the left shoulder comes across toward the right
@@ -12,8 +12,8 @@ const M = K.M;
 const ID = 'lever-seated-right-side-crunch';
 const { CRUNCH } = K;
 const meta = M.meta(CRUNCH({
-  id: ID, name: 'Lever Seated Right Side Crunch', aliases: ['Machine oblique crunch', 'Seated ab machine side crunch', 'Lever seated oblique crunch (right)'],
-  ref: ['', '', 'Lever Seated Right Side Crunch', false],
+  id: ID, name: 'Machine Seated Right Side Crunch', aliases: ['Machine oblique crunch', 'Seated ab machine side crunch', 'Lever seated oblique crunch (right)'],
+  ref: ['', '', 'Machine Seated Right Side Crunch', false],
   plane: 'Multiplanar', laterality: 'Unilateral (one side per set)', side: 'right', mechanics: 'Isolation (trunk flexion with rotation)',
   bodyPart: 'Waist (obliques)', secondary: ['Waist (abdominals)'],
   muscles: { target: ['obliques_r', 'obliques_l', 'core'], synergist: [], stabilizer: ['hip_flexors*', 'forearm_flexors*', 'quads*'] },

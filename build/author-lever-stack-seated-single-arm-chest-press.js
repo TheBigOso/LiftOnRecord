@@ -1,4 +1,4 @@
-// Lever Stack Seated Single Arm Chest Press: seated on
+// Machine Stack Seated Single Arm Chest Press: seated on
 // a selectorized iso-lateral chest press (prop kind 'lever_machine', type chest_press, weight stack behind the seat), back on
 // the pad, feet flat. Only the right lever is worked: the right hand presses its handle along the lever arc from beside the
 // chest to the arm extended; the left hand rests on the left thigh and the left lever stays on its stop. Authored on the
@@ -21,4 +21,4 @@ const R = G3.arcPress(meta, {
   uni: (p) => { const q = clone(p); for (const j of ['shoulder', 'elbow', 'wrist']) q.ch[`${j}_l`] = clone(rest.ch[`${j}_l`]); return q; },
 });
 G3.kinPress(R, { grip: 'Right palm down on the handle; left hand on the left thigh', bottom: 'with the hand beside the chest', rows: { 'Anti-rotation': ['Both shoulder blades on the pad', 'Trunk square, hips level'] } });
-console.log(G3.summary('Lever Stack Seated Single Arm Chest Press', R));
+console.log(G3.summary('Machine Stack Seated Single Arm Chest Press', R));

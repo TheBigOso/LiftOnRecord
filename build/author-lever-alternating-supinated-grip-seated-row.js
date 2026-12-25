@@ -1,4 +1,4 @@
-// Lever Alternating Supinated Grip Seated Row:
+// Machine Alternating Supinated Grip Seated Row:
 // seated on a plate-loaded iso-lateral row machine (prop kind
 // 'lever_machine', type seated_row re-fitted as in author-lever-seated-single-arm-row.js: one lever per side hanging from a
 // pivot high above, chest pad), feet flat, chest against the pad, an underhand (palms-up) grip on horizontal handles. One
@@ -13,7 +13,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const F = require('./families/b8-29');
 const ov = {
-  id: 'lever-alternating-supinated-grip-seated-row', name: 'Lever Alternating Supinated Grip Seated Row', url: '',
+  id: 'lever-alternating-supinated-grip-seated-row', name: 'Machine Alternating Supinated Grip Seated Row', url: '',
   aliases: ['Alternating underhand machine row', 'Iso-lateral seated row, alternating, palms up', 'Plate-loaded alternating reverse-grip row'],
   exercise: { equipment: ['Plate-loaded seated row machine (iso-lateral lever arms, chest pad, horizontal handles)', 'Weight plates'], laterality: 'Bilateral (alternating)' },
   cues: [
@@ -71,4 +71,4 @@ const mm = clone(meta); mm.timeline = ex.timeline; mm.activation = ex.activation
 require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-supinated-grip-seated-row.json'), JSON.stringify(require('./clean-meta')(mm), null, 1));
 G3.fillDash && G3.fillDash(ex);
 console.log(`  arc: ${JSON.stringify({ arms: rep.arms, clear: rep.clear })}`);
-F.finishVariant(ex, 'Lever Alternating Supinated Grip Seated Row');
+F.finishVariant(ex, 'Machine Alternating Supinated Grip Seated Row');

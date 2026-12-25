@@ -146,10 +146,10 @@ module.exports = [
   // ---------------- leg presses (sled kind 'sled', type leg_press; linear 45-degree sled or lever mode) ----------------
   ...[
     { id: 'sled-45-degrees-one-leg-press', name: 'Sled 45 degrees One Leg Press', n: 7438, slug: 'sled-45-degrees-one-leg-press', one: true, kind: 'sled', aliases: ['Single-leg 45-degree leg press', 'One-leg sled leg press', '45-degree single-leg press'], equip: '45-degree leg press (plate-loaded sled)' },
-    { id: 'lever-seated-leg-press', name: 'Lever Seated Leg Press', n: 4359, slug: 'lever-seated-leg-press', one: false, kind: 'lever', aliases: ['Seated leg press machine', 'Plate-loaded seated leg press', 'Lever leg press'], equip: 'Seated leg press (plate-loaded lever)' },
-    { id: 'lever-horizontal-leg-press', name: 'Lever Horizontal Leg Press', n: 16480, slug: 'lever-horizontal-leg-press', one: false, kind: 'lever', aliases: ['Horizontal leg press', 'Lever horizontal leg press machine'], equip: 'Horizontal leg press (plate-loaded lever)' },
-    { id: 'lever-horizontal-one-leg-press', name: 'Lever Horizontal One leg Press', n: 8079, slug: 'lever-horizontal-one-leg-press', one: true, kind: 'lever', aliases: ['Single-leg horizontal leg press', 'One-leg horizontal leg press'], equip: 'Horizontal leg press (plate-loaded lever)' },
-    { id: 'lever-angled-single-leg-press', name: 'Lever Angled Single Leg Press', n: 20731, slug: 'lever-angled-single-leg-press-male', one: true, kind: 'lever', aliases: ['Angled single-leg press', 'Single-leg angled leg press', 'Lever angled one-leg press'], equip: 'Angled leg press (plate-loaded lever)' },
+    { id: 'lever-seated-leg-press', name: 'Machine Seated Leg Press', n: 4359, slug: 'lever-seated-leg-press', one: false, kind: 'lever', aliases: ['Seated leg press machine', 'Plate-loaded seated leg press', 'Lever leg press'], equip: 'Seated leg press (plate-loaded lever)' },
+    { id: 'lever-horizontal-leg-press', name: 'Machine Horizontal Leg Press', n: 16480, slug: 'lever-horizontal-leg-press', one: false, kind: 'lever', aliases: ['Horizontal leg press', 'Lever horizontal leg press machine'], equip: 'Horizontal leg press (plate-loaded lever)' },
+    { id: 'lever-horizontal-one-leg-press', name: 'Machine Horizontal One leg Press', n: 8079, slug: 'lever-horizontal-one-leg-press', one: true, kind: 'lever', aliases: ['Single-leg horizontal leg press', 'One-leg horizontal leg press'], equip: 'Horizontal leg press (plate-loaded lever)' },
+    { id: 'lever-angled-single-leg-press', name: 'Machine Angled Single Leg Press', n: 20731, slug: 'lever-angled-single-leg-press-male', one: true, kind: 'lever', aliases: ['Angled single-leg press', 'Single-leg angled leg press', 'Lever angled one-leg press'], equip: 'Angled leg press (plate-loaded lever)' },
   ].map((v) => ({
     id: v.id, name: v.name, url: GV(v.n, v.slug), base: 'lever-leg-extension', aliases: v.aliases, equipment: [v.equip],
     type: 'Strength', bodyPart: 'Thighs (quadriceps)', secondaryBodyParts: ['Hips (glutes)'], difficulty: v.one ? 'Intermediate' : 'Beginner', mechanics: 'Compound (hip and knee)', plane: 'Sagittal',
@@ -189,7 +189,7 @@ module.exports = [
   })),
   ...[
     { id: 'sled-calf-press-on-leg-press', name: 'Sled Calf Press On Leg Press', n: 5116, slug: 'sled-calf-press-on-leg-press', kind: 'sled', aliases: ['Calf press on the leg press', '45-degree leg press calf raise', 'Leg press calf press'], equip: '45-degree leg press (plate-loaded sled)' },
-    { id: 'lever-seated-calf-press', name: 'Lever Seated Calf Press', n: 7442, slug: 'lever-seated-calf-press', kind: 'lever', aliases: ['Seated calf press machine', 'Lever calf press', 'Plate-loaded seated calf press'], equip: 'Seated leg press (plate-loaded lever)' },
+    { id: 'lever-seated-calf-press', name: 'Machine Seated Calf Press', n: 7442, slug: 'lever-seated-calf-press', kind: 'lever', aliases: ['Seated calf press machine', 'Lever calf press', 'Plate-loaded seated calf press'], equip: 'Seated leg press (plate-loaded lever)' },
   ].map((v) => ({
     id: v.id, name: v.name, url: GV(v.n, v.slug), base: 'barbell-seated-calf-raise', aliases: v.aliases, equipment: [v.equip],
     bodyPart: 'Lower legs (calves)', secondaryBodyParts: [], difficulty: 'Beginner', mechanics: 'Isolation (ankle)', plane: 'Sagittal', laterality: 'Bilateral', authoredSide: 'bilateral',
@@ -226,7 +226,7 @@ module.exports = [
     notes: { calves: 'Gastrocnemius and soleus point the foot against the plate; with straight knees the gastrocnemius takes a large share (Kinoshita 2023).', quads: 'Hold the knees at the same angle so the ankles do the work.', forearm_flexors: 'Grip the handles.', core: 'Holds the pelvis on the seat.' },
   })),
   {
-    id: 'lever-standing-single-leg-calf-raise', name: 'Lever Standing Single Leg Calf Raise', url: GV(22087, 'lever-standing-single-leg-calf-raise'), base: 'barbell-standing-single-leg-calf-raise',
+    id: 'lever-standing-single-leg-calf-raise', name: 'Machine Standing Single Leg Calf Raise', url: GV(22087, 'lever-standing-single-leg-calf-raise'), base: 'barbell-standing-single-leg-calf-raise',
     aliases: ['Machine standing single-leg calf raise', 'Standing calf machine, one leg', 'Lever one-leg calf raise'], equipment: ['Standing calf raise machine (plate-loaded lever)'],
     cues: {
       c1: 'Step under the shoulder yoke of the calf machine, hands on its handles, and stand up straight to lift the lever. Stand on the right foot, left foot lifted behind with the knee bent, body tall.',
@@ -237,13 +237,13 @@ module.exports = [
   },
   // ---------------- belt squat machine (lever_machine; belt held item kind 'sled') ----------------
   ...[
-    { id: 'lever-belt-squat', name: 'Lever Belt Squat', n: 14610, slug: 'lever-belt-squat', base: 'bodyweight-squat', drop: ['Arms'], aliases: ['Belt squat', 'Belt squat machine', 'Hip belt squat'],
+    { id: 'lever-belt-squat', name: 'Machine Belt Squat', n: 14610, slug: 'lever-belt-squat', base: 'bodyweight-squat', drop: ['Arms'], aliases: ['Belt squat', 'Belt squat machine', 'Hip belt squat'],
       cues: { c1: 'Stand on the platform facing the machine, the hip belt snug around the hips and hooked to the lever, feet about shoulder width, toes turned out slightly; hold the handles in front.', c2: 'Breathe in, sit the hips back and down; the belt pulls straight down through the hips while the knees travel over the toes.', c3: 'Thighs about parallel, heels down, chest up; the back carries no load.' } },
-    { id: 'lever-belt-sumo-squat', name: 'Lever Belt Sumo Squat', n: 20916, slug: 'lever-belt-sumo-squat', base: 'dumbbell-sumo-squat', drop: ['Dumbbell'], aliases: ['Belt sumo squat', 'Wide-stance belt squat', 'Belt squat, sumo stance'],
+    { id: 'lever-belt-sumo-squat', name: 'Machine Belt Sumo Squat', n: 20916, slug: 'lever-belt-sumo-squat', base: 'dumbbell-sumo-squat', drop: ['Dumbbell'], aliases: ['Belt sumo squat', 'Wide-stance belt squat', 'Belt squat, sumo stance'],
       cues: { c1: 'Hip belt snug and hooked to the lever, feet well wider than the shoulders, toes turned out; hold the handles in front.', c3: 'Thighs about parallel, chest tall; the belt hangs between the legs.' } },
-    { id: 'lever-belt-romanian-deadlift', name: 'Lever Belt Romanian Deadlift', n: 20917, slug: 'lever-belt-romanian-deadlift', base: 'dumbbell-romanian-deadlift', drop: [], aliases: ['Belt Romanian deadlift', 'Belt squat machine RDL', 'Hip belt RDL'],
+    { id: 'lever-belt-romanian-deadlift', name: 'Machine Belt Romanian Deadlift', n: 20917, slug: 'lever-belt-romanian-deadlift', base: 'dumbbell-romanian-deadlift', drop: [], aliases: ['Belt Romanian deadlift', 'Belt squat machine RDL', 'Hip belt RDL'],
       cues: { c1: 'Hip belt snug and hooked to the lever, feet hip width, knees soft; hold the handles in front for balance.', c2: 'Push the hips back against the belt, keep the back flat and let the chest tip forward.', c3: 'Stop where the hamstrings are stretched with the back still flat.', c4: 'Drive the hips forward through the belt to stand tall.' } },
-    { id: 'lever-belt-bulgarian-split-squat', name: 'Lever Belt Bulgarian Split Squat', n: 22535, slug: 'lever-belt-bulgarian-split-squat', base: 'dumbbell-bulgarian-split-squat', drop: [], aliases: ['Belt Bulgarian split squat', 'Belt squat machine split squat', 'Hip belt rear-foot-elevated split squat'],
+    { id: 'lever-belt-bulgarian-split-squat', name: 'Machine Belt Bulgarian Split Squat', n: 22535, slug: 'lever-belt-bulgarian-split-squat', base: 'dumbbell-bulgarian-split-squat', drop: [], aliases: ['Belt Bulgarian split squat', 'Belt squat machine split squat', 'Hip belt rear-foot-elevated split squat'],
       cues: { c1: 'Hip belt snug and hooked to the lever; laces of the back foot on the bench behind you, front foot about a leg length ahead; hold the handles in front.', c3: 'Front thigh about parallel to the floor, chest tall.' } },
   ].map((v) => ({
     id: v.id, name: v.name, url: GV(v.n, v.slug), base: v.base, aliases: v.aliases,
@@ -261,10 +261,10 @@ module.exports = [
     warnWords: ['dumbbell', 'arms reaching'],
   })),
   ...[
-    { id: 'lever-full-squat', name: 'Lever Full Squat', n: 22788, slug: 'lever-full-squat', aliases: ['Leverage squat', 'Lever squat machine', 'Plate-loaded squat machine, full depth'], equip: 'Lever squat machine (plate-loaded)',
+    { id: 'lever-full-squat', name: 'Machine Full Squat', n: 22788, slug: 'lever-full-squat', aliases: ['Leverage squat', 'Lever squat machine', 'Plate-loaded squat machine, full depth'], equip: 'Lever squat machine (plate-loaded)',
       c1: 'Step under the shoulder yoke of the lever squat, yoke on the upper traps, hands on its handles, feet a little wider than the hips with the toes turned out; stand up to lift the lever off its stop.',
       path: 'The yoke rides on the end of a lever pivoting low behind the athlete, so its path is a gentle arc (machine design)' },
-    { id: 'lever-pendulum-squat-plate-loaded', name: 'Lever Pendulum Squat (plate loaded)', n: 11107, slug: 'lever-pendulum-squat-plate-loaded', aliases: ['Pendulum squat', 'Pendulum squat machine', 'Plate-loaded pendulum squat'], equip: 'Pendulum squat machine (plate-loaded)',
+    { id: 'lever-pendulum-squat-plate-loaded', name: 'Machine Pendulum Squat (plate loaded)', n: 11107, slug: 'lever-pendulum-squat-plate-loaded', aliases: ['Pendulum squat', 'Pendulum squat machine', 'Plate-loaded pendulum squat'], equip: 'Pendulum squat machine (plate-loaded)',
       c1: 'Step in under the shoulder pads of the pendulum, pads on the upper traps, hands on the handles, feet a little wider than the hips with the toes turned out; stand up to lift the swing arm off its stop.',
       path: 'The shoulder pads hang from a swing arm pivoting behind the athlete, so they travel on an arc (machine design)' },
   ].map((v) => ({

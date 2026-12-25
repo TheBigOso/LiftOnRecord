@@ -1,4 +1,4 @@
-// Lever Lying T-bar Row: chest-supported T-bar row
+// Machine Lying T-bar Row: chest-supported T-bar row
 // machine: face down on a 40 degree incline pad (body position taken from author-chest-supported-dumbbell-row.js: chest on
 // the pad, chin over its top edge, balls of the feet planted behind), hands on the neutral handles of a plate-loaded
 // lying T-bar (prop kind 'lever_machine', style 'lying_tbar', drawn by src/gear/g242-lying-tbar.js): ONE beam pivoting on
@@ -115,4 +115,4 @@ set('Lever', 'setup', `Pivot ${M.P.pivot[1]} cm high, ${r1(RR.S[0] - M.P.pivot[0
 set('Trunk', 'setup', `Chest on the ${ANG}° pad, feet planted`); set('Trunk', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the arms hanging'); set('Tempo', 'peak', '1.3 s up, 0.4 s squeeze, 2 s down');
 G3.fillDash(RR.ex);
-console.log(G3.summary('Lever Lying T-bar Row', RR));
+console.log(G3.summary('Machine Lying T-bar Row', RR));

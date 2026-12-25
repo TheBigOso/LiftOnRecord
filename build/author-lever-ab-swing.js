@@ -1,4 +1,4 @@
-// Lever Ab Swing:
+// Machine Ab Swing:
 // seated on a seat that hangs from a swinging lever arm, forearms on
 // arm pads and the hands on the handles, so the upper trunk stays still. Curling the pelvis under and drawing the knees
 // toward the chest swings the seat forward and up on its arc; then the seat swings back down under control. The seat is
@@ -11,7 +11,7 @@ const B7 = require('./families/b7-03');
 const ID = 'lever-ab-swing';
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = B7.meta({
-  id: ID, name: 'Lever Ab Swing', url: B7.gv(ID, 16463), aliases: ['Ab swing machine', 'Swing seat crunch', 'Ab swing'],
+  id: ID, name: 'Machine Ab Swing', url: B7.gv(ID, 16463), aliases: ['Ab swing machine', 'Swing seat crunch', 'Ab swing'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Obliques'], equipment: ['Lever (ab swing machine)'], difficulty: 'Beginner',
   mechanics: 'Compound (hip flexion with posterior pelvic tilt and lumbar flexion, reverse-crunch pattern)', laterality: 'Bilateral, symmetric',
   muscles: { target: ['core'], synergist: ['hip_flexors*', 'obliques*'], stabilizer: ['lats*', 'triceps*', 'forearm_flexors*', 'serratus*'] },
@@ -45,4 +45,4 @@ set('Pelvis and low back', 'setup', 'Neutral'); set('Pelvis and low back', 'peak
 set('Upper trunk', 'setup', 'Forearms on the pads, hands on the handles'); set('Upper trunk', 'peak', 'Unchanged (fixed in space)');
 set('Seat', 'setup', `Swing pivot ${Math.round(piv[1] - Wst.pelvis.p[1])} cm above the hips`); set('Seat', 'peak', `Swings ${Math.abs(A1)}°, hips ${Math.round(Wpk.pelvis.p[1] - Wst.pelvis.p[1])} cm higher`);
 set('Tempo', 'setup', 'Pause 0.6 s'); set('Tempo', 'peak', '1.2 s up, 0.4 s hold, 1.8 s down');
-console.log(`Lever Ab Swing: wrote ${L.write(ex)}\n  piv ${piv} fit ${r1(fitW)} A1 ${A1} costs ${Math.max(...costs)} floor ${rep.floor}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Ab Swing: wrote ${L.write(ex)}\n  piv ${piv} fit ${r1(fitW)} A1 ${A1} costs ${Math.max(...costs)} floor ${rep.floor}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

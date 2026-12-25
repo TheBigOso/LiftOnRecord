@@ -1,4 +1,4 @@
-// Lever Chest Press: seated on a
+// Machine Chest Press: seated on a
 // selectorized chest press (prop kind 'lever_machine', type chest_press, iso-lateral: one lever arm per side), back on
 // the 10 degree pad, feet flat (planted leg contacts). The arms hang from a pivot above the athlete, so the horizontal
 // handles ride on an arc: from beside the chest they travel forward and a little up to the arms extended. Palms down
@@ -46,4 +46,4 @@ set('Lever', 'setup', `Pivot ${M.P.pivot[1]} cm high, ${r1(M.P.pivot[0] - S[0])}
 set('Trunk', 'setup', `Back on the ${M.P.back.angle}° pad`); set('Trunk', 'peak', 'Unchanged');
 set('Seat', 'setup', `Seat ${GL.seatTop(M)} cm, knees ${d(H.kneeOf(Wt, 'r'))}, feet flat`); set('Seat', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the arms extended'); set('Tempo', 'peak', '2 s back, 0.3 s pause, 1.3 s press');
-console.log(`Lever Chest Press: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} elbow ${r1(C.elbowAng(Wb))}..${r1(C.elbowAng(Wt))}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Chest Press: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} elbow ${r1(C.elbowAng(Wb))}..${r1(C.elbowAng(Wt))}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

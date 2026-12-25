@@ -1,4 +1,4 @@
-// Lever Standing Viking Press: standing under the two
+// Machine Standing Viking Press: standing under the two
 // handles of a plate-loaded viking press (prop kind 'lever_machine', type shoulder_press re-fitted with no seat or back
 // pad: iso-lateral lever arms pivoting low behind the athlete, fore-aft neutral handles), feet hip width. From the hands
 // just in front of the shoulders, palms facing in, the handles are pressed up along the lever arc to the arms overhead
@@ -20,4 +20,4 @@ const R = G3.arcPress(meta, {
   partSkip: {},
 });
 G3.kinPress(R, { grip: 'Neutral grip (palms facing) on fore-aft handles', top: 'overhead', bottom: 'in front of the shoulders', rows: { 'Shoulder elevation': [`${G3.deg(R.poses.top.ch.shoulder_r.elev)} overhead`, `${G3.deg(R.poses.bottom.ch.shoulder_r.elev)} at the shoulders`], Trunk: ['Standing tall, ribs down', 'Unchanged (no lean back)'] }, tempo: ['Pause 0.5 s overhead', '2 s down, 0.3 s pause, 1.3 s press'] });
-console.log(G3.summary('Lever Standing Viking Press', R));
+console.log(G3.summary('Machine Standing Viking Press', R));

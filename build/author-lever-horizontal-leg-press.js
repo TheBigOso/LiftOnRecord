@@ -1,4 +1,4 @@
-// Lever Horizontal Leg Press: leg press on a plate-loaded
+// Machine Horizontal Leg Press: leg press on a plate-loaded
 // lever machine with a reclined back pad (35 degrees back from vertical) and a nearly horizontal push (5 degrees up), prop
 // kind 'sled', type leg_press in lever mode (footplate on an arm swinging about a pivot above it; src/gear/g3lower-sled.js).
 // Hands on the side handles. Both feet hip width on the plate (turned 20 degrees, toes out 8 degrees) press from knees at
