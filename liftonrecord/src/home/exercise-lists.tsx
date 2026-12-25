@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BodyPicture } from '@/body/body-picture-view';
-import { Icon } from '@/components/icon';
+import { Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { exerciseById } from '@/pick/library';
 import { useGoTo } from '@/shell/navigate';
@@ -80,7 +80,7 @@ function Row({
         testID={starTestID}
         onPress={onStar}
         style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-        <Icon name="star" size={22} color={starred ? colors.accent : colors.textMuted} />
+        <Star on={starred} size={22} />
       </Pressable>
     </View>
   );

@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { Icon } from '@/components/icon';
+import { Star } from '@/components/icon';
 import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { pictureFor } from '@/exercises/top50';
 import { BannerAd } from '@/home/banner-ad';
@@ -278,7 +278,7 @@ export function WorkoutScreen() {
         testID="exercise-star"
         onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, current) })}
         style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-        <Icon name="star" size={26} color={starred ? colors.accent : colors.textMuted} />
+        <Star on={starred} size={26} />
       </Pressable>
     </View>
   );

@@ -157,10 +157,12 @@ async def run(size, reps, shots):
             # The star, tapped here (GYM-353)
             star = lambda: pg.locator(T('exercise-star')).evaluate('e => e.innerHTML')
             named = lambda: pg.get_attribute(T('exercise-star'), 'aria-label')
-            looks = {}
+            looks = {}; solid = {}
             for _ in range(2):
+                solid[(await named()).split()[0]] = 'star-on' in await star()
                 looks[(await named()).split()[0]] = await star()
                 await pg.click(T('exercise-star')); await pg.wait_for_timeout(300)
+            ok(solid == {'Add': False, 'Remove': True}, f'{size} the star is solid: {solid}')
             ok(set(looks) == {'Add', 'Remove'} and looks['Add'] != looks['Remove'], f'{size} the star does not change when tapped: {list(looks)}')
 
             # Your stats on an exercise with no history (GYM-358)

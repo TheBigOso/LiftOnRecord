@@ -197,6 +197,8 @@ async def type_into(pg, sel, value):
         return False
     await e.scroll_into_view_if_needed()
     await e.click()
+    # The box selects its text a moment after the tap; nobody types within 20 ms of it.
+    await pg.wait_for_timeout(60)
     await e.fill('')
     await e.type(value)
     await pg.keyboard.press('Tab')
