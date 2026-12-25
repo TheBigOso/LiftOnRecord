@@ -5697,3 +5697,26 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-344.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-344.2 Function review: go through each function review line and record the result.
+
+## GYM-366 Nine exercises jump, because their animation times run backwards
+**Layer:** 0 (Foundation)
+**Skills:** `skill:3d-player`, `skill:qa`
+**Storyboard step:** none (the library records behind the Exercise page)
+**Build**
+- Found while building the new 3D models: on `sled-hack-squat` the athlete drops, then snaps to the top in one frame. Ryan, 2026-12-25 (voice), asked whether to fix the other eight with the same fault: "Yeah, there's yes."
+- The keyframe times go back at one point in: `sled-hack-squat`, `sled-full-hack-squat`, `sled-closer-hack-squat`, `sled-one-leg-hack-squat`, `sled-wide-hack-squat`, `lever-linear-hack-squat`, `grasshopper-push-up`, `bodyweight-standing-close-grip-one-arm-row`, `bodyweight-standing-alternate-chest-fly`.
+- How to build it: correct the times in `build/families/gear-g3lower.js` (a rounding bracket in the wrong place, shared by the six hack squats) and in the other three author scripts. Run the authors and export those nine models again.
+- `npm run validate` now fails when an exercise's times run backwards.
+**Testing** (library data, no app screen changes)
+- No joint of the nine may jump: compare the biggest move between two frames before and after.
+- `npm run validate` finds nothing, and does fail on the old `sled-hack-squat.json`.
+- `npm run verify`.
+**Function review** (each is checked before release, per GYM-80)
+- Library player: each of the nine plays a full rep with no snap, and loops cleanly.
+**Acceptance**
+- [ ] Do all nine go down and up smoothly?
+- [ ] Do the phase words match what the athlete is doing?
+- [ ] Nothing in this ticket ships to production until GYM-366.1 has passed.
+**Skill tasks**
+- [ ] GYM-366.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-366.2 Function review: go through each function review line and record the result.
