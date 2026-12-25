@@ -278,8 +278,13 @@ impl Coach {
                 .about
                 .as_ref()
                 .and_then(|a| a.exercise_id.as_deref());
-            let library = library_ids(&mut tx, user_id, about_exercise).await?;
-            context.push_str(&format!("\nLibrary ids: {}.", library.join(", ")));
+            let library = library_ids(&mut tx, user_id, about_exercise, text).await?;
+            context.push('\n');
+            context.push_str(&library_line(&library));
+            if let Some(line) = coming_soon_line(&question_groups(&mut tx, text).await?) {
+                context.push('\n');
+                context.push_str(&line);
+            }
             let resting = resting_groups_now(&mut tx, user_id).await?;
             context.push('\n');
             context.push_str(&rest_rule_line(&resting));
@@ -669,8 +674,15 @@ pub async fn user_context(conn: &mut PgConnection, user_id: Uuid) -> Result<Stri
 
 /// The most library ids the prompt lists.
 pub const LIBRARY_IDS_CAP: i64 = 400;
-/// The most ids from the about exercise's muscle group (after the person's own picks).
-pub const ABOUT_GROUP_CAP: i64 = 120;
+/// The most characters of the "Library ids: ..." line, ids and separators (GYM-224: "within a fixed
+/// size so cost stays near 0.9 cents a message"). About 4 characters a token makes 10,000 characters
+/// about 2,500 tokens, 0.5 cents at 2 dollars per million; with the instructions and user data (about
+/// 500 tokens, 0.1 cents) and a 300-token reply (0.3 cents) a message stays near 0.9 cents. The old
+/// 400 ids by name averaged about 12,400 characters.
+pub const LIBRARY_CHARS_CAP: usize = 10_000;
+/// The most ids from today's muscle groups (the groups the question names, the about exercise's
+/// group and the groups of the workout in progress), shared evenly between those groups.
+pub const TODAY_GROUPS_CAP: i64 = 150;
 
 /// Equipment and exercise types that suit a goal, best first: (equipment, type patterns).
 fn goal_preferences(goal: &str) -> (Vec<&'static str>, Vec<&'static str>) {
@@ -690,21 +702,167 @@ fn goal_preferences(goal: &str) -> (Vec<&'static str>, Vec<&'static str>) {
     }
 }
 
-/// The library ids the coach may suggest from, at most [`LIBRARY_IDS_CAP`], chosen for this person
-/// and message rather than the first ids by name. In this order:
-/// 1. exercises the person picked in a workout in the last 90 days (newest first, up to 100), then
-///    their starred ones (up to 50);
-/// 2. the exercise the message is about, then up to [`ABOUT_GROUP_CAP`] of its muscle group;
-/// 3. the rest, spread over every muscle group in turn, best fit first: equipment the person has
-///    used, equipment and types that suit their goal (workout settings, muscle size when unset),
-///    rows with a difficulty (curated), and "Other" equipment last.
+/// A text as the app's search sees its words (`public.catalog_words`): lower case, every run of
+/// characters other than a to z and 0 to 9 one space, with a space at both ends so " word " marks a
+/// whole word.
+fn words(text: &str) -> String {
+    let lower: String = text
+        .to_lowercase()
+        .chars()
+        .map(|c| {
+            if c.is_ascii_lowercase() || c.is_ascii_digit() {
+                c
+            } else {
+                ' '
+            }
+        })
+        .collect();
+    format!(
+        " {} ",
+        lower.split_whitespace().collect::<Vec<_>>().join(" ")
+    )
+}
+
+/// The muscle groups a question names, by group name or nickname (pecs, lats, abs; the rows of
+/// `public.muscle_group_nicknames`), as whole words, once each, in the order of `nicknames`
+/// (app order).
+pub fn groups_named(question: &str, nicknames: &[(String, String)]) -> Vec<String> {
+    let text = words(question);
+    let mut groups: Vec<String> = Vec::new();
+    for (nickname, group) in nicknames {
+        let word = words(nickname);
+        if word.trim().is_empty() || groups.contains(group) {
+            continue;
+        }
+        if text.contains(&word) {
+            groups.push(group.clone());
+        }
+    }
+    groups
+}
+
+/// The library equipment a question names ("dumbbells only", "no equipment"), once each, in the
+/// library's order. Body weight also covers "no equipment", "without equipment" and "no weights".
+pub fn equipment_named(question: &str) -> Vec<&'static str> {
+    let text = words(question);
+    let has = |w: &[&str]| w.iter().any(|w| text.contains(&format!(" {w} ")));
+    let mut found = Vec::new();
+    for (equipment, said) in [
+        ("Barbell", &["barbell", "barbells"][..]),
+        ("Dumbbell", &["dumbbell", "dumbbells", "db", "dbs"][..]),
+        ("Cable", &["cable", "cables"][..]),
+        ("Machine", &["machine", "machines"][..]),
+        (
+            "Bodyweight",
+            &[
+                "bodyweight",
+                "body weight",
+                "no equipment",
+                "without equipment",
+                "no weights",
+                "calisthenics",
+            ][..],
+        ),
+    ] {
+        if has(said) {
+            found.push(equipment);
+        }
+    }
+    found
+}
+
+/// The ids, in order, that fit the prompt's fixed size: at most `max_ids` ids, and the line they
+/// make (ids joined by ", ") at most `max_chars` characters. The first id that would not fit ends
+/// the list, so the best fits always stay.
+pub fn fit_to_budget(ids: Vec<String>, max_chars: usize, max_ids: usize) -> Vec<String> {
+    let mut used = 0;
+    let mut kept = Vec::new();
+    for id in ids {
+        let extra = if kept.is_empty() { 0 } else { 2 } + id.len();
+        if kept.len() >= max_ids || used + extra > max_chars {
+            break;
+        }
+        used += extra;
+        kept.push(id);
+    }
+    kept
+}
+
+/// The prompt line that lists the library ids the coach may suggest from.
+pub fn library_line(ids: &[String]) -> String {
+    format!("Library ids: {}.", ids.join(", "))
+}
+
+/// The prompt line for a question about a muscle group marked coming soon (Cardio, Stretching):
+/// the library has no exercises for it yet, so the coach says so instead of suggesting one. `named`
+/// is each group the question names with its coming-soon mark.
+pub fn coming_soon_line(named: &[(String, bool)]) -> Option<String> {
+    let soon: Vec<&str> = named
+        .iter()
+        .filter(|(_, soon)| *soon)
+        .map(|(g, _)| g.as_str())
+        .collect();
+    (!soon.is_empty()).then(|| {
+        format!(
+            "{} {} coming soon: the library has no exercises for {} yet, so say so and do not suggest one.",
+            soon.join(" and "),
+            if soon.len() == 1 { "is" } else { "are" },
+            if soon.len() == 1 { "it" } else { "them" },
+        )
+    })
+}
+
+/// The muscle groups the question names, in app order, each with its coming-soon mark (read from
+/// `public.muscle_groups` and `public.muscle_group_nicknames`).
+pub async fn question_groups(
+    conn: &mut PgConnection,
+    question: &str,
+) -> Result<Vec<(String, bool)>, sqlx::Error> {
+    let rows: Vec<(String, String, bool)> = sqlx::query_as(
+        "select n.nickname, g.name, g.coming_soon from (
+           select lower(name) as nickname, name as muscle_group from public.muscle_groups
+           union select nickname, muscle_group from public.muscle_group_nicknames) n
+           join public.muscle_groups g on g.name = n.muscle_group
+          order by g.ord, n.nickname",
+    )
+    .fetch_all(conn)
+    .await?;
+    let nicknames: Vec<(String, String)> = rows
+        .iter()
+        .map(|(n, g, _)| (n.clone(), g.clone()))
+        .collect();
+    Ok(groups_named(question, &nicknames)
+        .into_iter()
+        .map(|g| {
+            let soon = rows.iter().any(|(_, name, soon)| *name == g && *soon);
+            (g, soon)
+        })
+        .collect())
+}
+
+/// The library ids the coach may suggest from, chosen from the whole library (all 2,871 exercises,
+/// not the first ids by name) for this person and this question, within the prompt's fixed size
+/// ([`LIBRARY_CHARS_CAP`] characters, at most [`LIBRARY_IDS_CAP`] ids). In this order:
+/// 1. the exercise the message is about;
+/// 2. today's muscle groups (the groups the question names, the about exercise's group, the groups
+///    of the workout in progress): first the person's own recent picks and stars there, then up to
+///    [`TODAY_GROUPS_CAP`] more, shared evenly between those groups, best fit first;
+/// 3. the person's other picks of the last 90 days (newest first, up to 100) and stars (up to 50);
+/// 4. the rest, spread over every muscle group in turn, groups resting under the 48-hour rule last.
 ///
-/// Removed exercises never appear. Plan ids are still checked against the whole library after the
-/// reply ([`keep_library_exercises`]).
+/// Best fit: equipment the question names, equipment the person has used (there is no equipment
+/// setting, so the equipment of what they picked or starred), equipment and types that suit their
+/// goal (workout settings, muscle size when unset), rows with a difficulty (curated), and "Other"
+/// equipment last. Equal fits are taken in an order spread over the whole alphabet (an md5 of
+/// the person and the id, the same every time for one person), not by name, so the list never leans
+/// on the ids that sort first and different people see different parts of the library. Removed
+/// exercises never appear. Plan ids are still checked against the whole library after the reply
+/// ([`keep_library_exercises`]), so an id outside the library is refused.
 pub async fn library_ids(
     conn: &mut PgConnection,
     user_id: Uuid,
     about_exercise: Option<&str>,
+    question: &str,
 ) -> Result<Vec<String>, sqlx::Error> {
     let goal: Option<String> =
         sqlx::query_scalar("select goal from public.workout_settings where user_id = $1")
@@ -712,7 +870,14 @@ pub async fn library_ids(
             .fetch_optional(&mut *conn)
             .await?;
     let (equipment, types) = goal_preferences(goal.as_deref().unwrap_or("muscle_size"));
-    sqlx::query_scalar(
+    let named: Vec<String> = question_groups(&mut *conn, question)
+        .await?
+        .into_iter()
+        .map(|(g, _)| g)
+        .collect();
+    let asked_equipment = equipment_named(question);
+    let resting = resting_groups_now(&mut *conn, user_id).await?;
+    let ids: Vec<String> = sqlx::query_scalar(
         "with picked as (
            select se.exercise_id as id, max(se.created_at) as at
              from public.session_exercises se
@@ -726,38 +891,63 @@ pub async fn library_ids(
             where x.equipment <> 'Other' and x.id in (select id from picked union select id from starred)
          ), about as (
            select x.id, x.muscle_group from public.exercises x where x.id = $2 and x.removed_at is null
+         ), today_groups as (
+           select unnest($5::text[]) as g
+           union select muscle_group from about
+           union select x.muscle_group
+             from public.session_exercises se
+             join public.workout_sessions w on w.id = se.session_id
+             join public.exercises x on x.id = se.exercise_id
+            where se.user_id = $1 and se.deleted_at is null and w.deleted_at is null and w.status = 'in_progress'
          ), scored as (
            select l.id, l.muscle_group,
-                  case when l.id in (select id from picked) then 0
-                       when l.id in (select id from starred) then 1
-                       when l.id in (select id from about) then 2
-                       when l.muscle_group in (select muscle_group from about) then 3
-                       else 4 end as tier,
+                  l.muscle_group = any($7) as resting,
+                  case when l.id in (select id from about) then 0
+                       when l.muscle_group in (select g from today_groups)
+                        and l.id in (select id from picked union select id from starred) then 1
+                       when l.muscle_group in (select g from today_groups) then 2
+                       when l.id in (select id from picked) then 3
+                       when l.id in (select id from starred) then 4
+                       else 5 end as tier,
                   coalesce((select p.at from picked p where p.id = l.id), '-infinity') as picked_at,
-                  (case when l.equipment in (select equipment from used_equipment) then 3 else 0 end
+                  (case when l.equipment = any($6) then 5 else 0 end
+                   + case when l.equipment in (select equipment from used_equipment) then 3 else 0 end
                    + case when l.equipment = any($3) then 2 else 0 end
                    + case when coalesce(l.type, '') ilike any($4) then 1 else 0 end
                    + case when l.difficulty is not null then 1 else 0 end
-                   - case when l.equipment = 'Other' then 3 else 0 end) as fit
+                   - case when l.equipment = 'Other' then 3 else 0 end) as fit,
+                  md5($1::text || l.id) as spread
              from public.exercises l
             where l.removed_at is null
          ), ranked as (
-           select s.*, row_number() over (partition by s.tier, s.muscle_group order by s.fit desc, s.id) as rn
+           select s.*, row_number() over (partition by s.tier, s.muscle_group order by s.fit desc, s.spread) as rn
              from scored s
+         ), shared as (
+           select r.*, row_number() over (partition by r.tier order by r.resting, r.rn, r.fit desc, r.spread) as tier_rank
+             from ranked r
          )
-         select id from ranked
-          where tier <> 3 or rn <= $5
-          order by tier, picked_at desc, case when tier = 4 then rn end, fit desc, id
-          limit $6",
+         select id from shared
+          where tier <> 2 or tier_rank <= $8
+          order by tier, picked_at desc, case when tier in (2, 5) then resting end,
+                   case when tier in (2, 5) then rn end, fit desc, spread
+          limit $9",
     )
     .bind(user_id)
     .bind(about_exercise.map(str::trim).unwrap_or(""))
     .bind(&equipment)
     .bind(&types)
-    .bind(ABOUT_GROUP_CAP)
+    .bind(&named)
+    .bind(&asked_equipment)
+    .bind(&resting)
+    .bind(TODAY_GROUPS_CAP)
     .bind(LIBRARY_IDS_CAP)
     .fetch_all(conn)
-    .await
+    .await?;
+    Ok(fit_to_budget(
+        ids,
+        LIBRARY_CHARS_CAP,
+        LIBRARY_IDS_CAP as usize,
+    ))
 }
 
 /// Splits the `<plan>...</plan>` line from the reply text.
@@ -1091,5 +1281,157 @@ mod tests {
         push_turn(&mut m, Message::assistant("c"));
         assert_eq!(m.len(), 2);
         assert_eq!(m[0].content, "a\n\nb");
+    }
+
+    // ---------- GYM-224: which library ids fit the question, within a fixed size ----------
+
+    fn nicknames() -> Vec<(String, String)> {
+        [
+            ("chest", "Chest"),
+            ("pecs", "Chest"),
+            ("back", "Back"),
+            ("lats", "Back"),
+            ("shoulders", "Shoulders"),
+            ("delts", "Shoulders"),
+            ("arms", "Arms"),
+            ("biceps", "Arms"),
+            ("legs", "Legs"),
+            ("quads", "Legs"),
+            ("hamstrings", "Legs"),
+            ("glutes", "Glutes"),
+            ("butt", "Glutes"),
+            ("core", "Core"),
+            ("abs", "Core"),
+            ("cardio", "Cardio"),
+            ("stretching", "Stretching"),
+            ("stretch", "Stretching"),
+        ]
+        .iter()
+        .map(|(n, g)| (n.to_string(), g.to_string()))
+        .collect()
+    }
+
+    #[test]
+    fn a_question_names_its_muscle_groups_by_nickname() {
+        let n = nicknames();
+        assert_eq!(groups_named("What should I do for my pecs?", &n), ["Chest"]);
+        assert_eq!(
+            groups_named("LATS and Delts today", &n),
+            ["Back", "Shoulders"]
+        );
+        assert_eq!(
+            groups_named("quads, hamstrings & abs!", &n),
+            ["Legs", "Core"]
+        );
+        assert_eq!(groups_named("Glute/butt day", &n), ["Glutes"]);
+    }
+
+    #[test]
+    fn groups_come_once_in_app_order_and_only_as_whole_words() {
+        let n = nicknames();
+        assert_eq!(
+            groups_named("abs then chest then pecs again", &n),
+            ["Chest", "Core"]
+        );
+        // "abstract", "backpack" and "armstrong" are not abs, back or arms.
+        assert!(groups_named("an abstract backpack by armstrong", &n).is_empty());
+        assert!(groups_named("What should I do today?", &n).is_empty());
+        assert!(groups_named("", &n).is_empty());
+    }
+
+    #[test]
+    fn cardio_and_stretching_questions_name_the_coming_soon_groups() {
+        let n = nicknames();
+        assert_eq!(groups_named("Any cardio ideas?", &n), ["Cardio"]);
+        assert_eq!(
+            groups_named("How do I stretch after legs?", &n),
+            ["Legs", "Stretching"]
+        );
+    }
+
+    #[test]
+    fn a_question_names_its_equipment() {
+        assert_eq!(equipment_named("Dumbbells only please"), ["Dumbbell"]);
+        assert_eq!(equipment_named("barbell or cable?"), ["Barbell", "Cable"]);
+        assert_eq!(
+            equipment_named("I have no equipment at home"),
+            ["Bodyweight"]
+        );
+        assert_eq!(
+            equipment_named("body weight and machines"),
+            ["Machine", "Bodyweight"]
+        );
+        assert!(equipment_named("What should I do today?").is_empty());
+        // A pull-up bar is not a barbell, and "cables" inside a word is not a cable.
+        assert!(equipment_named("pull-up bar, microcables").is_empty());
+    }
+
+    #[test]
+    fn the_budget_keeps_the_best_fits_and_never_passes_the_size() {
+        let ids: Vec<String> = (0..2000)
+            .map(|i| format!("exercise-number-{i:04}"))
+            .collect();
+        let kept = fit_to_budget(ids.clone(), LIBRARY_CHARS_CAP, LIBRARY_IDS_CAP as usize);
+        assert!(kept.join(", ").len() <= LIBRARY_CHARS_CAP);
+        assert_eq!(kept[..], ids[..kept.len()], "kept in order, from the top");
+        // One more id would not fit.
+        let with_next = format!("{}, {}", kept.join(", "), ids[kept.len()]);
+        assert!(with_next.len() > LIBRARY_CHARS_CAP || kept.len() == LIBRARY_IDS_CAP as usize);
+        // Short ids stop at the id cap first.
+        let short: Vec<String> = (0..1000).map(|i| format!("e{i}")).collect();
+        assert_eq!(
+            fit_to_budget(short, LIBRARY_CHARS_CAP, LIBRARY_IDS_CAP as usize).len(),
+            LIBRARY_IDS_CAP as usize
+        );
+    }
+
+    #[test]
+    fn the_budget_edges_are_exact() {
+        let ids = vec!["aaaa".to_string(), "bbbb".to_string(), "cccc".to_string()];
+        // "aaaa, bbbb" is 10 characters.
+        assert_eq!(fit_to_budget(ids.clone(), 10, 9), ["aaaa", "bbbb"]);
+        assert_eq!(fit_to_budget(ids.clone(), 9, 9), ["aaaa"]);
+        assert!(fit_to_budget(ids.clone(), 3, 9).is_empty());
+        assert_eq!(fit_to_budget(ids.clone(), 100, 1), ["aaaa"]);
+        assert!(fit_to_budget(Vec::new(), 100, 9).is_empty());
+    }
+
+    #[test]
+    fn the_library_line_stays_within_its_size() {
+        // The longest real ids are about 90 characters; even a list of them stays in the size.
+        let long: Vec<String> = (0..500)
+            .map(|i| format!("{}-{i}", "x".repeat(85)))
+            .collect();
+        let line = library_line(&fit_to_budget(
+            long,
+            LIBRARY_CHARS_CAP,
+            LIBRARY_IDS_CAP as usize,
+        ));
+        assert!(line.starts_with("Library ids: x"));
+        assert!(line.ends_with('.'));
+        assert!(line.len() <= LIBRARY_CHARS_CAP + "Library ids: .".len());
+        // About 4 characters a token at 2 dollars per million tokens: the line costs at most about
+        // half a cent.
+        let cents = (line.len() as f64 / 4.0) * 200.0 / 1_000_000.0;
+        assert!(cents <= 0.51, "{cents}");
+    }
+
+    #[test]
+    fn a_coming_soon_group_gets_its_own_prompt_line() {
+        assert_eq!(
+            coming_soon_line(&[("Cardio".into(), true)]).unwrap(),
+            "Cardio is coming soon: the library has no exercises for it yet, so say so and do not suggest one."
+        );
+        assert_eq!(
+            coming_soon_line(&[
+                ("Legs".into(), false),
+                ("Cardio".into(), true),
+                ("Stretching".into(), true)
+            ])
+            .unwrap(),
+            "Cardio and Stretching are coming soon: the library has no exercises for them yet, so say so and do not suggest one."
+        );
+        assert_eq!(coming_soon_line(&[("Chest".into(), false)]), None);
+        assert_eq!(coming_soon_line(&[]), None);
     }
 }
