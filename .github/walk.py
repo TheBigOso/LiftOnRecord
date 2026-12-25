@@ -1,6 +1,6 @@
 """Walk a whole workout on an emulator with the network off, in the old app, then install the new one over it, check the
 workout is still there, and walk another. Fails if the app dies or a workout is missing. Usage: walk.py OLD.apk NEW.apk"""
-import base64, os, re, subprocess, sys, time
+import base64, io, os, re, subprocess, sys, time
 APP = 'com.liftonrecord.trial'
 os.makedirs('proof', exist_ok=True)
 n = 0
@@ -27,8 +27,9 @@ def shot(name):
     open(path, 'wb').write(adb('exec-out', 'screencap', '-p', text=False))
     # A small copy goes into the log, so it can be looked at without the download.
     if re.search('play|failed|missing|home|recent|model|finish', name):
-        small = subprocess.run(['convert', path, '-resize', '360x', '-quality', '60', 'jpg:-'], capture_output=True).stdout
-        print(f'SHOT {n:02d}-{name} ' + base64.b64encode(small).decode())
+        from PIL import Image
+        small = io.BytesIO(); im = Image.open(path).convert('RGB'); im.resize((360, im.height * 360 // im.width)).save(small, 'JPEG', quality=60)
+        print(f'SHOT {n:02d}-{name} ' + base64.b64encode(small.getvalue()).decode(), flush=True)
 
 start_pid = ''
 def alive(after):
