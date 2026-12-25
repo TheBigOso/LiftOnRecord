@@ -340,9 +340,9 @@ function hackAuthor(id, opt = {}) {
   const poses = {}, keyframes = [], ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * u), N = 6;
   poses.top = at(0); poses.bottom = at(1);
   keyframes.push({ t: 0, pose: 'top' }, { t: ph[0].end, pose: 'top' });
-  for (let i = 1; i < N; i++) { const nm = `d${i}`; poses[nm] = at(ease(i / N)); keyframes.push({ t: r1(ph[0].end + (ph[1].end - ph[0].end) * i / N * 100) / 100, pose: nm }); }
+  for (let i = 1; i < N; i++) { const nm = `d${i}`; poses[nm] = at(ease(i / N)); keyframes.push({ t: r1((ph[0].end + (ph[1].end - ph[0].end) * i / N) * 100) / 100, pose: nm }); }
   keyframes.push({ t: ph[1].end, pose: 'bottom' }, { t: ph[2].end, pose: 'bottom' });
-  for (let i = 1; i < N; i++) { const nm = `u${i}`; poses[nm] = at(ease(1 - i / N)); keyframes.push({ t: r1(ph[2].end + (ph[3].end - ph[2].end) * i / N * 100) / 100, pose: nm }); }
+  for (let i = 1; i < N; i++) { const nm = `u${i}`; poses[nm] = at(ease(1 - i / N)); keyframes.push({ t: r1((ph[2].end + (ph[3].end - ph[2].end) * i / N) * 100) / 100, pose: nm }); }
   keyframes.push({ t: ph[3].end, pose: 'top' }, { t: D, pose: 'top' });
   for (const k of keyframes) k.t = +k.t.toFixed(3);
   const ex = H.module_(meta, hs.contacts, poses, keyframes);

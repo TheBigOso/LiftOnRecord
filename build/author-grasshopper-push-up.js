@@ -73,9 +73,10 @@ function drive(s, f) {
 const poses = Object.assign({}, R1.poses);
 for (const s of ['r', 'l']) { poses[`${s}Peel`] = drive(s, 0.05); poses[`${s}D0`] = drive(s, 0.18); poses[`${s}D1`] = drive(s, 0.35); poses[`${s}D15`] = drive(s, 0.52); poses[`${s}D2`] = drive(s, 0.7); poses[`${s}D3`] = drive(s, 0.85); poses[`${s}Top`] = drive(s, 1); poses[`${s}Near`] = drive(s, 0.03); }
 const keyframes = [];
-const addRep = (t0) => { for (const k of R1.keyframes) if (!(t0 > 0 && k.t === 0)) keyframes.push({ t: +(t0 + k.t).toFixed(3), pose: k.pose }); };
+// the second rep starts straight away (no hold at the top), so its keys follow the phases above
+const addRep = (t0) => { const hold = t0 > 0 ? 0.5 : 0; for (const k of R1.keyframes) if (!(t0 > 0 && k.t <= hold)) keyframes.push({ t: +(t0 + k.t - hold).toFixed(3), pose: k.pose }); };
 const addDrive = (s, t0) => { [[`${s}Peel`, 0.1], [`${s}D0`, 0.25], [`${s}D1`, 0.4], [`${s}D15`, 0.55], [`${s}D2`, 0.7], [`${s}D3`, 0.85], [`${s}Top`, 1.0], [`${s}Top`, 1.2], [`${s}D3`, 1.32], [`${s}D2`, 1.43], [`${s}D15`, 1.53], [`${s}D1`, 1.63], [`${s}D0`, 1.74], [`${s}Near`, 1.85], ['top', 1.9]].forEach(([p, dt]) => keyframes.push({ t: +(t0 + dt).toFixed(3), pose: p })); };
-addRep(0); addDrive('r', 2.9); addRep(4.8); addDrive('l', 7.7);
+addRep(0); addDrive('r', 2.9); addRep(4.8); addDrive('l', 7.2);
 keyframes.push({ t: 9.1, pose: 'top' });
 // dedupe equal times (keep the last)
 const kfs = []; for (const k of keyframes) { if (kfs.length && Math.abs(kfs[kfs.length - 1].t - k.t) < 1e-6) kfs[kfs.length - 1] = k; else kfs.push(k); }
