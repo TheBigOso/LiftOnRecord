@@ -223,5 +223,5 @@ export const googleMatches = ['sam'];
 /** Stand-in invite code. The server makes the real invite link (GYM-20.6). */
 export const standInInviteCode = 'K7Q2-9XPM';
 export function inviteLink(code: string): string {
-  return `https://gymbro.example/invite/${code}`;
+  return `https://liftonrecord.example/invite/${code}`;
 }

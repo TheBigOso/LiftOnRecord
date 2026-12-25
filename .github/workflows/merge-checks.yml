@@ -4,7 +4,7 @@ on:
   push:
     branches: ['claude/project-thread-9cjma7']
     paths: ['.github/workflows/merge-checks.yml', '.github/merge-checks/**']
-concurrency: { group: merge-checks, cancel-in-progress: true }
+concurrency: { group: merge-checks-2, cancel-in-progress: true }
 permissions: { contents: read }
 jobs:
   build:
@@ -39,22 +39,8 @@ jobs:
       max-parallel: 20
       matrix:
         reps: ['1 3', '4 6', '7 10']
-        checks: ['finish home', 'workout pick', 'stats pick-top stats-latest-bar', 'shell slim', 'your-workout nav', 'coach find-box', 'back straight-to-workout', 'flow-sheets saved-detail', 'a11y saved-search', 'joining save-on-device', 'exercise-order suggested-weight:phone,tablet,desktop', 'watch-it-done calendar', 'workout-settings menu:desktop', 'social leaderboard', 'sign-in sign-in-on', 'sign-in-prod confirm-emails confirmed-page', 'profile', 'plan developer', 'top50', 'top250', 'back-trail:unit home-layout:unit sync:unit today-plan:unit not-trained:unit workout-ideas:unit give-me-a-workout:unit calendar:unit sign-in-switch:unit auth-server:unit social-server:unit stats-server:unit profile-server:unit plan-server:unit coach-dev-server:unit ppl-tags:unit reps-per-set:unit youtube:unit body-picture:unit model-source:unit model-turn:unit']
+        checks: ['social', 'profile', 'profile-server:unit social-server:unit auth-server:unit']
         side: [new]
-        include:
-          - { side: main, reps: '1 1', checks: 'finish home workout pick' }
-          - { side: main, reps: '1 1', checks: 'stats pick-top stats-latest-bar shell slim' }
-          - { side: main, reps: '1 1', checks: 'your-workout nav coach find-box back' }
-          - { side: main, reps: '1 1', checks: 'straight-to-workout flow-sheets saved-detail a11y saved-search' }
-          - { side: main, reps: '1 1', checks: 'joining save-on-device exercise-order suggested-weight:phone,tablet,desktop' }
-          - { side: main, reps: '1 1', checks: 'watch-it-done calendar workout-settings menu:desktop' }
-          - { side: main, reps: '1 1', checks: 'social leaderboard sign-in confirm-emails confirmed-page' }
-          - { side: main, reps: '1 1', checks: 'profile plan developer' }
-          - { side: main, reps: '1 1', checks: 'top50 top250' }
-          - { side: main, reps: '1 1', checks: 'back-trail:unit home-layout:unit sync:unit today-plan:unit not-trained:unit workout-ideas:unit give-me-a-workout:unit calendar:unit sign-in-switch:unit auth-server:unit social-server:unit stats-server:unit profile-server:unit plan-server:unit coach-dev-server:unit ppl-tags:unit reps-per-set:unit youtube:unit body-picture:unit model-source:unit model-turn:unit' }
-          - { side: new, reps: '1 1', checks: 'top250full:phone' }
-          - { side: new, reps: '1 1', checks: 'top250full:tablet' }
-          - { side: new, reps: '1 1', checks: 'top250full:desktop' }
     env: { DIR: "${{ matrix.side == 'main' && 'gymbro' || 'liftonrecord' }}" }
     steps:
       - uses: actions/checkout@v4
@@ -93,28 +79,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'results-${{ strategy.job-index }}', path: '${{ runner.temp }}/w/logs/*.jsonl', retention-days: 5 }
-  storage:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { include: [ { ref: '', dir: liftonrecord }, { ref: main, dir: gymbro } ] } }
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: '${{ matrix.ref }}' }
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - name: Software 3D graphics for Chrome (the runner has no graphics card)
-        run: |
-          sudo mv /opt/google/chrome/chrome /opt/google/chrome/chrome-real
-          printf '#!/bin/bash\nexec /opt/google/chrome/chrome-real --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist "$@"\n' | sudo tee /opt/google/chrome/chrome > /dev/null
-          sudo chmod +x /opt/google/chrome/chrome
-      - working-directory: ${{ matrix.dir }}
-        run: |
-          pip install -q playwright==1.49.1 pillow && npm ci --no-audit --no-fund
-          EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_MODEL_SOURCE=storage EXPO_PUBLIC_SUPABASE_URL=http://localhost:8721 npx expo export -p web --clear --output-dir dist
-          python scripts/storage-stand-in.py --port 8721 --chunk-ms 15 > /dev/null 2>&1 &
-          node node_modules/expo/bin/cli serve --port 8722 > /dev/null 2>&1 &
-          for i in $(seq 40); do curl -sf -o /dev/null http://localhost:8722/ && break; sleep 1; done
-          export GYM_BASE=http://localhost:8722 GYM_STORAGE=http://localhost:8721
-          for s in phone tablet desktop; do echo "SIZE $s"; timeout 500 python scripts/check-model-storage.py $s && echo "EXIT 0" || echo "EXIT $?"; done

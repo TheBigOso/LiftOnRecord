@@ -12,7 +12,7 @@
 export const REQUIRED_NOTE = 'Owner and developer accounts must use two-factor.';
 
 /** The made-up authenticator key the stand-in shows under its QR code. Never a real key. */
-export const STAND_IN_KEY = 'GYMBROSTANDINKEY';
+export const STAND_IN_KEY = 'LIFTONRECORDKEYS';
 
 export type TwoFactor = 'off' | 'setting-up' | 'on';
 

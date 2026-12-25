@@ -522,7 +522,7 @@ async def run(size, reps):
             ok('under Security' in (await text(pg, 'sign-in-ways') or ''), f'{size} sign-in card does not point to Security')
             ok(await tap(pg, 'security-turn-on'), f'{size} no Turn on two-factor')
             ok(await has(pg, 'security-setup') and await has(pg, 'security-qr') and await has(pg, 'security-stand-in'), f'{size} setup panel')
-            ok(await text(pg, 'security-key') == 'GYMB ROST ANDI NKEY', f'{size} stand-in key {await text(pg, "security-key")!r}')
+            ok(await text(pg, 'security-key') == 'LIFT ONRE CORD KEYS', f'{size} stand-in key {await text(pg, "security-key")!r}')
             await tap(pg, 'security-cancel')
             ok(await text(pg, 'security-status') == 'Two-factor sign-in is off.' and await text(pg, 'security-message') == 'Two-factor is still off.', f'{size} setup cancel')
             await tap(pg, 'security-turn-on'); await fill(pg, 'security-code', '12a3'); await tap(pg, 'security-verify')

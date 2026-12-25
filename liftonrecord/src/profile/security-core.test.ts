@@ -132,5 +132,5 @@ test('Cancel and Remove on the backup phone', () => {
 
 test('the stand-in key is made up, valid authenticator letters, shown in groups of 4', () => {
   assert.match(STAND_IN_KEY, /^[A-Z2-7]{16}$/);
-  assert.equal(groupKey(STAND_IN_KEY), 'GYMB ROST ANDI NKEY');
+  assert.equal(groupKey(STAND_IN_KEY), 'LIFT ONRE CORD KEYS');
 });

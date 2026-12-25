@@ -242,7 +242,7 @@ async def run(size, reps):
             await tap(pg, 'copy-invite')
             ok(await notice(pg) == 'Invite link copied.', f'{size} copy invite {await notice(pg)!r}')
             clip = await pg.evaluate('navigator.clipboard.readText()')
-            ok(clip.startswith('https://gymbro.example/invite/'), f'{size} clipboard {clip!r}')
+            ok(clip.startswith('https://liftonrecord.example/invite/'), f'{size} clipboard {clip!r}')
             await tap(pg, 'scan-code'); ok('camera' in (await notice(pg) or ''), f'{size} scan code silent')
             await tap(pg, 'show-qr')
             ok(await shown(pg, 'qr-sheet', None) and await text(pg, 'qr-name', None) == 'TheBigOso#7777', f'{size} QR sheet')
