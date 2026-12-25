@@ -30,12 +30,12 @@ No recording: only words and the logo change.
 - After: "Your Lift On Record Pro ends on ..." and "Open Lift On Record and tap Keep Pro."
 
 ## How it was tested
-- All 57 mockup screens (19 at three sizes) built before and after: no visible "gymbro" is left. The screens opened in Chrome kept the same height with nothing newly running off the side.
+- The mockup screens built before and after: no visible "gymbro" is left. The build makes 63: I checked 57 (19 at three sizes) and the validation checked all 63. The screens opened in Chrome kept the same height with nothing newly running off the side.
 - `cargo fmt --check` passes and the changed server code and its tests compile. The server tests themselves run in GitHub's checks on the pull request.
 - Not tried: a real email or a real AI coach answer. The server is not live.
 
 ## Validation
-Not done yet.
+Validated by a separate run: [docs/validation/GYM-324-wording.md](../validation/GYM-324-wording.md) · Result: PASS
 
 ## Files touched
 - `services/crates/worker/src/jobs/notices.rs`, `services/crates/clients/src/coach.rs`, `claude.rs`: the wording
@@ -45,3 +45,4 @@ Not done yet.
 ## Not done / follow-ups
 - The published mockups page still shows the old name until it is built and published again.
 - Kept on purpose: server, database login, package and subscription product names, code comments, the mockups' saved-data names, and older dated records.
+- For a later database change: the error "Delete account goes through the gymbro service." (`supabase/migrations/9070_fix_delete_account.sql`). The app does not use that path, so people would only see it by calling the database directly.
