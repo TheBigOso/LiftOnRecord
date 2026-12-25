@@ -9,6 +9,7 @@ import rowsJson from '@/data/top50.json';
 
 import { pictures } from './assets';
 import { models } from './model-source';
+import { newFrameFor } from './new-models';
 import { nextExercise, nextFrameFor, nextPictureFor } from './top250';
 
 export type ViewAngle = { yaw: number; pitch: number };
@@ -38,6 +39,8 @@ export type ModelFrame = {
   views: { front: ViewAngle; side: ViewAngle; back: ViewAngle };
   /** Per angle, the parts (mesh ids) that stand in front of the body and are drawn see-through: a tower, an upright, a plate. */
   seeThrough?: { front?: string[]; side?: string[]; back?: string[] };
+  /** The new-style models: what to look at, and the height and width (per angle) to fit in the box, in metres. */
+  fit?: { center: [number, number, number]; height: number; width: { front: number; side: number; back: number } };
 };
 
 export const top50 = rowsJson as TopExercise[];
@@ -65,8 +68,8 @@ export function pictureFor(id: string): number | undefined {
  * The next 200 (GYM-240) are in Storage only, with their framing in top250-frames.json (GYM-242): they play in
  * builds that download models, and builds with no server address show their still picture instead (model-box.tsx).
  */
-export function modelFor(id: string): { frame: ModelFrame; exercise: TopExercise } | undefined {
-  const frame = frames[id] ?? nextFrameFor(id);
+export function modelFor(id: string): { frame: ModelFrame; exercise?: TopExercise } | undefined {
+  const frame = newFrameFor(id) ?? frames[id] ?? nextFrameFor(id);
   const exercise = bySlug.get(id) ?? nextExercise(id);
-  return models.has(id) && frame && exercise ? { frame, exercise } : undefined;
+  return models.has(id) && frame ? { frame, exercise } : undefined;
 }

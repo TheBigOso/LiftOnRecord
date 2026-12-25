@@ -33,6 +33,7 @@ import { colors, fonts, radius, spacing, textSize, type } from '@/constants/them
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
 import { ModelError, sizeText, type ModelFile, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
+import { loadNewModel, newModels } from '@/exercises/new-models';
 import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
@@ -58,7 +59,7 @@ type Props = {
  * bundled file itself. A saved model on a phone: its file address (fiber's loader reads file: addresses through
  * expo-file-system). A model in the browser: the checked bytes, parsed directly.
  */
-function loadModel(file: ModelFile): Promise<Loaded> {
+function loadModel(slug: string, file: ModelFile): Promise<Loaded> {
   return new Promise((resolve, reject) => {
     const done = (gltf: { scene: object; animations: { duration: number }[] }) => {
       seeThroughWalls(gltf.scene);
@@ -68,6 +69,10 @@ function loadModel(file: ModelFile): Promise<Loaded> {
     };
     const failed = (error: unknown) => reject(error instanceof Error ? error : new Error('The model could not be loaded.'));
     const loader = new GLTFLoader();
+    if (newModels[slug] !== undefined) {
+      loadNewModel(slug).then(done, failed);
+      return;
+    }
     if (file.kind === 'bytes') {
       loader.parse(file.data, '', done, failed);
       return;
@@ -215,6 +220,8 @@ function Scene({
     const animation = new THREE.AnimationMixer(loaded.scene);
     const action = animation.clipAction(loaded.clip);
     action.play();
+    // The first moment of the clip, so a paused model starts in the exercise and not in its resting pose.
+    animation.update(0);
     mixer.current = { mixer: animation, action };
     invalidate();
     return () => {
@@ -237,7 +244,7 @@ function Scene({
     const view = { ...frame.views[key], yaw: cameraYaw(frame.views[key].yaw, turn) };
     const near = turn === 0 ? key : nearestView(view.yaw, frame.views, ['front', 'side', 'back'] as const);
     showSeeThrough(loaded.scene, frame.seeThrough?.[near] ?? []);
-    placeCamera(camera as Parameters<typeof placeCamera>[0], frame, view, size.width / Math.max(1, size.height));
+    placeCamera(camera as Parameters<typeof placeCamera>[0], frame, view, size.width / Math.max(1, size.height), frame.fit?.width[key]);
     invalidate();
   }, [camera, frame, loaded, model.angle, turn, size.width, size.height, invalidate]);
 
@@ -385,7 +392,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
         fetched = true;
         if (live) setDownload({ key, progress: p });
       })
-      .then(loadModel)
+      .then((file) => loadModel(slug, file))
       .then(
         (model) => {
           if (live) setResult({ key, loaded: model });
@@ -472,6 +479,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
                 <Canvas
                   style={styles.canvas}
                   frameloop={running ? 'always' : 'demand'}
+                  flat
                   dpr={[1, 1.5]}
                   gl={{ antialias: true, powerPreference: 'low-power' }}
                   camera={{ fov: 30, near: 0.05, far: 50, position: [3, 1.5, 3] }}>

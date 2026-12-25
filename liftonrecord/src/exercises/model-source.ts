@@ -28,7 +28,7 @@ const bundled: Record<string, number> | null =
   (process.env.EXPO_PUBLIC_MODEL_SOURCE !== 'storage' &&
     (process.env.EXPO_PUBLIC_TEST_BUILD === '1' || process.env.EXPO_PUBLIC_USE_SERVER !== '1'))
     ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-      (require('./model-assets') as { models: Record<string, number> }).models
+      (require('./new-models') as { newModels: Record<string, number> }).newModels
     : null;
 
 export const models = createModelSource({
