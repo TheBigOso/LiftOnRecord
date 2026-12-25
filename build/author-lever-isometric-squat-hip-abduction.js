@@ -1,5 +1,5 @@
-// Lever Isometric Squat Hip Abduction (GymVisual #22154; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): the "hover" abduction on the seated hip abduction machine (prop kind
+// Lever Isometric Squat Hip Abduction:
+// the "hover" abduction on the seated hip abduction machine (prop kind
 // 'lever_machine', type hip_abduction: two lever arms on vertical axles under the hips, pads on the outside of the knees,
 // footrests on the arms). The athlete lifts the hips a few centimetres off the seat and holds that half-squat (knees about
 // 90 degrees, trunk leaning forward about 35 degrees with a flat back, hands on the bar in front of the knees) as an
@@ -15,7 +15,7 @@ const EQ = require('./families/equip');
 const GL = require('./families/gear-lever');
 const B8 = require('./families/b8-29');
 const meta = B8.meta('lever-glute-abductors-press', {
-  id: 'lever-isometric-squat-hip-abduction', name: 'Lever Isometric Squat Hip Abduction', url: 'https://gymvisual.com/videos/22154-lever-isometric-squat-hip-abduction-female.html',
+  id: 'lever-isometric-squat-hip-abduction', name: 'Lever Isometric Squat Hip Abduction', url: '',
   aliases: ['Hover hip abduction machine', 'Hip abduction machine, hips off the seat', 'Squat-hold machine abduction'],
   exercise: { difficulty: 'Intermediate', secondaryBodyParts: ['Thighs (quadriceps, isometric)', 'Gluteus maximus'] },
   cues: [
@@ -31,7 +31,7 @@ meta.exercise.muscles.stabilizer = [...new Set([...(meta.exercise.muscles.stabil
 for (const s of ['r', 'l']) if (!meta.activation[`quads_${s}`]) meta.activation[`quads_${s}`] = [[0, 0.45], [meta.timeline.duration, 0.45]];
 meta.exercise.muscleNotes = Object.assign({}, meta.exercise.muscleNotes, { quads_r: 'Hold the half squat off the seat (isometric).', quads_l: 'Hold the half squat off the seat (isometric).' });
 meta.exercise.kinematics.splice(2, 0, { measure: 'Hips off the seat', setup: '', peak: '', norm: 'A small lift off the seat turns the abduction into a squat hold (common coaching)', sources: [] });
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-isometric-squat-hip-abduction.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-isometric-squat-hip-abduction.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const HOVER = +(process.env.HOVER ?? 8);
 
 const ABD0 = 2, ABD1 = 35, PAD_T = 5, LEAN = 35;

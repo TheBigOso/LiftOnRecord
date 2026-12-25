@@ -1,5 +1,5 @@
-// Lever Single Leg Squat on Hack Squat Machine (GymVisual 21856; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching): a plate-loaded hack squat (prop kind 'sled', type hack_squat; back
+// Lever Single Leg Squat on Hack Squat Machine:
+// a plate-loaded hack squat (prop kind 'sled', type hack_squat; back
 // pad reclined about 30 degrees, shoulders under the pads, hands on the handles). Only the right foot is on the platform,
 // near its middle; the left leg is held up and forward off the platform, knee bent, and rides along with the carriage. The
 // body slides down the rails on the right leg until the knee bends to about 95 degrees, then drives back up. Authored on

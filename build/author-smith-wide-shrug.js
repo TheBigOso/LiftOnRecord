@@ -1,4 +1,4 @@
-// Smith Wide Shrug (GymVisual; movement reference only, the page could not be read): standing tall facing the Smith bar,
+// Smith Wide Shrug: standing tall facing the Smith bar,
 // feet hip width (planted leg contacts), knees soft. Both hands hold the bar overhand (palms facing back) with a wide grip
 // about 82 cm between the hands, the bar resting in front of the thighs with the arms long. The shoulder girdles rise
 // straight up toward the ears (sc elevate about 0 to 24 degrees), hold, then lower slowly; the arms stay long and the bar
@@ -18,7 +18,7 @@ const B7 = require('./families/b7-01');
 const ID = 'smith-wide-shrug';
 const meta = B7.metaFrom({
   id: ID, name: 'Smith Wide Shrug', base: 'trap-bar-standing-shrug',
-  url: 'https://gymvisual.com/videos/11368-smith-wide-shrug.html',
+  url: '',
   aliases: ['Smith machine wide-grip shrug', 'Wide-grip Smith shrug', 'Smith machine shrug, wide grip'],
   set: {
     'exercise.equipment': ['Smith machine'],

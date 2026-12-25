@@ -1,4 +1,4 @@
-// Weighted Standing Curl (GymVisual #5090; page not read, movement from the name): standing tall, feet hip width (planted),
+// Weighted Standing Curl: standing tall, feet hip width (planted),
 // one weight plate held by its rim at 3 and 9 o'clock in front of the thighs, palms facing each other. Elbows pinned at the
 // sides, the plate curls up toward the chest (the plate tilting back with the forearms past horizontal), short squeeze,
 // slow lowering. Bilateral. The plate centre travels on an arc about the elbow line; both hands are solved onto the rim with

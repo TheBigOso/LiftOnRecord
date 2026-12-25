@@ -1,4 +1,4 @@
-// Barbell Sumo Romanian Deadlift (GymVisual #11249; page not readable here, movement from the name and standard coaching):
+// Barbell Sumo Romanian Deadlift:
 // a Romanian deadlift from a wide sumo stance. Feet wide (ankle centres 70 cm apart), toes out 30 degrees, knees soft
 // (about 20 degrees at the bottom) and pushed out over the toes; overhand grip with the hands inside the knees (34 cm
 // between the handle centres), arms straight. From standing tall with the bar in front of the hips, the hips push back

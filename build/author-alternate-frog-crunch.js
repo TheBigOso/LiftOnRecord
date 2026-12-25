@@ -1,5 +1,5 @@
-// Alternate Frog Crunch (GymVisual 17939, movement reference only; the page could not be read, so the movement is read from
-// the name). Supine, legs long with the heels hovering just above the mat, fingertips behind the head, elbows wide; curl
+// Alternate Frog Crunch.
+// Supine, legs long with the heels hovering just above the mat, fingertips behind the head, elbows wide; curl
 // the head and shoulder blades up. The right knee bends out to the side into a frog leg (hip flexed, abducted and turned
 // out, sole toward the other leg) and comes up toward the right elbow as the trunk side-bends a little toward it; push the
 // leg back out long, then the left side. Pelvis still. Lying base, leg setter and per-side hand cradle from

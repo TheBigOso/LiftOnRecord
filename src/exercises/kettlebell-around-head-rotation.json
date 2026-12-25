@@ -12,14 +12,6 @@
       "KB halo",
       "Around-the-head kettlebell circle"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "6828",
-      "title": "Kettlebell Around Head Rotation",
-      "url": "https://gymvisual.com/videos/6828-kettlebell-around-head-rotation.html",
-      "listing": "Video (movement reference; page could not be read at authoring time, title from the link)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids, rotator cuff)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 6828, Kettlebell Around Head Rotation, video (movement reference)",
-        "url": "https://gymvisual.com/videos/6828-kettlebell-around-head-rotation.html"
-      },
       {
         "id": "harvard2025",
         "title": "Solan 2025, Coming full circle (the halo exercise), Harvard Health Publishing, reviewed by H. E. LeWine MD",

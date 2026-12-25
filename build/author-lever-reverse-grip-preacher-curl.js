@@ -1,4 +1,4 @@
-// Lever Reverse Grip Preacher Curl (GymVisual; movement reference only, the page could not be read): two-arm curl on a
+// Lever Reverse Grip Preacher Curl: two-arm curl on a
 // lever preacher machine (prop kind 'lever_machine', type chest_press re-fitted: no back pad, an arm pad under each upper arm sloping 50
 // degrees, one lever per arm with a horizontal handle). Seated, armpits over the top of the pad, the upper arms straight
 // down it; the lever pivots are lined up with the elbows, so each handle swings about its elbow. Overhand (pronated) grip,

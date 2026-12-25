@@ -1,4 +1,4 @@
-// Suspender Squat Power Pull (GymVisual #21163; page not readable here, movement from the name and standard coaching):
+// Suspender Squat Power Pull:
 // one suspension strap from an anchor in front, the handle in the right hand, feet flat a little wider than the hips.
 // Bottom: a deep squat sitting back against the strap, right arm long, trunk turned open to the left, left arm reaching
 // back. Drive up out of the squat while rowing the right hand to the ribs and turning the chest square to the anchor, the

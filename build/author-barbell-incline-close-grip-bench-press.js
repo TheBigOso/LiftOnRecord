@@ -1,4 +1,4 @@
-// Barbell Incline Close Grip Bench Press (GymVisual #11208, Barbell Incline Close Grip Bench Press): lying back on an adjustable
+// Barbell Incline Close Grip Bench Press: lying back on an adjustable
 // bench with the back pad at 30 degrees (the incline dumbbell press base: buttocks in the seat-pad crease, upper back and
 // head on the pad, shoulder blades back and down, feet planted). Overhand grip about shoulder width (36 cm between the
 // handle centres). From straight arms over the shoulders the bar lowers to the upper chest with the elbows tucked about 25

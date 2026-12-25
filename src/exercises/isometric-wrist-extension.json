@@ -11,14 +11,6 @@
       "Self-resisted wrist extension",
       "Isometric wrist extensor press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22055",
-      "title": "Isometric Wrist Extension",
-      "url": "https://gymvisual.com/videos/22055-isometric-wrist-extension-male.html",
-      "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [],
@@ -130,11 +122,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22055, Isometric Wrist Extension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22055-isometric-wrist-extension-male.html"
-      },
       {
         "id": "jht2012",
         "title": "Effectiveness of different methods of resistance exercises in lateral epicondylosis, a systematic review (J Hand Ther 2012;25(1):5-25; PubMed 22075055; 12 studies)",

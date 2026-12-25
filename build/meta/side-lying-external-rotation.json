@@ -7,14 +7,6 @@
    "Side-lying ER",
    "Lying rotator cuff external rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23850",
-   "title": "Side Lying External Rotation (male)",
-   "url": "https://gymvisual.com/videos/23850-side-lying-external-rotation-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rotator cuff)",
   "secondaryBodyParts": [
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23850, Side Lying External Rotation (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/23850-side-lying-external-rotation-male.html"
-   },
    {
     "id": "reinold2004",
     "title": "Reinold, Wilk, Fleisig, Zheng, Barrentine, Chmielewski, Cody, Jameson and Andrews 2004, electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises (J Orthop Sports Phys Ther 34(7):385-394)",

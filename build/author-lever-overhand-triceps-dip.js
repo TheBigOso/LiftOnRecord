@@ -1,5 +1,5 @@
-// Lever Overhand Triceps Dip (GymVisual 2088, animated GIF; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): seated dip machine (prop kind 'lever_machine', chest_press preset
+// Lever Overhand Triceps Dip:
+// seated dip machine (prop kind 'lever_machine', chest_press preset
 // re-fitted as in author-lever-triceps-dip-plate-loaded.js: iso-lateral arms pivoting low in front, plates on the horns),
 // back on the pad, feet flat. Unlike the neutral-grip version the handles run straight across (side to side) and are held
 // overhand, palms down, just in front of the hips. From the arms straight the handles rise on the lever arc until the elbows

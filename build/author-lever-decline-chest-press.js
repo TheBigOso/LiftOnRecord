@@ -1,4 +1,4 @@
-// Lever Decline Chest Press (GymVisual, Lever Decline Chest Press; movement reference only, the page could not be read):
+// Lever Decline Chest Press:
 // seated on a selectorized decline press (prop kind 'lever_machine', type chest_press, iso-lateral arms), back on the pad,
 // feet flat. The lever pivot sits high behind the athlete, so the handles travel on a decline arc: from beside the lower
 // chest forward and down to the arms extended about 25 cm below the shoulders. Palms down. Bilateral: right arm solved on

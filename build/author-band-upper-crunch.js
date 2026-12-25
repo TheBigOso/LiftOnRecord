@@ -1,5 +1,5 @@
-// Band Upper Crunch (GymVisual #9454; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): a floor crunch against a band. Lying on the back on a mat, knees bent about 90 degrees,
+// Band Upper Crunch:
+// a floor crunch against a band. Lying on the back on a mat, knees bent about 90 degrees,
 // feet flat (planted leg contacts). A rack stands behind the head with a band looped low round each upright; the hands
 // hold the band handles beside the head (elbows wide), so the strands run back from the hands to the uprights. Curl the
 // head, shoulders and shoulder blades off the mat against the band while the low back and pelvis stay down (upper-
@@ -10,7 +10,7 @@ const D = require('./families/b7-09');
 const B = require('./families/b5-bandpull');
 
 const meta = D.mkMeta('crunch', {
-  id: 'band-upper-crunch', name: 'Band Upper Crunch', url: 'https://gymvisual.com/videos/9454-band-upper-crunch-male.html',
+  id: 'band-upper-crunch', name: 'Band Upper Crunch', url: '',
   aliases: ['Banded crunch', 'Resistance band floor crunch', 'Band-resisted upper crunch'],
   exercise: { equipment: ['Resistance band', 'Rack or sturdy anchor', 'Exercise mat (optional)'], bodyPart: 'Waist (upper abdominals)' },
   labels: ['Set up, band taut', 'Curl up', 'Squeeze', 'Lower', 'Reset'],

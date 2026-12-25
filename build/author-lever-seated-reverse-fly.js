@@ -1,4 +1,4 @@
-// Lever Seated Reverse Fly (GymVisual; movement reference only, the page could not be read): seated facing a reverse-fly
+// Lever Seated Reverse Fly: seated facing a reverse-fly
 // machine (prop kind 'lever_machine', type pec_deck re-fitted: chest pad in front, two lever arms with vertical handles
 // hanging from overhead axles, frame in front), chest on the pad, feet flat. Arms level with the shoulders, elbows softly
 // bent, palms facing each other on the handles in front; each axle is lined up over its shoulder joint. The arms sweep out

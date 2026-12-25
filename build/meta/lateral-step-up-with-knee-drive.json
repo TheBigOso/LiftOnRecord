@@ -8,14 +8,6 @@
    "Lateral box step-up and knee drive",
    "Side step-up knee-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11877",
-   "title": "Lateral Step-up with Knee Drive",
-   "url": "https://gymvisual.com/videos/11877-lateral-step-up-with-knee-drive.html",
-   "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11877, Lateral Step-up with Knee Drive, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11877-lateral-step-up-with-knee-drive.html"
-   },
    {
     "id": "worrell1998",
     "title": "Worrell, Crisp & LaRosa 1998, electromyographic reliability and analysis of selected lower extremity muscles during lateral step-up conditions (J Athl Train 33(2):156-162; PMC1320404)",

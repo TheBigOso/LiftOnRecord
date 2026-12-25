@@ -1,5 +1,5 @@
-// Standing Balance Stepback and Glute Kickback (GymVisual #18931; page not readable here, movement from the name and
-// standard coaching): hands on the hips, slight forward lean, balanced on the left leg with the right knee bent. The right
+// Standing Balance Stepback and Glute Kickback:
+// hands on the hips, slight forward lean, balanced on the left leg with the right knee bent. The right
 // foot reaches back and taps the toes lightly on the floor behind, then the nearly straight leg kicks back and up
 // (glute kickback), taps again, kicks again, and returns under the hip. Balance base copied from
 // author-resistance-band-standing-balance-glute-kickback.js (no band); the toe tap is fitted with L.solvePose so the toes

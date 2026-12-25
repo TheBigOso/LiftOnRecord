@@ -1,4 +1,4 @@
-// Barbell Band Assisted Deadlift (GymVisual 21706; movement reference only, page not readable): the conventional barbell
+// Barbell Band Assisted Deadlift: the conventional barbell
 // deadlift (author-barbell-deadlift.js: feet hip width, overhand grip just outside the knees, plates on the floor at the
 // start, pull to a tall lockout, lower and set the plates down) with two heavy bands hung from an overhead bar (a
 // free-standing frame straddling the barbell, its posts outside the plates). Each band hangs straight down to the bar

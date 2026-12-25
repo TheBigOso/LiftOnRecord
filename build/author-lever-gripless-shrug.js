@@ -1,4 +1,4 @@
-// Lever Gripless Shrug (GymVisual; movement reference only, the page could not be read): standing under a plate-loaded
+// Lever Gripless Shrug: standing under a plate-loaded
 // gripless shrug machine (prop kind 'lever_machine', type calf_raise re-fitted: one lever from a pivot behind the athlete,
 // a yoke behind the neck carrying a pad on top of each shoulder, plates on the horn), feet planted, arms hanging relaxed.
 // The shoulder blades lift straight up toward the ears against the pads, hold, and lower to a full stretch; the lever

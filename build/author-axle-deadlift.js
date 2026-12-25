@@ -1,4 +1,4 @@
-// Axle Deadlift (GymVisual #17153; page not readable here, movement from the name and standard coaching): conventional
+// Axle Deadlift: conventional
 // deadlift from the floor with a strongman axle (a thick 5 cm, non-rotating bar; src/gear/b7-29-axle.js draws it on the
 // barbell held item with params.shape 'axle_b729'). Feet about hip width under the bar, toes out 8 degrees, both feet
 // planted; double overhand grip just outside the knees, arms straight. Plates start on the floor (bar over mid-foot, shins
@@ -13,7 +13,7 @@ const BB = require('./families/barbell');
 const EQ = require('./families/equip');
 const H = require('./families/hips');
 const meta = require('./families/b7-29').meta({
-  id: 'axle-deadlift', name: 'Axle Deadlift', url: 'https://gymvisual.com/videos/17153-axle-deadlift-male.html',
+  id: 'axle-deadlift', name: 'Axle Deadlift', url: '',
   aliases: ['Strongman axle deadlift', 'Fat-bar deadlift (axle)', 'Apollon axle pull'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings, quadriceps)', 'Lower back (erector spinae)', 'Forearms (grip)', 'Upper back (trapezius)'], equipment: ['Axle bar (thick strongman bar)', 'Weight plates'],
   difficulty: 'Advanced', mechanics: 'Compound (hip and knee extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',
@@ -91,7 +91,7 @@ set('Bar path', 'setup', `Bar ${r1(bb.c[0] - MIDFOOT)} cm from mid-foot, shoulde
 set('Bar path', 'peak', `Bar stays within ${r1(sw.barX[1] - sw.barX[0])} cm fore-aft, at least ${CLEAR} cm off the legs; lockout height ${r1(bt.c[1])} cm`);
 set('Tempo', 'setup', `Set up ${T0} s`); set('Tempo', 'peak', `${r1(T1 - T0)} s up, ${r1(T2 - T1)} s lockout, ${r1(T3 - T2)} s down, ${r1(D - T3)} s reset on the floor`);
 sw.barX = sw.barX.map(r1);
-ex.exercise.reference.note = H.NOTE;
+
 require('./families/b6-14').wrapPoses(poses);
 require('./families/g3-benches').setMeasure(ex, 'kneeFlexion', 3);
 console.log(`Axle Deadlift: wrote ${L.write(ex)}\n  bottom pitch ${PITCH_B}, knee ${KNEE_B}, hip ${pB.ch.hip_r.flex}, plates low point ${r1(EQ.barMinY(Wb, { grip: BB.GRIP }))} cm, bar ${bb.c.map(r1)} -> ${bt.c.map(r1)}\n  sweep ${JSON.stringify(sw)} gripErr ${gripWorst.toFixed(2)}`);

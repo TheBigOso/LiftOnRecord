@@ -1,5 +1,5 @@
-// Seated Pull up (low bar position) (GymVisual #10970; page not readable here, movement from the name and standard
-// coaching): sitting on the floor under a low bar set just within reach, legs straight in front with the heels on the
+// Seated Pull up (low bar position):
+// sitting on the floor under a low bar set just within reach, legs straight in front with the heels on the
 // floor, hands overhand a little wider than the shoulders, arms straight up to the bar. Pull the chest up toward the bar:
 // the hips lift off the floor and the body pivots on the heels (legs straight), trunk leaning back slightly at the top;
 // lower under control until you sit back down. Bilateral. Each key solves the root (x, y, pitch) for the shoulder height
@@ -14,7 +14,7 @@ const S2 = require('./families/b4-shoulders2');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'seated-pull-up-low-bar-position', name: 'Seated Pull up (low bar position)', url: 'https://gymvisual.com/animated-gifs/10970-seated-pull-up-low-bar-position.html',
+  id: 'seated-pull-up-low-bar-position', name: 'Seated Pull up (low bar position)', url: '',
   aliases: ['Low bar seated pull-up', 'Floor-seated pull-up', 'Heels-down low bar pull-up'],
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Upper back', 'Core'], equipment: ['Low bar (Smith or rack bar at about 115 cm)', 'Body weight'],
   difficulty: 'Beginner', mechanics: 'Compound (shoulder adduction and extension, elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

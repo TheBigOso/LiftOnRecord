@@ -11,14 +11,6 @@
       "Single-arm band low fly",
       "Standing band upward fly (one arm)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20409",
-      "title": "Resistance Band Single Arm Low Chest Fly",
-      "url": "https://gymvisual.com/videos/20409-resistance-band-single-arm-low-chest-fly-female.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest (upper, clavicular fibres)",
     "secondaryBodyParts": [
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Single Arm Low Chest Fly, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20409-resistance-band-single-arm-low-chest-fly-female.html"
-      },
       {
         "id": "andersen2010",
         "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

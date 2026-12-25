@@ -1,4 +1,4 @@
-// Barbell Bench Press Catch (GymVisual #23072; page not readable here, movement from the name and standard coaching): a
+// Barbell Bench Press Catch: a
 // drop-and-catch bench press drill. Lying on a flat bench (glutes on the seat, upper back and head on the pad, shoulder
 // blades set, feet planted), overhand grip 78 cm between the handle centres. From straight arms over the shoulders the bar
 // is let fall quickly (about 0.55 s) toward the lower chest and caught hard 3 cm above it: it dips a few millimetres as the

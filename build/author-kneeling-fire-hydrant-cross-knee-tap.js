@@ -1,5 +1,5 @@
-// Kneeling Fire Hydrant Cross Knee Tap (GymVisual #19436; page not readable here, movement from the name and standard
-// coaching): all fours on a mat (the bird dog's base). The bent right leg (knee about 90 degrees) lifts out to the side
+// Kneeling Fire Hydrant Cross Knee Tap:
+// all fours on a mat (the bird dog's base). The bent right leg (knee about 90 degrees) lifts out to the side
 // in a fire hydrant (hip abduction with the hip flexed, shin level), then sweeps back in and across behind the left leg
 // to tap the right knee just behind the left knee (hip adduction), and returns to the start. Pelvis and trunk stay still
 // and square. authoredSide 'right'. Hydrant keys from author-fire-hydrant.js (prone.allFours, right leg weight 0 while
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const F = require('./families/b4-calvesglutes');
 const M = require('./families/b8-58');
 const meta = M.fromMeta('fire-hydrant', {
-  id: 'kneeling-fire-hydrant-cross-knee-tap', name: 'Kneeling Fire Hydrant Cross Knee Tap', url: 'https://gymvisual.com/videos/19436-kneeling-fire-hydrant-cross-knee-tap-female.html',
+  id: 'kneeling-fire-hydrant-cross-knee-tap', name: 'Kneeling Fire Hydrant Cross Knee Tap', url: '',
   aliases: ['Fire hydrant with cross knee tap', 'Hydrant to cross-behind tap', 'Quadruped hip abduction and adduction tap'],
   ex: { muscles: { target: ['glute_med_r'], synergist: ['glute_max_r', 'adductors_r'], stabilizer: ['glute_med_l', 'core', 'obliques_r', 'obliques_l', 'serratus_r', 'serratus_l', 'triceps_r', 'triceps_l'], lengthened: [] },
     breathing: { pattern: 'Breathe out as the knee lifts out, breathe in as it sweeps across, steady through the tap.', cadence: 'About 1 s out, 1.2 s across, 1 s back' } },

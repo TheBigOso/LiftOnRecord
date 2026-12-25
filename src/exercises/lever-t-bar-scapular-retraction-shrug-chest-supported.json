@@ -11,14 +11,6 @@
       "T-bar scap retraction (chest supported)",
       "Prone lever scapular squeeze"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24249",
-      "title": "Lever T bar Scapular Retraction Shrug (chest supported)",
-      "url": "https://gymvisual.com/videos/24249-lever-t-bar-scapular-retraction-shrug-chest-supported.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (rhomboids, middle trapezius)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #24249, Lever T bar Scapular Retraction Shrug (chest supported), video (movement reference)",
-        "url": "https://gymvisual.com/videos/24249-lever-t-bar-scapular-retraction-shrug-chest-supported.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

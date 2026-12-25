@@ -1,4 +1,4 @@
-// Hanging Oblique Knee Raise (GymVisual 5136, movement reference only; the page could not be read at authoring time).
+// Hanging Oblique Knee Raise.
 // Dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. The bent knees rise up and
 // across toward one side: the pelvis turns toward that side (root yaw) and the trunk side-bends so the hip on that side
 // comes up toward the ribs, while the spine counter-rotates so the shoulders stay square to the bar. Lower to a still

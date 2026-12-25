@@ -1,5 +1,5 @@
 // Rig v2 (shorter arms): 20 cm plates and a little more shoulder-blade reach at the dead stop keep the hip channel under 140.
-// Dumbbell Pendlay Row (GymVisual #1188712): feet hip width, hips hinged until the back is nearly level (about 10-15 degrees
+// Dumbbell Pendlay Row: feet hip width, hips hinged until the back is nearly level (about 10-15 degrees
 // above the floor), knees bent just enough that the straight arms set the dumbbells on the floor under the shoulders
 // (neutral grip). Dead stop on the floor, then a fast row of both dumbbells to the lower ribs (elbows back close to the
 // body, shoulder blades squeezing), a short squeeze, a controlled lowering back to the floor and a full stop. The trunk,

@@ -1,4 +1,4 @@
-// Dumbbell Overhead Lunge (GymVisual #509512, single-arm overhead lunge): one dumbbell locked out overhead in the right
+// Dumbbell Overhead Lunge: one dumbbell locked out overhead in the right
 // hand (palm in, arm vertical in the world whatever the trunk does), left hand on the hip; take a long step forward with the
 // right foot and land heel first while the left heel rolls up onto the ball of the foot; lower until the front knee is about
 // 90 degrees and the back knee is just above the floor; push off the front foot to step back to standing. Authored right
@@ -67,7 +67,7 @@ set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('T
 const Wt0 = F.fk(poses.stand), armV = (W) => L.V.angle(L.V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);
 set('Overhead arm', 'setup', `Wrist ${r1(armV(Wt0))}° from vertical over the shoulder, elbow ≈${Math.round(poses.stand.ch.elbow_r.flex)}°`); set('Overhead arm', 'peak', `≈${r1(armV(Wb))}° from vertical at the bottom (the arm stays vertical in the world)`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = K.NOTE;
+
 console.log(`Dumbbell Overhead Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  clear ${JSON.stringify(rep2.clear)} dbFloor ${rep2.dbFloor} jump ${JSON.stringify(rep2.jump)} armErr ${r1(armErr)}`);
 K.gate('dumbbell-overhead-lunge', rep2, { maxJump: 6 });
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

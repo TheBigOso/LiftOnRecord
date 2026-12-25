@@ -1,4 +1,4 @@
-// Shrimp Squat to Deficit (GymVisual #25815; page not readable here, movement from the name and standard coaching): the
+// Shrimp Squat to Deficit: the
 // hands-free shrimp squat to a raised target. Balance on the right foot on the floor with the left knee bent so that heel
 // is up behind; sit the hips back and down until the left knee touches a low pad set behind (a reduced range), then stand
 // tall. Read as the shortened-range partner of the shrimp squat from deficit. Built by b8-60 shrimpRun (author-shrimp-
@@ -6,7 +6,7 @@
 const { derive } = require('./families/b8-60');
 const { shrimpRun } = require('./families/b8-60-shrimp');
 const meta = derive('shrimp-squat', {
-  id: 'shrimp-squat-to-deficit', name: 'Shrimp Squat to Deficit', url: 'https://gymvisual.com/videos/25815-shrimp-squat-to-deficit.html',
+  id: 'shrimp-squat-to-deficit', name: 'Shrimp Squat to Deficit', url: '',
   aliases: ['Shrimp squat to a pad', 'Elevated-knee shrimp squat', 'Shrimp squat to box', 'Partial shrimp squat to target'],
   equipment: ['Pad or low step behind', 'Body weight'], difficulty: 'Intermediate',
   cues: [['setup', 'Stand on the right foot with a pad behind you, left knee bent with the heel up behind, arms forward.'], ['lower', 'Sit back and down on the standing leg, chest forward for balance.'], ['bottom', 'Touch the back knee lightly to the pad; do not rest on it.'], ['rise', 'Drive through the whole standing foot to stand tall.'], ['reset', 'Balance, then repeat; switch legs.']],

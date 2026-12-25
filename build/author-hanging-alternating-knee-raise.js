@@ -1,5 +1,5 @@
-// Hanging Alternating Knee Raise (GymVisual #23443; page not readable here, movement from the name and standard
-// coaching): dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. Raise the right
+// Hanging Alternating Knee Raise:
+// dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. Raise the right
 // knee toward the chest (hip and knee bent past 90 degrees) while the left leg hangs straight, lower it under control,
 // then raise the left knee. The pelvis tucks a little at the top; no swinging. Both sides in one loop. Hands planted;
 // each key solves the root and spine so both arms keep their length and the centre of mass stays under the hands
@@ -11,7 +11,7 @@ const HF = require('./families/b6-16');
 
 const ID = 'hanging-alternating-knee-raise';
 const meta = F.meta({
-  id: ID, name: 'Hanging Alternating Knee Raise', url: 'https://gymvisual.com/videos/23443-hanging-alternating-knee-raise-male.html',
+  id: ID, name: 'Hanging Alternating Knee Raise', url: '',
   aliases: ['Hanging alternate knee raise', 'Hanging single knee raise', 'Hanging knee march'], bodyPart: 'Waist (abdominals, hip flexors)', secondary: ['Hip flexors', 'Forearms (grip)', 'Lats and shoulders (hang)'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Isolation (unilateral hip flexion with a posterior pelvic tilt)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['core', ...F.both('hip_flexors')], synergist: F.both('obliques', 'quads'), stabilizer: F.both('lats', 'forearm_flexors', 'rhomboids_midtrap', 'serratus', 'triceps'), lengthened: [] },

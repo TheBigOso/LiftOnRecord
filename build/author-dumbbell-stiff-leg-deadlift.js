@@ -1,4 +1,4 @@
-// Dumbbell Stiff-Leg Deadlift (GymVisual #043212): feet hip width, knees nearly straight (about 5-10 degrees) the whole
+// Dumbbell Stiff-Leg Deadlift: feet hip width, knees nearly straight (about 5-10 degrees) the whole
 // rep, a dumbbell in each hand in front of the thighs (palms facing the body). Hinge at the hips with a flat back, the hips
 // travelling back so the body stays balanced over the mid-foot, while the dumbbells run down the front of the legs to the
 // lower shin; stand tall again. Compared with the Romanian deadlift (soft knees, to mid-shin) the knees stay straighter and

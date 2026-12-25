@@ -1,5 +1,5 @@
-// Kettlebell Sumo High Pull (GymVisual #11594; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): wide stance, toes turned out, one kettlebell held by the handle in both hands
+// Kettlebell Sumo High Pull:
+// wide stance, toes turned out, one kettlebell held by the handle in both hands
 // (overhand, palms toward the body, hands side by side; attach wrist_r with wrist_l). From a sumo squat with the bell just
 // off the floor between the feet (flat back, knees out over the toes), stand up explosively, shrug and pull the bell up
 // the body to the upper chest with the elbows high and out above the hands, then lower it along the same path back to

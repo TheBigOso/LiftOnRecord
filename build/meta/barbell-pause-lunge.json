@@ -7,14 +7,6 @@
    "Paused forward lunge with a barbell",
    "Back-loaded pause lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11758",
-   "title": "Barbell Pause Lunge",
-   "url": "https://gymvisual.com/videos/11758-barbell-pause-lunge.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11758, Barbell Pause Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11758-barbell-pause-lunge.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

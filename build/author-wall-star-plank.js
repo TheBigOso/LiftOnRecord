@@ -1,4 +1,4 @@
-// Wall Star Plank (GymVisual #24106; page not readable here, movement from the name and standard coaching): the standing
+// Wall Star Plank: the standing
 // side plank against a wall (as author-side-wall-plank.js: right side to the wall, the player mirrors; body straight and
 // leaning about 24 degrees into the wall, right forearm on the wall, feet staggered heel-to-toe and rolled onto their
 // edges) opened into a star: the top arm rises to point at the ceiling and the top leg lifts out to the side (hip
@@ -9,7 +9,7 @@ const { L, V, r1, clone } = F;
 const W8 = require('./families/b8-28');
 const CAM = { default: 'threeQuarter', presets: { threeQuarter: { yaw: 60, pitch: 12, label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 180, pitch: 6, label: 'Side' }, back: { yaw: -90, pitch: 14, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } };
 const meta = require('./families/b8-28-meta').derive('star-plank', {
-  id: 'wall-star-plank', name: 'Wall Star Plank', url: 'https://gymvisual.com/videos/24106-wall-star-plank-male.html',
+  id: 'wall-star-plank', name: 'Wall Star Plank', url: '',
   aliases: ['Standing star side plank on the wall', 'Wall side star plank', 'Wall-supported star plank'],
   ex: { equipment: ['Wall'], difficulty: 'Beginner', mechanics: 'Isometric (anti-lateral flexion) against a wall with the top arm and leg raised',
     prescription: { sets: '2-3 per side', reps: '1 hold per set', tempo: 'Hold 10-30 s per side', frequency: '2-3 times a week', progression: 'Feet further from the wall, then the floor star plank' } },

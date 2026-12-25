@@ -1,4 +1,4 @@
-// Lever Assisted Chin-up (GymVisual; movement reference only, the page could not be read): kneeling on the counterweighted
+// Lever Assisted Chin-up: kneeling on the counterweighted
 // lever knee pad of an assisted pull-up machine (pull-up bar for the top handles, lever_machine arm with the knee pad and
 // stack), underhand grip about shoulder width. From a hang with the arms nearly straight the athlete pulls, elbows
 // travelling down in front of the body, until the chin clears the bar, then lowers under control; the knee pad rises and

@@ -1,4 +1,4 @@
-// Cable Lying Close Press (GymVisual 8370; movement reference only, page not readable): lying face up on a mat, legs long,
+// Cable Lying Close Press: lying face up on a mat, legs long,
 // head toward a cable tower with the pulley set about 45 cm high and about 70 cm behind the head, so the cable runs over
 // the face to the bar. Both hands hold a straight cable bar with a close overhand grip (hands about 20 cm apart). From the
 // bar over the lower chest with the elbows tucked against the sides just off the floor, the hands press straight up
@@ -10,7 +10,7 @@ const CA = require('./families/core-a');
 
 const ID = 'cable-lying-close-press';
 const meta = P.meta({
-  id: ID, name: 'Cable Lying Close Press', url: 'https://gymvisual.com/animated-gifs/8370-cable-lying-close-press.html',
+  id: ID, name: 'Cable Lying Close Press', url: '',
   aliases: ['Cable close-grip floor press', 'Lying cable close-grip press', 'Supine cable triceps press'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Shoulders (front)'], equipment: ['Cable machine (pulley about 45 cm high)', 'Straight cable bar', 'Mat'],
   mechanics: 'Compound (push)', plane: 'Sagittal',

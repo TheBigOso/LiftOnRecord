@@ -11,14 +11,6 @@
       "Standing back wrist curl",
       "Behind-the-back dumbbell wrist flexion"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "636612",
-      "title": "Dumbbell Standing Back Wrist Curl",
-      "url": "https://gymvisual.com/videos/15936-dumbbell-standing-back-wrist-curl.html",
-      "listing": "Video; data sheet: body part Forearms, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [
@@ -141,11 +133,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #636612, Dumbbell Standing Back Wrist Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/15936-dumbbell-standing-back-wrist-curl.html"
-      },
       {
         "id": "ryu1991",
         "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

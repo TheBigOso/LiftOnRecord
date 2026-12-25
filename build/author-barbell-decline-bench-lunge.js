@@ -1,5 +1,5 @@
-// Barbell Decline Bench Lunge (GymVisual #3381 "Barbell Decline Bench Lunge"; page not readable here, movement from the
-// name and standard coaching): the rear-foot-elevated split squat with a back-loaded barbell. The top of the left foot
+// Barbell Decline Bench Lunge:
+// the rear-foot-elevated split squat with a back-loaded barbell. The top of the left foot
 // (laces) rests on the near end of a flat 45 cm bench behind (the "decline" lunge: the rear leg slopes down to the front
 // foot), the right foot is planted about a leg length ahead. High bar on the upper traps (b5-bbsquat backBar, overhand 80
 // cm grip, elbows down), trunk tall with a slight forward lean. The pelvis drops until the front thigh is about parallel,

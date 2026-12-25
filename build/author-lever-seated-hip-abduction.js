@@ -1,4 +1,4 @@
-// Lever Seated Hip Abduction (GymVisual, Lever Seated Hip Abduction; movement reference only, the page was not opened):
+// Lever Seated Hip Abduction:
 // seated on a selectorized hip abduction machine (prop kind 'lever_machine', type hip_abduction: two lever arms on
 // vertical axles, axis 'y'), back on the pad, hands on the side handles, knees bent about 90 degrees. Each arm's axle is
 // put under its hip joint, so the knee pad (on the outside of the knee) and the footrest (under the foot) turn with the

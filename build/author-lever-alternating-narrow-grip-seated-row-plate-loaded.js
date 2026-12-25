@@ -1,5 +1,5 @@
-// Lever Alternating Narrow Grip Seated Row (plate loaded) (GymVisual; movement reference only, the page could not be
-// read): seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted as in
+// Lever Alternating Narrow Grip Seated Row (plate loaded):
+// seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted as in
 // author-lever-seated-single-arm-row.js: arms hanging from a pivot high above, chest pad), feet flat, chest against the
 // pad, palms facing in on narrow vertical handles a little inside shoulder width. One arm at a time: the right handle is
 // rowed back along its arc to beside the lower ribs and returned while the left arm stays long holding its handle, then
@@ -19,7 +19,7 @@ const PH = [['setup', 'Arms long', 0, 0.5, 'natural'], ['pullR', 'Right arm rows
 const D = 8.0, TT = { D, r: [0.5, 1.8, 2.2, 4.0], l: [4.0, 5.3, 5.7, 7.5] };
 const meta = B7.metaFrom({
   id: 'lever-alternating-narrow-grip-seated-row-plate-loaded', name: 'Lever Alternating Narrow Grip Seated Row (plate loaded)', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/24918-lever-alternating-narrow-grip-seated-row-plate-loaded-female.html',
+  url: '',
   aliases: ['Alternating iso-lateral seated row, narrow grip', 'Plate-loaded alternating machine row', 'One-arm-at-a-time seated lever row'],
   addStab: ['obliques_r', 'obliques_l', 'core'],
   set: {
@@ -58,7 +58,7 @@ const meta = B7.metaFrom({
 // trunk stabilisers: a lighter copy of the lats curve (both windows)
 meta.activation.core = B7.altActivation({ c: base0.activation.lats_r }, [0, 0.5, 1.8, 2.2, 4.2, 4.7], [0, 0.5, 1.8, 2.2, 4.0, 4.0], [3.5, 4.0, 5.3, 5.7, 7.5, 7.5], D).c.map(([t, v]) => [t, +(0.1 + 0.3 * v).toFixed(3)]);
 meta.activation.obliques_r = meta.activation.core; meta.activation.obliques_l = meta.activation.core;
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${meta.exercise.id}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${meta.exercise.id}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 let padX = 0;
 const R = G3.arcPress(meta, {
   type: 'seated_row', seq: true, NK: 14, params: { load: 'plates', endRot: [90, 0, 0], seat: { x: 0, y: 46, d: 40, w: 38, t: 8 } },

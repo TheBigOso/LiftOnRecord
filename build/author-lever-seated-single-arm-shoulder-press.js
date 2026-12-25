@@ -1,4 +1,4 @@
-// Lever Seated Single Arm Shoulder Press (GymVisual; movement reference only, the page could not be read): seated on an
+// Lever Seated Single Arm Shoulder Press: seated on an
 // iso-lateral shoulder press machine (prop kind 'lever_machine', type shoulder_press, weight stack), back on the pad, feet
 // flat. Only the right lever is worked: palm forward on the horizontal handle, from beside the head at about chin height
 // the handle rides the lever arc up to the arm long overhead; the left hand rests on the left thigh and the left lever
@@ -9,7 +9,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-seated-single-arm-shoulder-press', name: 'Lever Seated Single Arm Shoulder Press', base: 'lever-military-press-plate-loaded',
-  url: 'https://gymvisual.com/videos/19790-lever-seated-single-arm-shoulder-press.html',
+  url: '',
   aliases: ['One-arm machine shoulder press', 'Iso-lateral shoulder press, one arm', 'Single-arm seated machine press'],
   uni: true, addStab: ['obliques_r', 'obliques_l'], keepLeft: ['obliques_l'],
   set: {

@@ -14,10 +14,10 @@ function meta(spec) {
   if (!s.safety.cautions.includes(SAFE)) s.safety.cautions.unshift(SAFE);
   const m = M.build(s);
   if (spec.extra) spec.extra(m);
-  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
-const gv = (id, n) => `https://gymvisual.com/videos/${n}-${id}-male.html`;
+const gv = (id, n) => '';
 
 module.exports = { meta, gv };
 

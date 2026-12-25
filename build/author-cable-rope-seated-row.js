@@ -1,4 +1,4 @@
-// Cable Rope Seated Row (GymVisual 12474, Cable Rope Seated Row; movement reference only, page not readable): seated on a
+// Cable Rope Seated Row: seated on a
 // box facing a low pulley, feet braced on a box foot plate (soles on its near face, knees bent about 25 degrees, planted
 // leg contacts). A rope (cable attachment 'rope', two hands, neutral thumbs-up grip, 24 cm between the grip points) runs
 // to the pulley just above the plate. From a full reach (arms long, shoulder blades forward, trunk about 15 degrees

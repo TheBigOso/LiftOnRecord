@@ -1,6 +1,6 @@
 // Batch 8, package b8-17: per-exercise specs (source module, remix mode, texts) shared by the meta generator and the
 // authors. `node build/families/b8-17-specs.js meta [id ...]` writes build/meta/<id>.json; build/author-<id>.js calls
-// make(id). Helpers in build/families/b8-17.js. GymVisual pages are a movement reference only (none could be read from
+// make(id). Helpers in build/families/b8-17.js. movement reference pages are a movement reference only (none could be read from
 // this environment): every movement follows the exercise name and standard coaching.
 const fs = require('fs');
 const path = require('path');
@@ -18,7 +18,7 @@ const kinRow = (measure, setup, peak, norm = 'Clinical opinion', sources = []) =
 add('dumbbell-prone-alternate-hammer-curl', {
   mode: 'alt', src: 'dumbbell-prone-incline-curl', ta: 0.8, tb: 4.6, setup: 0.8, gap: 0.4, end: 0.6,
   arm: (p) => B.pronAdd(p, 78),
-  name: 'Dumbbell Prone Alternate Hammer Curl', url: 'https://gymvisual.com/videos/15743-dumbbell-prone-alternate-hammer-curl.html',
+  name: 'Dumbbell Prone Alternate Hammer Curl', url: '',
   aliases: ['Prone incline alternating hammer curl', 'Chest-supported alternate hammer curl', 'Incline prone neutral-grip curl (alternating)'],
   bodyPart: 'Forearms (brachioradialis) and upper arms', laterality: 'Alternating', difficulty: 'Intermediate',
   cues: { setup: 'Set the back pad to about 45 degrees. Lie chest-down with the chin just over the top, feet on the floor behind, arms hanging straight down, thumbs forward (neutral grip).',
@@ -35,7 +35,7 @@ add('dumbbell-prone-alternate-hammer-curl', {
 add('dumbbell-standing-alternate-vertical-front-raises', {
   mode: 'alt', src: 'dumbbell-front-raise', ta: 0.6, tb: 4.8, setup: 0.6, gap: 0.3, end: 0.6,
   arm: (p) => B.pronAdd(p, -88),
-  name: 'Dumbbell Standing Alternate Vertical Front Raises', url: 'https://gymvisual.com/videos/14900-dumbbell-standing-alternate-vertical-front-raises.html',
+  name: 'Dumbbell Standing Alternate Vertical Front Raises', url: '',
   aliases: ['Alternating neutral-grip front raise', 'Alternate hammer front raise', 'Standing alternating thumbs-up front raise'],
   laterality: 'Alternating',
   cues: { setup: 'Stand tall, feet hip width, dumbbells beside the front of the thighs, palms facing in so the dumbbells stand vertical, elbows soft.',
@@ -48,7 +48,7 @@ add('dumbbell-standing-alternate-vertical-front-raises', {
 });
 add('dumbbell-incline-alternate-press', {
   mode: 'alt', src: 'incline-dumbbell-press', ta: 0.8, tb: 4.3, setup: 0.8, gap: 0.3, end: 0.6,
-  name: 'Dumbbell Incline Alternate Press', url: 'https://gymvisual.com/videos/11680-dumbbell-incline-alternate-press.html',
+  name: 'Dumbbell Incline Alternate Press', url: '',
   aliases: ['Alternating incline dumbbell press', 'Incline alternate dumbbell bench press'], laterality: 'Alternating',
   cues: { setup: 'Back pad at 30 degrees, glutes in the crease, upper back and head on the pad, feet planted; both dumbbells pressed up over the upper chest.',
     lower: 'Breathe in and lower the {side} dumbbell under control, elbow 45-60 degrees from the side; the {other} arm stays locked out.', bottom: 'Dumbbell beside the chest, feel the stretch, no bounce.',
@@ -62,7 +62,7 @@ add('dumbbell-incline-alternate-press', {
 });
 add('dumbbell-standing-alternate-overhead-press', {
   mode: 'alt', src: 'standing-dumbbell-overhead-press', ta: 0.8, tb: 4.7, setup: 0.8, gap: 0.3, end: 0.6,
-  name: 'Dumbbell Standing Alternate Overhead Press', url: 'https://gymvisual.com/videos/13768-dumbbell-standing-alternate-overhead-press.html',
+  name: 'Dumbbell Standing Alternate Overhead Press', url: '',
   aliases: ['Standing alternating dumbbell shoulder press', 'Alternate standing military press'], laterality: 'Alternating',
   cues: { setup: 'Stand tall, feet hip width, knees soft, ribs down; both dumbbells at shoulder height, palms forward, elbows under the wrists.',
     press: 'Breathe out and press the {side} dumbbell up and slightly in; no side lean.', top: 'Arm nearly straight overhead; the {other} dumbbell stays at the shoulder.',
@@ -92,7 +92,7 @@ function pronRows(ex, a, b) {
 add('dumbbell-alternate-preacher-curl', {
   mode: 'alt', srcMeta: PREACH, srcEx: () => preacherSrc('dumbbell-alternate-preacher-curl', 'under'), ta: 0.6, tb: 4.5, setup: 0.6, gap: 0.3, end: 0.6,
   props: (src) => [src.props[0], DB('dbR', 'r', [30, 11, 11]), DB('dbL', 'l', [30, 11, 11])],
-  name: 'Dumbbell Alternate Preacher Curl', url: 'https://gymvisual.com/animated-gifs/3584-dumbbell-alternate-preacher-curl.html',
+  name: 'Dumbbell Alternate Preacher Curl', url: '',
   aliases: ['Alternating dumbbell preacher curl', 'Two-dumbbell alternate preacher curl'], laterality: 'Alternating', equipment: ['Preacher bench', 'Dumbbells'],
   cues: { setup: 'Sit at the preacher bench, both upper arms flat on the pad, a dumbbell in each hand, palms up, arms nearly straight.',
     lift: 'Breathe out and curl the {side} dumbbell up, elbow on the pad; the {other} arm stays long.', top: 'Squeeze with the forearm about vertical.',
@@ -109,7 +109,7 @@ add('dumbbell-alternate-preacher-curl', {
 });
 add('dumbbell-one-arm-reverse-preacher-curl', {
   mode: 'custom', src: PREACH,
-  name: 'Dumbbell One Arm Reverse Preacher Curl', url: 'https://gymvisual.com/videos/13794-dumbbell-one-arm-reverse-preacher-curl.html',
+  name: 'Dumbbell One Arm Reverse Preacher Curl', url: '',
   aliases: ['Single-arm reverse-grip preacher curl', 'One-arm overhand dumbbell preacher curl'], bodyPart: 'Forearms (brachioradialis) and upper arms',
   cues: { setup: 'Sit at the preacher bench, the working upper arm flat on the pad, the dumbbell in an overhand grip (palm down); the other hand rests on the pad.',
     lift: 'Breathe out and curl up with the palm facing down, knuckles leading, elbow on the pad.', top: 'Squeeze with the forearm about vertical, wrist straight.',
@@ -132,7 +132,7 @@ const ZTL = { duration: 5.8, fps: 60, loop: true, interpolation: 'monotoneCubic'
   { id: 'reset', label: 'Turn the palm up', start: 4.9, end: 5.8, breath: 'natural', cue: 'c5' }] };
 add('dumbbell-one-arm-zottman-preacher-curl', {
   mode: 'custom', src: PREACH, srcTimeline: ZTL,
-  name: 'Dumbbell One Arm Zottman Preacher Curl', url: 'https://gymvisual.com/videos/8715-dumbbell-one-arm-zottman-preacher-curl.html',
+  name: 'Dumbbell One Arm Zottman Preacher Curl', url: '',
   aliases: ['Single-arm Zottman preacher curl', 'One-arm preacher Zottman curl'], bodyPart: 'Upper arms (biceps) and forearms',
   cues: { setup: 'Sit at the preacher bench, the working upper arm flat on the pad, dumbbell palm up; the other hand rests on the pad.',
     lift: 'Breathe out and curl up palm up, elbow on the pad.', top: 'At the top, turn the palm down.', lower: 'Breathe in and lower slowly with the palm down.', reset: 'At the bottom, turn the palm back up; repeat.' },
@@ -185,7 +185,7 @@ const handOnThigh = (k = 0.72, up = 9.5, out = 0) => (W) => {
 add('dumbbell-seated-one-arm-arnold-press', {
   mode: 'one', src: 'dumbbell-arnold-press',
   poses: (src) => oneArmPoses(src, 'start', handOnThigh(0.7, 9.5, 2)), props: dropLeftDb,
-  name: 'Dumbbell Seated One Arm Arnold Press', url: 'https://gymvisual.com/animated-gifs/10172-dumbbell-seated-one-arm-arnold-press-male.html',
+  name: 'Dumbbell Seated One Arm Arnold Press', url: '',
   aliases: ['Single-arm seated Arnold press', 'One-arm Arnold press'], laterality: 'Unilateral', authoredSide: 'right',
   cues: { setup: 'Sit tall on the bench, back on the pad, feet flat. One dumbbell in front of the right shoulder, palm facing you, elbow in front; the left hand rests on the left thigh.',
     press: 'Breathe out and press up, opening the elbow out to the side and turning the palm forward as the dumbbell rises.', top: 'Arm nearly straight overhead, palm forward; no lean to the left.',
@@ -198,7 +198,7 @@ add('dumbbell-seated-one-arm-arnold-press', {
 add('dumbbell-reverse-grip-incline-bench-two-arm-row', {
   mode: 'same', src: 'chest-supported-dumbbell-row',
   poses: (src) => { const o = {}; for (const [n, p] of Object.entries(src.poses)) o[n] = B.pronAdd(clone(p), -75); return o; },
-  name: 'Dumbbell Reverse Grip Incline Bench Two Arm Row', url: 'https://gymvisual.com/videos/22807-dumbbell-reverse-grip-incline-bench-two-arm-row.html',
+  name: 'Dumbbell Reverse Grip Incline Bench Two Arm Row', url: '',
   aliases: ['Reverse-grip chest-supported dumbbell row', 'Underhand incline dumbbell row', 'Supinated incline bench row'],
   cues: { setup: 'Set the bench to about 40 degrees; chest on the pad, chin over the top, balls of the feet behind. Arms hang straight with the palms facing forward (underhand).',
     pull: 'Breathe out and row both dumbbells to the lower ribs, palms forward, elbows close and back.', squeeze: 'Squeeze the shoulder blades; chest stays on the pad.', lower: 'Breathe in and lower slowly to straight arms.', reset: 'Arms long, repeat.' },
@@ -208,7 +208,7 @@ add('dumbbell-reverse-grip-incline-bench-two-arm-row', {
 add('dumbbell-reverse-grip-incline-bench-one-arm-row', {
   mode: 'one', src: 'chest-supported-dumbbell-row',
   poses: (src) => { const o = {}; for (const [n, p] of Object.entries(src.poses)) { o[n] = B.pronAdd(clone(p), -75, ['r']); B.copyArm(o[n], src.poses.r0, 'l', 'l'); } return o; }, props: dropLeftDb,
-  name: 'Dumbbell Reverse Grip Incline Bench One Arm Row', url: 'https://gymvisual.com/animated-gifs/3102-dumbbell-reverse-grip-incline-bench-one-arm-row.html',
+  name: 'Dumbbell Reverse Grip Incline Bench One Arm Row', url: '',
   aliases: ['Single-arm underhand incline row', 'One-arm reverse-grip chest-supported row'], laterality: 'Unilateral', authoredSide: 'right',
   cues: { setup: 'Set the bench to about 40 degrees; chest on the pad, chin over the top, balls of the feet behind. The right arm hangs with the dumbbell, palm forward (underhand); the left arm hangs relaxed.',
     pull: 'Breathe out and row the dumbbell to the lower ribs, palm forward, elbow close and back.', squeeze: 'Squeeze the shoulder blade; chest and hips stay square on the pad.', lower: 'Breathe in and lower slowly to a straight arm.', reset: 'Finish the set, then switch arms.' },
@@ -219,7 +219,7 @@ add('dumbbell-standing-one-arm-concentration-curl', {
   mode: 'one', src: 'barbell-standing-concentration-curl', srcMeta: 'barbell-standing-concentration-curl',
   poses: (src) => oneArmPoses(src, 'c0', (W) => { const p = V.lerp(W.knee_l.p, W.hip_l.p, 0.22); return { wrist: V.add(p, [7.5, 4, -2]), palm: [-0.8, -0.6, 0], thumb: [0, 0, 1], guess: { plane: 60, elev: 60, axial: 0, flex: 20, pron: 120 } }; }),
   props: () => [DB('db', 'r')],
-  name: 'Dumbbell Standing One Arm Concentration Curl', url: 'https://gymvisual.com/videos/13769-dumbbell-standing-one-arm-concentration-curl.html',
+  name: 'Dumbbell Standing One Arm Concentration Curl', url: '',
   aliases: ['Standing dumbbell concentration curl', 'Bent-over one-arm concentration curl', 'Hanging-arm dumbbell curl'], laterality: 'Unilateral', authoredSide: 'right', equipment: ['Dumbbell'],
   cues: { setup: 'Feet wider than hips, knees bent, hinge forward until the trunk is well inclined. The right arm hangs straight down with the dumbbell, palm forward; the left hand braces on the left thigh.',
     lift: 'Breathe out and curl the dumbbell toward the shoulder; the upper arm stays hanging vertical.', top: 'Squeeze the biceps at the top.', lower: 'Breathe in and lower slowly to a straight arm.', reset: 'Finish the set, then switch arms.' },
@@ -231,7 +231,7 @@ add('dumbbell-standing-one-arm-concentration-curl', {
 });
 add('dumbbell-over-bench-one-arm-reverse-wrist-curl', {
   mode: 'custom', src: 'dumbbell-over-bench-one-arm-neutral-wrist-curl',
-  name: 'Dumbbell Over Bench One Arm Reverse Wrist Curl', url: 'https://gymvisual.com/videos/22814-dumbbell-over-bench-one-arm-reverse-wrist-curl.html',
+  name: 'Dumbbell Over Bench One Arm Reverse Wrist Curl', url: '',
   aliases: ['Single-arm reverse wrist curl over a bench', 'One-arm palms-down wrist extension over a bench'],
   cues: { setup: 'Kneel facing the side of a flat bench and lean forward from the hips. Lay the right forearm across the pad, palm down, wrist just past the far edge; rest the left forearm beside it.',
     curl: 'Breathe out and lift the knuckles up, bending only at the wrist.', top: 'Hold the top briefly; the forearm stays on the bench.', lower: 'Breathe in and lower slowly until the hand hangs down.', reset: 'Keep a firm grip at the bottom; repeat, then switch arms.' },
@@ -272,7 +272,7 @@ function declineOne(meta, keys, rows) {
 }
 add('dumbbell-decline-one-arm-fly', {
   mode: 'custom', src: 'dumbbell-decline-fly',
-  name: 'Dumbbell Decline One Arm Fly', url: 'https://gymvisual.com/videos/21340-dumbbell-decline-one-arm-fly.html',
+  name: 'Dumbbell Decline One Arm Fly', url: '',
   aliases: ['Single-arm decline dumbbell fly', 'One-arm decline chest fly'], laterality: 'Unilateral', authoredSide: 'right', equipment: ['Decline bench', 'Dumbbell'],
   cues: { setup: 'Lie on a decline bench, head low, feet hooked under the roller. One dumbbell up over the lower chest, palm in, elbow soft; the left hand rests on the belly.',
     lower: 'Breathe in and open the arm out to the side in a wide arc, elbow soft and fixed, until the upper arm is about level with the body.', bottom: 'Feel the chest stretch; keep the hips and shoulders square on the bench.',
@@ -300,7 +300,7 @@ add('dumbbell-decline-one-arm-fly', {
 });
 add('dumbbell-decline-one-arm-hammer-press', {
   mode: 'custom', src: 'cable-decline-press',
-  name: 'Dumbbell Decline One Arm Hammer Press', url: 'https://gymvisual.com/videos/13798-dumbbell-decline-one-arm-hammer-press.html',
+  name: 'Dumbbell Decline One Arm Hammer Press', url: '',
   aliases: ['Single-arm decline neutral-grip press', 'One-arm decline hammer press'], laterality: 'Unilateral', authoredSide: 'right', equipment: ['Decline bench', 'Dumbbell'],
   bodyPart: 'Upper arms (triceps) and chest', difficulty: 'Intermediate',
   muscles: { target: ['triceps_r', 'pec_r'], synergist: ['ant_deltoid_r'], stabilizer: ['serratus_r', 'core', 'forearm_flexors_r', 'obliques_l'], lengthened: ['pec_r'] },
@@ -404,14 +404,14 @@ const flyCommon = (neutral) => ({
   notes: { post_deltoid_r: 'Prime mover (horizontal abduction); the chest support removes the low-back work of the bent-over fly.', post_deltoid_l: 'Prime mover on the left rep.' },
 });
 add('dumbbell-incline-alternate-reverse-fly', Object.assign(flyCommon(false), {
-  name: 'Dumbbell Incline Alternate Reverse Fly', url: 'https://gymvisual.com/videos/21835-dumbbell-incline-alternate-reverse-fly.html',
+  name: 'Dumbbell Incline Alternate Reverse Fly', url: '',
   aliases: ['Chest-supported alternating rear delt fly', 'Incline prone alternate reverse fly'], bodyPart: 'Shoulders (posterior deltoid)',
   cues: { setup: 'Set the bench to about 40 degrees; lie chest-down with the chin over the top, balls of the feet behind. Arms hang straight with the palms facing back (overhand).',
     raise: 'Breathe out and sweep the {side} arm out to the side, elbow soft, until it is about level with the back.', top: 'Squeeze the rear shoulder; the {other} arm keeps hanging.',
     lower: 'Lower the {side} arm slowly in about 2 s.', switch: 'Both arms hanging, then switch.', reset: 'Both arms hanging; repeat.' },
 }));
 add('dumbbell-incline-alternate-neutral-grip-reverse-fly', Object.assign(flyCommon(true), {
-  name: 'Dumbbell Incline Alternate Neutral Grip Reverse Fly', url: 'https://gymvisual.com/videos/22129-dumbbell-incline-alternate-neutral-grip-reverse-fly.html',
+  name: 'Dumbbell Incline Alternate Neutral Grip Reverse Fly', url: '',
   aliases: ['Chest-supported alternating neutral-grip rear delt fly', 'Incline prone alternate hammer-grip reverse fly'], bodyPart: 'Shoulders (posterior deltoid)',
   cues: { setup: 'Set the bench to about 40 degrees; lie chest-down with the chin over the top, balls of the feet behind. Arms hang straight with the palms facing in (neutral).',
     raise: 'Breathe out and sweep the {side} arm out to the side, thumb leading forward, until it is about level with the back.', top: 'Squeeze the rear shoulder; the {other} arm keeps hanging.',
@@ -432,7 +432,7 @@ add('dumbbell-incline-one-arm-front-raise-with-chest-support', {
       kinRow('Elbow flexion', `≈${Math.round(elbowDeg(Wb))}°`, `≈${Math.round(elbowDeg(Wt))}° (soft, fixed)`), kinRow('Grip', 'Overhand (palm facing back)', 'Palm down at the top'),
       kinRow('Tempo', 'Pause 0.6 s', '2 s up, 0.4 s pause, 2.2 s down')] }),
   poses: (src) => { const o = {}; for (const [n, p] of Object.entries(src.poses)) o[n] = B.copyArm(clone(p), src.poses.a0, 'l', 'l'); return o; }, props: dropLeftDb,
-  name: 'Dumbbell Incline One Arm Front Raise with Chest Support', url: 'https://gymvisual.com/animated-gifs/10138-dumbbell-incline-one-arm-front-raise-with-chest-support.html',
+  name: 'Dumbbell Incline One Arm Front Raise with Chest Support', url: '',
   aliases: ['Chest-supported single-arm front raise', 'Prone incline one-arm front raise'], laterality: 'Unilateral', authoredSide: 'right', equipment: ['Dumbbell', 'Adjustable bench'],
   muscles: { target: ['ant_deltoid_r'], synergist: ['pec_r', 'serratus_r', 'lat_deltoid_r', 'upper_traps_r'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l'] },
   cues: { setup: 'Set the bench to about 40 degrees; lie chest-down with the chin over the top, balls of the feet behind. The right arm hangs with the dumbbell, palm facing back; the left arm hangs relaxed.',
@@ -499,7 +499,7 @@ function rdlRowSrc() {
 }
 add('dumbbell-rdl-and-bent-over-row', {
   mode: 'same', srcMeta: 'dumbbell-romanian-deadlift', srcEx: rdlRowSrc,
-  name: 'Dumbbell RDL and Bent over Row', url: 'https://gymvisual.com/animated-gifs/10935-dumbbell-rdl-and-bent-over-row.html',
+  name: 'Dumbbell RDL and Bent over Row', url: '',
   aliases: ['Romanian deadlift to bent-over row', 'Dumbbell RDL row combo', 'Hinge and row complex'], bodyPart: 'Back and hamstrings', mechanics: 'Compound (hip hinge plus row)', difficulty: 'Intermediate',
   muscles: { target: ['hamstrings_r', 'hamstrings_l', 'glute_max_r', 'glute_max_l', 'lats_r', 'lats_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], synergist: ['spinal_extensors_r', 'spinal_extensors_l', 'post_deltoid_r', 'post_deltoid_l', 'biceps_r', 'biceps_l', 'adductors_r', 'adductors_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'upper_traps_r', 'upper_traps_l', 'core'], lengthened: ['hamstrings_r', 'hamstrings_l'] },
   notes: { lats_r: 'Prime mover of the row at the bottom of the hinge.', lats_l: 'Prime mover of the row at the bottom of the hinge.', rhomboids_midtrap_r: 'Retract the shoulder blade at the top of the row.', rhomboids_midtrap_l: 'Retract the shoulder blade at the top of the row.' },
@@ -531,7 +531,7 @@ function flyRowSrc() {
 }
 add('dumbbell-rear-delt-fly-and-row', {
   mode: 'same', srcMeta: 'dumbbell-bent-over-reverse-fly-to-hammer-curl', srcEx: flyRowSrc,
-  name: 'Dumbbell Rear Delt Fly and Row', url: 'https://gymvisual.com/videos/24110-dumbbell-rear-delt-fly-and-row-male.html',
+  name: 'Dumbbell Rear Delt Fly and Row', url: '',
   aliases: ['Bent-over reverse fly to row', 'Rear delt fly row combo'], bodyPart: 'Shoulders (posterior deltoid) and upper back',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'lats_r', 'lats_l'], synergist: ['lat_deltoid_r', 'lat_deltoid_l', 'infraspinatus_r', 'infraspinatus_l', 'biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'hamstrings_r', 'hamstrings_l', 'glute_max_r', 'glute_max_l', 'core'] },
   notes: { lats_r: 'Prime mover of the row.', lats_l: 'Prime mover of the row.', biceps_r: 'Assists the row (elbow flexion).', biceps_l: 'Assists the row (elbow flexion).' },
@@ -547,7 +547,7 @@ add('dumbbell-rear-delt-fly-and-row', {
 add('dumbbell-half-kneeling-lift-and-chop', {
   mode: 'same', src: 'cable-half-kneeling-lift',
   props: (src) => [src.props[0], { id: 'db', kind: 'dumbbell', size: [16, 10, 10], attach: { joint: 'wrist_r', with: 'wrist_l', grip: 'handle' } }],
-  name: 'Dumbbell Half Kneeling Lift and Chop', url: 'https://gymvisual.com/videos/22372-dumbbell-half-kneeling-lift-and-chop.html',
+  name: 'Dumbbell Half Kneeling Lift and Chop', url: '',
   aliases: ['Half-kneeling dumbbell lift and chop', 'Half-kneeling diagonal dumbbell lift'], equipment: ['Dumbbell', 'Mat'],
   phaseLabels: { lift: 'Lift (low to high)', hold: 'Hold high', return: 'Chop (high to low)' },
   cues: { setup: 'Half kneel on the mat, right knee down, left foot flat in front, trunk tall. Hold one light dumbbell between both hands, low beside the right hip.',
@@ -571,7 +571,7 @@ add('dumbbell-single-arm-starfish-crunch-beginner', {
   },
   props: (src) => [...src.props, DB('db', 'r', [26, 10, 10])],
   fix: (ex) => console.log('dbFix', JSON.stringify(dbFix(ex, [['star', 'down'], ['up', 'reach', 'hold']], { size: { length: 26, diameter: 10 } }))),
-  name: 'Dumbbell Single Arm Starfish Crunch (beginner)', url: 'https://gymvisual.com/videos/13338-dumbbell-single-arm-starfish-crunch-beginner-male.html',
+  name: 'Dumbbell Single Arm Starfish Crunch (beginner)', url: '',
   aliases: ['Weighted one-sided starfish crunch', 'Dumbbell star crunch (bent knee)'], laterality: 'Unilateral', authoredSide: 'right', equipment: ['Dumbbell', 'Exercise mat'],
   cues: { setup: 'Lie in a star: legs straight and apart, arms overhead in a wide V; a light dumbbell in the right hand.', reachA: 'Breathe out, curl up and turn, reaching the dumbbell across to the left shin as the left knee bends in.',
     lowerA: 'Breathe in and lower back to the star, arm and leg long again.', reset: 'Rest briefly; finish the set on this side, then switch.' },
@@ -607,7 +607,7 @@ add('dumbbell-hammer-curls-with-arm-blaster', {
   mode: 'same', src: 'dumbbell-hammer-curl',
   poses: (src) => { const o = {}, b = src.poses.bottom; for (const [n, p] of Object.entries(src.poses)) { const q = clone(p); for (const j of ['shoulder_r', 'shoulder_l', 'sc_r', 'sc_l']) q.ch[j] = clone(b.ch[j]); o[n] = q; } return o; },
   props: (src) => [...clone(src.props), clone(BLASTER)],
-  name: 'Dumbbell Hammer Curls (with arm blaster)', url: 'https://gymvisual.com/animated-gifs/5411-dumbbell-hammer-curls-with-arm-blaster.html',
+  name: 'Dumbbell Hammer Curls (with arm blaster)', url: '',
   aliases: ['Arm blaster hammer curl', 'Hammer curl with arm blaster', 'Elbow-locked dumbbell hammer curl'], equipment: ['Dumbbells', 'Arm blaster'],
   bodyPart: 'Forearms (brachioradialis) and upper arms',
   cues: { setup: 'Stand tall with the arm blaster hung from the neck at elbow height, elbows resting against it; dumbbells at the sides, thumbs forward (neutral grip).',
@@ -661,7 +661,7 @@ function hollowPressSrc() {
 }
 add('dumbbell-lying-floor-single-arm-hammer-press-with-legs-and-upper-back-raise', {
   mode: 'same', srcMeta: 'dumbbell-lying-on-floor-hammer-press', srcEx: hollowPressSrc, gate: { floor: -0.45 },
-  name: 'Dumbbell Lying Floor Single Arm Hammer Press with Legs and Upper Back Raise', url: 'https://gymvisual.com/videos/24206-dumbbell-lying-floor-single-arm-hammer-press-with-legs-and-upper-back-raise-male.html',
+  name: 'Dumbbell Lying Floor Single Arm Hammer Press with Legs and Upper Back Raise', url: '',
   aliases: ['Single-arm floor hammer press with hollow raise', 'Hollow-body one-arm floor press', 'Floor press crunch with leg raise'], bodyPart: 'Waist (abs) and chest', laterality: 'Unilateral', authoredSide: 'right',
   mechanics: 'Compound (press plus trunk and hip flexion)', difficulty: 'Intermediate', plane: 'Sagittal', equipment: ['Dumbbell', 'Mat'],
   muscles: { target: ['core', 'pec_r', 'triceps_r'], synergist: ['hip_flexors_r', 'hip_flexors_l', 'obliques_r', 'obliques_l', 'ant_deltoid_r'], stabilizer: ['quads_r', 'quads_l', 'serratus_r', 'forearm_flexors_r', 'infraspinatus_r'] },
@@ -721,7 +721,7 @@ function bearRowSrc() {
 }
 add('dumbbell-bear-plank-alternating-row', {
   mode: 'same', srcMeta: 'dumbbell-renegade-row', srcEx: bearRowSrc, gate: { dbFloor: -0.05, floor: -0.45 }, dbSize: { length: 30, diameter: 18 },
-  name: 'Dumbbell Bear Plank Alternating Row', url: 'https://gymvisual.com/videos/22491-dumbbell-bear-plank-alternating-row.html',
+  name: 'Dumbbell Bear Plank Alternating Row', url: '',
   aliases: ['Bear plank renegade row', 'Bear hold dumbbell row', 'Hovering-knee alternating row'], bodyPart: 'Waist (core) and back',
   cues: { setup: 'On hands and toes with the knees bent and hovering just off the floor, hands gripping two dumbbells under the shoulders, back flat.',
     rowR: 'Breathe out and row the right dumbbell to the ribs; hips stay level, knees stay hovering.', topR: 'Brief squeeze at the top; no twist.', lowerR: 'Lower it back to the floor under control.',
@@ -739,7 +739,7 @@ function altOf(s, src) { return B.alt(src, { ta: s.ta, tb: s.tb, setup: s.setup,
 
 function refOf(s) {
   const num = (s.url.match(/\/(\d+)-/) || [])[1], kind = /animated-gifs/.test(s.url) ? 'Animated GIF' : 'Video';
-  return { source: 'GymVisual', productRef: num, title: s.name, url: s.url, listing: `${kind} (title and number from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
+  return { source: '', productRef: num, title: s.name, url: s.url, listing: `${kind} (title and number from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
 }
 function metaFor(id) {
   const s = SPECS[id];
@@ -747,8 +747,8 @@ function metaFor(id) {
   const src = srcOf(s, null);
   x.id = id; x.name = s.name; x.aliases = s.aliases; x.reference = refOf(s);
   for (const k of ['bodyPart', 'laterality', 'difficulty', 'mechanics', 'plane', 'equipment', 'secondaryBodyParts']) if (s[k]) x[k] = s[k];
-  x.sources = x.sources.map((so) => (so.id === 'gymvisual' ? { id: 'gymvisual', title: `GymVisual #${x.reference.productRef}, ${s.name} (movement reference only)`, url: s.url } : so));
-  if (!x.sources.find((so) => so.id === 'gymvisual')) x.sources.unshift({ id: 'gymvisual', title: `GymVisual #${x.reference.productRef}, ${s.name} (movement reference only)`, url: s.url });
+  x.sources = x.sources.map((so) => (so.id === 'movement-reference' ? { id: 'movement-reference', title: `${s.name} (movement reference only)`, url: s.url } : so));
+  if (!x.sources.find((so) => so.id === 'movement-reference')) x.sources.unshift({ id: 'movement-reference', title: `${s.name} (movement reference only)`, url: s.url });
   x.kinematics = clone((s.kinFrom ? B.loadEx(s.kinFrom) : src).exercise.kinematics);
   if (s.kinDrop) x.kinematics = x.kinematics.filter((k) => !s.kinDrop.some((p) => k.measure.startsWith(p)));
   for (const [p, [a, b]] of Object.entries(s.kin || {})) { const k = x.kinematics.find((r) => r.measure.startsWith(p)); if (!k) throw new Error(`${id}: no kinematics row ${p}`); k.setup = a; k.peak = b; }
@@ -779,7 +779,7 @@ function metaFor(id) {
   sm.props = [];
   const txt = JSON.stringify(sm);
   if (txt.includes(String.fromCharCode(167))) throw new Error(`${id}: section symbol in meta`);
-  fs.writeFileSync(path.join(__dirname, `../meta/${id}.json`), JSON.stringify(sm, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${id}.json`), JSON.stringify(require('../clean-meta')(sm), null, 1));
   return sm;
 }
 

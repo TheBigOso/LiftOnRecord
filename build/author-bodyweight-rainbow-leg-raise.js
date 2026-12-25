@@ -1,4 +1,4 @@
-// Bodyweight Rainbow Leg Raise (GymVisual #17784, page not readable; movement from the name and standard coaching): supine
+// Bodyweight Rainbow Leg Raise: supine
 // on a mat, palms planted by the hips (arm contacts). Both straight legs lift together to about 70 degrees, then sweep in a
 // rainbow arc down to the right until the heels are just above the mat beside the body, back up over the top and down to
 // the left, back to the top and down to the mat. The legs stay together (one hip abducts as the other adducts) and the
@@ -8,7 +8,7 @@ const C8 = require('./families/b8-25');
 const { L, r1 } = F;
 const ID = 'bodyweight-rainbow-leg-raise';
 const meta = C8.spec({
-  id: ID, name: 'Bodyweight Rainbow Leg Raise', url: 'https://gymvisual.com/videos/17784-bodyweight-rainbow-leg-raise-male.html', bodyPart: 'Waist',
+  id: ID, name: 'Bodyweight Rainbow Leg Raise', url: '', bodyPart: 'Waist',
   aliases: ['Rainbow leg raise', 'Lying leg arc side to side', 'Supine rainbow legs'], secondary: ['Hips'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip flexion with side-to-side arc, anti-rotation)', plane: 'Transverse',
   muscles: { target: ['core', 'obliques*', 'hip_flexors*'], synergist: ['adductors*', 'glute_med*'], stabilizer: ['quads*', 'lats*', 'triceps*'] },

@@ -1,4 +1,4 @@
-// One-Arm Dumbbell Row (GymVisual #483712): left knee and left hand on a flat bench (shin along the pad, hand flat under
+// One-Arm Dumbbell Row: left knee and left hand on a flat bench (shin along the pad, hand flat under
 // and a little ahead of the shoulder), right foot planted on the floor out to the side, back flat at about 20 degrees
 // above the floor. The right arm rows the dumbbell (neutral grip) from a straight-arm hang to the hip, elbow close to the
 // body, shoulder blade squeezing back; pause; lower slowly. The trunk, pelvis and both supports stay still. Authored with
@@ -66,7 +66,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [bench.prop, B.heldProp('r', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const rep = B.sweep(ex, { held: [{ side: 'r', grip: 'handle', size: DSZ }], fixed: ['knee_l', 'ankle_l', 'pelvis'], boxes, bodySkip: ['hand_l', 'thumb_l', 'forearm_l', 'shank_l', 'calf_l', 'foot_l', 'thigh_l', 'quad_l'] });
 const legClear = B.bodyBoxClear(W, boxes, ['hand_l', 'thumb_l', 'forearm_l']);
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);

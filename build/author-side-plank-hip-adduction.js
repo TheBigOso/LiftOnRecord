@@ -1,4 +1,4 @@
-// Side Plank Hip Adduction (GymVisual #5139; page not readable here, movement from the name and standard coaching): the Copenhagen
+// Side Plank Hip Adduction: the Copenhagen
 // adductor plank (long lever). Forearm side plank, right side down (the player mirrors), the top (left) leg up on a flat
 // bench: the inner foot and ankle rest on the pad with the leg straight. The top leg's adductors
 // hold the body up; the bottom (right) leg hangs toward the floor, then lifts up under the bench until it touches the

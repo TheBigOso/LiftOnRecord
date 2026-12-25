@@ -1,4 +1,4 @@
-// Squat Thrust (GymVisual #8484, page not readable; movement from the name and standard coaching): from standing, squat
+// Squat Thrust: from standing, squat
 // down and plant both hands on the floor just ahead of the feet, jump the feet back to a straight high plank, jump them
 // back in under the hips, and stand up tall (no jump at the top, no push-up). Feet are leg contacts released while they
 // jump; hands are hand contacts planted from the squat through the plank. Bilateral. The key-pose builder and the burpee
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const C = require('./families/b7-20');
 
 const meta = C.meta({
-  id: 'squat-thrust', name: 'Squat Thrust', url: 'https://gymvisual.com/videos/8484-squat-thrust.html',
+  id: 'squat-thrust', name: 'Squat Thrust', url: '',
   aliases: ['Half burpee', 'Burpee without the jump', 'Squat thrust to stand'], bodyPart: 'Plyometrics', secondary: ['Thighs', 'Hips', 'Chest', 'Shoulders', 'Core'], equipment: ['Body weight'],
   mechanics: 'Compound (squat, plank jump-out and jump-in)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'hip_flexors_r', 'hip_flexors_l'], synergist: ['hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l', 'pec_r', 'pec_l', 'triceps_r', 'triceps_l', 'ant_deltoid_r', 'ant_deltoid_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'serratus_r', 'serratus_l', 'glute_med_r', 'glute_med_l'] },

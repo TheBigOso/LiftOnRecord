@@ -6,14 +6,6 @@
    "Plate counterbalance squat",
    "Counterweight squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11221",
-   "title": "Weighted Counterbalanced Squat",
-   "url": "https://gymvisual.com/videos/11221-weighted-counterbalanced-squat-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11221, Weighted Counterbalanced Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11221-weighted-counterbalanced-squat-male.html"
-   },
    {
     "id": "lorenzetti2018",
     "title": "Lorenzetti et al. 2018, how to squat: stance widths, foot angles and experience (BMC Sports Sci Med Rehabil)",

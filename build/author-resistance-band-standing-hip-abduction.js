@@ -1,4 +1,4 @@
-// Resistance Band Standing Hip Abduction (GymVisual #14470, movement reference only): a mini band looped around both
+// Resistance Band Standing Hip Abduction: a mini band looped around both
 // ankles. Stand tall on the left leg (planted contact), hands
 // on the hips. The straight right leg sweeps out to the side against the band to about 30 degrees of hip abduction, toes
 // forward, pauses, and returns slowly until the feet are almost together. The pelvis stays level. Authored on the right.
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-standing-hip-abduction', name: 'Resistance Band Standing Hip Abduction', url: 'https://gymvisual.com/videos/14470-resistance-band-standing-hip-abduction.html',
+  id: 'resistance-band-standing-hip-abduction', name: 'Resistance Band Standing Hip Abduction', url: '',
   aliases: ['Mini band standing hip abduction', 'Banded standing side leg raise'], bodyPart: 'Hips (gluteus medius)', secondary: ['Core'], equipment: ['Resistance band (mini loop around the ankles)'],
   mechanics: 'Isolation (hip abduction)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['glute_med_r'], synergist: ['glute_max_r'], stabilizer: ['glute_med_l', 'core', 'obliques_l', 'calves_l'], lengthened: ['adductors_r'] },

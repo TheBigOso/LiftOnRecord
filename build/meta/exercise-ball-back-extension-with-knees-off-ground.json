@@ -7,14 +7,6 @@
    "Swiss ball back extension on the toes",
    "Stability ball hyperextension, legs long"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3107",
-   "title": "Exercise Ball Back Extension With Knees Off Ground",
-   "url": "https://gymvisual.com/animated-gifs/3107-exercise-ball-back-extension-with-knees-off-ground.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (spinal erectors)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3107, Exercise Ball Back Extension With Knees Off Ground, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3107-exercise-ball-back-extension-with-knees-off-ground.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

@@ -1,5 +1,5 @@
-// Medicine Ball Standing Overhead Throw (GymVisual #8427, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): a soccer-style throw-in. Standing with the feet about shoulder width
+// Medicine Ball Standing Overhead Throw:
+// a soccer-style throw-in. Standing with the feet about shoulder width
 // (planted), a medicine ball held in both hands at the chest. Take the ball up overhead and back behind the head, elbows
 // bending, trunk extending a little and the knees softening (the stretch), then whip the trunk and arms forward and
 // release the ball in front of the forehead with the arms reaching forward; follow through and bring the (next) ball back
@@ -9,7 +9,7 @@ const F = require('./families/b8-51');
 const { H33, B7, r1 } = F;
 const ID = 'medicine-ball-standing-overhead-throw';
 const m = F.meta({
-  id: ID, name: 'Medicine Ball Standing Overhead Throw', url: 'https://gymvisual.com/animated-gifs/8427-medicine-ball-standing-overhead-throw.html',
+  id: ID, name: 'Medicine Ball Standing Overhead Throw', url: '',
   aliases: ['Medicine ball overhead forward throw', 'Soccer throw-in with a medicine ball', 'Overhead med ball pass'],
   bodyPart: 'Chest', secondary: ['Upper Arms', 'Shoulders', 'Core'], equipment: ['Medicine ball'], difficulty: 'Intermediate',
   mechanics: 'Compound (power)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

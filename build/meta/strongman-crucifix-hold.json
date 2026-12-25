@@ -7,14 +7,6 @@
    "Dumbbell crucifix hold",
    "Strongman iron cross hold (lateral)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25702",
-   "title": "StrongMan Crucifix Hold",
-   "url": "https://gymvisual.com/videos/25702-strongman-crucifix-hold.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored standing with a dumbbell in each hand: raise the straight arms out to the sides to shoulder height (palms down) and hold them there as long as possible, the strongman crucifix event done with dumbbells instead of hammers or axes)",
-   "note": ""
-  },
   "type": "Strength (isometric)",
   "bodyPart": "Shoulders (lateral deltoid)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25702, StrongMan Crucifix Hold, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25702-strongman-crucifix-hold.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

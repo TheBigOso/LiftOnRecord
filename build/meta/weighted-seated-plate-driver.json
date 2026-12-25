@@ -7,14 +7,6 @@
    "Seated plate driver",
    "Seated plate wheel turn"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16517",
-   "title": "Weighted Seated Plate Driver",
-   "url": "https://gymvisual.com/videos/16517-weighted-seated-plate-driver-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored seated on a flat bench, a weight plate held by its rim at 3 and 9 o'clock with long arms at shoulder height, turned like a steering wheel to the right, through level to the left and back to level)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16517, Weighted Seated Plate Driver, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16517-weighted-seated-plate-driver-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

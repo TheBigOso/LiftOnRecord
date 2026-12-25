@@ -1,5 +1,5 @@
-// Landmine Single Arm Shoulder Press Squat (GymVisual #21734; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about shoulder width (toes out 12 degrees, planted), facing a landmine pivot on the floor;
+// Landmine Single Arm Shoulder Press Squat:
+// standing tall, feet about shoulder width (toes out 12 degrees, planted), facing a landmine pivot on the floor;
 // the right hand holds the end of the bar's sleeve in front of the right shoulder (neutral grip, one plate), left hand on
 // the hip. Squat down with the bar end held at the shoulder (hips back, chest up, about 105 degrees of knee bend), drive up
 // and press the bar end up and forward along its arc as the legs straighten (a single-arm landmine thruster), pause with

@@ -1,4 +1,4 @@
-// Lever Assisted Neutral Grip Chin-up (GymVisual; movement reference only, the page could not be read): kneeling on the
+// Lever Assisted Neutral Grip Chin-up: kneeling on the
 // counterweighted lever knee pad of an assisted pull-up machine, hands on its parallel (neutral) handles at pull-up height,
 // 52 cm apart, palms facing each other. From a hang with the arms nearly straight the athlete pulls, elbows travelling down
 // in front of the body, until the chin rises above the handles (face between them), then lowers under control; the knee
@@ -12,7 +12,7 @@ const B7 = require('./families/b7-01');
 const { assistedNeutral } = require('./families/b7-01-assist');
 const meta = B7.metaFrom({
   id: 'lever-assisted-neutral-grip-chin-up', name: 'Lever Assisted Neutral Grip Chin-up', base: 'lever-assisted-chin-up',
-  url: 'https://gymvisual.com/videos/18774-lever-assisted-neutral-grip-chin-up-male.html',
+  url: '',
   aliases: ['Machine assisted hammer-grip chin-up', 'Assisted parallel-grip pull-up', 'Counterweight assisted neutral-grip chin-up'],
   set: { 'exercise.equipment': ['Assisted pull-up machine (counterweighted lever knee pad, parallel neutral handles)'] },
   cues: ['Take the parallel handles with the palms facing each other and kneel on the pad; hang with the arms nearly straight.', 'Breathe out and pull the chest up between the handles, elbows travelling down in front of the body.', 'Pause with the chin above the handles and the shoulders down.', null, null],

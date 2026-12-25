@@ -1,5 +1,5 @@
-// Resistance Band Seated Wide Row (GymVisual 22093; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching). Seated tall on the end of a flat bench, feet flat (planted leg contacts),
+// Resistance Band Seated Wide Row.
+// Seated tall on the end of a flat bench, feet flat (planted leg contacts),
 // facing a rack with a band looped round each upright at about chest height, one band end per hand. From the arms
 // reaching forward (palms down) the elbows pull back and out, upper arms about level with the shoulders (about 75-80
 // degrees from the trunk), until the hands are beside the chest and the shoulder blades are squeezed together; then the

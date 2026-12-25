@@ -1,4 +1,4 @@
-// Bodyweight Single Leg Kas Glute Bridge (GymVisual #21130, page not readable; movement from the name and standard coaching):
+// Bodyweight Single Leg Kas Glute Bridge:
 // the Kas glute bridge (a short-range hip thrust) on one leg with no load. Upper back across the edge of a 42 cm bench
 // (a little higher on the back than a hip thrust), right foot flat with the knee over the ankle at the top, the left knee
 // held up bent about 90 degrees over the hip, hands resting on the front of the hips. The trunk barely moves on the bench:
@@ -12,7 +12,7 @@ const S5 = require('./families/b5-bbsquat');
 const P = require('./families/b8-56');
 const ID = 'bodyweight-single-leg-kas-glute-bridge';
 const meta = P.meta({
-  id: ID, name: 'Bodyweight Single Leg Kas Glute Bridge', url: 'https://gymvisual.com/videos/21130-bodyweight-single-leg-kas-glute-bridge.html',
+  id: ID, name: 'Bodyweight Single Leg Kas Glute Bridge', url: '',
   aliases: ['Single-leg Kas bridge', 'One-leg short-range hip thrust', 'Bodyweight single-leg Kas glute bridge'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings, quadriceps)', 'Core'], equipment: ['Body weight', 'Flat bench (about 42 cm)'],
   difficulty: 'Intermediate', mechanics: 'Isolation (short-range hip extension), single leg', laterality: 'Unilateral', side: 'right', camera: 'threeQuarter',

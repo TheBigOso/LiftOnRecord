@@ -1,4 +1,4 @@
-// Medicine Ball 45 Degree Side Bend (GymVisual #22089, movement reference only): side-lying on a 45-degree hyperextension
+// Medicine Ball 45 Degree Side Bend: side-lying on a 45-degree hyperextension
 // bench, the left hip and outer thigh on the hip pad (its top edge below the hip), feet scissored on the foot plate under
 // the heel roller (left foot in front, planted), a medicine ball hugged to the chest with both hands. From the body in one
 // line the trunk bends sideways down toward the floor (spine lateral flexion over the pad), then
@@ -14,7 +14,7 @@ const GB = require('./families/gear-benches');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'medicine-ball-45-degree-side-bend', name: 'Medicine Ball 45 degree Side Bend', url: 'https://gymvisual.com/videos/22089-medicine-ball-45-degree-side-bend.html',
+  id: 'medicine-ball-45-degree-side-bend', name: 'Medicine Ball 45 degree Side Bend', url: '',
   aliases: ['45-degree side hyperextension with medicine ball', 'Roman chair side bend', 'Lateral hyperextension'], bodyPart: 'Waist (obliques)', secondary: ['Lower back', 'Hips'], equipment: ['Hyperextension bench (45 degrees)', 'Medicine ball'],
   mechanics: 'Isolation (trunk lateral flexion)', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Intermediate',
   muscles: { target: ['obliques_r'], synergist: ['spinal_extensors_r', 'core'], stabilizer: ['glute_med_r', 'adductors_l', 'ant_deltoid_r', 'ant_deltoid_l'], lengthened: ['obliques_l'] },

@@ -7,14 +7,6 @@
    "Seated reverse Arnold",
    "Palms-forward-to-in Arnold press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15770",
-   "title": "Dumbbell Seated Reverse Arnold Press",
-   "url": "https://gymvisual.com/videos/15770-dumbbell-seated-reverse-arnold-press-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as the Arnold rotation run the other way: from palms forward with the elbows out, press up while the elbows come in front and the palms turn to face you overhead)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior and middle deltoid)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15770, Dumbbell Seated Reverse Arnold Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15770-dumbbell-seated-reverse-arnold-press-male.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

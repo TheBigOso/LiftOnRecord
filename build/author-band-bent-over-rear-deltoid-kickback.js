@@ -1,5 +1,5 @@
-// Band Bent Over Rear Deltoid Kickback (GymVisual #19800, movement reference only; page not readable, so the movement
-// follows the name): standing on the band, feet hip width (planted leg contacts), one band end under the ball of each foot;
+// Band Bent Over Rear Deltoid Kickback:
+// standing on the band, feet hip width (planted leg contacts), one band end under the ball of each foot;
 // knees soft, hip hinge with a flat back (trunk about 20 degrees above horizontal). The arms hang under the shoulders,
 // palms facing in, elbows nearly straight; both arms sweep straight back past the hips (shoulder extension, a little out
 // to the sides) until they are about level with the back, squeeze, then return slowly. Wrist on a slerped arm direction
@@ -14,7 +14,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'band-bent-over-rear-deltoid-kickback', name: 'Band Bent Over Rear Deltoid Kickback', url: 'https://gymvisual.com/videos/19800-band-bent-over-rear-deltoid-kickback-male.html',
+  id: 'band-bent-over-rear-deltoid-kickback', name: 'Band Bent Over Rear Deltoid Kickback', url: '',
   aliases: ['Band bent-over arm kickback', 'Band rear delt kickback', 'Bent-over band straight-arm extension'], bodyPart: 'Shoulders (rear deltoid)', secondary: ['Back (latissimus)', 'Triceps (long head)'],
   equipment: ['Resistance band (two, or one long band under both feet)'], mechanics: 'Isolation (shoulder extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: both('post_deltoid'), synergist: both('lats', 'triceps'), stabilizer: [...both('rhomboids_midtrap', 'spinal_extensors', 'hamstrings', 'glute_max'), 'core'] },

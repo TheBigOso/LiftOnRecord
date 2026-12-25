@@ -1,4 +1,4 @@
-// Lever One Leg Extension (GymVisual; movement reference only, the page could not be read): seated on a selectorized
+// Lever One Leg Extension: seated on a selectorized
 // leg extension (prop kind 'lever_machine', type leg_extension, iso-lateral: a short roller on the right lever only), back
 // on the pad, hands on the side handles. The lever pivot is put on the right knee joint axis, so the roller on the front of
 // the lower right shin swings with the shin and never slides. The right knee straightens from about 90 degrees to nearly
@@ -7,7 +7,7 @@
 const B = require('./families/b8-05');
 const m = B.meta({
   id: 'lever-one-leg-extension', name: 'Lever One Leg Extension', base: 'lever-leg-extension', camera: false,
-  url: 'https://gymvisual.com/videos/11246-lever-one-leg-extension.html',
+  url: '',
   aliases: ['Single-leg machine leg extension', 'One-leg leg extension', 'Unilateral knee extension machine'],
   uni: true, addStab: ['obliques_r'],
   equipment: ['Leg extension machine (selectorized lever, one leg under the roller)'],

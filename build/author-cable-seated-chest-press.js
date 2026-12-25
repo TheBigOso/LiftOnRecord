@@ -1,4 +1,4 @@
-// Cable Seated Chest Press (GymVisual, Cable Seated Chest Press; movement reference only, the page could not be read):
+// Cable Seated Chest Press:
 // sitting tall on the end of a flat bench between two cable towers (no back support, the pad runs behind toward the
 // towers), feet flat in front (planted leg contacts). One D-handle in each hand, each on its own cable from its own pulley
 // at about shoulder height behind the athlete (tower_r behind on the right, tower_l behind on the left; the cables pass

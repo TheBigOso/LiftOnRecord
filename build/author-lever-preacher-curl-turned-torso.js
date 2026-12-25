@@ -1,4 +1,4 @@
-// Lever Preacher Curl (Turned Torso) (GymVisual; movement reference only, the page could not be read): one-arm curl on a
+// Lever Preacher Curl (Turned Torso): one-arm curl on a
 // lever preacher machine (prop kind 'lever_machine', type chest_press re-fitted: no back pad, a steep arm pad, levers with
 // a handle). The athlete sits with the trunk turned about 25 degrees to the left so the right upper arm lies straight down
 // the pad (sloping 50 degrees), armpit over its top edge; the machine is yawed to the arm's plane and the lever pivot put

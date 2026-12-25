@@ -11,14 +11,6 @@
       "Ankle-strap cable adduction",
       "Cable inner thigh sweep"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "4349",
-      "title": "Cable Hip Adduction",
-      "url": "https://gymvisual.com/videos/4349-cable-hip-adduction.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (adductors)",
     "secondaryBodyParts": [
@@ -144,11 +136,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #4349, Cable Hip Adduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/4349-cable-hip-adduction.html"
-      },
       {
         "id": "boren2011",
         "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

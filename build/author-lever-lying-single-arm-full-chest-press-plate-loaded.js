@@ -1,5 +1,5 @@
-// Lever Lying Single Arm Full Chest Press (plate loaded) (GymVisual #19857; movement reference only, the page could not
-// be read): lying on a flat bench (the barbell bench press base: head, upper back and buttocks on the pad, feet planted)
+// Lever Lying Single Arm Full Chest Press (plate loaded):
+// lying on a flat bench (the barbell bench press base: head, upper back and buttocks on the pad, feet planted)
 // under a plate-loaded iso-lateral press (prop kind 'lever_machine', type chest_press with no seat or back pad, plates on
 // the horns, only the right lever drawn). The right hand presses its handle through the full range, from beside the
 // middle of the chest (lever arc pivoting behind the head) to the arm extended over the shoulder; the left hand rests on
@@ -15,7 +15,7 @@ const B = require('./families/b5-cablepull');
 
 const ID = 'lever-lying-single-arm-full-chest-press-plate-loaded';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever Lying Single Arm Full Chest Press (plate loaded)', url: 'https://gymvisual.com/videos/19857-lever-lying-single-arm-full-chest-press-plate-loaded.html', uni: true, noCable: true,
+  id: ID, name: 'Lever Lying Single Arm Full Chest Press (plate loaded)', url: '', uni: true, noCable: true,
   aliases: ['Plate-loaded lying one-arm chest press', 'Iso-lateral lying press, single arm', 'Lying lever chest press (one arm, full range)'],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps'], equipment: ['Plate-loaded lying chest press machine'],
   difficulty: 'Beginner', mechanics: 'Compound', plane: 'Multiplanar',

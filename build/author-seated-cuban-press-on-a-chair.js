@@ -1,4 +1,4 @@
-// Seated Cuban Press on a Chair (GymVisual #24078; page not readable here, movement from the name and standard coaching):
+// Seated Cuban Press on a Chair:
 // sitting tall near the front of a chair, feet flat (planted), arms hanging with the knuckles forward. Three linked parts:
 // (1) an upright row: elbows lift out to the sides to shoulder height, forearms hanging, elbows bent 90 degrees; (2) the
 // upper arms turn out until the forearms point straight up (external rotation, palms forward); (3) press overhead. Then
@@ -11,7 +11,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-cuban-press-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Cuban Press on a Chair', aliases: ['Chair Cuban press', 'Seated Cuban rotation press', 'No-equipment Cuban press'],
-  ref: ['24078', 'https://gymvisual.com/videos/24078-seated-cuban-press-on-a-chair-male.html', 'Seated Cuban Press on a Chair', false],
+  ref: ['', '', 'Seated Cuban Press on a Chair', false],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Rotator cuff', 'Upper back'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Compound (shoulder abduction, external rotation and overhead press)', plane: 'Frontal',
   muscles: { target: ['lat_deltoid*', 'infraspinatus*'], synergist: ['ant_deltoid*', 'upper_traps*', 'serratus*', 'triceps*', 'pec*'], stabilizer: ['rhomboids_midtrap*', 'post_deltoid*', 'core'], lengthened: [] },
   notes: { lat_deltoid: 'Lifts the elbows out to the sides and presses overhead.', infraspinatus: 'Turns the forearms up (external rotation).', ant_deltoid: 'Helps press overhead.', upper_traps: 'Lifts and rotates the shoulder blades upward.', serratus: 'Rotates the shoulder blades upward overhead.', triceps: 'Straightens the elbows at the top.', pec: 'Upper chest fibres help raise the arms (catalog body part: chest).', rhomboids_midtrap: 'Steadies the shoulder blades.', post_deltoid: 'Helps turn the arm out.', core: 'Keeps the trunk tall.' },

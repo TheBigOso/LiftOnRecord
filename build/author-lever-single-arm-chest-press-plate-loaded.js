@@ -1,4 +1,4 @@
-// Lever Single Arm Chest Press (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on
+// Lever Single Arm Chest Press (plate loaded): seated on
 // a plate-loaded iso-lateral chest press (prop kind 'lever_machine', type chest_press, load 'plates'), back on the pad, feet
 // flat. Only the right lever is worked: the right hand presses its handle along the lever arc from beside the chest to the
 // arm extended; the left hand rests on the left thigh and the left lever stays on its stop. Authored on the right side

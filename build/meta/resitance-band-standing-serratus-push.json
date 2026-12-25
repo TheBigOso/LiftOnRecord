@@ -8,14 +8,6 @@
    "Band scapular protraction",
    "Standing band push-up plus"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20478",
-   "title": "Resitance Band Standing Serratus Push",
-   "url": "https://gymvisual.com/videos/20478-resitance-band-standing-serratus-push-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (serratus anterior)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20478, Resitance Band Standing Serratus Push, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20478-resitance-band-standing-serratus-push-female.html"
-   },
    {
     "id": "oliva2020",
     "title": "Oliva-Lozano and Muyor 2020, core muscle activity during physical fitness exercises: a systematic review (Int J Environ Res Public Health 17(12):4306)",

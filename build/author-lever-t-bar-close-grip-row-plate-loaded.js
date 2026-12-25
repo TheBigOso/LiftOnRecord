@@ -1,4 +1,4 @@
-// Lever T bar Close grip Row (plate loaded) (GymVisual #25636; movement reference only, the page could not be read):
+// Lever T bar Close grip Row (plate loaded):
 // standing bent over a plate-loaded T-bar row (prop kind 'lever_machine', type seated_row re-fitted: twin lever arms (moving together) from a
 // floor pivot behind the athlete running forward between the feet to a pair of close neutral handles, plates on a horn behind
 // the legs). Feet about hip width (planted leg contacts), knees bent about 25 degrees, hinged with a flat
@@ -15,7 +15,7 @@ const P = require('./families/b8-30');
 
 const ID = 'lever-t-bar-close-grip-row-plate-loaded';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever T bar Close grip Row (plate loaded)', url: 'https://gymvisual.com/videos/25636-lever-t-bar-close-grip-row-plate-loaded.html', noCable: true,
+  id: ID, name: 'Lever T bar Close grip Row (plate loaded)', url: '', noCable: true,
   aliases: ['Close-grip T-bar row machine', 'Plate-loaded T-bar row, neutral close grip', 'Standing lever T-bar row (V-grip)'],
   bodyPart: 'Back (lats, mid-back)', secondary: ['Biceps', 'Rear shoulders', 'Lower back'], equipment: ['Plate-loaded T-bar row machine', 'Weight plates'],
   difficulty: 'Intermediate', mechanics: 'Compound', plane: 'Sagittal',

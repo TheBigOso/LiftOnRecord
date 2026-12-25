@@ -1,4 +1,4 @@
-// Seated Abduction on a Chair (GymVisual #25376; page not readable here, movement from the name and standard coaching):
+// Seated Abduction on a Chair:
 // sitting tall near the front of a chair, hands resting on the thighs, knees and feet hip width. Open both knees out
 // to the sides (hip abduction with a little outward rotation) as far as is comfortable, the feet rolling out and lifting
 // just clear of the floor, pause, then bring the knees back together slowly. Both legs FK. Bilateral, symmetric.
@@ -7,7 +7,7 @@ const G = require('./families/gear-g3attach');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'seated-abduction-on-a-chair', name: 'Seated Abduction on a Chair', url: 'https://gymvisual.com/videos/25376-seated-abduction-on-a-chair-male.html',
+  id: 'seated-abduction-on-a-chair', name: 'Seated Abduction on a Chair', url: '',
   aliases: ['Seated hip abduction', 'Chair knee opens', 'Seated knee out'], bodyPart: 'Hips (gluteus medius)', secondary: ['Hips (gluteus maximus)'], equipment: ['Chair'],
   mechanics: 'Isolation (hip abduction and external rotation)', plane: 'Transverse', side: 'bilateral', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['glute_med_r', 'glute_med_l'], synergist: ['glute_max_r', 'glute_max_l'], stabilizer: ['core', 'hip_flexors_r', 'hip_flexors_l'], lengthened: ['adductors_r', 'adductors_l'] },

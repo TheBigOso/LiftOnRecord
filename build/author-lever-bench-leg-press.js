@@ -1,4 +1,4 @@
-// Lever Bench Leg Press (GymVisual; movement reference only, the page could not be read): lying back on a steeply reclined
+// Lever Bench Leg Press: lying back on a steeply reclined
 // bench-style leg press (prop kind 'sled', type leg_press, lever mode: the back pad 75 degrees back from vertical, a short
 // seat under the hips), hands on the side handles; both feet on a plate carried by a lever that swings up and away at
 // about 65 degrees to the floor. The knees go from nearly straight to about 95 degrees and back, the ball of each foot

@@ -1,5 +1,5 @@
-// Bodyweight Step-up Knee Raise on Stepbox (GymVisual #20538, page not readable; movement from the name and standard
-// coaching): stand facing a 40 cm step box, hands on hips. Place the right foot on the box and drive through it to stand
+// Bodyweight Step-up Knee Raise on Stepbox:
+// stand facing a 40 cm step box, hands on hips. Place the right foot on the box and drive through it to stand
 // up; instead of placing the left foot on the box, drive the left knee up to hip height (thigh level, toes up) and hold
 // briefly balanced on the right leg; then step the left foot back down behind and bring the right foot down beside it.
 // The right leg leads the whole loop (authored right; the player mirrors). Same solver and keys as author-step-up.js
@@ -9,7 +9,7 @@ const { r1, clone } = L;
 const { makeSingle, com, dorsiOf } = require('./families/single');
 const PK = require('./families/b8-56');
 const meta = PK.mkMeta('step-up', {
-  id: 'bodyweight-step-up-knee-raise-on-stepbox', name: 'Bodyweight Step-up Knee Raise on Stepbox', url: 'https://gymvisual.com/videos/20538-bodyweight-step-up-knee-raise-on-stepbox-female.html',
+  id: 'bodyweight-step-up-knee-raise-on-stepbox', name: 'Bodyweight Step-up Knee Raise on Stepbox', url: '',
   aliases: ['Step-up with knee drive', 'Box step-up to knee raise', 'Step-up knee-up'],
   exercise: { equipment: ['Body weight', 'Step box (about 40 cm)'], difficulty: 'Beginner' },
   labels: [null, null, 'Drive up, knee up', 'Knee raise', null, null, null],
@@ -98,7 +98,7 @@ set('Lead hip flexion', 'setup', `≈${Math.round(poses.stand.ch.hip_r.flex)}°`
 set('Lead knee while', 'setup', '–'); set('Lead knee while', 'peak', `≈${Math.round(F.kneeOf(Wr, 'r'))}° when the left toes touch down`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 0.65 s, drive and knee up 1.05 s, hold 0.55 s, step down 1.75 s, right foot down 0.75 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'pushA', 'drive', 'reach', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 const pk = PK.measureRange(ex, meta, { name: 'kneeFlexion', pad: 5 });
 const lim = require('./families/b6-12').limits(ex.poses); if (lim.length) { console.error('FAIL limits', lim.slice(0, 4)); process.exitCode = 1; }

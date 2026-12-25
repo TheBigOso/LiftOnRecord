@@ -1,4 +1,4 @@
-// Dumbbell Swing (GymVisual #336812): one dumbbell held vertically in both hands by the handle (plates above and below
+// Dumbbell Swing: one dumbbell held vertically in both hands by the handle (plates above and below
 // the hands; grip 'end' on the right hand, the left hand mirrored on the other side of the handle), feet wider than the
 // hips, toes out. Hike the dumbbell back between the legs with a hip hinge (flat back, knees soft), snap the hips forward
 // to stand tall so the straight arms float the dumbbell up to chest height, let it fall back into the next hinge. Two

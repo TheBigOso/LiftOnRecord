@@ -1,4 +1,4 @@
-// Lever T Bar Reverse Grip Row (GymVisual 22808; movement reference only, the page could not be read): the standing
+// Lever T Bar Reverse Grip Row: the standing
 // plate-loaded T-bar row: standing over the lever on the platform, feet hip width and planted, knees bent about 25 degrees,
 // hip hinge with a flat back until the trunk is about 40 degrees above level. Hands underhand (palms forward) on the handles
 // turned across the lever end (prop kind 'lever_machine', type seated_row re-fitted: pivot low on the floor ahead, plates on the
@@ -9,7 +9,7 @@ const B7 = require('./families/b7-01');
 const B8 = require('./families/b8-03');
 const meta = B7.metaFrom({
   id: 'lever-t-bar-reverse-grip-row', name: 'Lever T Bar Reverse Grip Row', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/22808-lever-t-bar-reverse-grip-row.html',
+  url: '',
   aliases: ['Underhand T-bar row', 'Reverse T-bar row', 'Supinated-grip plate-loaded T-bar row', 'Lever reverse T-bar row'],
   cues: ['Stand on the platform over the lever, feet hip width; bend the knees, hinge at the hips with a flat back until the trunk is about 40 degrees above level and take the handles underhand (palms forward), arms hanging straight.',
     'Breathe out and row the handles up toward the lower ribs, elbows driving back close to the sides.',

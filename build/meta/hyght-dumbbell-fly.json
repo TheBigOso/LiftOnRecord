@@ -7,14 +7,6 @@
       "Incline palms-up V fly",
       "Supinated incline dumbbell fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14642",
-      "title": "Hyght Dumbbell Fly",
-      "url": "https://gymvisual.com/videos/14642-hyght-dumbbell-fly.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and the weighttraining.guide description of the Hyght dumbbell fly (45-degree incline, palms up, dumbbells meeting high over the face in a V)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -177,11 +169,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14642, Hyght Dumbbell Fly, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/14642-hyght-dumbbell-fly.html"
-      },
       {
         "id": "wtguide",
         "title": "weighttraining.guide, Hyght dumbbell fly: exercise instructions (45-degree incline, palms facing up, dumbbells meeting in a V over the nose)",

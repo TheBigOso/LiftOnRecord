@@ -7,14 +7,6 @@
    "Plank pike and knee drive",
    "Pike climber combo"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20662",
-   "title": "Plank Pike to Climber",
-   "url": "https://gymvisual.com/videos/20662-plank-pike-to-climber-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20662, Plank Pike to Climber, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20662-plank-pike-to-climber-male.html"
-   },
    {
     "id": "ekstrom2007",
     "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

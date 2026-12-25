@@ -1,4 +1,4 @@
-// Barbell Muscle Clean (GymVisual #11805; page not readable here, movement from the name and standard coaching): a clean
+// Barbell Muscle Clean: a clean
 // from the floor with no rebend of the knees. Feet hip width, toes out 8 degrees, planted throughout (heels rise in the
 // extension); overhand grip just outside the legs (58 cm between the handle centres). First pull with the back angle held
 // to above the knees; full extension onto the balls of the feet with a shrug; the arms keep pulling the bar up close to the

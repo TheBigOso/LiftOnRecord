@@ -1,4 +1,4 @@
-// Dumbbell Rear Delt Fly (45 degrees) (GymVisual #12440; page not read, movement from the name): adjustable bench with the
+// Dumbbell Rear Delt Fly (45 degrees): adjustable bench with the
 // back pad at 45 degrees; straddle the seat and lie chest-down on the pad, chin just over the top, balls of the feet
 // planted behind (the chest-supported set-up of author-dumbbell-prone-w-raise.js, b7-14 prone45). The arms hang straight
 // down beside the pad, palms facing in, elbows soft. Both arms sweep out to the sides in a wide arc with a fixed soft elbow

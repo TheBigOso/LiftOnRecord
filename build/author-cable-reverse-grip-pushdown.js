@@ -1,4 +1,4 @@
-// Cable Reverse Grip Pushdown (GymVisual 13759; movement reference only, page not readable): standing facing a high
+// Cable Reverse Grip Pushdown: standing facing a high
 // pulley, feet hip width (planted leg contacts), knees soft, slight forward lean. A straight bar (cable 'bar', 50 cm)
 // held underhand (palms up), hands about 46 cm apart (about shoulder width). The upper arms stay pinned at the sides (shoulder plane and
 // elevation held) while the elbows straighten from about 95 degrees to nearly straight and bend back. The supinated

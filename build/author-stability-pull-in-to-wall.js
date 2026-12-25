@@ -1,4 +1,4 @@
-// Stability Pull In to Wall (GymVisual #24290; page not readable here, movement from the name and standard coaching): a
+// Stability Pull In to Wall: a
 // stability ball pull-in (knee tuck). High plank with the hands under the shoulders (planted) and the shins on top of a
 // 55 cm ball, body in one straight line; the knees pull in toward the chest (hips and knees flex, the hips rise a little)
 // while the ball rolls forward under the feet, squeeze, then the legs extend and the ball rolls back. The "to wall" part of

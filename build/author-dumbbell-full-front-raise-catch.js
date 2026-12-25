@@ -1,4 +1,4 @@
-// Dumbbell Full Front Raise Catch (GymVisual #23071; page not read, movement from the name): standing tall, feet hip
+// Dumbbell Full Front Raise Catch: standing tall, feet hip
 // width (planted), knees soft, dumbbells in front of the thighs with the palms facing each other. Both straight arms
 // (soft, fixed elbows) rise forward past shoulder height all the way to overhead (biceps by the ears), the dumbbells are
 // "caught" there with a short controlled hold, then lowered slowly the same way. Neutral grip throughout (thumbs lead on

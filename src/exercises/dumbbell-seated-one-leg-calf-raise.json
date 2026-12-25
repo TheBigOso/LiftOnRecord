@@ -11,14 +11,6 @@
       "Seated one-leg heel raise with dumbbell",
       "Seated single calf raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1901",
-      "title": "Dumbbell Seated One Leg Calf Raise",
-      "url": "https://gymvisual.com/animated-gifs/1901-dumbbell-seated-one-leg-calf-raise.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [],
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1901, Dumbbell Seated One Leg Calf Raise, animation (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/animated-gifs/1901-dumbbell-seated-one-leg-calf-raise.html"
-      },
       {
         "id": "heberlosier2012",
         "title": "Hébert-Losier, Schneiders, García, Sullivan & Simoneau 2012, influence of knee flexion angle and age on triceps surae muscle fatigue during heel raises (J Strength Cond Res 26(11))",

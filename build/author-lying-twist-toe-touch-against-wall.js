@@ -1,5 +1,5 @@
-// Lying Twist Toe Touch against Wall (GymVisual #17911; page not readable here, movement from the name and standard
-// coaching): supine with the buttocks close to a wall and both legs straight up resting on it (hips about 90 degrees,
+// Lying Twist Toe Touch against Wall:
+// supine with the buttocks close to a wall and both legs straight up resting on it (hips about 90 degrees,
 // heels and calves on the wall), arms resting out to the sides on the mat. Curl the head and shoulders up with a turn to the left and reach
 // the right hand up toward the left foot; lower; then turn right and reach the left hand toward the right foot. The other
 // arm stays on the mat. Pelvis and legs still (the legs rest on the wall). Built on core-a (lie, spine, neck) and b7-39

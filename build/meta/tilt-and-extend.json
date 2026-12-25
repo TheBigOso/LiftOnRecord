@@ -7,14 +7,6 @@
    "Supine pelvic tilt and leg slide",
    "Tilt and leg extend"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21416",
-   "title": "Tilt and Extend (male)",
-   "url": "https://gymvisual.com/videos/21416-tilt-and-extend-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (lower abdominals)",
   "secondaryBodyParts": [
@@ -138,11 +130,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21416, Tilt and Extend, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/21416-tilt-and-extend-male.html"
-   },
    {
     "id": "drysdale2004",
     "title": "Drysdale, Earl and Hertel 2004, surface EMG of the abdominal muscles during pelvic-tilt and abdominal-hollowing exercises (J Athl Train 39(1):32-36)",

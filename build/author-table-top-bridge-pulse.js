@@ -1,4 +1,4 @@
-// Table Top Bridge Pulse (GymVisual #19440; page not readable here, movement from the name and standard coaching):
+// Table Top Bridge Pulse:
 // reverse tabletop: sitting with the knees bent about 90 degrees and the feet flat (planted), hands on the floor behind
 // and outside the shoulders with the fingers toward the feet (planted), hips lifted until the trunk and thighs are about
 // level. From the top, drop the hips about 10 cm and drive them straight back up in short, quick pulses, squeezing the
@@ -8,7 +8,7 @@ const B = require('./families/b8-57');
 const { L, H, r1, deg, keys } = B;
 
 const meta = B.bm({
-  id: 'table-top-bridge-pulse', name: 'Table Top Bridge Pulse', url: 'https://gymvisual.com/videos/19440-table-top-bridge-pulse-female.html',
+  id: 'table-top-bridge-pulse', name: 'Table Top Bridge Pulse', url: '',
   aliases: ['Reverse tabletop hip pulse', 'Tabletop bridge pulses', 'Crab bridge pulse'], secondary: ['Thighs (hamstrings)', 'Shoulders (rear deltoids)', 'Arms (triceps)', 'Core'],
   mechanics: 'Isolation (hip extension), short-range pulses in a reverse tabletop', camera: 'threeQuarter', props: [B.MAT(-5, 190, 100)],
   muscles: { target: ['glute_max*'], synergist: ['hamstrings*', 'spinal_extensors*'], stabilizer: ['triceps*', 'post_deltoid*', 'rhomboids_midtrap*', 'core', 'quads*'] },

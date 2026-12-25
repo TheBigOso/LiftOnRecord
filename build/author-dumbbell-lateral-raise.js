@@ -1,4 +1,4 @@
-// Dumbbell Lateral Raise (GymVisual #033412): standing tall, feet about hip width (planted leg contacts), knees soft,
+// Dumbbell Lateral Raise: standing tall, feet about hip width (planted leg contacts), knees soft,
 // dumbbells beside the thighs with palms facing in and a slight elbow bend. The arms rise out to the sides in the scapular
 // plane (30 degrees in front of the frontal plane) to about shoulder height with the thumbs forward (neutral humerus),
 // 1.8 s up, 0.4 s pause, 2 s down (Coratella 2020 used 2-0.5-2). Bilateral, a dumbbell in each hand (handle grip).

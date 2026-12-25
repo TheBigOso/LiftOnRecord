@@ -1,5 +1,5 @@
-// Seated Underhand Arm Circle on a Chair (GymVisual #19653; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, feet flat (planted). Raise both straight arms out to the sides at
+// Seated Underhand Arm Circle on a Chair:
+// sitting tall near the front of a chair, feet flat (planted). Raise both straight arms out to the sides at
 // shoulder height with the palms turned up (underhand), then draw small, controlled circles with the hands, keeping the
 // arms at shoulder height; lower the arms at the end. Shoulder endurance with the arms held out (as in the library's arm
 // circles). Bilateral, symmetric.
@@ -7,7 +7,7 @@ const L = require('./lib');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'seated-underhand-arm-circle-on-a-chair', name: 'Seated Underhand Arm Circle on a Chair', url: 'https://gymvisual.com/videos/19653-seated-underhand-arm-circle-on-a-chair-male.html',
+  id: 'seated-underhand-arm-circle-on-a-chair', name: 'Seated Underhand Arm Circle on a Chair', url: '',
   aliases: ['Seated palms-up arm circles', 'Chair arm circles'], bodyPart: 'Shoulders (side deltoids)', secondary: ['Upper back', 'Rotator cuff'], equipment: ['Chair'],
   mechanics: 'Isolation (shoulder abduction hold with circumduction)', plane: 'Frontal', side: 'bilateral', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['lat_deltoid_r', 'lat_deltoid_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'post_deltoid_r', 'post_deltoid_l', 'upper_traps_r', 'upper_traps_l', 'infraspinatus_r', 'infraspinatus_l'], stabilizer: ['serratus_r', 'serratus_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l'] },

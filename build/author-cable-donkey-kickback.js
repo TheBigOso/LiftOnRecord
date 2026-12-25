@@ -1,4 +1,4 @@
-// Cable Donkey Kickback (GymVisual #15173, movement reference only): on all fours on a mat (hands under the shoulders,
+// Cable Donkey Kickback: on all fours on a mat (hands under the shoulders,
 // knees under the hips), an ankle strap on the right ankle clipped to a low pulley behind the athlete. Keeping the right knee
 // bent about 90 degrees, the hip extends against the cable until the thigh is level with the floor (sole toward the
 // ceiling); short squeeze, controlled return until the knee hovers just over the mat. Pelvis and trunk stay still.
@@ -14,7 +14,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'cable-donkey-kickback', name: 'Cable Donkey Kickback', url: 'https://gymvisual.com/videos/15173-cable-donkey-kickback-male.html',
+  id: 'cable-donkey-kickback', name: 'Cable Donkey Kickback', url: '',
   aliases: ['Quadruped cable kickback', 'Ankle-strap donkey kick', 'Kneeling cable glute kickback'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_l', 'serratus_r', 'serratus_l', 'triceps_r', 'triceps_l'], lengthened: ['hip_flexors_r'] },

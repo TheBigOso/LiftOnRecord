@@ -1,5 +1,5 @@
-// Barbell Elevated Heel Clean Grip Squat (GymVisual #20951; page not readable here, movement from the name and standard
-// coaching): front squat with both heels on a low block (balls of the feet on the floor, feet pitched about 15 degrees
+// Barbell Elevated Heel Clean Grip Squat:
+// front squat with both heels on a low block (balls of the feet on the floor, feet pitched about 15 degrees
 // heel-up). Bar in the clean-grip front rack: across the front delts against the throat, resting in the fingers with the
 // hands just outside the shoulders, elbows high and forward, wrists extended (b5-extra frontRack, solved once relative to
 // the upper trunk so the bar rides with the trunk and the grip width is constant). Feet about hip width (ankle centres 28
@@ -32,7 +32,7 @@ ex.props = [RACK.prop(), block, EQ.rack({ x: RACK_X, hookY: HOOK_Y, height: 200,
 let arms = { d: 1e9 };
 const sw = X.barSweep(ex, { grip: RACK.grip, skip: /^(hand|thumb|forearm)_|^deltoid_/, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W) => { const c = P5.shapesClear(W, ['upperarm_r', 'forearm_r'], ['thigh_r', 'quad_r', 'thigh_l', 'quad_l']); if (c.d < arms.d) arms = { d: +c.d.toFixed(2), a: c.a, b: c.b }; } });
 const rest = X.barSweep(ex, { grip: RACK.grip, n: 150 }).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = Wt.ankle_r.p[0] + 6;
 set('Heel block', 'setup', `${block.size[1]} cm block under the heels, feet ${HEEL}° heel-up with the balls of the feet on the floor`); set('Heel block', 'peak', `Unchanged; peak ankle dorsiflexion ${d(r.dorsi)} relative to the foot`);
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');

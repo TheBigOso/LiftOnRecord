@@ -1,4 +1,4 @@
-// Prone Incline YWAT (GymVisual #22188, page not readable; movement from the name and standard coaching): lying face down
+// Prone Incline YWAT: lying face down
 // on an adjustable bench set to 45 degrees, chest on the pad, chin just over the top, on the balls of the feet. From the
 // arms hanging down, raise straight arms into a Y (overhead and out, thumbs up), back down; pull the elbows back and down
 // into a W (shoulder blades squeezed); back down; sweep the straight arms back beside the hips into an A; back down; and
@@ -20,7 +20,7 @@ const cue = { Y: 'Raise the straight arms up and out into a Y, thumbs up, in lin
 names.forEach(([k, lab], i) => phases.push([`${k}`, lab, +(0.6 + i * SEG).toFixed(2), +(0.6 + (i + 1) * SEG).toFixed(2), 'exhale', 0.9, `${cue[k]} Lower back to hanging.`]));
 phases.push(['rest', 'Arms hanging', +(0.6 + 4 * SEG).toFixed(2), +(0.6 + 4 * SEG + 0.5).toFixed(2), 'natural', 0.2, 'Relax the arms down, then repeat the sequence.']);
 const meta = F8.spec({
-  id: ID, name: 'Prone Incline YWAT', url: 'https://gymvisual.com/videos/22188-prone-incline-ywat.html', camera: 'threeQuarter',
+  id: ID, name: 'Prone Incline YWAT', url: '', camera: 'threeQuarter',
   aliases: ['Incline Y-W-A-T raises', 'Chest-supported YWAT', 'Prone incline letter raises'], bodyPart: 'Shoulders', secondary: ['Upper back (lower and middle trapezius, rhomboids)', 'Rotator cuff'],
   equipment: ['Body weight', 'Adjustable bench'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder raises in four positions, chest supported)', plane: 'Multiplanar',
   muscles: { target: ['rhomboids_midtrap*', 'post_deltoid*'], synergist: ['infraspinatus*', 'lat_deltoid*', 'upper_traps*'], stabilizer: ['serratus*', 'spinal_extensors*', 'triceps*'] },

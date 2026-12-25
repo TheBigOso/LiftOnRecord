@@ -11,14 +11,6 @@
       "Kneeling barbell reverse wrist curl",
       "Bench barbell wrist extension, palms down"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5119",
-      "title": "Barbell Palms Down Wrist Curl Over A Bench",
-      "url": "https://gymvisual.com/videos/5119-barbell-palms-down-wrist-curl-over-a-bench.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms (wrist flexors)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       "spinal_extensors_l": "Keep the back long in the forward lean."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5119, Barbell Palms Down Wrist Curl Over A Bench, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5119-barbell-palms-down-wrist-curl-over-a-bench.html"
-      },
       {
         "id": "ryu1991",
         "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

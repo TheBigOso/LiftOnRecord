@@ -11,14 +11,6 @@
       "Side-lying hip internal rotation",
       "Reverse clam"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20732",
-      "title": "Side Lying Reverse Clamshell",
-      "url": "https://gymvisual.com/videos/20732-side-lying-reverse-clamshell-female.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (gluteus medius)",
     "secondaryBodyParts": [
@@ -127,13 +119,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20732, Side Lying Reverse Clamshell, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20732-side-lying-reverse-clamshell-female.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or cramping occurs.",

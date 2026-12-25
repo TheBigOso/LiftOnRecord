@@ -1,5 +1,5 @@
-// Cable Split Stance Single Arm Row (GymVisual 18146; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): split stance facing a cable column, left foot forward and right foot back,
+// Cable Split Stance Single Arm Row:
+// split stance facing a cable column, left foot forward and right foot back,
 // knees soft (planted leg contacts, b5-bandpush staggered), trunk tall. The right hand holds a D-handle on a cable from a
 // pulley at about lower-chest height, in line with the right shoulder, the arm reaching long; the left hand rests on the
 // hip. Row the elbow straight back close to the side until the hand reaches the lower ribs, shoulder blade drawn back,

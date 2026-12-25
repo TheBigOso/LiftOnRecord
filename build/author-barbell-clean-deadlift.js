@@ -1,4 +1,4 @@
-// Barbell Clean Deadlift (GymVisual #11616; page not readable here, movement from the name and standard coaching): a
+// Barbell Clean Deadlift: a
 // deadlift from the clean start position. Feet about hip width (ankle centres 26 cm apart), toes out 8 degrees, bar over
 // mid-foot; clean grip just outside the legs (58 cm between the handle centres), arms straight. Hips start lower than in a
 // conventional deadlift (knees about 88 degrees) with the chest up and the shoulders over the bar; the knees move back as

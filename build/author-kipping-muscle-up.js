@@ -1,4 +1,4 @@
-// Kipping Muscle Up (GymVisual #2056, animated GIF; page not readable here, movement from the name and standard coaching):
+// Kipping Muscle Up:
 // hang from a free-standing pull-up bar with an overhand grip a little wider than the shoulders; swing from an arch to a
 // hollow with straight arms (kip), pull the bar toward the hips leaning back, roll the wrists over the bar and throw the
 // chest over it into the bottom of a dip, press to straight-arm support with the bar at the hips, hold, then lower back

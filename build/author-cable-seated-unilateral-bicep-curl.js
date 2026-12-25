@@ -1,4 +1,4 @@
-// Cable Seated Unilateral Bicep Curl (GymVisual 21291; movement reference only, page not readable): seated tall on a box
+// Cable Seated Unilateral Bicep Curl: seated tall on a box
 // facing a low pulley set in front and a little out to the right, feet flat on the floor (planted leg contacts), left
 // hand on the hip. The right hand holds a D-handle with the palm up (supinated). The upper arm stays pinned at the side,
 // just outside the thigh, while the elbow bends, bringing the handle from beside the knee line up to the front of the
@@ -9,7 +9,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-seated-unilateral-bicep-curl';
 const meta = P.meta({
-  id: ID, name: 'Cable Seated Unilateral Bicep Curl', url: 'https://gymvisual.com/animated-gifs/21291-cable-seated-unilateral-bicep-curl.html',
+  id: ID, name: 'Cable Seated Unilateral Bicep Curl', url: '',
   aliases: ['Seated one-arm cable curl', 'Single-arm seated cable biceps curl', 'Seated D-handle cable curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Box or bench seat'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal', uni: true,

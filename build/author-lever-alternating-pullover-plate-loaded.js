@@ -1,5 +1,5 @@
-// Lever Alternating Pullover (plate loaded) (GymVisual #20726; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): seated on a plate-loaded iso-lateral pullover machine (prop kind
+// Lever Alternating Pullover (plate loaded):
+// seated on a plate-loaded iso-lateral pullover machine (prop kind
 // 'lever_machine', type chest_press re-fitted: seat and slightly reclined back pad, one lever per side whose pivot sits on
 // the shoulder axis, a vertical handle on each lever end), feet flat. Each handle rides an arc about the shoulder: from the
 // arm reaching up overhead (elbow a little bent, lats stretched) the handle is pulled forward and down in a wide arc to in
@@ -14,7 +14,7 @@ const G3 = require('./families/gear-g3m');
 const F = require('./families/b8-29');
 const ENV = (k, d) => +(process.env[k] ?? d);
 const m0 = F.meta('lever-lying-t-bar-row', {
-  id: 'lever-alternating-pullover-plate-loaded', name: 'Lever Alternating Pullover (plate loaded)', url: 'https://gymvisual.com/videos/20726-lever-alternating-pullover-plate-loaded.html',
+  id: 'lever-alternating-pullover-plate-loaded', name: 'Lever Alternating Pullover (plate loaded)', url: '',
   aliases: ['Iso-lateral pullover machine, alternating', 'Plate-loaded alternating pullover', 'Machine pullover, one arm at a time'],
   exercise: { equipment: ['Plate-loaded iso-lateral pullover machine (seat, back pad, levers pivoting at shoulder height)', 'Weight plates'], laterality: 'Bilateral (alternating)', mechanics: 'Isolation (shoulder extension)', bodyPart: 'Back (latissimus dorsi)', secondaryBodyParts: ['Chest (lower)', 'Triceps (long head)', 'Core'] },
   cues: [
@@ -39,7 +39,7 @@ m0.exercise.kinematics = [
   { measure: 'Tempo', setup: '', peak: '', norm: 'About 1.3 s down and 2 s up per arm (clinical opinion)', sources: [] },
 ];
 m0.checks = { plantedContacts: ['leg_r', 'leg_l'], stillJoints: [], measure: { name: 'hipFlexion', min: 0, max: 180 }, floorTolerance: 0.5 };
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-pullover-plate-loaded.json'), JSON.stringify(m0, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-pullover-plate-loaded.json'), JSON.stringify(require('./clean-meta')(m0), null, 1));
 delete require.cache[require.resolve('./meta/lever-alternating-pullover-plate-loaded.json')];
 const meta = require('./meta/lever-alternating-pullover-plate-loaded.json');
 const RAD = ENV('RAD', 52), TH0 = ENV('TH0', 30), TH1 = ENV('TH1', 178), D2R = Math.PI / 180;
@@ -67,5 +67,5 @@ const am = F.altMeta(clone(meta));
 ex.timeline = Object.assign({}, ex.timeline, { phases: am.timeline.phases }); ex.activation = am.activation;
 ex.guides = [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.5, to: 1.8, label: 'Right handle sweeps down' }];
 const mm = clone(meta); mm.camera = ex.camera; mm.timeline = ex.timeline; mm.activation = ex.activation; mm.guides = ex.guides;
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-pullover-plate-loaded.json'), JSON.stringify(mm, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-pullover-plate-loaded.json'), JSON.stringify(require('./clean-meta')(mm), null, 1));
 F.finishVariant(ex, 'Lever Alternating Pullover (plate loaded)', { measurePad: 5 });

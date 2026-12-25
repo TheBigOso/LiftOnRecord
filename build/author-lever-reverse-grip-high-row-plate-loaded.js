@@ -1,4 +1,4 @@
-// Lever Reverse Grip High Row (plate loaded) (GymVisual; movement reference only, the page could not be read): seated
+// Lever Reverse Grip High Row (plate loaded): seated
 // in a plate-loaded iso-lateral high row (prop kind 'lever_machine', type pulldown re-fitted), thighs under the roller pad,
 // feet flat. Palms facing back (underhand) on horizontal handles set high and in front: from the arms reaching up and
 // forward at about 45 degrees the handles ride the lever arc down and back to the lower chest, elbows driving down and back
@@ -11,7 +11,7 @@ const G3 = require('./families/gear-g3m');
 const B = require('./families/b8-05');
 const m = B.meta({
   id: 'lever-reverse-grip-high-row-plate-loaded', name: 'Lever Reverse Grip High Row (plate loaded)', base: 'lever-front-pulldown',
-  url: 'https://gymvisual.com/videos/14187-lever-reverse-grip-high-row-plate-loaded.html',
+  url: '',
   aliases: ['Plate-loaded underhand high row', 'Iso-lateral high row, palms up', 'Machine reverse-grip high row'],
   equipment: ['Plate-loaded high row machine (iso-lateral lever arms from a high pivot, thigh roller pad, horizontal handles)', 'Weight plates'],
   cues: ['Sit with the thighs under the roller and the feet flat; reach up and forward and take both handles palms facing you.', 'Breathe out and pull the handles down and back to the lower chest, elbows driving back past the trunk.', 'Squeeze the shoulder blades down and together with the chest up.', 'Breathe in and let the handles rise forward along their arc until the arms are long.', 'Let the shoulder blades reach up and forward a little without losing the seat, then pull again.'],

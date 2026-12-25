@@ -1,5 +1,5 @@
-// Seating Alternate Leg Abduction and Extension (GymVisual #20578; page not readable here, movement from the name and
-// standard coaching): sitting tall on the end of a flat bench (a chair works the same), feet flat hip width, hands on the
+// Seating Alternate Leg Abduction and Extension:
+// sitting tall on the end of a flat bench (a chair works the same), feet flat hip width, hands on the
 // bench beside the hips (planted). Straighten the right knee until the leg is level, take the straight leg out to the side
 // (hip abduction about 30 degrees), bring it back to the middle, bend the knee and set the foot down; then the left leg.
 // Both sides in one loop (alternating). Seated base: gear-g3attach seatedBase; a moving leg hands over to FK on a key
@@ -9,7 +9,7 @@ const { L, V, r1, clone, H } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'seating-alternate-leg-abduction-and-extension', name: 'Seating Alternate Leg Abduction and Extension', url: 'https://gymvisual.com/videos/20578-seating-alternate-leg-abduction-and-extension-male.html',
+  id: 'seating-alternate-leg-abduction-and-extension', name: 'Seating Alternate Leg Abduction and Extension', url: '',
   aliases: ['Seated alternating knee extension and leg out', 'Seated leg extension to abduction', 'Chair leg extension and side reach'],
   bodyPart: 'Hips (abductors)', secondary: ['Thighs (quadriceps)', 'Hip flexors', 'Core'], equipment: ['Body weight', 'Flat bench or chair'],
   difficulty: 'Beginner', mechanics: 'Compound (knee extension and hip abduction)', plane: 'Multiplanar', laterality: 'Bilateral, alternating', side: 'bilateral',

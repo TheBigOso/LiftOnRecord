@@ -1,6 +1,6 @@
-// g3-lower meta specs (read by build/gen-g3lower-meta.js). Each entry: id, name, url (GymVisual, movement reference
-// only), base (the meta it starts from) and the changes from that base.
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}.html`;
+// g3-lower meta specs (read by build/gen-g3lower-meta.js). Each entry: id, name, url,
+// base (the meta it starts from) and the changes from that base.
+const GV = (n, slug) => '';
 const SMITH = ['Smith machine'];
 const SMITH_CAUTIONS = [
   'Set the safety stops just under the lowest bar position before the first rep; the bar cannot go lower than them.',

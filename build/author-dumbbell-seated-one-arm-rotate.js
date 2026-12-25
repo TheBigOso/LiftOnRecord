@@ -1,4 +1,4 @@
-// Dumbbell Seated One Arm Rotate (GymVisual #1900, page not readable here: movement from the name and standard coaching).
+// Dumbbell Seated One Arm Rotate.
 // Seated on the end of a flat bench, feet flat, leaning forward so the right forearm lies along the top of the right
 // thigh with the hand just past the knee, holding a light dumbbell upright (thumb up). The forearm stays still on the
 // thigh; only the forearm rotates: turn the palm down (pronation), then all the way over to palm up (supination), and
@@ -7,7 +7,7 @@
 const F = require('./families/b6-05');
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-seated-one-arm-rotate', name: 'Dumbbell Seated One Arm Rotate', url: 'https://gymvisual.com/animated-gifs/1900-dumbbell-seated-one-arm-rotate.html',
+  id: 'dumbbell-seated-one-arm-rotate', name: 'Dumbbell Seated One Arm Rotate', url: '',
   aliases: ['Seated dumbbell forearm rotation', 'One-arm dumbbell pronation-supination', 'Seated forearm twist with a dumbbell'],
   bodyPart: 'Forearms (pronators and supinators)', secondary: ['Grip'], equipment: ['Dumbbell', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (forearm pronation and supination)', plane: 'Transverse',

@@ -1,4 +1,4 @@
-// Dumbbell Prone Incline Curl (GymVisual #037412): adjustable bench with the back pad at 45 degrees. Straddle the seat and lie
+// Dumbbell Prone Incline Curl: adjustable bench with the back pad at 45 degrees. Straddle the seat and lie
 // chest-down on the pad, chin just over the top, balls of the feet planted behind (the batch 3 chest-supported row setup).
 // The arms hang straight down outside the pad, palms forward (supinated); both forearms curl about the elbow hinge toward
 // the shoulders while the upper arms stay vertical; short squeeze, slow lower. Bilateral.

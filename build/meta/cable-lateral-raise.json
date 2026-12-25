@@ -3,14 +3,6 @@
   "id": "cable-lateral-raise",
   "name": "Cable Lateral Raise",
   "aliases": ["One-arm cable lateral raise", "Single-arm cable side raise", "Cross-body cable lateral raise"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "",
-   "title": "Cable Lateral Raise",
-   "url": "https://gymvisual.com/videos/5015-cable-lateral-raise.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (lateral deltoid)",
   "secondaryBodyParts": ["Upper back (trapezius)", "Core"],
@@ -61,7 +53,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "About 2 s up, a short pause, 2 s down (clinical opinion; Coratella 2020 used 2-0.5-2 with dumbbells)", "sources": ["coratella2020"]}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Cable Lateral Raise, video (movement reference)", "url": "https://gymvisual.com/videos/5015-cable-lateral-raise.html"},
    {"id": "coratella2020", "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7503819/"},
    {"id": "campos2020", "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706677/"},
    {"id": "impinge2014", "title": "Characteristics of shoulder impingement in the recreational weight-training population (J Strength Cond Res 2014;28(4):1081-1089, PubMed 24077379)", "url": "https://pubmed.ncbi.nlm.nih.gov/24077379/"}

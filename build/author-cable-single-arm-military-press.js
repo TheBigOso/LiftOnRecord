@@ -1,4 +1,4 @@
-// Cable Single Arm Military Press (GymVisual 21876; movement reference only, page not readable): standing tall with a
+// Cable Single Arm Military Press: standing tall with a
 // low pulley about a metre out to the right and a little behind, feet hip width (planted leg contacts), knees soft, left hand on the
 // hip. The right hand holds a D-handle at the front of the shoulder, palm turned half in (semi-neutral), elbow under the hand. The hand presses
 // straight up until the arm is long overhead, then lowers to the shoulder under control. Trunk stays upright (no lean
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-single-arm-military-press';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Single Arm Military Press', url: 'https://gymvisual.com/videos/21876-cable-single-arm-military-press-male.html',
+  id: ID, name: 'Cable Single Arm Military Press', url: '',
   aliases: ['Standing one-arm cable overhead press', 'Single-arm cable shoulder press', 'Cable unilateral military press'],
   bodyPart: 'Shoulders (anterior and lateral deltoid)', secondary: ['Triceps', 'Core (anti-side-bend)'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (push)', plane: 'Sagittal', uni: true,

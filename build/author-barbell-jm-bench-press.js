@@ -1,4 +1,4 @@
-// Barbell JM-Bench Press (GymVisual #4992, Barbell JM-Bench Press): lying on a flat bench (the barbell bench press base: glutes
+// Barbell JM-Bench Press: lying on a flat bench (the barbell bench press base: glutes
 // on the seat, upper back and head on the pad, shoulder blades set, feet planted). Overhand grip a little inside shoulder
 // width (34 cm between the handle centres), elbows tucked over the shoulders. A hybrid of the close-grip press and the
 // skull crusher: as the elbows bend, the upper arms tilt down toward the feet (to about 45 degrees from vertical) so the

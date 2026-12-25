@@ -1,4 +1,4 @@
-// Seated Dumbbell Lateral Raise (GymVisual #039612): seated tall on the end of a flat bench (no back support), thighs on the
+// Seated Dumbbell Lateral Raise: seated tall on the end of a flat bench (no back support), thighs on the
 // seat, feet flat and a little wider than the hips (planted leg contacts). Dumbbells hang beside the bench, palms in, elbows
 // soft; the arms rise out to the sides in the scapular plane (30 degrees in front of the frontal plane) to about shoulder
 // height with the thumbs forward: 1.8 s up, 0.4 s pause, 2 s down (Coratella 2020 used 2-0.5-2). Bilateral, handle grip.

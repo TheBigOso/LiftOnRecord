@@ -11,14 +11,6 @@
       "Dumbbell T raise from the front",
       "Squat to iron cross"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5042",
-      "title": "Dumbbell Iron Cross",
-      "url": "https://gymvisual.com/videos/5042-dumbbell-iron-cross.html",
-      "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (dumbbells together in front, quarter squat, rise and sweep out to a T).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5042, Dumbbell Iron Cross, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5042-dumbbell-iron-cross.html"
-      },
       {
         "id": "schoenfeld2013",
         "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

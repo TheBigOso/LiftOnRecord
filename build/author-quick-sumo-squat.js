@@ -1,4 +1,4 @@
-// Quick Sumo Squat (GymVisual #20014; page not readable here, movement from the name and standard coaching): wide stance
+// Quick Sumo Squat: wide stance
 // (about 1.5x shoulder width), toes out 30 degrees, hands clasped at the chest. Fast, controlled reps: about 0.7 s down
 // with the hips sitting straight down between the heels to thighs about parallel, no pause, about 0.6 s up, straight into
 // the next rep. Both feet planted throughout (constant IK targets). Bilateral. Poses and checks reused from
@@ -6,7 +6,7 @@
 const L = require('./lib');
 const { R, V, Q, rig, r1, clone } = L;
 const meta = require('./families/b8-28-meta').derive('three-second-sumo-squat', {
-  id: 'quick-sumo-squat', name: 'Quick Sumo Squat', url: 'https://gymvisual.com/videos/20014-quick-sumo-squat-male.html',
+  id: 'quick-sumo-squat', name: 'Quick Sumo Squat', url: '',
   aliases: ['Fast sumo squat', 'Speed sumo squat', 'Bodyweight sumo squat (fast tempo)'],
   ex: { prescription: { sets: '2-4', reps: '15-25 or 20-30 s', tempo: 'Fast and controlled: about 0.7 s down, about 0.6 s up, no pause', frequency: '2-3 times a week, or as a warm-up or conditioning circuit', progression: 'More reps or a longer interval, then hold a kettlebell or dumbbell at the chest' },
     breathing: { pattern: 'Breathe rhythmically: in on the way down, out on the way up.', cadence: 'One breath per rep, about 1.5 s each' } },
@@ -169,7 +169,7 @@ set('Trunk inclination', 'peak', `≈${Math.round(trunkLean(Wb))}° forward`);
 set('Knee line', 'peak', `Knee ${line[1].toFixed(1)} cm outside the foot's long axis at the bottom; at most ${Math.abs(line[0]).toFixed(1)} cm inside it early in the descent (knee under 45°)`);
 set('Tempo', 'setup', `Stand ${PH.setup.end} s`);
 set('Tempo', 'peak', `${r1(PH.lower.end - PH.lower.start)} s down, ${r1(PH.bottom.end - PH.bottom.start)} s turn, ${r1(PH.rise.end - PH.rise.start)} s up, straight into the next rep`);
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 // rig v2: keep leg angles in (-180, 180] (the IK can land a full turn away)
 for (const q of Object.values(ex.poses)) for (const j of ['hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l']) for (const c in (q.ch[j] || {})) if (Math.abs(q.ch[j][c]) > 180) q.ch[j][c] = Math.round(L.wrap(q.ch[j][c]) * 1e6) / 1e6;
 L.write(ex);

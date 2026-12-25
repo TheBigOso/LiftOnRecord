@@ -1,5 +1,5 @@
-// EZ-Bar Lying Close Grip Triceps Extension behind Head (GymVisual #25924; page not readable here, movement from the name
-// and standard coaching): lying along a flat bench with the head near its end, glutes on the seat, feet planted (b3-chest
+// EZ-Bar Lying Close Grip Triceps Extension behind Head:
+// lying along a flat bench with the head near its end, glutes on the seat, feet planted (b3-chest
 // benchBase, as author-ez-bar-lying-straight-arms-pullover.js). Both hands hold an EZ curl bar overhand on the inner
 // cambers (close grip, 30 cm between the grip points). The upper arms are angled back past vertical toward the head (about
 // 50 degrees) and stay there; from the arms straight, only the elbows bend, lowering the bar in an arc behind the head

@@ -1,4 +1,4 @@
-// Barbell Rollout (GymVisual "Barbell Rollout", movement reference only): kneeling on a thin mat, knees under the hips about
+// Barbell Rollout: kneeling on a thin mat, knees under the hips about
 // 20 cm apart, toes tucked; a loaded barbell on the floor in front, resting on its plates (45 cm), overhand grip about
 // shoulder width (50 cm handle centres), arms straight. Brace, then roll the bar forward on its plates: the thighs tilt
 // forward about the planted knees, the hips extend and the trunk lowers toward level while the straight arms reach overhead

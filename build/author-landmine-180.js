@@ -1,4 +1,4 @@
-// Landmine 180 (GymVisual #4257; page not readable here, movement from the name and standard coaching): standing tall,
+// Landmine 180: standing tall,
 // feet wide and planted, facing a landmine pivot on the floor; both hands hold the end of the bar's sleeve at arm's length
 // in front of the chest (right hand at the end, left hand just behind it, one plate on the sleeve). The bar end sweeps in
 // an arc down to the outside of the right hip and back up through the middle, then down to the left hip and back; the

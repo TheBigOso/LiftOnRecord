@@ -1,5 +1,5 @@
-// Lever Seated Squat (GymVisual 22796; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): a seated-start squat machine (drawn with the hack-squat sled, prop kind 'sled', type
+// Lever Seated Squat:
+// a seated-start squat machine (drawn with the hack-squat sled, prop kind 'sled', type
 // hack_squat): the back on a strongly reclined pad (about 50 degrees from vertical) with the shoulder pads over the
 // shoulders, feet on a platform tilted toes-up in front, hands on the carriage handles. From the legs nearly straight the
 // carriage slides down until the athlete is almost sitting (knees about 105 degrees), pause, then drive back up. The

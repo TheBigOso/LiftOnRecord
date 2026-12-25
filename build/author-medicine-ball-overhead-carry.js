@@ -1,5 +1,5 @@
-// Medicine Ball Overhead Carry (GymVisual #25066, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): a medicine ball pressed overhead in both hands (arms straight, hands on its
+// Medicine Ball Overhead Carry:
+// a medicine ball pressed overhead in both hands (arms straight, hands on its
 // sides, biceps by the ears), ribs down and trunk tall. Walk forward with controlled steps (a half step, three full steps
 // and a closing step, about 1 m), keeping the ball stacked over the shoulders, then stand with the feet together; the
 // loop restarts at the start mark. Planted feet use flat contacts; each step rolls the back foot onto its ball before it
@@ -12,7 +12,7 @@ const { V, r1 } = L;
 const P = require('./families/b4-power');
 const ID = 'medicine-ball-overhead-carry';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Overhead Carry', url: 'https://gymvisual.com/videos/25066-medicine-ball-overhead-carry-male.html', refTitle: 'Medicine Ball Overhead Carry',
+  id: ID, name: 'Medicine Ball Overhead Carry', url: '', refTitle: 'Medicine Ball Overhead Carry',
   aliases: ['Med ball overhead walk', 'Overhead ball carry', 'Two-hand overhead carry'], bodyPart: 'Thighs', secondary: ['Shoulders', 'Waist'], equipment: ['Medicine ball'],
   mechanics: 'Compound (loaded carry)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: [...G.both('quads'), ...G.both('glute_max'), 'core'], synergist: [...G.both('ant_deltoid'), ...G.both('upper_traps'), ...G.both('triceps'), ...G.both('calves')], stabilizer: [...G.both('serratus'), ...G.both('glute_med'), ...G.both('obliques'), ...G.both('spinal_extensors')], lengthened: [] },

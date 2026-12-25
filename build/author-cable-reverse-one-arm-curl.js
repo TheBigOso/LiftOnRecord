@@ -1,4 +1,4 @@
-// Cable Reverse One Arm Curl (GymVisual; movement reference only, the page could not be read): standing tall facing a low
+// Cable Reverse One Arm Curl: standing tall facing a low
 // pulley, feet about hip width (planted leg contacts), knees soft, left hand on the hip. The right hand holds a D-handle
 // (cable attachment 'handle') overhand, palm facing back and knuckles forward; the cable runs forward and down to the
 // pulley at the hand's line. The upper arm stays pinned at the side while the elbow bends from nearly straight to about
@@ -15,7 +15,7 @@ const B = require('./families/b5-cablearms');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'cable-reverse-one-arm-curl', name: 'Cable Reverse One Arm Curl', base: 'cable-one-arm-biceps-curl',
-  url: 'https://gymvisual.com/videos/19554-cable-reverse-one-arm-curl.html',
+  url: '',
   aliases: ['Single-arm cable reverse curl', 'One-arm overhand cable curl', 'Cable pronated curl, one arm'],
   set: {
     'exercise.bodyPart': 'Forearms',
@@ -37,7 +37,7 @@ const meta = B7.metaFrom({
 for (const k of Object.keys(meta.activation)) if (!['forearm_extensors_r', 'biceps_r', 'forearm_flexors_r', 'ant_deltoid_r', 'core', 'obliques_l'].includes(k)) delete meta.activation[k];
 if (!meta.activation.forearm_extensors_r) meta.activation.forearm_extensors_r = meta.activation.biceps_r.map(([t, v]) => [t, +(0.9 * v).toFixed(3)]);
 meta.activation.biceps_r = meta.activation.biceps_r.map(([t, v]) => [t, +(0.75 * v).toFixed(3)]);
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', 'cable-reverse-one-arm-curl.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', 'cable-reverse-one-arm-curl.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 // reverse-grip keys: the curlKeys solve (build/families/b5-cablearms.js) with the palm turned to face back / down
 const DEG = Math.PI / 180;
 const palmDn = (ua, flex) => { const b = (ua + flex) * DEG; return [-Math.cos(b), -Math.sin(b), 0]; };

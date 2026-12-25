@@ -1,4 +1,4 @@
-// Dumbbell Overhead Carry (GymVisual #354812, Dumbbell Single Arm Overhead Carry), right arm: one dumbbell locked out
+// Dumbbell Overhead Carry, right arm: one dumbbell locked out
 // overhead (neutral grip, biceps by the ear, dumbbell over the shoulder), the free arm relaxed at the side. Walk forward
 // tall and braced with controlled steps (a half step, three full steps and a closing step, about 1 m), then stand
 // with the feet together; the loop restarts at the start mark. Planted feet use flat contacts; each step rolls the back

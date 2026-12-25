@@ -1,4 +1,4 @@
-// Cable Squat Side Leg Kick (GymVisual #22728, movement reference only; the page could not be read): an ankle strap on the
+// Cable Squat Side Leg Kick: an ankle strap on the
 // right ankle clipped to a low pulley in front of the athlete and off to the left. Feet about hip width, hands clasped in
 // front of the chest. Squat down to about thigh-parallel, stand up, shift onto the left leg and kick the long right leg out
 // to the side against the cable (hip abduction, toes forward, trunk leaning a little away), pause, and bring the foot back
@@ -17,7 +17,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-squat-side-leg-kick';
 const meta = M.meta({
-  id: ID, name: 'Cable Squat Side Leg Kick', url: 'https://gymvisual.com/videos/22728-cable-squat-side-leg-kick-male.html',
+  id: ID, name: 'Cable Squat Side Leg Kick', url: '',
   aliases: ['Cable squat to side kick', 'Ankle-strap squat and abduction kick', 'Cable squat with lateral leg raise'], bodyPart: 'Hips (gluteus medius and maximus)', secondary: ['Thighs', 'Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap'],
   difficulty: 'Intermediate', mechanics: 'Compound (squat plus hip abduction)', plane: 'Multiplanar', side: 'right', cam: 'front',
   muscles: { target: ['glute_med_r', 'glute_max_r', 'glute_max_l', 'quads_r', 'quads_l'], synergist: ['adductors_l', 'hamstrings_r', 'hamstrings_l'], stabilizer: ['glute_med_l', 'core', 'obliques_l', 'obliques_r', 'calves_l'], lengthened: ['adductors_r'] },

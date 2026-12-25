@@ -11,14 +11,6 @@
       "Full-down push-up",
       "Dead-stop push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15131",
-      "title": "Lay Down Push-up (male)",
-      "url": "https://gymvisual.com/videos/15131-lay-down-push-up-male.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -178,11 +170,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15131, Lay Down Push-up (male) (movement reference only)",
-        "url": "https://gymvisual.com/videos/15131-lay-down-push-up-male.html"
-      },
       {
         "id": "marcolin2015",
         "title": "Marcolin, Petrone, Moro, Battaglia, Bianco and Paoli 2015, selective activation of shoulder, trunk and arm muscles: a comparative analysis of different push-up variants (J Athl Train 50(11):1126-1132)",

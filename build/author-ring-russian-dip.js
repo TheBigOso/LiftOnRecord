@@ -1,4 +1,4 @@
-// Ring Russian Dip (GymVisual #17995; page not readable here, movement from the name and standard coaching): support on
+// Ring Russian Dip: support on
 // gymnastic rings (straps from a high beam), arms straight, knees bent with the feet behind. Lower into a dip (elbows to
 // about 90 degrees, slight forward lean), then shift the shoulders back and lower the elbows until the forearms are about
 // level with the hands (the Russian "forearm" position, hands still on the rings), pause, pull forward back into the

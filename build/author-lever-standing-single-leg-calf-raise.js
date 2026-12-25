@@ -1,4 +1,4 @@
-// Lever Standing Single Leg Calf Raise (GymVisual; movement reference only, the page could not be read): single-leg calf
+// Lever Standing Single Leg Calf Raise: single-leg calf
 // raise under the shoulder yoke of a plate-loaded standing calf machine (prop kind 'lever_machine', type calf_raise,
 // src/gear/lever.js). The body motion is the authored barbell standing single-leg calf raise (standing on the right foot,
 // left foot lifted behind, rising onto the ball of the foot and lowering the heel to the floor), resampled densely; the

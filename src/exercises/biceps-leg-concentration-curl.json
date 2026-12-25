@@ -11,14 +11,6 @@
       "Thigh curl (biceps)",
       "No-equipment concentration curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8633",
-      "title": "Biceps Leg Concentration Curl",
-      "url": "https://gymvisual.com/videos/8633-biceps-leg-concentration-curl.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [
@@ -140,13 +132,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #8633, Biceps Leg Concentration Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8633-biceps-leg-concentration-curl.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness, tingling or giving-way occurs.",

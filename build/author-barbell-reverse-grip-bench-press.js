@@ -1,4 +1,4 @@
-// Barbell Reverse Grip Bench Press (GymVisual #11820; page not readable here, movement from the name and standard coaching):
+// Barbell Reverse Grip Bench Press:
 // flat barbell bench press with an underhand (supinated) grip, palms toward the face, thumbs pointing out, a little wider
 // than the shoulders (60 cm between the handle centres). Feet planted, glutes on the seat, shoulder blades set. The bar
 // lowers to the lower chest (22 cm toward the feet from the shoulder joints) with the elbows tucked about 20 degrees from

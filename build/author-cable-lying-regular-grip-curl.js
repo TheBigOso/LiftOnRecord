@@ -1,4 +1,4 @@
-// Cable Lying Regular grip Curl (GymVisual 12135; movement reference only, the page could not be read): lying on the back
+// Cable Lying Regular grip Curl: lying on the back
 // on a mat, legs long with the feet toward a low pulley (set about 30 cm high so the cable passes over the legs). A
 // straight bar (cable attachment 'bar', 50 cm) held underhand (regular curl grip) about shoulder width, 40 cm between the
 // grip points. The upper arms rest on the mat along the sides of the trunk, elbows on the floor and still; from the
@@ -15,7 +15,7 @@ const X6 = require('./families/b7-06');
 const K = require('./families/b8-31');
 const M = K.M;
 const ID = 'cable-lying-regular-grip-curl';
-const URL = 'https://gymvisual.com/animated-gifs/12135-cable-lying-regular-grip-curl-female.html';
+const URL = '';
 const meta = M.meta({
   id: ID, name: 'Cable Lying Regular grip Curl', aliases: ['Lying cable curl', 'Supine cable bar curl', 'Floor cable curl (underhand)'],
   ref: ['12135', URL, 'Cable Lying Regular grip Curl (female)', false],

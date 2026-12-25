@@ -1,4 +1,4 @@
-// Wall sit from Deficit (GymVisual #18141; movement reference only, the page could not be read): standing on a low step
+// Wall sit from Deficit: standing on a low step
 // (10 cm) with the back flat on the wall, feet hip width about a thigh length out, slide down until the hips are a little
 // below the knees (about 100 degrees of knee flexion), hold, slide up. Bilateral. Family b7-34.js wallSit + raise: the
 // wall sit is authored on the floor and lifted onto the step; the step runs from the wall face to past the toes.

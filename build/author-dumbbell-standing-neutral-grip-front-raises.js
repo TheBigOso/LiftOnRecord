@@ -1,5 +1,5 @@
-// Dumbbell Standing Neutral Grip Front Raises (GymVisual #21595; page not readable here, movement from the name and
-// standard coaching): standing tall, knees soft, dumbbells in front of the thighs with the palms facing each other. Both
+// Dumbbell Standing Neutral Grip Front Raises:
+// standing tall, knees soft, dumbbells in front of the thighs with the palms facing each other. Both
 // arms rise straight forward with the thumbs up (neutral grip held the whole rep) to shoulder height: 1.8 s up, 0.4 s
 // pause, 2 s down. Bilateral. Family b8-21-arms.js raise (b3-shoulders armKeys on the standing base).
 const { r1 } = require('./lib');

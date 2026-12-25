@@ -1,4 +1,4 @@
-// Kettlebell Bent Press (GymVisual 17218, movement reference only). Authored on the right: feet wider than the hips, both
+// Kettlebell Bent Press. Authored on the right: feet wider than the hips, both
 // turned about 40 degrees to the left (planted), a kettlebell racked at the right shoulder with the elbow on the side of the
 // ribs and the forearm vertical. Instead of pressing the bell up, the lifter bends the body away and down under it: hips
 // out to the right and back, hinge and side-bend to the left with the chest turning open, the left hand sliding down the
@@ -100,7 +100,6 @@ const keyframes = [{ t: 0, pose: 'r0' }, { t: ph.setup.end, pose: 'r0' }, ...X.e
 const props = [X.kbProp('r')];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 { const pk = Math.max(poses.bottomHold_L.ch.hip_r.flex, poses.bottomHold_L.ch.hip_l.flex); ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk - 8), max: Math.ceil(pk + 4) }; }
 const armVert = (W) => V.angle(V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);

@@ -1,5 +1,5 @@
-// Bodyweight Standing Close grip One Arm Row (GymVisual #17612; page not readable here, movement from the name and
-// standard coaching): hold a sturdy upright post (or door frame) at chest height with the right hand, feet close to its
+// Bodyweight Standing Close grip One Arm Row:
+// hold a sturdy upright post (or door frame) at chest height with the right hand, feet close to its
 // base, and lean back on a straight arm with the body straight from heels to head; row the chest toward the hand (elbow
 // close to the body, shoulder blade squeezing) so the body comes more upright, then lower back to the straight-arm lean;
 // three reps. Left arm relaxed by the side. Standing base and planted flat feet from author-standing-alternate-glute-kickback.js;

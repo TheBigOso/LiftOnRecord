@@ -1,5 +1,5 @@
-// Dumbbell Russian Twist with Legs Supported (GymVisual #22697; page not readable here, movement from the name and
-// standard coaching: the legs are supported, feet resting on the floor). Bilateral: seated on the mat, trunk leaned back
+// Dumbbell Russian Twist with Legs Supported.
+// Bilateral: seated on the mat, trunk leaned back
 // about 45 degrees with a long spine, knees bent and both feet flat on the floor (legs by FK, no contacts). One dumbbell
 // held by its ends in both hands in front of the chest. The trunk turns side to side through the spine channels (mostly
 // thoracic) and the dumbbell travels with the chest to beside each hip; the pelvis and feet stay put. Two full turns each
@@ -12,7 +12,7 @@ const M = require('./families/b5-misc');
 const G = require('./families/b6-06');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-russian-twist-with-legs-floor-off', id: 'dumbbell-russian-twist-with-legs-supported', name: 'Dumbbell Russian Twist with Legs Supported', url: 'https://gymvisual.com/videos/22697-dumbbell-russian-twist-with-legs-supported.html',
+  base: 'dumbbell-russian-twist-with-legs-floor-off', id: 'dumbbell-russian-twist-with-legs-supported', name: 'Dumbbell Russian Twist with Legs Supported', url: '',
   aliases: ['Feet-down dumbbell Russian twist', 'Dumbbell Russian twist, heels down', 'Supported-leg dumbbell twist', 'Dumbbell seated twist, feet on the floor'], difficulty: 'Beginner',
   notes: { hip_flexors_r: 'Hold the trunk leaned back; less work than with the feet up.', hip_flexors_l: 'Hold the trunk leaned back; less work than with the feet up.', quads_r: 'Steady the bent knees.', quads_l: 'Steady the bent knees.' },
   phaseLabels: ['Lean back, feet down'],

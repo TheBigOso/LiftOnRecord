@@ -11,14 +11,6 @@
       "Lying alternating triceps extension",
       "Alternate-arm lying dumbbell extension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9137",
-      "title": "Dumbbell Lying Alternate Extension",
-      "url": "https://gymvisual.com/videos/9137-dumbbell-lying-alternate-extension.html",
-      "listing": "Page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual Dumbbell Lying Alternate Extension, video page (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/9137-dumbbell-lying-alternate-extension.html"
-      },
       {
         "id": "boehler2011",
         "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

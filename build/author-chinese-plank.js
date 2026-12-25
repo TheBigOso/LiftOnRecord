@@ -1,4 +1,4 @@
-// Chinese Plank (GymVisual #19574; page not readable here, movement from the name and standard coaching): the bench-
+// Chinese Plank: the bench-
 // bridged supine plank. Face up between two benches of the same height: the upper back (shoulder blades) rests across one
 // bench, the calves and heels across the other, and the body is held straight and level in the air between them, hands
 // resting on the fronts of the thighs. Brace and hold, breathing in short breaths (small chest settles). Bilateral
@@ -14,7 +14,7 @@ const B = require('./families/b7-36');
 
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'chinese-plank', name: 'Chinese Plank', url: 'https://gymvisual.com/videos/19574-chinese-plank-male.html',
+  id: 'chinese-plank', name: 'Chinese Plank', url: '',
   aliases: ['Bench-bridged supine plank', 'Two-bench reverse plank', 'Supine bridge between benches'], bodyPart: 'Waist (core) and posterior chain', secondary: ['Glutes', 'Hamstrings', 'Lower back'], equipment: ['Two flat benches (same height)'],
   mechanics: 'Isometric (whole-body anti-extension and anti-sag hold)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l', 'spinal_extensors_r', 'spinal_extensors_l'], synergist: ['core', 'obliques_r', 'obliques_l'], stabilizer: ['calves_r', 'calves_l', 'upper_traps_r', 'upper_traps_l'], lengthened: [] },

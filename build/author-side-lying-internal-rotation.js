@@ -1,4 +1,4 @@
-// Side Lying Internal Rotation (GymVisual #17533; page not read, movement from the name): authored on the right. Lying on
+// Side Lying Internal Rotation: authored on the right. Lying on
 // the right side on a mat (the working arm underneath), hips and knees bent and stacked, the top (left) arm resting along
 // the side. The right upper arm lies on the mat a little in front of the trunk, angled toward the feet, elbow bent 90
 // degrees; the forearm starts on the mat pointing forward (neutral rotation) and turns up toward the belly about the

@@ -1,4 +1,4 @@
-// Kettlebell Clean and Push Press (GymVisual #19864; page not readable here, movement from the name and standard coaching):
+// Kettlebell Clean and Push Press:
 // one kettlebell in the right hand. From standing with the bell in front of the thigh, hinge to the hang, drive the hips and
 // clean the bell to the rack (bell on the back of the forearm, elbow tucked, soft knees), stand tall, then a short dip and
 // leg drive into a press to lockout overhead; back to the rack and down to the hang. The left arm stays relaxed at the side.

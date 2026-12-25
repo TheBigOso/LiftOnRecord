@@ -1,4 +1,4 @@
-// Hanging Deadbug (GymVisual #11707; page not readable here, movement from the name and standard coaching): dead hang
+// Hanging Deadbug: dead hang
 // from a pull-up bar, overhand grip a little wider than the shoulders, shoulder blades set down. Raise both knees into a
 // tabletop (hips and knees about 90 degrees) with the pelvis tucked, then, keeping the trunk still, extend the right leg
 // long and straight in front while the left stays tucked; return it, then extend the left leg. Lower to the hang at the
@@ -12,7 +12,7 @@ const EQ = require('./families/equip');
 const HB = require('./families/b5-barkb');
 const HB8 = require('./families/b8-59');
 const meta = HB8.meta({
-  id: 'hanging-deadbug', name: 'Hanging Deadbug', url: 'https://gymvisual.com/videos/11707-hanging-deadbug.html',
+  id: 'hanging-deadbug', name: 'Hanging Deadbug', url: '',
   aliases: ['Hanging dead bug', 'Hanging alternating leg extension', 'Hanging tabletop leg extension'],
   bodyPart: 'Hips (hip flexors)', secondary: ['Waist (abdominals)', 'Forearms (grip)'], equipment: ['Pull-up bar'], difficulty: 'Advanced',
   mechanics: 'Isometric hip and trunk flexion in a hang with alternating knee extension', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Plyo Squat Side Bend (GymVisual #19319, page not readable; movement from the name and standard coaching): a bodyweight squat
+// Plyo Squat Side Bend: a bodyweight squat
 // jump followed by a standing side bend to each side. Feet hip width, arms by the sides; squat to about 90-100 degrees of
 // knee flexion, drive up hard so the feet leave the floor, land softly on the balls of the feet and absorb, stand tall, then
 // bend the trunk sideways to the right (right hand sliding down the outside of the thigh) and back up, then to the left.
@@ -12,7 +12,7 @@ const H = require('./families/hips');
 const G = require('./families/b6-03');
 const PK = require('./families/b8-56');
 const meta = PK.meta({
-  id: 'plyo-squat-side-bend', name: 'Plyo Squat Side Bend', url: 'https://gymvisual.com/videos/19319-plyo-squat-side-bend-female.html',
+  id: 'plyo-squat-side-bend', name: 'Plyo Squat Side Bend', url: '',
   aliases: ['Jump squat with side bend', 'Squat jump and lateral bend', 'Plyometric squat side bend'],
   bodyPart: 'Hips (glutes) and thighs', secondary: ['Thighs (quadriceps)', 'Waist (obliques)', 'Calves'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (jump squat plus trunk lateral flexion)', plane: 'Multiplanar', laterality: 'Bilateral, alternating side bends', camera: 'threeQuarter',
@@ -86,7 +86,7 @@ keyframes.splice(keyframes.length - 1, 1,
   { t: 5.9, pose: 'bendLm' }, { t: 6.15, pose: 'bendL' }, { t: 6.35, pose: 'bendL2' }, { t: 6.55, pose: 'bendLm' }, { t: 6.8, pose: 'stand' }, { t: 7.2, pose: 'stand' });
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 ex.props = [];
-ex.exercise.reference.note = G.NOTE;
+
 const rep = P.B.sweep(ex, { held: [] });
 PK.measureRange(ex, meta, { name: 'kneeFlexion', pad: 5 });
 const lr = F.report(ex), jump = P.jumps(ex), lim = G.limits(ex);

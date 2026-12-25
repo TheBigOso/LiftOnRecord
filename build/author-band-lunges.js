@@ -1,5 +1,5 @@
-// Band Lunges (GymVisual #23134; movement reference only, the page could not be read here, so the movement follows the name
-// and standard coaching): a short band under each foot (looped under the ball of the foot), its end in the hand on the
+// Band Lunges:
+// a short band under each foot (looped under the ball of the foot), its end in the hand on the
 // same side at the sides on long arms, palms in (one strand per side, so no strand crosses the other leg). Step the left
 // foot straight back, land on its ball and lower until the right (front) knee is about 90 degrees and the back knee is just
 // above the floor, then drive up through the front foot against the bands and step back in. The right foot stays planted

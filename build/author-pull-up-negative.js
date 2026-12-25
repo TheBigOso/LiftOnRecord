@@ -1,4 +1,4 @@
-// Pull-up (negative) (GymVisual 18108, movement reference only; page not readable at authoring time): the jumping
+// Pull-up (negative): the jumping
 // negative. Overhand grip a little wider than the shoulders on a free-standing pull-up bar set low enough to jump to.
 // Start at the top (chin over the bar, shoulders down, knees bent so the feet are off the floor), lower as slowly as
 // possible (about 4 s) to straight arms, put the feet down under the bar with the knees bent (still holding on), then jump

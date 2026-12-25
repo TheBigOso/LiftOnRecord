@@ -11,14 +11,6 @@
       "Lying reverse hyper with band abduction",
       "Prone mini-band hip extension and abduction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17531",
-      "title": "Resistance Band Lying Hyperextension Abduction",
-      "url": "https://gymvisual.com/videos/17531-resistance-band-lying-hyperextension-abduction-female.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17531, Resistance Band Lying Hyperextension Abduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17531-resistance-band-lying-hyperextension-abduction-female.html"
-      },
       {
         "id": "selkowitz2013",
         "title": "Selkowitz, Beneck & Powers 2013, which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Fine-wire EMG of 11 exercises (J Orthop Sports Phys Ther 43(2):54-64)",

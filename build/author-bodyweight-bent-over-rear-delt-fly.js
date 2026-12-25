@@ -1,4 +1,4 @@
-// Bodyweight Bent Over Rear Delt Fly (GymVisual 14318, movement reference only; page not readable at authoring time): the
+// Bodyweight Bent Over Rear Delt Fly: the
 // dumbbell rear delt fly (author-dumbbell-rear-delt-fly.js) without weights. Bent-over standing form: feet hip width
 // (planted leg contacts), knees soft, hip hinge with a flat back until the trunk is about 15-20 degrees above horizontal,
 // arms hanging under the shoulders with the palms facing each other. The arms sweep out to the sides with soft elbows to

@@ -1,4 +1,4 @@
-// Incline Dumbbell Inner Curl (GymVisual #032212): seated on an adjustable bench with the back pad at 55 degrees, hips and
+// Incline Dumbbell Inner Curl: seated on an adjustable bench with the back pad at 55 degrees, hips and
 // upper back on the pad (the same mesh-measured seat as the incline curl), feet flat. The arms hang straight down out to the
 // sides, turned out with the palms facing forward and out; both forearms curl up and out toward the outside of the
 // shoulders with the elbows staying where they hang; short squeeze, slow lower, pause in the stretch. Bilateral.

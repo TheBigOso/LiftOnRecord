@@ -7,14 +7,6 @@
    "Scapular circles",
    "Standing shoulder rolls"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17583",
-   "title": "Standing Scapula Rotation (male)",
-   "url": "https://gymvisual.com/videos/17583-standing-scapula-rotation-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Mobility / activation",
   "bodyPart": "Back (scapular muscles)",
   "secondaryBodyParts": [
@@ -143,11 +135,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17583, Standing Scapula Rotation (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/17583-standing-scapula-rotation-male.html"
-   },
    {
     "id": "oyama2010",
     "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)",

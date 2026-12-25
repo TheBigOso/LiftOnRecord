@@ -1,4 +1,4 @@
-// Inchworm (GymVisual #9044; page not readable here, movement from the name and standard coaching): stand tall, hinge
+// Inchworm: stand tall, hinge
 // forward with soft knees and put the palms on the floor in front of the feet; walk the hands forward one at a time (four
 // steps per hand) into a high plank with the hands under the shoulders; hold; walk the hands back to the feet (the same
 // path in reverse) and roll up to standing. The feet stay where they are: flat in the fold, rolling up onto the balls as

@@ -1,5 +1,5 @@
-// Dumbbell Alternate Shoulder Press (GymVisual #397212; seated, since GymVisual lists a separate standing alternate
-// press): seated on the adjustable bench with the back pad at 85 degrees, back and buttocks on the pad, feet flat (planted
+// Dumbbell Alternate Shoulder Press:
+// seated on the adjustable bench with the back pad at 85 degrees, back and buttocks on the pad, feet flat (planted
 // leg contacts). Both dumbbells at shoulder height, palms forward, elbows under the wrists and a little in front (scapular
 // plane). The right arm presses to nearly straight (1.5 s), pauses and lowers (1.8 s) while the left holds at the shoulder;
 // then the left arm does the same. Bilateral loop (one rep per arm), handle grip in both hands. Seat placement as in the

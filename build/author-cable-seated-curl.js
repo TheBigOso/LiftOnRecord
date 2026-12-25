@@ -1,4 +1,4 @@
-// Cable Seated Curl (GymVisual, Cable Seated Curl; movement reference only): sitting tall on the end of a flat bench
+// Cable Seated Curl: sitting tall on the end of a flat bench
 // facing a low pulley, feet flat a little wider than the hips (planted leg contacts), thighs on the seat. A straight bar
 // (cable attachment 'bar', two hands, underhand grip about shoulder width) runs from the pulley in front of the feet.
 // The upper arms are held still a little forward of the trunk (the shoulder's plane and elevation are held, so the

@@ -1,4 +1,4 @@
-// Band Reverse Fly (GymVisual, Band Reverse fly; movement reference only): standing tall facing a power rack, feet about
+// Band Reverse Fly: standing tall facing a power rack, feet about
 // hip width (planted leg contacts), knees soft. A band is looped round the rack's upright at shoulder height; the hands
 // hold the two strands with a neutral grip (palms facing each other), arms straight out in front at shoulder height,
 // hands a little narrower than the shoulders. The straight arms sweep out and back (horizontal abduction) to a T, in line

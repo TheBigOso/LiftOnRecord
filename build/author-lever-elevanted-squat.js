@@ -1,6 +1,5 @@
-// Lever Elevanted Squat (GymVisual 16536, listed as "Lever Elevanted Squat"; movement reference only, the page could not
-// be read, so the movement follows the name and standard coaching, read as a heel-elevated squat on a plate-loaded lever
-// squat machine): the heels stand on a low block, the machine's shoulder yoke (the lever's end, with handles where the
+// Lever Elevanted Squat:
+// the heels stand on a low block, the machine's shoulder yoke (the lever's end, with handles where the
 // hands are) rests on the upper traps and the lever pivots behind the athlete. Squat to full depth with the trunk upright
 // (the heel lift lets the knees travel forward), then stand. The body motion is the authored barbell elevated-heel squat,
 // resampled densely; the yoke follows the bar position across the back, the pivot is fitted to the bar path and each

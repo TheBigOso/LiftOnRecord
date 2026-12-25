@@ -1,5 +1,5 @@
-// Cable Kneeling High Low Anti Rotation Chop (GymVisual 18165; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): tall kneeling on a mat side-on to a cable column, both knees down
+// Cable Kneeling High Low Anti Rotation Chop:
+// tall kneeling on a mat side-on to a cable column, both knees down
 // under the hips with the toes tucked (planted leg contacts, b5-cablepush tallKneel), the pulley set high on the
 // athlete's right. Both hands hold a D-handle together above the right shoulder; with the arms nearly straight the handle
 // is pulled diagonally down and across the body to the outside of the left hip, while the pelvis, trunk and head stay
@@ -14,8 +14,8 @@ const EQ = require('./families/equip');
 const P = require('./families/b5-cablepush');
 const B5 = require('./families/b5-bandcore');
 const ENV = (k, d) => +(process.env[k] ?? d);
-// Band Half Kneeling Chop (GymVisual 13299; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): half kneeling on a mat side-on to a rack, the right knee down under the hip (toes
+// Band Half Kneeling Chop:
+// half kneeling on a mat side-on to a rack, the right knee down under the hip (toes
 // tucked) and the left foot flat in front with the knee bent about 90 degrees (planted leg contacts, b4-shoulders3
 // halfKneel). A band is looped round the rack upright high on the athlete's right; both hands hold it together above the
 // right shoulder (two strands from the upright). With the arms nearly straight the hands chop diagonally down and across
@@ -28,7 +28,7 @@ const K3 = require('./families/b4-shoulders3');
 const BC = require('./families/b5-bandcore');
 const ID = 'band-half-kneeling-chop';
 const meta = B8.meta({
-  id: ID, name: 'Band Half Kneeling Chop', url: 'https://gymvisual.com/videos/13299-band-half-kneeling-chop.html', aliases: ['Half-kneeling band chop', 'Band high-to-low chop (half kneeling)', 'Half-kneeling band woodchop'],
+  id: ID, name: 'Band Half Kneeling Chop', url: '', aliases: ['Half-kneeling band chop', 'Band high-to-low chop (half kneeling)', 'Half-kneeling band woodchop'],
   bodyPart: 'Waist', secondary: ['Back (lats)', 'Shoulders', 'Hips'], equipment: ['Resistance band', 'Rack (band anchor)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation for the trunk (anti-rotation brace) with a diagonal arm pull', plane: 'Multiplanar', laterality: 'Unilateral load (anchor on the right; mirrored for the left)', side: 'right',
   muscles: { target: ['obliques*', 'core'], synergist: ['lats*', 'post_deltoid_r', 'triceps*', 'serratus*'], stabilizer: ['glute_max*', 'glute_med*', 'spinal_extensors*', 'forearm_flexors*'] },

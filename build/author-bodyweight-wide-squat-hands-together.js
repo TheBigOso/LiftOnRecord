@@ -1,11 +1,11 @@
-// Bodyweight Wide Squat Hands Together (GymVisual #19649, page not readable; movement from the name and standard coaching):
+// Bodyweight Wide Squat Hands Together:
 // wide stance (ankle centres 52 cm apart), toes out about 18 degrees, hands clasped together in front of the chest. Sit the
 // hips down between the heels to thighs about parallel at a normal tempo (1.5 s down, short pause, 1 s up). Both feet
 // planted throughout. Built as author-three-second-sumo-squat.js with a narrower toe-out and a normal tempo. Bilateral.
 const L = require('./lib');
 const { R, V, Q, rig, r1, clone } = L;
 const meta = require('./families/b8-25').spec({
-  id: 'bodyweight-wide-squat-hands-together', name: 'Bodyweight Wide Squat Hands Together', url: 'https://gymvisual.com/videos/19649-bodyweight-wide-squat-hands-together-male.html', bodyPart: 'Thighs',
+  id: 'bodyweight-wide-squat-hands-together', name: 'Bodyweight Wide Squat Hands Together', url: '', bodyPart: 'Thighs',
   aliases: ['Wide-stance air squat, hands clasped', 'Wide bodyweight squat', 'Wide squat with prayer hands'], secondary: ['Hips', 'Glutes'],
   mechanics: 'Compound (knee and hip extension)',
   muscles: { target: ['quads*', 'glute_max*'], synergist: ['adductors*', 'hamstrings*'], stabilizer: ['core', 'spinal_extensors*', 'calves*', 'glute_med*'] },
@@ -25,7 +25,6 @@ const meta = require('./families/b8-25').spec({
   safety: { cautions: ['Knee pain: reduce the depth.'], modify: ['Squat to a box or bench.'], regressions: ['Box squat.'], progressions: ['Goblet sumo squat.', 'Pause squat.'] },
   planted: ['leg_r', 'leg_l'], still: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], measure: 'kneeFlexion', camera: 'threeQuarter',
 });
-
 
 /* ---------------- Stance ---------------- */
 const SHOULDER_W = 2 * rig.byId.shoulder_r.offset[2] + 2 * rig.byId.sc_r.offset[2]; // biacromial (shoulder joint centres), about 37 cm
@@ -173,7 +172,7 @@ set('Trunk inclination', 'peak', `≈${Math.round(trunkLean(Wb))}° forward`);
 set('Knee line', 'peak', `Knee ${line[1].toFixed(1)} cm outside the foot's long axis at the bottom; at most ${Math.abs(line[0]).toFixed(1)} cm inside it early in the descent (knee under 45°)`);
 set('Tempo', 'setup', 'Stand 0.6 s');
 set('Tempo', 'peak', '1.5 s down, 0.3 s pause, 1.0 s up');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 // rig v2: keep leg angles in (-180, 180] (the IK can land a full turn away)
 for (const q of Object.values(ex.poses)) for (const j of ['hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l']) for (const c in (q.ch[j] || {})) if (Math.abs(q.ch[j][c]) > 180) q.ch[j][c] = Math.round(L.wrap(q.ch[j][c]) * 1e6) / 1e6;
 L.write(ex);

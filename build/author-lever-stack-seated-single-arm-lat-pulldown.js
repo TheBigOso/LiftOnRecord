@@ -1,4 +1,4 @@
-// Lever Stack Seated Single Arm Lat Pulldown (GymVisual; movement reference only, the page could not be read): seated in a
+// Lever Stack Seated Single Arm Lat Pulldown: seated in a
 // selectorized iso-lateral pulldown (prop kind 'lever_machine', type pulldown: arms hanging from a pivot high behind the
 // athlete, weight stack), thighs under the roller pad, feet flat. Only the right lever is worked: palm forward on the
 // horizontal handle a little outside the shoulder, from the arm long overhead the handle rides the lever arc down and
@@ -9,7 +9,7 @@ const { V, r1 } = L;
 const F = require('./families/b8-02');
 F.onePull({
   id: 'lever-stack-seated-single-arm-lat-pulldown', name: 'Lever Stack Seated Single Arm Lat Pulldown', stack: true,
-  url: 'https://gymvisual.com/videos/24356-lever-stack-seated-single-arm-lat-pulldown-male.html',
+  url: '',
   aliases: ['Selectorized one-arm lat pulldown', 'Iso-lateral stack pulldown, one arm', 'Single-arm machine lat pulldown'],
   equipment: ['Selectorized pulldown machine (iso-lateral lever arms, thigh roller, weight stack)'],
   cues: ['Sit with the thighs under the roller and the feet flat; reach up and take the right handle palm forward, arm long; left hand on the left thigh.', 'Breathe out and pull the handle down and slightly back toward the upper chest, elbow driving down to the side.', 'Squeeze the right shoulder blade down with the hand beside the upper chest; trunk square.', 'Breathe in and let the handle rise along its arc until the arm is long.', 'Let the lat stretch at the top without shrugging; switch sides after the set.'],

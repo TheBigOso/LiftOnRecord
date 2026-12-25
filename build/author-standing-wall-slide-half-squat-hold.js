@@ -1,5 +1,5 @@
-// Standing Wall Slide Half Squat Hold (GymVisual #24840; page not readable here, movement from the name and standard
-// coaching): back flat against a wall, feet hip width and about 34 cm out from it, hands on the hips. Slide down the wall
+// Standing Wall Slide Half Squat Hold:
+// back flat against a wall, feet hip width and about 34 cm out from it, hands on the hips. Slide down the wall
 // to a half squat (knees about 60 degrees) and hold it (5 s shown; build to 30-60 s), breathing, then slide back up. Both feet planted, pelvis moving straight down the
 // wall. Bilateral. Built on the squat family through build/families/b7-33-wall.js (as author-bodyweight-wall-squat.js).
 const L = require('./lib');
@@ -9,7 +9,7 @@ const H = require('./families/b7-33');
 const Wl = require('./families/b7-33-wall');
 
 const m = H.meta({
-  id: 'standing-wall-slide-half-squat-hold', name: 'Standing Wall Slide Half Squat Hold', url: 'https://gymvisual.com/videos/24840-standing-wall-slide-half-squat-hold-male.html',
+  id: 'standing-wall-slide-half-squat-hold', name: 'Standing Wall Slide Half Squat Hold', url: '',
   aliases: ['Half wall sit', 'Wall slide hold', 'Isometric half wall squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)'], equipment: ['Wall'], difficulty: 'Beginner',
   mechanics: 'Isometric (knee and hip)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

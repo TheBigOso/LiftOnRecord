@@ -1,4 +1,4 @@
-// Assisted Single Arm Pull-up (GymVisual; movement reference only, the page could not be read): kneeling on the
+// Assisted Single Arm Pull-up: kneeling on the
 // counterweighted lever knee pad of an assisted pull-up machine, right hand overhand on the top bar, left hand resting on
 // the left thigh. The body hangs under the working hand (pelvis shifted toward it, trunk side-bent a little); from a hang
 // with the arm nearly straight the athlete pulls until the chin reaches the bar beside the hand and lowers under control.

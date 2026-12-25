@@ -1,4 +1,4 @@
-// Cable Standing Twist Row (V bar) (GymVisual 1729; movement reference only, page not readable): standing tall facing a
+// Cable Standing Twist Row (V bar): standing tall facing a
 // cable pulley set at about waist height, feet a little wider than hip width (planted leg contacts), knees soft. Both
 // hands hold a close-grip V-handle (drawn with the cable 'bar' attachment, grip points 16 cm apart, neutral grip). From
 // the arms long toward the pulley with the trunk square, the hands row the handle back to the right side of the lower
@@ -14,7 +14,7 @@ const SQ = require('./families/b4-squats2');
 
 const ID = 'cable-standing-twist-row-v-bar';
 const meta = P.meta({
-  id: ID, name: 'Cable Standing Twist Row (V bar)', url: 'https://gymvisual.com/animated-gifs/1729-cable-standing-twist-row-v-bar.html',
+  id: ID, name: 'Cable Standing Twist Row (V bar)', url: '',
   aliases: ['Standing rotational cable row (V-handle)', 'Cable row with trunk twist', 'Standing V-bar twisting row'],
   bodyPart: 'Waist (obliques)', secondary: ['Back (lats, mid back)', 'Upper arms (biceps)'], equipment: ['Cable machine (pulley at waist height)', 'V-handle'],
   mechanics: 'Compound (pull with trunk rotation)', plane: 'Transverse', uni: true,

@@ -1,4 +1,4 @@
-// Lever Standing Leg Raise (GymVisual #22786; movement reference only, the page could not be read): standing hip flexion on
+// Lever Standing Leg Raise: standing hip flexion on
 // a lever machine (prop kind 'lever_machine', one lever arm swinging beside the right leg about a pivot near knee height, a
 // roller pad resting on the front of the right shin above the ankle). Standing tall on the left leg (planted), hands on the
 // hips; the long right leg lifts forward and up against the roller to about 50 degrees of hip flexion, knee almost

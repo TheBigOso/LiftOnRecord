@@ -1,4 +1,4 @@
-// Incline Jack Plank (GymVisual #23106; page not readable here, movement from the name and standard coaching). Built from
+// Incline Jack Plank. Built from
 // the plank jack with the hands on a 45 cm bench (as the incline push-up). Bilateral: incline high plank, hands planted
 // on the bench top under the shoulders (palms flat, planted contacts), body in one line on the balls of the feet. Hop both feet out to about twice hip width and back in, like a jumping jack,
 // while the hips stay level and the hands do not move. The feet are planted (weight 1, constant targets) while on the
@@ -49,7 +49,7 @@ const D = t;
 const props = [{ id: 'bench', kind: 'bench', center: [HAND_X - EDGE_IN + BENCH_W / 2, 0, 0], size: [BENCH_W, BENCH_H, BENCH_L] }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: Object.assign(clone(meta.timeline), { duration: D }), poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 if (Math.abs(D - meta.timeline.duration) > 1e-6) throw new Error(`timeline ${D} s differs from the meta (${meta.timeline.duration} s)`);
 
 // loop scan: planted slides (only while weight 1), floor, hip height range, toe clearance in flight

@@ -1,4 +1,4 @@
-// Pistol Squat to Box (GymVisual #13815; page not readable here, movement from the name: the box-assisted pistol). Stand
+// Pistol Squat to Box. Stand
 // on the right foot in front of a low box with the left leg held straight out in front and the arms reaching forward; sit
 // the hips back and down on one leg until the buttocks touch the box (a light touch, staying braced), then stand back up
 // on the same leg. The free leg rises as the hips drop and stays off the floor; the centre of mass stays over the middle of
@@ -54,7 +54,7 @@ set('Stance hip', 'setup', `≈${Math.round(poses.stand.ch.hip_r.flex)}°`); set
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Free leg', 'setup', `Straight out in front (knee ≈${Math.round(F.kneeOf(Wt, 'l'))}°), foot ${r1(H.bottomOf(Wt, 'foot_l'))} cm up`); set('Free leg', 'peak', `Hip ≈${Math.round(poses.bottom.ch.hip_l.flex)}°, knee ≈${Math.round(F.kneeOf(Wb, 'l'))}°, lowest ${r1(freeMin)} cm off the floor`);
 set('Tempo', 'setup', 'Balance 0.8 s'); set('Tempo', 'peak', '2.1 s down, 0.5 s light touch on the box, 1.3 s up, 1.1 s reset');
-ex.exercise.reference.note = H.NOTE;
+
 const peak = Math.max(F.kneeOf(Wb, 'r'), F.kneeOf(F.fk(poses.settle), 'r'));
 ex.checks.measure = { name: 'kneeFlexion', min: Math.floor(peak - 6), max: Math.ceil(peak + 4) };
 const c1 = com(Wb);

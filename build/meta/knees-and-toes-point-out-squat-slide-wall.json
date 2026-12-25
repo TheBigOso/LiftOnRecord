@@ -7,14 +7,6 @@
    "Turned-out wall squat slide",
    "External-rotation wall slide"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20142",
-   "title": "Knees and Toes Point Out Squat Slide Wall",
-   "url": "https://gymvisual.com/videos/20142-knees-and-toes-point-out-squat-slide-wall-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips and thighs",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20142, Knees and Toes Point Out Squat Slide Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20142-knees-and-toes-point-out-squat-slide-wall-male.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

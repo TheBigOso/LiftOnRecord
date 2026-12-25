@@ -1,4 +1,4 @@
-// Lever Reverse Shoulder Press (plate loaded) (GymVisual #10206; movement reference only, the page could not be read):
+// Lever Reverse Shoulder Press (plate loaded):
 // seated the other way round on a plate-loaded shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral
 // arms, plates on the horns): chest against the pad, knees either side of its post, trunk upright, feet flat. Palms forward
 // on the horizontal handles: from beside the head at chin height the handles ride the lever arc up (and slightly forward,

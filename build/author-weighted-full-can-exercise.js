@@ -1,4 +1,4 @@
-// Weighted Full Can Exercise (GymVisual #14659; page not readable here, movement from the name and standard rehab coaching):
+// Weighted Full Can Exercise:
 // standing tall, feet hip width (planted), a light dumbbell in each hand at the sides with the thumbs forward. Both
 // straight arms rise in the scapular plane (about 30 degrees in front of the frontal plane) with the thumbs up ("full can")
 // to shoulder height, pause, and lower slowly. Bilateral, symmetric. Arm keys solved with b3-shoulders.armKeys (palm

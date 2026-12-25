@@ -12,14 +12,6 @@
       "Prone bench leg raise",
       "Reverse hyper"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2958",
-      "title": "Reverse Hyper on Flat Bench",
-      "url": "https://gymvisual.com/videos/2958-reverse-hyper-on-flat-bench.html",
-      "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -140,11 +132,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2958, Reverse Hyper on Flat Bench, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/2958-reverse-hyper-on-flat-bench.html"
-      },
       {
         "id": "macadam2019",
         "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

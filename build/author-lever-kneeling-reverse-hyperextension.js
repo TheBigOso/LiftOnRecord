@@ -1,5 +1,5 @@
-// Lever Kneeling Reverse Hyperextension (GymVisual 6096, animated GIF; movement reference only, the page could not be read,
-// so the movement follows the name and standard coaching): prone on the pad of a reverse-hyper station (a flat bench pad,
+// Lever Kneeling Reverse Hyperextension:
+// prone on the pad of a reverse-hyper station (a flat bench pad,
 // head toward +X past the far end, hands gripping the pad edges), hips just past the near end. Start "kneeling": both legs
 // hang with the thighs nearly vertical and the knees bent about 85 degrees, the knees resting on a low pad. A roller on a
 // plate-loaded lever (prop kind 'lever_machine', leg_curl_lying preset re-fitted: arm outside the right leg, pivot on the

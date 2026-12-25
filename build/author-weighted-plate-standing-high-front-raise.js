@@ -1,4 +1,4 @@
-// Weighted Plate Standing High Front Raise (GymVisual #12363; page not read, movement from the name): standing tall, feet
+// Weighted Plate Standing High Front Raise: standing tall, feet
 // hip width (planted), knees soft, one weight plate held by the rim at 3 and 9 o'clock in front of the thighs. Long arms
 // raise it forward past shoulder height to above the head (the plate tilting back with the arms so the wrists stay near
 // neutral), short hold, slow lowering. Bilateral. Both hands are solved onto the rim with b7-31 twoGrip (as

@@ -7,14 +7,6 @@
    "Band alternating low fly",
    "Band single-arm alternating upward fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9449",
-   "title": "Band Alternate Low Chest Fly",
-   "url": "https://gymvisual.com/videos/9449-band-alternate-low-chest-fly-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (upper, clavicular fibres)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Alternate Low Chest Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9449-band-alternate-low-chest-fly-male.html"
-   },
    {
     "id": "solstad2020",
     "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

@@ -5697,3 +5697,27 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-344.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-344.2 Function review: go through each function review line and record the result.
+
+## GYM-365 The exercise library stands on its own, with no GymVisual name or links
+**Layer:** 0 (Foundation)
+**Skills:** `skill:3d-player`, `skill:qa`
+**Storyboard step:** none (the library records behind every exercise)
+**Build**
+- Asked for by Ryan on 2026-12-25 (chat): "Since we created them from a motion and put them in 3d these are mine and not something we barrowee because we build them one by one from scratch". The same day he tapped "Yes, take them out" when asked whether to take the GymVisual name and links out of the library.
+- How to build it: `src/exercises/*.json` and `build/meta/*.json` lose the `reference` block and the GymVisual entry in `sources`. The author scripts and their helpers lose the name and the links. `write()` in `build/lib.js` drops any reference or source that has no link, so a rebuild cannot bring them back. The library player shows "Rig, model and motion here are original." when an exercise has no reference. The authoring instructions say not to add them.
+- Studies and the one reference that is not from GymVisual (`quadruped-thoracic-rotation`) stay. No name, motion, cue or muscle changes.
+- Open point: the copy of the GymVisual list in `visual-catalog/` and the dated records in `docs/` still name it. Older versions stay in the Git history.
+**Testing** (library data, no app screen changes)
+- Run every author and confirm `src/exercises` comes out the same as what is committed.
+- Compare every record with main: only the reference, the GymVisual source and mentions of it may differ.
+- Search `src`, `build` and `player.html` for the name: nothing found.
+- `npm run validate`, `npm run assemble`, `npm run app:build`, `npm run verify`.
+**Function review** (each is checked before release, per GYM-80)
+- Library player: opens an exercise with no reference and shows the plain line.
+**Acceptance**
+- [ ] Do the exercise records read as original work, with no GymVisual name or link?
+- [ ] Are the exercises, names and studies otherwise unchanged?
+- [ ] Nothing in this ticket ships to production until GYM-365.1 has passed.
+**Skill tasks**
+- [ ] GYM-365.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-365.2 Function review: go through each function review line and record the result.

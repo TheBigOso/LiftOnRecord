@@ -7,14 +7,6 @@
    "Mini band standing fire hydrant (upright)",
    "Single-leg balance bent-knee hip abduction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23630",
-   "title": "Resistance Band Standing Balance Bent Leg Hip Abduction",
-   "url": "https://gymvisual.com/videos/23630-resistance-band-standing-balance-bent-leg-hip-abduction-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23630, Resistance Band Standing Balance Bent Leg Hip Abduction, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23630-resistance-band-standing-balance-bent-leg-hip-abduction-male.html"
-   },
    {
     "id": "boren2011",
     "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

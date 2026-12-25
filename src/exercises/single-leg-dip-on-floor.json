@@ -12,14 +12,6 @@
       "Floor dip with leg raised",
       "Single-leg crab dip"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10385",
-      "title": "Single Leg Dip on floor",
-      "url": "https://gymvisual.com/videos/10385-single-leg-dip-on-floor.html",
-      "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (triceps)",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10385, Single Leg Dip on floor, video (movement reference)",
-        "url": "https://gymvisual.com/videos/10385-single-leg-dip-on-floor.html"
-      },
       {
         "id": "mckenzie2022",
         "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

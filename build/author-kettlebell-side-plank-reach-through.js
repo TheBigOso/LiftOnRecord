@@ -1,5 +1,5 @@
-// Kettlebell Side Plank Reach Through (GymVisual #25212; page not readable here, movement from the name and standard
-// coaching): the forearm side plank of author-side-plank.js (right forearm and both feet planted; its setup, lift and hold
+// Kettlebell Side Plank Reach Through:
+// the forearm side plank of author-side-plank.js (right forearm and both feet planted; its setup, lift and hold
 // keys are reused from src/exercises/side-plank.json, so that author must run first), with a kettlebell held straight up in the left
 // (top) hand (grip 'handle', the bell past the knuckles). Lift the hips with the bell pointed at the ceiling, then turn the chest
 // toward the floor (spine rotation) and thread the bell under the body behind the support arm, turn back open, twice, and

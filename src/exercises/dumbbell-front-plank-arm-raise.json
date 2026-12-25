@@ -11,14 +11,6 @@
       "High plank front raise",
       "Dumbbell plank reach"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17595",
-      "title": "Dumbbell Front Plank Arm Raise",
-      "url": "https://gymvisual.com/videos/17595-dumbbell-front-plank-arm-raise.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core, anti-rotation)",
     "secondaryBodyParts": [
@@ -177,11 +169,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17595, Dumbbell Front Plank Arm Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17595-dumbbell-front-plank-arm-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

@@ -7,14 +7,6 @@
    "Single dumbbell sumo high pull",
    "Dumbbell sumo high pull"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1171012",
-   "title": "Dumbbell Sumo Deadlift High Pull (male)",
-   "url": "https://gymvisual.com/videos/25236-dumbbell-sumo-deadlift-high-pull-male.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Power and strength (conditioning)",
   "bodyPart": "Full body (hips, thighs and shoulders)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1171012, Dumbbell Sumo Deadlift High Pull (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/25236-dumbbell-sumo-deadlift-high-pull-male.html"
-   },
    {
     "id": "mcallister2013",
     "title": "McAllister, Schilling, Hammond, Weiss & Farney 2013, effect of grip width on electromyographic activity during the upright row (J Strength Cond Res 27(1):181-187)",

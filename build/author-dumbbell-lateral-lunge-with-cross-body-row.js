@@ -1,5 +1,5 @@
-// Dumbbell Lateral Lunge with Cross Body Row (GymVisual "Dumbbell Lateral Lunge with Cross Body Row", movement reference
-// only; the page could not be read, so the movement is taken from the name): one dumbbell in the left hand. Stand tall, feet
+// Dumbbell Lateral Lunge with Cross Body Row:
+// one dumbbell in the left hand. Stand tall, feet
 // hip width; take a wide step out to the right and sit the hips back over the right foot (right knee about 85 degrees, left
 // leg straight, both heels down, trunk hinged forward with a flat back) while the left hand reaches the dumbbell down and
 // across toward the inside of the right knee; hold the lunge and row the dumbbell diagonally across the body up to the left
@@ -90,7 +90,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 0.95
 delete poses.settle;
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('l')], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = G.NOTE;
+
 const rep = K.scan(ex, { holds: [{ side: 'l' }], planted: ['leg_r', 'leg_l'] });
 const fr = F.report(ex), Wb = F.fk(poses.bottom), Wt = F.fk(poses.rowTop), Ws = F.fk(poses.stand);
 const jump = P.jumps(ex), lim = G.limits(ex), set = G.setKin(ex);

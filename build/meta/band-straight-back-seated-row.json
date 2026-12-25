@@ -7,14 +7,6 @@
    "Long-sit band row",
    "Band seated row (feet anchor)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9026",
-   "title": "Band Straight Back Seated Row",
-   "url": "https://gymvisual.com/videos/9026-band-straight-back-seated-row-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Straight Back Seated Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9026-band-straight-back-seated-row-male.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

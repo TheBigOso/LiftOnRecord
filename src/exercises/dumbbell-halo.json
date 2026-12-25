@@ -11,14 +11,6 @@
       "Standing dumbbell halo",
       "Around-the-head circles"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1167112",
-      "title": "Dumbbell Standing Around Head Rotation",
-      "url": "https://gymvisual.com/videos/25199-dumbbell-standing-around-head-rotation.html",
-      "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Mobility / strength",
     "bodyPart": "Shoulders (deltoids, rotator cuff)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1167112, Dumbbell Standing Around Head Rotation, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25199-dumbbell-standing-around-head-rotation.html"
-      },
       {
         "id": "harvard2025",
         "title": "Solan 2025, Coming full circle (the halo exercise), Harvard Health Publishing, reviewed by H. E. LeWine MD",

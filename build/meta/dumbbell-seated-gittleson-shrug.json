@@ -7,14 +7,6 @@
    "Seated dumbbell shrug (Gittleson)",
    "Bench-end dumbbell shrug"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10120",
-   "title": "Dumbbell Seated Gittleson Shrug",
-   "url": "https://gymvisual.com/animated-gifs/10120-dumbbell-seated-gittleson-shrug.html",
-   "listing": "Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Back (upper trapezius)",
   "secondaryBodyParts": [
@@ -132,11 +124,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10120, Dumbbell Seated Gittleson Shrug, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10120-dumbbell-seated-gittleson-shrug.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

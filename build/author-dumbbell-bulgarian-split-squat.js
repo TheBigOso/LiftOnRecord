@@ -1,4 +1,4 @@
-// Dumbbell Bulgarian Split Squat (GymVisual #229012): the top of the left foot (laces) rests on the near end of a flat
+// Dumbbell Bulgarian Split Squat: the top of the left foot (laces) rests on the near end of a flat
 // 45 cm bench behind, the right foot is planted about a leg length ahead, a dumbbell hangs in each hand at the sides. The
 // pelvis drops until the front thigh is about parallel, then rises. Both feet stay planted (constant IK targets and foot
 // orientations: the rear foot lies upside down along the bench pad). Authored right leg in front (the player mirrors).

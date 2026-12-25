@@ -1,4 +1,4 @@
-// Cable Face Pull with External Rotation (GymVisual 24194; movement reference only, page not readable): standing tall
+// Cable Face Pull with External Rotation: standing tall
 // facing a cable pulley set at about eye level, feet hip width (planted leg contacts), knees soft. A rope (cable
 // attachment 'rope', two hands, the hands about 45 cm apart, the rope ends flexing a little) is pulled from the arms reaching toward the
 // pulley to beside the face, elbows out at shoulder height; the shoulders then turn out so the forearms rotate up until
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-face-pull-with-external-rotation';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Face Pull with External Rotation', url: 'https://gymvisual.com/videos/24194-cable-face-pull-with-external-rotation-male.html',
+  id: ID, name: 'Cable Face Pull with External Rotation', url: '',
   aliases: ['Rope face pull to external rotation', 'Face pull with a W finish', 'Cable face pull and rotate'],
   bodyPart: 'Shoulders (posterior deltoid, rotator cuff)', secondary: ['Upper back (rhomboids, middle and lower trapezius)'], equipment: ['Cable machine', 'Rope attachment'],
   difficulty: 'Intermediate', mechanics: 'Compound (pull)', plane: 'Transverse',

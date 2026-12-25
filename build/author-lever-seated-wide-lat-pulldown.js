@@ -1,4 +1,4 @@
-// Lever Seated Wide Lat Pulldown (GymVisual #19616; movement reference only, the page could not be read): seated in a
+// Lever Seated Wide Lat Pulldown: seated in a
 // plate-loaded pulldown (prop kind 'lever_machine', type pulldown: arms hanging from a pivot high behind the athlete),
 // thighs under the roller pad, feet flat. Palms forward on horizontal handles set wide (hands about 1.5 shoulder widths
 // apart): from the arms long overhead in a wide V, the handles ride the lever arc down and slightly back to beside the

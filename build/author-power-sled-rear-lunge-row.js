@@ -1,5 +1,5 @@
-// Power Sled Rear Lunge Row (GymVisual 6716, animated GIF; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): standing facing a loaded power sled about 1.6 m away (prop kind
+// Power Sled Rear Lunge Row:
+// standing facing a loaded power sled about 1.6 m away (prop kind
 // 'sled', type power_sled, held still) with a strap handle in each hand (two 'rings' props, style 'handle'; straps from the
 // sled's front ring), arms long toward the sled. The left foot steps straight back into a reverse lunge (front right knee
 // to about 90 degrees, back knee just above the floor) while both arms row the straps back, elbows close to the sides,

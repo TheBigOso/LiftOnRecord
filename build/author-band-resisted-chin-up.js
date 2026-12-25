@@ -1,4 +1,4 @@
-// Band Resisted Chin-up (GymVisual 12196, animated GIF; movement reference only, page not readable): a band is looped round
+// Band Resisted Chin-up: a band is looped round
 // the hips (the front of the pelvis) and anchored to the floor feet of the free-standing pull-up bar on both sides, so it
 // pulls the body down and the resistance rises as the body climbs. Underhand grip about shoulder width. From a dead hang
 // set the shoulder blades down, pull with the elbows travelling down and forward until the chin clears the bar, lower under

@@ -10,14 +10,6 @@
       "Travelling lunge",
       "Lunge walk"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "381112",
-      "title": "Walking Lunge (female)",
-      "url": "https://gymvisual.com/videos/8976-walking-lunge-female.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #381112, Walking Lunge (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/8976-walking-lunge-female.html"
-      },
       {
         "id": "trunklunge2021",
         "title": "Influence of trunk position during three lunge exercises on muscular activation in trained women (PMC8136561)",

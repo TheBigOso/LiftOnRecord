@@ -1,5 +1,5 @@
-// Lever Single Arm Reverse grip Lateral Pulldown (plate loaded) (GymVisual; movement reference only, the page could not
-// be read): seated in a plate-loaded iso-lateral pulldown (prop kind 'lever_machine', type pulldown, pivot high behind the
+// Lever Single Arm Reverse grip Lateral Pulldown (plate loaded):
+// seated in a plate-loaded iso-lateral pulldown (prop kind 'lever_machine', type pulldown, pivot high behind the
 // athlete), thighs under the roller pad, feet flat. Only the right lever is worked with an underhand grip: palm facing
 // back on the handle about in line with the shoulder, from the arm long overhead the handle rides the lever arc down
 // to in front of the upper chest, elbow staying in front of the trunk and close to the side, then rises again; the left hand
@@ -9,7 +9,7 @@ const { V, r1 } = L;
 const F = require('./families/b8-02');
 F.onePull({
   id: 'lever-single-arm-reverse-grip-lateral-pulldown-plate-loaded', name: 'Lever Single Arm Reverse grip Lateral Pulldown (plate loaded)',
-  url: 'https://gymvisual.com/videos/24557-lever-single-arm-reverse-grip-lateral-pulldown-plate-loaded.html',
+  url: '',
   aliases: ['One-arm underhand machine pulldown', 'Iso-lateral reverse-grip pulldown, one arm', 'Plate-loaded supinated single-arm pulldown'],
   equipment: ['Plate-loaded pulldown machine (iso-lateral lever arms, thigh roller)', 'Weight plates'],
   set: { 'exercise.muscleNotes.biceps_r': 'Works harder with the palm facing back (supinated) than with an overhand grip.' },

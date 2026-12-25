@@ -1,4 +1,4 @@
-// Good Morning Side Leg Lift (GymVisual #17933; page not readable here, movement from the name and standard coaching):
+// Good Morning Side Leg Lift:
 // bodyweight good morning followed by a standing side leg lift. Stand with the feet hip width, hands lightly behind the
 // head. Hinge at the hips with a long spine and soft knees until the trunk is about 60 degrees forward, then drive the
 // hips forward to stand tall; shift onto the left leg and lift the straight right leg out to the side, lower it, and
@@ -14,7 +14,7 @@ const B16 = require('./families/b7-16');
 
 const ID = 'good-morning-side-leg-lift';
 const meta = F.meta({
-  id: ID, name: 'Good Morning Side Leg Lift', url: 'https://gymvisual.com/videos/17933-good-morning-side-leg-lift-female.html',
+  id: ID, name: 'Good Morning Side Leg Lift', url: '',
   aliases: ['Good morning to side leg raise', 'Hip hinge with lateral leg lift', 'Bodyweight good morning and abduction'], bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Hamstrings', 'Gluteus medius (hip abductors)', 'Lower back (erectors)', 'Core'],
   equipment: ['Body weight'], difficulty: 'Beginner', mechanics: 'Compound (hip hinge, then hip abduction)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l', 'glute_med_r'], synergist: ['spinal_extensors_r', 'spinal_extensors_l', 'glute_med_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'quads_l', 'calves_l'], lengthened: ['hamstrings_r', 'hamstrings_l'] },

@@ -12,14 +12,6 @@
       "Dumbbell Russian twist, legs extended",
       "Seated straight-leg dumbbell twist"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9697",
-      "title": "Dumbbell Straight Leg Russian Twist",
-      "url": "https://gymvisual.com/videos/9697-dumbbell-straight-leg-russian-twist.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9697, Dumbbell Straight Leg Russian Twist, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9697-dumbbell-straight-leg-russian-twist.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

@@ -1,4 +1,4 @@
-// Bear Sit Kickout (GymVisual #19127; page not readable here, movement from the name and standard coaching): from the bear
+// Bear Sit Kickout: from the bear
 // hover on a mat (hands flat under the shoulders, balls of the feet planted hip width, knees hovering a few centimetres off
 // the floor, back flat), sit the hips back toward the heels with the knees floating (the bear sit), come forward to the bear
 // and kick the right leg straight out behind until it is in line with the trunk; return to the bear, sit back again and
@@ -11,7 +11,7 @@ const B8 = require('./families/b8-55');
 const CB = require('./families/core-b');
 
 const meta = F.meta({
-  id: 'bear-sit-kickout', name: 'Bear Sit Kickout', url: 'https://gymvisual.com/videos/19127-bear-sit-kickout-female.html',
+  id: 'bear-sit-kickout', name: 'Bear Sit Kickout', url: '',
   aliases: ['Bear sit-back to leg kickout', 'Bear hover sit and kick', 'Bear squat kickback'],
   bodyPart: 'Thighs (quadriceps) and hips (glutes)', secondary: ['Core', 'Shoulders'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (quadruped hover with hip extension)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

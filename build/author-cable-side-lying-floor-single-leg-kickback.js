@@ -1,4 +1,4 @@
-// Cable Side Lying Floor Single Leg Kickback (GymVisual 21712; movement reference only, the page could not be read):
+// Cable Side Lying Floor Single Leg Kickback:
 // lying on the left side on a mat, head resting on the outstretched left arm, right hand on the mat in front of the chest
 // (planted contact), hips stacked, the bottom leg long on the mat. An ankle strap on the top (right) ankle is clipped to a
 // low pulley in front of the athlete (square to the body, level with the knees), a little above mat height. From the top leg reaching forward (hip flexed about 50
@@ -16,7 +16,7 @@ const X6 = require('./families/b7-06');
 const K = require('./families/b8-31');
 const M = K.M;
 const ID = 'cable-side-lying-floor-single-leg-kickback';
-const URL = 'https://gymvisual.com/videos/21712-cable-side-lying-floor-single-leg-kickback-female.html';
+const URL = '';
 const meta = M.meta({
   id: ID, name: 'Cable Side Lying Floor Single Leg Kickback', aliases: ['Side-lying cable hip extension', 'Side-lying ankle-strap kickback', 'Cable side-lying glute kickback'],
   ref: ['21712', URL, 'Cable Side Lying Floor Single Leg Kickback (female)', false],

@@ -1,4 +1,4 @@
-// Glute Bridge (GymVisual #247112): supine on a mat, knees bent, feet flat and hip width (planted leg contacts), arms on the
+// Glute Bridge: supine on a mat, knees bent, feet flat and hip width (planted leg contacts), arms on the
 // floor by the sides (planted hand contacts). The pelvis rolls up about the upper back until knees, hips and shoulders form
 // one line (about 1.5 s), a 1 s squeeze, about 2 s down. Head stays on the mat; the neck flexes as the trunk tilts. Bilateral.
 const L = require('./lib');

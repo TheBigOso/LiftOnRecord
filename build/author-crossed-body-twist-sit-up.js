@@ -1,5 +1,5 @@
-// Crossed Body Twist Sit-up (GymVisual 19941, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching). Supine, knees bent about 90 degrees, feet anchored (planted contacts), arms crossed on
+// Crossed Body Twist Sit-up.
+// Supine, knees bent about 90 degrees, feet anchored (planted contacts), arms crossed on
 // the chest. Sit up, turn the chest to the right at the top, turn back to the middle and roll down; the next rep turns to
 // the left. Body keys from b6-17 sitUpBody (spine rotation spread over the thoracic segments); the crossed arms are fixed
 // in the chest frame (g3-benches crossArms), so they turn with the chest. Both sides are solved directly (not mirrored), so

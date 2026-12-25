@@ -1,5 +1,5 @@
-// Dumbbell Standing Single Arm Arnold Press (GymVisual #12349, page not readable here: movement from the name and
-// standard coaching). Standing tall, feet hip width (planted), one dumbbell in the right hand in front of the shoulder at
+// Dumbbell Standing Single Arm Arnold Press.
+// Standing tall, feet hip width (planted), one dumbbell in the right hand in front of the shoulder at
 // chin height, palm toward you, elbow in front; the left hand rests on the hip. The right elbow opens out to the side while
 // the palm turns forward and the dumbbell presses overhead to a nearly straight arm, then the movement reverses. Arm keys
 // shared with the standing Arnold press (author-dumbbell-standing-arnold-press.js). Authored on the right.
@@ -11,7 +11,7 @@ const { base, P } = A;
 const { S, H } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-standing-single-arm-arnold-press', name: 'Dumbbell Standing Single Arm Arnold Press', url: 'https://gymvisual.com/animated-gifs/12349-dumbbell-standing-single-arm-arnold-press.html',
+  id: 'dumbbell-standing-single-arm-arnold-press', name: 'Dumbbell Standing Single Arm Arnold Press', url: '',
   aliases: ['One-arm standing Arnold press', 'Single-arm Arnold press', 'Standing unilateral Arnold press'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Upper arms (triceps)', 'Upper back (trapezius)', 'Core (obliques)'], equipment: ['Dumbbell (one)'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow, with forearm rotation)', plane: 'Multiplanar', laterality: 'Unilateral (switch sides)', side: 'right',

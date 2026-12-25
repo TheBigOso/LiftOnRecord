@@ -1,4 +1,4 @@
-// Bodyweight Standing Hip Extension (GymVisual #646212): stand tall on the left leg (planted contact), hands lightly on a wall. The
+// Bodyweight Standing Hip Extension: stand tall on the left leg (planted contact), hands lightly on a wall. The
 // straight right leg sweeps back from the hip to about 19 degrees of hip extension (rig limit 20) while the pelvis tips
 // forward only about 6 degrees and the low back stays neutral (no spinal extension); short squeeze, controlled return
 // with the toes just off the floor. Authored on the right leg.

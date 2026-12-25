@@ -1,5 +1,5 @@
-// Lever Banded Abdominal Leg Raise (GymVisual 16307; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): the lever lying leg raise (lever arm pivoting on the hip axis, roller on the
+// Lever Banded Abdominal Leg Raise:
+// the lever lying leg raise (lever arm pivoting on the hip axis, roller on the
 // lower shins) with a resistance band added: one strand per leg from a low post beyond the feet to the ankle, so the
 // resistance grows as the legs rise. Lift the legs from the pad to about vertical with a small pelvic curl, then lower
 // under control. Bilateral. Family b7-03.js leverLegRaise (band option).

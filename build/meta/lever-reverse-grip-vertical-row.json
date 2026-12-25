@@ -7,14 +7,6 @@
    "Selectorized vertical row (palms up)",
    "Lever chest-supported underhand row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21829",
-   "title": "Lever Reverse Grip Vertical Row",
-   "url": "https://gymvisual.com/videos/21829-lever-reverse-grip-vertical-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21829, Lever Reverse Grip Vertical Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21829-lever-reverse-grip-vertical-row.html"
-   },
    {
     "id": "lehman2004",
     "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

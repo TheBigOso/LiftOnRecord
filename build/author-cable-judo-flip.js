@@ -1,4 +1,4 @@
-// Cable Judo Flip (GymVisual 16178; movement reference only, page not readable): a shoulder-throw pattern against a high
+// Cable Judo Flip: a shoulder-throw pattern against a high
 // cable. Standing side-on to a pulley set high out to the right, feet a little wider than the hips
 // (planted leg contacts). Both hands hold the D-handle (drawn as a short cable bar, hands 10 cm apart) above and in front of
 // the right shoulder, elbows bent, the cable running up and out to the right. The hands drive down and across to outside

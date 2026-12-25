@@ -1,4 +1,4 @@
-// Band Standard Biceps Curl (GymVisual #9457, movement reference only; page not readable): standing tall on the band, feet
+// Band Standard Biceps Curl: standing tall on the band, feet
 // hip width, knees soft (planted leg contacts); one band per hand, each looped under the ball of its own foot. Hands start
 // in front of the thighs at about shoulder width, palms forward, elbows by the sides. Both arms curl up with the elbows
 // pinned (drifting only a little forward at the top), short squeeze, slow lower. Wrist path about the elbow
@@ -14,7 +14,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'band-standard-biceps-curl', name: 'Band Standard Biceps Curl', url: 'https://gymvisual.com/videos/9457-band-standard-biceps-curl-male.html',
+  id: 'band-standard-biceps-curl', name: 'Band Standard Biceps Curl', url: '',
   aliases: ['Resistance band biceps curl', 'Standing band curl', 'Band curl (shoulder-width grip)'], bodyPart: 'Upper Arms (biceps)', secondary: ['Forearms'],
   equipment: ['Resistance band (two, or one long band under both feet)'], mechanics: 'Isolation (elbow)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: both('biceps'), synergist: both('forearm_flexors'), stabilizer: [...both('forearm_extensors', 'ant_deltoid', 'upper_traps'), 'core'] },

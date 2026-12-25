@@ -1,5 +1,5 @@
-// Cable Front Seated Row (GymVisual 18091; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching; read as a seated row with a straight bar pulled to the front of the lower chest):
+// Cable Front Seated Row:
+// 
 // seated on a box facing a low pulley, feet braced on a foot plate (planted leg contacts). A straight bar held overhand,
 // hands a little wider than the shoulders. From a full reach (arms long, shoulder blades forward, trunk about 12 degrees
 // forward) the trunk comes upright as the bar is rowed to the lower chest, the elbows travelling back and a little out

@@ -7,14 +7,6 @@
    "Quadruped arm and leg lift",
    "Hand-knee alternating raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "124112",
-   "title": "Bird Dog (male)",
-   "url": "https://gymvisual.com/videos/10761-bird-dog-male.html",
-   "listing": "Video; data sheet: body part Back, equipment Body weight, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Back (erector spinae)",
   "secondaryBodyParts": [
@@ -176,11 +168,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #124112, Bird Dog (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/10761-bird-dog-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765)",

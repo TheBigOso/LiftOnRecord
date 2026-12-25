@@ -1,5 +1,5 @@
-// Dumbbell Staggered Stance Romanian Deadlift (GymVisual "Dumbbell Staggered Stance Romanian Deadlift", movement reference
-// only): a B-stance (kickstand) RDL. The right foot is flat and carries most of the weight (soft knee); the left foot is set
+// Dumbbell Staggered Stance Romanian Deadlift:
+// a B-stance (kickstand) RDL. The right foot is flat and carries most of the weight (soft knee); the left foot is set
 // back with its toes a little behind the right heel, on the ball of the foot, as a kickstand. A dumbbell in each hand in
 // front of the thighs, palms facing the body. Hinge at the hips with a neutral spine, the hips travelling back so the body
 // stays balanced over the right mid-foot, the dumbbells sliding down the front of the legs to about mid-shin; stand tall.
@@ -39,7 +39,7 @@ keyframes.push({ t: D, pose: 'h0' });
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = G.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const Wt = F.fk(poses.h0), Wb = F.fk(poses[`h${N}`]);

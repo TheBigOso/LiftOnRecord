@@ -1,12 +1,12 @@
-// Dumbbell Incline Reverse Raise with Chest Supported, "skier" (GymVisual #16538, movement reference only; the page could
-// not be read): chest on an adjustable bench set at about 40 degrees, chin over the top, balls of the feet on the floor.
+// Dumbbell Incline Reverse Raise with Chest Supported, "skier":
+// chest on an adjustable bench set at about 40 degrees, chin over the top, balls of the feet on the floor.
 // From arms hanging straight down with the palms facing in, both nearly straight arms swing back along the body toward
 // the hips, like a skier pushing on the poles, to a little past the line of the trunk; short squeeze; lower slowly.
 // Bilateral. Body, bench and contacts are the chest-supported dumbbell row's (src/exercises/chest-supported-dumbbell-row.json);
 // the arm keys are solved by b8-20.js proneRaise ('skier').
 const B = require('./families/b8-20');
 B.proneRaise({
-  id: 'dumbbell-incline-reverse-raise-with-chest-supported-skier', name: 'Dumbbell Incline Reverse Raise with Chest Supported (Skier)', url: 'https://gymvisual.com/videos/16538-dumbbell-incline-reverse-raise-with-chest-supported-skier-male.html',
+  id: 'dumbbell-incline-reverse-raise-with-chest-supported-skier', name: 'Dumbbell Incline Reverse Raise with Chest Supported (Skier)', url: '',
   aliases: ['Skier raise', 'Chest-supported dumbbell skier', 'Incline prone shoulder extension raise', 'Chest-supported reverse raise'],
   bodyPart: 'Shoulders (rear deltoids)', secondary: ['Back (lats, teres major)', 'Upper arms (triceps long head)'], equipment: ['Dumbbell (two)', 'Adjustable bench (incline)'], difficulty: 'Beginner',
   mechanics: 'Isolation (shoulder extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

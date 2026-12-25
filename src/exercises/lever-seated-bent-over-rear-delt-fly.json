@@ -11,14 +11,6 @@
       "Bent-over rear delt machine",
       "Machine bent-over reverse fly (seated)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13753",
-      "title": "Lever Seated Bent Over Rear Delt Fly",
-      "url": "https://gymvisual.com/videos/13753-lever-seated-bent-over-rear-delt-fly.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13753, Lever Seated Bent Over Rear Delt Fly, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13753-lever-seated-bent-over-rear-delt-fly.html"
-      },
       {
         "id": "schoenfeld2013",
         "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

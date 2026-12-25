@@ -1,5 +1,5 @@
-// Dumbbell Incline Pullover (GymVisual #19225 "Dumbbell Incline Pullover (male)"; page not readable here, movement from the
-// name and standard coaching): lying back on an adjustable bench set to a low incline (back pad ANG degrees), glutes in the
+// Dumbbell Incline Pullover:
+// lying back on an adjustable bench set to a low incline (back pad ANG degrees), glutes in the
 // seat, upper back and head on the pad, feet planted. One dumbbell held over the chest with both palms cupping the top
 // plate, arms nearly straight (elbows fixed at a soft bend). The dumbbell lowers in an arc back past the head, in line with
 // the inclined trunk, until the arms are about along the line of the back (the incline puts the stretch higher and keeps

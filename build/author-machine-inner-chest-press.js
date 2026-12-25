@@ -1,4 +1,4 @@
-// Machine Inner Chest Press (GymVisual; movement reference only, the page could not be read): seated on a selectorized
+// Machine Inner Chest Press: seated on a selectorized
 // chest press with inner handles (prop kind 'lever_machine', type chest_press, iso-lateral arms, vertical handles close to
 // the midline), back on the pad, feet flat. Neutral grip (palms facing), hands about a fist apart in front of the sternum;
 // the handles ride the lever arc straight forward to the arms extended, elbows tucked. Bilateral, right arm solved on the

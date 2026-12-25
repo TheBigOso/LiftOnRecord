@@ -1,5 +1,5 @@
-// Barbell Behind the Back Push Press (GymVisual #11731; page not readable here, movement from the name and standard
-// coaching): the bar on the upper back behind the neck, hands a little wider than the shoulders (70 cm between the handle
+// Barbell Behind the Back Push Press:
+// the bar on the upper back behind the neck, hands a little wider than the shoulders (70 cm between the handle
 // centres), feet hip width and planted. Dip straight down a short way (knees about 25 degrees, trunk upright), drive up
 // through the legs onto the balls of the feet so the bar leaves the back, and keep pressing straight up behind the head to
 // locked arms overhead, standing tall (no re-dip); lower the bar under control back onto the upper back. b8-12-oly.js

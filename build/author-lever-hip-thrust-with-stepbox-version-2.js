@@ -1,4 +1,4 @@
-// Lever Hip Thrust (with stepbox) (VERSION 2) (GymVisual #6090; movement reference only, the page could not be read):
+// Lever Hip Thrust (with stepbox) (VERSION 2):
 // hip thrust under a plate-loaded lever (prop kind 'lever_machine', a single lever arm running outside the athlete, its
 // roller pad across the front of the hips, pivot level with the support edge), the shoulder blades on the edge of a long
 // 42 cm step box, arms spread on the box top (planted), feet flat about hip width. The hips drop toward the floor, then

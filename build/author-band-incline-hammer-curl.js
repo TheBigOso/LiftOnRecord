@@ -1,4 +1,4 @@
-// Band Incline Hammer Curl (GymVisual, Band Incline Hammer Curl; movement reference only, page not readable): seated on an
+// Band Incline Hammer Curl: seated on an
 // adjustable bench with the back pad at 55 degrees, buttocks and upper back on the pad, feet flat (planted leg contacts).
 // A power rack stands behind the bench, its uprights either side of it; one band per hand is looped low round the upright
 // on that side, so each strand runs forward, up and in past the side of the back pad to the hand and resists the whole

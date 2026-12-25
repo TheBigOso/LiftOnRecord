@@ -1,5 +1,5 @@
-// Wide Leg Sit-up (GymVisual 11921, movement reference only; the page could not be read, so the movement follows the name
-// and standard coaching). Supine on a mat with the straight legs spread wide (straddle) and resting on the mat, arms long by
+// Wide Leg Sit-up.
+// Supine on a mat with the straight legs spread wide (straddle) and resting on the mat, arms long by
 // the sides. Curl the head and shoulders up and keep curling into a full sit-up, arms reaching forward, until the hands
 // reach toward the floor between the legs; roll back down one segment at a time. The legs stay on the mat (hip flexion
 // grows as the pelvis rolls toward the thighs). Body shapes from the V-up author (b7-39 body: trunk angle from the floor).

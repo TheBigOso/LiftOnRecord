@@ -1,4 +1,4 @@
-// Dumbbell Shrug (GymVisual #040612): standing tall, feet hip width, a dumbbell in each hand at the sides (neutral grip).
+// Dumbbell Shrug: standing tall, feet hip width, a dumbbell in each hand at the sides (neutral grip).
 // The shoulder girdles elevate straight up (sc elevate 18 degrees, about 6.5 cm; higher tears the shoulder skin), hold 1 s, lower slowly to a slight
 // stretch. Arms stay long and hang straight down; both feet planted. Bilateral.
 // Rig note: elevating the clavicle tilts the hanging arm outward; the shoulder re-solves each key so the hands stay under
@@ -46,7 +46,7 @@ poses.down = poses.e0; poses.up = poses[`e${N}`];
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = [{ side: 'r', grip: 'handle', size: { length: SIZE[0], diameter: SIZE[1] } }, { side: 'l', grip: 'handle', size: { length: SIZE[0], diameter: SIZE[1] } }];
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'pelvis'] });
 const Wd = F.fk(poses.down), Wu = F.fk(poses.up);

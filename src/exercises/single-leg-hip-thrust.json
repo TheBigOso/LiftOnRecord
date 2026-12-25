@@ -12,14 +12,6 @@
       "Unilateral hip thrust",
       "Bench single-leg glute bridge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "207112",
-      "title": "Single Leg Hip Thrust",
-      "url": "https://gymvisual.com/videos/11447-single-leg-hip-thrust.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #207112, Single Leg Hip Thrust, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11447-single-leg-hip-thrust.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras et al. 2015, gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6))",

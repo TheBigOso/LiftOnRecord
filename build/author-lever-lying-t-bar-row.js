@@ -1,4 +1,4 @@
-// Lever Lying T-bar Row (GymVisual; movement reference only, the page could not be read): chest-supported T-bar row
+// Lever Lying T-bar Row: chest-supported T-bar row
 // machine: face down on a 40 degree incline pad (body position taken from author-chest-supported-dumbbell-row.js: chest on
 // the pad, chin over its top edge, balls of the feet planted behind), hands on the neutral handles of a plate-loaded
 // lying T-bar (prop kind 'lever_machine', style 'lying_tbar', drawn by src/gear/g242-lying-tbar.js): ONE beam pivoting on

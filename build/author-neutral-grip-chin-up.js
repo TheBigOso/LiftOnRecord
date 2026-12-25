@@ -1,4 +1,4 @@
-// Neutral Grip Chin-up (GymVisual #18773; page not readable here, movement from the name and standard coaching): neutral
+// Neutral Grip Chin-up: neutral
 // grip (palms facing each other) on a pair of parallel handles about shoulder width apart (handle centres 32 cm), hooked
 // over a free-standing pull-up bar and reaching back from it (src/gear/g3-bars.js vbar, params.style 'parallel'). From a
 // dead hang set the shoulder blades, pull with the elbows travelling down in front of the trunk until the chin clears the
@@ -12,7 +12,7 @@ const X = require('./families/gear-g3-bars');
 const F7 = require('./families/b7-22');
 const { PULL } = F7;
 const meta = F7.meta({
-  id: 'neutral-grip-chin-up', name: 'Neutral Grip Chin-up', url: 'https://gymvisual.com/videos/18773-neutral-grip-chin-up-male.html',
+  id: 'neutral-grip-chin-up', name: 'Neutral Grip Chin-up', url: '',
   aliases: ['Parallel-grip chin-up', 'Shoulder-width neutral-grip pull-up', 'Hammer-grip chin-up on parallel handles'], bodyPart: 'Back (lats) and arms (biceps, brachialis)', secondary: ['Arms (brachialis, brachioradialis)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar', 'Parallel grip handles'], difficulty: 'Intermediate', mechanics: 'Compound (shoulder extension, scapular depression, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: PULL.muscles, notes: PULL.notes, breathing: PULL.breathing, rx: PULL.rx,

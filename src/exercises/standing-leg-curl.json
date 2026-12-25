@@ -11,14 +11,6 @@
       "Bodyweight standing hamstring curl",
       "Standing knee flexion"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "079512",
-      "title": "Standing Single Leg Curl",
-      "url": "https://gymvisual.com/videos/11404-standing-single-leg-curl.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings)",
     "secondaryBodyParts": [
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #079512, Standing Single Leg Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11404-standing-single-leg-curl.html"
-      },
       {
         "id": "bourne2017",
         "title": "Bourne, Williams, Opar, Al Najjar, Kerr & Shield 2017, impact of exercise selection on hamstring muscle activation (Br J Sports Med; PubMed 27467123)",

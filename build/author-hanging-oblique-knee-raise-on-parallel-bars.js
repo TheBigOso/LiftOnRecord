@@ -1,5 +1,5 @@
-// Hanging Oblique Knee Raise on Parallel Bars (GymVisual #18729; page not readable here, movement from the name and
-// standard coaching): support on a dip station, arms straight, hands on the parallel bars (neutral grip), shoulders pressed
+// Hanging Oblique Knee Raise on Parallel Bars:
+// support on a dip station, arms straight, hands on the parallel bars (neutral grip), shoulders pressed
 // down, legs hanging. The bent knees rise up and across toward one side: the pelvis turns toward that side (root yaw) and
 // the trunk side-bends so that hip comes up toward the ribs, while the spine counter-rotates so the shoulders stay square
 // and the upper trunk stays still over the hands. Lower to the still hang, then the other side. Bilateral, alternating.
@@ -11,7 +11,7 @@ const { L, V, R, r1, clone, H } = F;
 const GB = require('./families/gear-benches');
 
 const meta = F.meta({
-  id: 'hanging-oblique-knee-raise-on-parallel-bars', name: 'Hanging Oblique Knee Raise on Parallel Bars', url: 'https://gymvisual.com/videos/18729-hanging-oblique-knee-raise-on-parallel-bars.html',
+  id: 'hanging-oblique-knee-raise-on-parallel-bars', name: 'Hanging Oblique Knee Raise on Parallel Bars', url: '',
   aliases: ['Dip station oblique knee raise', 'Parallel bar side knee raise', 'Support hold oblique knee tuck'],
   bodyPart: 'Waist (obliques)', secondary: ['Lower abdominals', 'Hip flexors', 'Shoulders'], equipment: ['Dip station (parallel bars)', 'Body weight'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip flexion with trunk rotation and side bend)', plane: 'Multiplanar', laterality: 'Bilateral, alternating', side: 'bilateral',

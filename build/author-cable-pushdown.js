@@ -1,4 +1,4 @@
-// Cable Pushdown (GymVisual, Cable Pushdown; movement reference only): standing facing a high pulley, feet about hip
+// Cable Pushdown: standing facing a high pulley, feet about hip
 // width (planted leg contacts), knees soft, a slight forward lean. A straight bar (cable attachment 'bar', two hands,
 // overhand grip 36 cm between the handle points) hangs from the pulley. The upper arms stay pinned at the sides (the
 // shoulder's plane and elevation are held, so the elbows do not move); the elbows straighten from 90 degrees to about

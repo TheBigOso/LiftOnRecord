@@ -1,4 +1,4 @@
-// Smith Unilateral Side Lunge (GymVisual; movement reference only, the page could not be read): the authored free-barbell
+// Smith Unilateral Side Lunge: the authored free-barbell
 // module barbell-lateral-lunge (bar on the upper traps, a wide step out to the right, hips sat back over the right foot,
 // left leg straight, push back to the middle) turned into a Smith machine move (build/families/gear-g3lower.js smithify,
 // mode 'root'). The Smith bar cannot move sideways, so every dense key moves the whole body (the feet staying on their
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'smith-unilateral-side-lunge', name: 'Smith Unilateral Side Lunge', base: 'barbell-lateral-lunge',
-  url: 'https://gymvisual.com/videos/25207-smith-unilateral-side-lunge-male.html',
+  url: '',
   aliases: ['Smith machine side lunge', 'Smith lateral lunge', 'Smith single-side lateral lunge'],
   set: {
     'exercise.equipment': ['Smith machine'], 'exercise.laterality': 'Unilateral (one side per set)',
@@ -35,7 +35,7 @@ meta.timeline.duration = 4.8; meta.timeline.phases.forEach((p, i) => { p.start =
 for (const k in meta.activation) { const c = meta.activation[k].map(([t, v]) => [remap(t), v]); meta.activation[k] = c.filter((q, i) => i === 0 || q[0] > c[i - 1][0]); }
 meta.guides = [{ id: 'hipPath', kind: 'path', joint: 'pelvis', from: 1.05, to: 2.7, label: 'Hips sit toward the right foot' }, { id: 'kneeAngle', kind: 'jointAngle', joint: 'knee_r', normBand: [80, 100], label: 'Working knee about 80-100' }];
 meta.exercise.cues[1].text = 'Brace; start shifting the hips toward the right foot, toes pointing forward or slightly out; the bar stays over the middle.';
-require('fs').writeFileSync(metaPath, JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(metaPath, JSON.stringify(require('./clean-meta')(meta), null, 1));
 const base = G.fromBase('barbell-lateral-lunge');
 const Z0 = base.poses.wide.root.pos[2], K = +(process.env.K ?? 0.9);
 const keys = [['wide', 0], ['wide', 0.8], ['d15', 1.05], ['d33', 1.35], ['d66', 1.85], ['bottom', 2.4], ['settle', 2.55], ['bottom', 2.7], ['r50', 3.2], ['r20', 3.55], ['wide', 3.9], ['wide', 4.8]];

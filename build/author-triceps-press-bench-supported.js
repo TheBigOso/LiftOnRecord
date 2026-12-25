@@ -1,4 +1,4 @@
-// Triceps Press Bench Supported (GymVisual #22711, page not readable; movement from the name and standard coaching): the
+// Triceps Press Bench Supported: the
 // bodyweight skull crusher with the hands on a 45 cm bench. Incline plank on the balls of the feet, palms flat on the bench
 // with the hands close (wrists 20 cm apart) a forearm length ahead of where the elbows will land; bend the elbows straight
 // back until the forearms rest on the bench (upper arms about vertical), then press back to straight arms. The body stays
@@ -9,7 +9,7 @@ const { V, r1, clone } = L;
 const H = require('./families/hips');
 const B = require('./families/b7-34');
 const meta = require('./families/b8-25').spec({
-  id: 'triceps-press-bench-supported', name: 'Triceps Press Bench Supported', url: 'https://gymvisual.com/videos/22711-triceps-press-bench-supported-male.html', bodyPart: 'Upper Arms',
+  id: 'triceps-press-bench-supported', name: 'Triceps Press Bench Supported', url: '', bodyPart: 'Upper Arms',
   aliases: ['Bench bodyweight skull crusher', 'Incline bodyweight triceps extension', 'Bench-supported triceps extension'], secondary: ['Chest', 'Waist'], equipment: ['Body weight', 'Bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow extension under body weight, hands elevated)',
   muscles: { target: ['triceps*'], synergist: ['pec*', 'ant_deltoid*', 'lats*'], stabilizer: ['core', 'serratus*', 'glute_max*', 'quads*'] },

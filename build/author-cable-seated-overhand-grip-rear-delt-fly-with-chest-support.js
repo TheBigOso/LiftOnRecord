@@ -1,4 +1,4 @@
-// Cable Seated Overhand Grip Rear Delt Fly with Chest Support (GymVisual 22131; movement reference only, page not readable):
+// Cable Seated Overhand Grip Rear Delt Fly with Chest Support:
 // seated astride an adjustable bench facing its back pad, which is set steep (about 70 degrees), chest against the pad,
 // feet on the floor either side (planted leg contacts), between two cable towers with the pulleys at about shoulder
 // height in front. The cables cross: the right hand holds a D-handle on the cable from the left pulley and the left hand
@@ -12,7 +12,7 @@ const C2 = require('./families/b4-curls2');
 
 const ID = 'cable-seated-overhand-grip-rear-delt-fly-with-chest-support';
 const meta = P.meta({
-  id: ID, name: 'Cable Seated Overhand Grip Rear Delt Fly with Chest Support', url: 'https://gymvisual.com/videos/22131-cable-seated-overhand-grip-rear-delt-fly-with-chest-support.html',
+  id: ID, name: 'Cable Seated Overhand Grip Rear Delt Fly with Chest Support', url: '',
   aliases: ['Chest-supported cable reverse fly', 'Seated crossover rear delt fly on a bench pad', 'Cable reverse pec-deck fly (overhand)'],
   bodyPart: 'Shoulders (rear deltoid)', secondary: ['Upper back (rhomboids, mid trapezius)'], equipment: ['Cable machine (two towers, pulleys at shoulder height)', 'D-handles', 'Adjustable bench (back pad about 70 degrees)'],
   mechanics: 'Isolation (horizontal abduction)', plane: 'Transverse',

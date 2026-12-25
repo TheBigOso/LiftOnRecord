@@ -12,14 +12,6 @@
       "Cross-behind reverse lunge",
       "DB curtsy lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "631812",
-      "title": "Single Curtsy Lunge (female)",
-      "url": "https://gymvisual.com/videos/15838-single-curtsy-lunge-female.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight (performed here with dumbbells), exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #631812, Single Curtsy Lunge (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/15838-single-curtsy-lunge-female.html"
-      },
       {
         "id": "hoogenboom2024",
         "title": "Hoogenboom, Ferguson, Krauss & Tran 2024, the reverse lunge: a descriptive electromyographic study (Applied Sciences 14(24):11480)",

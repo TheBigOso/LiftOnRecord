@@ -1,5 +1,5 @@
-// Barbell Standing Front Raise Over Head (GymVisual #1605; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width and planted (b3-curls.js standing base). Overhand grip on the bar, 44 cm
+// Barbell Standing Front Raise Over Head:
+// standing tall, feet about hip width and planted (b3-curls.js standing base). Overhand grip on the bar, 44 cm
 // between the handle centres (about shoulder width), arms nearly straight (elbows soft). The bar starts just in front of
 // the thighs (the lowest arm angle at which the bar and the hands clear the thighs, by bisection) and is raised straight
 // forward and up with the arms nearly straight, past shoulder height, all the way overhead (about 165 degrees of shoulder

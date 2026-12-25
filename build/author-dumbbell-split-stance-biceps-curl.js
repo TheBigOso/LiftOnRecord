@@ -1,5 +1,5 @@
-// Dumbbell Split Stance Biceps Curl (GymVisual #17975; page not readable here, movement from the name and standard
-// coaching): staggered stance, right foot forward flat and the left foot a stride back on the ball of the foot, both knees
+// Dumbbell Split Stance Biceps Curl:
+// staggered stance, right foot forward flat and the left foot a stride back on the ball of the foot, both knees
 // soft, trunk tall, a dumbbell in each hand at the sides. Both dumbbells curl up together (palms turning up), elbows by the
 // sides; short squeeze; slow lower and turn back to palms in. The stance is held still. Authored right foot forward (the
 // player mirrors). Split stance from the lunge family (as the rear lunge authors); curl arms as the standing curl.
@@ -11,7 +11,7 @@ const C = require('./families/b3-curls');
 const K = require('./families/b4-squats2');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-split-stance-biceps-curl', name: 'Dumbbell Split Stance Biceps Curl', url: 'https://gymvisual.com/videos/17975-dumbbell-split-stance-biceps-curl-male.html',
+  id: 'dumbbell-split-stance-biceps-curl', name: 'Dumbbell Split Stance Biceps Curl', url: '',
   aliases: ['Staggered-stance dumbbell curl', 'Split-stance dumbbell curl', 'Lunge-stance biceps curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Core (anti-sway)'], equipment: ['Dumbbell (two)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow)', plane: 'Sagittal', laterality: 'Bilateral arms, staggered stance', side: 'right',

@@ -1,4 +1,4 @@
-// Kneeling Push-up (GymVisual #8750, page not readable; movement from the name and standard coaching): knee plank on a mat
+// Kneeling Push-up: knee plank on a mat
 // (knees behind the hips, shins flat, insteps down), hands a little wider than the shoulders, body straight from the knees
 // to the head; lower as one piece about the knees with the elbows tucked about 45 degrees until the chest is just above the
 // floor, then press up. Bilateral. Palms planted (arm contacts, constant targets); legs planted at the ankles with
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'kneeling-push-up';
 const meta = S.pushSpec({
-  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Push-up', url: 'https://gymvisual.com/videos/8750-kneeling-push-up-male.html', knees: true,
+  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Push-up', url: '', knees: true,
   aliases: ['Knee push-up', 'Modified push-up', 'Push-up on knees'],
   breathing: ['Breathe in as you lower, breathe out as you press up.', 'About 2 s down, 1 s up'],
   rx: ['3', '8-15', '2-0-1-0', '2-3 times a week', 'More reps, then incline push-ups and full push-ups'],
@@ -32,7 +32,7 @@ const { poses, keyframes } = F.rep(HAND_X, { topElbow: 8, botChest: BOT_CHEST, T
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 const sw = F.sweep(ex), top = F.stats(poses.top), bot = F.stats(poses.bottom);
 X.pushKin(H.setKin(ex), top, bot, { T, botNote: `chest ${BOT_CHEST} cm above the floor`, handNote: (s) => `Wrists ${2 * HAND_Z} cm apart (shoulder joints ${Math.round(s.shW)} cm): about ${Math.round((100 * 2 * HAND_Z) / s.shW)}% of shoulder width; knees ${Math.round(HAND_X - F.K.r[0])} cm behind the wrists` });
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 const f1 = (s) => `elbow ${s.elbow.toFixed(0)} flare ${s.flare.toFixed(0)} chest ${s.chestY.toFixed(1)} shAhead ${s.shAhead.toFixed(1)} body ${s.bodyAng.toFixed(1)} bend ${s.bend.toFixed(1)} knee ${s.knee.toFixed(0)} kneeErr ${s.kneeErr.toFixed(2)}`;
 console.log(`Kneeling Push-up: wrote ${L.write(ex)} handX ${HAND_X}\n  top: ${f1(top)}\n  bottom: ${f1(bot)}\n  sweep ${JSON.stringify(sw)} peak ${pk.toFixed(1)}`);

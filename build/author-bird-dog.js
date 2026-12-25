@@ -1,4 +1,4 @@
-// Bird Dog (GymVisual #124112): all fours on a mat (hands under the shoulders, knees under the hips, shins and tops of
+// Bird Dog: all fours on a mat (hands under the shoulders, knees under the hips, shins and tops of
 // the feet on the mat). Reach the right arm forward and the left leg back to horizontal, hold, return; then the left arm
 // and the right leg. Both sides in one loop (bilateral). The pelvis and trunk stay still and square.
 // Contacts: both hands (palms flat, IK wrist targets) and both lower legs (IK ankle targets with the instep on the mat;
@@ -84,7 +84,7 @@ set('Arm elevation', 'setup', `${deg(180 - mf.armR)} to the trunk (hand on the m
 set('Hip extension', 'setup', `Hip ${deg(fours.ch.hip_l.flex)} flexion`); set('Hip extension', 'peak', `Hip ${deg(poses.aOut.ch.hip_l.flex)} (leg level, ${deg(mo.legL)} off the inclined trunk line), knee ${deg(poses.aOut.ch.knee_l.flex)}`);
 set('Pelvis and trunk', 'setup', `Trunk ${deg(trunkPitch)} from level, neutral spine`); set('Pelvis and trunk', 'peak', 'Pelvis and trunk unchanged (pelvis fixed, no rotation)');
 set('Tempo', 'setup', '0.8 s on all fours'); set('Tempo', 'peak', '1.2 s out, 1.5 s hold, 1.1 s back per side');
-ex.exercise.reference.note = P.NOTE;
+
 console.log(`Bird Dog: wrote ${L.write(ex)}  pitch=${pitchFit.root.rot.pitch} rootY=${pitchFit.root.pos[1]} legHip=${LEG_HIP} hands=${JSON.stringify(HT)} ankles=${JSON.stringify(AT)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} armR=${m.armR.toFixed(1)} legL=${m.legL.toFixed(1)} hipL=${m.hipL} handY=${m.handY.toFixed(1)} footY=${m.footY.toFixed(1)} shank=${m.shank.toFixed(2)} min=${m.min.y.toFixed(2)}(${m.min.id})`); }
 const kneeFixed = ['r', 'l'].map((s) => ({ joint: `knee_${s}`, p: Wf[`knee_${s}`].p, when: (pz) => pz.ik[`leg_${s}`].weight >= 0.999 }));

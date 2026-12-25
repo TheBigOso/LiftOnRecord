@@ -1,5 +1,5 @@
-// Bodyweight Standing Alternate Chest Fly (GymVisual #15565, page not readable; movement from the name and standard
-// coaching): standing tall, feet hip width (planted leg contacts), both arms out to the sides at shoulder height, elbows
+// Bodyweight Standing Alternate Chest Fly:
+// standing tall, feet hip width (planted leg contacts), both arms out to the sides at shoulder height, elbows
 // soft, palms forward. The right arm sweeps forward in a wide arc (a fly) until the hand is in front of the chest at the
 // midline, squeezes, and opens back out; then the left arm does the same while the other arm holds out to the side.
 // Bilateral, alternating: each arm is solved on its own from the same right-arm solver (the left spec is z-mirrored), with
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'bodyweight-standing-alternate-chest-fly';
 const meta = S.spec({
-  id: ID, name: 'Bodyweight Standing Alternate Chest Fly', url: 'https://gymvisual.com/videos/15565-bodyweight-standing-alternate-chest-fly-male.html',
+  id: ID, name: 'Bodyweight Standing Alternate Chest Fly', url: '',
   aliases: ['Standing alternating air fly', 'Single-arm bodyweight fly', 'Alternating arm hug'], secondary: ['Shoulders'], plane: 'Transverse', laterality: 'Bilateral, alternating',
   mechanics: 'Isolation (horizontal shoulder adduction, one arm at a time)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*'], stabilizer: ['lat_deltoid*', 'post_deltoid*', 'core'] },

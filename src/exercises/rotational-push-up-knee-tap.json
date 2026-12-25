@@ -11,14 +11,6 @@
       "Push-up to cross knee drive",
       "Twisting push-up knee to elbow"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17958",
-      "title": "Rotational Push-up Knee Tap",
-      "url": "https://gymvisual.com/videos/17958-rotational-push-up-knee-tap.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17958, Rotational Push-up Knee Tap, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17958-rotational-push-up-knee-tap.html"
-      },
       {
         "id": "kim2016",
         "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

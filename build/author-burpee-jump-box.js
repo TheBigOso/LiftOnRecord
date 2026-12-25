@@ -1,4 +1,4 @@
-// Burpee Jump Box (GymVisual #19696, animated GIF; page not readable here, movement from the name and standard coaching):
+// Burpee Jump Box:
 // a burpee followed by a two-foot jump onto a 45 cm plyo box. From standing, squat and plant both hands on the floor,
 // jump the feet back to a high plank, jump them back in, rise into a loaded quarter squat with the arms swung back, jump
 // onto the box with both feet (arms swing forward and up), land softly in a half squat, stand tall, then step down
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const C = require('./families/b7-20');
 
 const meta = C.meta({
-  id: 'burpee-jump-box', name: 'Burpee Jump Box', url: 'https://gymvisual.com/animated-gifs/19696-burpee-jump-box-male.html',
+  id: 'burpee-jump-box', name: 'Burpee Jump Box', url: '',
   aliases: ['Burpee box jump', 'Burpee to box jump'], bodyPart: 'Plyometrics (full body)', secondary: ['Thighs', 'Hips', 'Chest', 'Shoulders', 'Core'], equipment: ['Plyo box'],
   mechanics: 'Compound (squat thrust, jump)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'calves_r', 'calves_l'], synergist: ['hamstrings_r', 'hamstrings_l', 'pec_r', 'pec_l', 'triceps_r', 'triceps_l', 'ant_deltoid_r', 'ant_deltoid_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'serratus_r', 'serratus_l', 'hip_flexors_r', 'hip_flexors_l', 'glute_med_r', 'glute_med_l'] },

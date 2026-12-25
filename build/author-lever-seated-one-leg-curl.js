@@ -1,4 +1,4 @@
-// Lever Seated One Leg Curl (GymVisual; movement reference only, the page could not be read): seated leg curl machine
+// Lever Seated One Leg Curl: seated leg curl machine
 // (prop kind 'lever_machine', type leg_curl_seated, iso-lateral: a short calf roller on the right lever only), back on the
 // pad, hands on the side handles, a hold-down roller across the thighs above the knees. The lever pivot is put on the right
 // knee joint axis, so the roller behind the lower right calf swings with the shin and never slides. The right knee bends
@@ -7,7 +7,7 @@
 const B = require('./families/b8-05');
 const m = B.meta({
   id: 'lever-seated-one-leg-curl', name: 'Lever Seated One Leg Curl', base: 'lever-seated-leg-curl', camera: false,
-  url: 'https://gymvisual.com/videos/12479-lever-seated-one-leg-curl.html',
+  url: '',
   aliases: ['Single-leg seated leg curl', 'One-leg seated hamstring curl', 'Unilateral seated leg curl machine'],
   uni: true, addStab: ['obliques_r'],
   equipment: ['Seated leg curl machine (iso-lateral lever on the knee axis, calf roller, thigh hold-down pad)'],

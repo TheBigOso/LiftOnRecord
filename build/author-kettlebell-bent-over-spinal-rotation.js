@@ -1,5 +1,5 @@
-// Kettlebell Bent Over Spinal Rotation (GymVisual #21888; page not readable here, movement from the name and standard
-// coaching): a flat-back hip hinge with soft knees (feet planted, pelvis still), the left hand resting on the left thigh
+// Kettlebell Bent Over Spinal Rotation:
+// a flat-back hip hinge with soft knees (feet planted, pelvis still), the left hand resting on the left thigh
 // just above the knee, a kettlebell hanging from the straight right arm under the shoulder. The chest turns to the right
 // (spine rotation, mostly thoracic) and the straight arm, perpendicular to the shoulder line, sweeps the bell out and up
 // toward the ceiling; pause, turn back down. Authored on the right. Hinge body from build/families/b4-power.js body(); the

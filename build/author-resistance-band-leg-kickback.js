@@ -1,4 +1,4 @@
-// Resistance Band Leg Kickback (GymVisual #14182, movement reference only): standing upright facing a wall, hands lightly
+// Resistance Band Leg Kickback: standing upright facing a wall, hands lightly
 // on it at shoulder height (planted hand contacts), a mini band around both ankles. On the left leg (planted), the straight
 // right leg kicks back against the band to about 18 degrees of hip extension while the pelvis tips forward only a little
 // and the low back stays neutral; short squeeze, slow return with the foot just off the floor. Authored on the right.
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-leg-kickback', name: 'Resistance Band Leg Kickback', url: 'https://gymvisual.com/videos/14182-resistance-band-leg-kickback.html',
+  id: 'resistance-band-leg-kickback', name: 'Resistance Band Leg Kickback', url: '',
   aliases: ['Mini band standing kickback', 'Banded straight-leg kickback'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings'], equipment: ['Resistance band (mini loop around the ankles)', 'Wall for balance'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['glute_med_l', 'core', 'calves_l'], lengthened: ['hip_flexors_r'] },

@@ -22,7 +22,7 @@ function meta(spec) {
   s.safety.cautions = [...pre, ...s.safety.cautions.filter((c) => !pre.includes(c))];
   const m = M.build(s);
   if (spec.extra) spec.extra(m);
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${spec.id}: section symbol`);
   fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), txt);
   return m;

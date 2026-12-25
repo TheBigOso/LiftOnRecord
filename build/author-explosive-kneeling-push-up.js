@@ -1,4 +1,4 @@
-// Explosive Kneeling Push-Up (GymVisual #16832; page not readable here, movement from the name and standard coaching):
+// Explosive Kneeling Push-Up:
 // the plyometric push-up from the knees. Knee plank on a mat (knees behind the hips, shins down), hands a little wider
 // than the shoulders; lower under control, then push explosively so the hands leave the floor for a moment, land softly
 // on the same spot with the elbows giving, and reset. Bilateral, one rep per loop. The knees stay on their mat points

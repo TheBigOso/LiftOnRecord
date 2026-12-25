@@ -1,4 +1,4 @@
-// Dumbbell High Low Carry (GymVisual #6725; page not readable here, movement from the name and standard coaching): one
+// Dumbbell High Low Carry: one
 // dumbbell locked out overhead in the right hand (neutral grip, biceps by the ear, dumbbell over the shoulder; b4-power.js
 // OVERHEAD, as author-dumbbell-overhead-carry.js) and one held low at the left side, arm long (suitcase hold, hangKey as
 // author-dumbbell-farmers-carry.js). Walk forward tall and level with controlled steps (a half step, three full steps and a

@@ -1,5 +1,5 @@
-// Band Horizontal Pallof Press Twist (GymVisual #23339; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing side-on to a rack upright with the band tied round it at chest
+// Band Horizontal Pallof Press Twist:
+// standing side-on to a rack upright with the band tied round it at chest
 // height on the athlete's right, feet about shoulder width, knees soft (planted). Both hands hold the handle against the
 // breastbone, press it straight out (Pallof press), then, arms long, turn the upper trunk away from the anchor (to the left,
 // against the band) about 40 degrees with the pelvis kept square over the feet, come back to the centre under control and

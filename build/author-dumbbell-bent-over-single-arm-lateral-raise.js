@@ -1,5 +1,5 @@
-// Dumbbell Bent Over Single Arm Lateral Raise (GymVisual #24300, page not readable here: movement from the name and standard
-// coaching). Feet hip width (planted leg contacts), knees soft, hip hinge with a flat back until the trunk is about 20
+// Dumbbell Bent Over Single Arm Lateral Raise.
+// Feet hip width (planted leg contacts), knees soft, hip hinge with a flat back until the trunk is about 20
 // degrees above horizontal; the left hand rests on the left thigh just above the knee. The right dumbbell hangs under the
 // shoulder, palm in; the arm sweeps out to the side with a soft, fixed elbow until the upper arm is about level with the
 // back, palm turning down, shoulder blade drawing in; pause; lower slowly. Arm path as the bilateral rear delt fly
@@ -12,7 +12,7 @@ const S = require('./families/b4-shoulders2');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-bent-over-single-arm-lateral-raise', name: 'Dumbbell Bent Over Single Arm Lateral Raise', url: 'https://gymvisual.com/videos/24300-dumbbell-bent-over-single-arm-lateral-raise-male.html',
+  id: 'dumbbell-bent-over-single-arm-lateral-raise', name: 'Dumbbell Bent Over Single Arm Lateral Raise', url: '',
   aliases: ['One-arm bent-over rear delt raise', 'Single-arm bent-over reverse fly'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',

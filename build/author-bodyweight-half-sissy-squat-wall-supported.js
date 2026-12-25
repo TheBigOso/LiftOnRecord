@@ -1,4 +1,4 @@
-// Bodyweight Half Sissy Squat Wall Supported (GymVisual #19497; movement reference only, the page could not be read): the
+// Bodyweight Half Sissy Squat Wall Supported: the
 // sissy squat (author-sissy-squat.js, copied with its depth as the only change) through half the range: on the balls of
 // the feet, left hand on a side wall, knees forward while the body leans back in one line from knees to shoulders, down
 // to about 70 degrees of knee flexion, then back up. Feet and the wall hand planted. Bilateral legs; support on the left.

@@ -1,4 +1,4 @@
-// Band Incline Chest Press (GymVisual, Band Incline Chest Press; movement reference only, page not readable): standing in
+// Band Incline Chest Press: standing in
 // a staggered stance (right foot forward, knees soft, planted leg contacts) with the back to a rack. A band is looped
 // around each rack upright behind the lifter, below shoulder height, and a handle held in each hand (one strand per hand),
 // palms down. From the hands beside the chest with the elbows back and out about 50 degrees, the arms press forward and

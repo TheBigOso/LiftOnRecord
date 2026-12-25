@@ -1,13 +1,13 @@
-// Smith Standing Military Press (GymVisual #11604; movement reference only, the page could not be read): standing tall
+// Smith Standing Military Press: standing tall
 // under the Smith bar (feet hip width and planted, knees soft), the vertical rails 3 cm in front of the face. Overhand grip
 // a little wider than the shoulders (58 cm between the bar grips); from the top of the chest (bar just over the collarbones,
 // elbows in front of the bar) press straight up past the face to nearly straight arms overhead, and lower the same way.
 // Keys bottom to top, densified onto the rails. Bilateral. Family b8-01.js overheadSmith (side 'front').
-// (Smith Standing Shoulder Press, GymVisual #4243, is the same movement and was not built separately.)
+//
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-standing-military-press', name: 'Smith Standing Military Press', base: 'smith-behind-neck-press',
-  url: 'https://gymvisual.com/videos/11604-smith-standing-military-press.html',
+  url: '',
   aliases: ['Smith machine standing overhead press', 'Smith standing shoulder press', 'Standing Smith press'],
   set: {
     'exercise.equipment': ['Smith machine'], 'exercise.secondaryBodyParts': ['Upper arms (triceps)', 'Upper chest', 'Core'],

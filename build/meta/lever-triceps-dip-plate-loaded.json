@@ -7,14 +7,6 @@
    "Plate-loaded seated dip",
    "Machine triceps dip"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "4247",
-   "title": "Lever Triceps Dip (plate loaded)",
-   "url": "https://gymvisual.com/videos/4247-lever-triceps-dip-plate-loaded.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Triceps",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #4247, Lever Triceps Dip (plate loaded), video (movement reference)",
-    "url": "https://gymvisual.com/videos/4247-lever-triceps-dip-plate-loaded.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse)",

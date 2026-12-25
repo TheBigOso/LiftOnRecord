@@ -68,7 +68,7 @@ function heelSquat(cfg, meta) {
   for (const [name, f] of Object.entries(cfg.depths)) poses[name] = poseAt(f);
   if (cfg.settle) { poses.bottomSettle = clone(poses.bottom); poses.bottomSettle.root.pos[1] = r1(poses.bottom.root.pos[1] - cfg.settle); poses.bottomSettle = fitLegs(poses.bottomSettle); }
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: meta.props, contacts, timeline: meta.timeline, poses, keyframes: cfg.keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-  ex.exercise.reference.note = H.NOTE;
+
   // the heel block: top just under the lowest point of the heel, front edge where the sloping sole comes down to it
   const W0 = L.fk(poses[Object.keys(cfg.depths)[0]], contacts);
   const sole = surface(W0, 'foot_r', 40), ankX = W0.ankle_r.p[0];

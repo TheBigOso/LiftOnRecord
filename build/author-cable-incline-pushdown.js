@@ -1,7 +1,5 @@
-// Cable Incline Pushdown (GymVisual 19230; movement reference only, the page could not be read, so the movement follows
-// the name and a written description of the same exercise: lie back on an incline bench facing away from a high pulley,
-// straight bar, overhand grip about shoulder width; with straight arms sweep the bar in a semicircle from over the head
-// down to just above the thighs, and back). Adjustable bench at 45 degrees, buttocks and upper back on the pad, head
+// Cable Incline Pushdown.
+// Adjustable bench at 45 degrees, buttocks and upper back on the pad, head
 // neutral, feet flat on the floor (b3-curls seatOnBench). The high pulley stands behind the head of the bench. The arms
 // stay straight (elbows fixed at a soft 12 degrees): a straight-arm pullover-pushdown worked by the lats. Bilateral
 // (right arm solved, left mirrored); arm arc and solve as author-cable-straight-arm-pulldown.js in the trunk's plane.

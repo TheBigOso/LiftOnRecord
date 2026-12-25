@@ -1,5 +1,5 @@
-// Lever Graviton Assisted Dip (GymVisual 23121; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): kneeling on the counterweighted knee pad of a Graviton-style assisted
+// Lever Graviton Assisted Dip:
+// kneeling on the counterweighted knee pad of a Graviton-style assisted
 // dip / chin machine (dip_station params.assist, src/gear/g3-benches-assist.js: the pad rides with the knees), hands on
 // the parallel dip handles, a moderate forward lean (about 8 to 20 degrees) that shares the work between the triceps and
 // the chest. Lower until the upper arms are about level with the floor, then press back to straight arms. Built by

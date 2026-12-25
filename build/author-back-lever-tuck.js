@@ -1,4 +1,4 @@
-// Back Lever Tuck (GymVisual; movement reference only, the page could not be read): a static straight-arm hold on a
+// Back Lever Tuck: a static straight-arm hold on a
 // pull-up bar: hanging face down under the bar with the trunk level, knees tucked to the chest, arms straight behind the
 // body. From a tilted start (hips about 20 degrees higher than the shoulders, reached from an inverted hang) the
 // athlete slowly lowers the hips until the trunk is level, holds about 3 s, and lifts back out. Built directly: the body
@@ -18,7 +18,7 @@ const PH = [['setup', 'Tucked, hips above the bar line', 0, 0.8, 'natural'], ['l
 const D = 7.0;
 const meta = B7.metaFrom({
   id: 'back-lever-tuck', name: 'Back Lever Tuck', base: 'l-sit',
-  url: 'https://gymvisual.com/videos/23793-back-lever-tuck-male.html',
+  url: '',
   aliases: ['Tuck back lever', 'Tucked back lever hold', 'Back lever progression (tuck)'],
   set: {
     'exercise.bodyPart': 'Back', 'exercise.secondaryBodyParts': ['Shoulders', 'Core', 'Biceps (straight-arm)'],

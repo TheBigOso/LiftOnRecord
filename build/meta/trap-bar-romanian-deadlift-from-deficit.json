@@ -6,14 +6,6 @@
    "Hex-bar RDL from a deficit",
    "Deficit trap-bar Romanian deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22160",
-   "title": "Trap Bar Romanian Deadlift from Deficit",
-   "url": "https://gymvisual.com/videos/22160-trap-bar-romanian-deadlift-from-deficit-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22160, Trap Bar Romanian Deadlift from Deficit, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22160-trap-bar-romanian-deadlift-from-deficit-male.html"
-   },
    {
     "id": "lee2018",
     "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

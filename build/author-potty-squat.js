@@ -1,5 +1,5 @@
-// Potty Squat (GymVisual #17609; page not readable here, movement from the name: a deep "toilet" squat, sitting straight
-// down between the heels). Feet a little wider than the shoulders, toes out 25 degrees, heels down, arms reaching forward
+// Potty Squat.
+// Feet a little wider than the shoulders, toes out 25 degrees, heels down, arms reaching forward
 // as a counterbalance. 2 s down to a deep squat (knees about 125 degrees, hips well below the knees' line toward the heels,
 // trunk fairly upright), a short pause, about 1.2 s up. Both feet planted (constant IK targets). Bilateral. Squat family
 // (squat.js author), deeper and more upright than the bodyweight squat; the ankle stays inside its 35 degree limit.

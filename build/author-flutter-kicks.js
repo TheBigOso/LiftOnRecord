@@ -1,4 +1,4 @@
-// Flutter Kicks (GymVisual #045912). Bilateral, alternating: supine on a mat, arms by the sides palms down (planted
+// Flutter Kicks. Bilateral, alternating: supine on a mat, arms by the sides palms down (planted
 // hands), legs straight. Lift both heels a little off the mat, then make small fast alternating up-down kicks (one leg
 // rises as the other lowers), bring the legs together and lower them to the mat. The pelvis and upper back stay down.
 const L = require('./lib');

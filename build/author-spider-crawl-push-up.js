@@ -1,5 +1,5 @@
-// Spider Crawl Push-up (GymVisual #12464; page not readable here, movement from the name and standard coaching, done in
-// place as the spiderman push-up): high plank on the balls of the feet, hands a little wider than the shoulders. As the
+// Spider Crawl Push-up:
+// high plank on the balls of the feet, hands a little wider than the shoulders. As the
 // chest lowers, the right foot lifts and the right knee is drawn forward and out toward the right elbow (the crawling
 // spider leg); press up as the leg returns to the plank; repeat with the left knee. Push-up keys from push.js makePush
 // (palms and the support foot planted); the knee drive is the spider-plank leg path of b7-27 spiderPlank, scaled with the
@@ -14,7 +14,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'spider-crawl-push-up';
 const meta = F.meta({
-  id: ID, name: 'Spider Crawl Push-up', url: 'https://gymvisual.com/videos/12464-spider-crawl-push-up.html',
+  id: ID, name: 'Spider Crawl Push-up', url: '',
   aliases: ['Spiderman push-up', 'Spider-man push-up', 'Knee-to-elbow push-up'], bodyPart: 'Hips (hip flexors, obliques) and chest', secondary: ['Chest', 'Triceps', 'Core (obliques)'],
   equipment: ['Body weight'], difficulty: 'Intermediate', mechanics: 'Compound (push-up with hip flexion and abduction)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: [...F.both('pec', 'triceps', 'hip_flexors', 'obliques')], synergist: [...F.both('ant_deltoid', 'serratus'), 'core'], stabilizer: F.both('glute_med', 'glute_max', 'quads'), lengthened: [] },

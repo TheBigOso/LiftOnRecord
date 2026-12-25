@@ -1,4 +1,4 @@
-// Dumbbell Larsen Press (GymVisual #627212): flat bench press with no leg drive. Glutes near the end of the seat, upper back
+// Dumbbell Larsen Press: flat bench press with no leg drive. Glutes near the end of the seat, upper back
 // and head on the pad, legs held straight out with the feet off the floor (no foot contacts; the legs stay still). Pronated
 // grip (palms toward the feet), elbows about 55 degrees from the trunk with the forearms vertical at the bottom, a short
 // pause, then press up and slightly in. Bilateral. Family b4-benchpress.js (larsenBase + pressModule).

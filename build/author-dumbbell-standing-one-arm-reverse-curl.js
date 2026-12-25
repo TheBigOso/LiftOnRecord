@@ -1,10 +1,10 @@
-// Dumbbell Standing One Arm Reverse Curl (GymVisual #21903, page not readable here: movement from the name and standard
-// coaching). Standing, one dumbbell in the right hand with an overhand grip (palm facing back, then down as it rises);
+// Dumbbell Standing One Arm Reverse Curl.
+// Standing, one dumbbell in the right hand with an overhand grip (palm facing back, then down as it rises);
 // the arm curls with the elbow by the side, knuckles leading, and lowers slowly. Brachioradialis focus. Authored on the right.
 const B = require('./families/b8-44');
 const { C, M } = B;
 const meta = B.meta({
-  id: 'dumbbell-standing-one-arm-reverse-curl', name: 'Dumbbell Standing One Arm Reverse Curl', url: 'https://gymvisual.com/videos/21903-dumbbell-standing-one-arm-reverse-curl.html',
+  id: 'dumbbell-standing-one-arm-reverse-curl', name: 'Dumbbell Standing One Arm Reverse Curl', url: '',
   aliases: ['Single-arm reverse curl', 'One-arm overhand dumbbell curl', 'Unilateral pronated curl'],
   bodyPart: 'Forearms (brachioradialis)', secondary: ['Upper arms (brachialis, biceps)'], equipment: ['Dumbbell'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',

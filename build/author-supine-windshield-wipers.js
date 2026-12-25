@@ -1,4 +1,4 @@
-// Supine Windshield Wipers (GymVisual #16693; page not readable here, movement from the name and standard coaching).
+// Supine Windshield Wipers.
 // Lying on the back on a mat, head down, arms out to the sides palms down (planted hands), straight legs together
 // pointing up. Lower the legs to the right by rolling the pelvis (windshield wiper) while both shoulders stay on the mat,
 // bring them back through the middle and lower them to the left. The classic wiper: the upper back lies flat (no curl).
@@ -9,7 +9,7 @@ const C = require('./families/core-a');
 const CB = require('./families/core-b');
 const K = require('./families/b7-37');
 const meta = require('./families/b8-28-meta').derive('lying-raised-shoulders-windshield-wiper', {
-  id: 'supine-windshield-wipers', name: 'Supine Windshield Wipers', url: 'https://gymvisual.com/videos/16693-supine-windshield-wipers-male.html',
+  id: 'supine-windshield-wipers', name: 'Supine Windshield Wipers', url: '',
   aliases: ['Lying windshield wipers', 'Straight-leg windshield wipers', 'Supine leg wipers'],
   ex: { bodyPart: 'Hips (hip flexors) and waist (obliques)', difficulty: 'Intermediate', mechanics: 'Isolation (lower-trunk rotation, legs vertical)', secondaryBodyParts: ['Waist (obliques, abdominals)', 'Hips (hip flexors, adductors)'],
     breathing: { pattern: 'Breathe in as the legs lower to a side, out as they come back.', cadence: 'About 1.6 s down, 1.5 s back' },

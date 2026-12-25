@@ -7,14 +7,6 @@
    "Plate-loaded lever hip thrust, back on a box",
    "Hip thrust lever with step box"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "6090",
-   "title": "Lever Hip Thrust (with stepbox) (VERSION 2)",
-   "url": "https://gymvisual.com/animated-gifs/6090-lever-hip-thrust-with-stepbox-version-2-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #6090, Lever Hip Thrust (with stepbox) (VERSION 2), video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/6090-lever-hip-thrust-with-stepbox-version-2-female.html"
-   },
    {
     "id": "contreras2015",
     "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

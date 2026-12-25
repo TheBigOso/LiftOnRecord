@@ -7,14 +7,6 @@
    "Dumbbell squat curl",
    "Squat and curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23233",
-   "title": "Dumbbell Biceps Curl Squat",
-   "url": "https://gymvisual.com/videos/23233-dumbbell-biceps-curl-squat-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -177,11 +169,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23233, Dumbbell Biceps Curl Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23233-dumbbell-biceps-curl-squat-male.html"
-   },
    {
     "id": "zawadka2020",
     "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

@@ -1,4 +1,4 @@
-// Lever Seated Single Arm Row (GymVisual; movement reference only, the page could not be read): seated on a plate-loaded
+// Lever Seated Single Arm Row: seated on a plate-loaded
 // iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: arms hanging from a pivot high above, chest pad),
 // feet flat, chest against the pad. Only the right lever is worked: from the arm reaching forward the vertical handle
 // (neutral grip) is rowed back along the lever arc to beside the lower ribs, elbow travelling back close to the body,
@@ -11,7 +11,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-seated-single-arm-row', name: 'Lever Seated Single Arm Row', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/19555-lever-seated-single-arm-row-male.html',
+  url: '',
   aliases: ['Iso-lateral seated row, one arm', 'Machine one-arm seated row', 'Plate-loaded single-arm row'],
   uni: true, addStab: ['obliques_r', 'obliques_l', 'core'], keepLeft: ['obliques_l'],
   set: {

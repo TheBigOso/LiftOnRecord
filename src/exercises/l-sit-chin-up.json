@@ -11,14 +11,6 @@
       "L chin-up",
       "Chin-up with legs raised"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17143",
-      "title": "L Sit Chin-up",
-      "url": "https://gymvisual.com/videos/17143-l-sit-chin-up-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats), arms (biceps) and abdominals",
     "secondaryBodyParts": [
@@ -185,11 +177,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17143, L Sit Chin-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17143-l-sit-chin-up-male.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

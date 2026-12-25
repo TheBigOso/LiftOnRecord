@@ -1,5 +1,5 @@
-// Dumbbell Lateral Walk (GymVisual 17978, male; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): a dumbbell in each hand at the sides (neutral grip), feet hip width, sitting
+// Dumbbell Lateral Walk:
+// a dumbbell in each hand at the sides (neutral grip), feet hip width, sitting
 // into a half squat (hips back, chest up). Step the right foot out to the side, then bring the left foot in after it to
 // hip width again, staying low; then walk back the other way (left foot leads, right follows) to the start. Two side
 // steps each way per loop. Planted feet are flat leg contacts; a stepping foot is lifted (contact weight 0) and set down

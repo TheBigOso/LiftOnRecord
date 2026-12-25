@@ -1,4 +1,4 @@
-// Lever Stack Seated Single Arm Chest Press (GymVisual; movement reference only, the page could not be read): seated on
+// Lever Stack Seated Single Arm Chest Press: seated on
 // a selectorized iso-lateral chest press (prop kind 'lever_machine', type chest_press, weight stack behind the seat), back on
 // the pad, feet flat. Only the right lever is worked: the right hand presses its handle along the lever arc from beside the
 // chest to the arm extended; the left hand rests on the left thigh and the left lever stays on its stop. Authored on the

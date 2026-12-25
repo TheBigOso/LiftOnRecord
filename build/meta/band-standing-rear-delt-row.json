@@ -7,14 +7,6 @@
    "Banded high row (elbows wide)",
    "Resistance band rear deltoid row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9237",
-   "title": "Band standing rear delt row",
-   "url": "https://gymvisual.com/videos/9237-band-standing-rear-delt-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -166,11 +158,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9237, Band standing rear delt row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9237-band-standing-rear-delt-row.html"
-   },
    {
     "id": "franke2015",
     "title": "de Azevedo Franke, Botton, Rodrigues, Pinto and Lima 2015, analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises (J Sports Med Phys Fitness 55(7-8):714-721)",

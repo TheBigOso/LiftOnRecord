@@ -7,14 +7,6 @@
    "Seated resistance band lateral raise",
    "Seated banded side raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16966",
-   "title": "Band Seated Lateral Raise",
-   "url": "https://gymvisual.com/videos/16966-band-seated-lateral-raise.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (lateral deltoid)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16966, Band Seated Lateral Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16966-band-seated-lateral-raise.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

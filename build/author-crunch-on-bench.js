@@ -1,4 +1,4 @@
-// Crunch (on bench) (GymVisual #9019; page not readable here, movement from the name and standard coaching): the floor
+// Crunch (on bench): the floor
 // crunch performed lying on a flat bench: lying on the back along the bench, knees bent about 90 degrees with the feet
 // flat on the bench (planted), fingertips lightly behind the head with the elbows wide. Curl the head, shoulders and
 // shoulder blades up while the low back and pelvis stay on the pad, squeeze briefly, then lower. The motion is exactly
@@ -17,13 +17,12 @@ const ID = 'crunch-on-bench', BH = 45;
 const meta = clone(require('./meta/crunch.json'));
 const e = meta.exercise;
 Object.assign(e, { id: ID, name: 'Crunch (on bench)', aliases: ['Bench crunch', 'Flat bench crunch', 'Crunch lying on a bench'], equipment: ['Flat bench'] });
-e.reference = { source: 'GymVisual', productRef: '9019', title: 'Crunch (on bench)', url: 'https://gymvisual.com/videos/9019-crunch-on-bench-male.html', listing: 'Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.', note: '' };
-e.sources[0] = { id: 'gymvisual', title: 'GymVisual #9019, Crunch (on bench), video (movement reference)', url: 'https://gymvisual.com/videos/9019-crunch-on-bench-male.html' };
+e.reference = { source: '', productRef: '9019', title: 'Crunch (on bench)', url: '', listing: 'Catalog entry only (the page not read; blocked by the proxy). Movement from the exercise name and standard coaching.', note: '' };
 const setup = e.cues.find((c) => c.phase === 'setup'); if (setup) setup.text = 'Lie on your back along a flat bench, knees bent and feet flat on the end of the pad, fingertips lightly behind the head, elbows wide.';
 e.safety.cautions = ['Use a stable bench; sit on it first, then lie back, and roll to the side to get up.', ...e.safety.cautions.filter((c) => !/mat/i.test(c))];
 for (const k of e.kinematics) { k.setup = ''; k.peak = ''; }
 const rowFloor = e.kinematics.find((k) => k.measure.startsWith('Upper trunk')); if (rowFloor) rowFloor.measure = 'Upper trunk (T12 to C7) from the bench';
-fs.writeFileSync(path.join(__dirname, `meta/${ID}.json`), JSON.stringify(meta, null, 1));
+fs.writeFileSync(path.join(__dirname, `meta/${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 
 const B = C.lie({ kneeFlex: 90, headRest: 'hands' });
 const Fp = C.plantFeet(B.pose, 90);

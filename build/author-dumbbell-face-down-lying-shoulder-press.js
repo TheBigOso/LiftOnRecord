@@ -1,4 +1,4 @@
-// Dumbbell Face Down Lying Shoulder Press (GymVisual #14485; page not read, movement from the name): adjustable bench with
+// Dumbbell Face Down Lying Shoulder Press: adjustable bench with
 // the back pad at 45 degrees; straddle the seat and lie chest-down on the pad, chin just over the top, balls of the feet
 // planted behind. Dumbbells beside the shoulders: upper arms out to the sides about level with the back, elbows bent with
 // the forearms pointing along the trunk toward the head, palms toward the floor. Press both dumbbells out past the head in

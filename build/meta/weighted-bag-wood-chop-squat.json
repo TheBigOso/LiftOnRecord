@@ -7,14 +7,6 @@
    "Sandbag squat to rotational lift",
    "Sandbag low-to-high chop with squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16303",
-   "title": "Weighted Bag Wood Chop Squat",
-   "url": "https://gymvisual.com/videos/16303-weighted-bag-wood-chop-squat.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -148,13 +140,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16303, Weighted Bag Wood Chop Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16303-weighted-bag-wood-chop-squat.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness, tingling or cramping occurs.",

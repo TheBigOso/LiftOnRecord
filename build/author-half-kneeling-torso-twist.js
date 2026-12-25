@@ -1,4 +1,4 @@
-// Half Kneeling Torso Twist (GymVisual #23078; page not readable here, movement from the name and standard coaching).
+// Half Kneeling Torso Twist.
 // Half-kneeling on a pad (authored with the right knee down, toes tucked; the player mirrors), left foot flat in front,
 // trunk tall, arms straight out in front at chest height with the hands together. Turn the rib cage and arms to the
 // left (toward the front knee) as far as the trunk turns with the pelvis square, return through the centre and turn to
@@ -13,7 +13,7 @@ const B = require('./families/b7-36');
 
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'half-kneeling-torso-twist', name: 'Half Kneeling Torso Twist', url: 'https://gymvisual.com/videos/23078-half-kneeling-torso-twist-male.html',
+  id: 'half-kneeling-torso-twist', name: 'Half Kneeling Torso Twist', url: '',
   aliases: ['Half-kneeling trunk rotation', 'Half-kneeling rotation with arms extended', 'Kneeling torso twist'], bodyPart: 'Waist (obliques)', secondary: ['Upper back (thoracic rotation)', 'Hips (stability)'], equipment: ['Body weight', 'Knee pad or mat'],
   mechanics: 'Isolation (thoracic rotation)', plane: 'Transverse', side: 'right', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['obliques_r', 'obliques_l'], synergist: ['core', 'spinal_extensors_r', 'spinal_extensors_l'], stabilizer: ['glute_max_r', 'glute_med_l', 'ant_deltoid_r', 'ant_deltoid_l'], lengthened: ['hip_flexors_r'] },

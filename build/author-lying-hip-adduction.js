@@ -1,4 +1,4 @@
-// Lying Hip Adduction (GymVisual #15542; page not readable here, movement from the name and standard coaching): side-lying
+// Lying Hip Adduction: side-lying
 // on the right side on a mat, head resting on the outstretched right arm, left hand planted on the floor in front of the
 // chest, the top (left) leg bent with its foot flat on the floor in front of the bottom knee (planted). The straight bottom
 // (right) leg lifts off the mat by hip adduction (about 20 degrees), pauses, and lowers slowly. Built lying on the left

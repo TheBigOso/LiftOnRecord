@@ -7,14 +7,6 @@
    "Belt squat machine split squat",
    "Hip belt rear-foot-elevated split squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22535",
-   "title": "Lever Belt Bulgarian Split Squat",
-   "url": "https://gymvisual.com/videos/22535-lever-belt-bulgarian-split-squat.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -176,11 +168,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Belt Bulgarian Split Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22535-lever-belt-bulgarian-split-squat.html"
-   },
    {
     "id": "helme2022",
     "title": "Helme, Emmonds & Low 2022, is the rear foot elevated split squat unilateral? An investigation into the kinetic and kinematic demands (J Strength Cond Res 36(7):1781-1787)",

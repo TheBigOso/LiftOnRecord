@@ -1,4 +1,4 @@
-// V-up Hold (GymVisual #13048; page not readable here, movement from the name and standard coaching). Built from the V-up
+// V-up Hold. Built from the V-up
 // author. Bilateral isometric: lying flat, legs straight, arms overhead; fold up into the V-up top (balanced on the
 // buttocks, trunk and straight legs both raised, hands reaching toward the shins), hold it for about 6 s with small
 // breathing settles, then lower both ends under control.

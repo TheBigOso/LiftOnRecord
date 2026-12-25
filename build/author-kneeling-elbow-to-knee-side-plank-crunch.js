@@ -1,5 +1,5 @@
-// Kneeling Elbow to Knee Side Plank Crunch (GymVisual #17403, female; page not readable here, movement from the name and
-// standard coaching). Kneeling side plank on the right forearm (the player mirrors): elbow under the shoulder, hips flexed
+// Kneeling Elbow to Knee Side Plank Crunch.
+// Kneeling side plank on the right forearm (the player mirrors): elbow under the shoulder, hips flexed
 // about 30 degrees and knees about 90 degrees, legs stacked, left fingertips behind the head with the elbow pointing up.
 // The hips lift into a straight shoulder-hip-knee line pivoting on the right forearm and the right knee; holding the hips
 // up, draw the top (left) knee forward and up while the trunk curls and turns down toward it so the left elbow meets the
@@ -14,7 +14,7 @@ const F = require('./families/b4-calvesglutes');
 const HB = require('./families/b8-59');
 const CB = require('./families/core-b');
 const meta = HB.meta({
-  id: 'kneeling-elbow-to-knee-side-plank-crunch', name: 'Kneeling Elbow to Knee Side Plank Crunch', url: 'https://gymvisual.com/videos/17403-kneeling-elbow-to-knee-side-plank-crunch-female.html',
+  id: 'kneeling-elbow-to-knee-side-plank-crunch', name: 'Kneeling Elbow to Knee Side Plank Crunch', url: '',
   aliases: ['Kneeling side plank crunch', 'Bent-knee side plank elbow-to-knee', 'Modified side plank knee drive'],
   bodyPart: 'Waist (obliques)', secondary: ['Hips (gluteus medius)', 'Shoulder (supporting side)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isometric side plank (kneeling) with dynamic trunk flexion and rotation plus hip flexion', plane: 'Multiplanar', laterality: 'Unilateral (one side at a time)', side: 'right',

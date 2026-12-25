@@ -1,4 +1,4 @@
-// Double Heel Lift Sit against Wall (GymVisual #20152; page not readable here, movement from the name and standard coaching):
+// Double Heel Lift Sit against Wall:
 // a wall sit (back flat on the wall, thighs about level, shins vertical, feet hip width) with the hands resting on the
 // thighs. Both heels lift together onto the balls of the feet and lower again, twice per loop, while the pelvis and back
 // stay fixed on the wall. Each foot pivots about a fixed point under the ball of the foot (b4-calvesglutes ballPivot);

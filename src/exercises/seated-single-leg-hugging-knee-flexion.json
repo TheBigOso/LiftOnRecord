@@ -10,14 +10,6 @@
       "Seated knee bends with the thigh held",
       "Thigh-hug knee extension and flexion"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23056",
-      "title": "Seated Single Leg Hugging Knee Flexion",
-      "url": "https://gymvisual.com/videos/23056-seated-single-leg-hugging-knee-flexion-male.html",
-      "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps, hamstrings)",
     "secondaryBodyParts": [
@@ -132,11 +124,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23056, Seated Single Leg Hugging Knee Flexion, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23056-seated-single-leg-hugging-knee-flexion-male.html"
-      },
       {
         "id": "escamilla1998",
         "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

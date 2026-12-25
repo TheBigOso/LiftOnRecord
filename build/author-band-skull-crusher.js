@@ -1,4 +1,4 @@
-// Band Skull Crusher (GymVisual 14725, movement reference only): lying face up on a flat bench (the barbell bench press base:
+// Band Skull Crusher: lying face up on a flat bench (the barbell bench press base:
 // glutes on the seat, upper back and head on the pad, feet planted), head toward a rack. A band is looped round each rack
 // upright behind the head; a band handle in each hand, overhand, hands a little inside shoulder width. The upper arms are
 // held still, tilted about 8 degrees back toward the head from vertical, and only the elbows bend: the band draws the hands

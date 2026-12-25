@@ -11,14 +11,6 @@
       "Wall side plank with hip abduction",
       "Wall side lean leg raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17907",
-      "title": "Side Plank Lift against Wall",
-      "url": "https://gymvisual.com/videos/17907-side-plank-lift-against-wall-male.html",
-      "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17907, Side Plank Lift against Wall, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17907-side-plank-lift-against-wall-male.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

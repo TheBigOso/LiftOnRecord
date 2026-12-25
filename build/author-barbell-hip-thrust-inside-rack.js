@@ -1,5 +1,5 @@
-// Barbell Hip Thrust inside Rack (GymVisual #21774, movement reference only; page not readable here, movement from the
-// name and standard coaching): the plain barbell hip thrust set up inside a power rack (the bench across the rack, the
+// Barbell Hip Thrust inside Rack:
+// the plain barbell hip thrust set up inside a power rack (the bench across the rack, the
 // safety pins set low beside the hips as a catch). Shoulder blades on the edge of a 42 cm bench, feet flat about hip width
 // (planted), a loaded barbell across the hip crease held in place by both hands just outside the hips. The trunk pivots on
 // the bench edge: hips drop toward the floor, then drive up until the trunk is level and the shins vertical; squeeze,
@@ -12,7 +12,7 @@ const G = require('./families/gear-g3attach');
 const EQ = require('./families/equip');
 const BB = require('./families/barbell');
 const meta = G.meta({
-  id: 'barbell-hip-thrust-inside-rack', name: 'Barbell Hip Thrust inside Rack', url: 'https://gymvisual.com/videos/21774-barbell-hip-thrust-inside-rack-female.html',
+  id: 'barbell-hip-thrust-inside-rack', name: 'Barbell Hip Thrust inside Rack', url: '',
   aliases: ['Barbell hip thrust', 'Barbell hip thrust in a power rack', 'Bench barbell hip thrust'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Quadriceps', 'Adductors'], equipment: ['Barbell', 'Flat bench', 'Power rack (safety pins)'],
   mechanics: 'Compound (hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -40, pitch: 24, label: '3/4' } }, difficulty: 'Intermediate',
   muscles: { target: G.both('glute_max'), synergist: [...G.both('glute_med'), ...G.both('hamstrings'), ...G.both('quads')], stabilizer: ['core', ...G.both('spinal_extensors'), ...G.both('adductors'), ...G.both('forearm_flexors')], lengthened: G.both('hip_flexors') },

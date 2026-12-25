@@ -1,5 +1,5 @@
-// Squat to Leg Extension and Torso Twist (GymVisual #18848; page not readable here, movement from the name and standard
-// coaching): hands together in front of the chest. Squat and stand, then shift onto the left leg, lift the right knee and
+// Squat to Leg Extension and Torso Twist:
+// hands together in front of the chest. Squat and stand, then shift onto the left leg, lift the right knee and
 // straighten the leg forward while the chest turns toward it; untwist and set the foot down; squat again and repeat with
 // the left leg. Bilateral. Squat solve copied from author-dumbbell-narrow-squat-lunge.js (no dumbbells; arms set to the
 // hands-together position of author-russian-twist.js, which is relative to the chest); the kicking leg hands over to FK

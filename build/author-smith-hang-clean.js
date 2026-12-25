@@ -1,4 +1,4 @@
-// Smith Hang Clean (GymVisual #11864; movement reference only, the page could not be read): the authored free-barbell
+// Smith Hang Clean: the authored free-barbell
 // module barbell-hang-power-clean turned into a Smith machine move (rail 8 degrees from vertical; the body shifts fore-aft over
 // the planted feet by 60 percent of the free bar's distance from the rail line (dropping
 // a little where needed so the legs keep their length), then gear-g3lower.js smithify, mode 'arms'): from the hang
@@ -10,7 +10,7 @@ const G = require('./families/gear-g3lower');
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-hang-clean', name: 'Smith Hang Clean', base: 'barbell-hang-power-clean',
-  url: 'https://gymvisual.com/videos/11864-smith-hang-clean.html',
+  url: '',
   aliases: ['Smith machine hang clean', 'Smith hang power clean'],
   set: {
     'exercise.equipment': ['Smith machine'],

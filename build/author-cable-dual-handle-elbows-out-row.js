@@ -1,4 +1,4 @@
-// Cable Dual Handle Elbows Out Row (GymVisual 24031; movement reference only, page not readable): seated on a box facing
+// Cable Dual Handle Elbows Out Row: seated on a box facing
 // a pulley set at about chest height, feet braced on a box foot plate (knees bent about 25 degrees, planted leg contacts).
 // Two D-handles clipped to the one cable (one 'handle' prop per hand, both on the same pulley), overhand (palms down).
 // From a full reach (arms long toward the pulley, hands close together, shoulder blades forward) the trunk stays upright

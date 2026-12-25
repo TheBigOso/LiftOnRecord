@@ -11,14 +11,6 @@
       "Barbell B-stance RDL",
       "Barbell kickstand RDL"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22008",
-      "title": "Barbell Split Stance RDL (male)",
-      "url": "https://gymvisual.com/videos/22008-barbell-split-stance-rdl.html",
-      "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings) and hips",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22008, Barbell Split Stance RDL, video (movement reference only)",
-        "url": "https://gymvisual.com/videos/22008-barbell-split-stance-rdl.html"
-      },
       {
         "id": "mccurdy2025",
         "title": "McCurdy & Koldenhoven 2025, comparison of muscle activation and range of motion between the traditional and landmine Romanian deadlift (Int J Strength Cond 5(1))",

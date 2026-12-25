@@ -1,4 +1,4 @@
-// Dumbbell Decline Overhead Sit-up (GymVisual #14325; page not readable here, movement from the name and standard coaching):
+// Dumbbell Decline Overhead Sit-up:
 // lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller (planted contacts). One
 // dumbbell held by its ends in both hands with the arms straight overhead, angled about 35 degrees up from the trunk line
 // (past the face). Curl and sit up toward the thighs with the arms fixed relative to the chest, pause, roll down slowly.

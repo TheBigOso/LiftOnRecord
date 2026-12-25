@@ -1,4 +1,4 @@
-// Cable Two Arm Tricep Kickback (GymVisual #3740; movement reference only, the page could not be read): standing facing
+// Cable Two Arm Tricep Kickback: standing facing
 // two low pulleys, feet about hip width (planted leg contacts), knees bent about 20 degrees, hinged forward from the hips
 // with a flat back (trunk about 50 degrees from vertical, still). A D-handle in each hand from its own low pulley in
 // front (neutral grip, palms facing in). Both upper arms are held along the trunk (constant shoulder channels, so the
@@ -16,7 +16,7 @@ const H = require('./families/hips');
 
 const ID = 'cable-two-arm-tricep-kickback';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Two Arm Tricep Kickback', url: 'https://gymvisual.com/animated-gifs/3740-cable-two-arm-tricep-kickback.html',
+  id: ID, name: 'Cable Two Arm Tricep Kickback', url: '',
   aliases: ['Bent-over two-arm cable kickback', 'Double cable triceps kickback', 'Cable kickback, both arms'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Back', 'Core'], equipment: ['Cable machine (two low pulleys)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

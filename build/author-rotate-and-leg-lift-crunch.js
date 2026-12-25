@@ -1,5 +1,5 @@
-// Rotate and Leg Lift Crunch (GymVisual #17429, movement reference only; page not readable here, movement from the name
-// and standard coaching). Unilateral (authored right leg; the player mirrors): supine on a mat, left knee bent about 90
+// Rotate and Leg Lift Crunch.
+// Unilateral (authored right leg; the player mirrors): supine on a mat, left knee bent about 90
 // degrees with the foot flat (planted), right leg straight on the mat, fingertips behind the head with the elbows wide.
 // Curl the head and shoulders off the mat and rotate the trunk to the right (left shoulder and elbow toward the right
 // knee) while the straight right leg lifts to about 45 degrees; squeeze, then lower both together. The pelvis stays down.
@@ -12,7 +12,7 @@ const CB = require('./families/core-b');
 const M = require('./families/b4-core2');
 const ID = 'rotate-and-leg-lift-crunch';
 const meta = K.meta({
-  id: ID, name: 'Rotate and Leg Lift Crunch', url: 'https://gymvisual.com/videos/17429-rotate-and-leg-lift-crunch-male.html',
+  id: ID, name: 'Rotate and Leg Lift Crunch', url: '',
   aliases: ['Twisting crunch with straight-leg lift', 'Cross crunch with leg raise', 'Oblique crunch with leg lift'], bodyPart: 'Waist (obliques)', secondary: ['Waist (rectus abdominis)', 'Hips (hip flexors)'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Isolation (trunk flexion and rotation with a hip flexion)', plane: 'Transverse', side: 'right', laterality: 'Unilateral (right leg lifts, trunk turns right; switch sides)', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 40, pitch: 18, label: '3/4' } },
   muscles: { target: ['core', 'obliques_l', 'obliques_r'], synergist: ['hip_flexors_r', 'quads_r'], stabilizer: ['hip_flexors_l', 'glute_max_l', 'adductors_r'] },

@@ -1,4 +1,4 @@
-// Barbell Snatch (GymVisual #11623; page not readable here, movement from the name and standard coaching): the full
+// Barbell Snatch: the full
 // (squat) snatch. From the floor with a wide snatch grip (90 cm between the handle centres), feet about hip width, toes out
 // 15 degrees, planted throughout (heels rise in the jump). First pull with the back angle held to above the knees; jump:
 // hips, knees and ankles extend onto the balls of the feet with a shrug as the bar reaches the hips; high pull with the

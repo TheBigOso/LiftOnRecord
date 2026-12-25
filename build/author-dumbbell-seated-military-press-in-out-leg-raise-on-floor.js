@@ -1,5 +1,5 @@
-// Dumbbell Seated Military Press In Out Leg Raise on Floor (GymVisual #16923; page not readable here, movement from the
-// name and standard coaching): seated on the mat in a V-sit, trunk leaned back about 45 degrees with a long spine, both
+// Dumbbell Seated Military Press In Out Leg Raise on Floor:
+// seated on the mat in a V-sit, trunk leaned back about 45 degrees with a long spine, both
 // feet held off the floor (no foot contacts; the pelvis stays put). A dumbbell in each hand at the shoulders, palms
 // forward. Both dumbbells press up to straight arms over the shoulders while the legs straighten out in front (feet stay
 // off the floor); the dumbbells lower back to the shoulders as the knees tuck back in. Built from

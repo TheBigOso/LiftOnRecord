@@ -11,14 +11,6 @@
       "Rotational standing cable row",
       "Single-arm twisting cable row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2662",
-      "title": "Cable Twisting Standing Row",
-      "url": "https://gymvisual.com/animated-gifs/2662-cable-twisting-standing-row.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats, mid-back)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2662, Cable Twisting Standing Row, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2662-cable-twisting-standing-row.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

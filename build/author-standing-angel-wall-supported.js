@@ -1,4 +1,4 @@
-// Standing Angel Wall Supported (GymVisual #19347; page not read, movement from the name): the wall angel. Standing with
+// Standing Angel Wall Supported: the wall angel. Standing with
 // the back against a wall (planted feet about a foot length in front of it, knees soft), the upper back, buttocks and back
 // of the head on the wall. The arms start in a W: upper arms out a little below shoulder height, elbows bent about 90
 // degrees, forearms vertical with the backs of the forearms and hands on the wall. They slide up the wall to a Y overhead

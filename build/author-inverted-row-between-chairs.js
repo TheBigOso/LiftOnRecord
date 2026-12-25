@@ -1,4 +1,4 @@
-// Inverted Row between Chairs (GymVisual #7574; page not readable here, movement from the name and standard coaching):
+// Inverted Row between Chairs:
 // two sturdy chairs stand side by side with their backrests toward the athlete, about shoulder width apart (boxes stand in
 // for the chairs: a thin backrest and the seat block). The athlete lies between them, holds the top edge of each backrest
 // (neutral grip, thumbs toward the head), heels on the floor and the body straight, then pulls the chest up between the

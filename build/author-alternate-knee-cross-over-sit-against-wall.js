@@ -1,5 +1,5 @@
-// Alternate Knee Cross Over Sit against Wall (GymVisual #20150; page not readable here, movement from the name and standard
-// coaching): hold a wall sit (back flat on the wall, feet hip width a thigh length out, knees about 90 degrees, arms hanging
+// Alternate Knee Cross Over Sit against Wall:
+// hold a wall sit (back flat on the wall, feet hip width a thigh length out, knees about 90 degrees, arms hanging
 // by the sides). Lift the right knee up and draw it across toward the left side (hip flexion with adduction and a little
 // internal rotation, knee kept bent), lower it back to its spot; then the left. The pelvis stays on the wall. Wall squat base
 // (b7-28 wallSquat); the lifted leg's foot contact goes to weight 0 (FK channels from the fitted bottom pose, so lift-off

@@ -1,4 +1,4 @@
-// Push-Up Plus (GymVisual 7535, movement reference only; page not readable at authoring time): a full push-up (high plank,
+// Push-Up Plus: a full push-up (high plank,
 // hands a little wider than the shoulders, lower as one piece with the elbows tucked about 30-45 degrees until the chest is
 // a few cm above the floor, press back up), then the "plus": with the arms straight, push the floor away so the shoulder
 // blades spread apart (protraction) and the upper back rises a little; hold, then settle back to the plank. Bilateral.

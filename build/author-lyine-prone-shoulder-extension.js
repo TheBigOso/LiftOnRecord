@@ -1,5 +1,5 @@
-// Lyine Prone Shoulder Extension (GymVisual #19806, catalog title kept as listed; page not readable here, movement from the
-// name and standard coaching): lying prone shoulder extension. Prone on a mat, forehead just off the mat, legs long, arms
+// Lyine Prone Shoulder Extension:
+// lying prone shoulder extension. Prone on a mat, forehead just off the mat, legs long, arms
 // straight by the sides with the palms facing the thighs. Set the shoulder blades back and down and lift both straight
 // arms toward the ceiling (shoulder extension: posterior deltoids, lats, triceps long head), hold 2 s, lower. Chest,
 // pelvis and legs stay on the mat (same root in every key). Built on the b7-23 prone arm drill (author-prone-y-raise.js):
@@ -10,7 +10,7 @@ const F = require('./families/b7-23');
 const P = require('./families/prone');
 const M = require('./families/b8-26');
 const m = M.metaFrom('prone-y-raise', {
-  id: 'lyine-prone-shoulder-extension', name: 'Lyine Prone Shoulder Extension', url: 'https://gymvisual.com/videos/19806-lyine-prone-shoulder-extension-male.html',
+  id: 'lyine-prone-shoulder-extension', name: 'Lyine Prone Shoulder Extension', url: '',
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 1, to: 2, label: 'Arms lift toward the ceiling' }],
   aliases: ['Lying prone shoulder extension', 'Prone arm lift (arms by the sides)', 'Prone straight-arm extension'],
   bodyPart: 'Shoulders (rear deltoids)', secondary: ['Back (lats, lower and middle trapezius)', 'Upper arms (triceps long head)'],

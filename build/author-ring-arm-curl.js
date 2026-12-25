@@ -1,4 +1,4 @@
-// Ring Arm Curl (GymVisual #15615; page not readable here, movement from the name and standard coaching): gymnastic rings
+// Ring Arm Curl: gymnastic rings
 // hang from a pull-up bar at shoulder width. The athlete leans back with the body straight from heels to head, heels
 // planted, an underhand grip on the rings (palms up / toward the face), arms long and raised toward the anchor. Only the
 // elbows bend: the upper arms keep pointing up toward the rings while the hands curl in beside the forehead, pulling the

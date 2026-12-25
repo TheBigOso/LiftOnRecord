@@ -1,4 +1,4 @@
-// Hawaian Squat (GymVisual #21359; page not readable here, movement from the name and standard coaching): figure-4
+// Hawaian Squat: figure-4
 // single-leg squat. Balance on the right foot, cross the left ankle over the right thigh just above the knee (left knee
 // turned out to the side, a figure 4) and reach the arms forward; sit the hips back and down on the right leg to about 80
 // degrees of knee flexion with the chest leaning over the crossed shin, pause, and stand tall. The left ankle stays on the
@@ -12,7 +12,7 @@ const { makeSingle, com, dorsiOf } = require('./families/single');
 
 const ID = 'hawaian-squat';
 const meta = F7.meta({
-  id: ID, name: 'Hawaian Squat', url: 'https://gymvisual.com/videos/21359-hawaian-squat-female.html',
+  id: ID, name: 'Hawaian Squat', url: '',
   aliases: ['Figure-4 squat', 'Figure four single-leg squat', 'Crossed-leg single-leg squat'], bodyPart: 'Thighs (quadriceps) and glutes', secondary: ['Glutes', 'Hamstrings and adductors', 'Calves and ankle stabilisers', 'Hip of the crossed leg (stretch)'],
   equipment: ['Body weight'], difficulty: 'Advanced', mechanics: 'Compound (single-leg knee and hip flexion and extension)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['hamstrings_r', 'adductors_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l'], lengthened: ['glute_max_l', 'glute_med_l'] },

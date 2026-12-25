@@ -11,14 +11,6 @@
       "Ab wheel rollout from the feet",
       "Standing ab roller"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9778",
-      "title": "Standing Wheel Rollout",
-      "url": "https://gymvisual.com/videos/9778-standing-wheel-rollout.html",
-      "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, anti-extension)",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9778, Standing Wheel Rollout, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/9778-standing-wheel-rollout.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

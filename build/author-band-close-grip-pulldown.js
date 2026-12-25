@@ -1,5 +1,5 @@
-// Band Close Grip Pulldown (GymVisual 22688; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching). Tall kneeling on a mat facing a pull-up bar, knees hip width, toes tucked (planted leg
+// Band Close Grip Pulldown.
+// Tall kneeling on a mat facing a pull-up bar, knees hip width, toes tucked (planted leg
 // contacts, b5-cablepush tallKneel). A band is looped over the middle of the bar; both hands hold it close together,
 // palms facing. From the arms reaching up and forward toward the bar (shoulder blades raised), the elbows drive down and
 // a little forward until the hands are in front of the upper chest, the shoulder blades drawing down; then the arms rise
@@ -10,7 +10,7 @@ const P = require('./families/b5-cablepush');
 const B8 = require('./families/b8-36');
 const ID = 'band-close-grip-pulldown';
 const meta = B8.meta({
-  id: ID, name: 'Band Close Grip Pulldown', url: 'https://gymvisual.com/videos/22688-band-close-grip-pulldown.html',
+  id: ID, name: 'Band Close Grip Pulldown', url: '',
   aliases: ['Kneeling band close-grip pulldown', 'Band narrow-grip lat pulldown', 'Resistance band close grip pull-down'],
   bodyPart: 'Back', secondary: ['Upper Arms (biceps)', 'Shoulders (rear)'], equipment: ['Resistance band', 'Pull-up bar (anchor)', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension and adduction, elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

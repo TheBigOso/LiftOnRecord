@@ -7,14 +7,6 @@
    "Dumbbell lying leg curl",
    "Lying femoral curl with dumbbell"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9291",
-   "title": "Dumbbell Lying Femoral",
-   "url": "https://gymvisual.com/videos/9291-dumbbell-lying-femoral.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (hamstrings)",
   "secondaryBodyParts": [
@@ -141,13 +133,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9291, Dumbbell Lying Femoral, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9291-dumbbell-lying-femoral.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

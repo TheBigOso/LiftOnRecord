@@ -1,4 +1,4 @@
-// Deep Prisoner Squat (GymVisual #19469; page not readable here, movement from the name and standard coaching): feet about
+// Deep Prisoner Squat: feet about
 // shoulder width, toes out 15 degrees, fingertips resting behind the head with the elbows wide (core-a cradle arms, solved
 // on every key so the hands ride with the head). Sit down past parallel (knee about 125 degrees) with the heels down and a
 // forward trunk lean that keeps the body over the mid-foot, short pause, stand. Both feet planted. Bilateral.

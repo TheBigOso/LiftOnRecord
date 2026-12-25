@@ -1,5 +1,5 @@
-// Sitting Russian Twist on a Chair (GymVisual #19037; page not readable here, movement from the name and standard
-// coaching): sitting near the front of a chair, feet flat (planted), trunk leaned back a little (about 12 degrees) with
+// Sitting Russian Twist on a Chair:
+// sitting near the front of a chair, feet flat (planted), trunk leaned back a little (about 12 degrees) with
 // the back long. Hands clasped in front of the chest, elbows bent. Turn the chest and arms to the right, back through the
 // middle, then to the left (thoracic rotation, hips square on the seat). Bilateral, alternating; both sides in one loop.
 const L = require('./lib');
@@ -7,7 +7,7 @@ const { V, r1 } = L;
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'sitting-russian-twist-on-a-chair', name: 'Sitting Russian Twist on a Chair', url: 'https://gymvisual.com/videos/19037-sitting-russian-twist-on-a-chair-male.html',
+  id: 'sitting-russian-twist-on-a-chair', name: 'Sitting Russian Twist on a Chair', url: '',
   aliases: ['Seated Russian twist', 'Chair Russian twist', 'Seated trunk twist'], bodyPart: 'Core (obliques)', secondary: ['Abdominals'], equipment: ['Chair'],
   mechanics: 'Isolation (trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['obliques_r', 'obliques_l'], synergist: ['core'], stabilizer: ['hip_flexors_r', 'hip_flexors_l', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

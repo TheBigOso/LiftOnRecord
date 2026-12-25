@@ -11,14 +11,6 @@
       "Dumbbell plate-squeeze press",
       "Standing dumbbell squeeze press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14301",
-      "title": "Dumbbell Svend Press",
-      "url": "https://gymvisual.com/videos/14301-dumbbell-svend-press.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -159,13 +151,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14301, Dumbbell Svend Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/14301-dumbbell-svend-press.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Use a light dumbbell: with the hands only squeezing the ends, a heavy one can slip; hold it over the floor, not over the feet.",

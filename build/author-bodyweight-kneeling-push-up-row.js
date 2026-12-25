@@ -1,4 +1,4 @@
-// Bodyweight Kneeling Push-Up Row (GymVisual #9096, page not readable; movement from the name and standard coaching): a knee
+// Bodyweight Kneeling Push-Up Row: a knee
 // push-up (knees on the mat, shins flat, body straight from the knees to the head, hands a little wider than the shoulders);
 // at the top of each rep one hand leaves the floor and rows: the elbow drives up and back past the trunk until the hand is
 // beside the lower ribs, the shoulder blade squeezing in, while the body shifts slightly onto the other hand and the hips stay
@@ -15,7 +15,7 @@ const ID = 'bodyweight-kneeling-push-up-row';
 const T = { hold: 0.3, down: 1.3, pause: 0.1, up: 1.0, D: 2.75 }, A = 1.6, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Bodyweight Kneeling Push-Up Row', url: 'https://gymvisual.com/videos/9096-bodyweight-kneeling-push-up-row.html', knees: true,
+  id: ID, name: 'Bodyweight Kneeling Push-Up Row', url: '', knees: true,
   bodyPart: 'Back', secondary: ['Chest', 'Waist', 'Upper Arms'],
   aliases: ['Kneeling push-up to row', 'Knee push-up with renegade row (no weight)', 'Modified push-up row'], laterality: 'Bilateral, alternating rows',
   mechanics: 'Compound (closed-chain horizontal press plus an open-chain row)',

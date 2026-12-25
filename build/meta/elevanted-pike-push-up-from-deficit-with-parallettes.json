@@ -7,14 +7,6 @@
    "Feet-elevated deficit pike push-up",
    "Parallette pike push-up, feet on a box"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18433",
-   "title": "Elevanted Pike Push-up from deficit with parallettes",
-   "url": "https://gymvisual.com/videos/18433-elevanted-pike-push-up-from-deficit-with-parallettes-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with the feet on a box, the hands on two low parallettes a little wider than the shoulders and the hips piked so the trunk is steep; the head lowers between the parallettes below hand level (the deficit), then the arms press back up (\"Elevanted\" in the catalogue name is the source spelling of \"Elevated\"))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18433, Elevanted Pike Push-up from deficit with parallettes, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18433-elevanted-pike-push-up-from-deficit-with-parallettes-male.html"
-   },
    {
     "id": "marcolin2015",
     "title": "Marcolin, Petrone, Moro, Battaglia, Bianco and Paoli 2015, selective activation of shoulder, trunk and arm muscles: a comparative analysis of different push-up variants (J Athl Train 50(11):1126-1132)",

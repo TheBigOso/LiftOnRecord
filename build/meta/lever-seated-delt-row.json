@@ -7,14 +7,6 @@
    "Lever rear deltoid row",
    "Seated wide-elbow machine row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24246",
-   "title": "Lever Seated Delt Row",
-   "url": "https://gymvisual.com/videos/24246-lever-seated-delt-row-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24246, Lever Seated Delt Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24246-lever-seated-delt-row-male.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

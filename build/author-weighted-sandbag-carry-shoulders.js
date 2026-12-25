@@ -1,4 +1,4 @@
-// Weighted Sandbag Carry (Shoulders) (GymVisual #22866, movement reference only): a sandbag draped over the right
+// Weighted Sandbag Carry (Shoulders): a sandbag draped over the right
 // shoulder, steadied by the right hand on its front end, the left arm hanging relaxed; trunk tall, resisting the side
 // load. Walk forward with short, controlled steps (a half step, three full steps and a closing step), then stand with the
 // feet together; the loop restarts at the start mark. Walking keys from the loaded-carry gait (b4-power.js gait); the bag is
@@ -11,7 +11,7 @@ const P = require('./families/b4-power');
 const GB = require('./families/gear-bars');
 
 const meta = M.meta({
-  id: 'weighted-sandbag-carry-shoulders', name: 'Weighted Sandbag Carry (Shoulders)', url: 'https://gymvisual.com/videos/22866-weighted-sandbag-carry-shoulders-male.html',
+  id: 'weighted-sandbag-carry-shoulders', name: 'Weighted Sandbag Carry (Shoulders)', url: '',
   aliases: ['Sandbag shoulder carry', 'Shouldered sandbag walk'], bodyPart: 'Thighs (quadriceps)', secondary: ['Core (obliques)', 'Upper back'], equipment: ['Sandbag'],
   side: 'right', mechanics: 'Compound (loaded carry)', plane: 'Sagittal',
   muscles: { target: ['quads_r', 'quads_l', 'core', 'obliques_l'], synergist: ['glute_max_r', 'glute_max_l', 'calves_r', 'calves_l', 'upper_traps_r'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'obliques_r', 'glute_med_r', 'glute_med_l', 'ant_deltoid_r', 'biceps_r'] },

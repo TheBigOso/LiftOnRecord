@@ -1,4 +1,4 @@
-// Leaning Forward Side Lunge (GymVisual #21233; page not readable here, movement from the name and standard coaching): the
+// Leaning Forward Side Lunge: the
 // side lunge with a deliberate hip hinge. Stand tall, arms reaching forward; take a wide step out to the right, push the
 // hips back over the right foot and lean the chest well forward with a flat back (trunk about 50 degrees from vertical,
 // right knee about 85 degrees, left leg straight, both heels down), then push back to the middle. Built like
@@ -55,7 +55,7 @@ set('Stepping knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}°`); set('Ste
 set('Straight leg', 'setup', `≈${Math.round(F.kneeOf(Ws, 'l'))}°`); set('Straight leg', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Tempo', 'peak', 'Step out 0.6 s, 1.2 s down, 0.3 s pause, 0.85 s up, step in 0.65 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 K.measureFit(ex, 'kneeFlexion', 5);
 if (poses.bottom.ch.hip_r.flex > 139.5) { console.error('FAIL: hip flexion past the limit'); process.exitCode = 1; }
 console.log(`Leaning Forward Side Lunge: wide ${JSON.stringify(wideTop.root)} bottom ${JSON.stringify(bottom.root)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}  hipR ${JSON.stringify(poses.bottom.ch.hip_r)} hipL ${JSON.stringify(poses.bottom.ch.hip_l)}`);

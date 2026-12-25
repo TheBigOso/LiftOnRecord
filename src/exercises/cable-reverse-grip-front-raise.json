@@ -11,14 +11,6 @@
       "Supinated cable bar front raise",
       "Cable front raise, palms up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23126",
-      "title": "Cable Reverse Grip Front Raise",
-      "url": "https://gymvisual.com/videos/23126-cable-reverse-grip-front-raise-male.html",
-      "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior deltoid)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23126, Cable Reverse Grip Front Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23126-cable-reverse-grip-front-raise-male.html"
-      },
       {
         "id": "campos2020",
         "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

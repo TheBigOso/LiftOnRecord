@@ -6,14 +6,6 @@
    "Mini band single-leg balance kickback",
    "Banded standing glute kickback"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18906",
-   "title": "Resistance Band Standing Balance Glute Kickback (version 2)",
-   "url": "https://gymvisual.com/videos/18906-resistance-band-standing-balance-glute-kickback-version-2-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus maximus)",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18906, Resistance Band Standing Balance Glute Kickback (version 2), video (movement reference)",
-    "url": "https://gymvisual.com/videos/18906-resistance-band-standing-balance-glute-kickback-version-2-male.html"
-   },
    {
     "id": "macadam2019",
     "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

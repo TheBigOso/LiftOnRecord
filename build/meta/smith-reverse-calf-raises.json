@@ -6,14 +6,6 @@
    "Smith machine standing calf raise",
    "Smith calf raise, bar on the back"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7169",
-   "title": "Smith Reverse Calf Raises",
-   "url": "https://gymvisual.com/videos/7169-smith-reverse-calf-raises.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7169, Smith Reverse Calf Raises, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7169-smith-reverse-calf-raises.html"
-   },
    {
     "id": "heberlosier2012",
     "title": "Hébert-Losier, Schneiders, García, Sullivan & Simoneau 2012, influence of knee flexion angle and age on triceps surae muscle fatigue during heel raises (J Strength Cond Res 26(11))",

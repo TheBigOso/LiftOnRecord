@@ -7,14 +7,6 @@
    "Cross-knee crunch",
    "Elbow-to-knee oblique crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5291",
-   "title": "Oblique Crunch (Version 2)",
-   "url": "https://gymvisual.com/videos/5291-oblique-crunch-version-2.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, obliques)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5291, Oblique Crunch (Version 2), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/5291-oblique-crunch-version-2.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

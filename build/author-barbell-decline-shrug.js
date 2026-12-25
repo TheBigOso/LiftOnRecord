@@ -1,5 +1,5 @@
-// Barbell Decline Shrug (GymVisual #16936; page not readable here, movement from the name and standard coaching; the
-// interpretation is a lying scapular shrug): lying face up on a 20-degree decline bench (gear pack decline_bench), head at
+// Barbell Decline Shrug:
+// lying face up on a 20-degree decline bench (gear pack decline_bench), head at
 // the low end, knees bent with the feet hooked under the ankle roller (b8-14.js declineBase). The bar is held over the
 // shoulders with straight arms, overhand about shoulder width (54 cm between the handle centres). With the elbows kept
 // straight, the shoulder blades are drawn together and down onto the bench (bar at its lowest), then spread apart and

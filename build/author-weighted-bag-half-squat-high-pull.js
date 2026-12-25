@@ -1,5 +1,5 @@
-// Weighted Bag Half Squat High Pull (GymVisual #15886; page not readable here, movement from the name and standard
-// coaching): a sandbag held overhand by its two carry handles, arms long, in a half squat (knees about 60 degrees, trunk
+// Weighted Bag Half Squat High Pull:
+// a sandbag held overhand by its two carry handles, arms long, in a half squat (knees about 60 degrees, trunk
 // leaning forward, bag hanging against the front of the thighs). Drive up out of the squat and, as the legs straighten, pull the bag
 // up the front of the body to lower-chest height with the elbows leading up to shoulder height (forward and out round the
 // bulky bag); lower the bag and sit back into the half
@@ -13,7 +13,7 @@ const S = require('./families/b8-55');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'weighted-bag-half-squat-high-pull', name: 'Weighted Bag Half Squat High Pull', url: 'https://gymvisual.com/videos/15886-weighted-bag-half-squat-high-pull.html',
+  id: 'weighted-bag-half-squat-high-pull', name: 'Weighted Bag Half Squat High Pull', url: '',
   aliases: ['Sandbag squat high pull', 'Sandbag half squat to high pull', 'Weighted bag upright pull from a half squat'],
   bodyPart: 'Shoulders (side and rear delts, traps)', secondary: ['Thighs (quadriceps)', 'Hips (glutes)', 'Upper back'], equipment: ['Sandbag (weighted bag with handles)'],
   difficulty: 'Intermediate', mechanics: 'Compound (knee and hip extension, then shoulder abduction with elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

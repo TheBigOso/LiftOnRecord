@@ -7,14 +7,6 @@
    "Wall-elevated push-up",
    "Feet-up wall push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7642",
-   "title": "Decline Push-Up against Wall",
-   "url": "https://gymvisual.com/videos/7642-decline-push-up-against-wall.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7642, Decline Push-Up against Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7642-decline-push-up-against-wall.html"
-   },
    {
     "id": "wurm2010",
     "title": "Wurm, VanderZanden, Spadavecchia, Durocher, Bickham, Petushek and Ebben, kinetic analysis of several variations of push-ups (ISBS 2010 conference proceedings; peak hand force 64% of body mass for a regular push-up, 70% and 74% with the feet on 30.5 cm and 61 cm boxes)",

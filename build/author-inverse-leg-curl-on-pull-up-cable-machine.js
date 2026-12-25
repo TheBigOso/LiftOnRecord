@@ -1,4 +1,4 @@
-// Inverse Leg Curl (on pull-up cable machine) (GymVisual 5033; movement reference only, the page could not be read): a
+// Inverse Leg Curl (on pull-up cable machine): a
 // Nordic hamstring curl using the lat pulldown station as the anchor: kneeling on the padded seat (about 50 cm high) facing
 // away from the machine, ankles hooked under the thigh-pad roller, arms crossed on the chest. The body leans forward from the
 // knees as one straight piece, slowly, to the lowest point held under control, then the hamstrings pull it back upright.
@@ -10,7 +10,7 @@ const EQ = require('./families/equip');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'inverse-leg-curl-on-pull-up-cable-machine', name: 'Inverse Leg Curl (on pull-up cable machine)', base: 'inverse-leg-curl-with-bench-pads',
-  url: 'https://gymvisual.com/videos/5033-inverse-leg-curl-on-pull-up-cable-machine.html',
+  url: '',
   aliases: ['Lat pulldown Nordic curl', 'Nordic hamstring curl on the pulldown seat', 'Machine-anchored inverse leg curl'],
   cues: ['Kneel on the lat pulldown seat facing away from the machine, ankles hooked under the thigh-pad roller, arms crossed on the chest.', null, null, null, null],
   set: { 'exercise.equipment': ['Lat pulldown station (seat and thigh-pad roller as the ankle anchor)'] },

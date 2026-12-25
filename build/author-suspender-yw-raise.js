@@ -1,4 +1,4 @@
-// Suspender YW Raise (GymVisual #17982; page not readable here, movement from the name and standard coaching): straps
+// Suspender YW Raise: straps
 // with handles hang from a pull-up bar; the athlete faces the anchor and leans back with the body straight from heels to
 // head, heels planted, arms long toward the anchor. Sweep the straight arms up and out into a Y overhead (the body
 // rises), then pull the elbows down and back toward the ribs into a W (elbows bent, hands beside the head, shoulder
@@ -14,7 +14,7 @@ const ID = 'suspender-yw-raise', ENV = (k, d) => +(process.env[k] ?? d);
 const unit = B.unit;
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender YW raise', url: 'https://gymvisual.com/videos/17982-suspender-yw-raise-female.html', refTitle: 'Suspender YW raise', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
+  id: ID, name: 'Suspender YW raise', url: '', refTitle: 'Suspender YW raise', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
   aliases: ['TRX Y to W raise', 'Suspension Y-W', 'Strap Y to W pull'], bodyPart: 'Back and shoulders (lower and middle trapezius, rear deltoids)', secondary: ['Rotator cuff', 'Core'], mechanics: 'Compound (shoulder flexion-abduction, then shoulder extension with elbow flexion)', plane: 'Multiplanar',
   T: [0.5, 2.6, 3.0, 5.0, 5.5], labels: ['Arms long', 'Raise to Y, pull to W', 'Hold the W', 'Back through the Y', 'Arms long'], phaseIds: ['setup', 'raise', 'top', 'lower', 'reset'],
   muscles: { target: ['upper_traps*', 'rhomboids_midtrap*', 'post_deltoid*'], synergist: ['lat_deltoid*', 'infraspinatus*', 'serratus*', 'lats*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'biceps*', 'forearm_flexors*'] },

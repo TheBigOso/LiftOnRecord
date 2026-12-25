@@ -1,4 +1,4 @@
-// Lever Seated Hip Adduction (GymVisual; movement reference only, the page could not be read): seated hip adduction
+// Lever Seated Hip Adduction: seated hip adduction
 // machine (prop kind 'lever_machine', type hip_adduction: two lever arms on vertical axles), back on the pad, hands on the
 // side handles, knees bent about 90 degrees. Each axle is put under its hip joint, so the pad on the inside of the knee and
 // the footrest under the foot turn with the thigh about the hip and never slide. From the legs open about 35 degrees each

@@ -1,4 +1,4 @@
-// Assisted Chest Dip (kneeling) (GymVisual reference: page not readable here, movement from the name and standard coaching):
+// Assisted Chest Dip (kneeling):
 // kneeling on the counterweighted pad of an assisted dip machine (dip_station params.assist, src/gear/g3-benches-assist.js: the pad follows the knees), forward lean about 10 to 28 degrees.
 // Built by g3-benches.dips (generalized from author-triceps-dip.js: hands planted on the parallel bars, each key solves
 // the root for a shoulder height and trunk lean). Bilateral.

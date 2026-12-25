@@ -7,14 +7,6 @@
    "Wide-grip Smith shrug",
    "Smith machine shrug, wide grip"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11368",
-   "title": "Smith Wide Shrug",
-   "url": "https://gymvisual.com/videos/11368-smith-wide-shrug.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (upper trapezius)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11368, Smith Wide Shrug, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11368-smith-wide-shrug.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

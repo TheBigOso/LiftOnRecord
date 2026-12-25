@@ -1,4 +1,4 @@
-// Dumbbell 4 Ways Raise (GymVisual #12064; page not readable here, movement from the name and standard coaching): standing
+// Dumbbell 4 Ways Raise: standing
 // tall, feet hip width (planted), knees soft, dumbbells in front of the thighs. Four straight-arm raises in four
 // directions, each from the thighs and back: (1) front raise to shoulder height, (2) diagonal raise (45 degrees between
 // front and side), (3) lateral raise to the side, (4) front raise all the way overhead. Bilateral (right arm solved, left
@@ -8,7 +8,7 @@ const X = require('./families/b8-47');
 const B = require('./families/b7-14');
 const ID = 'dumbbell-4-ways-raise';
 const meta = X.derive({
-  base: 'dumbbell-front-raise-shoulders-press-combo', id: ID, name: 'Dumbbell 4 Ways Raise', url: 'https://gymvisual.com/animated-gifs/12064-dumbbell-4-ways-raise.html',
+  base: 'dumbbell-front-raise-shoulders-press-combo', id: ID, name: 'Dumbbell 4 Ways Raise', url: '',
   aliases: ['Four-way raise', 'Dumbbell 4-way shoulder raise', 'Front, diagonal, side and overhead raise', 'Four-direction deltoid raise'],
   bodyPart: 'Shoulders (anterior and middle deltoid)', secondaryBodyParts: ['Upper trapezius', 'Serratus anterior', 'Upper chest'], mechanics: 'Isolation (shoulder flexion, scapular-plane elevation, abduction)', plane: 'Multiplanar', difficulty: 'Intermediate',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], synergist: ['upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l', 'pec_r', 'pec_l', 'infraspinatus_r', 'infraspinatus_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'spinal_extensors_r', 'spinal_extensors_l', 'obliques_r', 'obliques_l', 'core'] },

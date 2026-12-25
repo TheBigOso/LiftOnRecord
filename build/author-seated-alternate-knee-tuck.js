@@ -1,4 +1,4 @@
-// Seated Alternate Knee Tuck (GymVisual #19939; page not readable here, movement from the name and standard coaching):
+// Seated Alternate Knee Tuck:
 // sitting on a mat, legs long, trunk leaning back about 28 degrees on the hands (planted behind and outside the hips). Pull
 // the right knee in toward the chest with the foot just off the floor, then extend the leg long again and set the heel
 // down; then the left. Both sides in one loop (alternating). Base: b7-29 sitBack (b4-shoulders2 longSit, hands planted);
@@ -8,7 +8,7 @@ const { L, V, r1, clone, H } = F;
 const CB = require('./families/core-b');
 
 const meta = F.meta({
-  id: 'seated-alternate-knee-tuck', name: 'Seated Alternate Knee Tuck', url: 'https://gymvisual.com/videos/19939-seated-alternate-knee-tuck-male.html',
+  id: 'seated-alternate-knee-tuck', name: 'Seated Alternate Knee Tuck', url: '',
   aliases: ['Seated alternating knee pull-in', 'Seated single-leg tuck', 'Alternating seated knee-ins'],
   bodyPart: 'Hips (hip flexors)', secondary: ['Core (lower abdominals)', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip and knee flexion)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

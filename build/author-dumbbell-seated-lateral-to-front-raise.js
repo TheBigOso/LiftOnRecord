@@ -1,5 +1,5 @@
-// Dumbbell Seated Lateral to Front Raise (GymVisual #10268; page not readable here, movement from the name and
-// standard coaching): seated tall on the end of a flat bench, feet flat, dumbbells at the sides with palms in. The arms rise out to the sides (scapular
+// Dumbbell Seated Lateral to Front Raise:
+// seated tall on the end of a flat bench, feet flat, dumbbells at the sides with palms in. The arms rise out to the sides (scapular
 // plane) to shoulder height, sweep forward at that height until they are in front of the shoulders (palms down), lower in
 // front, then return to the sides. Bilateral. Family b8-21-arms.js raise (b3-shoulders armKeys).
 const { r1 } = require('./lib');

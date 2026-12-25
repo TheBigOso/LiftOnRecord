@@ -11,14 +11,6 @@
       "Single-leg hinge with high knee",
       "Bodyweight single-leg deadlift knee-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11685",
-      "title": "Single Leg Deadlift with Knee Lift",
-      "url": "https://gymvisual.com/videos/11685-single-leg-deadlift-with-knee-lift.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, hamstrings)",
     "secondaryBodyParts": [
@@ -157,13 +149,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11685, Single Leg Deadlift with Knee Lift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11685-single-leg-deadlift-with-knee-lift.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Hamstring or low-back pain: shorten the hinge.",

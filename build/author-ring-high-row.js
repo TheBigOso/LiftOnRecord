@@ -1,4 +1,4 @@
-// Ring High Row (GymVisual #11420; page not readable here, movement from the name and standard coaching): gymnastic rings
+// Ring High Row: gymnastic rings
 // hang from a pull-up bar at shoulder width (one strap per ring). The athlete leans back with the body straight from
 // heels to head, heels planted, an overhand grip on the rings (palms toward the feet, thumbs in). Pull the rings to the
 // upper chest with the elbows wide, about level with the shoulders (upper arms well out from the trunk), squeeze the

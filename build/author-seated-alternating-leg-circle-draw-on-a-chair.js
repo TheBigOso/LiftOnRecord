@@ -1,5 +1,5 @@
-// Seated Alternating Leg Circle Draw on a Chair (GymVisual #25393; page not readable here, movement from the name and
-// standard coaching): sitting tall near the front of a chair, hands holding the sides of the seat (planted), left foot flat.
+// Seated Alternating Leg Circle Draw on a Chair:
+// sitting tall near the front of a chair, hands holding the sides of the seat (planted), left foot flat.
 // Straighten the right leg and lift it just above the seat line, then draw slow circles in the air with the foot (hip
 // flexion and abduction cycling, knee held long), lower and switch legs. Authored on the right; the other leg is the
 // mirror. The thigh never drops below the seated angle, so it stays clear of the seat edge. Right leg FK.
@@ -7,7 +7,7 @@ const L = require('./lib');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'seated-alternating-leg-circle-draw-on-a-chair', name: 'Seated Alternating Leg Circle Draw on a Chair', url: 'https://gymvisual.com/videos/25393-seated-alternating-leg-circle-draw-on-a-chair-male.html',
+  id: 'seated-alternating-leg-circle-draw-on-a-chair', name: 'Seated Alternating Leg Circle Draw on a Chair', url: '',
   aliases: ['Seated leg circles', 'Chair leg circle draw'], bodyPart: 'Hips (hip flexors)', secondary: ['Thighs (quadriceps)', 'Core'], equipment: ['Chair'],
   mechanics: 'Isolation (hip flexion and abduction, isometric knee extension)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['hip_flexors_r', 'quads_r'], synergist: ['glute_med_r', 'adductors_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'forearm_flexors_l'] },

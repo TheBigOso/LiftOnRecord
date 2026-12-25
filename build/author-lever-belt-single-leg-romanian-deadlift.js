@@ -1,4 +1,4 @@
-// Lever Belt Single Leg Romanian Deadlift (GymVisual; movement reference only, the page could not be read): the authored
+// Lever Belt Single Leg Romanian Deadlift: the authored
 // single-leg Romanian deadlift (standing on the right leg, the left leg reaching back in line with the trunk, flat back) on
 // a plate-loaded belt squat machine: the load hangs from a hip belt (held item kind 'sled', item 'belt', on the pelvis)
 // whose front ring rides the end of a lever pivoting low in front; the arms hang free. Dense keys, each root shifted

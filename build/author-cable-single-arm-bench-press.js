@@ -1,5 +1,5 @@
-// Cable Single Arm Bench Press (GymVisual 18697; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): lying on a flat bench set beside a low pulley, feet planted wide (leg
+// Cable Single Arm Bench Press:
+// lying on a flat bench set beside a low pulley, feet planted wide (leg
 // contacts). The right hand holds a D-handle on the cable from the pulley near the floor out to the right at chest level,
 // palm toward the feet; the free left hand rests on the stomach. From the arm straight over the shoulder the handle lowers
 // beside the chest (upper arm about 45-60 degrees from the trunk), then presses back up. The body motion is the authored

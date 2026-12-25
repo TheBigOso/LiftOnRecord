@@ -1,4 +1,4 @@
-// Lever Glute Abductors Press (GymVisual; movement reference only, the page could not be read): the glute-biased version of
+// Lever Glute Abductors Press: the glute-biased version of
 // the seated hip abduction machine (prop kind 'lever_machine', type hip_abduction: two lever arms on vertical axles under
 // the hips, pads on the outside of the knees, footrests on the arms). Seated with no back support, the trunk leaning
 // forward about 30 degrees from the hips with a flat back, hands on a bar in front of the knees; this hip flexion puts

@@ -1,4 +1,4 @@
-// Archer Pull-up (GymVisual 11668, movement reference only; page not readable at authoring time): very wide overhand grip
+// Archer Pull-up: very wide overhand grip
 // (grip points 90 cm apart) on a free-standing pull-up bar. From a dead hang, set the shoulder blades, then pull up toward
 // the right hand: the right elbow bends and drives down while the left arm stays nearly straight and the body travels
 // sideways under the right hand until the chin clears the bar beside it; lower under control to the centre hang, then the

@@ -11,14 +11,6 @@
       "Underhand cable pushdown",
       "Supinated-grip pressdown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13759",
-      "title": "Cable Reverse grip Pushdown",
-      "url": "https://gymvisual.com/videos/13759-cable-reverse-grip-pushdown.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13759, Cable Reverse grip Pushdown, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13759-cable-reverse-grip-pushdown.html"
-      },
       {
         "id": "boehler2011",
         "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

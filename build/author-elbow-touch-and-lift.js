@@ -1,5 +1,5 @@
-// Elbow Touch and Lift (GymVisual #17065; page not readable here, movement from the name and the common "double elbow touch
-// and elbow raise" shoulder drill): standing tall, feet hip width (planted), fingertips resting on the front of the
+// Elbow Touch and Lift:
+// standing tall, feet hip width (planted), fingertips resting on the front of the
 // shoulders. The elbows open out to the sides at shoulder height, sweep forward until they nearly touch in front of the chest
 // (horizontal adduction with the shoulder blades protracted), lift together toward the ceiling (shoulder flexion), lower to
 // the front, open to the sides again and drop. Unloaded, controlled; bilateral and symmetric. The hands stay on the

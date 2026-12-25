@@ -1,4 +1,4 @@
-// Incline Push-up (GymVisual #049312): hands on the edge of a 45 cm bench, a little wider than the shoulders, palms flat
+// Incline Push-up: hands on the edge of a 45 cm bench, a little wider than the shoulders, palms flat
 // on top; feet on the balls on the floor, body in one straight line; lower the chest to the edge with the elbows tucked
 // about 30-45 degrees, then press back up. Bilateral. Palms planted on the bench top with arm contacts (constant
 // targets at bench height + palm thickness, palm-down world orientation); feet planted with leg contacts.
@@ -28,7 +28,7 @@ set('Body line', 'setup', `Trunk ${d(top.bodyAng)} above horizontal; trunk-to-le
 set('Wrist extension', 'setup', d(top.wristExt)); set('Wrist extension', 'peak', `${d(bot.wristExt)} at the bottom`);
 set('Load on the hands', 'setup', `Hands ${BENCH_H} cm up: between the measured 55% (30 cm box) and 41% (61 cm box) of body mass, roughly 48% by straight-line interpolation (estimate)`); set('Load on the hands', 'peak', '–');
 set('Tempo', 'setup', 'Top 0.8 s'); set('Tempo', 'peak', '1.7 s down, 0.3 s pause, 1.0 s up, 1.0 s at the top');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const f1 = (s) => `elbow ${s.elbow.toFixed(0)} flare ${s.flare.toFixed(0)} wristExt ${s.wristExt.toFixed(0)} chest ${s.chestY.toFixed(1)} sh ${s.sh.toFixed(1)} shAhead ${s.shAhead.toFixed(1)} body ${s.bodyAng.toFixed(1)} bend ${s.bend.toFixed(1)} knee ${s.knee.toFixed(0)} dorsi ${s.dorsi.toFixed(0)}`;
 console.log(`Incline Push-up: wrote ${L.write(ex)}\n  top: ${f1(top)}\n  bottom: ${f1(bot)}\n  sweep ${JSON.stringify(sw)}`);
 if (sw.arm > 0.05 || sw.leg > 0.05) { console.error('FAIL: planted contact slides'); process.exitCode = 1; }

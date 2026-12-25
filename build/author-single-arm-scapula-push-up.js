@@ -1,5 +1,5 @@
-// Single Arm Scapula Push up (GymVisual #21091, movement reference only; page not readable, movement from the name and
-// standard coaching): a scapular push-up on one arm. High plank on the right hand (arm straight, hand under the shoulder),
+// Single Arm Scapula Push up:
+// a scapular push-up on one arm. High plank on the right hand (arm straight, hand under the shoulder),
 // the left arm laid along the side of the body, feet apart. With the elbow kept straight only the right shoulder blade
 // moves: the chest sinks toward the floor as the blade draws in toward the spine (retraction), then the hand pushes the
 // floor away so the blade spreads around the ribs (protraction) and the upper body rises. High-plank frame from
@@ -16,7 +16,7 @@ const M = require('./families/b8-54');
 const ID = 'single-arm-scapula-push-up';
 
 const meta = M.meta({
-  id: ID, name: 'Single Arm Scapula Push up', url: 'https://gymvisual.com/videos/21091-single-arm-scapula-push-up.html',
+  id: ID, name: 'Single Arm Scapula Push up', url: '',
   aliases: ['One-arm scapular push-up', 'Single-arm push-up plus', 'One-arm serratus push-up'], bodyPart: 'Back', secondary: ['Shoulders', 'Waist'], side: 'right',
   difficulty: 'Advanced', mechanics: 'Isolation (scapular protraction and retraction, closed chain)', plane: 'Sagittal', laterality: 'Unilateral (one supporting arm; switch sides)',
   muscles: { target: ['serratus_r', 'rhomboids_midtrap_r'], synergist: ['pec_r', 'upper_traps_r', 'ant_deltoid_r'], stabilizer: ['core', 'obliques*', 'triceps_r', 'glute_max*', 'quads*', 'glute_med*'] },

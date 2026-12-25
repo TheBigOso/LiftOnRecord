@@ -1,5 +1,5 @@
-// Resistance Band Seated Biceps Curl (GymVisual #6607, Resistance Band Seated Biceps Curl; movement reference only, the page
-// could not be read here, so the movement follows the name): sitting tall on the end of a flat bench (no back support),
+// Resistance Band Seated Biceps Curl:
+// sitting tall on the end of a flat bench (no back support),
 // feet flat about hip width and well out in front (knees about 60 degrees, planted leg contacts) with the middle of the
 // band under them, one end under the ball of each foot; with the shins sloping forward the strands run up in front of and
 // outside the shins instead of through them. Arms hang beside the bench a little out from the sides, palms forward

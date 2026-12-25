@@ -1,4 +1,4 @@
-// Dumbbell Head Supported Row (GymVisual #16195; page not readable here, movement from the name and standard coaching):
+// Dumbbell Head Supported Row:
 // standing behind an incline bench (pad at 45 degrees), hips hinged so the trunk is about 25 degrees above horizontal,
 // knees soft, forehead resting on the top edge of the pad. A dumbbell in each hand (neutral grip) is rowed to the lower
 // ribs with the elbows close to the sides, squeeze, lower to straight arms. Bilateral. Family b8-21-back.js headRow

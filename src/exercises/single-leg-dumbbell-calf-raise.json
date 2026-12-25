@@ -11,14 +11,6 @@
       "Dumbbell single-leg heel raise",
       "Single-leg standing calf raise with dumbbell"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "371312",
-      "title": "Dumbbell Standing Single Leg Calf Raise",
-      "url": "https://gymvisual.com/videos/12865-dumbbell-standing-single-leg-calf-raise.html",
-      "listing": "Video; data sheet: body part Calves, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [],
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #371312, Dumbbell Standing Single Leg Calf Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/12865-dumbbell-standing-single-leg-calf-raise.html"
-      },
       {
         "id": "heberlosier2017",
         "title": "Hébert-Losier, Wessman, Alricsson & Svantesson 2017, updated reliability and normative values for the standing heel-rise test in healthy adults (Physiotherapy; doi 10.1016/j.physio.2017.03.002; PubMed 28886865)",

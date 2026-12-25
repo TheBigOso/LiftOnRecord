@@ -1,4 +1,4 @@
-// Dumbbell Lying on Floor Rear Delt Raise (GymVisual #13810; page not read, movement from the name): lying face down on a
+// Dumbbell Lying on Floor Rear Delt Raise: lying face down on a
 // mat (head toward +X, forehead just off the floor, legs long, tops of the feet down; same prone rest as the superman
 // author). Arms straight out to the sides at shoulder height (about 90 degrees of abduction), soft elbows, palms down,
 // dumbbells resting on the floor (handles along the body). Squeeze the shoulder blades together and lift both dumbbells

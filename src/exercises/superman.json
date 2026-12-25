@@ -12,14 +12,6 @@
       "Superman hold",
       "Locust (yoga, arms back variant)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "343612",
-      "title": "Superman (male)",
-      "url": "https://gymvisual.com/videos/8934-superman-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (erector spinae)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #343612, Superman (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/8934-superman-male.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765)",

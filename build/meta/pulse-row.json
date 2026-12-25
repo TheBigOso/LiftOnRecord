@@ -7,14 +7,6 @@
    "Bent-over pulse row",
    "Pulsing row (no weight)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9008",
-   "title": "Pulse Row",
-   "url": "https://gymvisual.com/videos/9008-pulse-row-male.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (mid-back, lats)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 9008, Pulse Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9008-pulse-row-male.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

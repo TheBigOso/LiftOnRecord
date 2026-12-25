@@ -1,4 +1,4 @@
-// Cable Lying Single Leg Hip Flexion (GymVisual #19956, movement reference only; the page could not be read): lying face
+// Cable Lying Single Leg Hip Flexion: lying face
 // up on a mat with the feet toward a cable tower, hands flat beside the hips (planted), an ankle strap on the right ankle
 // clipped to a low pulley past the feet. From the right leg long with the heel hovering just off the mat, the knee is
 // drawn toward the chest (hip and knee bending together) against the cable, held briefly, then the leg is pushed back
@@ -12,7 +12,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-lying-single-leg-hip-flexion';
 const meta = M.meta({
-  id: ID, name: 'Cable Lying Single Leg Hip Flexion', url: 'https://gymvisual.com/videos/19956-cable-lying-single-leg-hip-flexion-male.html',
+  id: ID, name: 'Cable Lying Single Leg Hip Flexion', url: '',
   aliases: ['Supine cable knee drive', 'Lying ankle-strap knee to chest', 'Cable supine single-leg hip flexion'], bodyPart: 'Hips (hip flexors)', secondary: ['Abdominals', 'Thighs'], equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Mat'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r', 'core'], stabilizer: ['obliques_r', 'obliques_l', 'hip_flexors_l', 'triceps_r', 'triceps_l'], lengthened: ['glute_max_r', 'hamstrings_r'] },

@@ -1,4 +1,4 @@
-// 5 Sec Fist Against Chin (GymVisual #16021; page not readable here, movement from the name and standard neck rehab coaching):
+// 5 Sec Fist Against Chin:
 // standing tall, feet hip width (planted). The right hand comes up and rests under the chin (the rig hand lies flat, palm up,
 // as the fist's top surface), elbow down in front of the chest. Press the chin gently down into the hand while the hand
 // resists, so the head barely moves (isometric neck flexion), hold 5 s, release and lower the arm. Authored on the right;

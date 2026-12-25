@@ -1,5 +1,5 @@
-// Single Leg Glute Bridge with External Rotation (GymVisual #11889; page not readable here, movement from the name and
-// standard coaching): supine single-leg bridge on the right foot (planted leg contact) with the left leg held up in a
+// Single Leg Glute Bridge with External Rotation:
+// supine single-leg bridge on the right foot (planted leg contact) with the left leg held up in a
 // tabletop (hip and knee about 90 degrees). Bridge up, then, keeping the pelvis high and level, turn the left knee out
 // (hip abduction and external rotation, the sole turning toward the right leg), bring it back in and lower. Hands planted
 // beside the hips. Authored on the right (working) leg. Bridge solve: b6-14 makeBridge; the free leg is FK.
@@ -7,7 +7,7 @@ const B = require('./families/b8-57');
 const { L, H, X, r1, deg, keys } = B;
 
 const meta = B.bm({
-  id: 'single-leg-glute-bridge-with-external-rotation', name: 'Single Leg Glute Bridge with External Rotation', url: 'https://gymvisual.com/videos/11889-single-leg-glute-bridge-with-external-rotation.html',
+  id: 'single-leg-glute-bridge-with-external-rotation', name: 'Single Leg Glute Bridge with External Rotation', url: '',
   aliases: ['Single-leg bridge with knee opening', 'One-leg glute bridge, hip external rotation', 'Single-leg bridge with leg turn-out'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension), single leg, with free-hip rotation', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'glute_med_r'], stabilizer: ['core', 'obliques*', 'glute_med_l', 'hip_flexors_l', 'spinal_extensors*'] },

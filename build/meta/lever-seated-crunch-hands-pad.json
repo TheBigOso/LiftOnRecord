@@ -7,14 +7,6 @@
    "Machine crunch, hands by the head",
    "Ab crunch machine with hand grips"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "4361",
-   "title": "Lever Seated Crunch (hands pad)",
-   "url": "https://gymvisual.com/videos/4361-lever-seated-crunch-hands-pad.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #4361, Lever Seated Crunch (hands pad), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/4361-lever-seated-crunch-hands-pad.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

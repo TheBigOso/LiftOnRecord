@@ -1,5 +1,5 @@
-// Lever Vertical Squat (GymVisual 13746; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): a vertical squat machine (drawn with the hack-squat sled, prop kind 'sled', type
+// Lever Vertical Squat:
+// a vertical squat machine (drawn with the hack-squat sled, prop kind 'sled', type
 // hack_squat): shoulders under the pads and the back against an almost upright pad, the carriage running on steep, nearly
 // vertical rails over a flat foot platform; hands on the carriage handles, feet about hip width a little ahead of the hips.
 // The body slides straight down without tipping until the knees bend to about 100 degrees, then drives back up. The

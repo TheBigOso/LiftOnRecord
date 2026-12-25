@@ -1,4 +1,4 @@
-// Dumbbell Bent Over Reverse Row (GymVisual #8762; page not readable here, movement from the name and standard coaching):
+// Dumbbell Bent Over Reverse Row:
 // feet hip width, soft knees, hip hinge with a flat back (trunk about 32 degrees above the floor), a dumbbell in each hand
 // with an underhand grip (palms facing forward). Row both dumbbells to the lower ribs with the elbows close to the body,
 // shoulder blades squeezing; pause; lower slowly. The hinge holds still; both feet planted. Bilateral. Engine as
@@ -16,7 +16,7 @@ const m = X.meta(Object.assign(X.ROW_SPEC({
   mistakes: [['Rounding the lower back', 'Hinge only as far as the back stays flat; brace before each rep.'], ['Standing up as you pull', 'Hold the hinge still; only the arms and shoulder blades move.'], ['Elbows flaring out', 'With the palms forward the elbows stay close to the sides.'], ['Curling the weight instead of rowing', 'Lead with the elbows toward the hips.']],
   kin: [['Trunk angle above horizontal', 'About 30-45 degrees above the floor with a neutral spine (clinical opinion); the standing bent-over row produced the most lumbar flexion of the rows in Fenwick 2009', ['fenwick2009']], ['Knee flexion', 'Soft knees, about 15-25 degrees (clinical opinion)', []], ['Elbow flexion', 'From nearly straight to about 90-100 degrees (clinical opinion)', []], ['Grip', 'Underhand (supinated); elbows travel close to the body (clinical opinion)', []], ['Tempo', 'Controlled, about 1 s up and 2 s down (clinical opinion)', []]],
   safety: { cautions: ['Low back pain: use a chest-supported row instead.', 'Elbow or wrist discomfort with the palms up: switch to a neutral grip.'], modify: ['Brace one hand on a bench and row one arm at a time.'], regressions: ['Chest-supported dumbbell row.', 'Lighter dumbbells.'], progressions: ['Pause 2 s at the top.', 'Heavier load.'] },
-}), { id: 'dumbbell-bent-over-reverse-row', name: 'Dumbbell Bent Over Reverse Row', url: 'https://gymvisual.com/videos/8762-dumbbell-bent-over-reverse-row.html',
+}), { id: 'dumbbell-bent-over-reverse-row', name: 'Dumbbell Bent Over Reverse Row', url: '',
   aliases: ['Underhand dumbbell bent-over row', 'Reverse-grip dumbbell row', 'Supinated dumbbell row'] }));
 const ROW = { top: { du: +(process.env.DU ?? -2), dz: +(process.env.DZ ?? 12), wx: 6, wz: 2, flex: +(process.env.FL ?? 100), tilt: 0 }, sc: [{ protract: 6, elevate: -2 }, { protract: -14, elevate: -2 }], hang: [6, +(process.env.HZ ?? 10)], palm: [1, 0, 0], thumb: () => [0, 0, 1] };
 const { F, B, poses, base, FS, N, state } = X.bentRowPoses({ pitch: -58, knee: 20, ROW });

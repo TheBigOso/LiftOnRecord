@@ -7,14 +7,6 @@
    "Single-leg cable knee extension with ankle strap",
    "Standing cable quad extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24250",
-   "title": "Cable Standing Single Leg Knee Extension",
-   "url": "https://gymvisual.com/videos/24250-cable-standing-single-leg-knee-extension-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24250, Cable Standing Single Leg Knee Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24250-cable-standing-single-leg-knee-extension-male.html"
-   },
    {
     "id": "escamilla1998",
     "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

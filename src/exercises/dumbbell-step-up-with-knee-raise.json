@@ -12,14 +12,6 @@
       "Bench step-up with knee raise",
       "Weighted step-up and knee drive"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12557",
-      "title": "Dumbbell Step-up with Knee Raise",
-      "url": "https://gymvisual.com/videos/12557-dumbbell-step-up-with-knee-raise.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips and thighs (glutes, quadriceps)",
     "secondaryBodyParts": [
@@ -198,11 +190,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12557, Dumbbell Step-up with Knee Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/12557-dumbbell-step-up-with-knee-raise.html"
-      },
       {
         "id": "simenz2012",
         "title": "Simenz, Garceau, Lutsch, Suchomel & Ebben 2012, electromyographical analysis of lower extremity muscle activation during variations of the loaded step-up exercise (J Strength Cond Res 26(12):3398-3405)",

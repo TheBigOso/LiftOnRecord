@@ -1,4 +1,4 @@
-// Negative Muscle Up (GymVisual #23860; page not readable here, movement from the name and standard coaching): the
+// Negative Muscle Up: the
 // eccentric half of the bar muscle-up. Start in straight-arm support above the bar (jumped or stepped up into place),
 // then lower as slowly as possible: down into the dip, back over the bar with the wrists rolling under it, and down
 // through the pull to a dead hang; then get back up to the support (a jump or a step; shown as a quick return along the
@@ -6,7 +6,7 @@
 const W8 = require('./families/b8-28');
 const MM = require('./families/b8-28-meta');
 const meta = MM.fresh(MM.muSpec({
-  id: 'negative-muscle-up', name: 'Negative Muscle Up', url: 'https://gymvisual.com/videos/23860-negative-muscle-up.html',
+  id: 'negative-muscle-up', name: 'Negative Muscle Up', url: '',
   aliases: ['Eccentric muscle-up', 'Muscle-up negative', 'Slow lowering muscle-up'],
   difficulty: 'Intermediate', mechanics: 'Compound eccentric (straight-bar dip, transition under the bar, pull-up lowering)',
   breathing: { pattern: 'Breathe in at the top, breathe out slowly through the lowering.', cadence: 'One long breath out per lowering' },

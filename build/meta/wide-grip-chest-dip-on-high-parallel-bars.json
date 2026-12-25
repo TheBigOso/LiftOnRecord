@@ -7,14 +7,6 @@
    "Wide dip (chest)",
    "High bar wide-grip dip"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14222",
-   "title": "Wide Grip Chest Dip on High Parallel Bars",
-   "url": "https://gymvisual.com/videos/14222-wide-grip-chest-dip-on-high-parallel-bars.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (lower and outer pecs)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14222, Wide Grip Chest Dip on High Parallel Bars, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14222-wide-grip-chest-dip-on-high-parallel-bars.html"
-   },
    {
     "id": "mckenzie2022",
     "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

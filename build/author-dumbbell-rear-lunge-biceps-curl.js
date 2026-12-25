@@ -1,5 +1,5 @@
-// Dumbbell Rear Lunge Biceps Curl (GymVisual #22842; page not readable here, movement from the name and standard
-// coaching): stand tall, a dumbbell in each hand at the sides (palms in). Step the left foot back into a rear lunge (back
+// Dumbbell Rear Lunge Biceps Curl:
+// stand tall, a dumbbell in each hand at the sides (palms in). Step the left foot back into a rear lunge (back
 // knee just above the floor), drive up and step back in, then curl both dumbbells (palms turning up) and lower them. The
 // right foot stays planted. Authored right leg working (the player mirrors). Lunge as
 // author-dumbbell-rear-lunge-to-single-arm-shoulders-press.js (lunge family), arms hanging via b3-legs armsHang, curl
@@ -12,7 +12,7 @@ const C = require('./families/b3-curls');
 const K = require('./families/b4-squats2');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-rear-lunge-biceps-curl', name: 'Dumbbell Rear Lunge Biceps Curl', url: 'https://gymvisual.com/videos/22842-dumbbell-rear-lunge-biceps-curl-male.html',
+  id: 'dumbbell-rear-lunge-biceps-curl', name: 'Dumbbell Rear Lunge Biceps Curl', url: '',
   aliases: ['Reverse lunge to biceps curl', 'Dumbbell rear lunge and curl', 'Step-back lunge with curl'],
   bodyPart: 'Thighs (quadriceps), hips (glutes)', secondary: ['Upper arms (biceps)', 'Hamstrings', 'Forearms (grip)'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Compound (lunge) plus isolation (curl)', plane: 'Sagittal', laterality: 'Unilateral legs (alternate sides), bilateral curl', side: 'right',

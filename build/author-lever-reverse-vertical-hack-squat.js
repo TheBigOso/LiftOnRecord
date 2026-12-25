@@ -1,4 +1,4 @@
-// Lever Reverse Vertical Hack Squat (GymVisual #13736; movement reference only, the page could not be read): squat facing
+// Lever Reverse Vertical Hack Squat: squat facing
 // a plate-loaded vertical hack squat (modelled with the hack squat sled turned round, prop kind 'sled', type hack_squat,
 // rotY 180): chest on the carriage pad, shoulders under the shoulder pads, hands on the handles in front, the trunk only
 // about 18 degrees forward of vertical on steep, nearly vertical rails, feet hip width on the flat platform. The trunk keeps

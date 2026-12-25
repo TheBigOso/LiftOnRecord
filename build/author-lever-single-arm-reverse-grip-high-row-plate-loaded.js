@@ -1,5 +1,5 @@
-// Lever Single Arm Reverse Grip High Row (plate loaded) (GymVisual #15883; movement reference only, the page could not be
-// read): seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: a
+// Lever Single Arm Reverse Grip High Row (plate loaded):
+// seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: a
 // lever arm from a pivot high in front, only the right lever drawn, chest pad), feet flat, chest against the pad. The
 // right hand holds the horizontal handle with a reverse (underhand) grip, palm up toward the face, arm reaching up and
 // forward; it pulls the handle down and back along the lever arc to beside the shoulder, the elbow travelling down and
@@ -14,7 +14,7 @@ const K = require('./families/b7-06');
 
 const ID = 'lever-single-arm-reverse-grip-high-row-plate-loaded';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever Single Arm Reverse Grip High Row (plate loaded)', url: 'https://gymvisual.com/videos/15883-lever-single-arm-reverse-grip-high-row-plate-loaded.html', uni: true, noCable: true,
+  id: ID, name: 'Lever Single Arm Reverse Grip High Row (plate loaded)', url: '', uni: true, noCable: true,
   aliases: ['Plate-loaded one-arm underhand high row', 'Iso-lateral high row, reverse grip', 'Machine single-arm supinated high row'],
   bodyPart: 'Back (lats)', secondary: ['Biceps', 'Rear shoulders'], equipment: ['Plate-loaded high row machine (iso-lateral lever arms, chest pad)', 'Weight plates'],
   difficulty: 'Beginner', mechanics: 'Compound', plane: 'Sagittal',

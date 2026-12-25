@@ -1,4 +1,4 @@
-// Standing Leg Curl (GymVisual #079512): stand tall on the left leg (planted contact) facing a wall, both hands resting on it
+// Standing Leg Curl: stand tall on the left leg (planted contact) facing a wall, both hands resting on it
 // (planted). The right knee bends until the heel comes up toward the buttock (about 115 degrees) with the thigh kept vertical
 // (hip near neutral), short squeeze, slow lowering until the toes are just off the floor. Authored on the right leg.
 // Built on the bodyweight standing hip extension (stance leg, wall hands).

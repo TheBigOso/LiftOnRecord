@@ -1,4 +1,4 @@
-// Ring Support Hold (GymVisual #17952; page not readable here, movement from the name and standard coaching): gymnastic
+// Ring Support Hold: gymnastic
 // rings at about hip height of the supported body (grips 105 cm up, straps from a 260 cm bar). Support on straight arms
 // between the rings: rings beside the hips, palms facing in, shoulders pushed down, body hanging straight with the legs
 // together and slightly in front, feet off the floor. Set up, brace (shoulders depressed, rings squeezed in), hold with a

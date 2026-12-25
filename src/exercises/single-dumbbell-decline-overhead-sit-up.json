@@ -11,14 +11,6 @@
       "Weighted overhead decline sit-up",
       "Decline straight-arm overhead sit-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11535",
-      "title": "Single Dumbbell Decline Overhead Sit-up",
-      "url": "https://gymvisual.com/animated-gifs/11535-single-dumbbell-decline-overhead-sit-up.html",
-      "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored on a 25-degree decline bench with the feet hooked, one dumbbell held by its ends on straight arms overhead in line with the trunk throughout the sit-up)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, hip flexors)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11535, Single Dumbbell Decline Overhead Sit-up, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/11535-single-dumbbell-decline-overhead-sit-up.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

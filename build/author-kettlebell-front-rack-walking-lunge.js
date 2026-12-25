@@ -1,5 +1,5 @@
-// Kettlebell Front Rack Walking Lunge (GymVisual #25818; page not readable here, movement from the name and standard
-// coaching): two kettlebells racked at the shoulders (grip 'rack': handles in the palms, bells on the backs of the forearms,
+// Kettlebell Front Rack Walking Lunge:
+// two kettlebells racked at the shoulders (grip 'rack': handles in the palms, bells on the backs of the forearms,
 // elbows tucked; build/families/b7-10.js rackBoth, solved once and carried with the trunk); step forward with the right foot into a lunge (back heel rolls up
 // onto the ball), rise and bring the back foot through to stand beside the front foot, then lunge with the left leg and
 // step through again. Two steps forward per loop (the loop restarts at the start mark). Bilateral (one clip).

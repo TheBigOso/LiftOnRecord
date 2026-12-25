@@ -12,14 +12,6 @@
       "Parallel bar shrug (depression)",
       "Straight-arm dip shrug"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9138",
-      "title": "Scapula Dip",
-      "url": "https://gymvisual.com/videos/9138-scapula-dip.html",
-      "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lower trapezius, serratus)",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9138, Scapula Dip, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9138-scapula-dip.html"
-      },
       {
         "id": "mckenzie2022",
         "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

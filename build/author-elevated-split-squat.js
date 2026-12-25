@@ -1,4 +1,4 @@
-// Elevated Split Squat (GymVisual 20632, movement reference only; bodyweight rear-foot-elevated split squat): the top of the left foot (laces) rests on the near end of a flat
+// Elevated Split Squat: the top of the left foot (laces) rests on the near end of a flat
 // 45 cm bench behind, the right foot is planted about a leg length ahead, the hands rest on the hips. The
 // pelvis drops until the front thigh is about parallel, then rises. Both feet stay planted (constant IK targets and foot
 // orientations: the rear foot lies upside down along the bench pad). Authored right leg in front (the player mirrors).

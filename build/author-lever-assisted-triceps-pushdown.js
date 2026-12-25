@@ -1,4 +1,4 @@
-// Lever Assisted Triceps Pushdown (GymVisual #18695; movement reference only, the page could not be read): standing tall
+// Lever Assisted Triceps Pushdown: standing tall
 // at a selectorized lever pushdown station (prop kind 'lever_machine', type pulldown re-fitted: iso-lateral lever arms
 // pivoting low in front of the athlete, a horizontal handle on each arm, weight stack; no seat), feet about
 // hip width (planted leg contacts), knees soft. Hands overhand on the handles at chest height with the elbows bent and
@@ -15,7 +15,7 @@ const F = require('./families/b3-shoulders');
 
 const ID = 'lever-assisted-triceps-pushdown';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever Assisted Triceps Pushdown', url: 'https://gymvisual.com/videos/18695-lever-assisted-triceps-pushdown-female.html', noCable: true,
+  id: ID, name: 'Lever Assisted Triceps Pushdown', url: '', noCable: true,
   aliases: ['Machine triceps pushdown', 'Lever pushdown, standing', 'Selectorized triceps press-down'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders'], equipment: ['Lever triceps pushdown machine (weight stack)'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow)', plane: 'Sagittal', camera: 'threeQuarter',

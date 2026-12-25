@@ -7,14 +7,6 @@
    "PVC pipe front raise",
    "Stick front raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20464",
-   "title": "Stick Standing Front Raise",
-   "url": "https://gymvisual.com/videos/20464-stick-standing-front-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored holding a light stick in both hands with an overhand shoulder-width grip, raising it with straight arms from the thighs to just above shoulder height)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20464, Stick Standing Front Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20464-stick-standing-front-raise-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

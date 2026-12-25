@@ -1,4 +1,4 @@
-// Lever Gravitron Assisted Wide Pull-up (GymVisual; movement reference only, the page could not be read): kneeling on the
+// Lever Gravitron Assisted Wide Pull-up: kneeling on the
 // counterweighted lever knee pad of an assisted pull-up ("Gravitron") machine (pull-up bar for the top handles,
 // lever_machine arm with the knee pad and stack), overhand grip well outside the shoulders (76 cm between the grip
 // points). From a hang with the arms nearly straight the athlete sets the shoulder blades down and pulls, elbows driving
@@ -12,7 +12,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-gravitron-assisted-wide-pull-up', name: 'Lever Gravitron Assisted Wide Pull-up', base: 'assisted-pull-up',
-  url: 'https://gymvisual.com/videos/25210-lever-gravitron-assisted-wide-pull-up-male.html',
+  url: '',
   aliases: ['Gravitron wide-grip pull-up', 'Machine assisted wide-grip pull-up', 'Counterweight assisted wide pull-up'],
   set: { 'exercise.equipment': ['Assisted pull-up machine ("Gravitron": counterweighted knee pad, overhead handles)'] },
   cues: ['Take the overhead handles with an overhand grip well outside the shoulders and kneel on the pad; hang with the arms nearly straight.', 'Set the shoulder blades down, breathe out and pull the chest up toward the bar, elbows driving down and out to the sides.', null, null, null],

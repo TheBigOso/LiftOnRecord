@@ -1,4 +1,4 @@
-// Seated Chin-up (GymVisual #16044, page not readable; movement from the name and standard coaching): sitting on the floor
+// Seated Chin-up: sitting on the floor
 // under a low bar (116 cm), legs long in front with the heels on the floor, hands on the bar with an underhand grip about
 // shoulder width, arms straight and the trunk upright. Pull the chest up to the bar: the hips leave the floor and the body
 // swings up about the heels until the chin reaches the bar with the body leaning back about 35 degrees (knees softly bent),
@@ -14,7 +14,7 @@ const ID = NARROW ? 'narrow-seated-chin-up' : 'seated-chin-up';
 const NAME = NARROW ? 'Narrow Seated Chin up' : 'Seated Chin-up';
 const GZ = NARROW ? 7.5 : 17;
 const meta = C.spec({
-  id: ID, name: NAME, url: NARROW ? 'https://gymvisual.com/animated-gifs/10959-narrow-seated-chin-up.html' : 'https://gymvisual.com/videos/16044-seated-chin-up.html', bodyPart: 'Back',
+  id: ID, name: NAME, url: NARROW ? '' : '', bodyPart: 'Back',
   aliases: NARROW ? ['Close-grip seated chin-up', 'Narrow underhand low-bar pull-up from sitting', 'Seated close chin-up'] : ['Low-bar chin-up from sitting', 'Seated underhand pull-up', 'Floor-seated chin-up'],
   secondary: ['Upper arms'], equipment: ['Low bar'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension, elbow flexion; feet-supported)',

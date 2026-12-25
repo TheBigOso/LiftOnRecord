@@ -3,14 +3,6 @@
   "id": "cable-seated-reverse-fly",
   "name": "Cable Seated Reverse Fly",
   "aliases": ["Seated cable rear delt fly", "Seated cable reverse flye", "Seated crossover rear delt fly", "Cable rear delt fly, seated"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21841",
-   "title": "Cable Seated Reverse Fly (male)",
-   "url": "https://gymvisual.com/videos/21841-cable-seated-reverse-fly-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid)",
   "secondaryBodyParts": ["Back (mid-back)"],
@@ -61,7 +53,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Controlled, about 1 s out and 2 s back (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Cable Seated Reverse Fly (male), video (movement reference)", "url": "https://gymvisual.com/videos/21841-cable-seated-reverse-fly-male.html"},
    {"id": "schoenfeld2013", "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)", "url": "https://scholars.nova.edu/en/publications/effect-of-hand-position-on-emg-activity-of-the-posterior-shoulder/"},
    {"id": "campos2020", "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706677/"}
   ],

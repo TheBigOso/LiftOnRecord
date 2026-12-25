@@ -11,14 +11,6 @@
       "Low bar chin-up with leg assist",
       "Feet-down chin-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11330",
-      "title": "Assisted Chin-up (squat position)",
-      "url": "https://gymvisual.com/animated-gifs/11330-assisted-chin-up-squat-position.html",
-      "listing": "Animated GIF page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11330, Assisted Chin-up (squat position), video (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/11330-assisted-chin-up-squat-position.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

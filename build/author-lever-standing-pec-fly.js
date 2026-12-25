@@ -1,4 +1,4 @@
-// Lever Standing Pec Fly (GymVisual; movement reference only, the page could not be read): standing tall between the two
+// Lever Standing Pec Fly: standing tall between the two
 // lever arms of a standing fly machine (prop kind 'lever_machine', type pec_deck re-fitted with no seat or back pad: two
 // arms with vertical handles hanging from overhead axles), feet hip width. Arms at shoulder height with a soft elbow bend,
 // palms facing forward-in on the handles; each axle is lined up over its shoulder joint, so the handles turn with the

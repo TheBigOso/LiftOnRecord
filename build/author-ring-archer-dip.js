@@ -1,4 +1,4 @@
-// Ring Archer Dip (GymVisual #18000; page not readable here, movement from the name and standard coaching): support on
+// Ring Archer Dip: support on
 // gymnastic rings, arms straight, rings beside the hips, knees bent with the feet behind. Lower the body toward the right
 // ring, bending the right elbow to about 90 degrees, while the left arm stays straight and its ring slides out to the
 // side; press back up to the support. Right hand planted on its ring (arm contact; its strap hangs straight down); the
@@ -16,7 +16,7 @@ const X14 = require('./families/b6-14');
 const ID = 'ring-archer-dip', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Ring Archer Dip', url: 'https://gymvisual.com/videos/18000-ring-archer-dip-male.html', refTitle: 'Ring Archer Dip',
+  id: ID, name: 'Ring Archer Dip', url: '', refTitle: 'Ring Archer Dip',
   aliases: ['Archer ring dip', 'One-sided ring dip', 'Ring dip with side extension'], bodyPart: 'Chest', secondary: ['Triceps', 'Shoulders', 'Core'], equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (shoulder extension and elbow extension, one side)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['pec_r', 'triceps_r'], synergist: ['ant_deltoid_r', 'pec_l', 'lats_l', 'triceps_l'], stabilizer: ['core', 'obliques*', 'serratus*', 'rhomboids_midtrap*', 'forearm_flexors*'] },

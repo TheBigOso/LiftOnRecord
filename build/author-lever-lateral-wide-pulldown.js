@@ -1,4 +1,4 @@
-// Lever Lateral Wide Pulldown (GymVisual #5620; movement reference only, the page could not be read): seated, thighs under
+// Lever Lateral Wide Pulldown: seated, thighs under
 // the roller, in a lever pulldown whose two arms swing in the frontal plane (prop kind 'lever_machine' with params.axis 'x',
 // src/gear/g3-machines-frontal.js: each arm on a fore-aft axle above and outside its shoulder). The handles start high and
 // wide, the arms long in a wide V overhead, and travel down and out on their arcs to beside the shoulders, palms forward,

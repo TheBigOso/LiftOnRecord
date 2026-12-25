@@ -1,4 +1,4 @@
-// Dumbbell Incline Twisted Fly (GymVisual #13761; page not readable here, movement from the name and standard coaching):
+// Dumbbell Incline Twisted Fly:
 // back pad at 30 degrees, seat flat, upper back and head on the pad, feet planted. The dumbbells start over the upper chest
 // with a pronated grip (palms toward the feet, handles in line); the arms open in a wide arc with a soft fixed elbow bend
 // and the handles turn to neutral by mid-arc (palms up in the stretch); the reverse on the way up. Bilateral. Family

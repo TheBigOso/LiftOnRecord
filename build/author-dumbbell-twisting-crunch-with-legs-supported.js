@@ -1,4 +1,4 @@
-// Dumbbell Twisting Crunch with Legs Supported (GymVisual #22709, movement reference only; the page could not be read):
+// Dumbbell Twisting Crunch with Legs Supported:
 // lying on the back on a mat with the calves resting on a flat bench (hips and knees about 90 degrees), a dumbbell held
 // across the upper chest, a hand on each end. Curl up and turn the upper trunk so the right shoulder travels toward the
 // left knee, squeeze, lower; repeat to the other side. The low back and pelvis stay down; the turn comes from the thoracic
@@ -17,7 +17,7 @@ const EQ = require('./families/equip');
 const tc = B.base('twist-crunch-legs-up'), lb = B.base('overhead-sit-up-with-legs-on-bench');
 
 const m = B.meta({
-  id: 'dumbbell-twisting-crunch-with-legs-supported', name: 'Dumbbell Twisting Crunch with Legs Supported', url: 'https://gymvisual.com/videos/22709-dumbbell-twisting-crunch-with-legs-supported-male.html',
+  id: 'dumbbell-twisting-crunch-with-legs-supported', name: 'Dumbbell Twisting Crunch with Legs Supported', url: '',
   aliases: ['Weighted twisting crunch, calves on a bench', 'Dumbbell cross crunch with legs on a bench', 'Weighted oblique crunch, legs supported'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: [], equipment: ['Dumbbell (one, on the chest)', 'Flat bench (calf support)', 'Exercise mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk flexion with rotation)', plane: 'Multiplanar', laterality: 'Bilateral, alternating', side: 'bilateral',

@@ -1,5 +1,5 @@
-// Cable Close Grip Front Lat Pulldown (GymVisual 5098, Cable Close Grip Front Lat Pulldown; movement reference only, page
-// not readable): seated on a box under a high pulley, feet flat on the floor (planted leg contacts). A lat bar (cable
+// Cable Close Grip Front Lat Pulldown:
+// seated on a box under a high pulley, feet flat on the floor (planted leg contacts). A lat bar (cable
 // attachment 'bar', 120 cm) held overhand with the hands a little narrower than the shoulders (about 32 cm between the
 // grip points). From the arms long overhead (shoulders lifted) the shoulder blades draw down and the bar comes down in
 // front of the face to the upper chest, the elbows driving down and slightly forward, close to the sides, while the trunk

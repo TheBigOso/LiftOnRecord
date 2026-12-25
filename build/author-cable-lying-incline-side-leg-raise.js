@@ -1,4 +1,4 @@
-// Cable Lying Incline Side Leg Raise (GymVisual 21854; movement reference only, the page could not be read): lying on the
+// Cable Lying Incline Side Leg Raise: lying on the
 // left side on an adjustable bench, hips on the seat and the trunk propped on the back pad set to a 20 degree incline (the
 // trunk rises 20 degrees from the horizontal in the body frontal plane, head end up), both legs straight and stacked,
 // sloping a little below the seat (the bottom hip adducted 12 degrees, so the legs run about 8 degrees below horizontal); the bottom arm lies

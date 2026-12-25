@@ -1,5 +1,5 @@
-// Seated Single Leg Calf Raise on a Chair (GymVisual #25132; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, feet flat a little wider than the hips, shins about vertical. The
+// Seated Single Leg Calf Raise on a Chair:
+// sitting tall near the front of a chair, feet flat a little wider than the hips, shins about vertical. The
 // right hand presses down on the lower right thigh just behind the knee for resistance; the left hand rests on the left
 // thigh. The right foot rolls up onto the ball of the foot (about 1 s), pauses and lowers slowly; the right knee and the
 // pressing hand rise and fall with the heel while the pelvis stays on the seat and the left foot stays flat (planted).
@@ -15,7 +15,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-single-leg-calf-raise-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Single Leg Calf Raise on a Chair', aliases: ['Chair one-leg seated heel raise', 'Seated single-leg heel raise', 'Seated calf raise with hand pressure'],
-  ref: ['25132', 'https://gymvisual.com/videos/25132-seated-single-leg-calf-raise-on-a-chair-male.html', 'Seated Single Leg Calf Raise on a Chair', false],
+  ref: ['', '', 'Seated Single Leg Calf Raise on a Chair', false],
   bodyPart: 'Calves', secondary: [], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (ankle plantarflexion, knee bent)', plane: 'Sagittal',
   laterality: 'Unilateral', side: 'right',
   muscles: { target: ['calves_r'], synergist: [], stabilizer: ['quads_r', 'core', 'triceps_r'], lengthened: ['calves_r'] },

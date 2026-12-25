@@ -11,14 +11,6 @@
       "Partial squat",
       "Bodyweight partial squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17497",
-      "title": "Bodyweight Half Squat",
-      "url": "https://gymvisual.com/videos/17497-bodyweight-half-squat-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -118,7 +110,6 @@
         "peak": "Unchanged",
         "norm": "About shoulder width (Zawadka 2020 protocol)",
         "sources": [
-          "gymvisual",
           "zawadka2020"
         ]
       },
@@ -165,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17497, Bodyweight Half Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17497-bodyweight-half-squat-male.html"
-      },
       {
         "id": "zawadka2020",
         "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

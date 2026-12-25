@@ -1,5 +1,5 @@
-// Dumbbell Bent Over Scapula Row (GymVisual #15375 "Dumbbell Bent Over Scapula Row (male)"; page not readable here,
-// movement from the name and standard coaching): feet hip width, soft knees, hip hinge with a neutral spine so the trunk
+// Dumbbell Bent Over Scapula Row:
+// feet hip width, soft knees, hip hinge with a neutral spine so the trunk
 // is about 40 degrees above the floor, a dumbbell in each hand (neutral grip) hanging from straight arms. Only the
 // shoulder blades move: they let the dumbbells sink forward (protraction), then squeeze together (retraction, clavicle
 // protraction +10 to -18 degrees) lifting the dumbbells a few cm with the elbows straight; pause, release slowly. The
@@ -37,7 +37,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'pelvis'] });
 const W0 = F.fk(poses.r0), W1 = F.fk(poses[`r${N}`]);

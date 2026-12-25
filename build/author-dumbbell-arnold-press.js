@@ -1,4 +1,4 @@
-// Dumbbell Arnold Press (GymVisual #213712): seated on the adjustable bench (back pad 85 degrees, back on the pad, feet
+// Dumbbell Arnold Press: seated on the adjustable bench (back pad 85 degrees, back on the pad, feet
 // planted), the reference-typical seated form. Start with the dumbbells in front of the shoulders at chin height, palms
 // facing you, elbows in front and close together. Press up while the elbows open out to the sides and the palms turn
 // through facing each other to facing forward (about 1.8 s), finish with nearly straight arms, then reverse it on the way

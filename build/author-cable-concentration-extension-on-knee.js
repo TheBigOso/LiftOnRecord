@@ -1,4 +1,4 @@
-// Cable Concentration Extension (on knee) (GymVisual 14630; movement reference only, page not readable): half-kneeling
+// Cable Concentration Extension (on knee): half-kneeling
 // facing a cable pulley set about 150 cm high, left knee down (toes tucked), right foot forward with the knee at about 90 degrees (planted leg
 // contacts). The trunk leans forward about 35 degrees from the hips and the back of the right upper arm, just above the
 // elbow, is braced against the inside of the right thigh near the knee; the left hand rests on the left hip. The right

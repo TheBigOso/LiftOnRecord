@@ -1,4 +1,4 @@
-// Kettlebell Clean Grip Reverse Lunge (GymVisual #19222; page not readable here, movement from the name and standard coaching): one kettlebell racked on the right (handle in the palm, bell on
+// Kettlebell Clean Grip Reverse Lunge: one kettlebell racked on the right (handle in the palm, bell on
 // the back of the forearm, elbow against the ribs; grip 'rack'), left hand on the hip; the left foot steps straight back onto
 // its ball, lower until the right knee is about 90 degrees, drive through the right heel and step back in.
 // Copied from author-bodyweight-rear-lunge.js (lunge.js: the right foot stays planted, the left steps back onto its ball)

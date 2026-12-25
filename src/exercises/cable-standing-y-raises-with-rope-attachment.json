@@ -11,14 +11,6 @@
       "Low-pulley rope Y raise",
       "Cable rope overhead Y raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19212",
-      "title": "Cable Standing Y raises (with rope attachment)",
-      "url": "https://gymvisual.com/videos/19212-cable-standing-y-raises-with-rope-attachment-male.html",
-      "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids, lower trapezius)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19212, Cable Standing Y raises (with rope attachment), video (movement reference)",
-        "url": "https://gymvisual.com/videos/19212-cable-standing-y-raises-with-rope-attachment-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

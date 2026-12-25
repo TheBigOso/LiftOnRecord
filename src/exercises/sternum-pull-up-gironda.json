@@ -11,14 +11,6 @@
       "Chest-to-bar lean-back pull-up",
       "Sternum chin-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22211",
-      "title": "Sternum Pull-up (Gironda)",
-      "url": "https://gymvisual.com/videos/22211-sternum-pull-up-gironda.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats and mid-back)",
     "secondaryBodyParts": [
@@ -178,11 +170,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22211, Sternum Pull-up (Gironda), video (movement reference)",
-        "url": "https://gymvisual.com/videos/22211-sternum-pull-up-gironda.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

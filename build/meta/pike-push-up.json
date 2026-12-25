@@ -7,14 +7,6 @@
    "Bodyweight pike press",
    "Inverted V push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "292112",
-   "title": "Pike Push-up",
-   "url": "https://gymvisual.com/videos/7846-pike-push-up.html",
-   "listing": "Video; data sheet: body part Chest, equipment Body weight, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #292112, Pike Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7846-pike-push-up.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken and Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831; a vertical-press study, not a pike push-up study)",

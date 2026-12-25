@@ -1,5 +1,5 @@
 // b8-13 meta generator: `node build/families/b8-13-meta.js [id ...]` writes build/meta/<id>.json for the package from the
-// closest existing meta (b7-12.js derive: model meta + the fields that differ). GymVisual pages are a movement reference
+// closest existing meta (b7-12.js derive: model meta + the fields that differ). movement reference pages are a movement reference
 // only (the host is refused here): title and product number come from the listing URL.
 const fs = require('fs');
 const path = require('path');
@@ -18,7 +18,7 @@ const OLY_SAFE = (extra = []) => ({ cautions: ['Learn the lift with a coach and 
 const SPECS = {
   /* ---------------- lying barbell presses ---------------- */
   'barbell-bench-press-with-1-board': ['barbell-feet-flat-bench-press', {
-    url: 'https://gymvisual.com/videos/18275-barbell-bench-press-with-1-board.html', name: 'Barbell Bench Press with 1 board',
+    url: '', name: 'Barbell Bench Press with 1 board',
     aliases: ['1-board press', 'One-board bench press', 'Board press (one board)'],
     equipment: ['Barbell', 'Flat bench', 'Bench-press stands', 'Board (one 2x6, about 4 cm thick)'], difficulty: 'Intermediate',
     dropKin: ['Knee flexion'], addKin: kin('Board', 'A single 2x6 board (about 4 cm) on the sternum shortens the range by a few centimetres and overloads the top half of the press (powerlifting coaching)'),
@@ -30,7 +30,7 @@ const SPECS = {
     muscles: { target: both('pec', 'triceps'), synergist: both('ant_deltoid'), stabilizer: PRESS_MUS.stabilizer },
   }],
   'barbell-reverse-grip-bench-press': ['barbell-feet-flat-bench-press', {
-    url: 'https://gymvisual.com/videos/11820-barbell-reverse-grip-bench-press.html', name: 'Barbell Reverse Grip Bench Press',
+    url: '', name: 'Barbell Reverse Grip Bench Press',
     aliases: ['Reverse-grip bench press', 'Underhand bench press', 'Supinated-grip bench press'], difficulty: 'Advanced',
     dropKin: ['Knee flexion'], addKin: kin('Hand orientation', 'Underhand (supinated) grip with the palms toward the face; the elbows stay closer to the trunk than in the overhand press (Lehman 2005 found more clavicular pectoralis activity with the reverse grip)'),
     cues: cues(['setup', 'Lie on the bench, feet planted, shoulder blades back and down; underhand grip (palms toward your face) a little wider than the shoulders. Unrack with a spotter.'],
@@ -41,7 +41,7 @@ const SPECS = {
     muscles: PRESS_MUS, kinNorm: { 'Grip width': 'A little wider than the shoulders for the reverse grip (common coaching)' },
   }],
   'barbell-wide-bench-press': ['barbell-feet-flat-bench-press', {
-    url: 'https://gymvisual.com/videos/2883-barbell-wide-bench-press.html', name: 'Barbell Wide Bench Press',
+    url: '', name: 'Barbell Wide Bench Press',
     aliases: ['Wide-grip bench press', 'Wide-grip barbell bench press', 'Wide bench'], difficulty: 'Intermediate',
     dropKin: ['Knee flexion'], kinNorm: { 'Grip width': 'About twice shoulder width for a wide grip; wider grips shorten the bar travel and load the chest more than the triceps (Saeterbakken 2021)' },
     cues: cues(['setup', 'Lie on the bench, feet planted, shoulder blades back and down; overhand grip about twice shoulder width (index fingers near the rings or wider).'],
@@ -52,7 +52,7 @@ const SPECS = {
     muscles: PRESS_MUS,
   }],
   'barbell-guillotine-bench-press': ['barbell-feet-flat-bench-press', {
-    url: 'https://gymvisual.com/videos/920-barbell-guillotine-bench-press.html', name: 'Barbell Guillotine Bench Press',
+    url: '', name: 'Barbell Guillotine Bench Press',
     aliases: ['Guillotine press', 'Neck press', 'Bench press to the neck'], difficulty: 'Advanced',
     dropKin: ['Knee flexion'], kinNorm: { 'Grip width': 'Wide overhand grip, about twice shoulder width (classic Vince Gironda neck press)', 'Bar path': 'Bar lowers toward the base of the neck with the elbows out to the sides, a few centimetres above the throat, then presses straight back up (bodybuilding coaching)' },
     cues: cues(['setup', 'Lie on the bench, feet planted; wide overhand grip about twice shoulder width. Use light weight and a spotter.'],
@@ -63,7 +63,7 @@ const SPECS = {
     muscles: { target: both('pec'), synergist: both('ant_deltoid', 'triceps'), stabilizer: PRESS_MUS.stabilizer },
   }],
   'barbell-incline-wide-reverse-grip-bench-press': ['barbell-incline-reverse-grip-press', {
-    url: 'https://gymvisual.com/videos/22791-barbell-incline-wide-reverse-grip-bench-press.html', name: 'Barbell Incline Wide Reverse Grip Bench Press',
+    url: '', name: 'Barbell Incline Wide Reverse Grip Bench Press',
     aliases: ['Incline wide reverse-grip press', 'Wide underhand incline bench press', 'Incline wide supinated press'], difficulty: 'Advanced',
     kinNorm: { Grip: 'Underhand grip well outside the shoulders (about 1.7 times shoulder width); the wide reverse grip lets the elbows travel a little further out than the close reverse grip (common coaching)', 'Elbow tuck': 'Elbows about 30-40 degrees from the trunk with the wide underhand grip (common coaching)' },
     cues: cues(['setup', 'Set the bench to about 30 degrees. Lie back, feet planted, shoulder blades back and down; underhand grip well outside the shoulders, palms toward your face. Unrack with a spotter.'],
@@ -72,7 +72,7 @@ const SPECS = {
     mistakes: mis(['Wrists bending far back', 'Keep the bar low in the palm over the forearm bones.'], ['Elbows flaring straight out', 'Keep them about 30-40 degrees from the trunk.'], ['Loose thumb wrap', 'Wrap the thumbs: the underhand grip is less secure.'], ['Lifting the hips', 'Keep the glutes on the seat.']),
   }],
   'barbell-pause-incline-bench-press': ['barbell-incline-reverse-grip-press', {
-    url: 'https://gymvisual.com/videos/11757-barbell-pause-incline-bench-press.html', name: 'Barbell Pause Incline Bench Press',
+    url: '', name: 'Barbell Pause Incline Bench Press',
     aliases: ['Paused incline bench press', 'Incline bench press with a pause', 'Incline pause press'], difficulty: 'Intermediate',
     kinNorm: { Grip: 'Overhand grip about 1.5 times shoulder width (common coaching)', 'Elbow tuck': 'Elbows about 45-60 degrees from the trunk at the bottom (common coaching)', Tempo: 'Controlled lowering, a dead stop of about 2 s on the chest with no sinking, then an explosive press (powerlifting pause-bench coaching)' },
     retime: { setup: [0, 0.8], lower: [0.8, 2.6], bottom: [2.6, 4.6], press: [4.6, 5.8], reset: [5.8, 6.5] },
@@ -96,7 +96,7 @@ const SPECS = {
     },
   }],
   'barbell-reverse-grip-decline-bench-press': ['smith-decline-bench-press', {
-    url: 'https://gymvisual.com/videos/22798-barbell-reverse-grip-decline-bench-press.html', name: 'Barbell Reverse Grip Decline Bench Press',
+    url: '', name: 'Barbell Reverse Grip Decline Bench Press',
     aliases: ['Reverse-grip decline bench press', 'Underhand decline press', 'Decline supinated bench press'], difficulty: 'Advanced',
     equipment: ['Barbell', 'Decline bench with leg roller', 'Bench-press stands'],
     kinNorm: { 'Grip width': 'Underhand grip a little wider than the shoulders (common coaching)', 'Elbow flare': 'Elbows tucked about 20-30 degrees from the trunk with the underhand grip (common coaching)', 'Bar path': 'Bar lowers to the lower chest and returns over the shoulders (common coaching)' },
@@ -109,7 +109,7 @@ const SPECS = {
   }],
   /* ---------------- deadlift and squat ---------------- */
   'barbell-clean-deadlift': ['barbell-sumo-deadlift-from-blocks', {
-    url: 'https://gymvisual.com/videos/11616-barbell-clean-deadlift.html', name: 'Barbell Clean Deadlift',
+    url: '', name: 'Barbell Clean Deadlift',
     aliases: ['Clean-grip deadlift', 'Clean deadlift', 'Clean first-pull deadlift'], difficulty: 'Intermediate',
     muscles: { target: both('glute_max', 'hamstrings', 'quads'), synergist: both('spinal_extensors', 'adductors'), stabilizer: [...both('lats', 'upper_traps', 'rhomboids_midtrap', 'forearm_flexors'), 'core'] },
     equipment: ['Barbell', 'Bumper plates'], bodyPart: 'Thighs', secondaryBodyParts: ['Hips', 'Lower back', 'Upper back'],
@@ -122,7 +122,7 @@ const SPECS = {
     safety: { cautions: ['Brace before each rep and keep the back flat.', 'Use bumper plates on a platform.', STOP, ILLU], modify: ['Lower back discomfort: pull from blocks or lighten the load.'], regressions: ['Barbell deadlift with light weight.', 'Kettlebell deadlift.'], progressions: ['Clean pull.', 'Add load in small steps.'] },
   }],
   'barbell-elevated-heel-clean-grip-squat': ['barbell-elevated-heel-squat', {
-    url: 'https://gymvisual.com/videos/20951-barbell-elevated-heel-clean-grip-squat.html', name: 'Barbell Elevated Heel Clean Grip Squat',
+    url: '', name: 'Barbell Elevated Heel Clean Grip Squat',
     aliases: ['Heel-elevated front squat', 'Clean-grip front squat on a wedge', 'Heels-raised front squat'], difficulty: 'Intermediate',
     equipment: ['Barbell', 'Heel block or wedge', 'Squat rack'],
     addKin: kin('Front rack', 'Bar across the front of the shoulders against the throat, resting in the fingers with a clean grip just outside the shoulders, elbows high and forward (weightlifting coaching)'),
@@ -135,7 +135,7 @@ const SPECS = {
   }],
   /* ---------------- curl, row, split squat ---------------- */
   'barbell-seated-close-grip-concentration-curl': ['barbell-standing-concentration-curl', {
-    url: 'https://gymvisual.com/videos/921-barbell-seated-close-grip-concentration-curl.html', name: 'Barbell Seated Close grip Concentration Curl',
+    url: '', name: 'Barbell Seated Close grip Concentration Curl',
     aliases: ['Seated barbell concentration curl', 'Close-grip seated barbell curl, elbows on thighs', 'Seated close-grip concentration curl'], difficulty: 'Beginner',
     equipment: ['Barbell', 'Flat bench'],
     kinNorm: { 'Trunk angle': 'Seated on the bench end, trunk leaning forward from the hips with a flat back so the upper arms hang against the inner thighs (common coaching)', 'Bar clearance': 'Close underhand grip, hands a little narrower than the shoulders; the bar travels in front of the shins and up toward the face (common coaching)' },
@@ -146,7 +146,7 @@ const SPECS = {
     safety: { cautions: ['Use a light bar; the close grip and fixed upper arms isolate the biceps.', STOP, ILLU], modify: ['Wrist discomfort: use an EZ bar or a slightly wider grip.'], regressions: ['Dumbbell concentration curl.'], progressions: ['Slower lowering (3-4 s).', 'Add load in small steps.'] },
   }],
   'barbell-paused-bent-over-row': ['barbell-bent-over-wide-grip-row', {
-    url: 'https://gymvisual.com/videos/14012-barbell-paused-bent-over-row.html', name: 'Barbell Paused Bent Over Row',
+    url: '', name: 'Barbell Paused Bent Over Row',
     aliases: ['Paused barbell row', 'Barbell row with a pause', 'Bent-over row with a pause at the top'], difficulty: 'Intermediate',
     retime: { setup: [0, 0.8], pull: [0.8, 1.9], squeeze: [1.9, 3.4], lower: [3.4, 5.4], reset: [5.4, 6.2] },
     labels: { squeeze: 'Pause, bar touching the body' },
@@ -157,7 +157,7 @@ const SPECS = {
     mistakes: mis(['Skipping the pause', 'Count the pause with the bar touching the body every rep.'], ['Standing up to row', 'Hold the trunk angle; the hips stay back.'], ['Jerking the bar up', 'Row smoothly; use a load you can pause.'], ['Rounding the back', 'Brace and keep the spine long.']),
   }],
   'barbell-decline-bench-lunge': ['barbell-zercher-bulgarian-split-squat', {
-    url: 'https://gymvisual.com/animated-gifs/3381-barbell-decline-bench-lunge.html', name: 'Barbell Decline Bench Lunge',
+    url: '', name: 'Barbell Decline Bench Lunge',
     aliases: ['Barbell rear-foot-elevated split squat', 'Barbell Bulgarian split squat', 'Back-loaded bench split squat'], difficulty: 'Intermediate',
     equipment: ['Barbell', 'Flat bench', 'Squat rack'],
     dropKin: ['Zercher hold'], addKin: kin('Bar position', 'High bar across the upper traps, hands just outside the shoulders, elbows down; trunk tall with a slight forward lean (common coaching)'),
@@ -170,7 +170,7 @@ const SPECS = {
   }],
   /* ---------------- carry ---------------- */
   'barbell-zercher-carry': ['barbell-suitcase-carry', {
-    url: 'https://gymvisual.com/videos/21353-barbell-zercher-carry.html', name: 'Barbell Zercher Carry',
+    url: '', name: 'Barbell Zercher Carry',
     aliases: ['Zercher walk', 'Zercher barbell carry', 'Elbow-crook barbell carry'], difficulty: 'Intermediate', bodyPart: 'Thighs', secondaryBodyParts: ['Core', 'Upper back', 'Biceps'],
     equipment: ['Barbell', 'Squat rack (to set the bar at elbow height)'], laterality: 'Bilateral', authoredSide: 'bilateral',
     kinNorm: { Trunk: 'Trunk tall, ribs down; do not lean back against the front load (loaded-carry coaching)', Bar: 'Bar cradled in the crooks of the elbows, hands clasped in front of the chest, elbows pinned to the ribs (Zercher coaching)' },
@@ -182,7 +182,7 @@ const SPECS = {
   }],
   /* ---------------- overhead press ---------------- */
   'barbell-butterfly-z-press': ['barbell-half-kneeling-shoulders-press', {
-    url: 'https://gymvisual.com/videos/22010-barbell-butterfly-z-press.html', name: 'Barbell Butterfly Z Press',
+    url: '', name: 'Barbell Butterfly Z Press',
     aliases: ['Butterfly-sit Z press', 'Barbell Z press, soles together', 'Seated floor press overhead, butterfly legs'], difficulty: 'Advanced',
     equipment: ['Barbell', 'Mat', 'Squat rack (to set the bar at shoulder height when seated)'],
     kinNorm: { Stance: 'Seated on the floor with the soles together and the knees out (butterfly), trunk upright with no back support: the trunk and hips must hold the position without leg drive (Z press coaching)' },
@@ -195,7 +195,7 @@ const SPECS = {
   }],
   /* ---------------- Olympic lifts ---------------- */
   'barbell-power-clean-from-blocks': ['barbell-hang-power-clean', {
-    url: 'https://gymvisual.com/videos/11619-barbell-power-clean-from-blocks.html', name: 'Barbell Power Clean from Blocks',
+    url: '', name: 'Barbell Power Clean from Blocks',
     aliases: ['Block power clean', 'Power clean off blocks', 'Power clean from blocks (knee height)'],
     equipment: ['Barbell', 'Bumper plates', 'Pulling blocks'],
     retime: { setup: [0, 0.8], dip: [0.8, 1.2], clean: [1.2, 1.75], stand: [1.75, 2.6], lower: [2.6, 4.6] },
@@ -208,7 +208,7 @@ const SPECS = {
     safety: OLY_SAFE(['Set the blocks so both plates rest squarely and evenly.']),
   }],
   'barbell-full-clean': ['barbell-hang-power-clean', {
-    url: 'https://gymvisual.com/videos/14003-barbell-full-clean.html', name: 'Barbell Full Clean',
+    url: '', name: 'Barbell Full Clean',
     aliases: ['Squat clean', 'Full squat clean', 'Clean (full)'],
     equipment: ['Barbell', 'Bumper plates'],
     retime: { setup: [0, 0.8], dip: [0.8, 1.6], clean: [1.6, 2.35], stand: [2.35, 3.9], lower: [3.9, 7.0] },
@@ -221,7 +221,7 @@ const SPECS = {
     safety: OLY_SAFE(['Only squat-clean loads you can front squat comfortably.']),
   }],
   'barbell-muscle-clean': ['barbell-hang-power-clean', {
-    url: 'https://gymvisual.com/videos/11805-barbell-muscle-clean.html', name: 'Barbell Muscle Clean',
+    url: '', name: 'Barbell Muscle Clean',
     aliases: ['Muscle clean from the floor', 'Clean without the rebend', 'Strict clean'], difficulty: 'Intermediate',
     equipment: ['Barbell', 'Bumper plates'],
     retime: { setup: [0, 0.8], dip: [0.8, 1.6], clean: [1.6, 2.25], stand: [2.25, 3.0], lower: [3.0, 6.2] },
@@ -235,7 +235,7 @@ const SPECS = {
     muscles: { target: both('glute_max', 'quads', 'upper_traps', 'lat_deltoid'), synergist: both('hamstrings', 'calves', 'ant_deltoid', 'biceps', 'spinal_extensors'), stabilizer: [...both('rhomboids_midtrap', 'forearm_flexors', 'obliques'), 'core'] },
   }],
   'barbell-clean-high-pull': ['barbell-hang-clean-high-pull', {
-    url: 'https://gymvisual.com/videos/14329-barbell-clean-high-pull.html', name: 'Barbell Clean High Pull',
+    url: '', name: 'Barbell Clean High Pull',
     aliases: ['Clean high pull from the floor', 'Clean-grip high pull', 'Barbell high pull (clean grip)'],
     equipment: ['Barbell', 'Bumper plates'],
     retime: { setup: [0, 0.8], dip: [0.8, 1.6], clean: [1.6, 2.05], stand: [2.05, 2.6], lower: [2.6, 5.6] },
@@ -248,7 +248,7 @@ const SPECS = {
     safety: OLY_SAFE(),
   }],
   'barbell-clean-pull': ['barbell-hang-clean-high-pull', {
-    url: 'https://gymvisual.com/videos/11205-barbell-clean-pull.html', name: 'Barbell Clean Pull',
+    url: '', name: 'Barbell Clean Pull',
     aliases: ['Clean pull from the floor', 'Clean-grip pull', 'Barbell clean pull'], difficulty: 'Intermediate',
     equipment: ['Barbell', 'Bumper plates'],
     retime: { setup: [0, 0.8], dip: [0.8, 1.6], clean: [1.6, 1.95], stand: [1.95, 2.45], lower: [2.45, 5.0] },
@@ -263,7 +263,7 @@ const SPECS = {
     muscles: { target: both('glute_max', 'hamstrings', 'quads', 'upper_traps'), synergist: both('calves', 'spinal_extensors'), stabilizer: [...both('lats', 'rhomboids_midtrap', 'forearm_flexors'), 'core'] },
   }],
   'barbell-power-snatch-from-blocks': ['barbell-power-snatch', {
-    url: 'https://gymvisual.com/videos/11622-barbell-power-snatch-from-blocks.html', name: 'Barbell Power Snatch From Blocks',
+    url: '', name: 'Barbell Power Snatch From Blocks',
     aliases: ['Block power snatch', 'Power snatch off blocks', 'Power snatch from knee-height blocks'],
     equipment: ['Barbell', 'Bumper plates', 'Pulling blocks'],
     retime: { setup: [0, 0.8], pull: [0.8, 1.2], snatch: [1.2, 1.8], stand: [1.8, 2.7], lower: [2.7, 4.8], reset: [4.8, 5.4] },
@@ -276,7 +276,7 @@ const SPECS = {
     safety: OLY_SAFE(['Set the blocks so both plates rest squarely and evenly.']),
   }],
   'barbell-snatch-from-blocks': ['barbell-power-snatch', {
-    url: 'https://gymvisual.com/videos/11626-barbell-snatch-from-blocks.html', name: 'Barbell Snatch from Blocks',
+    url: '', name: 'Barbell Snatch from Blocks',
     aliases: ['Block snatch', 'Squat snatch from blocks', 'Full snatch off blocks'],
     equipment: ['Barbell', 'Bumper plates', 'Pulling blocks'],
     retime: { setup: [0, 0.8], pull: [0.8, 1.2], snatch: [1.2, 1.95], stand: [1.95, 3.4], lower: [3.4, 5.6], reset: [5.6, 6.2] },
@@ -290,7 +290,7 @@ const SPECS = {
   }],
   /* ---------------- combo ---------------- */
   'barbell-pullover-with-bench-press': ['barbell-feet-flat-bench-press', {
-    url: 'https://gymvisual.com/videos/18698-barbell-pullover-with-bench-press-male.html', name: 'Barbell Pullover with Bench Press',
+    url: '', name: 'Barbell Pullover with Bench Press',
     aliases: ['Pullover and press', 'Barbell pullover to bench press', 'Bench press with a pullover'], difficulty: 'Intermediate',
     dropKin: ['Knee flexion'], addKin: kin('Shoulder flexion (pullover)', 'Arms move from vertical over the chest to about in line with the trunk behind the head with a small fixed elbow bend (pullover coaching)'),
     kinNorm: { 'Grip width': 'Overhand grip about shoulder width so the same grip serves the pullover and the press (common coaching)' },
@@ -319,7 +319,7 @@ const SPECS = {
     },
   }],
   'ez-barbell-deadlift-with-biceps-curl': ['ez-barbell-curl', {
-    url: 'https://gymvisual.com/videos/11400-ez-barbell-deadlift-with-biceps-curl.html', name: 'EZ Barbell Deadlift with Biceps Curl',
+    url: '', name: 'EZ Barbell Deadlift with Biceps Curl',
     aliases: ['EZ bar deadlift to curl', 'Deadlift and curl (EZ bar)', 'EZ-bar deadlift curl combo'], difficulty: 'Intermediate',
     bodyPart: 'Hips; Thighs; Upper Arms', secondaryBodyParts: ['Lower back', 'Forearms'], equipment: ['EZ curl bar', 'Plates'], mechanics: 'Compound (hip, knee) plus isolation (elbow)',
     muscles: { target: both('glute_max', 'hamstrings', 'biceps'), synergist: both('quads', 'spinal_extensors'), stabilizer: [...both('forearm_flexors', 'upper_traps', 'lats'), 'core'] },
@@ -357,10 +357,10 @@ if (require.main === module) {
   for (const [id, [base, over]] of Object.entries(SPECS)) {
     if (ids.length && !ids.includes(id)) continue;
     const m = derive(base, id, over);
-    // GymVisual title = the listed name (these URLs have no "(male)" suffix)
-    if (!/-male\.html$/.test(over.url)) m.exercise.reference.title = over.name;
+    // movement reference title = the listed name (these URLs have no "(male)" suffix)
+    if (!/-male\.html$/.test(over.url))
     if (over.post) over.post(m);
-    fs.writeFileSync(path.join(__dirname, '..', 'meta', `${id}.json`), JSON.stringify(m, null, 1));
+    fs.writeFileSync(path.join(__dirname, '..', 'meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
     console.log(`meta ${id} <- ${base}`);
   }
 }

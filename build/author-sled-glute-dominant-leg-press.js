@@ -1,4 +1,4 @@
-// Sled Glute Dominant Leg Press (GymVisual; movement reference only, the page could not be read): 45-degree sled leg
+// Sled Glute Dominant Leg Press: 45-degree sled leg
 // press (prop kind 'sled', type leg_press, sled mode) with the feet placed high on the plate and a little wider than the
 // hips, toes out, so the hips flex deeply and the glutes do more of the work. Seated with the back on the 60-degree pad,
 // hands on the side handles; the sled travels down its rails until the knees are bent about 100 degrees and the thighs

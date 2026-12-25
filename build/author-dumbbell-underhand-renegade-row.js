@@ -1,4 +1,4 @@
-// Dumbbell Underhand Renegade Row (GymVisual #19072, movement reference only): high plank with each hand gripping a hex
+// Dumbbell Underhand Renegade Row: high plank with each hand gripping a hex
 // dumbbell resting on the floor under the shoulder, feet wider than the hips. Row the right dumbbell to the lower ribs while
 // turning the forearm palm-forward (underhand) on the way up, so the handle finishes turned across with the palm toward
 // the head; lower and turn back to neutral, re-brace, then the left. The plank is held still; each hand is planted while
@@ -14,7 +14,7 @@ const H = require('./families/b7-15');
 const ENV = {};
 
 const m = H.meta({
-  id: 'dumbbell-underhand-renegade-row', name: 'Dumbbell Underhand Renegade Row', url: 'https://gymvisual.com/videos/19072-dumbbell-underhand-renegade-row-male.html',
+  id: 'dumbbell-underhand-renegade-row', name: 'Dumbbell Underhand Renegade Row', url: '',
   aliases: ['Supinated renegade row', 'Reverse-grip plank row', 'Underhand plank dumbbell row'],
   bodyPart: 'Waist (core, anti-rotation)', secondary: ['Back (lats, mid back)', 'Upper arms (biceps)', 'Shoulders'], equipment: ['Dumbbell (two, hex)'], difficulty: 'Advanced',
   mechanics: 'Compound (row in a plank)', plane: 'Sagittal', laterality: 'Alternating', side: 'bilateral',

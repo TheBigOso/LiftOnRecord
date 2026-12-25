@@ -7,14 +7,6 @@
    "Sideways bear crawl",
    "Bear crawl side step"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20454",
-   "title": "Side Crawl",
-   "url": "https://gymvisual.com/videos/20454-side-crawl-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20454, Side Crawl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20454-side-crawl-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

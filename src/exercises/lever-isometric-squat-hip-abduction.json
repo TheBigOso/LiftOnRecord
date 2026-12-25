@@ -11,14 +11,6 @@
       "Hip abduction machine, hips off the seat",
       "Squat-hold machine abduction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22154",
-      "title": "Lever Isometric Squat Hip Abduction",
-      "url": "https://gymvisual.com/videos/22154-lever-isometric-squat-hip-abduction-female.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22154, Lever Isometric Squat Hip Abduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22154-lever-isometric-squat-hip-abduction-female.html"
-      },
       {
         "id": "distefano2009",
         "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

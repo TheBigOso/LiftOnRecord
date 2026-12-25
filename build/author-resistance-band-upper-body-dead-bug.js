@@ -1,5 +1,5 @@
-// Resistance Band Upper Body Dead Bug (GymVisual 12546; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching). Supine on a mat, low back flat, hips and knees at 90 degrees
+// Resistance Band Upper Body Dead Bug.
+// Supine on a mat, low back flat, hips and knees at 90 degrees
 // (tabletop, held still). A band is looped round each upright of a rack beyond the feet, about 75 cm up; a band end in
 // each hand, arms straight up over the shoulders against the band's pull toward the feet. Only the arms move: the right
 // arm reaches overhead toward the floor behind the head against the band (to about 35 cm above the mat) while the left
@@ -15,7 +15,7 @@ const G = require('./families/b6-10');
 const B8 = require('./families/b8-36');
 const ID = 'resistance-band-upper-body-dead-bug';
 const meta = B8.meta({
-  id: ID, name: 'Resistance Band Upper Body Dead Bug', url: 'https://gymvisual.com/videos/12546-resistance-band-upper-body-dead-bug.html',
+  id: ID, name: 'Resistance Band Upper Body Dead Bug', url: '',
   aliases: ['Banded dead bug arm reach', 'Band dead bug (arms only)', 'Resisted dead bug overhead reach'],
   bodyPart: 'Waist', secondary: ['Back (lats)', 'Shoulders'], equipment: ['Resistance band (two)', 'Rack (band anchor)', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation for the trunk (anti-extension) with alternating shoulder flexion', plane: 'Sagittal', laterality: 'Bilateral (alternating)',

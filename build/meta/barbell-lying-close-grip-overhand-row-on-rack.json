@@ -7,14 +7,6 @@
    "Close-grip chest-supported barbell row",
    "Narrow overhand prone row on a high bench"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12199",
-   "title": "Barbell Lying Close Grip Overhand Row on Rack",
-   "url": "https://gymvisual.com/animated-gifs/12199-barbell-lying-close-grip-overhand-row-on-rack.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper back",
   "secondaryBodyParts": [
@@ -182,11 +174,6 @@
    "spinal_extensors_l": "Hold the trunk long; the bench takes the load off the lower back."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12199, Barbell Lying Close Grip Overhand Row on Rack, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12199-barbell-lying-close-grip-overhand-row-on-rack.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

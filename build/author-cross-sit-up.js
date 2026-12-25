@@ -1,5 +1,5 @@
-// Cross Sit-up (GymVisual 22591, movement reference only; the page could not be read, so the movement follows the name and
-// standard coaching: the cross-arm sit-up). Supine on a mat, knees bent about 90 degrees, feet flat and anchored (planted
+// Cross Sit-up.
+// Supine on a mat, knees bent about 90 degrees, feet flat and anchored (planted
 // contacts), arms crossed on the chest. Curl the head and shoulder blades up and keep curling into a full sit-up until the
 // chest comes toward the thighs, pause, then roll back down (low back first, head last). Body keys as author-sit-up.js
 // (b6-17 sitUpBody); the crossed arms are fixed in the chest frame (g3-benches crossArms), so they ride with the trunk.

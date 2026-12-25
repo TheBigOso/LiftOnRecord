@@ -11,14 +11,6 @@
       "Overhead ball carry",
       "Two-hand overhead carry"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25066",
-      "title": "Medicine Ball Overhead Carry",
-      "url": "https://gymvisual.com/videos/25066-medicine-ball-overhead-carry-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25066, Medicine Ball Overhead Carry, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25066-medicine-ball-overhead-carry-male.html"
-      },
       {
         "id": "mcgill2010",
         "title": "McGill, McDermott and Fenwick 2009, comparison of different strongman events: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(4):1148-1161)",

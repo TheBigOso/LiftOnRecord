@@ -1,4 +1,4 @@
-// Dumbbell Bent Arm Iso Hold (GymVisual #24510, page not readable here: movement from the name and standard coaching).
+// Dumbbell Bent Arm Iso Hold.
 // Standing tall, feet hip width (planted), dumbbells hanging at the sides with the palms in. Curl both dumbbells up
 // until the elbows are bent about 90 degrees (forearms level, the palms turning up on the way, elbows by the sides), then hold that position still
 // for several seconds (isometric biceps hold), and lower under control. Bilateral.
@@ -8,7 +8,7 @@ const B = require('./families/b8-43');
 const { F, S } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-bent-arm-iso-hold', name: 'Dumbbell Bent Arm Iso Hold', url: 'https://gymvisual.com/videos/24510-dumbbell-bent-arm-iso-hold.html',
+  id: 'dumbbell-bent-arm-iso-hold', name: 'Dumbbell Bent Arm Iso Hold', url: '',
   aliases: ['Dumbbell isometric curl hold', '90-degree biceps hold', 'Dumbbell static curl hold'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Shoulders (front deltoid)', 'Core'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (isometric elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

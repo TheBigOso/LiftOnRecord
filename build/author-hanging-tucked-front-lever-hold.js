@@ -1,5 +1,5 @@
-// Hanging Tucked Front Lever Hold (GymVisual 20296; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): from a still dead hang on a pull-up bar (overhand grip, hands about shoulder
+// Hanging Tucked Front Lever Hold:
+// from a still dead hang on a pull-up bar (overhand grip, hands about shoulder
 // width), the athlete draws the knees tight to the chest (hips and knees fully bent, back rounded a little) and, with
 // straight arms pulling down toward the hips, rotates back until the trunk is horizontal and face up; holds about 3 s,
 // then lowers to the hang. Hands planted on the bar; each key solves the root so the centre of mass stays under the hands

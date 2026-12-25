@@ -1,4 +1,4 @@
-// Cable Kneeling Single Arm Fly (GymVisual #19208, movement reference only; the page could not be read): tall kneeling on
+// Cable Kneeling Single Arm Fly: tall kneeling on
 // a mat (both knees down under the hips, toes tucked; planted leg contacts), trunk tall, with a cable tower on the right
 // and its pulley at about shoulder height (kneeling). Kneeling takes the legs out of the move, so the trunk must resist
 // the one-sided pull on its own. The right hand holds a D-handle (palm facing forward at the start). From the arm open out to the side, a
@@ -14,7 +14,7 @@ const P = require('./families/b8-07');
 
 const ID = 'cable-kneeling-single-arm-fly';
 const meta = M.meta({
-  id: ID, name: 'Cable Kneeling Single Arm Fly', url: 'https://gymvisual.com/videos/15556-cable-kneeling-single-arm-fly.html',
+  id: ID, name: 'Cable Kneeling Single Arm Fly', url: '',
   aliases: ['Tall-kneeling one-arm cable fly', 'Kneeling single-arm cable chest fly', 'Kneeling unilateral cable pec fly'], bodyPart: 'Chest (pectoralis major)', secondary: ['Front of the shoulder', 'Core (anti-rotation)'], equipment: ['Cable machine (pulley at kneeling shoulder height)', 'D-handle', 'Mat'],
   mechanics: 'Isolation (shoulder horizontal adduction)', plane: 'Transverse', side: 'right', cam: 'top',
   muscles: { target: ['pec_r'], synergist: ['ant_deltoid_r', 'biceps_r', 'serratus_r'], stabilizer: ['core', 'glute_max_r', 'glute_max_l', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'triceps_r'], lengthened: ['pec_r', 'ant_deltoid_r'] },

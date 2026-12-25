@@ -7,14 +7,6 @@
    "Cross-cable triceps extension (high pulleys)",
    "Standing crossed-cable elbow extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15553",
-   "title": "Cable Standing High Cross Triceps Extension",
-   "url": "https://gymvisual.com/videos/15553-cable-standing-high-cross-triceps-extension.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15553, Cable Standing High Cross Triceps Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15553-cable-standing-high-cross-triceps-extension.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

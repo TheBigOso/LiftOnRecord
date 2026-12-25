@@ -7,14 +7,6 @@
    "Standing band overhead curl (one arm)",
    "Band side-anchored high curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14784",
-   "title": "Band One Arm Overhead Biceps Curl",
-   "url": "https://gymvisual.com/videos/14784-band-one-arm-overhead-biceps-curl.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (biceps)",
   "secondaryBodyParts": [
@@ -138,11 +130,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band One Arm Overhead Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14784-band-one-arm-overhead-biceps-curl.html"
-   },
    {
     "id": "andersen2010",
     "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

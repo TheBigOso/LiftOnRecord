@@ -97,7 +97,7 @@ function scan(ex, { still = [], n = 800 } = {}) {
   return out;
 }
 function finish(ex, rep, label) {
-  ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
   const f = L.write(ex);
   console.log(`${label}: wrote ${f}\n  ${JSON.stringify(rep)}`);
   if (rep.slide > 0.05) { console.error(`FAIL ${label}: planted contact slides ${rep.slide} cm`); process.exitCode = 1; }

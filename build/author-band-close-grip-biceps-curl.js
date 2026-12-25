@@ -1,4 +1,4 @@
-// Band Close Grip Biceps Curl (GymVisual, Band Close Grip Biceps Curl; movement reference only, page not readable):
+// Band Close Grip Biceps Curl:
 // standing on the bands, feet close (planted leg contacts), knees soft; one band per hand, each anchored under the ball of
 // its own foot (anchorJoint toe_r / toe_l). The hands start in front of the thighs, closer together than the hips, palms
 // forward, elbows by the sides. Both arms curl up with the elbows staying at the sides (drifting forward only a little at

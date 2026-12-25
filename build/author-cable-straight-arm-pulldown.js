@@ -1,4 +1,4 @@
-// Cable Straight Arm Pulldown (GymVisual 2894, Cable Straight Arm Pulldown; movement reference only, page not readable):
+// Cable Straight Arm Pulldown:
 // standing facing a high pulley, feet about hip width (planted leg contacts), knees soft and the hips back so the trunk
 // leans 25 degrees forward with a flat back. A straight bar (cable attachment 'bar', 50 cm, overhand grip with 44 cm
 // between the grip points) is swept with straight arms (elbows fixed at a soft 12 degrees) from about head height down

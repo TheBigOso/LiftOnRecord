@@ -7,14 +7,6 @@
    "Atlas stone overhead press (light stone)",
    "Stone power press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25182",
-   "title": "Weighted Stone Standing Power Overhead Press",
-   "url": "https://gymvisual.com/videos/25182-weighted-stone-standing-power-overhead-press-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as a push press with a light stone held in both hands at the chest: a short dip of the knees, a fast drive up through the legs that starts the stone moving, and the arms finish the press overhead; then the stone comes back to the chest)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior and middle deltoid)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25182, Weighted Stone Standing Power Overhead Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25182-weighted-stone-standing-power-overhead-press-male.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

@@ -7,14 +7,6 @@
       "One-arm incline neutral-grip dumbbell press",
       "Incline single-arm hammer press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13799",
-      "title": "Dumbbell Incline One Arm Hammer Press",
-      "url": "https://gymvisual.com/videos/13799-dumbbell-incline-one-arm-hammer-press.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -173,11 +165,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13799, Dumbbell Incline One Arm Hammer Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/13799-dumbbell-incline-one-arm-hammer-press.html"
-      },
       {
         "id": "rodriguez2020",
         "title": "Rodríguez-Ridao, Antequera-Vique, Martín-Fuentes and Muyor 2020, effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid and triceps brachii during the bench press exercise (Int J Environ Res Public Health 17(19):7339; PMC7579505)",

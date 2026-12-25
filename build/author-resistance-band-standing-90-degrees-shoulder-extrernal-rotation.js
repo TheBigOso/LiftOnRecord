@@ -1,5 +1,5 @@
-// Resistance Band Standing 90 degrees Shoulder Extrernal Rotation (GymVisual 19262; movement reference only, the page
-// could not be read, so the movement follows the name and standard rehab coaching: the "90/90" external rotation).
+// Resistance Band Standing 90 degrees Shoulder Extrernal Rotation.
+// 
 // Standing tall, feet hip width (planted leg contacts), facing a rack; the band is looped round the upright in line with
 // the right shoulder at about hand height, the right hand holding the other end. The right upper arm is out to the side
 // at shoulder height (about 10 degrees forward of the frontal plane), the elbow bent 90 degrees, the forearm pointing

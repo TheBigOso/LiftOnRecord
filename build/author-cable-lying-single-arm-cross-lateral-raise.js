@@ -1,4 +1,4 @@
-// Cable Lying Single Arm Cross Lateral Raise (GymVisual 21722; movement reference only, page not readable): lying face up
+// Cable Lying Single Arm Cross Lateral Raise: lying face up
 // on a flat bench, head, upper back and hips on the pad, feet flat (planted leg contacts). A cable tower stands beyond the
 // feet on the left; the right hand holds its D-handle, so the cable crosses over the legs (pulley about 1 m high, the
 // cable passing above the knees) and pulls the hand toward the feet and the midline. The right arm sweeps out along the

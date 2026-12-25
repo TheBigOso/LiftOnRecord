@@ -1,4 +1,4 @@
-// Sit-up (GymVisual #073612, Sit-Up). Bilateral: supine on a mat, knees bent about 90 degrees, feet flat and anchored
+// Sit-up. Bilateral: supine on a mat, knees bent about 90 degrees, feet flat and anchored
 // (planted contacts), fingertips lightly behind the head with the elbows wide. Curl the head and shoulder blades off the
 // mat, keep curling and sit all the way up until the chest is close to the thighs (pelvis rolls toward the thighs: hip
 // flexion), pause, then roll back down: low back first, shoulder blades, head last. Lying base calibrated to the mesh.

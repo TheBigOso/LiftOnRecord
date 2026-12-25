@@ -1,4 +1,4 @@
-// Barbell Incline Rear Delt Row (GymVisual #14688; page not readable here, movement from the name and standard coaching):
+// Barbell Incline Rear Delt Row:
 // adjustable bench at 40 degrees, straddling the seat with the chest on the pad, chin just over the top, the balls of the
 // feet planted behind (the body solve of author-chest-supported-dumbbell-row.js). Wide overhand grip (palms back, right
 // thumb in; 72 cm between the handle centres); the bar hangs from straight arms in front of the pad, then is rowed up with

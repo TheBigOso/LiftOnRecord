@@ -1,4 +1,4 @@
-// Cable Close Grip Curl (GymVisual 13800; movement reference only, the page could not be read): standing tall facing a low
+// Cable Close Grip Curl: standing tall facing a low
 // pulley with a straight bar (cable attachment 'bar'), underhand grip with the hands about 18 cm apart (closer than the
 // shoulders), feet hip width, knees soft. Upper arms held still at the sides; the elbows bend from the lowest angle at
 // which the bar clears the thighs to about 132 degrees and return. Bilateral. Family build/families/b8-03.js standCurl;
@@ -6,7 +6,7 @@
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'cable-close-grip-curl', name: 'Cable Close Grip Curl', base: 'cable-biceps-curl-with-arm-blaster',
-  url: 'https://gymvisual.com/videos/13800-cable-close-grip-curl.html',
+  url: '',
   aliases: ['Close-grip cable curl', 'Narrow-grip cable bar curl', 'Standing cable curl, close grip'],
   cues: ['Stand tall facing a low pulley, feet hip width, knees soft. Take the straight bar underhand with the hands about a fist apart closer than the shoulders; arms long, elbows at the sides.',
     'Breathe out and curl the bar up toward the upper chest by bending only the elbows.',

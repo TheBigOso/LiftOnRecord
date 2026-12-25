@@ -1,4 +1,4 @@
-// Vertical Sit-up (GymVisual #14927; page not readable here, movement from the name and standard coaching): supine on the
+// Vertical Sit-up: supine on the
 // mat with both legs straight up toward the ceiling (hips about 85 degrees, knees soft, still) and the arms reaching up.
 // Curl the head and shoulder blades off the mat and reach the hands up along the legs toward the toes, pause, lower with
 // control. The pelvis and legs stay still; the curl is spine and neck flexion (core-a lying base and setters).

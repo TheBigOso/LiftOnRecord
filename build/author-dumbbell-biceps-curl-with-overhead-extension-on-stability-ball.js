@@ -1,5 +1,5 @@
-// Dumbbell Biceps Curl with Overhead Extension on Stability Ball (GymVisual #11399; page not readable here, movement from
-// the name and standard coaching): seated tall on a 55 cm stability ball, feet flat about shoulder width (planted leg
+// Dumbbell Biceps Curl with Overhead Extension on Stability Ball:
+// seated tall on a 55 cm stability ball, feet flat about shoulder width (planted leg
 // contacts; seated base from b4-shoulders2.js benchEnd with the bench replaced by the ball), a dumbbell in each hand. One rep:
 // curl both dumbbells up (palms turning from facing in to up), raise the elbows forward and up until they point at the ceiling with the dumbbells
 // behind the head (palms turning in), extend the elbows to straight arms overhead, then reverse the whole path back down to

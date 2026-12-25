@@ -12,14 +12,6 @@
       "Tall-kneeling hip extension",
       "Kneeling squat to tall kneel"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15541",
-      "title": "Kneeling Hip Thrust (male)",
-      "url": "https://gymvisual.com/videos/15541-kneeling-hip-thrust-male.html",
-      "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15541, Kneeling Hip Thrust (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/15541-kneeling-hip-thrust-male.html"
-      },
       {
         "id": "macadam2019",
         "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

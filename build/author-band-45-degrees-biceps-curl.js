@@ -1,5 +1,5 @@
-// Band 45 degrees Biceps Curl (GymVisual #9458, movement reference only; page not readable, so the movement follows the
-// name): standing tall, feet hip width (planted leg contacts), facing a rack with one band looped low round each upright.
+// Band 45 degrees Biceps Curl:
+// standing tall, feet hip width (planted leg contacts), facing a rack with one band looped low round each upright.
 // The upper arms are held raised about 45 degrees in front of the body (elbows fixed in space, like a standing preacher
 // curl); palms up, the hands curl from nearly straight arms toward the shoulders against the bands, which pull forward and
 // down, then lower slowly. Wrist path about the fixed elbow (b6-10 curlPath). Bilateral (right solved, left mirrored).
@@ -13,7 +13,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'band-45-degrees-biceps-curl', name: 'Band 45 degrees Biceps Curl', url: 'https://gymvisual.com/videos/9458-band-45-degrees-biceps-curl-male.html',
+  id: 'band-45-degrees-biceps-curl', name: 'Band 45 degrees Biceps Curl', url: '',
   aliases: ['Band 45-degree curl', 'Standing band curl, upper arms at 45 degrees', 'Band standing preacher-angle curl'], bodyPart: 'Upper Arms (biceps)', secondary: ['Forearms', 'Front of the shoulders'],
   equipment: ['Resistance band (two)', 'Rack (band anchors)'], mechanics: 'Isolation (elbow)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: both('biceps'), synergist: both('forearm_flexors'), stabilizer: [...both('ant_deltoid', 'forearm_extensors', 'upper_traps', 'serratus'), 'core'] },

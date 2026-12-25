@@ -1,4 +1,4 @@
-// Floor T Raise (GymVisual 13818, movement reference only; the page could not be read at authoring time). Prone on a mat,
+// Floor T Raise. Prone on a mat,
 // forehead just off the mat, legs long, arms straight out to the sides at shoulder level (a T) with the thumbs pointing
 // up. The shoulder blades squeeze back and together and the straight arms lift a hand's height off the mat (horizontal
 // abduction with external rotation, Ekstrom 2003); hold about 2 s, lower. Chest, pelvis and legs stay on the mat (the

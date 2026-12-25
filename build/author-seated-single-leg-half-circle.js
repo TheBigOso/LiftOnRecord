@@ -1,4 +1,4 @@
-// Seated Single Leg Half Circle (GymVisual #23452; page not readable here, movement from the name and standard coaching):
+// Seated Single Leg Half Circle:
 // sitting on a mat, legs long, trunk leaning back about 28 degrees on the hands (planted behind and outside the hips). The
 // straight right leg lifts just off the floor beside the left leg and draws a half circle: up and out to about 25 degrees
 // above the floor at the top, then down and out to the side, and back along the same arc. The left leg stays planted.
@@ -7,7 +7,7 @@ const F = require('./families/b7-29');
 const { L, V, r1, clone, H } = F;
 
 const meta = F.meta({
-  id: 'seated-single-leg-half-circle', name: 'Seated Single Leg Half Circle', url: 'https://gymvisual.com/videos/23452-seated-single-leg-half-circle-male.html',
+  id: 'seated-single-leg-half-circle', name: 'Seated Single Leg Half Circle', url: '',
   aliases: ['Seated straight-leg half circles', 'Seated leg rainbow', 'Long-sit leg arc'],
   bodyPart: 'Hips (hip flexors and abductors)', secondary: ['Core', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip flexion and abduction)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

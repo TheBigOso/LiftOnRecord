@@ -10,14 +10,6 @@
       "Smith machine incline wide-grip bench press",
       "Smith incline wide-grip press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25052",
-      "title": "Smith Incline Wide Grip Bench Press",
-      "url": "https://gymvisual.com/videos/25052-smith-incline-wide-grip-bench-press-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -188,11 +180,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25052, Smith Incline Wide Grip Bench Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25052-smith-incline-wide-grip-bench-press-male.html"
-      },
       {
         "id": "saeterbakken2021",
         "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

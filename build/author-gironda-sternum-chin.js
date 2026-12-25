@@ -1,5 +1,5 @@
-// Gironda Sternum Chin (GymVisual #1965; page not readable here, movement from the name and standard coaching, after
-// Vince Gironda's sternum chin): underhand grip about shoulder width on a free-standing pull-up bar. From a dead hang,
+// Gironda Sternum Chin:
+// underhand grip about shoulder width on a free-standing pull-up bar. From a dead hang,
 // pull while leaning the trunk back and arching the upper back, head tipped back and legs drifting forward with bent
 // knees, until the upper chest (sternum) comes up to the bar with the elbows driven down and back past the trunk; lower
 // under control to a full hang. Bilateral. Hands planted (b6-15 hang via families/b7-22 hangSet; chin-up keys with an
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'gironda-sternum-chin';
 const meta = F.meta({
-  id: ID, name: 'Gironda Sternum Chin', url: 'https://gymvisual.com/animated-gifs/1965-gironda-sternum-chin.html',
+  id: ID, name: 'Gironda Sternum Chin', url: '',
   aliases: ['Gironda sternum chin-up', 'Sternum chin-up', 'Sternum pull-up'], bodyPart: 'Back (lats, mid-back) and arms (biceps)', secondary: ['Mid-back (rhomboids, middle trapezius)', 'Arms (biceps, forearms)', 'Rear shoulders'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension, scapular retraction, elbow flexion, thoracic extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: F.both('lats', 'rhomboids_midtrap', 'biceps'), synergist: F.both('post_deltoid', 'pec', 'forearm_flexors', 'spinal_extensors'), stabilizer: ['core', ...F.both('obliques', 'triceps', 'infraspinatus', 'serratus')], lengthened: [] },

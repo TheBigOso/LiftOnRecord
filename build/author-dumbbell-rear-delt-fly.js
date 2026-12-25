@@ -1,4 +1,4 @@
-// Dumbbell Rear Delt Fly (GymVisual #037812): bent-over standing form. Feet hip width (planted leg contacts), knees soft,
+// Dumbbell Rear Delt Fly: bent-over standing form. Feet hip width (planted leg contacts), knees soft,
 // hip hinge with a flat back until the trunk is about 15-20 degrees above horizontal, dumbbells hanging under the shoulders
 // with palms facing each other (neutral grip, Schoenfeld 2013). The arms sweep out to the sides with soft elbows to about
 // level with the back while the shoulder blades squeeze together: 1.5 s up, 0.5 s squeeze, 2 s down. Bilateral, a

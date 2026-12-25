@@ -7,14 +7,6 @@
    "Push-up position plank with opposite arm and leg raise",
    "High plank two-point hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9097",
-   "title": "Front Plank with Arm and Leg Lift (push-up position) (male)",
-   "url": "https://gymvisual.com/videos/9097-front-plank-with-arm-and-leg-lift-push-up-position-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -170,11 +162,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9097, Front Plank with Arm and Leg Lift (push-up position) (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/9097-front-plank-with-arm-and-leg-lift-push-up-position-male.html"
-   },
    {
     "id": "ekstrom2007",
     "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

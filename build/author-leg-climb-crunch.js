@@ -1,4 +1,4 @@
-// Leg Climb Crunch (GymVisual #17145; page not readable here, movement from the name and standard coaching). Unilateral
+// Leg Climb Crunch. Unilateral
 // (authored right; the player mirrors): supine on a mat, left leg long on the mat, right leg raised straight up to about
 // vertical, both hands holding the back of the right thigh. Curl the head, shoulders and shoulder blades off the mat while
 // the hands climb up the leg hand over hand toward the ankle (the raised leg stays still), pause, then climb back down as
@@ -13,7 +13,7 @@ const F = require('./families/b7-22');
 
 const ID = 'leg-climb-crunch';
 const meta = F.meta({
-  id: ID, name: 'Leg Climb Crunch', url: 'https://gymvisual.com/videos/17145-leg-climb-crunch-female.html',
+  id: ID, name: 'Leg Climb Crunch', url: '',
   aliases: ['Leg climb', 'Climbing the leg crunch', 'Rope climb crunch on the leg'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques', 'Hip flexors', 'Hamstrings (stretch)'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Intermediate', mechanics: 'Isolation (trunk flexion with an isometric straight-leg hold)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['core'], synergist: F.both('obliques'), stabilizer: ['hip_flexors_r', 'quads_r', 'biceps_r', 'biceps_l'], lengthened: ['hamstrings_r'] },
@@ -36,7 +36,7 @@ const meta = F.meta({
   checks: { stillJoints: ['pelvis', 'hip_r', 'knee_r', 'ankle_r', 'hip_l', 'knee_l', 'ankle_l'] },
 });
 meta.props = [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [180, 0.6, 62] }];
-require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 
 const lie0 = M.lie({ kneeFlex: 0, headRest: 'floor' });
 let lie = clone(lie0); delete lie.ik;

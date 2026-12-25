@@ -1,4 +1,4 @@
-// 45 degrees Bycicle Twisting Crunch (GymVisual #1347, movement reference only; page not readable here). Bilateral,
+// 45 degrees Bycicle Twisting Crunch. Bilateral,
 // alternating: sit on the mat and lean the trunk back to about 45 degrees, balancing on the buttocks, fingertips behind the
 // head with the elbows wide, both feet off the floor. Pedal the legs while the trunk turns: right elbow toward the left
 // knee as the right leg extends long and low, then the left elbow toward the right knee. The trunk stays at about 45

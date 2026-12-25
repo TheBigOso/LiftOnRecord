@@ -1,4 +1,4 @@
-// Dumbbell Bear Crawl Push-up (GymVisual #17977, page not readable here: movement from the name and standard coaching).
+// Dumbbell Bear Crawl Push-up.
 // Authored as the stationary push-up in the bear position (the crawl steps between reps are not animated: the loop stays
 // in place). Hands grip two hex dumbbells resting on the floor under the shoulders (neutral grip, handles along the body,
 // planted hold contacts), feet on the balls about hip width (planted), hips over the knees with the thighs about vertical
@@ -13,7 +13,7 @@ const HG = require('./families/b4-hinges');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-bear-crawl-push-up', name: 'Dumbbell Bear Crawl Push-up', url: 'https://gymvisual.com/videos/17977-dumbbell-bear-crawl-push-up-male.html',
+  id: 'dumbbell-bear-crawl-push-up', name: 'Dumbbell Bear Crawl Push-up', url: '',
   aliases: ['Bear position push-up on dumbbells', 'Dumbbell bear plank push-up', 'Bear hover push-up'],
   bodyPart: 'Chest (pectoralis major)', secondary: ['Shoulders (anterior deltoid)', 'Upper arms (triceps)', 'Core', 'Thighs (quadriceps, holding the hover)'], equipment: ['Dumbbell (two, hex)'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

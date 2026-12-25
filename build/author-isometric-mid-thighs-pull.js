@@ -1,4 +1,4 @@
-// Isometric Mid Thighs Pull (GymVisual #21017; page not readable here, movement from the name and standard coaching): an
+// Isometric Mid Thighs Pull: an
 // isometric pull against a barbell locked under the safety pins of a power rack at mid-thigh height. Feet hip width
 // under the bar, toes out 8 degrees; overhand grip just outside the thighs (54 cm), arms straight; knees bent about 40
 // degrees, hips back, trunk inclined about 25 degrees with a flat back, shoulders over the bar (the second-pull position
@@ -16,7 +16,7 @@ const X = require('./families/b5-bbhinge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'isometric-mid-thighs-pull', name: 'Isometric Mid Thighs Pull', url: 'https://gymvisual.com/videos/21017-isometric-mid-thighs-pull-male.html',
+  id: 'isometric-mid-thighs-pull', name: 'Isometric Mid Thighs Pull', url: '',
   aliases: ['Isometric mid-thigh pull', 'IMTP', 'Mid-thigh isometric pull'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes, hamstrings)', 'Back (erectors, traps)', 'Forearms (grip)'], equipment: ['Barbell', 'Power rack with safety pins'], difficulty: 'Intermediate',
   mechanics: 'Isometric (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

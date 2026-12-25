@@ -1,4 +1,4 @@
-// Kneeling Dynamic Plank (GymVisual #16593; page not readable here, movement from the name and standard coaching): the
+// Kneeling Dynamic Plank: the
 // plank up-down from the knees. From a kneeling forearm plank (forearms and knees on the mat, toes tucked, body straight
 // from the knees to the head), plant the right hand under the right shoulder and press up, then the left: kneeling high
 // plank. Lower to the right forearm, then the left. The second rep leads with the left arm. The knees stay on their mat

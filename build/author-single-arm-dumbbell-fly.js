@@ -1,4 +1,4 @@
-// Single-Arm Dumbbell Fly (GymVisual #128512, Dumbbell One Arm Bench Fly): lying on a flat bench, glutes on the seat, upper
+// Single-Arm Dumbbell Fly: lying on a flat bench, glutes on the seat, upper
 // back and head on the pad, feet planted a little wider than for the two-arm fly (leg contacts). One dumbbell in the right
 // hand, neutral grip; the arm opens in a wide arc with the elbow held at a soft fixed bend (about 22 degrees of flexion, as in
 // Solstad 2020) until the upper arm is about level with the bench, then sweeps back over the chest. The left hand rests on

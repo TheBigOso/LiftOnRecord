@@ -1,4 +1,4 @@
-// Lever Belt Sumo Deadlift (V bar) (GymVisual; movement reference only, the page could not be read): the authored sumo
+// Lever Belt Sumo Deadlift (V bar): the authored sumo
 // deadlift (wide stance, toes out, knees pushed out, hips sitting down and back, hands together between the legs) done on a
 // plate-loaded belt squat machine with a close neutral-grip handle (V-handle) hooked to the lever end (prop kind
 // 'lever_machine', calf_raise preset re-fitted, end kind 'handles': two short fore-aft grips 8 cm apart). The pivot is put

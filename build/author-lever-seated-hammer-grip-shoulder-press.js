@@ -1,4 +1,4 @@
-// Lever Seated Hammer Grip Shoulder Press (GymVisual; movement reference only, the page could not be read): seated on a
+// Lever Seated Hammer Grip Shoulder Press: seated on a
 // lever shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral arms with vertical handles), back on
 // the 8 degree pad, feet flat. Palms facing in (hammer grip) on the vertical handles: from beside the shoulders, elbows
 // forward of the trunk, the handles ride the lever arc up to the arms long overhead, then lower under control; the pivot
@@ -9,7 +9,7 @@ const G3 = require('./families/gear-g3m');
 const B = require('./families/b8-05');
 const m = B.meta({
   id: 'lever-seated-hammer-grip-shoulder-press', name: 'Lever Seated Hammer Grip Shoulder Press', base: 'lever-military-press-plate-loaded',
-  url: 'https://gymvisual.com/videos/7969-lever-seated-hammer-grip-shoulder-press.html',
+  url: '',
   aliases: ['Machine neutral-grip shoulder press', 'Lever shoulder press, palms in', 'Seated hammer-grip machine press'],
   equipment: ['Lever shoulder press machine (iso-lateral arms, vertical neutral handles, back pad)', 'Weight plates'],
   cues: ['Sit with the back on the pad and the feet flat; take the vertical handles beside the shoulders, palms facing in, elbows a little forward.', 'Breathe in and lower the handles under control to about chin height, elbows in front of the trunk.', 'Pause briefly with the back on the pad and the ribs down.', 'Breathe out and press both handles up along their arc to the arms long overhead.', 'Keep the head neutral at the top and lower again.'],

@@ -1,5 +1,5 @@
-// Barbell Sitting on Floor Oblique Twist (GymVisual #12370; page not readable here, movement from the name and standard
-// coaching): sitting tall on the floor in a long sit (legs straight in front, knees soft, heels on the floor; b4-shoulders2
+// Barbell Sitting on Floor Oblique Twist:
+// sitting tall on the floor in a long sit (legs straight in front, knees soft, heels on the floor; b4-shoulders2
 // longSit), a light bar across the upper back (high bar on the upper traps, fixed in the spine_t6 frame), hands just
 // outside the shoulders (80 cm between the handle centres), overhand, elbows down. The shoulders and the bar turn to the
 // right about 40 degrees, back to the middle, then to the left and back, while the pelvis and legs stay still on the floor

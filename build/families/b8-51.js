@@ -12,19 +12,19 @@ const G = require('./gear-g3attach');
 const H = require('./hips');
 const EQ = require('./equip');
 
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 const STOP = 'Stop if sharp pain, numbness or giving-way occurs.';
 
-// spec as g3-meta.build with `url` (product number from the URL; the page could not be read: gymvisual.com is blocked)
+// spec as g3-meta.build with `url`
 function meta(spec) {
   const s = Object.assign({}, spec);
-  const num = s.url.match(/\/(\d+)-/)[1];
+  const num = (s.url.match(/\/(\d+)-/) || [])[1];
   s.ref = [num, s.url, s.name, false];
   s.safety = Object.assign({}, s.safety || {});
   const extra = [STOP, ...(s.load ? [s.load] : [])];
   s.safety.cautions = [...(s.safety.cautions || []), ...extra.filter((c) => !(s.safety.cautions || []).includes(c))];
   const m = GM.build(s);
-  m.exercise.reference.note = NOTE;
+
   return m;
 }
 

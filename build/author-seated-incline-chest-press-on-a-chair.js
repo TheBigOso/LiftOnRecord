@@ -1,5 +1,5 @@
-// Seated Incline Chest Press on a Chair (GymVisual #19592; page not readable here, movement from the name and standard
-// coaching): a no-equipment chest press done sitting tall near the front of a chair, feet flat (planted). Both fists start
+// Seated Incline Chest Press on a Chair:
+// a no-equipment chest press done sitting tall near the front of a chair, feet flat (planted). Both fists start
 // beside the chest with the elbows down and back at about 45 degrees; squeezing the chest, both arms press out on a
 // straight line forward and up (about 35 degrees above horizontal, an incline press path) to arms'
 // length, pause, then draw back to the chest under control. Built with build/families/b7-19-press.js. Bilateral.
@@ -9,7 +9,7 @@ const P = require('./families/b7-19-press');
 const ID = 'seated-incline-chest-press-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Incline Chest Press on a Chair', aliases: ['Chair incline press', 'Seated incline air press', 'No-equipment seated incline press'],
-  ref: ['19592', 'https://gymvisual.com/videos/19592-seated-incline-chest-press-on-a-chair-male.html', 'Seated Incline Chest Press on a Chair', false],
+  ref: ['', '', 'Seated Incline Chest Press on a Chair', false],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Compound (shoulder flexion / horizontal adduction, elbow extension)', plane: 'Sagittal',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*', 'serratus*'], stabilizer: ['lat_deltoid*', 'core'], lengthened: ['pec*'] },
   notes: { pec: 'Presses the arms forward (upper chest fibres lead on the incline path).', ant_deltoid: 'Raises the arms forward.', triceps: 'Straightens the elbows.', serratus: 'Reaches the shoulder blades forward at the end.', lat_deltoid: 'Steadies the shoulders.', core: 'Keeps the trunk tall.' },

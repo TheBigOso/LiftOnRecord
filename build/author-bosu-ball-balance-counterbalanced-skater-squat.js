@@ -1,5 +1,5 @@
-// Bosu Ball Balance Counterbalanced Skater Squat (GymVisual #19421, movement reference only; the page could not be read,
-// so the movement follows the name and standard coaching): standing on the left foot in the middle of a bosu ball (dome
+// Bosu Ball Balance Counterbalanced Skater Squat:
+// standing on the left foot in the middle of a bosu ball (dome
 // up, planted), the right knee bent so the shin points back. Squat down on the left leg while the right knee travels
 // back and down behind the bosu (a skater squat) and the trunk leans forward; the straight arms reach forward and up as a
 // counterbalance. Stand back up. Authored on the right free leg (left leg squats); the player mirrors.
@@ -10,7 +10,7 @@ const { L, H, G } = B7;
 const { r1 } = L;
 const ID = 'bosu-ball-balance-counterbalanced-skater-squat';
 const meta = G.meta({
-  id: ID, name: 'Bosu Ball Balance Counterbalanced Skater Squat', url: 'https://gymvisual.com/videos/19421-bosu-ball-balance-counterbalanced-skater-squat-male.html', refTitle: 'Bosu Ball Balance Counterbalanced Skater Squat',
+  id: ID, name: 'Bosu Ball Balance Counterbalanced Skater Squat', url: '', refTitle: 'Bosu Ball Balance Counterbalanced Skater Squat',
   aliases: ['Bosu skater squat', 'Counterbalanced skater squat on a bosu', 'Bosu shrimp squat (arms forward)'], bodyPart: 'Thighs', secondary: ['Hips', 'Calves'], equipment: ['Bosu ball'],
   mechanics: 'Compound', plane: 'Sagittal', side: 'right', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['quads_l', 'glute_max_l'], synergist: ['hamstrings_l', 'adductors_l', 'calves_l'], stabilizer: ['glute_med_l', 'core', 'obliques_r', 'obliques_l', 'tibialis_l', 'hip_flexors_r'], lengthened: [] },

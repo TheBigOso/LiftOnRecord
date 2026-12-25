@@ -7,14 +7,6 @@
    "Seated dumbbell military press",
    "DB shoulder press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "040512",
-   "title": "Dumbbell Seated Shoulder Press",
-   "url": "https://gymvisual.com/videos/1397-dumbbell-seated-shoulder-press.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #040512, Dumbbell Seated Shoulder Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/1397-dumbbell-seated-shoulder-press.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

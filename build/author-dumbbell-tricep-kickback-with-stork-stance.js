@@ -1,5 +1,5 @@
-// Dumbbell Tricep Kickback with Stork Stance (GymVisual #3754; page not readable here, movement from the name and standard
-// coaching): balance on the right foot (stork stance: the left knee bent, the left foot lifted behind about mid-shin
+// Dumbbell Tricep Kickback with Stork Stance:
+// balance on the right foot (stork stance: the left knee bent, the left foot lifted behind about mid-shin
 // height), knee soft, hinge the trunk forward about 45 degrees with a flat back. A dumbbell in each hand (neutral grip),
 // upper arms held back along the trunk beside the ribs (constant shoulder channels); only the elbows move, from about
 // 90 degrees (forearms hanging) to straight back, squeeze, and back slowly. The centre of mass stays over the stance foot
@@ -14,7 +14,7 @@ const { makeSingle, com } = require('./families/single');
 const X = require('./families/b8-47');
 const both = (...a) => a.flatMap((m) => [`${m}_r`, `${m}_l`]);
 const meta = X.derive({
-  base: 'dumbbell-kickback', bilateral: true, id: 'dumbbell-tricep-kickback-with-stork-stance', name: 'Dumbbell Tricep Kickback with Stork Stance', url: 'https://gymvisual.com/animated-gifs/3754-dumbbell-tricep-kickback-with-stork-stance.html',
+  base: 'dumbbell-kickback', bilateral: true, id: 'dumbbell-tricep-kickback-with-stork-stance', name: 'Dumbbell Tricep Kickback with Stork Stance', url: '',
   aliases: ['Single-leg triceps kickback', 'Stork-stance dumbbell kickback', 'One-leg bent-over kickback', 'Balance kickback with dumbbells'],
   equipment: ['Dumbbell (pair)'], difficulty: 'Intermediate', laterality: 'Bilateral arms, single-leg stance', authoredSide: 'right',
   secondaryBodyParts: ['Glutes and hamstrings (single-leg balance)', 'Core'],

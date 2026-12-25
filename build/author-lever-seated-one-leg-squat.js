@@ -1,5 +1,5 @@
-// Lever Seated One Leg Squat (GymVisual 3437, animated GIF; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): the seated squat machine of author-lever-seated-squat.js (hack-squat
+// Lever Seated One Leg Squat:
+// the seated squat machine of author-lever-seated-squat.js (hack-squat
 // sled drawn with a strongly reclined back pad, shoulder pads, angled foot platform) worked one leg at a time: the right
 // foot in the middle of the platform, the left leg held up off the platform with the knee bent. From the right leg nearly
 // straight the carriage slides down until the knee bends to about 100 degrees, then drives back up. Authored on the right

@@ -1,4 +1,4 @@
-// Lever Stagged Stance Hip Thrust (plate loaded) (GymVisual #24188; movement reference only, the page could not be read):
+// Lever Stagged Stance Hip Thrust (plate loaded):
 // staggered-stance hip thrust on a plate-loaded hip thrust lever (prop kind 'lever_machine', a single lever arm whose
 // roller pad rides across the front of the hips, pivot low toward the feet, plates on the horn). Upper back on the 45 cm pad edge,
 // the right (working) foot flat under the knee, the left foot flat a step further forward with the leg straighter, hands

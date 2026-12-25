@@ -6,14 +6,6 @@
    "Sandbag shoulder carry",
    "Shouldered sandbag walk"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22866",
-   "title": "Weighted Sandbag Carry (Shoulders)",
-   "url": "https://gymvisual.com/videos/22866-weighted-sandbag-carry-shoulders-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -136,11 +128,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22866, Weighted Sandbag Carry (Shoulders), video (movement reference)",
-    "url": "https://gymvisual.com/videos/22866-weighted-sandbag-carry-shoulders-male.html"
-   },
    {
     "id": "ijes2024",
     "title": "The quantification of muscle activation during the loaded carry movement pattern, 2024 (Int J Exerc Sci 17(1):480-490; PubMed 38665162)",

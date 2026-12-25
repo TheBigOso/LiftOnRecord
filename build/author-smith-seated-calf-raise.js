@@ -1,4 +1,4 @@
-// Smith Seated Calf Raise (GymVisual "Smith Seated Calf Raise"): the barbell seated calf raise set up inside a Smith
+// Smith Seated Calf Raise: the barbell seated calf raise set up inside a Smith
 // machine. Seated on the end of a flat 45 cm bench, trunk tall with a slight forward lean, the balls of the feet on a low
 // step (8 cm) with the heels hanging off its back edge, shins about vertical, feet about hip width. The Smith bar rests
 // across the lower thighs just behind the knees (shaft on both thighs, plates outside the rails), hands overhand just

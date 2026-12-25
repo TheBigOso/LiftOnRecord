@@ -1,4 +1,4 @@
-// Decline Kneeling Push-Up on Box (GymVisual #7641, page not readable; movement from the name and standard coaching): a knee
+// Decline Kneeling Push-Up on Box: a knee
 // push-up with the knees and shins resting on a low box (about 30 cm) and the hands on the floor a little wider than the
 // shoulders, so the body slopes down from the knees to the head; lower as one piece about the knees, elbows tucked about
 // 45 degrees, until the chest is just above the floor, then press up. Bilateral. Built with b6-14 makeKneePush (palms
@@ -13,7 +13,7 @@ const S = require('./families/b7-25');
 const ID = 'decline-kneeling-push-up-on-box';
 const BOX_H = +(process.env.BOX_H ?? 30);
 const meta = S.pushSpec({
-  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Decline Kneeling Push-Up on Box', url: 'https://gymvisual.com/videos/7641-decline-kneeling-push-up-on-box.html', knees: true,
+  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Decline Kneeling Push-Up on Box', url: '', knees: true,
   aliases: ['Knees-elevated push-up', 'Decline knee push-up', 'Kneeling push-up with knees on a box'],
   equipment: ['Body weight', 'Box or step (about 30 cm)'],
   breathing: ['Breathe in as you lower, breathe out as you press up.', 'About 2 s down, 1 s up'],
@@ -42,7 +42,7 @@ const box = { id: 'box', kind: 'box', center: [r1((kneeFront + toeBack) / 2), 0,
 ex.props = [box];
 const sw = F.sweep(ex, [{ prop: box, skip: /^(foot|toe)_/ }]);
 X.pushKin(H.setKin(ex), top, bot, { T, botNote: `chest ${BOT_CHEST} cm above the floor; knees on a ${BOX_H} cm box`, handNote: (s) => `Wrists ${2 * HAND_Z} cm apart (shoulder joints ${Math.round(s.shW)} cm); knees ${Math.round(HAND_X - F.K.r[0])} cm behind the wrists and ${BOX_H} cm higher` });
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 const W0 = L.fk(ex.poses.top, F.contacts);
 const kneeY = Math.min(H.bottomOf(W0, 'shank_r'), H.bottomOf(W0, 'shank_l'));

@@ -11,14 +11,6 @@
       "Side-lying reverse fly",
       "Lying one-arm rear delt fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5043",
-      "title": "Dumbbell Lying One Arm Rear Lateral Raise",
-      "url": "https://gymvisual.com/videos/5043-dumbbell-lying-one-arm-rear-lateral-raise.html",
-      "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (posterior deltoid)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5043, Dumbbell Lying One Arm Rear Lateral Raise, video (movement reference only; page not read)",
-        "url": "https://gymvisual.com/videos/5043-dumbbell-lying-one-arm-rear-lateral-raise.html"
-      },
       {
         "id": "reinold2007",
         "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

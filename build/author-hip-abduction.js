@@ -1,4 +1,4 @@
-// Hip Abduction, side-lying (GymVisual #218012, standard body-weight form): lying on the left side on a mat, head resting on
+// Hip Abduction, side-lying: lying on the left side on a mat, head resting on
 // the outstretched left arm, right hand on the floor in front of the chest (planted contact), hips stacked, legs straight in
 // line with the trunk. The top (right) leg lifts straight to about 40 degrees of abduction with the toes forward and the hip
 // slightly extended, pauses, and lowers more slowly. Authored on the right (top) leg.

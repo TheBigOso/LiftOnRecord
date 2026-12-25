@@ -11,14 +11,6 @@
       "Machine crunch with chest pad",
       "Selectorized seated crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5071",
-      "title": "Lever Seated Crunch (chest pad)",
-      "url": "https://gymvisual.com/videos/5071-lever-seated-crunch-chest-pad.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5071, Lever Seated Crunch (chest pad), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/5071-lever-seated-crunch-chest-pad.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

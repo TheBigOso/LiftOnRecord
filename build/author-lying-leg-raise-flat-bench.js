@@ -1,4 +1,4 @@
-// Lying Leg Raise Flat Bench (GymVisual #14582; page not readable here, movement from the name and standard coaching):
+// Lying Leg Raise Flat Bench:
 // lying face up on a flat bench, head at one end, hands gripping the end of the bench either side of the head (planted,
 // palms down with the fingers over the end), legs straight and together hovering just above the bench. Raise the straight
 // legs to about vertical without lifting the low back, pause, and lower slowly back to the hover. Bilateral. Lying solve
@@ -6,7 +6,7 @@
 // into it), lying keys only.
 const F8 = require('./families/b7-29');
 const meta = F8.meta({
-  id: 'lying-leg-raise-flat-bench', name: 'Lying Leg Raise Flat Bench', url: 'https://gymvisual.com/videos/14582-lying-leg-raise-flat-bench.html',
+  id: 'lying-leg-raise-flat-bench', name: 'Lying Leg Raise Flat Bench', url: '',
   aliases: ['Flat bench leg raise', 'Bench lying leg raise', 'Supine straight leg raise on a bench'],
   bodyPart: 'Waist (lower abdominals)', secondary: ['Hip flexors'], equipment: ['Flat bench', 'Body weight'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip flexion with a braced trunk)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Dumbbell Incline One Arm Hammer Press (GymVisual #13799; page not readable here, movement from the name): back pad at 30
+// Dumbbell Incline One Arm Hammer Press: back pad at 30
 // degrees, glutes in the crease, feet planted wide (leg contacts), one dumbbell in the right hand with a neutral grip (palm
 // facing in, handle along the trunk). Elbow tucked about 30 degrees from the trunk, forearm vertical; the dumbbell lowers beside
 // the upper chest and presses straight up over the shoulder. The free left hand rests on the stomach. Authored right (the

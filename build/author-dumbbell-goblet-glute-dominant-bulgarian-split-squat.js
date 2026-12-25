@@ -1,5 +1,5 @@
-// Dumbbell Goblet Glute Dominant Bulgarian Split Squat (GymVisual #23244, page not readable here: movement from the name and
-// standard coaching). The top of the left foot rests on a flat 45 cm bench behind; the right foot is planted a long step
+// Dumbbell Goblet Glute Dominant Bulgarian Split Squat.
+// The top of the left foot rests on a flat 45 cm bench behind; the right foot is planted a long step
 // ahead (longer than the plain Bulgarian split squat). One dumbbell is held upright against the chest (goblet: both hands
 // cupping the top plate, elbows down). The glute-dominant version leans the trunk forward (about 30-40 degrees at the
 // bottom) with the front shin close to vertical and the hips sitting back, so the front hip flexes more and the glute and
@@ -11,7 +11,7 @@ const { R, V, Q, r1, clone } = L;
 const H = require('./families/hips');
 const B = require('./families/b3-legs');
 const SPEC = {
-  id: 'dumbbell-goblet-glute-dominant-bulgarian-split-squat', name: 'Dumbbell Goblet Glute Dominant Bulgarian Split Squat', url: 'https://gymvisual.com/videos/23244-dumbbell-goblet-glute-dominant-bulgarian-split-squat-male.html',
+  id: 'dumbbell-goblet-glute-dominant-bulgarian-split-squat', name: 'Dumbbell Goblet Glute Dominant Bulgarian Split Squat', url: '',
   aliases: ['Glute-focused goblet Bulgarian split squat', 'Forward-lean goblet rear-foot-elevated split squat'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (quadriceps, hamstrings)', 'Core'], equipment: ['Dumbbell', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip, knee and ankle, single leg)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

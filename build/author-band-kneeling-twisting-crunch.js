@@ -1,5 +1,5 @@
-// Band Kneeling Twisting Crunch (GymVisual; movement reference only, the page could not be read, so the movement follows the name and
-// standard coaching). Tall kneeling on a mat facing a pull-up bar, knees hip width, toes tucked (planted leg contacts). A band is
+// Band Kneeling Twisting Crunch.
+// Tall kneeling on a mat facing a pull-up bar, knees hip width, toes tucked (planted leg contacts). A band is
 // looped over the bar; both hands hold it by the forehead, elbows forward and down. The spine curls down (the pelvis tilting forward about the hips) while the trunk
 // turns to the right, bringing the left elbow toward the right thigh; the hands stay fixed to the head; then the trunk uncurls and turns back.
 // authoredSide 'right' (the player mirrors for the other side). Built with b8-36 twistCrunch.
@@ -7,7 +7,7 @@ const B8 = require('./families/b8-36');
 const { r1 } = require('./lib');
 const ID = 'band-kneeling-twisting-crunch';
 const meta = B8.meta({
-  id: ID, name: 'Band Kneeling Twisting Crunch', url: 'https://gymvisual.com/videos/22555-band-kneeling-twisting-crunch.html',
+  id: ID, name: 'Band Kneeling Twisting Crunch', url: '',
   aliases: ['Kneeling band oblique crunch', 'Band kneeling cross crunch', 'Kneeling band crunch with twist'],
   bodyPart: 'Waist', secondary: ['Obliques'], equipment: ['Resistance band', 'Pull-up bar (anchor)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk flexion with rotation)', plane: 'Multiplanar', laterality: 'Unilateral (turn to the right; mirrored for the left)', side: 'right',

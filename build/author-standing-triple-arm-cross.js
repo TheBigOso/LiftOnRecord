@@ -1,4 +1,4 @@
-// Standing Triple Arm Cross (GymVisual 21380, movement reference only; page not readable at authoring time). Standing
+// Standing Triple Arm Cross. Standing
 // tall, feet planted, straight arms out to the sides at shoulder height, palms down. Sweep the arms in and cross them in
 // front of the chest three times in a row (right over left, left over right, right over left), opening a little between
 // crosses, then open back out to the sides. Bilateral; the top arm alternates. The arm on top is raised 5 degrees and

@@ -1,4 +1,4 @@
-// Barbell Frog Stance Deadlift (GymVisual #21315; page not readable here, movement from the name and standard coaching):
+// Barbell Frog Stance Deadlift:
 // deadlift from the floor in a frog stance: heels close together (ankle centres 16 cm apart) with the toes turned out 36
 // degrees so the knees open wide over the toes; narrow overhand grip with the hands inside the knees (26 cm between the
 // handle centres), arms straight. Start with the plates on the floor, hips low, trunk fairly upright, back flat; push the

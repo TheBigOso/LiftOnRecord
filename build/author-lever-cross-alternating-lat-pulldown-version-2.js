@@ -1,4 +1,4 @@
-// Lever Cross Alternating Lat Pulldown (VERSION 2) (GymVisual; movement reference only, the page could not be read): the
+// Lever Cross Alternating Lat Pulldown (VERSION 2): the
 // frontal-plane lever pulldown of author-lever-cross-lat-pulldown.js (seated, thighs under the roller, each arm on a
 // fore-aft axle above and outside its shoulder; handles start high and close together over the head) worked one arm at a
 // time, alternating: the right handle is pulled down and out to beside the shoulder and returned while the left arm
@@ -18,7 +18,7 @@ const PH = [['setup', 'Hands crossed overhead', 0, 0.5, 'natural'], ['pullR', 'R
 const D = 7.8, BB = [0, 0.5, 1.8, 2.2, 4.2, 4.7];
 const meta = B7.metaFrom({
   id: 'lever-cross-alternating-lat-pulldown-version-2', name: 'Lever Cross Alternating Lat Pulldown (VERSION 2)', base: 'lever-cross-lat-pulldown',
-  url: 'https://gymvisual.com/videos/25616-lever-cross-alternating-lat-pulldown-version-2-male.html',
+  url: '',
   aliases: ['Alternating iso-lateral crossover pulldown', 'Alternating frontal-plane lever pulldown', 'One-arm-at-a-time converging lat pulldown'],
   set: {
     'exercise.laterality': 'Bilateral, alternating',

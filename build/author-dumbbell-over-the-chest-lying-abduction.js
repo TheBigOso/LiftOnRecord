@@ -1,5 +1,5 @@
-// Dumbbell Over the Chest Lying Abduction (GymVisual #24285, page not readable here: movement from the name and standard
-// coaching). Lying on the back on a mat, one dumbbell held over the chest at arm's length between the flat palms on its end
+// Dumbbell Over the Chest Lying Abduction.
+// Lying on the back on a mat, one dumbbell held over the chest at arm's length between the flat palms on its end
 // plates (two-hand item, arms vertical). Both legs are raised to about vertical with the knees straight; the legs open out
 // to the sides (hip abduction, about 30-35 degrees each) and squeeze back together, with the low back kept on the mat and
 // the dumbbell steady over the chest (the held load and the raised legs make the trunk work to stay still). Bilateral.
@@ -12,7 +12,7 @@ const G = require('./families/b6-07');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-over-the-chest-lying-abduction', name: 'Dumbbell Over the Chest Lying Abduction', url: 'https://gymvisual.com/videos/24285-dumbbell-over-the-chest-lying-abduction-male.html',
+  id: 'dumbbell-over-the-chest-lying-abduction', name: 'Dumbbell Over the Chest Lying Abduction', url: '',
   aliases: ['Supine leg abduction with dumbbell over the chest', 'Lying legs-up hip abduction and adduction'],
   bodyPart: 'Hips (adductors, abductors)', secondary: ['Core (lower abdominals)', 'Hip flexors'], equipment: ['Dumbbell', 'Mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction and adduction)', plane: 'Frontal', laterality: 'Bilateral', side: 'bilateral',

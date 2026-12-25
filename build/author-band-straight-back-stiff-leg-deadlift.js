@@ -1,5 +1,5 @@
-// Band Straight Back Stiff Leg Deadlift (GymVisual 13783; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching). Standing on a band, feet hip width, a band end in each hand (each
+// Band Straight Back Stiff Leg Deadlift.
+// Standing on a band, feet hip width, a band end in each hand (each
 // end anchored under the ball of its own foot), arms hanging straight in front of the thighs, palms facing back. Knees
 // stay almost straight (about 12 degrees) while the hips hinge back and the straight back tips forward to about 20
 // degrees above horizontal, the hands travelling straight down past the knees toward the shins; then the hips drive
@@ -14,7 +14,7 @@ const X = require('./families/b7-07');
 const B8 = require('./families/b8-36');
 const ID = 'band-straight-back-stiff-leg-deadlift';
 const meta = B8.meta({
-  id: ID, name: 'Band Straight Back Stiff Leg Deadlift', url: 'https://gymvisual.com/videos/13783-band-straight-back-stiff-leg-deadlift.html',
+  id: ID, name: 'Band Straight Back Stiff Leg Deadlift', url: '',
   aliases: ['Band stiff-legged deadlift', 'Band straight-leg deadlift', 'Resistance band Romanian deadlift'],
   bodyPart: 'Hips', secondary: ['Thighs (hamstrings)', 'Back (spinal erectors)'], equipment: ['Resistance band'], difficulty: 'Beginner',
   mechanics: 'Compound (hip hinge)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

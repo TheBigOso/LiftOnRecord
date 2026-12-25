@@ -1,5 +1,5 @@
-// Trap Bar Overhead Press (GymVisual #17674 "Trap Bar Overhead Press (male)"; page not readable here, movement from the
-// name and standard coaching): standing tall, feet about hip width and planted, knees soft, holding a hex (trap) bar by
+// Trap Bar Overhead Press:
+// standing tall, feet about hip width and planted, knees soft, holding a hex (trap) bar by
 // its side handles with a neutral grip (palms facing in, 62 cm between the handle centres) at shoulder height, the head
 // inside the hexagon and the elbows under the wrists. The bar is pressed straight up until the arms are nearly straight
 // overhead, then lowered under control back to shoulder height; the frame stays level. The neutral grip lets the elbows

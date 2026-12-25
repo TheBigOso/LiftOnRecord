@@ -1,4 +1,4 @@
-// Ring Abdominal Fallout (GymVisual #15614; page not readable here, movement from the name and standard coaching):
+// Ring Abdominal Fallout:
 // gymnastic rings hang from a pull-up bar behind the athlete (one strap per ring). Facing away from the anchor, rings in
 // front at about chest height, arms straight, the athlete leans forward on the balls of the feet with the body straight.
 // Keeping the arms straight, let them rise overhead as the body falls forward in one line (anti-extension), hold with the

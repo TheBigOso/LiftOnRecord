@@ -1,4 +1,4 @@
-// Lever Incline Prone Neutral Grip Row (GymVisual; movement reference only, the page could not be read): chest-supported
+// Lever Incline Prone Neutral Grip Row: chest-supported
 // incline row machine: face down on a 40 degree incline pad (body set-up of author-lever-lying-t-bar-row.js: chest on the
 // pad, chin over its top edge, balls of the feet planted behind), hands on the vertical (neutral) handles of a plate-loaded
 // iso-lateral lever (one arm per side, pivot ahead of the pad). From the arms hanging straight the handles are
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-incline-prone-neutral-grip-row', name: 'Lever Incline Prone Neutral Grip Row', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/23710-lever-incline-prone-neutral-grip-row-male.html',
+  url: '',
   aliases: ['Chest-supported machine row, neutral grip', 'Incline lever row, hammer grip', 'Iso-lateral incline row, palms facing'],
   set: { 'exercise.equipment': ['Chest-supported incline row machine (incline chest pad, iso-lateral lever arms, vertical handles)', 'Weight plates'] },
   cues: ['Lie face down on the incline pad with the chest supported and the balls of the feet planted; take the vertical handles with the palms facing each other, arms hanging straight.', null, null, null, null],

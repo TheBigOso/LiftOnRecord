@@ -7,14 +7,6 @@
    "Single-arm skull crusher",
    "One arm DB extension on bench"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "036212",
-   "title": "Dumbbell One Arm Triceps Extension (on bench)",
-   "url": "https://gymvisual.com/videos/5047-dumbbell-one-arm-triceps-extension-on-bench.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": [],
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #036212, Dumbbell One Arm Triceps Extension (on bench), video (movement reference)",
-    "url": "https://gymvisual.com/videos/5047-dumbbell-one-arm-triceps-extension-on-bench.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse)",

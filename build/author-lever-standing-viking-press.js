@@ -1,4 +1,4 @@
-// Lever Standing Viking Press (GymVisual; movement reference only, the page could not be read): standing under the two
+// Lever Standing Viking Press: standing under the two
 // handles of a plate-loaded viking press (prop kind 'lever_machine', type shoulder_press re-fitted with no seat or back
 // pad: iso-lateral lever arms pivoting low behind the athlete, fore-aft neutral handles), feet hip width. From the hands
 // just in front of the shoulders, palms facing in, the handles are pressed up along the lever arc to the arms overhead

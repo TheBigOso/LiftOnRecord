@@ -1,5 +1,5 @@
-// Band Standing Crunch (GymVisual 8757, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Standing facing a pull-up bar with the band looped over it (anchor on the bar), feet hip
+// Band Standing Crunch.
+// Standing facing a pull-up bar with the band looped over it (anchor on the bar), feet hip
 // width, knees soft (planted leg contacts). Both hands hold the band by the forehead, elbows forward and down (two-hand
 // band with an anchor: two strands up to the bar). The spine curls down (L5 / T12 / T6 flexion, mostly thoracic) with a
 // small hip bend and the pelvis easing back over the heels for balance; the hands stay fixed by the forehead (solved in

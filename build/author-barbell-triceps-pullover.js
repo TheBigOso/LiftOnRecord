@@ -1,5 +1,5 @@
-// Barbell Triceps Pullover (GymVisual #25712; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a bent-arm barbell pullover with a close overhand grip, lying along a flat bench
+// Barbell Triceps Pullover:
+// a bent-arm barbell pullover with a close overhand grip, lying along a flat bench
 // with the head near its end, feet planted. From straight arms over the chest the elbows bend (the bar comes down over the
 // face, triceps lengthening), then with the elbows held bent the upper arms swing back past the head until they are well
 // overhead and the bar is behind the head, a short stretch; the arms pull the bar back over the face and the elbows
@@ -16,7 +16,7 @@ const F = require('./families/b5-bbpress');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('ez-bar-lying-straight-arms-pullover', {
-  id: 'barbell-triceps-pullover', name: 'Barbell Triceps Pullover', url: 'https://gymvisual.com/videos/25712-barbell-triceps-pullover.html',
+  id: 'barbell-triceps-pullover', name: 'Barbell Triceps Pullover', url: '',
   aliases: ['Barbell bent-arm pullover', 'Close-grip barbell pullover', 'Barbell pullover and triceps extension'],
   exercise: { equipment: ['Barbell', 'Flat bench'], bodyPart: 'Back', secondaryBodyParts: ['Upper arms', 'Chest'], mechanics: 'Compound (shoulder extension + elbow extension)',
     muscles: { target: ['lats_r', 'lats_l', 'triceps_r', 'triceps_l'], synergist: ['pec_r', 'pec_l', 'serratus_r', 'serratus_l', 'post_deltoid_r', 'post_deltoid_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'core', 'obliques_r', 'obliques_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'] } },
@@ -72,7 +72,7 @@ const { poses, keyframes } = C.repKeys(path, C.phaseT(meta), settle);
 const ex = H.module_(meta, contacts, poses, keyframes);
 const bench = clone(B.prop);
 ex.props = [bench, BB.barbellProp()];
-ex.exercise.reference.note = H.NOTE;
+
 let head = { d: 1e9 }, bg = 1e9, gripErr = 0;
 for (const k of path) gripErr = Math.max(gripErr, F.widthErr(k.pose, contacts, GW));
 { const tl = L.R.buildTimeline(ex); for (let i = 0; i <= 400; i++) { const t = (i / 400) * tl.duration, W = L.R.evalPose(L.rig, tl.pose(t), contacts), h = F.clearHead(W); if (h.d < head.d) head = { d: +h.d.toFixed(2), id: h.id, t: +t.toFixed(2) }; bg = Math.min(bg, benchGap(W)); } }

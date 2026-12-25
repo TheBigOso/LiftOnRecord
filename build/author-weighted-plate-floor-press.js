@@ -1,4 +1,4 @@
-// Weighted Plate Floor Press (GymVisual 25619, movement reference only; page not readable at authoring time). Lying on
+// Weighted Plate Floor Press. Lying on
 // the mat, knees bent and feet flat (planted leg contacts). Both hands hold a weight plate by its rim at 3 and 9 o'clock,
 // palms facing in, thumbs toward the head, so the plate lies parallel to the trunk over the chest. From arms long over
 // the shoulders, lower the plate toward the lower chest with the elbows about 45 degrees from the body until the upper

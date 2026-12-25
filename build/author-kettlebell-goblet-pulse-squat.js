@@ -1,4 +1,4 @@
-// Kettlebell Goblet Pulse Squat (GymVisual #18764; page not readable here, movement from the name and standard coaching): one
+// Kettlebell Goblet Pulse Squat: one
 // kettlebell held by the horns against the chest (build/families/b7-10.js goblet), feet about shoulder width, toes out 18
 // degrees. Lower to just below parallel, then three short pulses in the bottom range (rise a few centimetres, sink back),
 // then drive up to standing. Both feet planted. Bilateral. Squat family (squat.js) as author-dumbbell-goblet-squat.js.

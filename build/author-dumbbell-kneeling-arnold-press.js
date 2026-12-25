@@ -1,4 +1,4 @@
-// Dumbbell Kneeling Arnold Press (GymVisual #14494; page not readable here, movement from the name and standard coaching):
+// Dumbbell Kneeling Arnold Press:
 // tall kneeling on both knees on a pad (thighs about vertical, hips over the knees, toes tucked; planted leg contacts,
 // b5-misc.js tallKneel), glutes squeezed, trunk tall. Start with the dumbbells in front of the shoulders at chin height,
 // palms facing you, elbows in front and close together. Press up while the elbows open out to the sides and the palms turn

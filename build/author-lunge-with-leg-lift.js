@@ -1,5 +1,5 @@
-// Lunge with Leg Lift (GymVisual #8490, animated GIF; page not readable here, movement from the name and standard
-// coaching): stand tall, hands on the hips; step the left foot back into a reverse lunge, drive up through the front heel
+// Lunge with Leg Lift:
+// stand tall, hands on the hips; step the left foot back into a reverse lunge, drive up through the front heel
 // and, instead of setting the left foot down, lift the straight left leg up behind (hip extension, glute squeeze, trunk
 // tipping slightly forward), lower it and set it down beside the right. The right foot stays planted the whole loop.
 // Authored right leg working (the player mirrors it). Reverse-lunge keys of families/b7-32 rearLunge (single family);
@@ -10,7 +10,7 @@ const { r1, clone } = L;
 const P = require('./families/b8-64');
 const ID = 'lunge-with-leg-lift';
 const meta = P.meta({
-  id: ID, name: 'Lunge with Leg Lift', url: 'https://gymvisual.com/animated-gifs/8490-lunge-with-leg-lift.html',
+  id: ID, name: 'Lunge with Leg Lift', url: '',
   aliases: ['Reverse lunge to rear leg lift', 'Lunge and glute lift', 'Reverse lunge with leg raise'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hamstrings', 'Core'], equipment: ['Body weight'],
   side: 'right', muscles: { target: ['quads_r', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'hamstrings_r', 'hamstrings_l', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['hip_flexors_l'] },
   notes: { quads_r: 'Front-leg knee extensors control the lowering and drive the return (clinical opinion).', glute_max_r: 'Front-leg hip extensor, working hardest out of the bottom (clinical opinion).', glute_max_l: 'Lifts the straight back leg up behind (clinical opinion).', adductors_r: 'Adductor magnus assists hip extension (clinical opinion).', hamstrings_r: 'Assist hip extension and steady the knee (clinical opinion).', hamstrings_l: 'Help lift the back leg (clinical opinion).', calves_r: 'Steady the front shin and the single-leg balance (clinical opinion).', glute_med_r: 'Keeps the pelvis level while standing on one leg (clinical opinion).', core: 'Stops the low back arching as the leg lifts (clinical opinion).', spinal_extensors: 'Hold the trunk long (clinical opinion).', hip_flexors_l: 'Lengthened as the leg lifts behind (clinical opinion).' },

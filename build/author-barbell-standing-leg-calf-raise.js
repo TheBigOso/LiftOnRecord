@@ -1,5 +1,5 @@
-// Barbell Standing Leg Calf Raise (GymVisual #10379 "Barbell Standing Leg Calf Raise"; page not readable here, movement
-// from the name and standard coaching): standing on both feet on the floor (feet hip width, ankle centres 22 cm apart, toes
+// Barbell Standing Leg Calf Raise:
+// standing on both feet on the floor (feet hip width, ankle centres 22 cm apart, toes
 // nearly straight) with a barbell on the upper back (high-bar position: bar on the upper traps just below C7, 80 cm overhand
 // grip, elbows down and a little back, shoulder blades squeezed). Both heels rise together onto the balls of the feet
 // (about 1 s), pause (0.8 s) and lower slowly (1.8 s), knees straight but soft. Each foot pivots about a fixed point under

@@ -1,5 +1,5 @@
-// Barbell Front Chest Squat (GymVisual #4989 "Barbell Front Chest Squat"; page not readable here, movement from the name and
-// standard coaching): front squat with the bar in the front rack: across the front delts against the throat, resting in the
+// Barbell Front Chest Squat:
+// front squat with the bar in the front rack: across the front delts against the throat, resting in the
 // fingers (hands a little wider than the shoulders), elbows high and forward, wrists extended (b5-extra frontRack, solved
 // once relative to the upper trunk so the bar rides with the trunk and the grip width is constant). Feet a little wider
 // than the hips (ankle centres 44 cm apart), toes out 25 degrees, both feet planted. The trunk stays much more upright than
@@ -35,7 +35,7 @@ ex.props = [RACK.prop(), EQ.rack({ x: RACK_X, hookY: HOOK_Y, height: 200, width:
 let arms = { d: 1e9 };
 const sw = X.barSweep(ex, { grip: RACK.grip, skip: /^(hand|thumb|forearm)_|^deltoid_/, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W) => { const c = P5.shapesClear(W, ['upperarm_r', 'forearm_r'], ['thigh_r', 'quad_r', 'thigh_l', 'quad_l']); if (c.d < arms.d) arms = { d: +c.d.toFixed(2), a: c.a, b: c.b }; } });
 const rest = X.barSweep(ex, { grip: RACK.grip, n: 150 }).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');
 set('Knee flexion', 'setup', d(F.kneeOf(Wt, 'r'))); set('Knee flexion', 'peak', `${d(r.knee[1])}; hip joints ${r1(Wb.knee_r.p[1] - Wb.hip_r.p[1])} cm below the knee joints; ankle dorsiflexion ${d(r.dorsi)}`);

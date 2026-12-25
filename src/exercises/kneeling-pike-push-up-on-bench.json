@@ -11,14 +11,6 @@
       "Elevated kneeling pike press",
       "Bench kneeling pike push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18690",
-      "title": "Kneeling Pike Push-up (on Bench)",
-      "url": "https://gymvisual.com/videos/18690-kneeling-pike-push-up-on-bench-female.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Kneeling Pike Push-up (on Bench), video (movement reference)",
-        "url": "https://gymvisual.com/videos/18690-kneeling-pike-push-up-on-bench-female.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken and Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831; a vertical-press study, not a pike push-up study)",

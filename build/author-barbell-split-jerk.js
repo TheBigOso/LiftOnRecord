@@ -1,5 +1,5 @@
-// Barbell Split Jerk (GymVisual #11628, movement reference only; page not readable here, movement from the name and standard
-// coaching): bar on the front of the shoulders (overhand, 58 cm between the handle centres), feet hip width. Short upright
+// Barbell Split Jerk:
+// bar on the front of the shoulders (overhand, 58 cm between the handle centres), feet hip width. Short upright
 // dip, explosive drive onto the balls of the feet that launches the bar, then the feet split (right foot forward flat,
 // left foot back on its ball) while the arms punch the bar to lockout overhead; hold the split with the bar locked over
 // the back of the neck, recover (front foot steps back, back foot steps up) to stand with the bar overhead, then lower it

@@ -1,4 +1,4 @@
-// Medicine Ball Sit-up Slam (GymVisual #23070; page not readable here, movement from the name and standard coaching):
+// Medicine Ball Sit-up Slam:
 // lying on the back, knees bent and feet flat (anchored), a medicine ball held in both hands overhead behind the head.
 // Sit up with the arms long, bringing the ball up over the head, and at the top slam it down to the floor in front of
 // the hips between the knees; pick it up, take it back overhead and roll down to lying. Trunk and legs: the sit-up solve
@@ -15,7 +15,7 @@ const F = require('./families/b7-17');
 const ID = 'medicine-ball-sit-up-slam', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Sit-up Slam', url: 'https://gymvisual.com/videos/23070-medicine-ball-sit-up-slam-male.html', refTitle: 'Medicine Ball Sit-up Slam',
+  id: ID, name: 'Medicine Ball Sit-up Slam', url: '', refTitle: 'Medicine Ball Sit-up Slam',
   aliases: ['Sit-up ball slam', 'Med ball sit-up throw-down', 'Sit-up with overhead slam'], bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Lats', 'Shoulders'], equipment: ['Medicine ball (slam ball)', 'Exercise mat'],
   mechanics: 'Compound (trunk flexion with an overhead slam)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['core', 'hip_flexors*'], synergist: ['obliques*', 'lats*', 'triceps*', 'ant_deltoid*'], stabilizer: ['quads*', 'pec*', 'serratus*', 'forearm_flexors*'] },

@@ -1,4 +1,4 @@
-// Diagonal Reach on Chair (GymVisual #16579; page not readable here, movement from the name and standard coaching):
+// Diagonal Reach on Chair:
 // sitting tall on the front half of a chair, left hand holding the seat, right hand on the right thigh. Reach the right
 // arm diagonally up and across the body toward the upper left, the ribcage turning to the left and the eyes following
 // the hand; return the hand to the thigh. Authored on the right (the player mirrors for the left).
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'diagonal-reach-on-chair';
 const meta = G.meta({
-  id: ID, name: 'Diagonal Reach on Chair', url: 'https://gymvisual.com/videos/16579-diagonal-reach-on-chair-male.html',
+  id: ID, name: 'Diagonal Reach on Chair', url: '',
   aliases: ['Seated diagonal reach', 'Chair cross-body reach up', 'Seated reach across and up'], bodyPart: 'Waist (obliques)', secondary: ['Shoulders', 'Upper back'], equipment: ['Chair'],
   mechanics: 'Compound (trunk rotation, shoulder flexion and horizontal adduction)', plane: 'Transverse', side: 'right', cam: 'front',
   camPresets: { front: { yaw: 70, pitch: 12, label: 'Front' } },

@@ -1,4 +1,4 @@
-// Lever Lying Crunch (GymVisual; movement reference only, the page could not be read): lying on a flat bench (lying base
+// Lever Lying Crunch: lying on a flat bench (lying base
 // of the bench press: buttocks and back on the pad, knees bent, feet planted) under a lever crunch arm (prop kind
 // 'lever_machine', type chest_press re-fitted: one lever, a pad on the upper chest with a handle each side). The upper
 // back curls off the bench (thoracic and lumbar flexion, chin tucked) while the pelvis stays down; the lever follows the

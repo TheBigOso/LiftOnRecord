@@ -1,4 +1,4 @@
-// Kettlebell Alternating Renegade Row (GymVisual 13773, movement reference only): high plank with each hand gripping the
+// Kettlebell Alternating Renegade Row: high plank with each hand gripping the
 // handle of a kettlebell that stands on the floor under the shoulder (neutral grip, handles along the body, fingers down so
 // the bell sits straight under the fist), feet wider than the hips on the balls of the feet, body in one line. Row the
 // right kettlebell to the lower ribs (elbow close, shoulder blade back) while the left hand presses its bell into the

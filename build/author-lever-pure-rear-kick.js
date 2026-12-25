@@ -1,4 +1,4 @@
-// Lever Pure Rear Kick (GymVisual; movement reference only, the page could not be read): standing on the left leg in a
+// Lever Pure Rear Kick: standing on the left leg in a
 // quarter squat with the chest forward about 25 degrees, hands on the hips, the right sole against the foot pad of a
 // standing rear kick machine (prop kind 'lever_machine', one lever arm behind the athlete). From the knee bent under the
 // hip the right foot drives the pad back until the thigh is about 15 degrees behind vertical, pause, and return under

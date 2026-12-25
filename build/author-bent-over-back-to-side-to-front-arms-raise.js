@@ -1,5 +1,5 @@
-// Bent Over Back to Side to Front Arms Raise (GymVisual #25355, movement reference only; page not readable, movement from
-// the name and standard coaching): bodyweight, bent-over stance (feet hip width, knees soft, flat back hinged until the trunk
+// Bent Over Back to Side to Front Arms Raise:
+// bodyweight, bent-over stance (feet hip width, knees soft, flat back hinged until the trunk
 // is about 20 degrees above horizontal), arms hanging under the shoulders. Three raises in a row, back to the hang between
 // each: (1) back - straight arms sweep back along the sides of the body toward the hips, palms up; (2) side - arms out to
 // the sides to about level with the back (reverse fly), thumbs toward the head; (3) front - arms forward past the head to a
@@ -12,7 +12,7 @@ const F = require('./families/b3-shoulders');
 const M = require('./families/b8-54');
 const ID = 'bent-over-back-to-side-to-front-arms-raise';
 const meta = M.meta({
-  id: ID, name: 'Bent Over Back to Side to Front Arms Raise', url: 'https://gymvisual.com/videos/25355-bent-over-back-to-side-to-front-arms-raise-female.html',
+  id: ID, name: 'Bent Over Back to Side to Front Arms Raise', url: '',
   aliases: ['Bent-over three-way arm raise', 'Bent-over kickback, T and Y raise', 'Bodyweight bent-over raise circuit'], bodyPart: 'Shoulders', secondary: ['Upper back', 'Upper Arms'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder extension, horizontal abduction and flexion in a hinge)', plane: 'Multiplanar', camera: 'threeQuarter',
   muscles: { target: ['post_deltoid*', 'rhomboids_midtrap*'], synergist: ['upper_traps*', 'lats*', 'triceps*', 'lat_deltoid*', 'infraspinatus*', 'ant_deltoid*'], stabilizer: ['spinal_extensors*', 'hamstrings*', 'glute_max*', 'core'] },

@@ -1,4 +1,4 @@
-// Cable Low Shoulder 90 degrees External Rotation (GymVisual 21743; movement reference only, the page could not be read):
+// Cable Low Shoulder 90 degrees External Rotation:
 // standing tall facing a cable tower, feet about hip width (planted leg contacts), knees soft, left hand on the hip. The
 // right upper arm is out to the side at shoulder height (10 degrees forward of the frontal plane), elbow bent 90 degrees,
 // holding a D-handle on the cable from a LOW pulley in front (near the floor), so the cable pulls the hand forward and
@@ -11,7 +11,7 @@ const M = K.M;
 const ID = 'cable-low-shoulder-90-degrees-external-rotation';
 const meta = M.meta({
   id: ID, name: 'Cable Low Shoulder 90 degrees External Rotation', aliases: ['Low-pulley cable 90/90 external rotation', 'Standing low cable external rotation at 90 degrees abduction', 'Low cable shoulder ER at 90/90'],
-  ref: K.ref('https://gymvisual.com/videos/21743-cable-low-shoulder-90-degrees-external-rotation.html', 'Cable Low Shoulder 90 degrees External Rotation'),
+  ref: K.ref('', 'Cable Low Shoulder 90 degrees External Rotation'),
   bodyPart: 'Back (rotator cuff, rear shoulder)', secondary: ['Shoulders (rear deltoid)', 'Upper back (trapezius)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (shoulder external rotation at 90 degrees of abduction)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',
   equipment: ['Cable machine (low pulley)', 'D-handle'],

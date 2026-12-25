@@ -1,4 +1,4 @@
-// Standing Shoulders Full Flexion (GymVisual #13831; page not read, movement from the name): standing tall, feet hip
+// Standing Shoulders Full Flexion: standing tall, feet hip
 // width (planted), knees soft, arms straight at the sides with the palms facing the thighs. Both straight arms (soft,
 // fixed elbows) rise forward, thumbs leading, past shoulder height to full overhead flexion (arms by the ears), hold
 // briefly, then lower the same way. Active bodyweight shoulder flexion. Bilateral (right arm solved from nominal channels

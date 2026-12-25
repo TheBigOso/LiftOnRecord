@@ -11,14 +11,6 @@
       "Kettlebell long cycle (one arm)",
       "One-arm KB clean and jerk"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11492",
-      "title": "Kettlebell One Arm Clean and Jerk",
-      "url": "https://gymvisual.com/videos/11492-kettlebell-one-arm-clean-and-jerk.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power (Olympic-style kettlebell lift)",
     "bodyPart": "Weightlifting (whole body)",
     "secondaryBodyParts": [
@@ -196,11 +188,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11492, Kettlebell One Arm Clean and Jerk, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11492-kettlebell-one-arm-clean-and-jerk.html"
-      },
       {
         "id": "nsca_clean",
         "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",
