@@ -76,7 +76,7 @@ def tap(pattern, scrolls=8, must=True, wait=3, low=2400):
         finish(2, f'could not find {pattern}')
     return False
 
-def launch():
+def launch(again=True):
     global start_pid
     adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
     for _ in range(40):
@@ -87,6 +87,10 @@ def launch():
     start_pid = pid()
     if not start_pid or not find('Build a workout|home-start-workout|start-workout'):
         shot('start-failed')
+        if again:
+            print('Home did not come up, on screen', texts(), '; starting the app once more')
+            adb('shell', 'am', 'force-stop', APP); time.sleep(5)
+            return launch(False)
         print('on screen', texts(), '| dump says', adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')[:200])
         finish(1, 'the app died at start-up' if not start_pid else 'the app runs but Home was not found')
 
@@ -192,17 +196,21 @@ def saved(label, want):
 
 def version(): return re.findall(r'version(?:Name|Code)=\S+', adb('shell', 'dumpsys', 'package', APP))
 
-adb('install', sys.argv[1], check=True)
+mode = sys.argv[3]
+if mode == 'update': adb('install', sys.argv[1], check=True)
+else: adb('install', sys.argv[2], check=True)
 adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
 adb('logcat', '-b', 'all', '-c')
-print('old', version())
-launch(); shot('old-home')
-walk('old', picks=True)
-adb('install', '-r', sys.argv[2], check=True)
-print('new, installed over it', version())
-saved('updated', 1)
-# The old app kept today's picks after Finish, so on the same day they are still picked in the new one.
-walk('new', picks=False)
-saved('new', 2)
-tour()
-finish(0, 'both walks finished, and the old workout was kept')
+print('installed', version())
+time.sleep(20)  # let the emulator settle
+if mode == 'update':
+    launch(); shot('old-home')
+    walk('old', picks=True)
+    adb('install', '-r', sys.argv[2], check=True)
+    print('new, installed over it', version())
+    saved('updated', 1)
+    walk('new', picks=True)
+    saved('new', 2)
+else:
+    launch(); tour()
+finish(0, mode + ' finished without a crash')

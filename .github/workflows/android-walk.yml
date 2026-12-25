@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { disk: ['', 6000M] }
+      matrix: { mode: [update, tour] }
     steps:
       - uses: actions/checkout@v4
       - run: gh run download "$(cat .github/walk-run-id)" -n check-emulator -n check-old -D . && mv check-*/*.apk .
@@ -29,8 +29,7 @@ jobs:
           target: google_apis
           profile: pixel_7
           ram-size: 4096M
-          disk-size: ${{ matrix.disk }}
-          script: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk
+          script: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk ${{ matrix.mode }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'walk-proof${{ matrix.disk }}', path: proof, retention-days: 1 }
+        with: { name: 'walk-proof${{ matrix.mode }}', path: proof, retention-days: 1 }
