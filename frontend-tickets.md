@@ -5715,12 +5715,12 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Function review** (each is checked before release, per GYM-80)
 - Library player: opens an exercise with no reference and shows the plain line.
 **Acceptance**
-- [ ] Do the exercise records read as original work, with no GymVisual name or link?
-- [ ] Are the exercises, names and studies otherwise unchanged?
-- [ ] Nothing in this ticket ships to production until GYM-365.1 has passed.
+- [x] Do the exercise records read as original work, with no GymVisual name or link?
+- [x] Are the exercises, names and studies otherwise unchanged?
+- [x] Nothing in this ticket ships to production until GYM-365.1 has passed.
 **Skill tasks**
-- [ ] GYM-365.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
-- [ ] GYM-365.2 Function review: go through each function review line and record the result.
+- [x] GYM-365.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [x] GYM-365.2 Function review: go through each function review line and record the result.
 
 ## GYM-367 Exercise names say Machine, not Lever
 **Layer:** 0 (Foundation)
@@ -5740,9 +5740,9 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - Pick exercises: searching "machine chest press" finds the renamed ones.
 - A workout saved before the change still opens the same exercises.
 **Acceptance**
-- [ ] Do all machine exercises read "Machine ..."?
-- [ ] Do saved workouts still open?
-- [ ] Nothing in this ticket ships to production until GYM-367.1 has passed.
+- [x] Do all machine exercises read "Machine ..."?
+- [x] Do saved workouts still open?
+- [x] Nothing in this ticket ships to production until GYM-367.1 has passed.
 **Skill tasks**
-- [ ] GYM-367.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
-- [ ] GYM-367.2 Function review: go through each function review line and record the result.
+- [x] GYM-367.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [x] GYM-367.2 Function review: go through each function review line and record the result.
