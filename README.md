@@ -67,8 +67,8 @@ Muscle glow strength follows illustrative activation curves, not EMG data.
 
 | Part | Choice | Where |
 |---|---|---|
-| App (phone, tablet, web) | React Native with Expo (Expo Router), one codebase exported to the web | `gymbro/` |
-| App and edge function language | TypeScript | `gymbro/`, Supabase edge functions |
+| App (phone, tablet, web) | React Native with Expo (Expo Router), one codebase exported to the web | `liftonrecord/` |
+| App and edge function language | TypeScript | `liftonrecord/`, Supabase edge functions |
 | Backend services | Rust | `services/` (created with the first service) |
 | Data, sign-in, storage | Postgres on Supabase, row-level security on every table | Supabase project |
 

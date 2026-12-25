@@ -1,0 +1,16 @@
+$ python3 scripts/check-social.py phone 1
+{
+ "size": "phone",
+ "reps": 1,
+ "checks": 169,
+ "fails": []
+}
+$ python3 scripts/check-sign-in.py phone 1
+{
+ "size": "phone",
+ "mode": "test",
+ "reps": 1,
+ "checks": 200,
+ "fails": [],
+ "fail_count": 0
+}

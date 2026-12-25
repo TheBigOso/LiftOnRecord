@@ -346,12 +346,16 @@ async fn resend_sends_with_key_sender_and_idempotency_key() {
         .and(path("/emails"))
         .and(header("authorization", "Bearer re_test"))
         .and(header("idempotency-key", "pro-end-1"))
-        .and(body_partial_json(json!({"from": "gymbro <hello@example.com>", "to": ["lifter@example.com"], "subject": "Your Pro ends on 14 January 2027"})))
+        .and(body_partial_json(json!({"from": "Lift On Record <hello@example.com>", "to": ["lifter@example.com"], "subject": "Your Pro ends on 14 January 2027"})))
         .respond_with(ResponseTemplate::new(200).set_body_json(json_fixture("resend_sent.json")))
         .expect(1)
         .mount(&server)
         .await;
-    let client = ResendClient::new(server.uri(), "re_test", "gymbro <hello@example.com>");
+    let client = ResendClient::new(
+        server.uri(),
+        "re_test",
+        "Lift On Record <hello@example.com>",
+    );
     assert_eq!(
         client.send(&email(), Some("pro-end-1")).await.unwrap(),
         "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794"
