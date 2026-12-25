@@ -7,14 +7,6 @@
    "Quadruped side kick",
    "Hydrant with leg extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10855",
-   "title": "Kneeling Side Leg to Kick (male)",
-   "url": "https://gymvisual.com/videos/10855-kneeling-side-leg-to-kick-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10855, Kneeling Side Leg to Kick (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/10855-kneeling-side-leg-to-kick-male.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

@@ -1,5 +1,5 @@
-// Dumbbell 21s (GymVisual 13339; movement reference only, the page could not be read, so the movement follows the name
-// and standard coaching): standing, a dumbbell in each hand, palms forward (supinated), elbows by the sides. A set is 7
+// Dumbbell 21s:
+// standing, a dumbbell in each hand, palms forward (supinated), elbows by the sides. A set is 7
 // lower-half curls (straight arms to forearms level), 7 upper-half curls (forearms level to the top) and 7 full curls; the
 // loop shows one rep of each block: lower half up and down, curl to halfway, upper half up and down, lower to straight
 // arms, one full curl with a squeeze and a slow 2 s lowering. Same standing base and arm states as the dumbbell biceps

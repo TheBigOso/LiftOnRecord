@@ -1,4 +1,4 @@
-// Dumbbell Alternating Floor Press (GymVisual #13814; page not readable here, movement from the name): lying on the mat, knees
+// Dumbbell Alternating Floor Press: lying on the mat, knees
 // bent and feet flat (planted leg contacts), both dumbbells straight up over the chest (palms toward the feet). The right
 // dumbbell lowers (elbow about 45 degrees from the trunk, forearm vertical) until the back of the upper arm rests on the floor,
 // pauses and presses back up while the left arm holds straight; then the left does the same. Bilateral loop (one rep per arm);

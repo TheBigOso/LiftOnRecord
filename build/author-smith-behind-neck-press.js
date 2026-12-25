@@ -1,4 +1,4 @@
-// Smith Behind Neck Press (GymVisual; movement reference only, the page could not be read): seated behind-the-neck press in
+// Smith Behind Neck Press: seated behind-the-neck press in
 // a Smith machine. Seated tall on a flat bench (the seated barbell front raise base: feet planted), chin slightly tucked.
 // The vertical rails run 3 cm behind the back of the head, so the bar travels straight down behind the head to about the
 // base of the skull (the lowest height where the bar clears the head, neck and traps by 1 cm) and back up to nearly

@@ -1,4 +1,4 @@
-// Dumbbell Finger Curl (GymVisual #143712, Dumbbell Finger Curls): seated on the end of a flat bench, feet flat (planted
+// Dumbbell Finger Curl: seated on the end of a flat bench, feet flat (planted
 // leg contacts), forearms along the tops of the thighs with the palms up and the wrists just past the knees (the wrist
 // curl's seated base). The wrists bend back as the handle rolls toward the fingertips, then curl back up a little past
 // straight with a squeeze. Limitation: the player always closes a holding hand into a fist and attach.offset is one

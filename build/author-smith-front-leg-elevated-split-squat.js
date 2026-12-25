@@ -1,4 +1,4 @@
-// Smith Front Leg Elevated Split Squat (GymVisual; movement reference only, the page could not be read): the authored
+// Smith Front Leg Elevated Split Squat: the authored
 // free-barbell module barbell-front-foot-elevated-split-squat (right foot on a 15 cm step, left foot back on its ball, bar
 // on the upper traps) turned into a Smith machine move (build/families/gear-g3lower.js smithify, mode 'root'): the rail
 // line is fitted to the bar path (incline clamped to 8 degrees) and every dense key moves the whole body (the feet stay on
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'smith-front-leg-elevated-split-squat', name: 'Smith Front Leg Elevated Split Squat', base: 'barbell-front-foot-elevated-split-squat',
-  url: 'https://gymvisual.com/videos/20294-smith-front-leg-elevated-split-squat-male.html',
+  url: '',
   aliases: ['Smith machine front-foot-elevated split squat', 'Smith FFE split squat', 'Smith deficit split squat'],
   set: {
     'exercise.equipment': ['Smith machine', 'Low step (about 15 cm)'],

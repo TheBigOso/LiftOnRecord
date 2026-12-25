@@ -5,14 +5,6 @@
   "aliases": [
    "Lateral lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "297212",
-   "title": "Side Lunge",
-   "url": "https://gymvisual.com/videos/9050-side-lunge.html",
-   "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, adductors)",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #297212, Side Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9050-side-lunge.html"
-   },
    {
     "id": "riemann2013",
     "title": "Riemann et al. 2013, biomechanical comparison of forward and lateral lunges at varying step lengths (J Sports Med Phys Fitness 53:130-138)",

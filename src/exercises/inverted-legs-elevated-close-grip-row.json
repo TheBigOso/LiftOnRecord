@@ -12,14 +12,6 @@
       "Elevated-feet narrow inverted row",
       "Feet-on-bench inverted row (close grip)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22974",
-      "title": "Inverted Legs Elevated Close grip Row",
-      "url": "https://gymvisual.com/videos/22974-inverted-legs-elevated-close-grip-row-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (latissimus dorsi, rhomboids, middle trapezius) and biceps",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22974, Inverted Legs Elevated Close grip Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22974-inverted-legs-elevated-close-grip-row-male.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

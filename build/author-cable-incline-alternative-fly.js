@@ -1,4 +1,4 @@
-// Cable Incline Alternative Fly (GymVisual 20625; movement reference only, page not readable): lying face up on a bench
+// Cable Incline Alternative Fly: lying face up on a bench
 // inclined about 30 degrees, set midway between two low pulleys (tower_r on the right, tower_l on the left, each pulley
 // near the floor beside the bench at about chest level), feet planted on the floor (leg contacts). One D-handle in each
 // hand on its own cable. Both arms start open in the stretch (upper arms about level with the bench, soft fixed elbow

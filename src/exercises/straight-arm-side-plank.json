@@ -11,14 +11,6 @@
       "Side plank on the hand",
       "Extended-arm side bridge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18796",
-      "title": "Straight Arm Side Plank",
-      "url": "https://gymvisual.com/videos/18796-straight-arm-side-plank-male.html",
-      "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18796, Straight Arm Side Plank, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18796-straight-arm-side-plank-male.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

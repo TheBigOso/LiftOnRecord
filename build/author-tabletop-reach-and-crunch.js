@@ -1,5 +1,5 @@
-// Tabletop Reach and Crunch (GymVisual #18581, movement reference only; page not readable here, movement from the name and
-// standard coaching): supine on a mat, legs in tabletop (thighs vertical, knees bent about 90 degrees, shins level), arms
+// Tabletop Reach and Crunch:
+// supine on a mat, legs in tabletop (thighs vertical, knees bent about 90 degrees, shins level), arms
 // stretched overhead just above the mat. Sweep the arms up and forward while curling the head and shoulder blades off the
 // mat, reaching the hands past the outside of the knees; pause, then lower and return the arms overhead. The pelvis and
 // legs stay still. Built from author-vertical-sit-up.js (core-a lying base and setters, b7-38 armTo).
@@ -8,7 +8,7 @@ const { L, V, r1, clone, both } = K;
 const F = K.F38, CA = F.CA;
 const ID = 'tabletop-reach-and-crunch';
 const meta = K.meta({
-  id: ID, name: 'Tabletop Reach and Crunch', url: 'https://gymvisual.com/videos/18581-tabletop-reach-and-crunch-male.html',
+  id: ID, name: 'Tabletop Reach and Crunch', url: '',
   aliases: ['Tabletop crunch with overhead reach', 'Legs-up reach-through crunch', '90-90 reach crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hips (hip flexors)', 'Shoulders'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Isolation (trunk flexion with an arm sweep, legs held in tabletop)', side: 'bilateral', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 40, pitch: 16, label: '3/4' } },
   muscles: { target: ['core'], synergist: both('obliques', 'hip_flexors'), stabilizer: both('ant_deltoid', 'lats') },

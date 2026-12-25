@@ -11,14 +11,6 @@
       "Swiss ball wall squat",
       "Ball wall squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21731",
-      "title": "Squat with Ball behind Back",
-      "url": "https://gymvisual.com/videos/21731-squat-with-ball-behind-back-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with a 65 cm stability ball pinned between the low back and a wall, feet planted a little ahead of the hips and hip width apart, arms reaching forward; the body squats down until the thighs are about parallel, the ball sliding down the wall with the back, then stands back up)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21731, Squat with Ball behind Back, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21731-squat-with-ball-behind-back-male.html"
-      },
       {
         "id": "escamilla1998",
         "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

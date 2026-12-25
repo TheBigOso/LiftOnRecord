@@ -11,14 +11,6 @@
       "Flat bench around the worlds",
       "Bench dumbbell arm circles"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10058",
-      "title": "Dumbbell Flat Around the World",
-      "url": "https://gymvisual.com/animated-gifs/10058-dumbbell-flat-around-the-world.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest; Shoulders",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10058, Dumbbell Flat Around the World, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/10058-dumbbell-flat-around-the-world.html"
-      },
       {
         "id": "solstad2020",
         "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

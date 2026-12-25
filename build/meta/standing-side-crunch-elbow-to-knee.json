@@ -7,14 +7,6 @@
    "Standing side knee-to-elbow crunch",
    "Standing lateral knee crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13823",
-   "title": "Standing Side Crunch Elbow to Knee (male)",
-   "url": "https://gymvisual.com/videos/13823-standing-side-crunch-elbow-to-knee-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -131,11 +123,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13823, Standing Side Crunch Elbow to Knee, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/13823-standing-side-crunch-elbow-to-knee-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

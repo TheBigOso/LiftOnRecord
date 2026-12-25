@@ -15,10 +15,10 @@ const scaleAct = (act, k) => Object.fromEntries(Object.entries(act).map(([m, c])
 function make(id, s) {
   const t = JSON.parse(fs.readFileSync(path.join(META, `${s.tpl}.json`), 'utf8'));
   const m = clone(t), e = m.exercise;
-  const ref = s.url.match(/videos\/(\d+)-/)[1];
+  const ref = (s.url.match(/videos\/(\d+)-/) || [])[1];
   e.id = id; e.name = s.name; e.aliases = s.aliases || [];
-  e.reference = { source: 'GymVisual', productRef: ref, title: s.name, url: s.url, listing: LISTING, note: '' };
-  e.sources = [{ id: 'gymvisual', title: `GymVisual #${ref}, ${s.name}, video (movement reference)`, url: s.url }, ...e.sources.filter((x) => x.id !== 'gymvisual' && !(s.dropSources || []).includes(x.id))];
+  e.reference = { source: '', productRef: ref, title: s.name, url: s.url, listing: LISTING, note: '' };
+  e.sources = [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url }, ...e.sources.filter((x) => x.id !== 'movement-reference' && !(s.dropSources || []).includes(x.id))];
   if (s.cues) e.cues = s.cues.map(([phase, text], i) => ({ id: `c${i + 1}`, phase, text }));
   if (s.mistakes) e.mistakes = s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix }));
   if (s.ex) merge(e, s.ex);
@@ -39,11 +39,11 @@ function make(id, s) {
   if (s.post) s.post(m);
   if (s.labels) m.timeline.phases.forEach((p, i) => { if (s.labels[i]) p.label = s.labels[i]; });
   // cue ids stay c1..c5 in phase order, so the template's phase-to-cue links still hold
-  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
   return m;
 }
 
-const GV = (n) => `https://gymvisual.com/videos/${n}-male.html`;
+const GV = (n) => '';
 const knee = (lo, hi, label) => (m) => { m.checks.measure = { name: 'kneeFlexion', min: lo, max: hi }; const g = (m.guides || []).find((x) => x.kind === 'jointAngle' && /knee/.test(x.joint)); if (g) { g.normBand = [lo, hi]; if (label) g.label = label; } };
 const WALL_KIN = { 'Feet from the wall': 'About one thigh length gives vertical shins at 90 degrees (Biscarini 2022)' };
 const SPECS = {

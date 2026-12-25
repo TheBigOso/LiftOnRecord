@@ -7,14 +7,6 @@
    "Dumbbell squat to press",
    "Front squat to overhead press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "296812",
-   "title": "Dumbbell Thruster",
-   "url": "https://gymvisual.com/videos/9769-dumbbell-thruster.html",
-   "listing": "Video; data sheet: body part Shoulders; Thighs, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -185,11 +177,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #296812, Dumbbell Thruster, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9769-dumbbell-thruster.html"
-   },
    {
     "id": "crossfit2019",
     "title": "CrossFit 2019, The Thruster (CrossFit Essentials, coaching article, 12 April 2019)",

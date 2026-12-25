@@ -7,14 +7,6 @@
    "Band incline bench row",
    "Resistance band chest-supported row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16970",
-   "title": "Band Incline Row",
-   "url": "https://gymvisual.com/videos/16970-band-incline-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read; the set-up, chest on an incline bench with the band anchored low in front, follows the name and the dumbbell version)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16970, Band Incline Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16970-band-incline-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

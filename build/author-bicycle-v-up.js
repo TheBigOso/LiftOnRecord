@@ -1,5 +1,5 @@
-// Bicycle V-up (GymVisual 18585, movement reference only; the page could not be read, so the movement is read from the
-// name: a V-up with the legs in a bicycle split). Supine, legs long, arms overhead on the mat. Sit up into a V while the
+// Bicycle V-up.
+// Supine, legs long, arms overhead on the mat. Sit up into a V while the
 // right knee tucks to the chest and the left leg lifts long (about 35 degrees), reaching the hands forward on either side
 // of the right knee; lower back to lying; repeat with the left knee tucked (mirror image). Body shapes from the V-up
 // author (b7-39 body). Bilateral, alternating.

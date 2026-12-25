@@ -1,5 +1,5 @@
-// Resistance Band Standing Single Arm Shoulder Flexion (GymVisual #16113, movement reference only; the page could not be
-// read): staggered stance with the back to a rack, left foot forward, knees soft (planted leg contacts), left hand on the
+// Resistance Band Standing Single Arm Shoulder Flexion:
+// staggered stance with the back to a rack, left foot forward, knees soft (planted leg contacts), left hand on the
 // hip. The band is looped low round the upright behind the right side. The straight right arm (soft elbow, palm in) raises
 // forward from beside the body to shoulder height and lowers under control (b8-35 sweepAt). authoredSide 'right'.
 const L = require('./lib');

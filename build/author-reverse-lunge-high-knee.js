@@ -1,4 +1,4 @@
-// Reverse Lunge High Knee (GymVisual #18096; page not readable here, movement from the name and standard coaching): stand
+// Reverse Lunge High Knee: stand
 // tall, hands on hips; the right foot steps straight back onto its ball, lower until the left (front) knee is about 90
 // degrees and the back knee is just above the floor, then drive through the left heel and swing the right knee up to hip
 // height in one move (balanced on the left leg), pause, and set the right foot down beside the left. The left foot stays
@@ -11,7 +11,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'reverse-lunge-high-knee', name: 'Reverse Lunge High Knee', url: 'https://gymvisual.com/videos/18096-reverse-lunge-high-knee-male.html',
+  id: 'reverse-lunge-high-knee', name: 'Reverse Lunge High Knee', url: '',
   aliases: ['Reverse lunge to knee drive', 'Reverse lunge knee-up', 'Back lunge to high knee'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hip flexors', 'Core'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

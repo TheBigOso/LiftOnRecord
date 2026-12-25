@@ -17,14 +17,6 @@
       "Band reverse-grip spider curl",
       "Resistance band overhand spider curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16971",
-      "title": "Band Reverse Spider Curl",
-      "url": "https://gymvisual.com/videos/16971-band-reverse-spider-curl.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "difficulty": "Intermediate",
     "equipment": [
       "Resistance band"
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16971, Band Reverse Spider Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16971-band-reverse-spider-curl.html"
-      },
       {
         "id": "moon2013",
         "title": "Moon, Shin, Kang, Kim, Lee, Park, Kim, Hong, Koo and O'Sullivan 2013, the effect of shoulder flexion angles on the recruitment of upper-extremity muscles during isometric contraction (J Phys Ther Sci 25(10):1299-1301; PMC3820192)",

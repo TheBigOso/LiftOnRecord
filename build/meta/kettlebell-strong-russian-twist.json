@@ -7,14 +7,6 @@
    "Weighted Russian twist with a kettlebell",
    "Seated kettlebell twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22534",
-   "title": "Kettlebell Strong Russian Twist",
-   "url": "https://gymvisual.com/videos/22534-kettlebell-strong-russian-twist-male.html",
-   "listing": "Video (title and number from the package list; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22534, Kettlebell Strong Russian Twist, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22534-kettlebell-strong-russian-twist-male.html"
-   },
    {
     "id": "torso2015",
     "title": "Torso-twist exercise with elastic resistance vs a training machine: core muscle EMG (Scientifica 2015:403068; PubMed 26557405)",

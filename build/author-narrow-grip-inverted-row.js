@@ -1,4 +1,4 @@
-// Narrow Grip Inverted Row (GymVisual #25713; page not readable here, movement from the name and standard coaching):
+// Narrow Grip Inverted Row:
 // lying under a fixed bar at about hip height, hands overhand and close together (narrower than the shoulders), heels on
 // the floor, body straight from the heels to the head. Pull the chest up to the bar with the elbows close to the body,
 // squeeze, and lower to long arms. The hands stay fixed on the bar while the body turns about the heels (gear-g3-bars.js
@@ -12,7 +12,7 @@ const EQ = require('./families/equip');
 const ENV = (k, d) => +(process.env[k] ?? d);
 
 const m = require('./families/b8-62').metaG3({
-  id: 'narrow-grip-inverted-row', name: 'Narrow Grip Inverted Row', url: 'https://gymvisual.com/videos/25713-narrow-grip-inverted-row-female.html', aliases: ['Close-grip inverted row', 'Narrow body row', 'Close-grip Australian pull-up'],
+  id: 'narrow-grip-inverted-row', name: 'Narrow Grip Inverted Row', url: '', aliases: ['Close-grip inverted row', 'Narrow body row', 'Close-grip Australian pull-up'],
   bodyPart: 'Back (latissimus dorsi, rhomboids, middle trapezius) and biceps', secondary: ['Rear shoulders', 'Core'], equipment: ['Fixed bar (Smith machine, rack or low bar)'], difficulty: 'Beginner',
   mechanics: 'Compound (horizontal pull, body weight)', plane: 'Sagittal', laterality: 'Bilateral',
   muscles: { target: ['lats*', 'rhomboids_midtrap*', 'biceps*'], synergist: ['post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'glute_max*', 'hamstrings*', 'spinal_extensors*'] },

@@ -1,4 +1,4 @@
-// Hollow Rock (GymVisual #14054; page not readable here, movement from the name and standard coaching). Bilateral: supine,
+// Hollow Rock. Bilateral: supine,
 // arms overhead, legs straight and together. Lift into the hollow (low back pressed down by a posterior pelvic tilt,
 // shoulder blades and legs off the mat, as the hollow hold), then rock the locked shape back and forth along the curved
 // back: back onto the shoulder blades (legs rise) and forward onto the low back (shoulders and arms rise). The joint

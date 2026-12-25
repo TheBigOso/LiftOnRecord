@@ -1,4 +1,4 @@
-// Band Standing Leg Curl (GymVisual #9342, movement reference only; page not readable): a mini band looped around both
+// Band Standing Leg Curl: a mini band looped around both
 // ankles. Stand tall on the left leg (planted contact), hands on the hips. Keeping the thighs side by side, the right
 // knee bends and the heel curls up toward the buttock against the band to about 100 degrees of knee flexion, pauses, and
 // lowers slowly until the foot hovers just behind the left. Pelvis level, no arching. Authored on the right. Poses from
@@ -11,7 +11,7 @@ const G = require('./families/gear-g3attach');
 const K = require('./families/b7-08');
 
 const meta = K.meta({ band: false,
-  id: 'band-standing-leg-curl', name: 'Band Standing Leg Curl', url: 'https://gymvisual.com/videos/9342-band-standing-leg-curl-male.html',
+  id: 'band-standing-leg-curl', name: 'Band Standing Leg Curl', url: '',
   aliases: ['Standing banded hamstring curl', 'Mini band standing leg curl', 'Standing band knee flexion'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves', 'Hips'], equipment: ['Resistance band (mini loop around the ankles)'],
   mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hamstrings_r'], synergist: ['calves_r'], stabilizer: ['glute_med_l', 'glute_max_r', 'core', 'calves_l'], lengthened: ['quads_r'] },

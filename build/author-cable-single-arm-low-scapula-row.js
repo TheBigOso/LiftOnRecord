@@ -1,4 +1,4 @@
-// Cable Single Arm Low Scapula Row (GymVisual 16322; movement reference only, page not readable): seated tall on a box
+// Cable Single Arm Low Scapula Row: seated tall on a box
 // facing a low pulley, feet braced on a foot plate (planted leg contacts), left hand on the hip. The right hand holds a
 // D-handle (neutral grip) with the arm long, reaching forward and down along the cable. The arm stays
 // straight: only the shoulder blade moves, drawing back and down from a forward, lifted reach, so the handle travels a
@@ -8,7 +8,7 @@ const P = require('./families/b8-33');
 
 const ID = 'cable-single-arm-low-scapula-row';
 const meta = P.meta({
-  id: ID, name: 'Cable Single Arm Low Scapula Row', url: 'https://gymvisual.com/videos/16322-cable-single-arm-low-scapula-row.html',
+  id: ID, name: 'Cable Single Arm Low Scapula Row', url: '',
   aliases: ['Single-arm low cable scapular retraction', 'One-arm seated scap row', 'Straight-arm seated cable shoulder blade pull'],
   bodyPart: 'Back (mid trapezius, rhomboids)', secondary: ['Shoulders (rear)'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Box seat and foot plate'],
   mechanics: 'Isolation (shoulder blade)', plane: 'Sagittal', uni: true,

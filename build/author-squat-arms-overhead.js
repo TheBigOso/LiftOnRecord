@@ -1,5 +1,5 @@
-// Squat (arms overhead) (GymVisual animated GIF #2266, movement reference only; page not readable, movement from the name
-// and standard coaching): a bodyweight overhead squat. Feet about shoulder width, toes out 15 degrees, both arms straight
+// Squat (arms overhead):
+// a bodyweight overhead squat. Feet about shoulder width, toes out 15 degrees, both arms straight
 // overhead a little wider than the shoulders, palms forward. Sit down to about thighs-parallel keeping the chest up and the
 // arms in line with the trunk (they open a little further behind the ears as the trunk leans), heels down, pause, stand.
 // Squat solve from build/families/squat.js author (feet planted, knees tracking the toes) with an overhead arm function
@@ -10,7 +10,7 @@ const K = require('./families/b7-28');
 const M = require('./families/b8-54');
 const ID = 'squat-arms-overhead';
 const meta = M.meta({
-  id: ID, name: 'Squat (arms overhead)', url: 'https://gymvisual.com/animated-gifs/2266-squat-arms-overhead.html',
+  id: ID, name: 'Squat (arms overhead)', url: '',
   aliases: ['Bodyweight overhead squat', 'Overhead reach squat', 'Arms-up air squat'], bodyPart: 'Thighs', secondary: ['Hips', 'Shoulders', 'Back'], difficulty: 'Intermediate',
   mechanics: 'Compound (squat) with an overhead arm hold', camera: 'threeQuarter',
   muscles: { target: ['quads*', 'glute_max*'], synergist: ['adductors*', 'hamstrings*', 'calves*', 'spinal_extensors*'], stabilizer: ['core', 'glute_med*', 'upper_traps*', 'serratus*', 'lat_deltoid*', 'ant_deltoid*'] },

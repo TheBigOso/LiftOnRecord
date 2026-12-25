@@ -1,5 +1,5 @@
-// Dumbbell Single Arm Alternate Decline Bench Press (GymVisual #11826; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): lying on a decline bench (about 25 degrees, head low, feet
+// Dumbbell Single Arm Alternate Decline Bench Press:
+// lying on a decline bench (about 25 degrees, head low, feet
 // hooked under the roller) with a dumbbell in each hand pressed up over the lower chest, palms toward the feet. One arm at a
 // time: the right dumbbell lowers to the side of the lower chest (elbow about 50 degrees from the body, forearm vertical) and
 // presses back up while the left arm holds straight; then the left. Bilateral (both sides authored). Built on the g3-benches
@@ -21,7 +21,7 @@ const TT = [0, ...tl.phases.map((p) => p.end)];
 const on = (lo, bo, pr) => [lo, bo, pr], hold = (v) => [v, v, v];
 const act = (base, r, l, end) => [base, base, ...r, ...l, end ?? base];
 const meta = G.mkMeta('dumbbell-decline-fly', {
-  id: 'dumbbell-single-arm-alternate-decline-bench-press', name: 'Dumbbell Single Arm Alternate Decline Bench Press', url: 'https://gymvisual.com/videos/11826-dumbbell-single-arm-alternate-decline-bench-press.html',
+  id: 'dumbbell-single-arm-alternate-decline-bench-press', name: 'Dumbbell Single Arm Alternate Decline Bench Press', url: '',
   aliases: ['Alternating decline dumbbell press', 'Decline dumbbell press, one arm at a time', 'Alternate decline dumbbell bench press'],
   exercise: { equipment: ['Decline bench', 'Dumbbells'], mechanics: 'Compound (press)', laterality: 'Alternating', authoredSide: 'bilateral', difficulty: 'Intermediate',
     muscles: { target: ['pec_r', 'pec_l'], synergist: ['triceps_r', 'triceps_l', 'ant_deltoid_r', 'ant_deltoid_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'serratus_r', 'serratus_l', 'biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['pec_r', 'pec_l'] } },

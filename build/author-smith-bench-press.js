@@ -1,4 +1,4 @@
-// Smith Bench Press (GymVisual "Smith Bench Press"): flat bench press in a Smith machine. Same lying base as the barbell
+// Smith Bench Press: flat bench press in a Smith machine. Same lying base as the barbell
 // bench press (glutes on the seat, upper back and head on the pad, shoulder blades drawn back and down, feet planted).
 // The bench sits square under the vertical rails so the bar comes down on the middle of the chest, 10 cm toward the feet
 // from the shoulder joints, and goes back up the same line (no J curve: the rails fix the path) to nearly straight arms.

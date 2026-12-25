@@ -7,14 +7,6 @@
    "Lying straight-arm pullover",
    "DB straight arm pullover"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "043312",
-   "title": "Dumbbell Straight Arm Pullover",
-   "url": "https://gymvisual.com/videos/5278-dumbbell-straight-arm-pullover.html",
-   "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #043312, Dumbbell Straight Arm Pullover, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5278-dumbbell-straight-arm-pullover.html"
-   },
    {
     "id": "teixeira2022",
     "title": "Teixeira, Gomes, da Silva, Magalhães and Marchetti 2022, differences between pullover and pulldown exercises on maximal isometric force and myoelectric activity in recreationally-trained men (Int J Exerc Sci 15(4):797-807; PMC9362894)",

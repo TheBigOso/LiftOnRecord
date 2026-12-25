@@ -1,5 +1,5 @@
-// Band twist (GymVisual #8556; movement reference only, the page could not be read here, so the movement follows the name
-// and standard coaching: a standing horizontal band rotation, the band version of a cable horizontal woodchop). Standing
+// Band twist.
+// Standing
 // side-on to a rack upright with the band tied at chest height on the athlete's right (authored right; the player
 // mirrors for the left). Feet a little wider than the hips, knees soft (planted leg contacts). Both hands on the handle,
 // arms long in front of the chest. Start turned toward the anchor; turn away across the body to the left at chest height
@@ -10,7 +10,7 @@ const D = require('./families/b7-09');
 const B5 = require('./families/b5-bandcore');
 
 const meta = D.mkMeta('band-twist-up-down', {
-  id: 'band-twist', name: 'Band twist', url: 'https://gymvisual.com/videos/8556-band-twist-male.html',
+  id: 'band-twist', name: 'Band twist', url: '',
   aliases: ['Band horizontal woodchop', 'Standing band rotation', 'Band trunk twist'],
   exercise: { bodyPart: 'Waist (obliques)', plane: 'Transverse' },
   labels: ['Arms long toward the anchor', 'Turn away', 'Pause', 'Turn back slowly', 'Reset'],

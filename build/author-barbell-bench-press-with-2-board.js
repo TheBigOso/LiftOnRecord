@@ -1,5 +1,5 @@
-// Barbell Bench Press with 2 board (GymVisual #10136; page not readable here, movement from the name and standard
-// coaching): flat barbell bench press (glutes on the seat, upper back and head on the pad, shoulder blades set, feet
+// Barbell Bench Press with 2 board:
+// flat barbell bench press (glutes on the seat, upper back and head on the pad, shoulder blades set, feet
 // planted), overhand grip 78 cm between the handle centres, with two stacked 2x6 boards (7.6 cm) lying along the lower
 // breastbone. The bar lowers onto the top of the boards, pauses there briefly and is pressed back up over the shoulders:
 // a shortened range that overloads the lockout. Bilateral. Family b8-40.js boardPress (b5-bbpress lyingPress + b7-11

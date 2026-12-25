@@ -7,14 +7,6 @@
       "One-arm incline dumbbell bench press",
       "Unilateral incline dumbbell press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13789",
-      "title": "Dumbbell Incline One Arm Press",
-      "url": "https://gymvisual.com/videos/13789-dumbbell-incline-one-arm-press.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -177,11 +169,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13789, Dumbbell Incline One Arm Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/13789-dumbbell-incline-one-arm-press.html"
-      },
       {
         "id": "rodriguez2020",
         "title": "Rodríguez-Ridao, Antequera-Vique, Martín-Fuentes and Muyor 2020, effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid and triceps brachii during the bench press exercise (Int J Environ Res Public Health 17(19):7339; PMC7579505)",

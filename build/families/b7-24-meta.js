@@ -5,11 +5,11 @@ const META = path.join(__dirname, '../meta');
 
 // sources already used in the repo, by id
 const SRC = {};
-for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !SRC[s.id]) SRC[s.id] = s; } catch (e) { /* skip */ } }
+for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !SRC[s.id]) SRC[s.id] = s; } catch (e) { /* skip */ } }
 const src = (...ids) => ids.map((id) => { if (!SRC[id]) throw new Error(`no source ${id}`); return SRC[id]; });
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
-const LISTING = 'Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.';
-const gv = (num, slug, name) => ({ id: 'gymvisual', title: `GymVisual #${num}, ${name} (male), video (movement reference only; page not readable here)`, url: `https://gymvisual.com/videos/${num}-${slug}-male.html` });
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
+const LISTING = 'Page could not be read; the movement is taken from the exercise name and standard coaching.';
+const gv = (num, slug, name) => ({ id: 'movement-reference', title: `${name} (male), video (movement reference only; page not readable here)`, url: '' });
 const both = (...m) => m.flatMap((x) => (x === 'core' ? ['core'] : [`${x}_r`, `${x}_l`]));
 const CAMERA = { default: 'threeQuarter', presets: { threeQuarter: { yaw: -45, pitch: 12, label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 0, pitch: 6, label: 'Side' }, back: { yaw: -120, pitch: 18, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } };
 const CAMERA_FRONT = { default: 'threeQuarter', presets: Object.assign({}, CAMERA.presets, { threeQuarter: { yaw: 50, pitch: 14, label: '3/4' } }) }; // wall behind the athlete
@@ -23,11 +23,11 @@ const act = (out, muscles, pts) => { for (const m of muscles) out[m] = pts.map((
 const notes = (o) => { const out = {}; for (const [k, v] of Object.entries(o)) { if (k === 'core' || /_(r|l)$/.test(k)) out[k] = v; else { out[`${k}_r`] = v; out[`${k}_l`] = v; } } return out; };
 
 function build(o) {
-  const slug = o.url.match(/videos\/\d+-(.*)-male\.html/)[1], num = o.url.match(/videos\/(\d+)-/)[1];
+  const slug = (o.url.match(/videos\/\d+-(.*)-male\.html/) || [])[1], num = (o.url.match(/videos\/(\d+)-/) || [])[1];
   return {
     exercise: {
       id: o.id, name: o.name, aliases: o.aliases,
-      reference: { source: 'GymVisual', productRef: num, title: `${o.name} (male)`, url: o.url, listing: LISTING, note: NOTE },
+      reference: { source: '', productRef: num, title: `${o.name} (male)`, url: o.url, listing: LISTING, note: NOTE },
       type: 'Strength', bodyPart: o.bodyPart, secondaryBodyParts: o.secondary, equipment: o.equipment, difficulty: o.difficulty || 'Beginner',
       mechanics: o.mechanics, plane: o.plane || 'Sagittal', laterality: o.laterality || 'Bilateral, symmetric', authoredSide: o.side || 'bilateral',
       muscles: o.muscles, breathing: o.breathing, prescription: o.prescription, cues: o.cues, mistakes: o.mistakes, kinematics: o.kinematics,
@@ -50,7 +50,7 @@ const E = [];
 
 /* 1. Hands Release Push-up */
 E.push(build({
-  id: 'hands-release-push-up', name: 'Hands Release Push-up', url: 'https://gymvisual.com/videos/11374-hands-release-push-up-male.html',
+  id: 'hands-release-push-up', name: 'Hands Release Push-up', url: '',
   aliases: ['Hand-release push-up', 'HRPU', 'Release push-up', 'T push-up (hands off the floor)'],
   bodyPart: 'Back', secondary: ['Chest', 'Upper Arms', 'Front of the shoulders', 'Core'], equipment: ['Body weight', 'Exercise mat (optional)'],
   mechanics: 'Compound (shoulder, elbow and shoulder blades)', difficulty: 'Intermediate',
@@ -77,7 +77,7 @@ E.push(build({
 
 /* 2. Bent Over Back Extension Scapula Adduction */
 E.push(build({
-  id: 'bent-over-back-extension-scapula-adduction', name: 'Bent Over Back Extension Scapula Adduction', url: 'https://gymvisual.com/videos/20047-bent-over-back-extension-scapula-adduction-male.html',
+  id: 'bent-over-back-extension-scapula-adduction', name: 'Bent Over Back Extension Scapula Adduction', url: '',
   aliases: ['Bent-over W raise', 'Hinge back extension with shoulder blade squeeze', 'Bent-over scapular retraction'],
   bodyPart: 'Back', secondary: ['Lower back', 'Hamstrings', 'Rear shoulders'], equipment: ['Body weight'], mechanics: 'Compound (hip and trunk extension, shoulder blade retraction)',
   muscles: { target: both('rhomboids_midtrap', 'spinal_extensors'), synergist: both('post_deltoid', 'infraspinatus', 'glute_max', 'hamstrings'), stabilizer: ['core', ...both('upper_traps', 'quads')], lengthened: both('hamstrings') },
@@ -99,7 +99,7 @@ E.push(build({
 
 /* 3. Bodyweight Standing Scapula Row */
 E.push(build({
-  id: 'bodyweight-standing-scapula-row', name: 'Bodyweight Standing Scapula Row', url: 'https://gymvisual.com/videos/15376-bodyweight-standing-scapula-row-male.html',
+  id: 'bodyweight-standing-scapula-row', name: 'Bodyweight Standing Scapula Row', url: '',
   aliases: ['Standing scapular row', 'Straight-arm scapula row', 'Scap row (standing)', 'Standing scapular retraction with arms forward'],
   bodyPart: 'Back', secondary: ['Rear shoulders'], equipment: ['Body weight'], mechanics: 'Isolation (shoulder blade retraction and protraction)',
   muscles: { target: both('rhomboids_midtrap'), synergist: both('post_deltoid', 'serratus'), stabilizer: ['core', ...both('upper_traps')] },
@@ -129,7 +129,7 @@ const wallSitCommon = (o) => build(Object.assign({
   checks: { stillJoints: ['pelvis'], plantedContacts: [], measure: { name: 'kneeFlexion', min: 0, max: 180 } },
 }, o));
 E.push(wallSitCommon({
-  id: 'double-heel-lift-sit-against-wall', name: 'Double Heel Lift Sit against Wall', url: 'https://gymvisual.com/videos/20152-double-heel-lift-sit-against-wall-male.html',
+  id: 'double-heel-lift-sit-against-wall', name: 'Double Heel Lift Sit against Wall', url: '',
   aliases: ['Wall sit calf raise', 'Wall sit heel raise (both feet)', 'Wall squat heel lift', 'Bodyweight calf raise wall sit'],
   breathing: { pattern: 'Breathe steadily: out as the heels lift, in as they lower.', cadence: 'About 1 s up, 0.5 s pause, 1 s down' },
   cues: [cue('c1', 'setup', 'Back flat on the wall, slide down until the thighs are nearly level, feet hip width and under the knees; hands on the thighs.'), cue('c2', 'lift', 'Breathe out and lift both heels, pressing through the balls of the feet.'), cue('c3', 'lower', 'Breathe in and lower the heels to the floor; thighs and back stay put.'), cue('c4', 'repeat', 'Lift again, keeping the sit the whole set.')],
@@ -140,7 +140,7 @@ E.push(wallSitCommon({
   guides: [{ id: 'heelPath', kind: 'path', joint: 'ankle_r', from: 0.8, to: 1.8, label: 'Heels rise about the balls of the feet' }],
 }));
 E.push(wallSitCommon({
-  id: 'alternate-heel-tap-sit-against-wall', name: 'Alternate Heel Tap Sit against Wall', url: 'https://gymvisual.com/videos/20144-alternate-heel-tap-sit-against-wall-male.html',
+  id: 'alternate-heel-tap-sit-against-wall', name: 'Alternate Heel Tap Sit against Wall', url: '',
   aliases: ['Wall sit alternating heel raise', 'Wall sit single heel lifts', 'Alternating heel taps in a wall sit'], laterality: 'Alternating (both sides in the loop)',
   breathing: { pattern: 'Breathe steadily; out on each lift.', cadence: 'About 0.8 s per lift, one side then the other' },
   cues: [cue('c1', 'setup', 'Back flat on the wall, slide down until the thighs are nearly level, feet hip width under the knees; hands on the thighs.'), cue('c2', 'right', 'Lift the right heel high, then tap it back down.'), cue('c3', 'left', 'Lift the left heel high, then tap it back down.'), cue('c4', 'repeat', 'Keep alternating; hips and back stay still on the wall.')],
@@ -161,7 +161,7 @@ const armCalf = (o) => build(Object.assign({
   checks: { plantedContacts: [], measure: { name: 'rootTravel', min: 0, max: 99 } },
 }, o));
 E.push(armCalf({
-  id: 'calf-raise-internal-external-arms-rotation', name: 'Calf Raise Internal External Arms Rotation', url: 'https://gymvisual.com/videos/21226-calf-raise-internal-external-arms-rotation-male.html',
+  id: 'calf-raise-internal-external-arms-rotation', name: 'Calf Raise Internal External Arms Rotation', url: '',
   aliases: ['Calf raise with arm rotations', 'Goalpost calf raise', 'Heel raise with shoulder external rotation'], secondary: ['Shoulders', 'Upper back'],
   muscles: { target: both('calves'), synergist: both('infraspinatus', 'post_deltoid', 'lat_deltoid'), stabilizer: ['core', ...both('rhomboids_midtrap', 'quads', 'glute_med')] },
   breathing: { pattern: 'Breathe out as you rise and turn the arms up, in as you lower and turn them down.', cadence: 'About 1 s up, 0.8 s pause, 1.8 s down' },
@@ -174,7 +174,7 @@ E.push(armCalf({
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.8, to: 1.8, label: 'Forearm turns up about the elbow' }, { id: 'heelPath', kind: 'path', joint: 'ankle_r', from: 0.8, to: 1.8, label: 'Heel rises about the ball of the foot' }],
 }));
 E.push(armCalf({
-  id: 'standing-calf-raise-with-arms-circle', name: 'Standing Calf Raise with Arms Circle', url: 'https://gymvisual.com/videos/21232-standing-calf-raise-with-arms-circle-male.html',
+  id: 'standing-calf-raise-with-arms-circle', name: 'Standing Calf Raise with Arms Circle', url: '',
   aliases: ['Calf raise with arm circles', 'Heel raise arm circles', 'T-arm calf raise circles'], secondary: ['Shoulders'],
   muscles: { target: both('calves'), synergist: both('lat_deltoid', 'ant_deltoid', 'post_deltoid'), stabilizer: ['core', ...both('upper_traps', 'quads', 'glute_med')] },
   breathing: { pattern: 'Breathe out as you rise, in as you lower; keep breathing with the circles.', cadence: 'About 1 s up, 0.8 s pause, 1.8 s down; about one arm circle per second' },
@@ -188,7 +188,7 @@ E.push(armCalf({
 
 /* 8. Standing Single Leg Concentration Calf Raise */
 E.push(build({
-  id: 'standing-single-leg-concentration-calf-raise', name: 'Standing Single Leg Concentration Calf Raise', url: 'https://gymvisual.com/videos/23060-standing-single-leg-concentration-calf-raise-male.html',
+  id: 'standing-single-leg-concentration-calf-raise', name: 'Standing Single Leg Concentration Calf Raise', url: '',
   aliases: ['Slow single-leg calf raise', 'Single-leg calf raise with a squeeze', 'Concentration heel raise'], laterality: 'Unilateral', side: 'right',
   bodyPart: 'Calves', secondary: ['Core'], equipment: ['Body weight', 'Wall (one hand for balance)'], mechanics: 'Isolation (ankle plantarflexion)', difficulty: 'Intermediate',
   muscles: { target: ['calves_r'], synergist: [], stabilizer: ['glute_med_r', 'quads_r', 'core'] },
@@ -219,7 +219,7 @@ const tib = (o) => build(Object.assign({
   checks: { stillJoints: ['pelvis'], plantedContacts: [], measure: { name: 'rootTravel', min: 0, max: 0.5 } },
 }, o));
 E.push(tib({
-  id: 'standing-tibialis-raise-wall-supported', name: 'Standing Tibialis Raise Wall Supported', url: 'https://gymvisual.com/videos/21503-standing-tibialis-raise-wall-supported-male.html',
+  id: 'standing-tibialis-raise-wall-supported', name: 'Standing Tibialis Raise Wall Supported', url: '',
   aliases: ['Wall tib raise', 'Tibialis raise (back on the wall)', 'Wall toe raise', 'Bodyweight tibialis raise wall supported'],
   cues: [cue('c1', 'setup', 'Lean the back and hips on a wall, feet hip width and about a foot length out from it, legs straight.'), cue('c2', 'lift', 'Pull the toes and the balls of the feet up toward the shins as high as you can; heels stay down.'), cue('c3', 'hold', 'Hold the top for a moment.'), cue('c4', 'lower', 'Lower the toes slowly, just touching the floor before the next rep.')],
   mistakes: [mis('m1', 'Heels lifting or the body sliding', 'Keep the heels planted and the back on the wall.'), mis('m2', 'Slapping the toes down', 'Lower slowly.'), mis('m3', 'Bending the knees', 'Legs straight; the work is at the ankles.')],
@@ -230,7 +230,7 @@ E.push(tib({
   guides: [{ id: 'toePath', kind: 'path', joint: 'toe_r', from: 0.6, to: 1.6, label: 'Toes lift about the heel' }],
 }));
 E.push(tib({
-  id: 'standing-floor-tibialis-raise-wall-supported', name: 'Standing Floor Tibialis Raise Wall Supported', url: 'https://gymvisual.com/videos/23696-standing-floor-tibialis-raise-wall-supported-male.html',
+  id: 'standing-floor-tibialis-raise-wall-supported', name: 'Standing Floor Tibialis Raise Wall Supported', url: '',
   aliases: ['Standing toe raise facing a wall', 'Floor tib raise with hand support', 'Standing dorsiflexion raise'],
   cues: [cue('c1', 'setup', 'Stand tall facing a wall, feet hip width, fingertips resting on the wall at chest height.'), cue('c2', 'lift', 'Shift a touch onto the heels and pull the toes and balls of the feet up as high as you can.'), cue('c3', 'hold', 'Hold the top for a moment; hips stay over the heels.'), cue('c4', 'lower', 'Lower the toes slowly to the floor.')],
   mistakes: [mis('m1', 'Hips swinging far back', 'A small shift onto the heels is enough; use the wall for balance.'), mis('m2', 'Slapping the toes down', 'Lower slowly.'), mis('m3', 'Bending at the hips', 'Stand tall.')],
@@ -245,5 +245,5 @@ E.push(tib({
 module.exports = { E };
 if (require.main === module) {
   const only = new Set(process.argv.slice(2));
-  for (const m of E) { if (only.size && !only.has(m.exercise.id)) continue; const s = JSON.stringify(m, null, 1); if (/\u00a7/.test(s)) throw new Error('section symbol'); fs.writeFileSync(path.join(META, `${m.exercise.id}.json`), s + '\n'); console.log('meta', m.exercise.id); }
+  for (const m of E) { if (only.size && !only.has(m.exercise.id)) continue; const s = JSON.stringify(require('../clean-meta')(m), null, 1); if (/\u00a7/.test(s)) throw new Error('section symbol'); fs.writeFileSync(path.join(META, `${m.exercise.id}.json`), s + '\n'); console.log('meta', m.exercise.id); }
 }

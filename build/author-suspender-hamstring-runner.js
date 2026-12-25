@@ -1,13 +1,13 @@
 // Supine leg curls with the heels in suspension foot cradles, one leg at a time (b8-48 heelCurl, from b7-18 heelBridge):
 // lying on the back, heels in cradles hanging from a pull-up bar above the feet, palms on the floor beside the hips, hips
 // lifted. Each key solves root x / y / pitch and the neck so the upper back rests on the floor and the head on the mat,
-// with the strapped heels on their strap spheres. Three variants (movement from the names and standard coaching; the
-// GymVisual pages could not be read here):
-//  - suspender-hamstring-runner (GymVisual #16164): hips held high, the legs "run": one heel pulls in while the other
+// with the strapped heels on their strap spheres. Three variants:
+// 
+//  - suspender-hamstring-runner: hips held high, the legs "run": one heel pulls in while the other
 //    pushes out, alternating at a steady rhythm.
-//  - ring-alternate-reverse-curl (GymVisual #18383): hips lifted, one heel curls in and back out with a short squeeze
+//  - ring-alternate-reverse-curl: hips lifted, one heel curls in and back out with a short squeeze
 //    while the other leg stays long in its strap, then the other side; slow and controlled.
-//  - ring-single-leg-curl-with-towel (GymVisual #18607): only the right heel is in a cradle; the left leg is held up in a
+//  - ring-single-leg-curl-with-towel: only the right heel is in a cradle; the left leg is held up in a
 //    tabletop; a folded towel lies under the upper back; the right heel curls in and out (authored on the right).
 const L = require('./lib');
 const { V, R, r1 } = L;
@@ -29,7 +29,7 @@ const common = {
   safety: { cautions: ['Check the anchor and the straps before each set.', 'Hamstring cramp: lower the hips and rest (clinical opinion).'], modify: ['Hips on the floor.'], regressions: ['Both heels together (suspension leg curl).'], progressions: ['Slower lowering.', 'Single-leg curls.'] },
 };
 const spec = RUN ? {
-  name: 'Suspender Hamstring Runner', url: 'https://gymvisual.com/videos/16164-suspender-hamstring-runner-female.html', side: 'bilateral', laterality: 'Alternating',
+  name: 'Suspender Hamstring Runner', url: '', side: 'bilateral', laterality: 'Alternating',
   aliases: ['Suspension hamstring runner', 'TRX hamstring runner', 'Suspended alternating leg curl'], bodyPart: 'Thighs (hamstrings)', secondary: ['Glutes', 'Core'],
   breathing: ['Breathe steadily with the rhythm.', 'About 0.7 s per stride'],
   rx: { sets: '3', reps: '10-20 strides per leg', tempo: 'steady', progression: 'More strides, hips higher' },
@@ -44,7 +44,7 @@ const spec = RUN ? {
   mistakes: [['Hips dropping', 'Keep pushing the hips up throughout.'], ['Pelvis rocking side to side', 'Brace and keep the hips level.'], ['Feet swinging wide', 'Pull straight in and push straight out.'], ['Rushing', 'Keep each stride controlled.']],
   kin: [['Knee flexion', 'Each knee bends to about 100 degrees as the other straightens (standard technique)', []], ['Hip', 'Hips stay lifted off the floor throughout (McAllister 2014)', ['mcallister2014']], ['Straps', 'Each heel moves on its strap arc (geometry)', []]],
 } : SINGLE ? {
-  name: 'Ring Single Leg Curl with towel', url: 'https://gymvisual.com/videos/18607-ring-single-leg-curl-with-towel.html', side: 'right', laterality: 'Unilateral',
+  name: 'Ring Single Leg Curl with towel', url: '', side: 'right', laterality: 'Unilateral',
   aliases: ['Single-leg ring hamstring curl', 'One-leg suspension leg curl', 'Ring single leg curl'], bodyPart: 'Thighs (hamstrings)', secondary: ['Glutes', 'Core'],
   breathing: ['Breathe out as the heel pulls in, breathe in as the leg straightens.', 'About 1.2 s in, short squeeze, 2 s out'],
   rx: { sets: '3', reps: '6-10 per leg', tempo: '1-1-2-0', progression: 'Slower lowering' },
@@ -58,7 +58,7 @@ const spec = RUN ? {
   mistakes: [['Hips dropping as the leg extends', 'Keep the hips up until the leg is long.'], ['Pelvis twisting toward the free leg', 'Keep both hip bones level.'], ['Free leg swinging', 'Hold it still in the tabletop.'], ['Rushing the lowering', 'Take about 2 s out.']],
   kin: [['Knee flexion', 'Right knee bends to about 100-110 degrees (standard technique)', []], ['Hip', 'Hips lifted throughout (McAllister 2014)', ['mcallister2014']], ['Straps', 'One strap; the heel moves on its strap arc (geometry)', []], ['Free leg', 'Left hip and knee at about 90 degrees (standard technique)', []]],
 } : {
-  name: 'Ring Alternate Reverse Curl', url: 'https://gymvisual.com/videos/18383-ring-alternate-reverse-curl.html', side: 'bilateral', laterality: 'Alternating',
+  name: 'Ring Alternate Reverse Curl', url: '', side: 'bilateral', laterality: 'Alternating',
   aliases: ['Ring alternating leg curl', 'Alternating straight-hip ring curl', 'Ring alternate hamstring curl'], bodyPart: 'Hips (glutes and hamstrings)', secondary: ['Hamstrings', 'Core'],
   muscles: { target: ['hamstrings*', 'glute_max*'], synergist: ['calves*'], stabilizer: ['spinal_extensors*', 'core', 'obliques*', 'triceps*'] },
   breathing: ['Breathe out as each heel pulls in, breathe in as it goes back out.', 'About 1 s in, short squeeze, 1.3 s out per leg'],

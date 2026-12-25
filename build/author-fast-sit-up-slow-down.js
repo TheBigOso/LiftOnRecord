@@ -1,5 +1,5 @@
-// Fast Sit-up Slow Down (GymVisual 19008, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Supine, knees bent about 90 degrees, feet anchored (planted contacts), arms reaching forward
+// Fast Sit-up Slow Down.
+// Supine, knees bent about 90 degrees, feet anchored (planted contacts), arms reaching forward
 // over the knees. Sit up quickly (0.8 s), pause, then roll back down slowly over about three seconds (eccentric emphasis).
 // Body keys from b6-17 sitUpBody; the straight arms are aimed at a fixed angle from the floor in each key (b7-40 armsAt).
 const L = require('./lib');

@@ -1,5 +1,5 @@
-// Dumbbell Lying Straight Arm Press on Floor (GymVisual #20490; page not readable here, movement from the name and standard
-// coaching: the lying serratus press or "dumbbell punch"): lying on the mat, knees bent and feet flat (planted leg contacts),
+// Dumbbell Lying Straight Arm Press on Floor:
+// lying on the mat, knees bent and feet flat (planted leg contacts),
 // a dumbbell in each hand held over the shoulders on straight arms, palms toward the feet. With the elbows kept straight the
 // dumbbells are pushed toward the ceiling by spreading the shoulder blades apart (protraction, about 6 degrees back to 22
 // forward at the clavicle), held, then lowered by letting the blades sink back to the floor. Bilateral. Lying base from

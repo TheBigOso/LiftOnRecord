@@ -1,5 +1,5 @@
-// Kneeling Alternating Leg Lift Crossover (GymVisual #21382; page not readable here, movement from the name and standard
-// coaching): on all fours, the right leg straightens and lifts back to about hip height, sweeps across behind the left
+// Kneeling Alternating Leg Lift Crossover:
+// on all fours, the right leg straightens and lifts back to about hip height, sweeps across behind the left
 // leg (hip adduction of the straight leg) and back out, then bends and sets the knee down; then the left. Bilateral.
 // All-fours base and straight-leg kick from author-straight-leg-kickback-kneeling.js; the left side is the mirror.
 const B = require('./families/b8-53');

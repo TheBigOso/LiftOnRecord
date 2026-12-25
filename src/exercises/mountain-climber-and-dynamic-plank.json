@@ -11,14 +11,6 @@
       "Commando plank to mountain climber",
       "Up-down plank climber combo"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17064",
-      "title": "Mountain Climber and Dynamic Plank",
-      "url": "https://gymvisual.com/videos/17064-mountain-climber-and-dynamic-plank-female.html",
-      "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17064, Mountain Climber and Dynamic Plank, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17064-mountain-climber-and-dynamic-plank-female.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

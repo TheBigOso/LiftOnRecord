@@ -1,11 +1,11 @@
-// Prone Cervical Extension (GymVisual #11790; page not readable here, movement from the name and standard coaching):
+// Prone Cervical Extension:
 // lying face down on a mat, arms along the sides with the palms up, the forehead resting on a folded towel. Keeping the
 // chin gently tucked and the eyes on the floor, lift the head off the towel by extending the neck (split between the C7
 // and C1 channels), hold briefly, lower. Only the head moves. A neck-extensor strengthening exercise. Built with b8-57
 // proneNeck (g3attach proneLie).
 const B = require('./families/b8-57');
 const meta = B.bm({
-  id: 'prone-cervical-extension', name: 'Prone Cervical Extension', url: 'https://gymvisual.com/videos/11790-prone-cervical-extension.html',
+  id: 'prone-cervical-extension', name: 'Prone Cervical Extension', url: '',
   aliases: ['Prone neck extension', 'Prone head lift', 'Face-down neck extension'], bodyPart: 'Neck', secondary: ['Upper back'],
   mechanics: 'Isolation (cervical extension)', camera: 'side', side: 'bilateral', sources: [],
   muscles: { target: ['upper_traps*'], synergist: ['spinal_extensors*'], stabilizer: ['rhomboids_midtrap*', 'core'] },

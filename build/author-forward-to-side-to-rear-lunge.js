@@ -1,4 +1,4 @@
-// Forward to Side to Rear Lunge (GymVisual #9214; page not readable here, movement from the name and standard coaching):
+// Forward to Side to Rear Lunge:
 // the three-direction lunge on one leg, hands on the hips. The right foot steps forward into a forward lunge (left heel
 // rolling up onto the ball) and pushes back to standing; then steps out to the side into a side lunge (left leg straight,
 // both heels down) and pushes back; then steps straight back into a reverse lunge (left knee bent over the left foot,
@@ -83,7 +83,7 @@ set('Side lunge', 'setup', 'Feet together'); set('Side lunge', 'peak', `75 cm be
 set('Rear lunge', 'setup', 'Feet together'); set('Rear lunge', 'peak', `80 cm step back; front (left) knee ≈${Math.round(F.kneeOf(Wr, 'l'))}°, back knee ≈${Math.round(F.kneeOf(Wr, 'r'))}°`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(W0))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wf))}° forward, ≈${Math.round(F.trunkLean(Ws))}° side, ≈${Math.round(F.trunkLean(Wr))}° rear`);
 set('Tempo', 'setup', 'Stand 0.6 s'); set('Tempo', 'peak', 'Each lunge: step 0.8 s, 1 s down, 0.3 s pause, 0.75 s up, step back about 0.85 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const pk = Math.max(F.kneeOf(Wf, 'r'), F.kneeOf(Ws, 'r'), F.kneeOf(Wr, 'l'));
 require('./families/b6-14').fitMeasure(ex, 'kneeFlexion', 4);
 require('./families/b6-14').wrapPoses(poses);

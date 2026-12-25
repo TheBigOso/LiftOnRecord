@@ -1,4 +1,4 @@
-// Dumbbell Lying Biceps Curl (GymVisual #035012, lying supine curl): lying on the back on a flat bench (glutes, upper back
+// Dumbbell Lying Biceps Curl: lying on the back on a flat bench (glutes, upper back
 // and head on the pad; the batch 3 flat-bench lying base), feet planted. The arms hang below
 // the bench out to the sides (shoulders extended and a little abducted so the plates clear the floor on a 45 cm bench), palms
 // toward the feet (supinated). Both forearms curl up about the elbow hinge toward the shoulders while the upper arms stay where

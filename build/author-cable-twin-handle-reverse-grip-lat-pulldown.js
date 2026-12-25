@@ -1,4 +1,4 @@
-// Cable Twin Handle Reverse Grip Lat Pulldown (GymVisual 25069; movement reference only, the page could not be read):
+// Cable Twin Handle Reverse Grip Lat Pulldown:
 // seated on the end of a flat bench under a high pulley, feet flat (planted leg contacts). Two D-handles clipped to the
 // one cable (one 'handle' prop per hand on the same pulley), held underhand (palms facing back toward the lifter) about
 // shoulder width. From the arms long overhead with the shoulder blades lifted, the shoulder blades draw down and the
@@ -14,7 +14,7 @@ const ID = 'cable-twin-handle-reverse-grip-lat-pulldown', BASE = 'cable-reverse-
 const meta = M.meta(M.LAT_BASE({
   id: ID, name: 'Cable Twin Handle Reverse Grip Lat Pulldown',
   aliases: ['Dual D-handle underhand pulldown', 'Twin-handle supinated lat pulldown', 'Reverse-grip pulldown with two handles'],
-  ref: K.ref('https://gymvisual.com/videos/25069-cable-twin-handle-reverse-grip-lat-pulldown.html', 'Cable Twin Handle Reverse Grip Lat Pulldown'),
+  ref: K.ref('', 'Cable Twin Handle Reverse Grip Lat Pulldown'),
   equipment: ['Cable machine (high pulley)', 'Two D-handles on one cable', 'Flat bench'],
   muscles: { target: ['lats*'], synergist: ['biceps*', 'rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'upper_traps*', 'spinal_extensors*'], lengthened: ['lats*'] },
   notes: { lats: 'Prime mover: pulls the upper arm down and back to the side.', biceps: 'Bends the elbow; the underhand grip gives the biceps a bigger share than an overhand grip (Lusk 2010 compared grips).', rhomboids_midtrap: 'Draw the shoulder blades down and together.', post_deltoid: 'Helps pull the arm back.', forearm_flexors: 'Grip the handles.', upper_traps: 'Steady the shoulder girdle; should not shrug.', spinal_extensors: 'Hold the chest up.', core: 'Braces the trunk.' },

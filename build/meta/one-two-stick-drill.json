@@ -7,14 +7,6 @@
       "Lateral 1-2 quick feet over sticks",
       "Lateral two-in stick shuffle"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "596513",
-      "title": "1 2 Stick Drill (male)",
-      "url": "https://gymvisual.com/animated-gifs/15237-1-2-stick-drill-male.html",
-      "listing": "Animated GIF; data sheet: body part Plyometrics, equipment Stick, exercise type Aerobic",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original. Some sources use the same name for a step-and-hold (stick the landing) drill; this module follows the GymVisual pattern: continuous lateral quick feet over floor sticks."
-    },
     "type": "Agility / quick-feet footwork",
     "bodyPart": "Lower body (calves, quadriceps)",
     "secondaryBodyParts": [
@@ -163,7 +155,6 @@
         "peak": "",
         "norm": "Quarter squat, roughly 30-45° held nearly constant (design estimate; no published norm)",
         "sources": [
-          "gymvisual",
           "fitwill"
         ]
       },
@@ -182,7 +173,6 @@
         "peak": "",
         "norm": "Slightly forward, chest up; shoulders not leaning toward the direction of travel",
         "sources": [
-          "gymvisual",
           "fitwill"
         ]
       },
@@ -192,7 +182,6 @@
         "peak": "2 (lead, then trail)",
         "norm": "Two quick contacts per gap, feet never cross",
         "sources": [
-          "gymvisual",
           "sklz"
         ]
       },
@@ -200,19 +189,15 @@
         "measure": "Marker spacing",
         "setup": "40 cm",
         "peak": "40 cm",
-        "norm": "About 30-40 cm (estimate from the reference); ladder squares about 40-45 cm",
-        "sources": [
-          "gymvisual"
-        ]
+        "norm": "About 30-40 cm (estimate); ladder squares about 40-45 cm",
+        "sources": []
       },
       {
         "measure": "Lateral travel per pass",
         "setup": "0 cm",
         "peak": "",
         "norm": "Row length plus one stance width",
-        "sources": [
-          "gymvisual"
-        ]
+        "sources": []
       },
       {
         "measure": "Contact rhythm",
@@ -243,11 +228,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #596513, 1 2 Stick Drill (male), animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/15237-1-2-stick-drill-male.html"
-      },
       {
         "id": "fitwill",
         "title": "Fitwill, 1 2 Stick Drill (same name, step-and-hold interpretation; posture cues and mistakes)",

@@ -1,4 +1,4 @@
-// Inverted Row under Table (GymVisual #19373; page not readable here, movement from the name and standard coaching):
+// Inverted Row under Table:
 // lying on the back under a sturdy table, chest under the long edge, hands holding the edge overhand a little wider than
 // the shoulders, heels on the floor and the body straight from the heels to the head. Pull the chest up to the edge,
 // squeezing the shoulder blades, and lower to long arms. The head stays under the tabletop. The hands stay fixed on the

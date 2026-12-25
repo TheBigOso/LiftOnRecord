@@ -11,14 +11,6 @@
       "Over-bench radial deviation curl (both arms)",
       "Thumbs-up wrist curl on a bench"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22772",
-      "title": "Dumbbell Over Bench Neutral Wrist Curl",
-      "url": "https://gymvisual.com/videos/22772-dumbbell-over-bench-neutral-wrist-curl.html",
-      "listing": "Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [],
@@ -141,11 +133,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22772, Dumbbell Over Bench Neutral Wrist Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22772-dumbbell-over-bench-neutral-wrist-curl.html"
-      },
       {
         "id": "ryu1991",
         "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

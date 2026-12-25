@@ -1,5 +1,5 @@
-// Wide Plank Side Tap (GymVisual 17796, movement reference only; the page could not be read, so the movement is read from the
-// name as a wide-hand high plank with alternating lateral foot taps). High plank with the hands wider than the shoulders,
+// Wide Plank Side Tap.
+// High plank with the hands wider than the shoulders,
 // feet together on the balls, body in one line. The right foot lifts, taps the floor out to the side and comes back, then
 // the left; hips stay level and square. Hands planted throughout; each foot is planted (weight 1) while home and released
 // (weight 0) for the tap, with its channels fitted to an IK solve at the tap point, so the switches are seamless (scheme of

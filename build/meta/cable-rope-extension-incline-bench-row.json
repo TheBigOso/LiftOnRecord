@@ -7,14 +7,6 @@
    "Incline bench rope row (low pulley)",
    "Prone incline cable row with rope"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3094",
-   "title": "Cable Rope Extension Incline Bench Row",
-   "url": "https://gymvisual.com/animated-gifs/3094-cable-rope-extension-incline-bench-row.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (middle back)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3094, Cable Rope Extension Incline Bench Row, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3094-cable-rope-extension-incline-bench-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

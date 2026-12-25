@@ -1,4 +1,4 @@
-// Cable Incline Close Grip Shoulder Press with V Bar (GymVisual 19660; movement reference only, page not readable):
+// Cable Incline Close Grip Shoulder Press with V Bar:
 // seated back on an adjustable bench set steep (about 65 degrees; back and head on the pad, feet planted: leg contacts)
 // facing a low pulley at the foot end. Both hands hold a V-handle (drawn with the cable 'bar' attachment, grip points
 // 16 cm apart, neutral grip: palms facing). From the handle just above the upper chest, elbows in front of the body, the
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-incline-close-grip-shoulder-press-with-v-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Incline Close Grip Shoulder Press with V Bar', url: 'https://gymvisual.com/videos/19660-cable-incline-close-grip-shoulder-press-with-v-bar-male.html',
+  id: ID, name: 'Cable Incline Close Grip Shoulder Press with V Bar', url: '',
   aliases: ['Incline cable V-handle press', 'Close-grip cable incline overhead press', 'Back-supported cable shoulder press (V-bar)'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Triceps', 'Upper chest'], equipment: ['Cable machine', 'V-handle', 'Adjustable bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (push)', plane: 'Sagittal',

@@ -1,4 +1,4 @@
-// Lever T Bar Reverse Grip Row (GymVisual 22808; movement reference only, the page could not be read): the standing
+// Machine T Bar Reverse Grip Row: the standing
 // plate-loaded T-bar row: standing over the lever on the platform, feet hip width and planted, knees bent about 25 degrees,
 // hip hinge with a flat back until the trunk is about 40 degrees above level. Hands underhand (palms forward) on the handles
 // turned across the lever end (prop kind 'lever_machine', type seated_row re-fitted: pivot low on the floor ahead, plates on the
@@ -8,8 +8,8 @@
 const B7 = require('./families/b7-01');
 const B8 = require('./families/b8-03');
 const meta = B7.metaFrom({
-  id: 'lever-t-bar-reverse-grip-row', name: 'Lever T Bar Reverse Grip Row', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/22808-lever-t-bar-reverse-grip-row.html',
+  id: 'lever-t-bar-reverse-grip-row', name: 'Machine T Bar Reverse Grip Row', base: 'lever-lying-t-bar-row',
+  url: '',
   aliases: ['Underhand T-bar row', 'Reverse T-bar row', 'Supinated-grip plate-loaded T-bar row', 'Lever reverse T-bar row'],
   cues: ['Stand on the platform over the lever, feet hip width; bend the knees, hinge at the hips with a flat back until the trunk is about 40 degrees above level and take the handles underhand (palms forward), arms hanging straight.',
     'Breathe out and row the handles up toward the lower ribs, elbows driving back close to the sides.',
@@ -42,4 +42,4 @@ B7.rowKin(RR, { grip: `Underhand on handles ${Math.round(2 * RR.arc.G0[2])} cm a
   for (const k of Object.keys(RR.ex.poses)) { const W = L.fk(RR.ex.poses[k], RR.ex.contacts); for (const s of ['r', 'l']) { const g = EQ.gripPoint(W, s, 'handle').p, pv = RR.M.toWorld(RR.M.P.pivot); pv[2] = g[2]; const c = EQ.segmentClear(W, pv, V8(g, pv), 2.5, { skip: /^(hand|thumb|forearm)_/ }); if (c.d < m.d) m = { d: +c.d.toFixed(2), id: c.id, k }; } }
   console.log('beam clearance', JSON.stringify(m)); if (m.d < 0) { console.error(`FAIL ${meta.exercise.id}: lever beam into the body`); process.exitCode = 1; } }
 function V8(g, pv) { const d = [pv[0] - g[0], pv[1] - g[1], 0], n = Math.hypot(d[0], d[1]); return [g[0] + d[0] / n * 12, g[1] + d[1] / n * 12, g[2]]; }
-console.log(require('./families/gear-g3m').summary('Lever T Bar Reverse Grip Row', RR));
+console.log(require('./families/gear-g3m').summary('Machine T Bar Reverse Grip Row', RR));

@@ -7,14 +7,6 @@
    "Partial push-up for reps",
    "Top-half push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20284",
-   "title": "Half Push-up Max Rep",
-   "url": "https://gymvisual.com/videos/20284-half-push-up-max-rep-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20284, Half Push-up Max Rep, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20284-half-push-up-max-rep-male.html"
-   },
    {
     "id": "kim2016",
     "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

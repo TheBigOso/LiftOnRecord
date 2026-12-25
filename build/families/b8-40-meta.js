@@ -1,6 +1,6 @@
 // Batch 8, package b8-40: metadata generator. Each spec derives build/meta/<id>.json from the meta of the closest
-// existing module (b7-12.js derive: same phases, timeline, activation and checks), then rewrites the names, the GymVisual
-// reference, equipment, cues, mistakes and whatever else differs. GymVisual is a movement reference only (the pages could
+// existing module (b7-12.js derive: same phases, timeline, activation and checks), then rewrites the names, the movement reference
+// reference, equipment, cues, mistakes and whatever else differs. The outside reference is a movement reference only (the pages could
 // not be read here; movements from the names and standard coaching). The authors fill the measured kinematics rows.
 // Run `node build/families/b8-40-meta.js [id ...]`.
 const fs = require('fs');
@@ -45,7 +45,7 @@ function write(id) {
     for (const [cls, list] of Object.entries(m.exercise.muscles)) if (f[cls]) for (const k of list) m.activation[k] = curve.map(([t, v]) => [t, +(v * f[cls]).toFixed(2)]);
   }
   if (extraTop) Object.assign(m, extraTop(m));
-  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 module.exports = { write, cues, mist, P5, STOP, ILLU };

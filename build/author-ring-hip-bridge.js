@@ -1,4 +1,4 @@
-// Ring Hip Bridge (GymVisual #15629; page not readable here, movement from the name and standard coaching): lying on the
+// Ring Hip Bridge: lying on the
 // back under a pull-up bar, the heels resting in suspension foot cradles (one strap per foot, src/gear/g3-bars.js
 // 'cradle') about 40 cm off the mat, knees bent about 90 degrees, arms beside the hips. Press the heels down into the
 // straps and lift the hips until knees, hips and shoulders line up, squeeze, lower. The straps hang straight down and the
@@ -13,7 +13,7 @@ const GB = require('./families/gear-g3-bars');
 const F = require('./families/b7-17');
 
 const meta = F.meta({
-  id: 'ring-hip-bridge', name: 'Ring Hip Bridge', url: 'https://gymvisual.com/videos/15629-ring-hip-bridge-male.html', refTitle: 'Ring Hip Bridge',
+  id: 'ring-hip-bridge', name: 'Ring Hip Bridge', url: '', refTitle: 'Ring Hip Bridge',
   aliases: ['Suspended hip bridge', 'Feet-in-straps glute bridge', 'Suspension trainer hip press'], bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Core'], equipment: ['Suspension straps with foot cradles', 'Pull-up bar (anchor)', 'Exercise mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max*', 'hamstrings*'], synergist: ['adductors*'], stabilizer: ['glute_med*', 'core', 'obliques*', 'spinal_extensors*', 'quads*'] },

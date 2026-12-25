@@ -1,4 +1,4 @@
-// Glute Bridge Hold with Kick (GymVisual #15985; page not readable here, movement from the name and standard coaching):
+// Glute Bridge Hold with Kick:
 // lift into a glute bridge (knees, hips and shoulders in one line) and hold it; keeping the pelvis high and level, kick
 // the right leg out straight and up (knee extends, the leg rises above the line of the other thigh), set the foot down,
 // then kick the left. Alternating, one kick per leg per loop, then lower. Hands planted beside the hips. Bridge solve:
@@ -7,7 +7,7 @@ const B = require('./families/b8-57');
 const { L, H, X, r1, deg, keys } = B;
 
 const meta = B.bm({
-  id: 'glute-bridge-hold-with-kick', name: 'Glute Bridge Hold with Kick', url: 'https://gymvisual.com/videos/15985-glute-bridge-hold-with-kick-female.html',
+  id: 'glute-bridge-hold-with-kick', name: 'Glute Bridge Hold with Kick', url: '',
   aliases: ['Glute bridge kick', 'Bridge hold alternating leg kicks', 'Hip bridge with leg kicks'],
   difficulty: 'Intermediate', mechanics: 'Isometric hip extension with alternating single-leg support', laterality: 'Bilateral, alternating',
   muscles: { target: ['glute_max*'], synergist: ['hamstrings*', 'glute_med*'], stabilizer: ['core', 'obliques*', 'quads*', 'hip_flexors*', 'spinal_extensors*'] },

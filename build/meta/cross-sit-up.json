@@ -7,14 +7,6 @@
    "Arms-crossed sit-up",
    "Sit-up with arms crossed on the chest"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22591",
-   "title": "Cross Sit-up",
-   "url": "https://gymvisual.com/videos/22591-cross-sit-up-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (rectus abdominis)",
   "secondaryBodyParts": [
@@ -130,11 +122,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22591, Cross Sit-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22591-cross-sit-up-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

@@ -1,11 +1,11 @@
-// Dumbbell One Arm Y Elevation (GymVisual #12399, page not readable here: movement from the name and standard coaching).
+// Dumbbell One Arm Y Elevation.
 // Standing tall, one light dumbbell in the right hand at the side, thumb forward; the straight arm rises forward and out,
 // about 45 degrees from the front, to a Y overhead (thumb up), then lowers slowly. The free arm hangs relaxed. A
 // one-arm standing Y raise (lower and upper trapezius, deltoid). Authored on the right; the player mirrors.
 const B = require('./families/b8-44');
 const { C, M, L } = B;
 const meta = B.meta({
-  id: 'dumbbell-one-arm-y-elevation', name: 'Dumbbell One Arm Y Elevation', url: 'https://gymvisual.com/animated-gifs/12399-dumbbell-one-arm-y-elevation.html',
+  id: 'dumbbell-one-arm-y-elevation', name: 'Dumbbell One Arm Y Elevation', url: '',
   aliases: ['Single-arm dumbbell Y raise', 'One-arm standing Y raise', 'Unilateral Y elevation'],
   bodyPart: 'Shoulders (deltoid, lower trapezius)', secondary: ['Upper back (trapezius)', 'Serratus anterior'], equipment: ['Dumbbell'], difficulty: 'Beginner',
   mechanics: 'Isolation (shoulder elevation)', plane: 'Frontal',

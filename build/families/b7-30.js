@@ -24,20 +24,19 @@ const REF = {
   'weighted-full-can-exercise': ['14659', 'Weighted Full Can Exercise (male)'],
   'lying-arms-slide': ['20218', 'Lying Arms Slide (male)'],
 };
-const urlOf = (id) => `https://gymvisual.com/videos/${REF[id][0]}-${id}-male.html`;
+const urlOf = (id) => '';
 const NOTE = H.NOTE;
 
 // Write build/meta/<id>.json from a compact spec (see g3-meta.build); returns the meta object.
 function meta(spec) {
   const [ref, title] = REF[spec.id];
   const m = GM.build(Object.assign({ ref: [ref, urlOf(spec.id), title, false] }, spec));
-  m.exercise.reference.listing = 'GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge';
-  m.exercise.reference.note = NOTE;
-  m.exercise.sources[0].title = `GymVisual #${ref}, ${title}, video (movement reference only; page not readable here)`;
+
+
   if (spec.props) m.props = spec.props;
   if (spec.prescriptionExtra) Object.assign(m.exercise.prescription, spec.prescriptionExtra);
   if (!m.exercise.safety.cautions.some((c) => /sharp pain/.test(c))) m.exercise.safety.cautions.unshift('Stop if sharp pain, numbness or tingling occurs.');
-  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

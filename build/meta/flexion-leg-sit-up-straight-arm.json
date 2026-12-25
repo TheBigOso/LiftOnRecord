@@ -7,14 +7,6 @@
    "Straight-arm sit-up",
    "Reaching sit-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9415",
-   "title": "Flexion Leg Sit-up (straight arm)",
-   "url": "https://gymvisual.com/videos/9415-flexion-leg-sit-up-straight-arm.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -169,11 +161,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9415, Flexion Leg Sit-up (straight arm), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/9415-flexion-leg-sit-up-straight-arm.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

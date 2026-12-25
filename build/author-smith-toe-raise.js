@@ -1,4 +1,4 @@
-// Smith Toe Raise (GymVisual; movement reference only, the page could not be read): standing calf raise ("toe raise") in
+// Smith Toe Raise: standing calf raise ("toe raise") in
 // a Smith machine. The authored free-barbell module barbell-standing-leg-calf-raise (feet hip width on the floor, bar on
 // the upper traps, both heels rising onto the balls of the feet, knees straight but soft) turned into a Smith machine move
 // (build/families/gear-g3lower.js smithify, mode 'root'): the guide-rail line is fitted to the bar path and every key is
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'smith-toe-raise', name: 'Smith Toe Raise', base: 'barbell-standing-leg-calf-raise',
-  url: 'https://gymvisual.com/videos/22811-smith-toe-raise.html',
+  url: '',
   aliases: ['Smith machine standing calf raise', 'Smith machine heel raise', 'Smith calf raise'],
   set: {
     'exercise.equipment': ['Smith machine'],

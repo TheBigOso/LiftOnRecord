@@ -8,14 +8,6 @@
    "Floor hip thrust-up",
    "Toes-to-ceiling hip raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18101",
-   "title": "Lying Flat Hip Raise (male)",
-   "url": "https://gymvisual.com/videos/18101-lying-flat-hip-raise-male.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18101, Lying Flat Hip Raise (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/18101-lying-flat-hip-raise-male.html"
-   },
    {
     "id": "clark2003",
     "title": "Clark, Holt and Sinyard 2003, electromyographic comparison of the upper and lower rectus abdominis during abdominal exercises (J Strength Cond Res 17(3):475-483; PMID 12930172)",

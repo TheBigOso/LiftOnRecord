@@ -11,14 +11,6 @@
       "Snatch (power catch)",
       "Barbell snatch from the floor, power"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "title": "Barbell Power Snatch",
-      "url": "https://gymvisual.com/videos/11621-barbell-power-snatch.html",
-      "productRef": "11621",
-      "listing": "Video (title from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement is taken from the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Full body (hips, thighs, upper back, shoulders)",
     "secondaryBodyParts": [
@@ -219,11 +211,6 @@
       "lats_l": "Keep the bar close to the body in the pull."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Power Snatch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11621-barbell-power-snatch.html"
-      },
       {
         "id": "nsca_clean",
         "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

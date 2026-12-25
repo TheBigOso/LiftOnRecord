@@ -1,4 +1,4 @@
-// Balance Disk Squat (GymVisual #21507; movement reference only, the page could not be read): one balance disk (33 cm,
+// Balance Disk Squat: one balance disk (33 cm,
 // 5 cm high) under each foot, feet about shoulder width, arms forward; slow squat to thighs about parallel, stand.
 // Bilateral. Family b7-34-squat.js (squat.js author lifted onto the disks; src/gear/b7-34-pad.js draws the disks).
 const B = require('./families/b7-34');

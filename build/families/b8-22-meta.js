@@ -1,7 +1,7 @@
 // Meta specs for package b8-22 (dumbbell raises, presses and combos; rings and suspension straps). write(id) builds
 // build/meta/<id>.json with the g3-meta generator (reference block, activation curves, camera, checks) and returns it;
 // the authors fill in the measured kinematics rows and the measure range. Sources are reused by id from metas already in
-// the repo. GymVisual is a movement reference only: no page could be read from this environment, so every movement
+// the repo. The outside reference is a movement reference only: no page could be read from this environment, so every movement
 // follows the exercise name and standard coaching.
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,7 @@ const NOTES = {
   calves: 'Steady the ankle and push through the foot.', lats: 'Pull the upper arm down and back toward the trunk.', biceps: 'Bends the elbow.',
   forearm_flexors: 'Grip.', forearm_extensors: 'Steady the wrist.', lat_deltoid: 'Raises the upper arm out to the side.', upper_traps: 'Lifts and rotates the shoulder blade upward.',
 };
-const GV = (num, slug, kind = 'videos') => [String(num), `https://gymvisual.com/${kind}/${num}-${slug}.html`];
+const GV = (num, slug, kind = 'videos') => [String(num), ''];
 const DB2 = ['Dumbbells (a pair)'];
 const RINGS = ['Gymnastic rings (one strap per ring)', 'Pull-up bar or ring frame (anchor)'];
 const STRAPS = ['Suspension trainer straps', 'Pull-up bar (anchor)'];
@@ -443,5 +443,5 @@ function build(id) {
   m.exercise.prescription.load = s.load || (/Gymnastic|Suspension/.test(s.equipment.join(' ')) ? 'Bodyweight (RIR 1-3, clinical opinion)' : 'Light to moderate (RIR 1-3, clinical opinion)');
   return m;
 }
-function write(id) { const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(m, null, 1)); return m; }
+function write(id) { const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); return m; }
 module.exports = { build, write, S, add, GV, DB2, RINGS, STRAPS, CRADLES, STD_CAUTION, RING_CAUTIONS };

@@ -7,14 +7,6 @@
    "Incline side plank hip raise",
    "Side plank dip on a stool"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19377",
-   "title": "Side Plank Lift on a Padded Stool",
-   "url": "https://gymvisual.com/videos/19377-side-plank-lift-on-a-padded-stool-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as a forearm side plank with the right forearm on a padded stool (about 45 cm high) and the feet stacked on the floor, the top arm resting along the side; the hips lower toward the floor and lift back up to a straight line, repeatedly (the player mirrors the other side))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19377, Side Plank Lift on a Padded Stool, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19377-side-plank-lift-on-a-padded-stool-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

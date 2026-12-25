@@ -1,5 +1,5 @@
-// Barbell Knee Raise Step-up (GymVisual #12184; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a step-up onto a box with the barbell across the upper back (high bar), finished
+// Barbell Knee Raise Step-up:
+// a step-up onto a box with the barbell across the upper back (high bar), finished
 // by driving the trailing knee up to hip height: place the right foot on the box, drive up through it, bring the left knee
 // up in front (thigh about horizontal) and hold it for a moment balanced on the right leg, then place the left foot on the
 // box, stand tall and step down left then right. Authored right leg leading. Built from the step-up author (planted feet,
@@ -9,7 +9,7 @@ const { clone } = L;
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('step-up', {
-  id: 'barbell-knee-raise-step-up', name: 'Barbell Knee Raise Step-up', url: 'https://gymvisual.com/animated-gifs/12184-barbell-knee-raise-step-up.html',
+  id: 'barbell-knee-raise-step-up', name: 'Barbell Knee Raise Step-up', url: '',
   aliases: ['Barbell step-up with knee drive', 'Back-loaded step-up to knee raise', 'Barbell step-up knee up'],
   exercise: { equipment: ['Barbell', 'Box (about 40 cm)', 'Squat rack (to unrack the bar)'], difficulty: 'Intermediate',
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l', 'hip_flexors_r', 'hip_flexors_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'upper_traps_r', 'upper_traps_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'] } },

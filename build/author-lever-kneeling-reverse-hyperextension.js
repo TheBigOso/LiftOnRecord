@@ -1,5 +1,5 @@
-// Lever Kneeling Reverse Hyperextension (GymVisual 6096, animated GIF; movement reference only, the page could not be read,
-// so the movement follows the name and standard coaching): prone on the pad of a reverse-hyper station (a flat bench pad,
+// Machine Kneeling Reverse Hyperextension:
+// prone on the pad of a reverse-hyper station (a flat bench pad,
 // head toward +X past the far end, hands gripping the pad edges), hips just past the near end. Start "kneeling": both legs
 // hang with the thighs nearly vertical and the knees bent about 85 degrees, the knees resting on a low pad. A roller on a
 // plate-loaded lever (prop kind 'lever_machine', leg_curl_lying preset re-fitted: arm outside the right leg, pivot on the
@@ -15,8 +15,8 @@ const F = require('./families/b8-32');
 const ID = 'lever-kneeling-reverse-hyperextension', BASE = 'reverse-hyper-on-flat-bench';
 const KNEE = 85;
 const meta = F.meta({
-  id: ID, name: 'Lever Kneeling Reverse Hyperextension', aliases: ['Kneeling reverse hyper machine', 'Bent-knee lever reverse hyper', 'Machine kneeling hip extension'],
-  ref: F.gv(6096, 'lever-kneeling-reverse-hyperextension-female', 'Lever Kneeling Reverse Hyperextension', 'animated-gifs'),
+  id: ID, name: 'Machine Kneeling Reverse Hyperextension', aliases: ['Kneeling reverse hyper machine', 'Bent-knee lever reverse hyper', 'Machine kneeling hip extension'],
+  ref: F.gv(6096, 'lever-kneeling-reverse-hyperextension-female', 'Machine Kneeling Reverse Hyperextension', 'animated-gifs'),
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Back (lower back)'], equipment: ['Reverse hyperextension station with a plate-loaded lever roller and knee pad'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension, knees bent)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',
   muscles: { target: ['glute_max*'], synergist: ['hamstrings*', 'spinal_extensors*'], stabilizer: ['core', 'forearm_flexors*', 'lats*'] },

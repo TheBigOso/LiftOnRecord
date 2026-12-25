@@ -1,5 +1,5 @@
-// Around the World Lying on Floor (GymVisual #19149; page not readable here, movement from the name and standard
-// coaching): prone on a mat, forehead just off the mat, legs long and resting (unlike the around-the-world superman, the
+// Around the World Lying on Floor:
+// prone on a mat, forehead just off the mat, legs long and resting (unlike the around-the-world superman, the
 // legs and chest stay down). The straight arms hover a hand's height above the mat overhead, then sweep out to the
 // sides and down to the hips in a wide arc, palms down, and sweep back overhead; one circuit each way, then the arms
 // lower. Bilateral, body weight. Each key's arm is fitted so the hand stays about 6 cm off the mat (b7-23.js fitPl).

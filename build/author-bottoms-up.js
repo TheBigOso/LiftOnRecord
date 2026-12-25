@@ -1,4 +1,4 @@
-// Bottoms-up (GymVisual #14629; page not readable here, movement from the name and standard coaching): supine on a mat,
+// Bottoms-up: supine on a mat,
 // legs long on the mat, arms by the sides palms down (planted hands). Tuck the knees toward the chest, extend the legs
 // straight up to vertical, then curl the pelvis up off the mat so the feet press toward the ceiling (bottoms up), pause,
 // roll the pelvis back down, bend the knees back in and extend the legs out to the mat. Bilateral. Lying base and

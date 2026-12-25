@@ -1,5 +1,5 @@
-// Lying Alternate Toe Touch Floor (GymVisual #11780; page not readable here, movement from the name and standard
-// coaching): supine on a mat, legs long, arms overhead on the mat. The straight right leg rises toward vertical while the
+// Lying Alternate Toe Touch Floor:
+// supine on a mat, legs long, arms overhead on the mat. The straight right leg rises toward vertical while the
 // head and shoulders curl up with a turn to the right and the left hand reaches up the right leg toward the foot (it
 // touches the shin: with a straight leg the toes are out of reach for most people); squeeze, lower; then the left leg
 // and the right hand. The right arm stays overhead on the mat while the left reaches (and vice versa). The pelvis stays

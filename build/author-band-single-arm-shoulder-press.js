@@ -1,4 +1,4 @@
-// Band Single Arm Shoulder Press (GymVisual, Band Single Arm Shoulder Press; movement reference only): standing tall in a
+// Band Single Arm Shoulder Press: standing tall in a
 // staggered stance, right foot forward standing on the band (anchorJoint toe_r), left foot back, knees soft (planted leg
 // contacts), left hand on the hip. The band handle at the right shoulder, palm forward, elbow under the wrist and a little
 // in front (scapular plane); press up and slightly in to a nearly straight arm (about 1.5 s), short pause, lower in about

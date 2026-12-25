@@ -20,29 +20,29 @@ const H = require('./hips');
 const EQ = require('./equip');
 
 const URLS = {
-  'kettlebell-swing-clean-grip-front-squat': 'https://gymvisual.com/videos/18439-kettlebell-swing-clean-grip-front-squat-female.html',
-  'kettlebell-open-palm-clean': 'https://gymvisual.com/videos/22229-kettlebell-open-palm-clean.html',
-  'kettlebell-standing-crush-curl': 'https://gymvisual.com/videos/16232-kettlebell-standing-crush-curl-male.html',
-  'kettlebell-kickstand-one-leg-deadlift': 'https://gymvisual.com/videos/14468-kettlebell-kickstand-one-leg-deadlift.html',
-  'kettlebell-one-legged-deadlift': 'https://gymvisual.com/videos/7254-kettlebell-one-legged-deadlift.html',
-  'kettlebell-double-jerk': 'https://gymvisual.com/videos/16073-kettlebell-double-jerk.html',
-  'kettlebell-double-snatch': 'https://gymvisual.com/videos/16074-kettlebell-double-snatch.html',
-  'kettlebell-double-windmill': 'https://gymvisual.com/animated-gifs/2028-kettlebell-double-windmill.html',
-  'kettlebell-figure-8': 'https://gymvisual.com/videos/17436-kettlebell-figure-8.html',
-  'kettlebell-single-front-squat': 'https://gymvisual.com/animated-gifs/10175-kettlebell-single-front-squat-male.html',
-  'kettlebell-half-turkish-get-up': 'https://gymvisual.com/videos/7256-kettlebell-half-turkish-get-up.html',
-  'kettlebell-half-kneeling-shoulder-press': 'https://gymvisual.com/videos/13812-kettlebell-half-kneeling-shoulder-press.html',
-  'kettlebell-sumo-high-pull': 'https://gymvisual.com/videos/11594-kettlebell-sumo-high-pull.html',
-  'kettlebell-suitcase-hold': 'https://gymvisual.com/videos/18014-kettlebell-suitcase-hold-male.html',
-  'kettlebell-lunge-pass-through': 'https://gymvisual.com/videos/11495-kettlebell-lunge-pass-through.html',
-  'kettlebell-single-rack-pistol-squat': 'https://gymvisual.com/videos/21556-kettlebell-single-rack-pistol-squat-male.html',
-  'kettlebell-seesaw-press': 'https://gymvisual.com/videos/6536-kettlebell-seesaw-press.html',
-  'kettlebell-strict-press': 'https://gymvisual.com/videos/11684-kettlebell-strict-press.html',
-  'kettlebell-wide-upright-row': 'https://gymvisual.com/videos/17203-kettlebell-wide-upright-row-male.html',
-  'barbell-palms-down-wrist-curl-over-a-bench': 'https://gymvisual.com/videos/5119-barbell-palms-down-wrist-curl-over-a-bench.html',
-  'barbell-standing-ab-rollout': 'https://gymvisual.com/animated-gifs/1601-barbell-standing-ab-rollout.html',
-  'barbell-front-raise-and-pullover': 'https://gymvisual.com/videos/22760-barbell-front-raise-and-pullover.html',
-  'landmine-squat-and-press': 'https://gymvisual.com/videos/11449-landmine-squat-and-press.html',
+  'kettlebell-swing-clean-grip-front-squat': '',
+  'kettlebell-open-palm-clean': '',
+  'kettlebell-standing-crush-curl': '',
+  'kettlebell-kickstand-one-leg-deadlift': '',
+  'kettlebell-one-legged-deadlift': '',
+  'kettlebell-double-jerk': '',
+  'kettlebell-double-snatch': '',
+  'kettlebell-double-windmill': '',
+  'kettlebell-figure-8': '',
+  'kettlebell-single-front-squat': '',
+  'kettlebell-half-turkish-get-up': '',
+  'kettlebell-half-kneeling-shoulder-press': '',
+  'kettlebell-sumo-high-pull': '',
+  'kettlebell-suitcase-hold': '',
+  'kettlebell-lunge-pass-through': '',
+  'kettlebell-single-rack-pistol-squat': '',
+  'kettlebell-seesaw-press': '',
+  'kettlebell-strict-press': '',
+  'kettlebell-wide-upright-row': '',
+  'barbell-palms-down-wrist-curl-over-a-bench': '',
+  'barbell-standing-ab-rollout': '',
+  'barbell-front-raise-and-pullover': '',
+  'landmine-squat-and-press': '',
 };
 
 // deep string replace over the exercise text (not the reference or the sources)
@@ -82,7 +82,7 @@ function meta(srcId, ov) {
   if (ov.checks) m.checks = Object.assign({}, m.checks, ov.checks);
   // keep only the activation of muscles that exist on the rig; guides inside the timeline
   for (const g of m.guides || []) { if (g.from != null && g.from > m.timeline.duration) g.from = 0; if (g.to != null && g.to > m.timeline.duration) g.to = m.timeline.duration; }
-  fs.writeFileSync(path.join(__dirname, `../meta/${ov.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${ov.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

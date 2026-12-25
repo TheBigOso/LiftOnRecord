@@ -1,4 +1,4 @@
-// Bodyweight Poliquin Step (GymVisual #21013, page not readable; movement from the name and standard coaching): the
+// Bodyweight Poliquin Step: the
 // Poliquin step-down. Stand on a 20 cm step box on the left leg with the heel raised on a small plate (a slant-board set-up,
 // foot pitched about 18 degrees heel-up), the right leg held long in front of the box, hands on the hips. Bend the left
 // knee so it travels well forward over the toes (the raised heel lets the knee go further forward with an upright trunk)
@@ -12,7 +12,7 @@ const C = require('./families/b7-20');
 const G = require('./families/gear-g3attach');
 
 const m = C.meta({
-  id: 'bodyweight-poliquin-step', name: 'Bodyweight Poliquin Step', url: 'https://gymvisual.com/videos/21013-bodyweight-poliquin-step-female.html',
+  id: 'bodyweight-poliquin-step', name: 'Bodyweight Poliquin Step', url: '',
   aliases: ['Poliquin step-down', 'Heel-elevated step-down', 'Slant-board step-down'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (gluteus medius)', 'Calves'], equipment: ['Step box (about 20 cm)', 'Small plate or slant board under the heel'],
   mechanics: 'Compound (single-leg knee and hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['quads_l'], synergist: ['glute_max_l', 'calves_l'], stabilizer: ['glute_med_l', 'core', 'hip_flexors_r', 'quads_r', 'adductors_l'] },

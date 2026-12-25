@@ -1,4 +1,4 @@
-// Squat to Kickback (GymVisual #23008; page not readable here, movement from the name and standard coaching): stand tall,
+// Squat to Kickback: stand tall,
 // feet hip width, toes slightly out, hands on the hips. Squat to about parallel, stand, shift onto the left leg and kick
 // the right leg straight back (hip extension about 20 degrees, knee soft, slight forward tip), set it down; squat again and
 // kick the left leg back. Built on b8-27 squatLeg (two-foot squat keys and gear-g3attach standLeg kicks, left = mirror).

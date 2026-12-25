@@ -1,4 +1,4 @@
-// Protraction Plank (GymVisual #17503; page not readable here, movement from the name and standard coaching): a high plank
+// Protraction Plank: a high plank
 // on the toes, hands under the shoulders, arms straight, body in one line, held with the shoulder blades fully protracted:
 // from a neutral plank the hands push the floor away so the shoulder blades spread around the rib cage and the upper back
 // rounds up a little, the spread is held (with a small breathing settle), then released back to the neutral plank. An
@@ -11,7 +11,7 @@ const { makePush } = require('./families/push');
 const B = require('./families/b6-15');
 const X = require('./families/b6-14');
 const meta = require('./families/b8-28-meta').derive('kneeling-scapular-push-up', {
-  id: 'protraction-plank', name: 'Protraction Plank', url: 'https://gymvisual.com/videos/17503-protraction-plank-male.html',
+  id: 'protraction-plank', name: 'Protraction Plank', url: '',
   aliases: ['Plank with scapular protraction', 'Serratus plank hold', 'Protracted high plank'],
   ex: { bodyPart: 'Waist (core) and serratus anterior', difficulty: 'Beginner', mechanics: 'Isometric plank with held scapular protraction', secondaryBodyParts: ['Shoulders (serratus anterior)', 'Chest'],
     breathing: { pattern: 'Exhale as you push into the spread, breathe steadily through the hold.', cadence: 'About one breath every 3 s' },
@@ -55,7 +55,7 @@ set('Scapular travel', 'setup', `Neutral plank (protraction channel ${SC.mid}°)
 set('Chest travel', 'setup', 'Neutral plank'); set('Chest travel', 'peak', `Upper back (C7) +${r1(rise)} cm in the held spread`);
 set('Body line', 'setup', `Trunk ${d(sS.bodyAng)} above horizontal; trunk-to-leg bend ${sS.bend.toFixed(1)}°`); set('Body line', 'peak', `Trunk ${d(sP.bodyAng)}; bend ${sP.bend.toFixed(1)}°`);
 set('Tempo', 'setup', `${ph[0]} s neutral plank`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s push, ${r1(ph[2] - ph[1])} s hold, ${r1(ph[3] - ph[2])} s release, ${r1(D - ph[3])} s plank`);
-ex.exercise.reference.note = X.NOTE;
+
 X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Protraction Plank: wrote ${L.write(ex)} rise ${rise.toFixed(1)} elbow ${sS.elbow.toFixed(1)}/${sP.elbow.toFixed(1)} sweep ${JSON.stringify(sw)}`);
 X.finishChecks(ex, 'protraction-plank', { arm: sw.arm, leg: sw.leg, floor: sw.floor });

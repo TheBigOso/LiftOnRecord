@@ -1,4 +1,4 @@
-// Bodyweight Kneeling Sissy Squat (GymVisual #14324, page not readable; movement from the name and standard coaching): tall
+// Bodyweight Kneeling Sissy Squat: tall
 // kneeling on a mat (knees hip width, toes tucked), arms reaching forward at shoulder height. Keeping one straight line
 // from the knees through the hips to the head (hips extended, glutes squeezed), lean the whole body back by bending only at
 // the knees until the thighs are about 35-40 degrees behind vertical, then pull back up to tall kneeling with the
@@ -11,7 +11,7 @@ const B16 = require('./families/b7-16');
 const P = require('./families/b8-56');
 const ID = 'bodyweight-kneeling-sissy-squat', BACK = +(process.env.BACK ?? 38);
 const meta = P.meta({
-  id: ID, name: 'Bodyweight Kneeling Sissy Squat', url: 'https://gymvisual.com/videos/14324-bodyweight-kneeling-sissy-squat.html',
+  id: ID, name: 'Bodyweight Kneeling Sissy Squat', url: '',
   aliases: ['Kneeling lean-back', 'Reverse Nordic (partial range)', 'Kneeling quad lean'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (hip flexors)', 'Core'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (knee extension, closed chain, hips held extended)', laterality: 'Bilateral, symmetric', camera: 'side',

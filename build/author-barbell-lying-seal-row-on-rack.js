@@ -1,4 +1,4 @@
-// Barbell Lying Seal Row on Rack (GymVisual #19837; page not readable here, movement from the name and standard coaching):
+// Barbell Lying Seal Row on Rack:
 // lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the pad, chin past the
 // end, legs straight; overhand grip a little wider than the shoulders (64 cm between the handle centres). From a dead
 // hang just above the safety pins the bar is rowed strictly, elbows flaring out to the sides, until it touches the

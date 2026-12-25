@@ -1,5 +1,5 @@
-// Wide Grip Chest Dip on High Parallel Bars (GymVisual #14222; page not readable here, movement from the name and standard
-// coaching): supported on straight arms on high parallel bars set wide (150 cm high, 66 cm apart, wider than the shoulders),
+// Wide Grip Chest Dip on High Parallel Bars:
+// supported on straight arms on high parallel bars set wide (150 cm high, 66 cm apart, wider than the shoulders),
 // knees bent and feet together behind. Lean the trunk forward (about 10 growing to 30 degrees) as the elbows bend and travel
 // out to the sides over the wide bars, lowering until the upper arms are about parallel to the floor, then press back to
 // straight arms. Bilateral. Built by g3-benches.dips (hands planted on the bars, each key solves the root for a shoulder
@@ -9,7 +9,7 @@ const { DIP } = require('./families/b7-22-dips');
 const B = require('./families/g3-benches');
 
 const meta = F.meta({
-  id: 'wide-grip-chest-dip-on-high-parallel-bars', name: 'Wide Grip Chest Dip on High Parallel Bars', url: 'https://gymvisual.com/videos/14222-wide-grip-chest-dip-on-high-parallel-bars.html',
+  id: 'wide-grip-chest-dip-on-high-parallel-bars', name: 'Wide Grip Chest Dip on High Parallel Bars', url: '',
   aliases: ['Wide parallel bar chest dip', 'Wide dip (chest)', 'High bar wide-grip dip'], bodyPart: 'Chest (lower and outer pecs)', secondary: ['Upper arms (triceps)', 'Front shoulders', 'Core'],
   equipment: ['High parallel bars (wide setting)', 'Body weight'], difficulty: 'Advanced', mechanics: 'Compound (shoulder flexion and horizontal adduction, elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: F.both('pec'), synergist: F.both('ant_deltoid', 'triceps'), stabilizer: [...F.both('lats', 'rhomboids_midtrap', 'forearm_flexors', 'serratus'), 'core'], lengthened: [] },

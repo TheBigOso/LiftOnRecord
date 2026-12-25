@@ -1,5 +1,5 @@
-// Resistance Band Standing Shoulder Internal Rotation at 90 degrees (GymVisual #20472, movement reference only; the page
-// could not be read): staggered stance with the back to a rack, left foot forward, knees soft (planted leg contacts), left
+// Resistance Band Standing Shoulder Internal Rotation at 90 degrees:
+// staggered stance with the back to a rack, left foot forward, knees soft (planted leg contacts), left
 // hand on the hip. The band is looped round the upright behind, above head height, in line with the right arm. The right
 // upper arm is held out to the side at shoulder height (about 10 degrees forward of the frontal plane), elbow bent 90
 // degrees; the forearm turns from pointing up (palm forward) forward and down to horizontal about the upper arm (internal

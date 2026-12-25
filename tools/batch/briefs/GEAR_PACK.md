@@ -24,7 +24,7 @@ You build new gym equipment for the RepRig exercise player (/home/claude/gym). W
 - **Do not edit** src/player.js, src/athlete.js, src/engine.js, src/rig.json, src/schema.json, test/verify.mjs, build/lib.js or build/families/equip.js.
   - If the framework needs a change, describe it precisely in your report (and you may work around it in your own files).
 - **Authoring helpers:** add `build/families/gear-<area>.js` with what exercise authors need to use your gear on the rig: where the hands, seat and pads go, the bar or lever position from the hands, and clearance checks. Model it on build/families/equip.js and barbell.js. Rig v2 matches the drawn body; never add "mesh" offsets.
-- **Prove it:** author 2-3 demo exercises with your gear (`build/author-<id>.js`, `build/meta/<id>.json`; see BRIEF rules in tools/batch/briefs/AUTHORING.md for meta, checks, references and the GymVisual-links-only rule).
+- **Prove it:** author 2-3 demo exercises with your gear (`build/author-<id>.js`, `build/meta/<id>.json`; see BRIEF rules in tools/batch/briefs/AUTHORING.md for meta, checks, references and the no-GymVisual rule).
   - Append them to package.json's `author` script, export their GLBs by id, and commit them.
   - Check the look in renders (private copy of tools/batch/grid.mjs pointed at your worktree's player.html), and check that the GLB export works.
 - **Steps:**
@@ -33,7 +33,7 @@ You build new gym equipment for the RepRig exercise player (/home/claude/gym). W
   3. `node build/assemble.js`
   4. `node build/export-gltf.mjs <ids>`
   5. Verify once: `node test/verify.mjs 2>&1 | grep -E "<your ids>|player|page"`.
-- **Rules:** never use the section-sign symbol (U+00A7). GymVisual is a movement reference only: never download or copy media. Commit in your worktree. Do not push. Do not commit player.html.
+- **Rules:** never use the section-sign symbol (U+00A7). No GymVisual name, link or media goes in an exercise. Commit in your worktree. Do not push. Do not commit player.html.
 
 ## Report (concise)
 What you built (kinds, params, moving parts), the helper API, the demo exercises, renders checked, any framework change you need, and known limits.

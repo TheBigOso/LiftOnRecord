@@ -1,4 +1,4 @@
-// Lying Crunch (straight legs) (GymVisual #15139, movement reference only; page not readable here). Bilateral: supine on a
+// Lying Crunch (straight legs). Bilateral: supine on a
 // mat with both legs straight and resting on the mat, fingertips lightly behind the head with the elbows wide. Curl the
 // head, shoulders and shoulder blades off the mat while the low back, pelvis and legs stay down, squeeze briefly, then
 // lower: shoulder blades first, head last. Same curl as the crunch (author-crunch.js) with the legs long: the hip flexors

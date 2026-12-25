@@ -6,14 +6,6 @@
    "Seated side raise",
    "Seated DB lateral raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "039612",
-   "title": "Dumbbell Seated Lateral Raise",
-   "url": "https://gymvisual.com/videos/5051-dumbbell-seated-lateral-raise.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (lateral deltoid)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #039612, Dumbbell Seated Lateral Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5051-dumbbell-seated-lateral-raise.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

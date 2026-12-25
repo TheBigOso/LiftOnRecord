@@ -1,5 +1,5 @@
-// Band Triceps Kickback (GymVisual #10725, Band Triceps Kickback; movement reference only, the page could not be read here,
-// so the movement follows the name): standing on the middle of the band, feet about hip width (planted leg contacts), one
+// Band Triceps Kickback:
+// standing on the middle of the band, feet about hip width (planted leg contacts), one
 // band end under the ball of each foot. Hip hinge with a flat back until the trunk is about 35 degrees above horizontal,
 // knees bent about 25 degrees. The upper arms are drawn back along the sides of the trunk (elbows tucked, a little above
 // the trunk line) and held still; only the elbows move, from about 95 degrees (forearms hanging) to straight back, short

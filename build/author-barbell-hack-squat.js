@@ -1,4 +1,4 @@
-// Barbell Hack Squat (GymVisual "Barbell Hack Squat"): the barbell held behind the legs on straight arms, overhand grip
+// Barbell Hack Squat: the barbell held behind the legs on straight arms, overhand grip
 // (handle centres GW cm apart, just outside the hips), feet about hip width (ankle centres 24 cm apart), toes out
 // 10 degrees, both feet planted. The trunk stays nearly upright and the knees travel forward while the hips sit straight
 // down, so the bar slides down the backs of the thighs, past the backs of the knees and stops behind the calves, kept just
@@ -38,7 +38,7 @@ const tAt = {}; for (const k of [...FS.map((f, i) => `d${i}`), 'bottom', 'bottom
 ex.props = [BB.barbellProp()];
 const SKIP = /^(hand|thumb|forearm)_/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W, pz, t, o) => { const b = EQ.barAt(W, BB.GRIP).c; o.barY = Math.min(o.barY ?? 1e9, b[1]); const c = S5.behindClear(W, b[0], b[1], GW / 2 - 4); o.legs = Math.min(o.legs ?? 1e9, c); } });
-ex.exercise.reference.note = S5.NOTE;
+
 const Wt = L.fk(poses.d0, contacts), Wb = L.fk(poses.bottom, contacts), bt = EQ.barAt(Wt, BB.GRIP), bb = EQ.barAt(Wb, BB.GRIP);
 const hk = (W) => { const v = r1(W.knee_r.p[1] - W.hip_r.p[1]); return v >= 0 ? `${v} cm below` : `${-v} cm above`; };
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`;

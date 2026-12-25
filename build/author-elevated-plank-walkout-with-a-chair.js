@@ -1,5 +1,5 @@
-// Elevated Plank Walkout with a Chair (GymVisual #19338; page not readable here, movement from the name and standard
-// coaching): hands on the front edge of a sturdy chair seat (46 cm), arms straight. Start bent over with the hips high
+// Elevated Plank Walkout with a Chair:
+// hands on the front edge of a sturdy chair seat (46 cm), arms straight. Start bent over with the hips high
 // and the feet close to the chair, then walk the feet back one small step at a time (right, left, right, left, right) into a
 // straight-line incline plank, hold briefly, and walk the feet back in to the start. The hands never move. Bilateral.
 // Palms planted on the seat (arm contacts); feet on their balls (leg contacts), each step releases one leg (weight 0,
@@ -12,7 +12,7 @@ const C = require('./families/b7-22-chair');
 
 const ID = 'elevated-plank-walkout-with-a-chair';
 const meta = F.meta({
-  id: ID, name: 'Elevated Plank Walkout with a Chair', url: 'https://gymvisual.com/videos/19338-elevated-plank-walkout-with-a-chair-male.html',
+  id: ID, name: 'Elevated Plank Walkout with a Chair', url: '',
   aliases: ['Incline plank walkout', 'Chair plank walk-out', 'Hands-elevated walkout'], bodyPart: 'Waist (core)', secondary: ['Shoulders', 'Hip flexors', 'Triceps'],
   equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Compound (anti-extension core with stepping)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core', ...F.both('obliques')], synergist: F.both('ant_deltoid', 'serratus', 'hip_flexors', 'quads'), stabilizer: F.both('triceps', 'pec', 'glute_max', 'glute_med', 'calves'), lengthened: F.both('hamstrings') },

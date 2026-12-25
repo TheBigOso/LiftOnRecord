@@ -11,14 +11,6 @@
       "Band one-arm lat pulldown (kneeling)",
       "Tall-kneeling band pulldown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8995",
-      "title": "Band Kneeling One Arm Pulldown",
-      "url": "https://gymvisual.com/videos/8995-band-kneeling-one-arm-pulldown.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Kneeling One Arm Pulldown, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8995-band-kneeling-one-arm-pulldown.html"
-      },
       {
         "id": "lehman2004",
         "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

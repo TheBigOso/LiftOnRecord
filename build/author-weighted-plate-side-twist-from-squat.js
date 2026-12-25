@@ -1,4 +1,4 @@
-// Weighted Plate Side Twist from Squat (GymVisual #19239; page not read, movement from the name): feet a little wider than
+// Weighted Plate Side Twist from Squat: feet a little wider than
 // the hips (planted), a 40 cm weight plate held by the rim at 3 and 9 o'clock in front of the chest. Squat down with the
 // plate at the chest; drive up while turning the hips and trunk to the right and pushing the plate out to the right at
 // shoulder height with long arms; back down into the squat, plate to the chest; drive up turning to the left; stand.

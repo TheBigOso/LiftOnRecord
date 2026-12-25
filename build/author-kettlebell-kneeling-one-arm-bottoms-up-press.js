@@ -1,4 +1,4 @@
-// Kettlebell Kneeling One Arm Bottoms-up Press (GymVisual 13811, movement reference only): half-kneeling, right knee down
+// Kettlebell Kneeling One Arm Bottoms-up Press: half-kneeling, right knee down
 // under the hip with the toes tucked, left foot flat in front (both knees about 90 degrees), trunk tall, left hand on the
 // hip. One kettlebell held upside down by the handle in the right hand (bell above the fist: the player draws a one-hand
 // bell past the knuckles, which with a vertical forearm and a straight wrist is exactly the bottoms-up position), palm

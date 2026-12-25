@@ -1,4 +1,4 @@
-// Dumbbell Straight Arm Bicep Swing (GymVisual #23872; page not read, movement from the name): standing tall, feet hip
+// Dumbbell Straight Arm Bicep Swing: standing tall, feet hip
 // width (planted), knees soft, dumbbells in front of the thighs with the palms facing forward (supinated). Both straight
 // arms swing briskly forward and up, palms up, to just above shoulder height (about 1 s), then lower under control
 // (about 1.6 s). The elbows stay straight, so the biceps work as a shoulder flexor. Bilateral (right solved, left mirrored).

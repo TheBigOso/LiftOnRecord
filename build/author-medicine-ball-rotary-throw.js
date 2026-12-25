@@ -1,5 +1,5 @@
-// Medicine Ball Rotary Throw (GymVisual #18015, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): an athletic stance a little wider than the shoulders, knees soft (feet planted),
+// Medicine Ball Rotary Throw:
+// an athletic stance a little wider than the shoulders, knees soft (feet planted),
 // a medicine ball held in both hands in front of the chest. Turn the trunk and hips away to the right, loading the ball
 // beside the right hip, then rotate explosively to the left (hips first, then trunk and arms) and throw the ball out to
 // the left side at chest height, as against a wall (the release point is drawn; the ball stays between the hands). Return
@@ -9,7 +9,7 @@ const B7 = require('./families/b7-16');
 const { L, H, G } = B7;
 const ID = 'medicine-ball-rotary-throw';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Rotary Throw', url: 'https://gymvisual.com/videos/18015-medicine-ball-rotary-throw-male.html', refTitle: 'Medicine Ball Rotary Throw',
+  id: ID, name: 'Medicine Ball Rotary Throw', url: '', refTitle: 'Medicine Ball Rotary Throw',
   aliases: ['Medicine ball rotational throw', 'Side toss', 'Rotational med ball wall throw'], bodyPart: 'Waist', secondary: ['Hips', 'Shoulders'], equipment: ['Medicine ball'],
   mechanics: 'Compound (rotational power)', plane: 'Transverse', side: 'right', cam: 'front', difficulty: 'Intermediate',
   muscles: { target: [...G.both('obliques'), 'core'], synergist: [...G.both('glute_max'), ...G.both('ant_deltoid'), ...G.both('pecs')], stabilizer: [...G.both('quads'), ...G.both('spinal_extensors'), ...G.both('calves')], lengthened: [] },

@@ -1,5 +1,5 @@
-// Kettlebell One Arm Jerk (GymVisual #7249; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing, feet about hip width, one kettlebell racked on the right forearm, the
+// Kettlebell One Arm Jerk:
+// standing, feet about hip width, one kettlebell racked on the right forearm, the
 // left arm relaxed at the side. A short dip of the knees with the trunk upright, an explosive leg drive that launches the
 // bell, then a second dip under the bell as the arm punches to lockout (the athlete drops under a straight arm instead of
 // pressing it), stand up with the bell locked out overhead, pause, and bring it back to the rack. Feet planted. Right arm
@@ -12,7 +12,7 @@ const B = require('./families/b8-39');
 const { D, T } = B;
 
 const meta = D.mkMeta('kettlebell-clean-and-push-press', {
-  id: 'kettlebell-one-arm-jerk', name: 'Kettlebell One Arm Jerk', url: 'https://gymvisual.com/videos/7249-kettlebell-one-arm-jerk.html',
+  id: 'kettlebell-one-arm-jerk', name: 'Kettlebell One Arm Jerk', url: '',
   aliases: ['Single kettlebell jerk', 'One-arm kettlebell jerk', 'Kettlebell jerk (one arm)'],
   exercise: { type: 'Power (overhead jerk)', bodyPart: 'Shoulders', secondaryBodyParts: ['Thighs (quadriceps)', 'Hips (glutes)', 'Upper arms (triceps)', 'Core'],
     mechanics: 'Compound (dip and drive, then a second dip under the locked arm)', difficulty: 'Advanced' },

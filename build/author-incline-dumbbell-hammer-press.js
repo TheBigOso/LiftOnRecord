@@ -1,4 +1,4 @@
-// Incline Dumbbell Hammer Press (GymVisual #032112): back pad at 30 degrees, seat flat, glutes in the crease, upper back and
+// Incline Dumbbell Hammer Press: back pad at 30 degrees, seat flat, glutes in the crease, upper back and
 // head on the pad, feet planted (leg contacts). Neutral grip (palms facing each other, handles along the trunk) with the
 // elbows tucked about 30 degrees from the trunk and the forearms vertical; the dumbbells lower beside the upper chest and
 // press straight up over the shoulders. Bilateral; the left arm mirrors the right. Family b4-benchpress.js.

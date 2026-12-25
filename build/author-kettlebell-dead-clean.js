@@ -1,5 +1,5 @@
-// Kettlebell Dead Clean (GymVisual #3429; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): one kettlebell on the floor between the feet. Hinge and bend the knees to grip the handle
+// Kettlebell Dead Clean:
+// one kettlebell on the floor between the feet. Hinge and bend the knees to grip the handle
 // with the right hand (flat back, left arm relaxed), then from a dead stop (no back swing) drive the hips and legs, pull the
 // bell close up the body and rotate the hand around the handle so the bell lands softly on the back of the forearm in the
 // rack, absorbing with the knees; stand tall, then lower the bell back to the floor under control and let it settle before
@@ -14,7 +14,7 @@ const B = require('./families/b8-39');
 const { D, T, EQ } = B;
 
 const meta = D.mkMeta('kettlebell-clean-and-push-press', {
-  id: 'kettlebell-dead-clean', name: 'Kettlebell Dead Clean', url: 'https://gymvisual.com/animated-gifs/3429-kettlebell-dead-clean.html',
+  id: 'kettlebell-dead-clean', name: 'Kettlebell Dead Clean', url: '',
   aliases: ['Kettlebell clean from the floor', 'Dead-stop kettlebell clean', 'One-arm kettlebell dead clean'],
   exercise: { type: 'Power (clean from a dead stop)', bodyPart: 'Weightlifting (hips, legs and upper back)', mechanics: 'Compound (hip and knee extension from the floor, high pull close to the body, rack catch)',
     muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l', 'quads_r', 'quads_l'], synergist: ['upper_traps_r', 'spinal_extensors_r', 'spinal_extensors_l', 'calves_r', 'calves_l', 'biceps_r', 'post_deltoid_r', 'lat_deltoid_r'], stabilizer: ['forearm_flexors_r', 'core', 'obliques_r', 'obliques_l', 'lats_r', 'rhomboids_midtrap_r'] } },

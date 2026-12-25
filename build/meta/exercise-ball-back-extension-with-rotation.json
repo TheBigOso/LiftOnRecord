@@ -7,14 +7,6 @@
    "Rotating ball back extension",
    "Stability ball twisting hyperextension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3108",
-   "title": "Exercise Ball Back Extension With Rotation",
-   "url": "https://gymvisual.com/animated-gifs/3108-exercise-ball-back-extension-with-rotation.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (spinal erectors)",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3108, Exercise Ball Back Extension With Rotation, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3108-exercise-ball-back-extension-with-rotation.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

@@ -1,4 +1,4 @@
-// Lever Pistol Squat (GymVisual #22789; movement reference only, the page could not be read): pistol (one-leg) squat on a
+// Machine Pistol Squat: pistol (one-leg) squat on a
 // plate-loaded lever squat machine (prop kind 'lever_machine', calf_raise preset re-fitted: a shoulder yoke on the end of a
 // lever that pivots behind the athlete, handles at the front of the yoke). Standing on the right foot, yoke pads on the
 // shoulders and hands on the handles, the left leg reaching straight out in front; sit down on one leg to a deep knee
@@ -10,7 +10,7 @@ const L = require('./lib');
 const F = require('./families/b8-06');
 const ID = 'lever-pistol-squat';
 F.meta({
-  id: ID, name: 'Lever Pistol Squat', base: 'kettlebell-double-rack-pistol-squat', url: F.gv('videos', 22789, 'lever-pistol-squat'),
+  id: ID, name: 'Machine Pistol Squat', base: 'kettlebell-double-rack-pistol-squat', url: F.gv('videos', 22789, 'lever-pistol-squat'),
   aliases: ['Machine pistol squat', 'Lever single-leg squat (full depth)', 'Yoke-loaded pistol squat'], difficulty: 'Advanced',
   equipment: ['Plate-loaded lever squat machine (shoulder yoke with handles)', 'Weight plates'],
   cues: ['Step under the yoke, pads on the shoulders and hands on the handles; stand on the right foot with the left leg straight out in front.', 'Breathe in and sit down on one leg, knee tracking over the toes, free leg rising in front; the lever rides down with you.', 'Hold the bottom briefly with the buttocks near the heel and the yoke steady on the shoulders.', 'Breathe out and drive through the whole foot to stand on the same leg.', 'Stand tall, find your balance, go again; switch legs after the set.'],

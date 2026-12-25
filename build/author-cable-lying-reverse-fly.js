@@ -1,4 +1,4 @@
-// Cable Lying Reverse Fly (GymVisual 21842; movement reference only, page not readable): lying face up on a flat bench
+// Cable Lying Reverse Fly: lying face up on a flat bench
 // set between two cable towers, buttocks on the seat end and the upper back and head on the pad, feet planted on the
 // floor (leg contacts). The pulleys sit about 1.5 m high beside the chest and the cables cross: the right hand holds the
 // D-handle from the left pulley and the left hand the one from the right. From the arms pointing straight up (palms
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-lying-reverse-fly';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Lying Reverse Fly', url: 'https://gymvisual.com/videos/21842-cable-lying-reverse-fly-male.html',
+  id: ID, name: 'Cable Lying Reverse Fly', url: '',
   aliases: ['Supine cable reverse fly', 'Lying crossover cable rear delt fly', 'Bench cable reverse fly (crossed cables)'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)'], equipment: ['Cable machine (two towers)', 'D-handles', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Transverse',

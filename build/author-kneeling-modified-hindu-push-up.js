@@ -1,5 +1,5 @@
-// Kneeling Modified Hindu Push-up (GymVisual #16290; page not readable here, movement from the name and standard
-// coaching): the Hindu (dive-bomber) push-up from the knees. Knees and shins on a mat (insteps down, planted), hands
+// Kneeling Modified Hindu Push-up:
+// the Hindu (dive-bomber) push-up from the knees. Knees and shins on a mat (insteps down, planted), hands
 // planted well ahead of the shoulders. Start in a kneeling pike (hips up over the knees, arms in line with the trunk,
 // head between the arms); bend the elbows and swoop the chest down and forward close to the mat between the hands, then
 // press the arms straight as the hips lower and the chest lifts into an arched top position (chest up, head up); push

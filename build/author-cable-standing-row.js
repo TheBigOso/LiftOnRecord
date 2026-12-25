@@ -1,4 +1,4 @@
-// Cable Standing Row (GymVisual 11819, Cable Standing Row; movement reference only, page not readable): standing facing
+// Cable Standing Row: standing facing
 // a pulley set at about waist height, feet about hip width (planted leg contacts), knees bent about 20 degrees and the
 // chest tall with a slight forward lean, braced and still (the pelvis does not move). A straight bar (cable attachment
 // 'bar', 50 cm, overhand grip with 42 cm between the grip points) is rowed from the arms long (shoulder blades forward)

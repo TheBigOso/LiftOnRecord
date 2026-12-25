@@ -1,8 +1,8 @@
 // Batch 8 package b8-10 helpers (kettlebell presses, cleans, carries, squats, rows and curls).
 // Standing kettlebell work is built on build/families/b4-power.js (body keys on planted / rolling feet, one right arm solved
 // per key onto wrist / elbow targets, in-between keys, walking gait), as the kettlebell clean and push press. Adds:
-//   - meta(spec): build/meta/<id>.json from a compact spec (build/families/g3-meta.js; sources copied by id from metas
-//     already in the repo; GymVisual link as a movement reference only)
+//   - meta(spec): build/meta/<id>.json from a compact spec
+//
 //   - arm keys: hang, rack (bell on the back of the forearm), bottoms-up rack, press-to-side, overhead
 //   - left-arm modes: relaxed, hand on the hip, out to the side, racked (mirrored right rack), hanging
 //   - alternate(): append the mirrored half so an alternating loop works both arms (stance symmetric)
@@ -20,21 +20,21 @@ const T = require('./b7-10');
 const G = require('./g3-meta');
 const X = require('./b6-12');
 
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 const STOP = 'Stop if sharp pain, numbness or giving-way occurs.';
 
 // spec as g3-meta.build, with `url` instead of `ref` (product number from the URL; page not readable here)
 function meta(spec) {
   const s = Object.assign({}, spec);
-  const num = s.url.match(/videos\/(\d+)-/)[1];
+  const num = (s.url.match(/videos\/(\d+)-/) || [])[1];
   s.ref = [num, s.url, s.name, false];
   s.safety = Object.assign({}, s.safety || {});
   s.safety.cautions = [...(s.safety.cautions || []), STOP];
   const m = G.build(s);
-  m.exercise.reference.note = NOTE;
+
   for (const k of m.exercise.kinematics) { const row = (spec.kin.find((r) => r[0] === k.measure) || []); k.setup = row[3] || ''; k.peak = row[4] || ''; }
   if (spec.cameraDefault) m.camera.default = spec.cameraDefault;
-  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

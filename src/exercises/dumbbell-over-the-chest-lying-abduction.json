@@ -10,14 +10,6 @@
       "Supine leg abduction with dumbbell over the chest",
       "Lying legs-up hip abduction and adduction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24285",
-      "title": "Dumbbell Over the Chest Lying Abduction",
-      "url": "https://gymvisual.com/videos/24285-dumbbell-over-the-chest-lying-abduction-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (adductors, abductors)",
     "secondaryBodyParts": [
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #24285, Dumbbell Over the Chest Lying Abduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/24285-dumbbell-over-the-chest-lying-abduction-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

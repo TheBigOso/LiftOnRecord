@@ -5697,3 +5697,75 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-344.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-344.2 Function review: go through each function review line and record the result.
+
+## GYM-365 The exercise library stands on its own, with no GymVisual name or links
+**Layer:** 0 (Foundation)
+**Skills:** `skill:3d-player`, `skill:qa`
+**Storyboard step:** none (the library records behind every exercise)
+**Build**
+- Asked for by Ryan on 2026-12-25 (chat): "Since we created them from a motion and put them in 3d these are mine and not something we barrowee because we build them one by one from scratch". The same day he tapped "Yes, take them out" when asked whether to take the GymVisual name and links out of the library.
+- How to build it: `src/exercises/*.json` and `build/meta/*.json` lose the `reference` block and the GymVisual entry in `sources`. The author scripts and their helpers lose the name and the links. `write()` in `build/lib.js` drops any reference or source that has no link, so a rebuild cannot bring them back. The library player shows "Rig, model and motion here are original." when an exercise has no reference. The authoring instructions say not to add them.
+- Studies and the one reference that is not from GymVisual (`quadruped-thoracic-rotation`) stay. No name, motion, cue or muscle changes.
+- Open point: the copy of the GymVisual list in `visual-catalog/` and the dated records in `docs/` still name it. Older versions stay in the Git history.
+**Testing** (library data, no app screen changes)
+- Run every author and confirm `src/exercises` comes out the same as what is committed.
+- Compare every record with main: only the reference, the GymVisual source and mentions of it may differ.
+- Search `src`, `build` and `player.html` for the name: nothing found.
+- `npm run validate`, `npm run assemble`, `npm run app:build`, `npm run verify`.
+**Function review** (each is checked before release, per GYM-80)
+- Library player: opens an exercise with no reference and shows the plain line.
+**Acceptance**
+- [x] Do the exercise records read as original work, with no GymVisual name or link?
+- [x] Are the exercises, names and studies otherwise unchanged?
+- [x] Nothing in this ticket ships to production until GYM-365.1 has passed.
+**Skill tasks**
+- [x] GYM-365.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [x] GYM-365.2 Function review: go through each function review line and record the result.
+
+## GYM-366 Nine exercises jump, because their animation times run backwards
+**Layer:** 0 (Foundation)
+**Skills:** `skill:3d-player`, `skill:qa`
+**Storyboard step:** none (the library records behind the Exercise page)
+**Build**
+- Found while building the new 3D models: on `sled-hack-squat` the athlete drops, then snaps to the top in one frame. Ryan, 2026-12-25 (voice), asked whether to fix the other eight with the same fault: "Yeah, there's yes."
+- The keyframe times go back at one point in: `sled-hack-squat`, `sled-full-hack-squat`, `sled-closer-hack-squat`, `sled-one-leg-hack-squat`, `sled-wide-hack-squat`, `lever-linear-hack-squat`, `grasshopper-push-up`, `bodyweight-standing-close-grip-one-arm-row`, `bodyweight-standing-alternate-chest-fly`.
+- How to build it: correct the times in `build/families/gear-g3lower.js` (a rounding bracket in the wrong place, shared by the six hack squats) and in the other three author scripts. Run the authors and export those nine models again.
+- `npm run validate` now fails when an exercise's times run backwards.
+**Testing** (library data, no app screen changes)
+- No joint of the nine may jump: compare the biggest move between two frames before and after.
+- `npm run validate` finds nothing, and does fail on the old `sled-hack-squat.json`.
+- `npm run verify`.
+**Function review** (each is checked before release, per GYM-80)
+- Library player: each of the nine plays a full rep with no snap, and loops cleanly.
+**Acceptance**
+- [x] Do all nine go down and up smoothly?
+- [x] Do the phase words match what the athlete is doing?
+- [x] Nothing in this ticket ships to production until GYM-366.1 has passed.
+**Skill tasks**
+- [x] GYM-366.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [x] GYM-366.2 Function review: go through each function review line and record the result.
+
+## GYM-367 Exercise names say Machine, not Lever
+**Layer:** 0 (Foundation)
+**Skills:** `skill:gym-domain`, `skill:qa`
+**Storyboard step:** Pick exercises, the Exercise page, and everywhere an exercise name shows
+**Build**
+- Asked for by Ryan on 2026-12-25 (voice), looking at names like "Lever Seated Hip Abduction": "Let's change them to machine."
+- 154 exercises whose name starts with "Lever" now start with "Machine". The rest of each name stays.
+- Ids and file names keep `lever-`, so saved workouts and model files still match.
+- Names where "lever" is the exercise itself stay: Front Lever, Back Lever and Long Lever (9 exercises).
+- Change the names in the author scripts and `build/meta`, run those authors, and update the app's lists (`gymbro/src/data`) and the catalog seed. The original names stay in Ryan's reference spreadsheet, outside this repo.
+**Testing** (names only)
+- No exercise name starts with "Lever", and no new name matches another exercise.
+- Compare every changed record with the one before: only the name may differ.
+- The app's list, the top 50 and top 250 lists and the catalog seed match the library.
+**Function review** (each is checked before release, per GYM-80)
+- Pick exercises: searching "machine chest press" finds the renamed ones.
+- A workout saved before the change still opens the same exercises.
+**Acceptance**
+- [x] Do all machine exercises read "Machine ..."?
+- [x] Do saved workouts still open?
+- [x] Nothing in this ticket ships to production until GYM-367.1 has passed.
+**Skill tasks**
+- [x] GYM-367.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [x] GYM-367.2 Function review: go through each function review line and record the result.

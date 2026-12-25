@@ -1,4 +1,4 @@
-// Sumo Squat Side Lunge (GymVisual #11924; page not readable here, movement from the name and standard coaching): wide
+// Sumo Squat Side Lunge: wide
 // stance (about 1.8x shoulder width), toes out 15 degrees, hands clasped at the chest. Sumo squat (hips straight down between
 // the heels), stand, then shift the hips to the right into a side lunge (right knee bent over the toes, left leg long),
 // back to the middle, sumo squat again, then the side lunge to the left. Both feet stay planted the whole loop (constant IK
@@ -11,7 +11,7 @@ const P = require('./families/b8-64');
 const ID = 'sumo-squat-side-lunge';
 const both = P.M.both;
 const meta = P.meta({
-  id: ID, name: 'Sumo Squat Side Lunge', url: 'https://gymvisual.com/videos/11924-sumo-squat-side-lunge-female.html',
+  id: ID, name: 'Sumo Squat Side Lunge', url: '',
   aliases: ['Sumo squat to side lunge', 'Plie squat with lateral lunge', 'Wide squat and side shift'],
   bodyPart: 'Hips (glutes, adductors)', secondary: ['Thighs (quadriceps)', 'Inner thighs'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle, frontal and sagittal planes)', plane: 'Multiplanar', side: 'bilateral',
@@ -178,7 +178,7 @@ set('Knee flexion', 'setup', `≈${Math.round(kneeOf(Wt, 'r'))}°`); set('Knee f
 set('Hip shift', 'setup', 'Centred'); set('Hip shift', 'peak', `Pelvis ${r1(LR.z)} cm toward the bent knee, ${r1(Y_TOP - LR.y)} cm lower than standing`);
 set('Trunk inclination', 'setup', `≈${Math.round(trunkLean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(trunkLean(Wb))}° in the squat, ≈${Math.round(trunkLean(Wl))}° in the lunge`);
 set('Tempo', 'setup', 'Stand 0.6 s'); set('Tempo', 'peak', 'Each squat and lunge: 1 s down, short pause, 1 s up');
-ex.exercise.reference.note = P.M.NOTE;
+
 for (const q of Object.values(ex.poses)) for (const j of ['hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l']) for (const c in (q.ch[j] || {})) if (Math.abs(q.ch[j][c]) > 180) q.ch[j][c] = Math.round(L.wrap(q.ch[j][c]) * 1e6) / 1e6;
 P.setMeasure(ex, 'kneeFlexion', 4);
 console.log(`Sumo Squat Side Lunge: pole ${POLE}° rootY ${Y_TOP} -> ${Y_BOTTOM} lunge ${JSON.stringify(LR)} wrote ${L.write(ex)}`);

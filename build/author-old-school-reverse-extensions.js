@@ -1,5 +1,5 @@
-// Old School Reverse Extensions (GymVisual 11401, movement reference only; the page could not be read at authoring
-// time). The "old school" reverse hyper without a machine: lying face down on a high plyo box (or sturdy table), chest and
+// Old School Reverse Extensions.
+// The "old school" reverse hyper without a machine: lying face down on a high plyo box (or sturdy table), chest and
 // belly on the top, hips just past the edge so the straight legs hang down with the toes near the floor, hands holding
 // the far end of the box. Squeeze the glutes and lift both straight legs until they are level with the body (hip
 // extension), short squeeze, lower under control. The trunk stays on the box (root identical in every key); planted

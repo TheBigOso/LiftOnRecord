@@ -1,4 +1,4 @@
-// Lying Toe Tap (GymVisual #15136; page not readable here, movement from the name and standard coaching): supine on a
+// Lying Toe Tap: supine on a
 // mat, palms planted by the hips (arm contacts), both legs in tabletop (hips and knees at 90 degrees, shins level). Keeping
 // the knee bent, the right leg lowers from the hip until the toes lightly tap the mat, then returns to tabletop; then the
 // left. The pelvis and trunk stay still (low back flat). Bilateral, alternating.

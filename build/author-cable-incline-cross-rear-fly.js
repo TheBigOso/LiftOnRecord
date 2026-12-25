@@ -1,4 +1,4 @@
-// Cable Incline Cross Rear Fly (GymVisual 10085; movement reference only, page not readable): lying face down on an
+// Cable Incline Cross Rear Fly: lying face down on an
 // adjustable bench set at 45 degrees (chest on the pad, feet on the floor behind: planted leg contacts) between two
 // cable towers. The cables cross under the chest from two low pulleys: the right hand holds the D-handle from the left
 // pulley and the left hand the one from the right. From the arms hanging toward the floor with soft elbows, both arms
@@ -11,7 +11,7 @@ const CP = require('./families/b4-curls2').chestOnPad({ ang: 45 });
 
 const ID = 'cable-incline-cross-rear-fly';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Incline Cross Rear Fly', url: 'https://gymvisual.com/animated-gifs/10085-cable-incline-cross-rear-fly.html',
+  id: ID, name: 'Cable Incline Cross Rear Fly', url: '',
   aliases: ['Chest-supported cable crossover reverse fly', 'Prone incline cable rear delt fly', 'Incline bench crossed-cable rear fly'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)'], equipment: ['Cable machine (two low pulleys)', 'D-handles', 'Adjustable bench (45 degrees)'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Transverse',

@@ -11,14 +11,6 @@
       "Seated dumbbell kickback (both arms)",
       "Bench-seated kickback"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "964",
-      "title": "Dumbbell Seated Kickback",
-      "url": "https://gymvisual.com/videos/964-dumbbell-seated-kickback.html",
-      "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (triceps)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #964, Dumbbell Seated Kickback, video (movement reference only; page not read)",
-        "url": "https://gymvisual.com/videos/964-dumbbell-seated-kickback.html"
-      },
       {
         "id": "boehler2011",
         "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse)",

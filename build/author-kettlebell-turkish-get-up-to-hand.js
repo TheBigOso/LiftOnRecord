@@ -1,5 +1,5 @@
-// Kettlebell Turkish Get-Up to Hand (GymVisual #10124; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): the first stages of the Turkish get-up. Lying on the back, a kettlebell
+// Kettlebell Turkish Get-Up to Hand:
+// the first stages of the Turkish get-up. Lying on the back, a kettlebell
 // pressed up over the right shoulder (grip 'rack', elbow locked), right knee bent with the foot flat, left leg long and a
 // little out, left arm on the floor at about 45 degrees. Drive through the right foot and roll up onto the left elbow
 // (forearm on the floor), then press up onto the left hand with the arm straight and the chest tall; the loaded arm stays
@@ -19,7 +19,7 @@ function build({ id, name, url, aliases, grip = 'rack', extraStages = null, meta
   return meta;
 }
 if (require.main === module) {
-  const meta = build({ id: 'kettlebell-turkish-get-up-to-hand', name: 'Kettlebell Turkish Get-Up to Hand', url: 'https://gymvisual.com/animated-gifs/10124-kettlebell-turkish-get-up-to-hand.html',
+  const meta = build({ id: 'kettlebell-turkish-get-up-to-hand', name: 'Kettlebell Turkish Get-Up to Hand', url: '',
     aliases: ['Kettlebell get-up to hand', 'Partial Turkish get-up (to the post)', 'Kettlebell roll to elbow and hand'] });
   const stages = [
     ['lie', { pitch: 89, hand: [-32, 2.6, -64], flex: 4 }],

@@ -1,5 +1,5 @@
-// Inverted Legs Elevated Close grip Row (GymVisual #22974; page not readable here, movement from the name and standard
-// coaching): lying under a fixed bar set at about hip height, hands overhand and close together (narrower than the
+// Inverted Legs Elevated Close grip Row:
+// lying under a fixed bar set at about hip height, hands overhand and close together (narrower than the
 // shoulders), heels up on a bench so the body is close to level, straight from the heels to the head. Pull the chest up to
 // the bar with the elbows close to the body, squeeze, and lower to long arms. The hands stay fixed on the bar while the
 // body turns about the heels (gear-g3-bars.js leanRow, style 'fixed'); the whole set-up is then raised by the bench height

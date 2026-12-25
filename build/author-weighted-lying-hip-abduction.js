@@ -1,5 +1,5 @@
-// Weighted Lying Hip Abduction (GymVisual #2318, animated GIF; page not readable here, movement from the name and standard
-// coaching): side-lying hip abduction with an ankle weight on the top leg. Lying on the left side on a mat, head resting on
+// Weighted Lying Hip Abduction:
+// side-lying hip abduction with an ankle weight on the top leg. Lying on the left side on a mat, head resting on
 // the outstretched left arm, right hand on the floor in front of the chest (planted contact), hips stacked, legs straight
 // in line with the trunk, a cuff weight strapped just above the right ankle. The top leg lifts straight to about 35
 // degrees with the toes forward and the hip slightly extended, pauses, and lowers more slowly. Authored on the right (top)

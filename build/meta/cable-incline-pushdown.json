@@ -7,14 +7,6 @@
    "Incline straight-arm cable pushdown",
    "Cable incline pullover"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19230",
-   "title": "Cable Incline Pushdown",
-   "url": "https://gymvisual.com/videos/19230-cable-incline-pushdown.html",
-   "listing": "Video; the page could not be read here (blocked). The movement follows the name and a written description of the same exercise: lying back on an incline bench facing away from a high pulley, straight bar, straight arms sweeping from over the head to the thighs.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19230, Cable Incline Pushdown, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19230-cable-incline-pushdown.html"
-   },
    {
     "id": "pezarat2020",
     "title": "Pezarat-Correia, Medeiros, Fernandes, Vaz, Silva and Moraes 2020, comparison of shoulder and trunk muscle activation between different pullover exercises (Rev Andal Med Deporte 13(3):127-133)",

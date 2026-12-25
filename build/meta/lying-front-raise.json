@@ -8,14 +8,6 @@
    "Lying overhead arm raise",
    "Floor Y raise (narrow)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20162",
-   "title": "Lying Front Raise",
-   "url": "https://gymvisual.com/videos/20162-lying-front-raise-male.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (front deltoids) and upper back (lower and middle trapezius)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 20162, Lying Front Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20162-lying-front-raise-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

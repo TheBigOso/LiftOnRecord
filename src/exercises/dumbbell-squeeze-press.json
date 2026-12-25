@@ -11,14 +11,6 @@
       "Hex press",
       "Svend-style dumbbell press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "368112",
-      "title": "Dumbbell Squeeze Bench Press",
-      "url": "https://gymvisual.com/videos/9771-dumbbell-squeeze-bench-press.html",
-      "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #368112, Dumbbell Squeeze Bench Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9771-dumbbell-squeeze-bench-press.html"
-      },
       {
         "id": "saeterbakken2011",
         "title": "Saeterbakken, van den Tillaar and Fimland 2011, a comparison of muscle activity and 1-RM strength of three chest-press exercises with different stability requirements (J Sports Sci 29(5):533-538; PubMed 21225489)",

@@ -1,4 +1,4 @@
-// Dumbbell Single Arm Gorilla Row (GymVisual #25641; page not readable here, movement from the name and standard coaching):
+// Dumbbell Single Arm Gorilla Row:
 // wide stance (ankles 80 cm apart, toes out 30 degrees, knees pushed out over the toes), hips back and low, back flat and
 // close to level, a dumbbell on the floor under each shoulder between the feet, hands on the handles (neutral grip). Row the
 // right dumbbell up inside the knee to the side of the lower ribs while the left hand presses its dumbbell into the floor

@@ -1,5 +1,5 @@
-// Dumbbell Standing One Arm Palm In Press (GymVisual #1925, page not readable here: movement from the name and standard
-// coaching). Standing tall, feet about hip width, knees soft, left hand on the hip. One dumbbell at the right shoulder
+// Dumbbell Standing One Arm Palm In Press.
+// Standing tall, feet about hip width, knees soft, left hand on the hip. One dumbbell at the right shoulder
 // with a neutral grip (palm facing in), elbow in front of the body under the wrist; press straight up to a nearly straight
 // arm, short pause, lower in about 2 s. Authored right. Built like the single-arm dumbbell shoulder press (b4-shoulders2
 // press path) with the palm turned in and the elbow further forward.
@@ -10,7 +10,7 @@ const F = require('./families/b3-shoulders');
 const S = require('./families/b4-shoulders2');
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-standing-one-arm-palm-in-press', name: 'Dumbbell Standing One Arm Palm In Press', url: 'https://gymvisual.com/animated-gifs/1925-dumbbell-standing-one-arm-palm-in-press.html',
+  id: 'dumbbell-standing-one-arm-palm-in-press', name: 'Dumbbell Standing One Arm Palm In Press', url: '',
   aliases: ['Standing single-arm neutral-grip press', 'One-arm hammer shoulder press', 'Standing one-arm palms-in dumbbell press'],
   bodyPart: 'Shoulders (front deltoid)', secondary: ['Triceps', 'Upper chest', 'Obliques (anti-side-bend)'], equipment: ['Dumbbell'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder flexion and elbow extension)', plane: 'Sagittal',

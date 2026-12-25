@@ -11,14 +11,6 @@
       "Prone T raise with dumbbells",
       "Floor reverse fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13810",
-      "title": "Dumbbell Lying on Floor Rear Delt Raise",
-      "url": "https://gymvisual.com/videos/13810-dumbbell-lying-on-floor-rear-delt-raise.html",
-      "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (posterior deltoid)",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13810, Dumbbell Lying on Floor Rear Delt Raise, video (movement reference only; page not read)",
-        "url": "https://gymvisual.com/videos/13810-dumbbell-lying-on-floor-rear-delt-raise.html"
-      },
       {
         "id": "reinold2007",
         "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

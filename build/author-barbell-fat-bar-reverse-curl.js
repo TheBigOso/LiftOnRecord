@@ -1,4 +1,4 @@
-// Barbell Fat Bar Reverse Curl (GymVisual #22151; page not readable here, movement from the name and standard coaching):
+// Barbell Fat Bar Reverse Curl:
 // standing tall, feet about hip width (planted leg contacts), overhand grip (palms down, right thumb toward the midline)
 // about shoulder width (42 cm between the handle points) on a thick-handled bar (a 5 cm rubber sleeve over the inner
 // shaft, gear plug-in src/gear/b7-11-bars.js), bar just off the front of the thighs. Both arms curl the bar up about pinned

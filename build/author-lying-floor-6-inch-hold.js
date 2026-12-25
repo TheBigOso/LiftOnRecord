@@ -1,4 +1,4 @@
-// Lying Floor 6 Inch Hold (GymVisual #20824; page not readable here, movement from the name and standard coaching).
+// Lying Floor 6 Inch Hold.
 // Supine on a mat, arms by the sides palms down (planted hands), legs straight and together. Lift both heels about
 // 15 cm (6 inches) off the mat and hold them still with the low back down, breathing steadily (small settles of a
 // centimetre or so), then lower. The head and upper back stay down. Built on core-a (supine base, straight-leg setter).

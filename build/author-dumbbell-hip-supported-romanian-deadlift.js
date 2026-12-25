@@ -1,5 +1,5 @@
-// Dumbbell Hip Supported Romanian Deadlift (GymVisual #24192, page not readable here: movement from the name and standard
-// coaching). Read as a pad-supported hinge: standing with the feet planted hip width and the knees soft, the front of the
+// Dumbbell Hip Supported Romanian Deadlift.
+// Read as a pad-supported hinge: standing with the feet planted hip width and the knees soft, the front of the
 // upper thighs resting against a padded box at upper-thigh height. A dumbbell in each hand, arms long beside the narrow pad, palms facing in.
 // The trunk hinges forward over the pad with a flat back (the pelvis folds about the hips; legs and feet stay still) until
 // the trunk is close to level, the dumbbells hanging straight down past the sides of the pad; then the hips extend back to
@@ -14,7 +14,7 @@ const B = require('./families/b3-back');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-hip-supported-romanian-deadlift', name: 'Dumbbell Hip Supported Romanian Deadlift', url: 'https://gymvisual.com/videos/24192-dumbbell-hip-supported-romanian-deadlift-male.html',
+  id: 'dumbbell-hip-supported-romanian-deadlift', name: 'Dumbbell Hip Supported Romanian Deadlift', url: '',
   aliases: ['Pad-supported dumbbell RDL', 'Hip-supported dumbbell hinge', 'Supported Romanian deadlift'],
   bodyPart: 'Hips (hamstrings, glutes)', secondary: ['Lower back (erector spinae)'], equipment: ['Dumbbell', 'Padded box (hip support)'],
   difficulty: 'Beginner', mechanics: 'Compound (hip hinge)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

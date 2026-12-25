@@ -1,4 +1,4 @@
-// Dumbbell Renegade Row (GymVisual #298012): high plank with each hand gripping a hex dumbbell that rests on the floor under
+// Dumbbell Renegade Row: high plank with each hand gripping a hex dumbbell that rests on the floor under
 // the shoulder (neutral grip, handles along the body), feet wider than the hips on the balls of the feet, body in one line.
 // Row the right dumbbell to the lower ribs (elbow close, shoulder blade back) while the left hand presses its dumbbell into
 // the floor, set it down, re-brace, then row the left. The plank (root, legs, trunk) is held still; each hand is planted

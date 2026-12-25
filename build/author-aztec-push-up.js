@@ -1,5 +1,5 @@
-// Aztec Push-up (GymVisual 17962, movement reference only; the page could not be read, so the movement follows the name and
-// standard coaching). High plank; lower into a push-up, then push off explosively so the hands and feet leave the floor,
+// Aztec Push-up.
+// High plank; lower into a push-up, then push off explosively so the hands and feet leave the floor,
 // snap the hips up into a pike in the air reaching the hands toward the shins, open back out and land softly on the hands
 // and the balls of the feet. Plank and push-up keys solved with the push-up family (push.js makePush); for the flight
 // every contact is released (weight 0) with channels fitted to the planted solve first (as author-plank-jack.js), the

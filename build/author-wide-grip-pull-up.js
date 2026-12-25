@@ -1,4 +1,4 @@
-// Wide Grip Pull-Up (GymVisual #2897; page not readable here, movement from the name and standard coaching): overhand
+// Wide Grip Pull-Up: overhand
 // grip clearly wider than the shoulders (grip points 74 cm apart) on a free-standing pull-up bar. From a dead hang set
 // the shoulder blades, pull the chest toward the bar with the elbows driving down and out until the chin clears it, hold
 // briefly, lower to a full hang. Bilateral. Hands planted on the bar (b6-15 hang via families/b7-22 hangSet and pullRun).
@@ -7,7 +7,7 @@ const { B, PULL } = F;
 
 const ID = 'wide-grip-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Wide Grip Pull-Up', url: 'https://gymvisual.com/videos/2897-wide-grip-pull-up.html',
+  id: ID, name: 'Wide Grip Pull-Up', url: '',
   aliases: ['Wide-grip pull-up', 'Wide overhand pull-up', 'Wide pull-up on a bar'], bodyPart: 'Back (lats)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder adduction, scapular depression and retraction, elbow flexion)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: PULL.muscles, notes: Object.assign({}, PULL.notes, { lats_r: 'Prime mover; the wide grip makes the pull mostly shoulder adduction (Youdas 2010).', lats_l: 'Prime mover; the wide grip makes the pull mostly shoulder adduction (Youdas 2010).' }),

@@ -1,4 +1,4 @@
-// Barbell Bench Press (GymVisual "Barbell Bench Press"): lying on a flat bench (same lying base as the dumbbell bench press:
+// Barbell Bench Press: lying on a flat bench (same lying base as the dumbbell bench press:
 // glutes on the seat, upper back and head on the pad, shoulder blades drawn back and down), feet planted (leg contacts,
 // constant targets). Overhand grip, 78 cm between the handle centres (about 1.5x shoulder width). From straight arms with
 // the bar over the shoulders, the bar lowers to the lower chest with the forearms about vertical and the elbows about 55

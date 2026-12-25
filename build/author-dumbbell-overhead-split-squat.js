@@ -1,4 +1,4 @@
-// Dumbbell Overhead Split Squat (GymVisual #21878, movement reference only): long split stance, right foot forward and
+// Dumbbell Overhead Split Squat: long split stance, right foot forward and
 // flat, left heel up on the ball of the foot, both dumbbells locked out overhead (palms in, arms vertical in the world).
 // The pelvis drops straight down until the front knee is about 90 degrees and the back knee is just above the floor,
 // then rises; the arms stay locked overhead. Both feet planted. Authored right leg forward (the player mirrors).
@@ -11,7 +11,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-overhead-split-squat', name: 'Dumbbell Overhead Split Squat', url: 'https://gymvisual.com/videos/21878-dumbbell-overhead-split-squat-male.html',
+  id: 'dumbbell-overhead-split-squat', name: 'Dumbbell Overhead Split Squat', url: '',
   aliases: ['Overhead dumbbell split squat', 'Split squat with dumbbells overhead', 'Overhead static lunge'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders', 'Core'], equipment: ['Dumbbell (two)'], difficulty: 'Advanced',
   mechanics: 'Compound (hip, knee and ankle) with an isometric overhead hold', plane: 'Sagittal', laterality: 'Unilateral stance (switch legs)', side: 'right',

@@ -7,14 +7,6 @@
    "Overhead dumbbell swing",
    "Two-hand dumbbell swing to overhead"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7582",
-   "title": "Dumbbell Full Swing",
-   "url": "https://gymvisual.com/videos/7582-dumbbell-full-swing.html",
-   "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (two-hand swing finishing overhead).",
-   "note": ""
-  },
   "type": "Power (ballistic hip hinge)",
   "bodyPart": "Hips (glutes and hamstrings)",
   "secondaryBodyParts": [
@@ -178,11 +170,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7582, Dumbbell Full Swing, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7582-dumbbell-full-swing.html"
-   },
    {
     "id": "mcgill2012",
     "title": "McGill & Marshall 2012, kettlebell swing, snatch, and bottoms-up carry: back and hip muscle activation, motion, and low back loads (J Strength Cond Res 26(1):16-27)",

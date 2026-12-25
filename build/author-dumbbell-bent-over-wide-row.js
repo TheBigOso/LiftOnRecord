@@ -1,4 +1,4 @@
-// Dumbbell Bent Over Wide Row (GymVisual #20744, page not readable here: movement from the name and standard coaching).
+// Dumbbell Bent Over Wide Row.
 // Feet hip width (planted leg contacts), soft knees, hip hinge with a flat back until the trunk is about 30 degrees above
 // horizontal. The dumbbells hang a little wider than the shoulders with a pronated grip (palms facing back, handles in one
 // line across the body). The elbows pull up and back, flared about 65-70 degrees from the trunk, until the upper arms are
@@ -13,7 +13,7 @@ const S = require('./families/b4-shoulders2');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-bent-over-wide-row', name: 'Dumbbell Bent Over Wide Row', url: 'https://gymvisual.com/videos/20744-dumbbell-bent-over-wide-row-male.html',
+  id: 'dumbbell-bent-over-wide-row', name: 'Dumbbell Bent Over Wide Row', url: '',
   aliases: ['Wide-grip dumbbell bent-over row', 'Dumbbell wide row', 'Elbows-out dumbbell row'],
   bodyPart: 'Shoulders (posterior deltoid) and upper back', secondary: ['Upper back (rhomboids, middle trapezius)', 'Back (latissimus)', 'Upper arms (biceps)'], equipment: ['Dumbbell'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse', laterality: 'Bilateral', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Dumbbell Wide Squat (GymVisual #16530; page not read, movement from the name): wide stance (ankle centres 56 cm, about
+// Dumbbell Wide Squat: wide stance (ankle centres 56 cm, about
 // 1.5x the rig's shoulder width), toes out 28 degrees, a dumbbell held at each shoulder (neutral grip, the rear plate
 // resting on the front of the shoulder, elbows forward: the b4-squats2 rack hold of the dumbbell front squat; dumbbells
 // hanging at the sides ran into the thighs in this stance, so the shoulder hold is used). 2 s down with the knees pushed
@@ -25,7 +25,7 @@ const { ex, report: r, contacts, poses } = F.author({
     { t: 3.0, pose: 'bottomSettle' }, { t: 3.2, pose: 'bottom' }, { t: 3.8, pose: 'rise50' }, { t: 4.4, pose: 'stand' }, { t: 6, pose: 'stand' }],
 }, meta);
 ex.props = S.DUMBBELLS.map((d) => JSON.parse(JSON.stringify(d)));
-ex.exercise.reference.note = K.NOTE;
+
 const rep = K.scan(ex, { holds: [{ side: 'r' }, { side: 'l' }], planted: ['leg_r', 'leg_l'], skip: (s, id) => new RegExp(`^(deltoid|upperarm|biceps)_${s}$`).test(id) });
 const kin = ex.exercise.kinematics, set = (prefix, field, v) => { const k = kin.find((x) => x.measure.startsWith(prefix)); if (k) k[field] = v; };
 const Wt = L.fk(poses.stand, contacts);

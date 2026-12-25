@@ -7,14 +7,6 @@
    "One-arm barbell deadlift",
    "Single-arm side barbell deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11392",
-   "title": "Barbell One Arm Side Deadlift (male)",
-   "url": "https://gymvisual.com/videos/11392-barbell-one-arm-side-deadlift.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and thighs",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11392, Barbell One Arm Side Deadlift, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/11392-barbell-one-arm-side-deadlift.html"
-   },
    {
     "id": "swinton2011",
     "title": "Swinton et al. 2011, a biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads (J Strength Cond Res 25(7):2000-2009)",

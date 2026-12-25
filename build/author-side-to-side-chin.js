@@ -1,4 +1,4 @@
-// Side To Side Chin (GymVisual #2206; page not readable here, movement from the name and standard coaching): underhand
+// Side To Side Chin: underhand
 // grip a little wider than the shoulders (grip points 60 cm apart) on a free-standing pull-up bar. From a dead hang pull
 // up toward the right hand (right elbow bends fully, left arm stays more open, chin finishes over the bar beside the right
 // hand), lower to a full hang, then pull up toward the left hand. Both sides in one loop (alternating). Hands planted
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'side-to-side-chin';
 const meta = F.meta({
-  id: ID, name: 'Side To Side Chin', url: 'https://gymvisual.com/animated-gifs/2206-side-to-side-chin.html',
+  id: ID, name: 'Side To Side Chin', url: '',
   aliases: ['Side-to-side chin-up', 'Alternating side chin-up', 'Underhand side-to-side pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core (obliques)'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension and adduction, elbow flexion, lateral shift)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: PULL.muscles, notes: PULL.notes, breathing: { pattern: 'Breathe out as you pull to each side, breathe in as you lower.', cadence: 'About 1.2 s up, 1.8 s down each side' },

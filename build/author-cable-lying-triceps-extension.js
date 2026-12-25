@@ -1,5 +1,5 @@
-// Cable Lying Triceps Extension (GymVisual, Cable Lying Triceps Extension; movement reference only, the page could not be
-// read): lying face up on a flat 42 cm bench with the head toward a low pulley, head, upper back and buttocks on the pad,
+// Cable Lying Triceps Extension:
+// lying face up on a flat 42 cm bench with the head toward a low pulley, head, upper back and buttocks on the pad,
 // feet flat on the floor (planted leg contacts). A straight bar (cable attachment 'bar') in both hands, overhand, the hands
 // about shoulder width. The upper arms are angled about 15 degrees past vertical toward the head and stay still (constant
 // shoulder channels, both elbows fixed in space) while only the elbows bend, lowering the bar in an arc to just above and

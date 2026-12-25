@@ -1,5 +1,5 @@
-// Barbell full Zercher Squat (GymVisual #10380, movement reference only; page not readable here, movement from the name and
-// standard coaching): a loaded barbell cradled in the crooks of the elbows (Zercher hold), hands clasped in front of the
+// Barbell full Zercher Squat:
+// a loaded barbell cradled in the crooks of the elbows (Zercher hold), hands clasped in front of the
 // chest, elbows forward and down, trunk tall. Feet about shoulder width, toes out; squat all the way down (full depth,
 // thighs well below parallel, the elbows passing just inside the knees), then drive back up. Both feet planted. The bar is
 // a body-mounted barbell between the two elbow joints (attach elbow_r with elbow_l, lifted into the crook by the attach

@@ -1,5 +1,5 @@
-// Handstand Shoulder Press with Wall (between benches) (GymVisual #20208, page not readable; movement from the name and
-// standard coaching): the deficit wall handstand push-up. Two flat benches (45 cm) side by side with a gap between them;
+// Handstand Shoulder Press with Wall (between benches):
+// the deficit wall handstand push-up. Two flat benches (45 cm) side by side with a gap between them;
 // handstand with the back to the wall, one hand on the inner part of each bench (wrists 56 cm apart), arms locked, heels on
 // the wall. Lower under control until the head passes about 8 cm below the bench tops between the benches, then press back
 // to locked arms. Built as author-handstand-push-up.js with the hands raised onto the benches (constant palm targets) and
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const P = require('./families/prone');
 const X = require('./families/b6-14');
 const meta = require('./families/b8-25').spec({
-  id: 'handstand-shoulder-press-with-wall-between-benches', name: 'Handstand Shoulder Press with Wall (between benches)', url: 'https://gymvisual.com/videos/20208-handstand-shoulder-press-with-wall-between-benches.html', bodyPart: 'Shoulders',
+  id: 'handstand-shoulder-press-with-wall-between-benches', name: 'Handstand Shoulder Press with Wall (between benches)', url: '', bodyPart: 'Shoulders',
   aliases: ['Deficit handstand push-up between benches', 'Wall handstand push-up on benches', 'Elevated deficit HSPU'], secondary: ['Upper arms', 'Back'], equipment: ['Body weight', 'Bench (2)', 'Wall'], difficulty: 'Advanced',
   mechanics: 'Compound (vertical press inverted, extra range)',
   muscles: { target: ['ant_deltoid*', 'lat_deltoid*', 'triceps*'], synergist: ['upper_traps*', 'serratus*', 'pec*'], stabilizer: ['core', 'forearm_flexors*', 'glute_max*'] },
@@ -31,7 +31,6 @@ const meta = require('./families/b8-25').spec({
   planted: ['arm_r', 'arm_l'], measure: 'trunkFlexion', camera: 'threeQuarter',
   cameraOver: { threeQuarter: { yaw: -35, pitch: 12, label: '3/4' }, side: { yaw: 0, pitch: 6, label: 'Side' }, front: { yaw: 88, pitch: 12, label: 'Front' }, back: { yaw: -60, pitch: 28, label: 'Back' }, top: { yaw: 20, pitch: 70, label: 'Top' } },
 });
-
 
 const BH = 45, HZ = +(process.env.HZ ?? 28);            // wrist |z| (shoulder joints ~19): just wider than the shoulders
 const PALM = 2.6;
@@ -105,7 +104,7 @@ set('Shoulder flexion', 'setup', `Arm ${Math.round(V.angle(V.sub(Wt.elbow_r.p, W
 set('Head path', 'setup', `Crown ${r1(headLow(Wt) - BH)} cm above the bench tops`); set('Head path', 'peak', `${r1(BH - headLow(Wb))} cm below the bench tops, between the benches`);
 set('Body line', 'setup', `Trunk ${Math.round(trunkFromVert(Wt))}° from vertical; heels on the wall`); set('Body line', 'peak', `${Math.round(trunkFromVert(Wb))}° at the bottom; heels slide down the wall ${r1(Wt.ankle_r.p[1] - Wb.ankle_r.p[1])} cm`);
 set('Tempo', 'setup', `${ph[0]} s at the top`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s down, ${r1(ph[2] - ph[1])} s pause, ${r1(ph[3] - ph[2])} s up, ${r1(Dur - ph[3])} s lock-out`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`  bench clearance ${JSON.stringify(benchClr)}`);
 console.log(`Deficit HSPU: wrote ${L.write(ex)} WALL ${WALL}\n  top elbow ${mt.elbowR.toFixed(0)} head ${headLow(Wt).toFixed(1)} trunk ${trunkFromVert(Wt).toFixed(1)}; bottom elbow ${mb.elbowR.toFixed(0)} head ${headLow(Wb).toFixed(1)} headX ${headX(Wb).toFixed(1)} trunk ${trunkFromVert(Wb).toFixed(1)}\n  costs ${JSON.stringify(costs)}\n  sweep ${JSON.stringify(sw)} wallPen ${wallPen.toFixed(2)} heelGap ${wallGap.toFixed(2)} elbowMax ${elbowMax.toFixed(0)} peak ${pk.toFixed(1)}`);

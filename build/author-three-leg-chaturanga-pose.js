@@ -1,4 +1,4 @@
-// 3 Leg Chaturanga Pose (GymVisual #591513): high plank -> downward dog -> three-legged dog (right leg up)
+// 3 Leg Chaturanga Pose: high plank -> downward dog -> three-legged dog (right leg up)
 // -> shift forward over the hands -> lower to chaturanga with the leg still up -> press back to plank, leg down.
 // Hands stay planted (constant targets). The right foot is planted except while lifted (leg contact weight).
 // The left foot stays planted on the ball of the foot: its ankle target is constant from plank through

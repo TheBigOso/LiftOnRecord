@@ -7,14 +7,6 @@
    "Kettlebell elevated goblet squat",
    "Heels-raised kettlebell goblet squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13693",
-   "title": "Kettlebell Elevanted Goblet Squat",
-   "url": "https://gymvisual.com/animated-gifs/13693-kettlebell-elevanted-goblet-squat.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -179,11 +171,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13693, Kettlebell Elevanted Goblet Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/13693-kettlebell-elevanted-goblet-squat.html"
-   },
    {
     "id": "collins2021",
     "title": "Collins, Klawitter, Waldera, Mahoney & Christensen 2021, differences in muscle activity and kinetics between the goblet squat and landmine squat in men and women (J Strength Cond Res 35(10):2661-2668)",

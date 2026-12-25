@@ -1,5 +1,5 @@
-// Dumbbell Poliquin Lateral Raise (GymVisual #22574; page not readable here, movement from the name and standard
-// coaching): standing tall, feet hip width (planted leg contacts), elbows bent about 80 degrees with the dumbbells in
+// Dumbbell Poliquin Lateral Raise:
+// standing tall, feet hip width (planted leg contacts), elbows bent about 80 degrees with the dumbbells in
 // front of the hips, palms in. Raise the bent arms out to the sides (scapular plane, 30 degrees in front of the frontal
 // plane) until the elbows reach shoulder height, straighten the arms out to the sides at the top, then lower the straight
 // arms slowly (about 2.7 s) and bend the elbows again at the bottom. Bilateral, a dumbbell in each hand (handle grip).

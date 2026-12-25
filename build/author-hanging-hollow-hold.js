@@ -1,4 +1,4 @@
-// Hanging Hollow Hold (GymVisual #16372; page not readable here, movement from the name and standard coaching):
+// Hanging Hollow Hold:
 // isometric hollow-body position in a hang from a free-standing pull-up bar, overhand grip a little wider than the
 // shoulders. From a dead hang set the shoulders, tuck the pelvis under (posterior tilt), squeeze the glutes and bring the
 // straight legs slightly in front of the body so it forms a shallow banana curve; hold without swinging, then relax.
@@ -10,7 +10,7 @@ const C = require('./families/b8-62');
 
 const ID = 'hanging-hollow-hold';
 const meta = F.meta({
-  id: ID, name: 'Hanging Hollow Hold', url: 'https://gymvisual.com/videos/16372-hanging-hollow-hold-female.html',
+  id: ID, name: 'Hanging Hollow Hold', url: '',
   aliases: ['Hollow hang', 'Hanging hollow body hold', 'Active hollow hang'], bodyPart: 'Waist (abs)', secondary: ['Hip flexors', 'Forearms (grip)', 'Lats and shoulders (hang)'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Isometric (posterior pelvic tilt and slight hip flexion held in a hang)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['core'], synergist: F.both('obliques', 'hip_flexors', 'glute_max'), stabilizer: F.both('lats', 'forearm_flexors', 'rhomboids_midtrap', 'serratus', 'quads'), lengthened: [] },

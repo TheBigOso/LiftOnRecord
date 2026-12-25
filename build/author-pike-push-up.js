@@ -1,4 +1,4 @@
-// Pike Push-up (GymVisual #292112): inverted V with the hips high, hands shoulder width on the floor (planted, palm-down
+// Pike Push-up: inverted V with the hips high, hands shoulder width on the floor (planted, palm-down
 // world orientation), legs straight on the balls of the feet (planted leg contacts, heel raised); the elbows bend back toward
 // the feet and the top of the head lowers to just above the floor a little in front of the hands, then press back up.
 // Bilateral. Every key is solved for root x / y / pitch: straight legs (hip-ankle at a soft-knee length), straight arms at the

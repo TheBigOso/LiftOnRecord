@@ -7,14 +7,6 @@
    "Plyometric side lunge with dumbbell",
    "Goblet lateral lunge jump"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17646",
-   "title": "Dumbbell Change Plyo Side Lunge",
-   "url": "https://gymvisual.com/videos/17646-dumbbell-change-plyo-side-lunge-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, adductors)",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17646, Dumbbell Change Plyo Side Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17646-dumbbell-change-plyo-side-lunge-male.html"
-   },
    {
     "id": "escamilla2008",
     "title": "Escamilla et al. 2008, patellofemoral compressive force and stress during forward and side lunges with and without a stride (Clin Biomech 23:1026-1037)",

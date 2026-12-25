@@ -1,4 +1,4 @@
-// Seated Elbow Clap on a Chair (GymVisual #24076; page not readable here, movement from the name and standard coaching):
+// Seated Elbow Clap on a Chair:
 // sitting tall near the front of a chair, feet flat (planted), hands behind the head with the elbows wide and the chest
 // open. Keeping the hands behind the head, the elbows swing forward and in until they nearly touch in front of the face
 // (the "clap"), pause, then open back out wide, squeezing the shoulder blades. Each key is an arm solve with the hand
@@ -10,7 +10,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-elbow-clap-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Elbow Clap on a Chair', aliases: ['Chair elbow touch', 'Seated elbow-to-elbow', 'Hands-behind-head elbow squeeze'],
-  ref: ['24076', 'https://gymvisual.com/videos/24076-seated-elbow-clap-on-a-chair-male.html', 'Seated Elbow Clap on a Chair', false],
+  ref: ['', '', 'Seated Elbow Clap on a Chair', false],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Upper back'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder horizontal adduction / abduction)', plane: 'Transverse',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'serratus*', 'post_deltoid*', 'rhomboids_midtrap*'], stabilizer: ['lat_deltoid*', 'upper_traps*', 'infraspinatus*', 'core'], lengthened: ['pec*'] },
   notes: { pec: 'Brings the elbows together in front of the face.', ant_deltoid: 'Brings the raised arms forward.', serratus: 'Slides the shoulder blades forward as the elbows meet.', post_deltoid: 'Opens the elbows back out.', rhomboids_midtrap: 'Squeezes the shoulder blades together as the elbows open.', lat_deltoid: 'Holds the arms up.', upper_traps: 'Supports the raised arms.', infraspinatus: 'Holds the upper arms turned out with the hands behind the head.', core: 'Keeps the trunk tall.' },

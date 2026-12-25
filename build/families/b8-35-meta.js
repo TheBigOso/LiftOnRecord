@@ -11,7 +11,7 @@ const META = path.join(__dirname, '../meta');
 const both = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`, `${i}_l`]));
 const right = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`]));
 const left = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_l`]));
-const GV = (n, slug, kind = 'videos') => `https://gymvisual.com/${kind}/${n}-${slug}.html`;
+const GV = (n, slug, kind = 'videos') => '';
 
 const BAND_LOAD = 'Band tension is user-chosen (bands are colour-coded by tension): pick one you can move for the target reps with 1-3 reps in reserve; step farther from the anchor, or choke up on the band, for more tension.';
 const BAND_SAFETY = [
@@ -587,8 +587,7 @@ const SPECS = [
 function makeCombo(s) {
   const m = B740.make(Object.assign({}, s, { safety: Object.assign({}, s.safety, { cautions: [...BAND_SAFETY, ...s.safety.cautions] }) }));
   const gif = /animated-gifs/.test(s.url);
-  m.exercise.reference.listing = `${gif ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)`;
-  m.exercise.sources[0].title = `GymVisual, ${s.name}, ${gif ? 'animated GIF' : 'video'} (movement reference)`;
+
   m.exercise.prescription.load = s.prescription.load || BAND_LOAD;
   m.props = [];
   return m;
@@ -608,7 +607,7 @@ if (require.main === module) {
   const only = process.argv.slice(2);
   for (const s of SPECS) {
     if (only.length && !only.includes(s.id)) continue;
-    fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(metaOf(s), null, 1) + '\n');
+    fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(metaOf(s)), null, 1) + '\n');
     console.log(`wrote build/meta/${s.id}.json`);
   }
 }

@@ -1,5 +1,5 @@
-// Landmine One Leg Stiff Leg Deadlift (GymVisual #11524; page not readable here, movement from the name and standard
-// coaching): standing on the right leg with the knee nearly straight, facing a landmine pivot on the floor; the left hand
+// Landmine One Leg Stiff Leg Deadlift:
+// standing on the right leg with the knee nearly straight, facing a landmine pivot on the floor; the left hand
 // holds the end of the bar's sleeve beside the thigh (neutral grip, the sleeve running forward from the hand to the
 // pivot, one plate on it). Hinge at the right hip with a flat back while the left leg reaches back in line with the trunk,
 // until the trunk is close to level; the bar end follows its arc down in front of the standing shin. Drive the hip forward

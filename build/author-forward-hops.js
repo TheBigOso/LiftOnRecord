@@ -1,4 +1,4 @@
-// Forward Hops (GymVisual #3667; page not readable here, movement from the name and standard coaching): small quick
+// Forward Hops: small quick
 // two-foot hops on the balls of the feet, facing forward: three hops forward (about 30 cm each), a short stick of the last
 // landing, then the clip starts again from the start mark (a cut back to the start, twice per loop; no frame hops
 // backward, GYM-242); arms bent in front of the chest, soft landings with a quick rebound, about two hops per second. Bilateral. Same hop engine as author-three-point-standing-hops.js (floor markers in the meta, flight
@@ -280,7 +280,6 @@ kin[5].setup = `Touchdown at ${T.touch} s, toe-off at ${T.toe} s of each hop`; k
 const flightRise = poses.hop1_CF_apex.root.pos[1] - poses.hop1_CF_toe.root.pos[1];
 kin[6].setup = `Hip lowest at mid-contact, ${Math.round(stats.rise)} cm below the top of the flight`; kin[6].peak = `Hip about ${Math.round(flightRise)} cm above its take-off height; feet about ${Math.round(stats.apexClear)} cm off the floor at the top`;
 kin[7].setup = `Trunk ${d0(trunkLean(poses.mid_C))} forward at the bottom of a landing`; kin[7].peak = `${d0(trunkLean(poses.hop1_CF_apex))} in the air; pelvis never turns`;
-ex.exercise.reference.note = meta.exercise.reference.note;
 
 console.log(`Forward Hops: ${Object.keys(poses).length} poses, ${keyframes.length} keyframes, wrote ${L.write(ex)}`);
 console.log('  knee touch', kTouch.toFixed(1), 'mid', kMid.toFixed(1), 'max', stats.kneeLow.toFixed(1), ' ankle dorsi touch', dTouch.toFixed(1), 'mid', dMid.toFixed(1));

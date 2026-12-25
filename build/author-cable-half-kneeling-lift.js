@@ -1,4 +1,4 @@
-// Cable Half Kneeling Lift (GymVisual #17157, movement reference only; the page could not be read): half kneeling side-on
+// Cable Half Kneeling Lift: half kneeling side-on
 // to a cable column, the knee nearer the column (right) down under the hip with the toes tucked, the left foot flat in
 // front (planted leg contacts), trunk tall. A rope runs from a low pulley out to the right; both hands hold it close
 // together, thumbs up. From the hands low beside the right hip, the rope is lifted diagonally across the body (pulled
@@ -17,7 +17,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-half-kneeling-lift';
 const meta = M.meta({
-  id: ID, name: 'Cable Half Kneeling Lift', url: 'https://gymvisual.com/videos/17157-cable-half-kneeling-lift-male.html',
+  id: ID, name: 'Cable Half Kneeling Lift', url: '',
   aliases: ['Half-kneeling cable lift', 'Low-to-high cable lift (half kneeling)', 'Kneeling diagonal rope lift'], bodyPart: 'Chest and core (anti-rotation)', secondary: ['Shoulders', 'Triceps', 'Obliques'], equipment: ['Cable machine (low pulley)', 'Rope attachment', 'Mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (diagonal pull and press with an anti-rotation trunk)', plane: 'Multiplanar', side: 'right', cam: 'front',
   muscles: { target: ['obliques_r', 'obliques_l', 'core'], synergist: ['ant_deltoid_l', 'ant_deltoid_r', 'pec_l', 'triceps_l', 'triceps_r', 'serratus_l', 'lat_deltoid_l'], stabilizer: ['glute_med_l', 'glute_max_r', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

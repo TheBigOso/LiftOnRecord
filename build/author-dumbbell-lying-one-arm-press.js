@@ -1,4 +1,4 @@
-// Dumbbell Lying One Arm Press (GymVisual #13762; page not readable here, movement from the name): lying on a flat bench, feet
+// Dumbbell Lying One Arm Press: lying on a flat bench, feet
 // planted wide (leg contacts), one dumbbell in the right hand (palm toward the feet). The forearm stays vertical under the
 // dumbbell while the upper arm swings from about 50 degrees out from the trunk, just below the back plane, to vertical over
 // the shoulder. The free left hand rests on the stomach. Authored right (the player mirrors). Family b6-04.js (benchPress).

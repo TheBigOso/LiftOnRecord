@@ -1,5 +1,5 @@
-// Band Pull Through (GymVisual 9055, movement reference only; the page could not be read, so the movement follows the name
-// and standard coaching). Standing facing away from a rack turned side-on behind the athlete, the band tied low on the near
+// Band Pull Through.
+// Standing facing away from a rack turned side-on behind the athlete, the band tied low on the near
 // upright and running forward between the legs to both hands (two-hand band with an anchor). Feet wider than the hips,
 // toes out (planted contacts). Hip hinge with a flat back and soft knees: the hands, on long arms, are drawn back between
 // the thighs; then the hips drive forward to stand tall, hands in front of the hips. Hinge and straight-arm solve as in

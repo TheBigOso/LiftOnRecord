@@ -1,5 +1,5 @@
-// Barbell Hang Clean High Pull (GymVisual #22148 "Barbell Hang Clean High Pull (male)"; page not readable here, movement
-// from the name and standard coaching): stand tall holding the bar at the thighs (overhand, 58 cm between the handle
+// Barbell Hang Clean High Pull:
+// stand tall holding the bar at the thighs (overhand, 58 cm between the handle
 // centres, feet hip width); push the hips back and slide the bar to just above the knees (the hang: shoulders over the
 // bar, flat back); jump: hips, knees and ankles extend onto the balls of the feet with a shrug and the bar keeps rising
 // close to the body to the lower chest with the elbows high and out (the clean pull finished with the arms, no catch).

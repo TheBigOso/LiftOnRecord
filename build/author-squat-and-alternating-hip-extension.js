@@ -1,5 +1,5 @@
-// Squat and Alternating Hip Extension (GymVisual #20848; page not readable here, movement from the name and standard
-// coaching): stand with the feet about hip width, hands clasped in front of the chest. Squat down to about parallel,
+// Squat and Alternating Hip Extension:
+// stand with the feet about hip width, hands clasped in front of the chest. Squat down to about parallel,
 // stand up, shift onto the left leg and drive the straight right leg back (hip extension, glute squeeze, trunk tipping a
 // little forward), bring it back beside the left foot; squat again and extend the left leg. The planted foot stays put
 // (lunge family leg contacts at full weight); the working leg is set by its joint channels (contacts at weight 0). The left

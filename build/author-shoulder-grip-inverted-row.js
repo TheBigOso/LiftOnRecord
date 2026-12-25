@@ -1,4 +1,4 @@
-// Shoulder grip Inverted Row (GymVisual #23118; movement reference only, the page could not be read): lying under a fixed
+// Shoulder grip Inverted Row: lying under a fixed
 // bar set at about hip height (drawn as a low bar station), overhand grip with the hands just outside the shoulders, legs
 // straight with the heels on the floor, body straight from the heels to the head. Pull the chest up to the bar, squeeze
 // the shoulder blades, and lower to long arms. The hands stay fixed on the bar while the body turns about the heels
@@ -22,5 +22,5 @@ const m = X.gmeta({
   sources: ['fenwick2009', 'oyama2010'],
   safety: { cautions: ['Stop if you feel sharp, radiating or nerve-type pain.', 'Make sure the bar is locked and cannot move.'], modify: ['Bend the knees (easier).', 'Higher bar (more upright body).'], regressions: ['Inverted row bent knees.', 'Inverted row under table.'], progressions: ['Feet raised on a bench.', 'Pause at the top, then a weight vest.'] },
   guides: [{ id: 'chestPath', kind: 'path', joint: 'spine_t6', from: 0.5, to: 1.7, label: 'Chest rises to the bar' }], camera: 'threeQuarter', planted: ['leg_r', 'leg_l'], still: ['ankle_r', 'ankle_l'], measure: 'trunkFlexion',
-}, 'https://gymvisual.com/videos/23118-shoulder-grip-inverted-row-male.html');
+}, '');
 X.barRow(m, { grip: 'over', HZ: 24, alphaT: 42, elbowZ: 8 });

@@ -1,4 +1,4 @@
-// Bridge (straight arm) (GymVisual #4397; page not readable here, movement from the name and standard coaching): sit with
+// Bridge (straight arm): sit with
 // the legs long and the hands on the mat behind the hips, fingers toward the feet; press through the hands and heels to lift
 // the hips into a straight-arm reverse plank (shoulders to heels in one line), hold, lower back to sitting. Bilateral.
 // Reverse plank (hands, heels, root) copied from author-reverse-plank-leg-lift.js; the seated start and the path between

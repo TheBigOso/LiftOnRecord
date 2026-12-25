@@ -1,5 +1,5 @@
-// Barbell Banded Sumo Deadlift (GymVisual #10235; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a sumo deadlift from the floor with a resistance band looped over each
+// Barbell Banded Sumo Deadlift:
+// a sumo deadlift from the floor with a resistance band looped over each
 // end of the bar (on the sleeve, just inside the plates) and run down under the feet, so the band tension rises toward
 // lockout. Wide stance (ankle centres 80 cm apart), toes out 40 degrees, shins close to the bar; overhand grip with the
 // hands inside the knees (34 cm between the handle centres), arms straight. Push the knees out and the floor away, stand to

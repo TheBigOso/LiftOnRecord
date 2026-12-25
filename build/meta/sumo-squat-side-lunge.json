@@ -7,14 +7,6 @@
    "Plie squat with lateral lunge",
    "Wide squat and side shift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11924",
-   "title": "Sumo Squat Side Lunge",
-   "url": "https://gymvisual.com/videos/11924-sumo-squat-side-lunge-female.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes, adductors)",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11924, Sumo Squat Side Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11924-sumo-squat-side-lunge-female.html"
-   },
    {
     "id": "lorenzetti2018",
     "title": "Lorenzetti et al. 2018, how to squat: stance widths, foot angles and experience (BMC Sports Sci Med Rehabil)",

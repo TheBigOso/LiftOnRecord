@@ -1,4 +1,4 @@
-// Bodyweight Front Slam (GymVisual #14192; page not readable here, movement from the name and standard coaching). Built
+// Bodyweight Front Slam. Built
 // from the medicine ball overhead slam, with no ball: standing with the feet a little wider than the hips (planted), hands
 // clasped together at the chest. Reach the clasped hands up overhead with long arms, then "slam" them down hard in front:
 // the abs crunch the trunk down, hips hinge back and the knees bend as the hands drive down between the knees to about
@@ -11,7 +11,7 @@ const G = require('./families/gear-g3attach');
 const F = require('./families/b4-calvesglutes');
 
 const meta = G.meta({
-  id: 'bodyweight-front-slam', name: 'Bodyweight Front Slam', url: 'https://gymvisual.com/videos/14192-bodyweight-front-slam-male.html',
+  id: 'bodyweight-front-slam', name: 'Bodyweight Front Slam', url: '',
   aliases: ['Air slam', 'Bodyweight slam (no ball)', 'Standing overhead-to-floor crunch slam'], bodyPart: 'Waist (abdominals)', secondary: ['Lats', 'Hips', 'Thighs', 'Shoulders'], equipment: ['Body weight'],
   mechanics: 'Compound (dynamic trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['core', ...G.both('lats')], synergist: [...G.both('glute_max'), ...G.both('hamstrings'), ...G.both('triceps'), ...G.both('ant_deltoid')], stabilizer: [...G.both('quads'), ...G.both('spinal_extensors'), ...G.both('calves')], lengthened: [] },

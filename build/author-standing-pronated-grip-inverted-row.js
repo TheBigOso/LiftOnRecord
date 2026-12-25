@@ -1,5 +1,5 @@
-// Standing Pronated Grip Inverted Row (GymVisual #21172; page not readable here, movement from the name and standard
-// coaching): an easier, more upright inverted row. Facing a fixed bar set about chest high, hands overhand about shoulder
+// Standing Pronated Grip Inverted Row:
+// an easier, more upright inverted row. Facing a fixed bar set about chest high, hands overhand about shoulder
 // width, the feet walked forward so the straight body leans back at about 45 degrees with the heels on the floor. Pull the
 // chest to the bar with the elbows going back, squeeze the shoulder blades, and lower to long arms. The hands stay fixed
 // on the bar while the body turns about the heels (gear-g3-bars.js leanRow, style 'fixed', as
@@ -12,7 +12,7 @@ const EQ = require('./families/equip');
 const ENV = (k, d) => +(process.env[k] ?? d);
 
 const m = require('./families/b8-62').metaG3({
-  id: 'standing-pronated-grip-inverted-row', name: 'Standing Pronated Grip Inverted Row', url: 'https://gymvisual.com/videos/21172-standing-pronated-grip-inverted-row-female.html', aliases: ['High-bar overhand inverted row', 'Incline body row (overhand)', 'Standing bar row'],
+  id: 'standing-pronated-grip-inverted-row', name: 'Standing Pronated Grip Inverted Row', url: '', aliases: ['High-bar overhand inverted row', 'Incline body row (overhand)', 'Standing bar row'],
   bodyPart: 'Back (latissimus dorsi, rhomboids, middle trapezius) and biceps', secondary: ['Rear shoulders', 'Core'], equipment: ['Fixed bar (Smith machine, rack or low bar)'], difficulty: 'Beginner',
   mechanics: 'Compound (horizontal pull, body weight)', plane: 'Sagittal', laterality: 'Bilateral',
   muscles: { target: ['lats*', 'rhomboids_midtrap*', 'biceps*'], synergist: ['post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'glute_max*', 'hamstrings*', 'spinal_extensors*'] },

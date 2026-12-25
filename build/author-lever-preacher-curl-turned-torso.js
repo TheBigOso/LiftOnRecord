@@ -1,4 +1,4 @@
-// Lever Preacher Curl (Turned Torso) (GymVisual; movement reference only, the page could not be read): one-arm curl on a
+// Machine Preacher Curl (Turned Torso): one-arm curl on a
 // lever preacher machine (prop kind 'lever_machine', type chest_press re-fitted: no back pad, a steep arm pad, levers with
 // a handle). The athlete sits with the trunk turned about 25 degrees to the left so the right upper arm lies straight down
 // the pad (sloping 50 degrees), armpit over its top edge; the machine is yawed to the arm's plane and the lever pivot put
@@ -28,4 +28,4 @@ const R = G3.arcPress(meta, {
   partSkip: { seat: /^(hand|thumb|forearm)_/, pad0: /^(hand|thumb|forearm|upperarm|triceps|biceps|elbow)_r$/ },
 });
 G3.kinPress(R, { grip: 'Right palm up on the handle; left hand on the left thigh', top: 'with the arm nearly straight', bottom: 'at the top of the curl', rows: { 'Upper arm': [`Down the pad, sloping ${SLOPE}°`, `Elbow within ${r1(V.len(V.sub(R.Wb.elbow_r.p, E)))} cm of the pivot`], 'Turned torso': [`Trunk turned ${TURN}° to the left; machine yawed to match`, 'Unchanged'] }, tempo: ['Pause 0.5 s with the arm long', '1.3 s up, 0.4 s squeeze, 2 s down'] });
-console.log(G3.summary('Lever Preacher Curl (Turned Torso)', R));
+console.log(G3.summary('Machine Preacher Curl (Turned Torso)', R));

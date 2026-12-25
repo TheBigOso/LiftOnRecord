@@ -1,5 +1,5 @@
-// Resistance Band Sitting Floor Tibialis Press (GymVisual #22620, movement reference only; page not readable, so the
-// movement follows the name and standard coaching): long sitting on the floor, legs straight in front, hands on the floor
+// Resistance Band Sitting Floor Tibialis Press:
+// long sitting on the floor, legs straight in front, hands on the floor
 // behind the hips (planted), trunk tall and leaning back a little. A band looped low round a rack upright in front of the
 // feet is hooked over the top of the right forefoot. From the foot pointed (the band drawing it forward) the ankle pulls
 // the toes up toward the shin against the band, pause, then the foot lets go slowly. The heel stays down; only the ankle
@@ -15,7 +15,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'resistance-band-sitting-floor-tibialis-press', name: 'Resistance Band Sitting Floor Tibialis Press', url: 'https://gymvisual.com/videos/22620-resistance-band-sitting-floor-tibialis-press.html',
+  id: 'resistance-band-sitting-floor-tibialis-press', name: 'Resistance Band Sitting Floor Tibialis Press', url: '',
   aliases: ['Seated band dorsiflexion', 'Long-sit banded tibialis raise', 'Band ankle dorsiflexion on the floor'], bodyPart: 'Calves (shin, tibialis anterior)', secondary: [],
   equipment: ['Resistance band', 'Rack upright (low band anchor in front)', 'Mat'], mechanics: 'Isolation (ankle dorsiflexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: [], synergist: [], stabilizer: ['core', 'quads_r'], lengthened: ['calves_r'] },

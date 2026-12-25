@@ -2,7 +2,7 @@
 
 One page of what Ryan's decisions add up to, so nobody has to read the full log. The log, `docs/decisions.md`, holds his words, dates and reasons, and its newest entry wins over this page. For detail, grep the GYM number there. Keep this page under 150 lines: change lines, don't add history.
 
-Last brought up to date: 2026-12-21.
+Last brought up to date: 2026-12-25 (exercise sources only).
 
 ## Direction
 - Simplify the app, then build up from there (2026-12-21).
@@ -10,7 +10,9 @@ Last brought up to date: 2026-12-21.
 - Cardio and Stretching stay active work, and show "Coming soon" until their lists are built (GYM-123).
 - No Pro for now: everything is free, including history. The paid plan's code stays behind its switch (GYM-289).
 - Sign-in is required; there is no guest mode.
-- Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list out of the repo and get a legal check. No license is added yet.
+- Exercise names that began with "Lever" now begin with "Machine" (GYM-367). This is the one exception to never renaming library exercises.
+- The new red-muscle 3D models go into the phone app together as one group, later. Until then they are reviewed in the demo (2026-12-25).
+- Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list (`visual-catalog/`) out of the repo and get a legal check. The exercises themselves carry no GymVisual name or links (GYM-365). No license is added yet.
 - Daily walkthrough and daily meetup are off. The app build on pull requests stays on.
 
 ## Sign in

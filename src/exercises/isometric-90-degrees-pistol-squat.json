@@ -11,14 +11,6 @@
       "Pistol squat isometric hold",
       "Half pistol hold"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21973",
-      "title": "Isometric 90 degrees Pistol Squat",
-      "url": "https://gymvisual.com/videos/21973-isometric-90-degrees-pistol-squat-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21973, Isometric 90 degrees Pistol Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21973-isometric-90-degrees-pistol-squat-male.html"
-      },
       {
         "id": "muyor2020",
         "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

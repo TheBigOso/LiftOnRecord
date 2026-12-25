@@ -1,5 +1,5 @@
-// Barbell Pullover To Press (GymVisual #967, movement reference only; page not readable here, movement from the name and
-// standard coaching): lying on a flat bench (the bench-press base: glutes on the seat, upper back and head on the pad,
+// Barbell Pullover To Press:
+// lying on a flat bench (the bench-press base: glutes on the seat, upper back and head on the pad,
 // feet planted), overhand grip about shoulder width (46 cm between the handle centres). From straight arms over the
 // shoulders the bar lowers to the lower chest; then a bent-arm pullover: elbows bent and pointing toward the head end, the
 // bar travels up over the face and back behind the head to about the height of the pad, stretching the lats and chest;

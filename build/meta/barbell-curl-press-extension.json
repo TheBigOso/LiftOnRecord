@@ -8,14 +8,6 @@
    "Reverse-grip curl, press and overhead extension",
    "Barbell curl-press-extension combo"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14937",
-   "title": "Barbell Curl Press Extension (male)",
-   "url": "https://gymvisual.com/videos/14937-barbell-curl-press-extension-male.html",
-   "listing": "Video (title and product number from the listing URL; the page itself could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Arms (biceps and triceps)",
   "secondaryBodyParts": [
@@ -184,11 +176,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Curl Press Extension (male), video (movement reference only)",
-    "url": "https://gymvisual.com/videos/14937-barbell-curl-press-extension-male.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

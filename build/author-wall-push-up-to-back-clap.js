@@ -1,5 +1,5 @@
-// Wall Push-up to Back Clap (GymVisual #21861, movement reference only; page not readable here, movement from the name and
-// standard coaching): a plyometric wall push-up. Stand facing a wall leaning in about 20 degrees, hands on the wall at
+// Wall Push-up to Back Clap:
+// a plyometric wall push-up. Stand facing a wall leaning in about 20 degrees, hands on the wall at
 // shoulder height, arms straight. Lean in to a wall push-up, then press away explosively so the hands leave the wall and
 // the body tips back toward upright on the planted feet; clap the hands behind the lower back, bring them forward and catch
 // the wall with soft elbows. Feet planted flat throughout (pivot at the ankles). Built from author-push-up-wall.js
@@ -8,7 +8,7 @@ const K = require('./families/b8-24');
 const { L, V, r1, clone, both } = K;
 const ID = 'wall-push-up-to-back-clap';
 const meta = K.meta({
-  id: ID, name: 'Wall Push-up to Back Clap', url: 'https://gymvisual.com/videos/21861-wall-push-up-to-back-clap-male.html',
+  id: ID, name: 'Wall Push-up to Back Clap', url: '',
   aliases: ['Plyometric wall push-up with back clap', 'Explosive wall push-up, clap behind the back', 'Wall clap push-up (behind the back)'], bodyPart: 'Chest (pectorals)', secondary: ['Upper arms (triceps)', 'Shoulders (front and rear delts)'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (explosive horizontal push, incline)', side: 'bilateral', difficulty: 'Intermediate', cam: 'side',
   muscles: { target: both('pec', 'triceps'), synergist: both('ant_deltoid', 'post_deltoid'), stabilizer: ['core', ...both('serratus', 'calves')] },

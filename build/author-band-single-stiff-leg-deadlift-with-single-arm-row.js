@@ -1,5 +1,5 @@
-// Band Single Stiff Leg Deadlift with Single Arm Row (GymVisual #21098, movement reference only; the page could not be
-// read): facing a rack with the band looped low round the upright in front, standing on the right leg (planted), the band
+// Band Single Stiff Leg Deadlift with Single Arm Row:
+// facing a rack with the band looped low round the upright in front, standing on the right leg (planted), the band
 // handle in the left hand. Hinge at the right hip with a long back, the left leg reaching straight back, the left arm long
 // toward the anchor; at the bottom row the left elbow back past the ribs (forearm in line with the band), reach long again,
 // then stand up on the right leg. Hinge body is the authored single-leg Romanian deadlift (src/exercises/

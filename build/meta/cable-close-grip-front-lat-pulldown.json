@@ -7,14 +7,6 @@
    "Narrow-grip pulldown to the front",
    "Close overhand pulldown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5098",
-   "title": "Cable Close Grip Front Lat Pulldown",
-   "url": "https://gymvisual.com/videos/5098-cable-close-grip-front-lat-pulldown.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the movement was taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Cable Close Grip Front Lat Pulldown, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5098-cable-close-grip-front-lat-pulldown.html"
-   },
    {
     "id": "lehman2004",
     "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

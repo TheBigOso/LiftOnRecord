@@ -7,14 +7,6 @@
    "Band hinge and single-arm bent-over row",
    "Band deadlift row combo"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8949",
-   "title": "Band Deadlift with Single Arm Row",
-   "url": "https://gymvisual.com/animated-gifs/8949-band-deadlift-with-single-arm-row.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats, mid back); hips (glutes, hamstrings)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Deadlift with Single Arm Row, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/8949-band-deadlift-with-single-arm-row.html"
-   },
    {
     "id": "lee2018",
     "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

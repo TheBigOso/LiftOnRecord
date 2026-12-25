@@ -1,4 +1,4 @@
-// Lever Belt Romanian Deadlift (straight bar) (GymVisual; movement reference only, the page could not be read): the
+// Machine Belt Romanian Deadlift (straight bar): the
 // authored barbell stiff-legged / Romanian deadlift (knees soft and fixed, hips hinge back, bar lowered to mid-shin along
 // the legs with a flat back) done on a plate-loaded belt squat machine with a short straight bar hooked to the lever end
 // (prop kind 'lever_machine', calf_raise preset re-fitted, end kind 'handles' with a cross bar between the grips). Dense

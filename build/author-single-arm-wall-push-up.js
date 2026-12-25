@@ -1,11 +1,11 @@
-// Single Arm Wall Push-up (GymVisual #21176, movement reference only; page not readable, movement from the name and
-// standard coaching): stand facing a wall, feet wider than the hips and well back, the right hand on the wall at about
+// Single Arm Wall Push-up:
+// stand facing a wall, feet wider than the hips and well back, the right hand on the wall at about
 // chest height in front of the right shoulder (a little toward the midline), arm straight, the left arm hanging relaxed
 // along the side; the body in one line leaning about 15 degrees from vertical. Lean in as one piece (pivoting at the
 // ankles, heels down), the working elbow bending back close to the body until the head is a few cm from the wall,
 // pause, push back to a straight arm. Built from author-push-up-wall.js (same leg, trunk and wall-hand solve) with only
 // the right palm planted on the wall (H.wallHand contact) and the left arm free (FK, hanging). Authored with the right arm
-// working; the player mirrors. The package also lists "Single Arm Push-Up Supported Wall" (GymVisual #10726), taken as
+// working; the player mirrors. The package also lists "Single Arm Push-Up Supported Wall", taken as
 // the same movement.
 const L = require('./lib');
 const { R, V, rig, r1, clone } = L;
@@ -13,7 +13,7 @@ const H = require('./families/hips');
 const M = require('./families/b8-54');
 const ID = 'single-arm-wall-push-up';
 const meta = M.meta({
-  id: ID, name: 'Single Arm Wall Push-up', url: 'https://gymvisual.com/videos/21176-single-arm-wall-push-up-female.html',
+  id: ID, name: 'Single Arm Wall Push-up', url: '',
   aliases: ['One-arm wall push-up', 'Single-arm wall press', 'Single Arm Push-Up Supported Wall'], bodyPart: 'Chest', secondary: ['Upper Arms', 'Shoulders', 'Waist'], side: 'right',
   difficulty: 'Beginner', mechanics: 'Compound (closed-chain horizontal press, one arm)', laterality: 'Unilateral (one arm; switch sides)', camera: 'threeQuarter',
   // QA: the wall stands in front of the athlete (+x), so the default 3/4 view looks from behind-right instead of through the wall

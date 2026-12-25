@@ -1,4 +1,4 @@
-// Dumbbell Upright Row (GymVisual #043712): standing tall, feet about hip width (planted leg contacts), knees soft. Dumbbells
+// Dumbbell Upright Row: standing tall, feet about hip width (planted leg contacts), knees soft. Dumbbells
 // hang in front of the thighs, palms facing the body, hands about shoulder width. Leading with the elbows, the dumbbells
 // travel straight up close to the body until the elbows reach about shoulder height (about 90 degrees of elevation, the
 // limit suggested by the impingement study 2014), hands at the lower chest and below the elbows; 1.4 s up, 0.4 s pause,

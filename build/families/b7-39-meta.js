@@ -3,7 +3,7 @@
 // repo (copied by id from the existing meta files).
 const F = require('./b7-39');
 const { both } = F;
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}-male.html`;
+const GV = (n, slug) => '';
 
 const ABS = { core: [0.15, 0.8], obliques: [0.12, 0.55], hip_flexors: [0.1, 0.5], quads: [0.08, 0.25], adductors: [0.08, 0.2], spinal_extensors: [0.05, 0.15], serratus: [0.1, 0.3], ant_deltoid: [0.08, 0.3], pec: [0.08, 0.25], triceps: [0.08, 0.3], glute_max: [0.08, 0.25], glute_med: [0.08, 0.25], lats: [0.08, 0.2], post_deltoid: [0.1, 0.35], rhomboids_midtrap: [0.1, 0.3], upper_traps: [0.08, 0.2], forearm_flexors: [0.1, 0.25], hamstrings: [0.08, 0.3], calves: [0.08, 0.2] };
 const N = {

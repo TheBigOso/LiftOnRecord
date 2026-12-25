@@ -1,4 +1,4 @@
-// Razor Curl (GymVisual #23970; page not readable here, movement from the name and standard coaching): a Nordic-style
+// Razor Curl: a Nordic-style
 // hamstring curl with the hips hinged. Kneeling on a floor pad with the ankles hooked under a padded roller, arms crossed
 // on the chest, start with the knees bent about 90 degrees and the hips flexed so the trunk leans well forward. Extend
 // the knees and hips together, lowering the body toward a nearly straight line low over the floor, then curl back up with
@@ -6,7 +6,7 @@
 // razor() copy of g3-benches nordic (b8-26.js): shins planted, the body turns about the knees. Bilateral.
 const M = require('./families/b8-26');
 const meta = M.metaFrom('nordic-hamstring-curl', {
-  id: 'razor-curl', name: 'Razor Curl', url: 'https://gymvisual.com/videos/23970-razor-curl-male.html',
+  id: 'razor-curl', name: 'Razor Curl', url: '',
   aliases: ['Razor hamstring curl', 'Hinged Nordic curl', 'Floor razor curl'],
   bodyPart: 'Thighs (hamstrings)', difficulty: 'Advanced', mechanics: 'Compound (knee flexion with hip extension, ankles anchored)',
   labels: { setup: 'Kneel, hips hinged', lower: 'Extend knees and hips', bottom: 'Low line', curl: 'Curl back to the hinge', reset: 'Hinged start' },

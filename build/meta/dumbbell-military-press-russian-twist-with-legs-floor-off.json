@@ -7,14 +7,6 @@
       "Seated press twist with feet up",
       "Dumbbell press-and-twist V-sit"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16922",
-      "title": "Dumbbell Military Press Russian Twist with Legs Floor Off",
-      "url": "https://gymvisual.com/videos/16922-dumbbell-military-press-russian-twist-with-legs-floor-off.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Core",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16922, Dumbbell Military Press Russian Twist with Legs Floor Off, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/16922-dumbbell-military-press-russian-twist-with-legs-floor-off.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

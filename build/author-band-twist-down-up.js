@@ -1,5 +1,5 @@
-// Band Twist (Down-Up) (GymVisual #25201, Band twist (down up); movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching: a low-to-high chop, the reverse of author-band-twist-up-down.js).
+// Band Twist (Down-Up).
+// 
 // Standing side-on to a rack upright, the band tied low on it on the athlete's right (authored right; the player mirrors
 // for the left). Feet a little wider than the hips, toes slightly out (planted leg contacts). Both hands on the band
 // handle (two-hand band with an anchor). Start in a quarter squat (knees about 48 degrees), turned toward the anchor

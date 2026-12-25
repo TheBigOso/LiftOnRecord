@@ -1,5 +1,5 @@
-// Cable Alternate Triceps Extension (GymVisual 13756; movement reference only, page not readable; taken as alternating
-// one-arm pushdowns): standing facing a high pulley, feet about hip width (planted leg contacts), knees soft, a slight
+// Cable Alternate Triceps Extension:
+// standing facing a high pulley, feet about hip width (planted leg contacts), knees soft, a slight
 // forward lean. A D-handle (cable attachment 'handle') in each hand, both on the same pulley, palms down. Both upper arms
 // stay pinned at the sides (shoulder plane and elevation held, so the elbows do not move). The right elbow straightens
 // from 90 degrees to about 8 degrees and returns while the left holds at 90 degrees; then the left arm does the same.

@@ -1,5 +1,5 @@
-// Sitting Floor Alternating Crunch Knee Raise and Toe Touch (GymVisual #22741; page not readable here, movement from the
-// name and standard coaching): sitting on the mat balanced on the buttocks, trunk leaning back about 40 degrees, knees
+// Sitting Floor Alternating Crunch Knee Raise and Toe Touch:
+// sitting on the mat balanced on the buttocks, trunk leaning back about 40 degrees, knees
 // bent with the feet flat, arms reaching forward. Draw the right knee in toward the chest as the trunk curls in and both
 // hands touch the knee (crunch knee raise); then straighten the right leg up and reach both hands to the right toes (toe
 // touch); bend the knee back in and set the foot down. Then the left leg. The planted foot keeps its floor contact; the

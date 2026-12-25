@@ -1,5 +1,5 @@
-// EZ Barbell Lying Bent Arms Pullover (GymVisual #6845; page not readable here, movement from the name and standard
-// coaching): lying along a flat bench with the head near its end, glutes on the seat, feet planted (b3-chest benchBase). An
+// EZ Barbell Lying Bent Arms Pullover:
+// lying along a flat bench with the head near its end, glutes on the seat, feet planted (b3-chest benchBase). An
 // EZ curl bar held overhand on the outer bends (grip points about 44 cm apart) above the lower face, elbows bent about 90
 // degrees and the upper arms angled toward the feet. Keeping the elbows bent (opening only to about 75 degrees), the upper
 // arms swing back over the head until the bar is behind and below the top of the head, pause in the stretch, and pull back

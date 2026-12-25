@@ -1,4 +1,4 @@
-// Lever Seated Leg Curl (GymVisual; movement reference only, the page could not be read): seated leg curl machine (prop
+// Machine Seated Leg Curl: seated leg curl machine (prop
 // kind 'lever_machine', type leg_curl_seated), back on the pad, hands on the side handles, a hold-down roller on top of the
 // thighs just above the knees. The lever pivot is put on the knee joint axis, so the roller behind the lower calves swings
 // about the knees with the shins and never slides. From the legs nearly straight both knees bend to about 95 degrees,
@@ -45,4 +45,4 @@ set('Roller', 'setup', `Behind the calves, ${Math.round(ROLLER_T * 100)}% of the
 set('Hip', 'setup', `Seated, back on the ${M.P.back.angle}° pad, hips ${d(armed.ch.hip_r.flex)}; thigh roller above the knees`); set('Hip', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the legs extended'); set('Tempo', 'peak', '1.2 s down, 0.6 s squeeze, 2.3 s up');
 G3.fillDash(ex);
-console.log(`Lever Seated Leg Curl: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${calfOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Seated Leg Curl: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${calfOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

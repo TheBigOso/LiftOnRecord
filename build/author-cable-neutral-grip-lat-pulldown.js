@@ -1,4 +1,4 @@
-// Cable Neutral Grip Lat Pulldown (GymVisual 18164; movement reference only, page not readable): seated on a box under a
+// Cable Neutral Grip Lat Pulldown: seated on a box under a
 // high pulley, feet flat on the floor (planted leg contacts). A close-grip V-handle (drawn as a 20 cm cable 'bar'
 // attachment, b6-08 VBAR, held with a neutral, palms-facing grip, 16 cm between the grip points) is pulled from the arms
 // long overhead (shoulder blades lifted) down in front of the face to the upper chest, the elbows driving down close to

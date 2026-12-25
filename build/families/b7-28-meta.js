@@ -1,7 +1,7 @@
 // Meta specs for package b7-28 (body-weight hip work: wall sits, kneeling transitions, deep squats, quadruped kicks,
 // floor drills, a weighted-bag good morning). write(id) builds build/meta/<id>.json with the g3-meta generator (reference
 // block, activation curves, camera, checks) and returns it; the authors fill in the measured kinematics rows. Sources are
-// reused by id from metas already in the repo. GymVisual is a movement reference only: no page could be read from this
+// reused by id from metas already in the repo. The outside reference is a movement reference only: no page could be read from this
 // environment, so every movement follows the exercise name and standard coaching.
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,7 @@ const NOTES = {
   rhomboids_midtrap: 'Draw the shoulder blades back.', post_deltoid: 'Holds the upper arm back.', pec: 'Steadies the shoulder in front.',
   forearm_flexors: 'Grip.', biceps: 'Steadies the bent elbow.',
 };
-const GV = (num, slug, title) => [String(num), `https://gymvisual.com/videos/${num}-${slug}-male.html`, title];
+const GV = (num, slug, title) => [String(num), '', title];
 const STOP = 'Stop if sharp pain, numbness or tingling occurs.';
 const BW = (o) => Object.assign({ type: 'Strength', difficulty: 'Beginner', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral', camera: 'threeQuarter' }, o);
 const S = {};
@@ -245,5 +245,5 @@ function build(id) {
   m.exercise.prescription.load = /bag/i.test(s.equipment.join(' ')) ? 'Light to moderate bag (RIR 1-3, clinical opinion)' : 'Bodyweight (RIR 1-3, clinical opinion)';
   return m;
 }
-function write(id) { const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(m, null, 1)); return m; }
+function write(id) { const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); return m; }
 module.exports = { build, write, S };

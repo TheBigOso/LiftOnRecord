@@ -1,4 +1,4 @@
-// Lever Leg Extension (GymVisual, Lever Leg Extension; movement reference only, the page was not opened): seated on a
+// Machine Leg Extension: seated on a
 // selectorized leg extension machine (prop kind 'lever_machine', type leg_extension), back on the pad, hands on the side
 // handles. The machine's lever pivot is put on the knee joint axis, so the roller pad on the front of the lower shins
 // swings about the knee with the shins and never slides. From the knees at about 90 degrees both legs straighten to
@@ -51,4 +51,4 @@ set('Roller', 'setup', `On the front of the shins, ${Math.round(ROLLER_T * 100)}
 set('Hip', 'setup', `Seated, back on the ${M.P.back.angle}° pad, hips ${d(base.ch.hip_r.flex)}`); set('Hip', 'peak', 'Unchanged');
 set('Knee load', 'setup', '–'); set('Knee load', 'peak', 'Highest near straight legs (open chain)');
 set('Tempo', 'setup', 'Pause 0.5 s with the knees bent'); set('Tempo', 'peak', '1.2 s up, 0.6 s squeeze, 2.3 s down');
-console.log(`Lever Leg Extension: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${shinOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Leg Extension: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${shinOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

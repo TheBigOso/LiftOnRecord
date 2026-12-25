@@ -1,5 +1,5 @@
-// Bosu Ball Plank Hold (GymVisual #23234, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching): forearm plank with both forearms on top of a bosu dome (elbows under the shoulders,
+// Bosu Ball Plank Hold:
+// forearm plank with both forearms on top of a bosu dome (elbows under the shoulders,
 // palms down) and the toes on the floor (planted), body in one straight line from head to heels. Held with a slow
 // breathing settle (the pelvis sinks and lifts a few millimetres while the brace holds). Bilateral, isometric.
 // Gear: bosu prop (src/gear/attach.js); forearm plank as in author-front-plank.js with the forearms raised on the dome.
@@ -8,7 +8,7 @@ const { L, G, GA, H } = F;
 const { R, V, Q, r1, clone } = L;
 const ID = 'bosu-ball-plank-hold';
 const meta = F.meta({
-  id: ID, name: 'Bosu Ball Plank Hold', url: 'https://gymvisual.com/videos/23234-bosu-ball-plank-hold-male.html', refTitle: 'Bosu Ball Plank Hold',
+  id: ID, name: 'Bosu Ball Plank Hold', url: '', refTitle: 'Bosu Ball Plank Hold',
   aliases: ['Bosu forearm plank', 'Unstable forearm plank', 'Plank on a bosu dome'], bodyPart: 'Waist (core)', secondary: ['Shoulders', 'Glutes'], equipment: ['Bosu ball'],
   mechanics: 'Isometric (anti-extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core'], synergist: G.both('obliques'), stabilizer: [...G.both('serratus'), ...G.both('ant_deltoid'), ...G.both('glute_max'), ...G.both('quads')], lengthened: [] },

@@ -1,5 +1,5 @@
-// Isometric 90 degrees Pistol Squat (GymVisual #21973; page not readable here, movement from the name and standard
-// coaching): standing on the right foot with the left leg held straight out in front and the arms reaching forward, sit
+// Isometric 90 degrees Pistol Squat:
+// standing on the right foot with the left leg held straight out in front and the arms reaching forward, sit
 // the hips back and down on one leg until the right knee is bent about 90 degrees, hold there about 4 s (isometric, with
 // small breathing settles), then stand back up on the same leg. Built from author-pistol-squat-to-box.js (single.js
 // balance: the centre of mass over the stance foot) with the depth set by a 90 degree knee and no box. Authored on the
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const B6 = require('./families/b6-13');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('pistol-squat-to-box', {
-  id: 'isometric-90-degrees-pistol-squat', name: 'Isometric 90 degrees Pistol Squat', url: 'https://gymvisual.com/videos/21973-isometric-90-degrees-pistol-squat-male.html',
+  id: 'isometric-90-degrees-pistol-squat', name: 'Isometric 90 degrees Pistol Squat', url: '',
   guides: [{ id: 'hipPath', kind: 'path', joint: 'pelvis', from: 0.8, to: 2.4, label: 'Hips sit back and down' }, { id: 'kneeAngle', kind: 'jointAngle', joint: 'knee_r', normBand: [85, 95], label: 'Stance knee about 90' }],
   equipment: ['Body weight'], breathing: { pattern: 'Breathe in as you sit down, breathe steadily in the hold, breathe out as you stand up.', cadence: 'About 1.6 s down, 4 s hold, 1.2 s up' },
   rx: { sets: '3', reps: '3-5 holds per leg', tempo: '2 s down, 4-10 s hold, 1-2 s up', progression: 'Longer holds, then a deeper angle, then the full pistol squat.' },
@@ -72,7 +72,7 @@ set('Stance hip', 'setup', `≈${Math.round(poses.stand.ch.hip_r.flex)}°`); set
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Free leg', 'setup', `Straight out in front (knee ≈${Math.round(F.kneeOf(Wt, 'l'))}°), foot ${r1(H.bottomOf(Wt, 'foot_l'))} cm up`); set('Free leg', 'peak', `Hip ≈${Math.round(poses.bottom.ch.hip_l.flex)}°, knee ≈${Math.round(F.kneeOf(Wb, 'l'))}°, lowest ${r1(freeMin)} cm off the floor`);
 set('Tempo', 'setup', 'Balance 0.8 s'); set('Tempo', 'peak', '1.6 s down, 4 s hold, 1.2 s up, 0.8 s reset');
-ex.exercise.reference.note = H.NOTE;
+
 const peak = Math.max(F.kneeOf(Wb, 'r'), F.kneeOf(F.fk(poses.settle), 'r'));
 ex.checks.measure = { name: 'kneeFlexion', min: Math.floor(peak - 4), max: Math.ceil(peak + 4) };
 const c1 = com(Wb);

@@ -11,14 +11,6 @@
       "Decline triangle push-up",
       "Feet-on-bench close-hand push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14701",
-      "title": "Decline Diamond Push-up",
-      "url": "https://gymvisual.com/videos/14701-decline-diamond-push-up.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -174,11 +166,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14701, Decline Diamond Push-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14701-decline-diamond-push-up.html"
-      },
       {
         "id": "intziegianni2026",
         "title": "Intziegianni, Katsamis, Michaelides and Parpa 2026, electromyographic activation of the pectoralis major and triceps brachii during standard, diamond and wide hand position push-ups (Muscles 5(1):18)",

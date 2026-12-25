@@ -1,5 +1,5 @@
-// Forward Arms Plank (GymVisual 16619, movement reference only; the page could not be read, so the movement is read from the
-// name as the long-lever forearm plank: forearms on the mat with the elbows a hand length ahead of the shoulders). On the
+// Forward Arms Plank.
+// On the
 // balls of the feet, body in one line; hold with a steady brace (two key shapes a few millimetres apart give the breathing
 // settle). Planted forearms and feet. Plank body and contacts as b6-18 forearmPlank with the shoulder height solved for the
 // forward elbow point (b7-40 forearmPlankFwd).

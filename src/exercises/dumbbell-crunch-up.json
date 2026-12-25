@@ -11,14 +11,6 @@
       "Straight-arm dumbbell crunch",
       "Weighted crunch-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12332",
-      "title": "Dumbbell Crunch-up",
-      "url": "https://gymvisual.com/animated-gifs/12332-dumbbell-crunch-up.html",
-      "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored supine with the knees bent and the feet flat, one dumbbell held by its ends over the chest on straight arms; curl up pushing the dumbbell toward the ceiling, lower with control)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12332, Dumbbell Crunch-up, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/12332-dumbbell-crunch-up.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

@@ -1,4 +1,4 @@
-// Bar Band Standing Single Arm Upright Row (GymVisual #11163, movement reference only; the page could not be read):
+// Bar Band Standing Single Arm Upright Row:
 // standing on the band with the right foot, feet hip width, knees soft (planted leg contacts), left hand on the hip. The
 // right hand holds the band handle in front of the thigh, palm toward the body, and pulls it straight up close to the body
 // to lower-chest height, the elbow leading out and up to about shoulder height; then lowers. The band runs from under the

@@ -1,5 +1,5 @@
-// Band Back Extension (GymVisual 2366, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching: a standing back extension against a band under the feet). Feet hip width standing on the
+// Band Back Extension.
+// Feet hip width standing on the
 // band, knees soft (planted contacts). The band ends are held at the front of the shoulders, elbows down: one strand rises
 // from under each foot to the hand on that side (two one-hand bands anchored under the balls of the feet). Push the hips
 // back and tip the trunk forward with a long back (a little rounding near the bottom), then extend back up against the

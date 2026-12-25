@@ -1,5 +1,5 @@
-// Kettlebell Extended Range One Arm Press on Floor (GymVisual #2029; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): lying on the mat, knees bent and feet flat (planted), the
+// Kettlebell Extended Range One Arm Press on Floor:
+// lying on the mat, knees bent and feet flat (planted), the
 // free left arm on the floor out to the side (planted). One kettlebell in the right hand, bell resting on the back of the
 // forearm (rack grip), palm toward the feet. Lower with the elbow about 45 degrees from the trunk until the back of the
 // upper arm rests on the floor, pause, press straight up, and at the top extend the range: reach the bell toward the

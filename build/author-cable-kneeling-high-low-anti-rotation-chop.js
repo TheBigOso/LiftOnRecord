@@ -1,5 +1,5 @@
-// Cable Kneeling High Low Anti Rotation Chop (GymVisual 18165; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): tall kneeling on a mat side-on to a cable column, both knees down
+// Cable Kneeling High Low Anti Rotation Chop:
+// tall kneeling on a mat side-on to a cable column, both knees down
 // under the hips with the toes tucked (planted leg contacts, b5-cablepush tallKneel), the pulley set high on the
 // athlete's right. Both hands hold a D-handle together above the right shoulder; with the arms nearly straight the handle
 // is pulled diagonally down and across the body to the outside of the left hip, while the pelvis, trunk and head stay

@@ -1,4 +1,4 @@
-// Plank Hand Switch (GymVisual #17159; page not readable here, movement from the name and standard coaching): high
+// Plank Hand Switch: high
 // plank on the balls of the feet (feet a little wider than hip width), hands under the shoulders, body in one line. The
 // body shifts slightly onto the left hand, the right hand lifts, crosses and sets down against the inside of the left hand
 // (hand switch), then returns to its spot; then the left hand crosses to the right (exact mirror). Built on b8-27 plankTaps

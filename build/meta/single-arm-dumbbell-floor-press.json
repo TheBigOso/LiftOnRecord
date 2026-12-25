@@ -7,14 +7,6 @@
    "Unilateral floor press",
    "Single-arm DB floor press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "509312",
-   "title": "Dumbbell Single Arm Floor Press",
-   "url": "https://gymvisual.com/videos/11822-dumbbell-single-arm-floor-press.html",
-   "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -180,11 +172,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #509312, Dumbbell Single Arm Floor Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11822-dumbbell-single-arm-floor-press.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken and Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

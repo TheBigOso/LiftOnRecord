@@ -7,14 +7,6 @@
    "Repeated chest pass",
    "Wall rebound chest push"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3077",
-   "title": "Medicine Ball Chest Push Multiple Response",
-   "url": "https://gymvisual.com/animated-gifs/3077-medicine-ball-chest-push-multiple-response.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (pectoralis major)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3077, Medicine Ball Chest Push Multiple Response, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3077-medicine-ball-chest-push-multiple-response.html"
-   },
    {
     "id": "stockbrugger2006",
     "title": "Stockbrugger and Haennel 2001, validity and reliability of a medicine ball explosive power test (J Strength Cond Res 15(4):431-438)",

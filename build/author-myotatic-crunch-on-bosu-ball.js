@@ -1,5 +1,5 @@
-// Myotatic Crunch on Bosu Ball (GymVisual #11373, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): lying back over a bosu (dome up) with the low back on the dome, feet flat on
+// Myotatic Crunch on Bosu Ball:
+// lying back over a bosu (dome up) with the low back on the dome, feet flat on
 // the floor (planted), knees bent, arms straight overhead in line with the trunk. The trunk extends back over the dome so
 // the abdominals are stretched (the "myotatic" pre-stretch), then curls up against the stretch with the arms kept
 // overhead until the shoulder blades are well off the dome, and lowers back. Pelvis stays on the dome. Bilateral.
@@ -8,7 +8,7 @@ const F = require('./families/b8-50');
 const { L, G, B7 } = F;
 const ID = 'myotatic-crunch-on-bosu-ball';
 const meta = F.meta({
-  id: ID, name: 'Myotatic Crunch on Bosu Ball', url: 'https://gymvisual.com/animated-gifs/11373-myotatic-crunch-on-bosu-ball.html',
+  id: ID, name: 'Myotatic Crunch on Bosu Ball', url: '',
   aliases: ['Bosu myotatic crunch', 'Pre-stretch crunch on a bosu', 'Arms-overhead bosu crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques'], equipment: ['Bosu ball'],
   mechanics: 'Isolation (trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core'], synergist: G.both('obliques'), stabilizer: [...G.both('glute_max'), ...G.both('lats'), ...G.both('quads')], lengthened: G.both('spinal_extensors') },

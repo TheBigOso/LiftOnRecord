@@ -7,14 +7,6 @@
    "Squat to box",
    "Sit-to-stand squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1016812",
-   "title": "Bodyweight Box Squat",
-   "url": "https://gymvisual.com/videos/22218-bodyweight-box-squat.html",
-   "listing": "Video; data sheet: body part Hips, equipment Body weight, box, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1016812, Bodyweight Box Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22218-bodyweight-box-squat.html"
-   },
    {
     "id": "swinton2012",
     "title": "Swinton, Lloyd, Keogh, Agouris & Stewart 2012, a biomechanical comparison of the traditional squat, powerlifting squat and box squat (J Strength Cond Res 26(7):1805-1816)",

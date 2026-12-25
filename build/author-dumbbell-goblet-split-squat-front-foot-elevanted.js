@@ -1,5 +1,5 @@
-// Dumbbell Goblet Split Squat Front Foot Elevanted (GymVisual "Dumbbell Goblet Split Squat Front Foot Elevanted", movement
-// reference only; the catalogue's spelling is kept in the id): the whole right foot flat on a 15 cm step, the left foot back
+// Dumbbell Goblet Split Squat Front Foot Elevanted:
+// the whole right foot flat on a 15 cm step, the left foot back
 // on its ball on the floor, one dumbbell held upright against the chest (both hands cupping the top plate, elbows down;
 // b3-legs gobletArms). The pelvis drops until the back knee is just above the floor (below the level of the front foot),
 // then rises. Both feet planted the whole loop (constant IK targets). Authored right leg in front (the player mirrors).
@@ -29,7 +29,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.3, pos
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: clone(meta.props), contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
 ex.props = [{ id: 'step', kind: 'box', center: [FRONT + 6, 0, 9], size: [36, STEP_H, 30] }, B.heldProp('r', 'goblet', OFF)];
-ex.exercise.reference.note = G.NOTE;
+
 const rep = K.scan(ex, { holds: [{ side: 'r', grip: 'goblet', offset: OFF }], planted: ['leg_r', 'ball_l'], box: ex.props[0], skip: (s, id) => /^(hand|thumb|forearm)_l$/.test(id) });
 const fr = F.report(ex), Wt = F.fk(poses.top), Wb = F.fk(poses.bottom);
 const shin = (W) => Math.atan2(W.knee_r.p[0] - W.ankle_r.p[0], W.knee_r.p[1] - W.ankle_r.p[1]) / R.DEG;

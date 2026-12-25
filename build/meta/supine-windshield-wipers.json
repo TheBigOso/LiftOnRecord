@@ -7,14 +7,6 @@
    "Straight-leg windshield wipers",
    "Supine leg wipers"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16693",
-   "title": "Supine Windshield Wipers",
-   "url": "https://gymvisual.com/videos/16693-supine-windshield-wipers-male.html",
-   "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors) and waist (obliques)",
   "secondaryBodyParts": [
@@ -130,11 +122,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16693, Supine Windshield Wipers, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/16693-supine-windshield-wipers-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

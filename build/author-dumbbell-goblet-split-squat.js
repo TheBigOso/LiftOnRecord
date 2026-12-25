@@ -1,4 +1,4 @@
-// Dumbbell Goblet Split Squat (GymVisual "Dumbbell Goblet Split Squat", movement reference only): long split stance, right
+// Dumbbell Goblet Split Squat: long split stance, right
 // foot forward and flat, left heel up on the ball of the foot, one dumbbell held upright against the chest (both hands
 // cupping the top plate, elbows down; b3-legs gobletArms). The pelvis drops straight down until the front knee is about
 // 90 degrees and the back knee is just above the floor, then rises; the trunk stays tall behind the dumbbell. Both feet
@@ -26,7 +26,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.25, po
   { t: 2.75, pose: 'settle' }, { t: 2.9, pose: 'bottom' }, { t: 3.45, pose: 'r50' }, { t: 4.0, pose: 'top' }, { t: 5.0, pose: 'top' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('r', 'goblet', OFF)], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = G.NOTE;
+
 const rep = F.report(ex), Wt = F.fk(poses.top), Wb = F.fk(poses.bottom);
 const db = B.dbLoop(ex, [{ side: 'r', grip: 'goblet', offset: OFF }], ['chest', 'pecs', 'abdomen', 'ribcage', 'thigh', 'quad', 'head', 'jaw']);
 const lim = G.limits(ex), set = G.setKin(ex);

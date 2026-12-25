@@ -1,5 +1,5 @@
-// Dumbbell Standing Reverse Curl Rotate (GymVisual #17301, page not readable here: movement from the name and standard
-// coaching). Standing, a dumbbell in each hand, arms straight, palms facing back (overhand). Both arms curl up with the
+// Dumbbell Standing Reverse Curl Rotate.
+// Standing, a dumbbell in each hand, arms straight, palms facing back (overhand). Both arms curl up with the
 // palms down (reverse curl: brachioradialis and brachialis), the elbows by the sides; at the top the forearms turn so the
 // palms face up (supinate), the dumbbells are lowered slowly palms up (biceps), and at the bottom the forearms turn back
 // to palms facing back. A reverse Zottman pattern. Bilateral, handle grip. Arm channels as the batch 3 curls (b3-curls.js).
@@ -8,7 +8,7 @@ const C = require('./families/b3-curls');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-standing-reverse-curl-rotate', name: 'Dumbbell Standing Reverse Curl Rotate', url: 'https://gymvisual.com/videos/17301-dumbbell-standing-reverse-curl-rotate-male.html',
+  id: 'dumbbell-standing-reverse-curl-rotate', name: 'Dumbbell Standing Reverse Curl Rotate', url: '',
   aliases: ['Reverse Zottman curl', 'Dumbbell reverse curl with rotation', 'Overhand curl, supinated lower'],
   bodyPart: 'Forearms (brachioradialis)', secondary: ['Upper arms (biceps, brachialis)'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow, with forearm rotation)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

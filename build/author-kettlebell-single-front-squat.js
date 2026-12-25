@@ -1,5 +1,5 @@
-// Kettlebell Single Front Squat (GymVisual #10175; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): one kettlebell racked at the right shoulder (grip 'rack': handle in
+// Kettlebell Single Front Squat:
+// one kettlebell racked at the right shoulder (grip 'rack': handle in
 // the palm, bell on the back of the forearm, elbow tucked; b7-10 rackRight, solved once and carried with the trunk), the
 // left hand on the hip. Feet about shoulder width, toes out 15 degrees. 2 s down to thighs about parallel with the trunk
 // upright and square (the offset load is resisted, not leaned into), short pause, 1.2 s up. Both feet planted.

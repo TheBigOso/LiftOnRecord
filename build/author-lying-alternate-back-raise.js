@@ -1,5 +1,5 @@
-// Lying Alternate Back Raise (GymVisual #20165, movement reference only; page not readable here, movement from the name
-// and standard coaching): prone on a mat, arms straight overhead, legs straight. Lift the chest with the right arm and the
+// Lying Alternate Back Raise:
+// prone on a mat, arms straight overhead, legs straight. Lift the chest with the right arm and the
 // straight left leg (spine and hip extension, neck long), hold, lower; then the left arm and the right leg. The pelvis
 // rests on the mat throughout (root fixed). Built from author-superman.js (prone base, resting solve) with the lift split
 // into opposite arm and leg. Bilateral, alternating.
@@ -8,7 +8,7 @@ const { L, V, Q, r1, clone, both } = K;
 const P = require('./families/prone');
 const ID = 'lying-alternate-back-raise';
 const meta = K.meta({
-  id: ID, name: 'Lying Alternate Back Raise', url: 'https://gymvisual.com/videos/20165-lying-alternate-back-raise-male.html',
+  id: ID, name: 'Lying Alternate Back Raise', url: '',
   aliases: ['Alternating superman', 'Prone opposite arm and leg raise', 'Prone alternating back extension'], bodyPart: 'Back (spinal extensors)', secondary: ['Hips (glutes)', 'Shoulders (rear delts)'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Compound (spine and hip extension, contralateral)', side: 'bilateral', laterality: 'Bilateral, alternating', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 40, pitch: 22, label: '3/4' } },
   muscles: { target: both('spinal_extensors'), synergist: both('glute_max', 'hamstrings'), stabilizer: both('post_deltoid', 'rhomboids_midtrap', 'upper_traps') },

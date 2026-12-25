@@ -1,5 +1,5 @@
-// Standing Single Leg Hamstring Curl Chair Supported (GymVisual #25755; page not readable here, movement from the name
-// and standard coaching): stand tall on the left leg (planted) behind a sturdy chair, both hands resting on top of its
+// Standing Single Leg Hamstring Curl Chair Supported:
+// stand tall on the left leg (planted) behind a sturdy chair, both hands resting on top of its
 // backrest (planted, palms down). The right knee bends until the heel comes up toward the buttock (about 115 degrees)
 // with the thigh kept vertical, short squeeze, slow lowering until the toes are just off the floor. Authored on the right
 // leg. Same build as author-standing-leg-curl.js (stance leg, hands planted) with the hands on a chair instead of a wall.

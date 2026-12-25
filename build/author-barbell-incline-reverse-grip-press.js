@@ -1,5 +1,5 @@
-// Barbell Incline Reverse Grip Press (GymVisual #22761 "Barbell Incline Reverse Grip Press"; page not readable here, movement
-// from the name and standard coaching): lying back on an adjustable bench with the back pad at 30 degrees (the incline press
+// Barbell Incline Reverse Grip Press:
+// lying back on an adjustable bench with the back pad at 30 degrees (the incline press
 // base: buttocks in the seat-pad crease, upper back and head on the pad, shoulder blades back and down, feet planted).
 // Underhand (supinated) grip a little wider than the shoulders (56 cm between the handle centres), palms toward the face,
 // thumbs pointing out. From straight arms over the shoulders the bar lowers to the lower chest with the elbows tucked close to

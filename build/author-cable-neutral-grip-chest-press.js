@@ -1,4 +1,4 @@
-// Cable Neutral grip Chest Press (GymVisual #16292; movement reference only, the page could not be read): standing facing
+// Cable Neutral grip Chest Press: standing facing
 // away from two cable towers, feet about hip width (planted leg contacts), knees soft, a slight forward lean with the
 // trunk braced. One D-handle in each hand from its own pulley at about shoulder height behind (tower_r behind on the
 // right, tower_l on the left), neutral grip (palms facing each other, handles upright). From the hands beside the chest
@@ -15,7 +15,7 @@ const B = require('./families/b5-cablepull');
 
 const ID = 'cable-neutral-grip-chest-press';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Neutral grip Chest Press', url: 'https://gymvisual.com/videos/16292-cable-neutral-grip-chest-press.html',
+  id: ID, name: 'Cable Neutral grip Chest Press', url: '',
   aliases: ['Standing cable chest press, neutral grip', 'Hammer-grip cable press', 'Palms-in standing cable press'],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps', 'Core'], equipment: ['Cable machine (two towers)', 'D-handles'],
   difficulty: 'Beginner', mechanics: 'Compound', plane: 'Sagittal',

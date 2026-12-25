@@ -1,4 +1,4 @@
-// Ring Handstand (GymVisual #17998; page not readable here, movement from the name and standard coaching): gymnastic
+// Ring Handstand: gymnastic
 // rings low on a high frame (wrists 50 cm, straps from a 290 cm beam). Handstand on the rings: straight arms, neutral grip
 // pressed in toward the body, body vertical and straight, legs together, toes pointed, eyes on the floor between the
 // hands. Set up, push tall (shoulders elevated) and brace, hold with a small balance correction, ease off. Hands planted

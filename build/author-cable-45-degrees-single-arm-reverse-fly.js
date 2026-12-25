@@ -1,4 +1,4 @@
-// Cable 45 degrees Single Arm Reverse Fly (GymVisual #21717, movement reference only; the page could not be read): bent over to about 45
+// Cable 45 degrees Single Arm Reverse Fly: bent over to about 45
 // degrees (trunk above horizontal) with a flat back between two cable towers with low pulleys, knees soft (planted leg
 // contacts). One arm (right), neutral grip; the left hand rests on the left hip. The cable comes from the opposite low pulley and crosses in front of the shins.
 // From the arm hanging under the shoulder, sweep out to the side with a soft fixed elbow until about level with
@@ -7,7 +7,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-45-degrees-single-arm-reverse-fly';
 const meta = M.meta({
-  id: ID, name: 'Cable 45 degrees Single Arm Reverse Fly', url: 'https://gymvisual.com/videos/21717-cable-45-degrees-single-arm-reverse-fly-male.html',
+  id: ID, name: 'Cable 45 degrees Single Arm Reverse Fly', url: '',
   aliases: ["Bent-over one-arm cable reverse fly", "Single-arm cable rear delt fly (45 degrees)", "One-arm low-pulley rear delt raise"], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff', 'Lower back (isometric)'], equipment: ['Cable machine (two low pulleys)', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r'], synergist: ['rhomboids_midtrap_r', 'infraspinatus_r', 'lat_deltoid_r'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'hamstrings_r', 'hamstrings_l', 'glute_max_r', 'glute_max_l', 'forearm_flexors_r'], lengthened: ['pec_r'] },

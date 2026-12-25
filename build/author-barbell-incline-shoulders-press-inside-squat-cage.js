@@ -1,5 +1,5 @@
-// Barbell Incline Shoulders Press (inside squat cage) (GymVisual #16999 "Barbell Incline Shoulders Press (inside squat cage)
-// (male)"; page not readable here, movement from the name and standard coaching): the high-incline barbell press done with
+// Barbell Incline Shoulders Press (inside squat cage):
+// the high-incline barbell press done with
 // the adjustable bench set inside a squat (power) cage instead of on bench-press stands. Back pad at 60 degrees, buttocks
 // in the seat-pad crease, upper back and head on the pad, feet planted; overhand grip a little wider than the shoulders.
 // The bar is unracked from J-hooks on the rear uprights (behind the head), lowered to the top of the chest just under

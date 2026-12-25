@@ -1,4 +1,4 @@
-// Cable Lying Curl (GymVisual 12445; movement reference only, page not readable): lying face up on a flat 42 cm bench with
+// Cable Lying Curl: lying face up on a flat 42 cm bench with
 // the head toward a high pulley, head, upper back and buttocks on the pad, feet flat on the floor (planted leg contacts).
 // A straight bar (cable 'bar', 50 cm) held underhand, hands about shoulder width, arms pointing up and slightly back
 // toward the pulley. The upper arms stay still (elbows fixed in space) while the elbows bend from nearly straight to about

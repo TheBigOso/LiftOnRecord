@@ -1,4 +1,4 @@
-// Dumbbell Front Rack Carry (GymVisual #25654; page not readable here, movement from the name and standard coaching): both
+// Dumbbell Front Rack Carry: both
 // dumbbells racked on the front of the shoulders (neutral grip, thumbs back, elbows forward and down; b4-power.js RACK, the
 // clean's catch). Walk forward tall with short, controlled steps (a half step, three full steps and a closing step, about
 // 1 m), ribs down, then stand with the feet together; the loop restarts at the start mark. Gait from b4-power.js (as

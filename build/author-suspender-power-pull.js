@@ -1,4 +1,4 @@
-// Suspender Power Pull (GymVisual #19894; page not readable here, movement from the name and standard coaching): one
+// Suspender Power Pull: one
 // suspension strap from an anchor on a pull-up bar in front; the athlete faces it holding the handle in the right hand
 // (neutral grip), feet flat and planted, body leaning back. Bottom: right arm long along the strap, trunk turned open to
 // the left, left arm reaching back and down. Pull: row the right hand to the ribs while turning the chest square to the

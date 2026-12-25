@@ -1,5 +1,5 @@
-// Wall Assisted Handstand to Tuck Planche Negative (GymVisual #24071; page not readable here, movement from the name and
-// standard coaching): chest-to-wall handstand (hands about a forearm from the wall, fingers toward it, arms locked, toes
+// Wall Assisted Handstand to Tuck Planche Negative:
+// chest-to-wall handstand (hands about a forearm from the wall, fingers toward it, arms locked, toes
 // resting on the wall). The knees tuck to the chest and the toes leave the wall; then, arms straight, the shoulders lean
 // toward the wall while the hips lower slowly from over the shoulders to shoulder height: a tuck planche, held briefly.
 // The feet then come down to the floor into a crouch, and the athlete presses back up to the wall (the reverse path,

@@ -1,4 +1,4 @@
-// Lever T-Bar Wide Grip Delt Row (GymVisual #22740; movement reference only, the page could not be read):
+// Machine T-Bar Wide Grip Delt Row:
 // standing bent over a plate-loaded T-bar row (prop kind 'lever_machine', type seated_row re-fitted: twin lever arms (moving together) from a
 // floor pivot behind the athlete running forward between the feet to a pair of wide horizontal handles, plates on a horn behind
 // the legs). Feet about hip width (planted leg contacts), knees bent about 25 degrees, hinged with a flat
@@ -15,7 +15,7 @@ const P = require('./families/b8-30');
 
 const ID = 'lever-t-bar-wide-grip-delt-row';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever T-Bar Wide Grip Delt Row', url: 'https://gymvisual.com/videos/22740-lever-t-bar-wide-grip-delt-row.html', noCable: true,
+  id: ID, name: 'Machine T-Bar Wide Grip Delt Row', url: '', noCable: true,
   aliases: ['Wide-grip T-bar rear delt row', 'Plate-loaded T-bar row, wide overhand grip', 'Lever T-bar row with flared elbows'],
   bodyPart: 'Shoulders (rear deltoid)', secondary: ['Upper back', 'Biceps', 'Lower back'], equipment: ['Plate-loaded T-bar row machine', 'Weight plates'],
   difficulty: 'Intermediate', mechanics: 'Compound', plane: 'Sagittal',
@@ -47,4 +47,4 @@ K.fill(R.ex, {
   Trunk: [`${K.deg(90 - Math.abs(require('./families/b5-cablepull').trunkDeg(Wt)))} above horizontal, flat back`, 'Unchanged'], Tempo: ['Pause 0.5 s with the arms long', '1.2 s up, 0.4 s squeeze, 2 s down'],
 });
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever T-Bar Wide Grip Delt Row', R));
+console.log(G3.summary('Machine T-Bar Wide Grip Delt Row', R));

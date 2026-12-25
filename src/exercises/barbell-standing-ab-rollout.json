@@ -11,14 +11,6 @@
       "Barbell rollout from the feet",
       "Standing barbell ab wheel rollout"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1601",
-      "title": "Barbell Standing Ab Rollout",
-      "url": "https://gymvisual.com/animated-gifs/1601-barbell-standing-ab-rollout.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Abdominals (core)",
     "secondaryBodyParts": [
@@ -205,11 +197,6 @@
       "forearm_flexors_l": "Hold the bar."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1601, Barbell Standing Ab Rollout, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/1601-barbell-standing-ab-rollout.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

@@ -11,14 +11,6 @@
       "TRX assisted split squat",
       "Strap-assisted single-leg split squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2559",
-      "title": "Suspender Single Leg Split Squat (self assisted)",
-      "url": "https://gymvisual.com/animated-gifs/2559-suspender-single-leg-split-squat-self-assisted.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -144,11 +136,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2559, Suspender Single Leg Split Squat (self assisted), video (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2559-suspender-single-leg-split-squat-self-assisted.html"
-      },
       {
         "id": "farrokhi2008",
         "title": "Farrokhi et al. 2008, trunk position influences lead-leg kinematics, kinetics and muscle activity in the forward lunge (J Orthop Sports Phys Ther 38:403-409)",

@@ -5,20 +5,12 @@
   },
   "exercise": {
     "id": "lever-bent-over-single-arm-lats-focused-row",
-    "name": "Lever Bent Over Single Arm Lats Focused Row",
+    "name": "Machine Bent Over Single Arm Lats Focused Row",
     "aliases": [
       "One-arm chest-supported lat row",
       "Single-arm lever row to the hip",
       "Iso-lateral lat-focused row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23709",
-      "title": "Lever Bent Over Single Arm Lats Focused Row",
-      "url": "https://gymvisual.com/videos/23709-lever-bent-over-single-arm-lats-focused-row-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23709, Lever Bent Over Single Arm Lats Focused Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23709-lever-bent-over-single-arm-lats-focused-row-male.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

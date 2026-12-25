@@ -1,5 +1,5 @@
-// Band Straight Back Seated Row (GymVisual 9026; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching). Long sit on a mat: legs straight in front (knees soft), heels down, trunk
+// Band Straight Back Seated Row.
+// Long sit on a mat: legs straight in front (knees soft), heels down, trunk
 // tall and straight (planted leg contacts). A band is looped round the ball of each foot, one band end per hand. From the
 // arms reaching forward toward the feet (palms facing in) the elbows drive back close to the sides until the hands reach
 // the waist and the shoulder blades squeeze together; then the arms reach forward again under control. The back stays

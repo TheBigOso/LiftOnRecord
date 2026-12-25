@@ -1,4 +1,4 @@
-// Single Arm Side Straight Arm Lat Pulldown (GymVisual 14667; movement reference only, page not readable): standing tall
+// Single Arm Side Straight Arm Lat Pulldown: standing tall
 // beside a cable tower with the pulley high up and out to the right, feet about hip width (planted leg contacts), knees
 // soft, left hand on the hip. The right hand holds a D-handle (cable attachment 'handle') with the arm straight (elbow
 // fixed at a soft 10 degrees), reaching up and out to the side toward the pulley. The straight arm sweeps down in the

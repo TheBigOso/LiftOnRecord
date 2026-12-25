@@ -6,14 +6,6 @@
    "Seated calf raise with a medicine ball",
    "Medicine ball seated heel raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25192",
-   "title": "Medicine Ball Seated Calf Raise",
-   "url": "https://gymvisual.com/videos/25192-medicine-ball-seated-calf-raise.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [],
@@ -143,11 +135,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Medicine Ball Seated Calf Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25192-medicine-ball-seated-calf-raise.html"
-   },
    {
     "id": "kinoshita2023",
     "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

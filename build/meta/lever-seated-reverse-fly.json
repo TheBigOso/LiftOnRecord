@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-seated-reverse-fly",
-  "name": "Lever Seated Reverse Fly",
+  "name": "Machine Seated Reverse Fly",
   "aliases": [
    "Rear delt machine fly",
    "Reverse pec deck",
    "Machine rear delt fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5074",
-   "title": "Lever Seated Reverse Fly",
-   "url": "https://gymvisual.com/videos/5074-lever-seated-reverse-fly.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5074, Lever Seated Reverse Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5074-lever-seated-reverse-fly.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

@@ -1,5 +1,5 @@
-// Resistance Band Standing Scapular Retraction (GymVisual 25206; movement reference only, the page could not be read, so
-// the movement follows the name and standard rehab coaching). Standing tall, feet hip width (planted leg contacts),
+// Resistance Band Standing Scapular Retraction.
+// Standing tall, feet hip width (planted leg contacts),
 // facing a rack upright with a band looped round it at shoulder height, one band end in each hand (two strands from the
 // upright). Arms straight in front at shoulder height, palms facing in. With the elbows straight, the shoulder blades go
 // from drawn forward (protracted) to squeezed together (retracted); the hands travel a few centimetres straight back

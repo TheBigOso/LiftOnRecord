@@ -1,4 +1,4 @@
-// Single-Arm Dumbbell Snatch (GymVisual #388812, Dumbbell One Arm Snatch), right arm: feet a little wider than the hips,
+// Single-Arm Dumbbell Snatch, right arm: feet a little wider than the hips,
 // one lighter dumbbell on the floor between the feet, handle across (overhand grip); the knees track out over the toes so the plates clear the shins. Hips back and down with a flat back, push the
 // floor away to the knees, then extend hips, knees and ankles explosively (heels rise), pull the elbow high and out with
 // the dumbbell close to the body, turn the hand under and punch the dumbbell overhead, catching it on a straight arm in a

@@ -1,5 +1,5 @@
-// Band Horizontal Biceps Curl (GymVisual #9455, movement reference only; page not readable, so the movement follows the
-// name): standing tall, feet hip width (planted leg contacts), facing a rack with one band looped round each upright at
+// Band Horizontal Biceps Curl:
+// standing tall, feet hip width (planted leg contacts), facing a rack with one band looped round each upright at
 // shoulder height. The arms reach straight forward at shoulder height, palms up; keeping the upper arms level and still,
 // the hands curl back toward the forehead against the bands (a "double biceps" front curl), then the arms straighten
 // slowly. Wrist path about the fixed elbow (b6-10 curlPath). Bilateral (right solved, left mirrored).
@@ -13,7 +13,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'band-horizontal-biceps-curl', name: 'Band Horizontal Biceps Curl', url: 'https://gymvisual.com/videos/9455-band-horizontal-biceps-curl-male.html',
+  id: 'band-horizontal-biceps-curl', name: 'Band Horizontal Biceps Curl', url: '',
   aliases: ['Band high curl', 'Standing band curl, arms at shoulder height', 'Band front double biceps curl'], bodyPart: 'Upper Arms (biceps)', secondary: ['Forearms', 'Front of the shoulders'],
   equipment: ['Resistance band (two)', 'Rack (band anchors)'], mechanics: 'Isolation (elbow)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: both('biceps'), synergist: both('forearm_flexors'), stabilizer: [...both('ant_deltoid', 'forearm_extensors', 'upper_traps', 'serratus'), 'core'] },

@@ -11,14 +11,6 @@
       "Lying floor fly",
       "DB floor fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "414912",
-      "title": "Dumbbell Floor Fly",
-      "url": "https://gymvisual.com/videos/9374-dumbbell-floor-fly.html",
-      "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #414912, Dumbbell Floor Fly, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9374-dumbbell-floor-fly.html"
-      },
       {
         "id": "solstad2020",
         "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

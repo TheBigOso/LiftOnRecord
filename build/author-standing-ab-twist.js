@@ -1,4 +1,4 @@
-// Standing Ab Twist (GymVisual #11848; page not readable here, movement from the name and standard coaching): standing
+// Standing Ab Twist: standing
 // tall, feet hip width and planted, knees soft, fingertips lightly behind the head with the elbows wide. Turn the
 // shoulders to the right about 40 degrees, back through the middle and to the left, under control, while the pelvis
 // keeps facing forward (rotation shared by L5, T12 and T6 within the rig limits; the head turns a little with the

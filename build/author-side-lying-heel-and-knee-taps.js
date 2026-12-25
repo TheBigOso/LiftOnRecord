@@ -1,4 +1,4 @@
-// Side Lying Heel and Knee Taps (GymVisual #16504; page not readable here, movement from the name and standard coaching):
+// Side Lying Heel and Knee Taps:
 // lying on the left side on a mat, legs long and stacked, head on the outstretched left arm, right hand planted in front
 // of the chest. The top leg lifts (hip abduction), swings forward and taps the heel lightly on the mat in front of the
 // bottom leg, lifts back up, then bends and taps the knee down in front of the hips, and lifts back to the start before
@@ -7,7 +7,7 @@ const F = require('./families/b7-29');
 const { L, V, r1, clone, H } = F;
 
 const meta = F.meta({
-  id: 'side-lying-heel-and-knee-taps', name: 'Side Lying Heel and Knee Taps', url: 'https://gymvisual.com/videos/16504-side-lying-heel-and-knee-taps-male.html',
+  id: 'side-lying-heel-and-knee-taps', name: 'Side Lying Heel and Knee Taps', url: '',
   aliases: ['Side-lying leg taps', 'Side-lying heel tap and knee tap', 'Side-lying abduction taps'],
   bodyPart: 'Hips (gluteus medius)', secondary: ['Hip flexors', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction with flexion)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

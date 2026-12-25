@@ -1,4 +1,4 @@
-// Oblique Crunch (Version 2) (GymVisual #5291, movement reference only; page not readable here). Crossed-leg oblique
+// Oblique Crunch (Version 2). Crossed-leg oblique
 // crunch, authored on the right: supine on a mat, right knee bent about 90 degrees with the right foot flat (planted), the
 // left ankle crossed over the right knee (left knee open to the side), right fingertips behind the head with the elbow
 // wide, left arm out to the side on the mat (planted hand) for balance. Curl up and rotate so the right elbow and shoulder

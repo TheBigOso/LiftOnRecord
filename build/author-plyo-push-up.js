@@ -1,4 +1,4 @@
-// Plyo Push-up (GymVisual #130612): high plank, hands a little wider than the shoulders; lower under control, then push
+// Plyo Push-up: high plank, hands a little wider than the shoulders; lower under control, then push
 // explosively so the hands leave the floor for a moment, land softly on the same spot with the elbows giving, and reset.
 // Bilateral, one rep per loop. The feet stay planted (leg contacts, constant targets): the rigid body pivots on the balls of
 // the feet. The palms are planted (weight 1, constant targets) except in flight: at take-off the contact hands over to FK

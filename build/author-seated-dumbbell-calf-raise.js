@@ -1,4 +1,4 @@
-// Seated Dumbbell Calf Raise (GymVisual #137912): seated on the end of a flat 45 cm bench, trunk tall with a slight forward
+// Seated Dumbbell Calf Raise: seated on the end of a flat 45 cm bench, trunk tall with a slight forward
 // lean, feet flat a little wider than the hips with the shins about vertical. A dumbbell lies across each lower thigh just
 // behind the knee (handle on the thigh, plates either side), the hands holding it overhand. Both feet roll up onto the balls
 // of the feet (about 1 s), pause (0.8 s)

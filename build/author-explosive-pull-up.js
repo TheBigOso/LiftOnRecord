@@ -1,4 +1,4 @@
-// Explosive Pull-up (GymVisual #23795; page not readable here, movement from the name and standard coaching): overhand
+// Explosive Pull-up: overhand
 // grip a little wider than the shoulders on a free-standing pull-up bar. From a still dead hang, pull as fast and as high
 // as possible so the chest (not just the chin) drives up to the bar, the body leaning back a little at the top; then lower
 // under control to a full hang and reset. The hands stay on the bar (no release). Bilateral. Hands planted
@@ -10,7 +10,7 @@ const { B, PULL } = F;
 
 const ID = 'explosive-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Explosive Pull-up', url: 'https://gymvisual.com/videos/23795-explosive-pull-up-male.html',
+  id: ID, name: 'Explosive Pull-up', url: '',
   aliases: ['Power pull-up', 'Chest-to-bar explosive pull-up', 'Dynamic pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (fast shoulder extension, scapular depression, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: PULL.muscles, notes: PULL.notes, breathing: { pattern: 'Sharp breath out on the pull, breathe in on the way down.', cadence: 'Under 1 s up, about 2 s down' },

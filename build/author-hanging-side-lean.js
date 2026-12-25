@@ -1,4 +1,4 @@
-// Hanging Side Lean (GymVisual #20912; page not readable here, movement from the name and standard coaching): dead hang
+// Hanging Side Lean: dead hang
 // from a free-standing pull-up bar, overhand grip a little wider than the shoulders, legs straight and together. Side-bend
 // the trunk so the hips and legs swing up and out to the right as one piece (the right side shortens), hold briefly, lower
 // to the centre, then the same to the left. The shoulders stay square under the bar; no swinging. Both sides in one loop.
@@ -12,7 +12,7 @@ const HF = require('./families/b6-16');
 
 const ID = 'hanging-side-lean';
 const meta = F.meta({
-  id: ID, name: 'Hanging Side Lean', url: 'https://gymvisual.com/videos/20912-hanging-side-lean-male.html',
+  id: ID, name: 'Hanging Side Lean', url: '',
   aliases: ['Hanging side bend', 'Hanging hip hike', 'Hanging lateral lean'], bodyPart: 'Waist (obliques)', secondary: ['Quadratus lumborum and low back', 'Forearms (grip)', 'Lats and shoulders (hang)'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Isolation (lateral trunk flexion in a hang)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: { target: F.both('obliques'), synergist: [...F.both('spinal_extensors', 'glute_med'), 'core'], stabilizer: F.both('lats', 'forearm_flexors', 'rhomboids_midtrap', 'serratus', 'hip_flexors'), lengthened: [] },

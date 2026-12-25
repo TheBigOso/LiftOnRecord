@@ -1,4 +1,4 @@
-// Side Plank Leg Lift (GymVisual #15123; page not readable here, movement from the name and standard coaching): forearm side
+// Side Plank Leg Lift: forearm side
 // plank on the right side (the player mirrors), right elbow under the shoulder, legs straight. From the hips resting on the
 // mat, the hips lift into one straight line; holding that line, the top (left) leg lifts straight up (hip abduction, toes
 // forward) and lowers twice, then the hips lower. Contacts: right forearm (wrist IK target, elbow kept on its mat point by

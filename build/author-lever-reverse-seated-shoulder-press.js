@@ -1,4 +1,4 @@
-// Lever Reverse Seated Shoulder Press (GymVisual #19835; movement reference only, the page could not be read): seated the
+// Machine Reverse Seated Shoulder Press: seated the
 // other way round on a selectorized shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral arms, weight
 // stack): chest against the pad, knees either side of its post, trunk upright, feet flat. Palms forward on the horizontal
 // handles: from beside the head at chin height the handles ride the lever arc up (and slightly forward, the pivot low in
@@ -6,7 +6,7 @@
 // Family build/families/b8-06.js reversePress (gear-g3m.js arcPress).
 const F = require('./families/b8-06');
 const meta = F.meta({
-  id: 'lever-reverse-seated-shoulder-press', name: 'Lever Reverse Seated Shoulder Press', base: 'lever-military-press-plate-loaded', url: F.gv('videos', 19835, 'lever-reverse-seated-shoulder-press'),
+  id: 'lever-reverse-seated-shoulder-press', name: 'Machine Reverse Seated Shoulder Press', base: 'lever-military-press-plate-loaded', url: F.gv('videos', 19835, 'lever-reverse-seated-shoulder-press'),
   aliases: ['Reverse-seated machine shoulder press', 'Shoulder press machine facing the pad', 'Chest-supported seated shoulder press (weight stack)'],
   equipment: ['Selectorized shoulder press (weight stack, lever arms), seated facing the pad'],
   cues: ['Sit facing the pad with the chest against it and the knees either side, feet flat; palms forward on the handles beside the head, then press to the start overhead.',

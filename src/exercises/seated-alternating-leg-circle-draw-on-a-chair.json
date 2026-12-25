@@ -10,14 +10,6 @@
       "Seated leg circles",
       "Chair leg circle draw"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25393",
-      "title": "Seated Alternating Leg Circle Draw on a Chair",
-      "url": "https://gymvisual.com/videos/25393-seated-alternating-leg-circle-draw-on-a-chair-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors)",
     "secondaryBodyParts": [
@@ -133,13 +125,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25393, Seated Alternating Leg Circle Draw on a Chair, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25393-seated-alternating-leg-circle-draw-on-a-chair-male.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or cramping occurs.",

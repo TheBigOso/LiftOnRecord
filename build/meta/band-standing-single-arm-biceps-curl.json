@@ -15,14 +15,6 @@
    "One-arm resistance band curl",
    "Standing band curl, one arm"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15535",
-   "title": "Band Standing Single Arm Biceps Curl",
-   "url": "https://gymvisual.com/videos/15535-band-standing-single-arm-biceps-curl-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "equipment": [
    "Resistance band"
   ],
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15535, Band Standing Single Arm Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15535-band-standing-single-arm-biceps-curl-male.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

@@ -11,14 +11,6 @@
       "Cable hip thrust from a hinge",
       "Cable glute thrust, standing"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16253",
-      "title": "Cable Standing Hip Thrust",
-      "url": "https://gymvisual.com/videos/16253-cable-standing-hip-thrust-female.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16253, Cable Standing Hip Thrust, video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/16253-cable-standing-hip-thrust-female.html"
-      },
       {
         "id": "mcallister2014",
         "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

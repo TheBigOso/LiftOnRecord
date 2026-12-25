@@ -7,14 +7,6 @@
    "Lying frog leg extensions",
    "Frog kick crunch (legs only)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15159",
-   "title": "Lying Frog Kick",
-   "url": "https://gymvisual.com/videos/15159-lying-frog-kick-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals) and hips (hip flexors)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15159, Lying Frog Kick, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15159-lying-frog-kick-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

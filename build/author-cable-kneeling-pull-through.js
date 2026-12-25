@@ -1,4 +1,4 @@
-// Cable Kneeling Pull Through (GymVisual 16179; movement reference only, page not readable): tall kneeling on a mat facing
+// Cable Kneeling Pull Through: tall kneeling on a mat facing
 // away from a low pulley, knees a little wider than hip width with the toes tucked (planted leg contacts, b5-cablearms
 // tallKneel). A rope (cable 'rope') runs from the pulley back between the knees to the hands, held at its ends with
 // straight arms. From the hips pushed back (thighs tilted about 22 degrees back, trunk hinged well forward with a flat

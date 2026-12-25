@@ -1,5 +1,5 @@
-// Cable One Arm Incline Fly on Exercise Ball (GymVisual 21339; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): lying back on a stability ball (static prop, 65 cm) in an incline
+// Cable One Arm Incline Fly on Exercise Ball:
+// lying back on a stability ball (static prop, 65 cm) in an incline
 // position: the upper and middle back on the ball, the trunk about 30 degrees up from level, hips held up off the floor
 // by the glutes, knees bent, feet flat and wide (planted leg contacts). A low pulley stands beside the ball at chest level
 // on the right; the right hand holds a D-handle, the left hand rests on the hip. From the hand over the upper chest the arm

@@ -11,14 +11,6 @@
       "Butterfly reverse crunch",
       "Reverse frog crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15758",
-      "title": "Lying Reverse Frog Crunch (female)",
-      "url": "https://gymvisual.com/videos/15758-lying-reverse-frog-crunch-female.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors, lower abdominals)",
     "secondaryBodyParts": [
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15758, Lying Reverse Frog Crunch (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/15758-lying-reverse-frog-crunch-female.html"
-      },
       {
         "id": "clark2003",
         "title": "Clark, Holt and Sinyard 2003, electromyographic comparison of the upper and lower rectus abdominis during abdominal exercises (J Strength Cond Res 17(3):475-483; PMID 12930172)",

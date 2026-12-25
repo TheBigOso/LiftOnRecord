@@ -1,4 +1,4 @@
-// Barbell California Press (GymVisual #21857; page not readable here, movement from the name and standard coaching): a
+// Barbell California Press: a
 // hybrid of the close-grip bench press and the lying triceps extension. Lying on a flat bench (glutes on the seat, upper
 // back and head on the pad, shoulder blades set, feet planted), overhand grip about shoulder width (36 cm between the handle
 // centres), arms straight over the shoulders. As the bar comes down the upper arms swing down toward the trunk (elbows

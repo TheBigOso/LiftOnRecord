@@ -1,4 +1,4 @@
-// Dumbbell Lying Supination (GymVisual #1850; page not readable here, movement from the name and standard coaching): lying
+// Dumbbell Lying Supination: lying
 // on the left side on a mat, hips and knees bent and stacked, the left hand under the head. The right upper arm rests
 // along the side of the trunk, elbow bent 90 degrees, forearm pointing forward just above horizontal. The right hand holds
 // a light dumbbell near one end, with the long, loaded end on the thumb side hanging down below the hand (palm toward
@@ -7,7 +7,7 @@
 // rotKeys, as in the side-lying external rotation).
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-external-rotation', id: 'dumbbell-lying-supination', name: 'Dumbbell Lying Supination', url: 'https://gymvisual.com/animated-gifs/1850-dumbbell-lying-supination.html',
+  base: 'dumbbell-external-rotation', id: 'dumbbell-lying-supination', name: 'Dumbbell Lying Supination', url: '',
   aliases: ['Side-lying dumbbell supination', 'Lying forearm supination', 'Dumbbell supination, side lying', 'Lying supinator lift'],
   bodyPart: 'Forearms (supinators)', secondaryBodyParts: ['Biceps', 'Wrist extensors'], equipment: ['Dumbbell (held off-centre)', 'Exercise mat'], mechanics: 'Isolation (forearm supination)', plane: 'Transverse', difficulty: 'Beginner',
   breathing: { pattern: 'Exhale as the loaded end rises, inhale as it lowers.', cadence: 'About 1.6 s up, 0.5 s hold, 2.2 s down' },

@@ -1,4 +1,4 @@
-// Resistance Band Single Arm Low Chest Fly (GymVisual #20409, movement reference only; the page could not be read):
+// Resistance Band Single Arm Low Chest Fly:
 // staggered stance with the back to a rack, left foot forward, knees soft (planted leg contacts), left hand on the hip.
 // The band is looped low round the upright behind the right side. The right arm, elbow softly bent about 20 degrees,
 // sweeps from low and out beside the hip up and across in an arc to shoulder height in front of the chest near the

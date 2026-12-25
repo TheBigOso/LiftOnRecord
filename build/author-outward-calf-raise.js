@@ -1,11 +1,11 @@
-// Bodyweight Standing Outward Calf Raise (GymVisual #23003, page not readable; movement from the name and standard coaching):
+// Bodyweight Standing Outward Calf Raise:
 // standing tall, feet hip width with the toes turned out about 30 degrees (heels close), hands on the hips. Both heels rise
 // onto the balls of the feet, short hold, slow lowering. Each foot pivots about a fixed point under the ball of the foot
 // (build/families/b8-25.js calfRaise, as author-bodyweight-explosive-calf-raise.js). Bilateral.
 const C = require('./families/b8-25');
 const ID = 'outward-calf-raise';
 const meta = C.spec({
-  id: ID, name: 'Outward Calf Raise', url: 'https://gymvisual.com/videos/23081-outward-calf-raise-male.html', bodyPart: 'Calves',
+  id: ID, name: 'Outward Calf Raise', url: '', bodyPart: 'Calves',
   aliases: ['Toes-out calf raise', 'Duck-foot heel raise', 'Externally rotated calf raise'], secondary: ['Feet and ankles'],
   mechanics: 'Isolation (ankle plantarflexion)',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['quads*', 'glute_med*', 'core'] },

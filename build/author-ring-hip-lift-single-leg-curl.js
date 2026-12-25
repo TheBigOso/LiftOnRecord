@@ -1,5 +1,5 @@
-// Ring Hip Lift Single Leg Curl (GymVisual #16518; page not readable here, movement from the name and standard
-// coaching): lying on the back, the right heel in a ring foot cradle (one strap from a pull-up bar above the foot), the
+// Ring Hip Lift Single Leg Curl:
+// lying on the back, the right heel in a ring foot cradle (one strap from a pull-up bar above the foot), the
 // left leg held straight up toward the ceiling, palms on the floor beside the hips (planted hands). Lift the hips so the
 // body is straight from the shoulders to the right heel, then curl the right heel in toward the buttock (knee to about
 // 105 degrees) with the hips staying lifted, squeeze, and push the foot back out. Each key solves root x / y / pitch and

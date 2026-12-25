@@ -1,5 +1,5 @@
-// Cable Single Arm High Row with Chest Support (GymVisual #18168; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching): seated tall on a box facing a cable tower with the pulley above
+// Cable Single Arm High Row with Chest Support:
+// seated tall on a box facing a cable tower with the pulley above
 // head height, feet flat on the floor (planted), the chest resting against an upright chest pad. One D-handle in the right
 // hand (neutral grip, palm facing in), the cable in line with the right shoulder. From the arm long, reaching up toward the
 // pulley with the shoulder blade forward and lifted, the handle is rowed down and back to beside the chest with the elbow
@@ -18,7 +18,7 @@ const X = require('./families/b6-08');
 const G3 = require('./families/gear-g3m');
 const F = require('./families/b8-29');
 const meta = F.meta('cable-seated-high-row-v-bar', {
-  id: 'cable-single-arm-high-row-with-chest-support', name: 'Cable Single Arm High Row with Chest Support', url: 'https://gymvisual.com/videos/18168-cable-single-arm-high-row-with-chest-support.html',
+  id: 'cable-single-arm-high-row-with-chest-support', name: 'Cable Single Arm High Row with Chest Support', url: '',
   aliases: ['Chest-supported one-arm cable high row', 'Single-arm cable high row, chest pad', 'Seated one-arm high cable row with chest support'],
   oneSide: true, exercise: { laterality: 'Unilateral', authoredSide: 'right', equipment: ['Cable machine (high pulley)', 'D-handle', 'Box or bench (seat)', 'Chest pad'] },
   cues: [
@@ -34,7 +34,7 @@ meta.exercise.muscles.stabilizer = [...new Set([...meta.exercise.muscles.stabili
 for (const s of ['r', 'l']) if (!meta.activation[`obliques_${s}`]) meta.activation[`obliques_${s}`] = meta.activation.core;
 meta.exercise.muscleNotes = Object.assign({}, meta.exercise.muscleNotes, { obliques_r: 'Keep the trunk square against the one-arm pull.', obliques_l: 'Keep the trunk square against the one-arm pull.' });
 const tl = meta.exercise.kinematics.find((k) => k.measure === 'Trunk lean'); if (tl) { tl.norm = 'Chest on the pad: the trunk stays upright and cannot help the pull (clinical opinion)'; tl.sources = []; }
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-single-arm-high-row-with-chest-support.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-single-arm-high-row-with-chest-support.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 
 const ENV = (k, v) => +(process.env[k] ?? v);
 const LEAN = 2, REACH = L.reach(15) + 7;

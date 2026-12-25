@@ -1,5 +1,5 @@
-// Dumbbell Standing Cross Clean (GymVisual #22135; page not read, movement from the name; read here as a single-arm
-// clean on a diagonal): feet hip width (planted), the dumbbell in the right hand. Dip: knees bend, the hips hinge a little
+// Dumbbell Standing Cross Clean:
+// feet hip width (planted), the dumbbell in the right hand. Dip: knees bend, the hips hinge a little
 // and the trunk turns left so the dumbbell reaches across to the front of the left thigh, palm facing back. Drive: the legs
 // straighten while the dumbbell is pulled up and across the body close to the trunk, the elbow high, the shoulders turning
 // back to square; the elbow then turns under and the dumbbell lands in the rack at the front of the right shoulder (palm

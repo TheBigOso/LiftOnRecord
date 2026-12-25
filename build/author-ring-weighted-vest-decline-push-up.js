@@ -1,5 +1,5 @@
-// Ring Weighted Vest Decline Push-up (GymVisual #18609; page not readable here, movement from the name and standard
-// coaching): wearing a weight vest, feet in ring foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js
+// Ring Weighted Vest Decline Push-up:
+// wearing a weight vest, feet in ring foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js
 // 'cradle') about 50 cm off the floor, hands planted under the shoulders: a decline high plank. Lower the chest toward the
 // floor, elbows about 45 degrees from the body, then press back to straight arms. Each key solves root x / y / pitch so the
 // arms reach the hand targets at the key's elbow bend and both cradles stay on their strap spheres (gear-g3-bars
@@ -14,7 +14,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-weighted-vest-decline-push-up', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Ring Weighted Vest Decline Push-up', url: 'https://gymvisual.com/videos/18609-ring-weighted-vest-decline-push-up.html', refTitle: 'Ring Weighted Vest Decline Push-up',
+  id: ID, name: 'Ring Weighted Vest Decline Push-up', url: '', refTitle: 'Ring Weighted Vest Decline Push-up',
   aliases: ['Weighted feet-in-rings push-up', 'Suspended decline push-up with vest', 'Weight vest ring decline push-up'], bodyPart: 'Chest', secondary: ['Triceps', 'Front shoulders', 'Core'],
   equipment: ['Gymnastic rings (foot cradles)', 'Pull-up bar (anchor)', 'Weight vest'], mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['pec*'], synergist: ['triceps*', 'ant_deltoid*'], stabilizer: ['serratus*', 'rectus_abdominis', 'obliques*', 'glute_max*', 'quads*'] },

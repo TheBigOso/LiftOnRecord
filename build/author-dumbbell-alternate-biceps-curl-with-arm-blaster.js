@@ -1,5 +1,5 @@
-// Dumbbell Alternate Biceps Curl (with arm blaster) (GymVisual #5412; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): standing with an arm blaster worn on a strap round the neck,
+// Dumbbell Alternate Biceps Curl (with arm blaster):
+// standing with an arm blaster worn on a strap round the neck,
 // its curved plate across the front of the trunk at elbow height, the elbows resting against its ends; a dumbbell in each
 // hand, palms in. The right arm curls while supinating (palm up at the top) with the upper arm locked still against the
 // blaster, squeezes and lowers slowly; then the left. Bilateral (both sides authored). Built from the alternate curl
@@ -13,7 +13,7 @@ const DB = require('./families/dumbbell');
 const EQ = require('./families/equip');
 
 const meta = G.mkMeta('dumbbell-alternate-biceps-curl', {
-  id: 'dumbbell-alternate-biceps-curl-with-arm-blaster', name: 'Dumbbell Alternate Biceps Curl (with arm blaster)', url: 'https://gymvisual.com/animated-gifs/5412-dumbbell-alternate-biceps-curl-with-arm-blaster.html',
+  id: 'dumbbell-alternate-biceps-curl-with-arm-blaster', name: 'Dumbbell Alternate Biceps Curl (with arm blaster)', url: '',
   aliases: ['Arm blaster alternating dumbbell curl', 'Alternate curl with arm blaster', 'Strict alternating dumbbell curl'],
   exercise: { equipment: ['Dumbbell', 'Arm blaster'] },
   labels: ['Arms at the sides, elbows on the blaster', 'Right arm curls, elbow locked'],
@@ -41,7 +41,7 @@ const BOT = { plane: 20, elev: 9, flex: 8, pron: 85 };
 const TOP = { plane: 20, elev: 9, flex: 132, pron: 0 };
 const SQZ = Object.assign({}, TOP, { flex: 134, pron: -5 });
 const { ex, C, contacts, poses } = G.altCurl(meta, { BOT, TOP, SQZ, turn: (f) => Math.min(1, f * 1.4) });
-ex.exercise.reference.note = require('./families/hips').NOTE;
+
 const blaster = AB.blasterProp(L.fk(poses.bottom, contacts), { inset: +(process.env.INS ?? 4.5), drop: +(process.env.DROP ?? 3) });
 ex.props = [...ex.props, blaster];
 // loop: plate vs the trunk, the arms and the dumbbells

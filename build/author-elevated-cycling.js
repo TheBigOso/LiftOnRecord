@@ -1,5 +1,5 @@
-// Elevated Cycling (GymVisual 14196, movement reference only; the page could not be read, so the movement is read from the
-// name as bicycle legs with the trunk raised: lying back propped on the forearms). Elbows on the mat just behind the
+// Elevated Cycling.
+// Elbows on the mat just behind the
 // shoulders, forearms flat toward the feet (planted arm contacts), trunk raised; both legs off the mat. Pedal: the right
 // knee pulls in as the left leg pushes out long and low, then switch, in smooth circles. Pelvis and trunk still.
 const L = require('./lib');

@@ -1,5 +1,5 @@
-// Elevated Mountain Climber with Hands on a Bench (GymVisual #19242; page not readable here, movement from the name and
-// standard coaching): an incline plank with the hands on the edge of a 45 cm bench (wrists under the shoulders, arms
+// Elevated Mountain Climber with Hands on a Bench:
+// an incline plank with the hands on the edge of a 45 cm bench (wrists under the shoulders, arms
 // straight) and the feet on their balls on the floor, body in one line. Drive the right knee in toward the chest, return
 // the foot to the floor, then drive the left knee in; two drives per leg per loop at a steady running rhythm. The hips
 // stay level. Hands planted on the bench top (arm contacts); the plank comes from build/families/push.js (as in
@@ -13,7 +13,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'elevated-mountain-climber-with-hands-on-a-bench';
 const meta = G.meta({
-  id: ID, name: 'Elevated Mountain Climber with Hands on a Bench', url: 'https://gymvisual.com/videos/19242-elevated-mountain-climber-with-hands-on-a-bench-male.html',
+  id: ID, name: 'Elevated Mountain Climber with Hands on a Bench', url: '',
   aliases: ['Incline mountain climber', 'Bench mountain climber', 'Hands-elevated mountain climber'], bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Shoulders'], equipment: ['Flat bench'],
   mechanics: 'Compound (hip flexion with an incline plank)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core', ...G.both('hip_flexors')], synergist: [...G.both('obliques', 'quads')], stabilizer: G.both('ant_deltoid', 'serratus', 'triceps', 'pec', 'glute_max'), lengthened: [] },

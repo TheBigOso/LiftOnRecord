@@ -11,14 +11,6 @@
       "Bench forearm plank",
       "Elevated elbow plank"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18354",
-      "title": "Incline Elbow Plank",
-      "url": "https://gymvisual.com/videos/18354-incline-elbow-plank-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18354, Incline Elbow Plank, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18354-incline-elbow-plank-male.html"
-      },
       {
         "id": "schoenfeld2014",
         "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

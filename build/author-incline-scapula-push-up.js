@@ -1,4 +1,4 @@
-// Incline Scapula Push-up (GymVisual #6568, animated GIF; page not readable; movement from the name and standard coaching):
+// Incline Scapula Push-up:
 // hands on the edge of a 45 cm bench, shoulder width, feet on the balls on the floor, body in one straight line, arms
 // straight throughout. Only the shoulder blades move: the chest sinks between the arms as they draw together, then the
 // hands push the bench away so the blades spread around the rib cage and the upper back rises. Bilateral. Palms planted on
@@ -16,7 +16,7 @@ const ID = 'incline-scapula-push-up';
 const BENCH_H = 45, BENCH_W = 30, BENCH_L = 110, HAND_X = 29, HAND_Z = 21, EDGE_IN = 4, ELBOW = 7;
 const bench = { id: 'bench', kind: 'bench', center: [HAND_X - EDGE_IN + BENCH_W / 2, 0, 0], size: [BENCH_W, BENCH_H, BENCH_L] };
 const meta = F8.spec({
-  id: ID, name: 'Incline Scapula Push-up', url: 'https://gymvisual.com/animated-gifs/6568-incline-scapula-push-up.html', camera: 'side',
+  id: ID, name: 'Incline Scapula Push-up', url: '', camera: 'side',
   aliases: ['Incline scapular push-up', 'Hands-elevated scap push-up', 'Bench scapula push-up'], bodyPart: 'Chest', secondary: ['Shoulders (serratus anterior)', 'Upper back'],
   equipment: ['Body weight', 'Bench or box'], difficulty: 'Beginner', mechanics: 'Isolation (scapular protraction and retraction with straight arms)',
   muscles: { target: ['serratus*'], synergist: ['pec*', 'rhomboids_midtrap*'], stabilizer: ['core', 'triceps*', 'ant_deltoid*', 'glute_max*', 'quads*'] },

@@ -1,5 +1,5 @@
-// Cable Standing One Arm Serratus (Obliques) crunch (GymVisual 4167; movement reference only, the page could not be read,
-// so the movement follows the name and standard coaching): standing facing a high pulley, feet about hip width (planted
+// Cable Standing One Arm Serratus (Obliques) crunch:
+// standing facing a high pulley, feet about hip width (planted
 // leg contacts), knees soft. The right hand holds a D-handle beside the right temple, elbow bent and pointing forward and
 // up (the cable runs up and forward to the pulley); the left hand rests on the hip. The arm stays fixed to the head while
 // the trunk curls forward and twists to the left (spine flexion with rotation, a little hinge at the hips) so the right

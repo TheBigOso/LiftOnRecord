@@ -1,4 +1,4 @@
-// Alternate Leg Raise (GymVisual 11008, movement reference only; the page could not be read at authoring time). Supine
+// Alternate Leg Raise. Supine
 // on a mat, arms by the sides palms down (planted hands), legs straight. Both heels lift into a low hover; the right leg
 // rises to about vertical and lowers back to the hover while the left leg holds just off the mat, then the left leg; the
 // legs lower to the mat at the end of the set. Pelvis, upper back and head stay down. Bilateral, alternating.

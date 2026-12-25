@@ -1,5 +1,5 @@
-// Cable One Arm Triceps Pushdown (GymVisual, Cable One Arm Triceps Pushdown; movement reference only, the page could not
-// be read): standing facing a high pulley, feet about hip width (planted leg contacts), knees soft, a slight forward lean,
+// Cable One Arm Triceps Pushdown:
+// standing facing a high pulley, feet about hip width (planted leg contacts), knees soft, a slight forward lean,
 // left hand on the hip. The right hand holds a D-handle (cable attachment 'handle') with the palm down, in front of the
 // right shoulder line. The right upper arm stays pinned at the side (shoulder plane and elevation held, so the elbow does
 // not move); the elbow straightens from 90 degrees to about 8 degrees and returns. Authored right (the player mirrors the

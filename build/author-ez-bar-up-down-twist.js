@@ -1,4 +1,4 @@
-// EZ Bar-Up Down Twist (GymVisual #10222; page not readable here, movement from the name and standard coaching): standing
+// EZ Bar-Up Down Twist: standing
 // tall, feet a little wider than the hips (planted), overhand grip on the outer cambers of an EZ curl bar (44 cm between the
 // grip points), straight arms holding the bar in front of the chest. The trunk turns about 40 degrees to the right while
 // the straight arms lift the bar on a diagonal to above head height (about 130 degrees), returns to the middle at chest

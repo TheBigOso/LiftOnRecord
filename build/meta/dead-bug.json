@@ -7,14 +7,6 @@
    "Supine opposite arm and leg reach",
    "Dead bug, alternating"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "027612",
-   "title": "Dead Bug",
-   "url": "https://gymvisual.com/videos/11189-dead-bug.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -133,9 +125,7 @@
     "setup": "",
     "peak": "",
     "norm": "Hips and knees about 90 degrees at the start (clinical opinion; standard description)",
-    "sources": [
-     "gymvisual"
-    ]
+    "sources": []
    },
    {
     "measure": "Lowered leg",
@@ -171,11 +161,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #027612, Dead Bug, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11189-dead-bug.html"
-   },
    {
     "id": "souza2001",
     "title": "Electromyographic activity of selected trunk muscles during dynamic spine stabilization exercises (dying bug and quadruped progressions, 12 healthy adults; Arch Phys Med Rehabil 2001; 82(11):1551-1557; PubMed 11689975)",

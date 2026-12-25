@@ -1,4 +1,4 @@
-// Alternating Side Lunge and Kick (GymVisual #21387; page not readable here, movement from the name and standard coaching):
+// Alternating Side Lunge and Kick:
 // stand tall, hands clasped in front of the body. Step wide to the right and sit the hips back over the right foot (right knee
 // about 85 degrees, left leg straight, heels down); push off the right foot back toward the middle and, without setting it
 // down, kick the straight right leg out to the side (hip abduction, foot flexed, trunk leaning a little left), then bring

@@ -1,4 +1,4 @@
-// Dumbbell RDL Death March (GymVisual #22113, movement reference only; the page could not be read): walking single-leg
+// Dumbbell RDL Death March: walking single-leg
 // Romanian deadlifts with a dumbbell in each hand. From a split stance (right foot in front), hinge on the front leg as
 // the back leg lifts and reaches back in line with the trunk; stand tall on the right leg, swing the left leg through and
 // step forward onto it; hinge on the left leg as the right leg reaches back; stand, step through with the right. Two
@@ -14,7 +14,7 @@ const { V, R, rig, r1, clone } = L;
 const b = B.base('single-leg-dumbbell-romanian-deadlift');
 
 const m = B.meta({
-  id: 'dumbbell-rdl-death-march', name: 'Dumbbell RDL Death March', url: 'https://gymvisual.com/videos/22113-dumbbell-rdl-death-march.html',
+  id: 'dumbbell-rdl-death-march', name: 'Dumbbell RDL Death March', url: '',
   aliases: ['Walking single-leg RDL', 'Dumbbell walking Romanian deadlift', 'Single-leg RDL walk'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Core (balance)', 'Lower back'], equipment: ['Dumbbell (two)'], difficulty: 'Advanced',
   mechanics: 'Compound (single-leg hip hinge with walking steps)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

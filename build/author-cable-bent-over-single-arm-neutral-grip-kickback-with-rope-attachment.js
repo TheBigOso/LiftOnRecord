@@ -1,5 +1,5 @@
-// Cable Bent Over Single Arm Neutral Grip Kickback with Rope Attachment (GymVisual 14731; movement reference only, page
-// not readable): standing facing a low pulley, feet about hip width (planted leg contacts), knees bent about 20 degrees,
+// Cable Bent Over Single Arm Neutral Grip Kickback with Rope Attachment:
+// standing facing a low pulley, feet about hip width (planted leg contacts), knees bent about 20 degrees,
 // hinged forward from the hips with a flat back (trunk about 50 degrees from vertical, still); left hand on the hip. The
 // right hand holds one end of a rope with a neutral grip (palm toward the body). The schema's rope is a two-hand item, so
 // the single rope end is drawn as a D-handle (cable attachment 'handle') with the same grip. The right upper arm is held

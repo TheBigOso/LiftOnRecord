@@ -1,5 +1,5 @@
-// Barbell Bench Press (with hanging band technique) (GymVisual 8775, animated GIF; movement reference only, the page
-// could not be read, so the movement follows the name and standard coaching): a flat barbell bench press with an empty
+// Barbell Bench Press (with hanging band technique):
+// a flat barbell bench press with an empty
 // bar and a kettlebell hanging from a band looped over each sleeve (hanging band technique), so the load sways and the
 // lifter must steady the bar through the whole press. Lying on a flat bench (the bench-press base: glutes on the seat,
 // upper back and head on the pad, shoulder blades drawn back and down, feet planted); overhand grip 78 cm between the
@@ -9,7 +9,7 @@
 const B8 = require('./families/b8-36');
 const ID = 'barbell-bench-press-with-hanging-band-technique';
 const meta = B8.meta({
-  id: ID, name: 'Barbell Bench Press (with hanging band technique)', url: 'https://gymvisual.com/animated-gifs/8775-barbell-bench-press-with-hanging-band-technique.html',
+  id: ID, name: 'Barbell Bench Press (with hanging band technique)', url: '',
   aliases: ['Hanging band bench press', 'Bamboo bar style bench press (kettlebells on bands)', 'Barbell bench press with band-suspended kettlebells'],
   bodyPart: 'Chest', secondary: ['Shoulders (front)', 'Upper Arms (triceps)', 'Rotator cuff'], equipment: ['Barbell (empty)', 'Resistance band (two)', 'Kettlebell (two)', 'Flat bench', 'Bench-press stands'], difficulty: 'Advanced',
   mechanics: 'Compound (shoulder horizontal adduction, elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

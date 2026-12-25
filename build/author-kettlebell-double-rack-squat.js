@@ -1,4 +1,4 @@
-// Kettlebell Double Rack Squat (GymVisual #21552; page not readable here, movement from the name and standard coaching): a
+// Kettlebell Double Rack Squat: a
 // kettlebell racked at each shoulder (grip 'rack': handle in the palm, bell on the back of the forearm, elbows tucked against
 // the ribs; build/families/b7-10.js rackBoth, solved once and carried with the trunk), feet about shoulder width, toes out
 // 15 degrees. 2 s down to thighs about parallel with the trunk upright, short pause, 1.2 s up. Both feet planted. Bilateral.

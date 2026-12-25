@@ -7,14 +7,6 @@
    "Supine knee raise",
    "Lying knees to chest"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19022",
-   "title": "Lying Knee Raise",
-   "url": "https://gymvisual.com/videos/19022-lying-knee-raise-male.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 19022, Lying Knee Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19022-lying-knee-raise-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -7,14 +7,6 @@
    "Crossed-cable overhead extension",
    "Standing dual-cable overhead extension, cables crossed"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13840",
-   "title": "Cable Standing Crossover Overhead Tricep Extension",
-   "url": "https://gymvisual.com/animated-gifs/13840-cable-standing-crossover-overhead-tricep-extension.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13840, Cable Standing Crossover Overhead Tricep Extension, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/13840-cable-standing-crossover-overhead-tricep-extension.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

@@ -1,5 +1,5 @@
-// Barbell One Leg Hip Thrust (GymVisual #7436 "Barbell one leg hip thrust"; page not readable here, movement from the name
-// and standard coaching): upper back across the edge of a 42 cm bench, right foot flat (planted leg contact), left leg held
+// Barbell One Leg Hip Thrust:
+// upper back across the edge of a 42 cm bench, right foot flat (planted leg contact), left leg held
 // straight off the floor, a barbell across the hip crease held overhand at both sides of the hips (68 cm between the hands).
 // The trunk pivots on the bench edge (as in the bodyweight single-leg hip thrust): the hips drop until the plates rest on the
 // floor, then drive up until the trunk is level and the right shin vertical; 0.8 s squeeze, 2 s down. The bar sits on the

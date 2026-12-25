@@ -1,4 +1,4 @@
-// Barbell Lying Preacher Curl (GymVisual #1553; page not readable here, movement from the name and standard coaching):
+// Barbell Lying Preacher Curl:
 // lying face down on a high flat bench (88 cm pad), chest on the pad with the armpits at its end, legs straight along the
 // bench, head in line looking down past the end. The upper arms hang straight down in front of the bench end, the backs
 // of the upper arms against its end face (the bench end works as a vertical preacher pad), underhand grip about shoulder

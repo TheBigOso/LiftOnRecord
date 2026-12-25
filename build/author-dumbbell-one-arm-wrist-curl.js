@@ -1,4 +1,4 @@
-// Dumbbell One Arm Wrist Curl (GymVisual #5048, page not readable here): seated on the end of a flat bench, feet flat
+// Dumbbell One Arm Wrist Curl: seated on the end of a flat bench, feet flat
 // (planted leg contacts), trunk leaning forward from the hips so the forearms lie along the tops of the thighs, palms up,
 // wrists just past the knees. One light dumbbell in the right hand; the left forearm rests on the left thigh (mirrored,
 // no dumbbell). The forearms stay still (one constant arm pose); only the right wrist moves: from extension (dumbbell

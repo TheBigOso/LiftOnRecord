@@ -1,4 +1,4 @@
-// Cable Kneeling Military Press (VERSION 3) (GymVisual 24404; movement reference only, page not readable): tall kneeling
+// Cable Kneeling Military Press (VERSION 3): tall kneeling
 // on both knees between two low pulleys (toes tucked, thighs vertical, planted leg contacts), each pulley about 70 cm out
 // to the side and a little behind. A D-handle in each hand at the front of the shoulders, palms forward and turned a
 // little in, elbows under the hands. Both hands press straight up until the arms are long overhead, then lower to the
@@ -13,7 +13,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-kneeling-military-press-version-3';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Kneeling Military Press (VERSION 3)', url: 'https://gymvisual.com/videos/24404-cable-kneeling-military-press-version-3.html',
+  id: ID, name: 'Cable Kneeling Military Press (VERSION 3)', url: '',
   aliases: ['Tall-kneeling two-arm cable overhead press', 'Kneeling cable shoulder press', 'Kneeling dual-cable military press'],
   bodyPart: 'Shoulders (anterior and lateral deltoid)', secondary: ['Triceps', 'Core'], equipment: ['Cable machine (two low pulleys)', 'Two D-handles', 'Mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (push)', plane: 'Sagittal', uni: false,

@@ -1,5 +1,5 @@
-// Standing Single Leg Concentration Calf Raise (GymVisual #23060; page not readable here, movement from the name and standard
-// coaching): a slow single-leg calf raise with a hard squeeze at the top. Stand on the right foot with the left foot hooked
+// Standing Single Leg Concentration Calf Raise:
+// a slow single-leg calf raise with a hard squeeze at the top. Stand on the right foot with the left foot hooked
 // lightly behind the right ankle, left fingertips on a wall for balance (planted hand contact), right hand on the hip.
 // Rise slowly onto the ball of the foot (1.2 s), squeeze for 2 s, lower over 2.4 s. The right foot pivots about a fixed
 // point under the ball of the foot (b4-calvesglutes ballPivot), as author-one-leg-floor-calf-raise.js; the free leg is FK

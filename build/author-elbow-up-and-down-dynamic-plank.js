@@ -1,5 +1,5 @@
-// Elbow-Up and Down Dynamic Plank (GymVisual #8964; page not readable here, movement from the name and standard
-// coaching): the plank up-down. From a forearm plank, plant the right hand under the right shoulder and press up, then
+// Elbow-Up and Down Dynamic Plank:
+// the plank up-down. From a forearm plank, plant the right hand under the right shoulder and press up, then
 // the left: high plank on the hands. Lower to the right forearm, then the left. Second rep leads with the left arm.
 // While one arm is up or pressing, the trunk rolls a little toward the forearm side (shoulders at different heights);
 // the feet stay planted. Contacts: one per arm (palm flat, fingers forward) whose target moves between the forearm spot
@@ -34,7 +34,6 @@ function body(objs, ikT, seed, twist = false) {
   const s = B.solve(p, paths, [...objs, reg], contacts, 800);
   return { pose: s.pose, cost: s.cost };
 }
-
 
 const MID_ELB = 25;
 const LEGLEN = V.len(L.rig.byId.knee_r.offset) + V.len(L.rig.byId.ankle_r.offset);
@@ -106,7 +105,7 @@ set('Shoulder height', 'setup', `${Math.round(W0.shoulder_r.p[1])} cm (forearm p
 set('Body line', 'setup', `${B.deg(B.bodyLine(W0))} off straight`); set('Body line', 'peak', `${B.deg(B.bodyLine(Wh))} off straight in the high plank`);
 set('Trunk roll', 'setup', 'Level'); set('Trunk roll', 'peak', `Shoulder line tilts ${B.deg(Math.abs(roll(Wm)))} with one hand and one forearm down (feet ${Math.round(2 * AT.r[2])} cm apart)`);
 set('Tempo', 'setup', '0.8 s forearm plank'); set('Tempo', 'peak', 'About 2 s up, 0.4 s high plank, 2 s down per rep, lead arm alternating');
-ex.exercise.reference.note = B.NOTE;
+
 { const W = L.fk(mid, contacts), Wh2 = L.fk(hp, contacts); console.log('  residuals mid', B.r3(V.len(V.sub(W.shoulder_r.p, HT.r)) - L.reach(MID_ELB)), B.r3(V.len(V.sub(W.shoulder_l.p, E.l)) - P.UA), 'hp', B.r3(V.len(V.sub(Wh2.shoulder_r.p, HT.r)) - ARM_HP), ['r', 'l'].map((s) => B.r3(V.len(V.sub(Wh2[`hip_${s}`].p, AT[s])) - LEGLEN)), 'midfeet', ['r', 'l'].map((s) => B.r3(V.len(V.sub(W[`hip_${s}`].p, AT[s])) - LEGLEN))); }
 console.log(`Elbow-Up and Down Dynamic Plank: wrote ${L.write(ex)}  HP cost ${HP.cost.toFixed(4)} PRESS cost ${PRESS.cost.toFixed(4)} MID cost ${MID.cost.toFixed(4)} root HP ${JSON.stringify(hp.root)} MID ${JSON.stringify(mid.root)} twist ${['spine_l5', 'spine_t12', 'spine_t6'].map((j) => JSON.stringify(mid.ch[j]))} measure=${JSON.stringify(ex.checks.measure)}\n  sweep ${JSON.stringify(sw)} elbowErrMax ${Math.max(...elbowErr).toFixed(3)} limits ${lim.length} ${lim.slice(0, 4)}`);
 if (sw.slide > 0.05 || sw.drift > 1.0 || sw.floor < -0.5 || lim.length || Math.max(...elbowErr) > 0.3) { console.error('FAIL elbow-up-and-down-dynamic-plank'); process.exitCode = 1; }

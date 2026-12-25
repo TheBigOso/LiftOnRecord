@@ -1,4 +1,4 @@
-// Dumbbell Alternating Arm Thruster (GymVisual "Dumbbell Alternating Arm Thruster", movement reference only): a front squat
+// Dumbbell Alternating Arm Thruster: a front squat
 // with a dumbbell racked on each shoulder (neutral grip), then one continuous drive up in which the leg drive pops ONE
 // dumbbell off its shoulder and that arm presses it straight up to lockout (palm in) while the other dumbbell stays racked;
 // the pressed dumbbell comes back to the shoulder before the next squat, and the next rep presses the other arm. Two reps
@@ -44,7 +44,7 @@ const SHIFT = 4.2, D = meta.timeline.duration;
 ex.keyframes = [{ t: 0, pose: 'stand' }, ...REP.map(([t, p]) => ({ t, pose: p })),
   ...REP.slice(1).map(([t, p]) => ({ t: +(t + SHIFT).toFixed(3), pose: /^(p1|p2|lock|lockHold)$/.test(p) ? `${p}L` : p })), { t: D, pose: 'stand' }];
 ex.props = S.DUMBBELLS.map((d) => clone(d));
-ex.exercise.reference.note = G.NOTE;
+
 // a racked dumbbell rests on its own shoulder (measured on the skinned mesh for the thruster): the holding arm's deltoid and
 // upper arm are left out while that dumbbell is racked
 const pressR = (t) => t > 2.95 && t < 4.4, pressL = (t) => t > 2.95 + SHIFT && t < 4.4 + SHIFT;

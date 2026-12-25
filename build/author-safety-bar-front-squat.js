@@ -1,4 +1,4 @@
-// Safety Bar Front Squat (GymVisual #14596; page not readable here, movement from the name and standard coaching): the
+// Safety Bar Front Squat: the
 // safety squat bar turned around so its padded yoke rests across the front delts in front of the throat, the cambered
 // sleeves and the handles pointing back over the shoulders; the hands steady the yoke in a front-rack grip with the elbows
 // high. Feet about hip width, toes out a little, heels flat: squat down with the trunk upright until the hips are below the
@@ -14,7 +14,7 @@ const S = require('./families/b8-55');
 const S5 = require('./families/b5-bbsquat');
 
 const meta = F7.meta({
-  id: 'safety-bar-front-squat', name: 'Safety Bar Front Squat', url: 'https://gymvisual.com/videos/14596-safety-bar-front-squat.html',
+  id: 'safety-bar-front-squat', name: 'Safety Bar Front Squat', url: '',
   aliases: ['SSB front squat', 'Reversed safety squat bar front squat', 'Safety squat bar front-rack squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core', 'Upper back'], equipment: ['Safety squat bar (turned around)', 'Squat rack'],
   difficulty: 'Intermediate', mechanics: 'Compound (knee and hip extension)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

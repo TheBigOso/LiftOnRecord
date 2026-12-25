@@ -1,12 +1,12 @@
-// Dumbbell Sumo Squat (back on stability ball wall) (GymVisual #1936; page not readable here, movement from the name and
-// standard coaching): the ball wall squat of author-dumbbell-squat-back-on-stability-ball-wall.js with a wide stance (ankle
+// Dumbbell Sumo Squat (back on stability ball wall):
+// the ball wall squat of author-dumbbell-squat-back-on-stability-ball-wall.js with a wide stance (ankle
 // centres about 56 cm, toes out 30 degrees) and one dumbbell hanging upright between the legs, its top plate squeezed
 // between the palms (b4-squats2.js sumoArms, as author-dumbbell-sumo-squat.js). Knees push out over the toes as the ball
 // rolls down the wall to thighs about level. Feet planted. Bilateral.
 const make = require('./author-dumbbell-squat-back-on-stability-ball-wall');
 make({
   id: 'dumbbell-sumo-squat-back-on-stability-ball-wall', name: 'Dumbbell Sumo Squat (back on stability ball wall)', aliases: ['Stability ball wall sumo squat with a dumbbell', 'Swiss ball plie squat', 'Ball wall sumo squat'],
-  ref: ['1936', 'https://gymvisual.com/animated-gifs/1936-dumbbell-sumo-squat-back-on-stability-ball-wall.html', 'Dumbbell Sumo Squat (back on stability ball wall)', false],
+  ref: ['', '', 'Dumbbell Sumo Squat (back on stability ball wall)', false],
   bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (glutes)'], equipment: ['Dumbbell', 'Stability ball (65 cm)', 'Wall'], difficulty: 'Beginner', mechanics: 'Compound (knee and hip)', plane: 'Sagittal',
   muscles: { target: ['quads*', 'adductors*'], synergist: ['glute_max*'], stabilizer: ['glute_med*', 'calves*', 'core', 'forearm_flexors*', 'upper_traps*'], lengthened: [] },
   notes: { quads: 'Main knee extensors through the squat.', adductors: 'The wide, toes-out stance loads the inner thighs as the hips extend.', glute_max: 'Extend the hips out of the bottom.', glute_med: 'Keep the knees pushed out over the toes.' },

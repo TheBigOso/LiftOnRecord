@@ -1,4 +1,4 @@
-// Lever Bent Over Low Row (GymVisual; movement reference only, the page could not be read): bent well over with the chest
+// Machine Bent Over Low Row: bent well over with the chest
 // supported on a low-angled pad (25 degrees from horizontal; body set-up of author-lever-lying-t-bar-row.js: chest on the
 // pad, chin over its top edge, balls of the feet planted behind), hands on the vertical (neutral) handles of a plate-loaded
 // iso-lateral lever (one arm per side). From the arms hanging straight the handles are rowed low, back toward the hips,
@@ -7,8 +7,8 @@
 // base; a standing machine without a chest pad would need the hinge held by the athlete.
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-bent-over-low-row', name: 'Lever Bent Over Low Row', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/16291-lever-bent-over-low-row-male.html',
+  id: 'lever-bent-over-low-row', name: 'Machine Bent Over Low Row', base: 'lever-lying-t-bar-row',
+  url: '',
   aliases: ['Chest-supported bent-over machine row to the hips', 'Lever low row, bent over', 'Iso-lateral bent-over row, neutral grip'],
   set: { 'exercise.equipment': ['Chest-supported bent-over row machine (low chest pad, iso-lateral lever arms, vertical handles)', 'Weight plates'], 'checks.measure': { name: 'hipFlexion', min: 15, max: 80 } },
   cues: ['Bend well over with the chest on the low pad and the balls of the feet planted; take the vertical handles with the palms facing each other, arms hanging straight.', 'Breathe out and row the handles low, back toward the hips, elbows sliding past the sides close to the body.', 'Squeeze the shoulder blades together with the chest still on the pad.', null, null],
@@ -23,4 +23,4 @@ const meta = B7.metaFrom({
 });
 const RR = B7.proneRow(meta, { ANG: +(process.env.ANG ?? 25), handles: 'neutral', GZ: 3, G0: [-26, 4, 3], elbow0: [-0.75, -0.6, 0.25], NK: 14, FOOT: [+(process.env.FX ?? -40), 26], S_ALONG: +(process.env.SA ?? 23) });
 B7.rowKin(RR, { grip: `Neutral handles ${Math.round(2 * RR.arc.G0[2])} cm apart` });
-console.log(require('./families/gear-g3m').summary('Lever Bent Over Low Row', RR));
+console.log(require('./families/gear-g3m').summary('Machine Bent Over Low Row', RR));

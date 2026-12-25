@@ -1,4 +1,4 @@
-// Lever Leg Extension (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on a
+// Machine Leg Extension (plate loaded): seated on a
 // plate-loaded leg extension (prop kind 'lever_machine', type leg_extension, load 'plates': the plates hang on a horn on
 // the lever instead of a stack), back on the pad, hands on the side handles. Same fit as the selectorized demo: the lever
 // pivot is put on the knee joint axis, so the roller on the front of the lower shins swings with the shins and never
@@ -51,4 +51,4 @@ set('Roller', 'setup', `On the front of the shins, ${Math.round(ROLLER_T * 100)}
 set('Hip', 'setup', `Seated, back on the ${M.P.back.angle}° pad, hips ${d(base.ch.hip_r.flex)}`); set('Hip', 'peak', 'Unchanged');
 set('Knee load', 'setup', '–'); set('Knee load', 'peak', 'Highest near straight legs (open chain)');
 set('Tempo', 'setup', 'Pause 0.5 s with the knees bent'); set('Tempo', 'peak', '1.2 s up, 0.6 s squeeze, 2.3 s down');
-console.log(`Lever Leg Extension (plate loaded): wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${shinOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Leg Extension (plate loaded): wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${shinOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

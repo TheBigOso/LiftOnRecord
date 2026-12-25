@@ -7,18 +7,18 @@ const L = require('../lib');
 const { R, V, rig, r1, clone } = L;
 const G = require('./g3-meta');
 
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 const COMMON_CAUTIONS = ['Stop if sharp pain, numbness or giving-way occurs.', 'Choose a dumbbell load you can control for every rep; the load is user-chosen.'];
 
 // spec as g3-meta.build, with `url` instead of `ref` (product number taken from the URL; page not readable here)
 function meta(spec) {
   const s = Object.assign({}, spec);
-  const num = s.url.match(/videos\/(\d+)-/)[1];
+  const num = (s.url.match(/videos\/(\d+)-/) || [])[1];
   s.ref = [num, s.url, s.name, false];
   s.safety = Object.assign({}, s.safety || {});
   s.safety.cautions = [...(s.safety.cautions || []), ...COMMON_CAUTIONS.filter((c) => !(s.safety.cautions || []).includes(c))];
   const m = G.build(s);
-  m.exercise.reference.note = NOTE;
+
   return m;
 }
 
@@ -75,7 +75,7 @@ function finish(ex, m, { pad = 6, label, extra = {}, fails = [] } = {}) {
   const s0 = scan(ex);
   if (ex.checks.measure) { ex.checks.measure.min = Math.floor(s0.peak - pad); ex.checks.measure.max = Math.ceil(s0.peak + pad); }
   m.checks = clone(ex.checks);
-  fs.writeFileSync(path.join(__dirname, `../meta/${ex.exercise.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${ex.exercise.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   const f = L.write(ex);
   console.log(`${label || ex.exercise.name}: wrote ${f}\n  ${JSON.stringify(s0)}${Object.keys(extra).length ? `\n  ${JSON.stringify(extra)}` : ''}`);
   const bad = [...fails];

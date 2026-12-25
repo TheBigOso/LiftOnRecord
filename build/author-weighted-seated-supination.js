@@ -1,4 +1,4 @@
-// Weighted Seated Supination (GymVisual #10261; page not readable here, movement from the name and standard coaching):
+// Weighted Seated Supination:
 // seated on the end of a flat bench, feet flat, leaning forward a little, the right forearm resting along the top of the
 // right thigh with the hand just past the knee, a light dumbbell held in the middle. From palm down, turn the palm up
 // (supination) with the elbow and wrist still on the thigh, pause, and turn back under control. The left forearm rests on
@@ -13,7 +13,7 @@ const M = require('./families/b7-05');
 
 const ID = 'weighted-seated-supination';
 const meta = M.meta({
-  id: ID, name: 'Weighted Seated Supination', url: 'https://gymvisual.com/animated-gifs/10261-weighted-seated-supination.html',
+  id: ID, name: 'Weighted Seated Supination', url: '',
   aliases: ['Seated dumbbell supination', 'Dumbbell forearm supination', 'Seated palm-up rotation with weight'], bodyPart: 'Forearms (supinators)', secondary: ['Biceps'], equipment: ['Dumbbell (light)', 'Flat bench'],
   mechanics: 'Isolation (forearm supination)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['forearm_extensors_r'], synergist: ['biceps_r', 'brachioradialis_r'], stabilizer: ['forearm_flexors_r', 'triceps_r'], lengthened: [] },

@@ -1,4 +1,4 @@
-// Dumbbell Incline Twist Press (GymVisual #15555; page not readable here, movement from the name and standard descriptions):
+// Dumbbell Incline Twist Press:
 // back pad at 30 degrees, glutes in the crease, feet planted (leg contacts). The dumbbells start beside the upper chest with a
 // neutral grip (palms facing, elbows tucked about 30 degrees) and turn smoothly to a pronated grip (palms toward the feet) as
 // they press up over the shoulders; the turn reverses on the way down. The handle axis is interpolated per press key

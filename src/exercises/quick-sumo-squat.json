@@ -11,14 +11,6 @@
       "Speed sumo squat",
       "Bodyweight sumo squat (fast tempo)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20014",
-      "title": "Quick Sumo Squat",
-      "url": "https://gymvisual.com/videos/20014-quick-sumo-squat-male.html",
-      "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, adductors)",
     "secondaryBodyParts": [
@@ -145,7 +137,6 @@
         "peak": "Unchanged",
         "norm": "About 1.5x shoulder width (reference). Studies' wide stances: 140% of shoulder width (McCaw 1999), 1.7x acromion width (Larsen 2021), 150-200% of trochanter distance (Paoli 2009)",
         "sources": [
-          "gymvisual",
           "mccaw1999",
           "larsen2021",
           "paoli2009"
@@ -157,7 +148,6 @@
         "peak": "Unchanged",
         "norm": "30-45 degrees (reference); 0, 21 and 42 degrees tested, wide stance at 0 degrees flagged as extreme (Lorenzetti 2018; Sinclair 2022)",
         "sources": [
-          "gymvisual",
           "lorenzetti2018",
           "sinclair2022sensors"
         ]
@@ -217,7 +207,6 @@
         "peak": "0.7 s down, 0.1 s turn, 0.6 s up, straight into the next rep",
         "norm": "Fast, controlled: about 0.7 s down and 0.6 s up, no pause (clinical opinion)",
         "sources": [
-          "gymvisual",
           "yt_terrazas",
           "yt_melanie",
           "korakakis2023"
@@ -225,11 +214,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20014, Quick Sumo Squat, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/20014-quick-sumo-squat-male.html"
-      },
       {
         "id": "paoli2009",
         "title": "Paoli, Marcolin and Petrone 2009, effect of stance width on EMG of eight thigh muscles during the back squat (J Strength Cond Res)",

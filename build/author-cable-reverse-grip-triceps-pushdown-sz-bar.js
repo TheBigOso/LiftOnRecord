@@ -1,4 +1,4 @@
-// Cable Reverse Grip Triceps Pushdown (SZ bar) (GymVisual #5129, movement reference only; the page could not be read):
+// Cable Reverse Grip Triceps Pushdown (SZ bar):
 // standing facing a high pulley, feet about hip width (planted leg contacts), knees soft, trunk upright to a slight
 // forward lean. An SZ (EZ) cable bar (b8-07 shaped cable bar) is held UNDERHAND on the angled grips, about 32 cm apart.
 // The upper arms stay pinned at the sides (the shoulder's plane and elevation are held, so the elbows do not move); the
@@ -16,7 +16,7 @@ const M = require('./families/b7-05');
 const GB = require('./families/gear-b8-07');
 const ID = 'cable-reverse-grip-triceps-pushdown-sz-bar';
 const meta = M.meta({
-  id: ID, name: 'Cable Reverse Grip Triceps Pushdown (SZ bar)', url: 'https://gymvisual.com/videos/5129-cable-reverse-grip-triceps-pushdown-sz-bar.html',
+  id: ID, name: 'Cable Reverse Grip Triceps Pushdown (SZ bar)', url: '',
   aliases: ['Underhand EZ-bar cable pushdown', 'Reverse-grip SZ-bar triceps pressdown', 'Supinated cable pushdown (EZ bar)'], bodyPart: 'Upper arms (triceps)', secondary: ['Forearm extensors'], equipment: ['Cable machine (high pulley)', 'SZ (EZ) cable bar'],
   mechanics: 'Isolation (elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['triceps_r', 'triceps_l'], synergist: ['forearm_extensors_r', 'forearm_extensors_l'], stabilizer: ['lats_r', 'lats_l', 'core', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

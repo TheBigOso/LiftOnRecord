@@ -1,4 +1,4 @@
-// Bodyweight Pulse Goblet Squat (GymVisual #21321; page not readable here, movement from the name and standard coaching):
+// Bodyweight Pulse Goblet Squat:
 // a goblet-style squat without a weight: hands clasped in front of the chest as if holding a dumbbell, elbows down,
 // feet a little wider than the shoulders with the toes out. Squat to thighs about parallel, then three small pulses
 // (up about a quarter of the range and back down), then stand. Both feet planted. Bilateral. Built on the squat family
@@ -8,7 +8,7 @@ const F = require('./families/squat');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'bodyweight-pulse-goblet-squat', name: 'Bodyweight Pulse Goblet Squat', url: 'https://gymvisual.com/videos/21321-bodyweight-pulse-goblet-squat-male.html',
+  id: 'bodyweight-pulse-goblet-squat', name: 'Bodyweight Pulse Goblet Squat', url: '',
   aliases: ['Pulse squat', 'Goblet pulse squat (no weight)', 'Squat pulses with hands clasped'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

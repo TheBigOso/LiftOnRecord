@@ -1,4 +1,4 @@
-// Plank to Pike (GymVisual #11030; page not readable here, movement from the name and standard coaching): from a high plank
+// Plank to Pike: from a high plank
 // (hands under the shoulders, arms straight, feet hip width on the balls of the feet, body in one line), drive the hips up
 // and back into a pike (inverted V) with the legs and arms straight, pushing the chest toward the thighs; pause, then lower
 // the hips back into the plank. Hands and feet stay planted (constant IK targets). Bilateral. Pike keys as in
@@ -14,7 +14,7 @@ const P = require('./families/b8-64');
 const ID = 'plank-to-pike';
 const both = P.M.both;
 const meta = P.meta({
-  id: ID, name: 'Plank to Pike', url: 'https://gymvisual.com/videos/11030-plank-to-pike.html',
+  id: ID, name: 'Plank to Pike', url: '',
   aliases: ['High plank to pike', 'Plank pike-up', 'Plank to downward dog (strength)'], bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)', 'Shoulders', 'Serratus'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Compound (hip flexion and shoulder flexion from a plank, trunk braced)', plane: 'Sagittal', side: 'bilateral',
   muscles: { target: ['core', ...both('hip_flexors')], synergist: both('ant_deltoid', 'serratus', 'quads'), stabilizer: both('triceps', 'lats', 'pec', 'obliques', 'upper_traps'), lengthened: both('hamstrings', 'calves') },

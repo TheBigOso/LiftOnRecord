@@ -1,4 +1,4 @@
-// Cable one arm lat pulldown (GymVisual #5106, movement reference only; the page could not be read): seated upright on
+// Cable one arm lat pulldown: seated upright on
 // a box under a high pulley, feet flat on the floor (planted leg contacts). The right hand holds a single D-handle
 // overhead, palm forward, arm long with the shoulder blade lifted. The elbow drives down and slightly back to the side
 // of the ribs as the hand turns in to a neutral grip beside the shoulder, the shoulder blade drawn down; the trunk leans
@@ -15,7 +15,7 @@ const P = require('./families/b8-07');
 
 const ID = 'cable-one-arm-lat-pulldown';
 const meta = M.meta({
-  id: ID, name: 'Cable one arm lat pulldown', url: 'https://gymvisual.com/videos/5106-cable-one-arm-lat-pulldown.html',
+  id: ID, name: 'Cable one arm lat pulldown', url: '',
   aliases: ['Single-arm cable lat pulldown', 'Seated one-arm pulldown (D-handle)', 'Unilateral lat pulldown'], bodyPart: 'Back (latissimus dorsi)', secondary: ['Biceps', 'Lower trapezius', 'Rear deltoid'], equipment: ['Cable machine (high pulley)', 'D-handle', 'Box or bench (seat)'],
   mechanics: 'Compound (shoulder adduction and extension, elbow flexion)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['lats_r'], synergist: ['biceps_r', 'rhomboids_midtrap_r', 'post_deltoid_r', 'triceps_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r'], lengthened: ['lats_r'] },

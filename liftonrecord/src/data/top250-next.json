@@ -66,7 +66,7 @@
  },
  {
   "slug": "lever-pec-deck-fly",
-  "name": "Lever Pec Deck Fly",
+  "name": "Machine Pec Deck Fly",
   "group": "Chest",
   "rankInGroup": 4,
   "main": [
@@ -261,7 +261,7 @@
  },
  {
   "slug": "lever-incline-hammer-chest-press",
-  "name": "Lever Incline Hammer Chest Press",
+  "name": "Machine Incline Hammer Chest Press",
   "group": "Chest",
   "rankInGroup": 13,
   "main": [
@@ -283,7 +283,7 @@
  },
  {
   "slug": "lever-decline-chest-press",
-  "name": "Lever Decline Chest Press",
+  "name": "Machine Decline Chest Press",
   "group": "Chest",
   "rankInGroup": 14,
   "main": [
@@ -348,7 +348,7 @@
  },
  {
   "slug": "lever-seated-fly",
-  "name": "Lever Seated Fly",
+  "name": "Machine Seated Fly",
   "group": "Chest",
   "rankInGroup": 17,
   "main": [
@@ -840,7 +840,7 @@
  },
  {
   "slug": "lever-stack-seated-low-row",
-  "name": "Lever Stack Seated Low Row",
+  "name": "Machine Stack Seated Low Row",
   "group": "Back",
   "rankInGroup": 15,
   "main": [
@@ -862,7 +862,7 @@
  },
  {
   "slug": "lever-lying-t-bar-row",
-  "name": "Lever Lying T-bar Row",
+  "name": "Machine Lying T-bar Row",
   "group": "Back",
   "rankInGroup": 16,
   "main": [
@@ -952,7 +952,7 @@
  },
  {
   "slug": "lever-front-pulldown",
-  "name": "Lever Front Pulldown",
+  "name": "Machine Front Pulldown",
   "group": "Back",
   "rankInGroup": 20,
   "main": [
@@ -1183,7 +1183,7 @@
  },
  {
   "slug": "lever-stack-seated-shoulders-press",
-  "name": "Lever Stack Seated Shoulders Press",
+  "name": "Machine Stack Seated Shoulders Press",
   "group": "Shoulders",
   "rankInGroup": 5,
   "main": [
@@ -1206,7 +1206,7 @@
  },
  {
   "slug": "lever-seated-reverse-fly",
-  "name": "Lever Seated Reverse Fly",
+  "name": "Machine Seated Reverse Fly",
   "group": "Shoulders",
   "rankInGroup": 6,
   "main": [
@@ -1434,7 +1434,7 @@
  },
  {
   "slug": "lever-standing-lateral-raise",
-  "name": "Lever Standing Lateral Raise",
+  "name": "Machine Standing Lateral Raise",
   "group": "Shoulders",
   "rankInGroup": 16,
   "main": [
@@ -1909,7 +1909,7 @@
  },
  {
   "slug": "lever-bicep-curl",
-  "name": "Lever Bicep Curl",
+  "name": "Machine Bicep Curl",
   "group": "Arms",
   "rankInGroup": 17,
   "main": [
@@ -1928,7 +1928,7 @@
  },
  {
   "slug": "lever-triceps-dip-plate-loaded",
-  "name": "Lever Triceps Dip (plate loaded)",
+  "name": "Machine Triceps Dip (plate loaded)",
   "group": "Arms",
   "rankInGroup": 18,
   "main": [
@@ -2147,7 +2147,7 @@
  },
  {
   "slug": "lever-lying-knee-flexion",
-  "name": "Lever Lying Knee Flexion",
+  "name": "Machine Lying Knee Flexion",
   "group": "Legs",
   "rankInGroup": 3,
   "main": [
@@ -2344,7 +2344,7 @@
  },
  {
   "slug": "lever-seated-calf-press",
-  "name": "Lever Seated Calf Press",
+  "name": "Machine Seated Calf Press",
   "group": "Legs",
   "rankInGroup": 12,
   "main": [
@@ -2443,7 +2443,7 @@
  },
  {
   "slug": "lever-seated-hip-adduction",
-  "name": "Lever Seated Hip Adduction",
+  "name": "Machine Seated Hip Adduction",
   "group": "Legs",
   "rankInGroup": 17,
   "main": [
@@ -2460,7 +2460,7 @@
  },
  {
   "slug": "lever-belt-squat",
-  "name": "Lever Belt Squat",
+  "name": "Machine Belt Squat",
   "group": "Legs",
   "rankInGroup": 18,
   "main": [
@@ -2483,7 +2483,7 @@
  },
  {
   "slug": "lever-pendulum-squat-plate-loaded",
-  "name": "Lever Pendulum Squat (plate loaded)",
+  "name": "Machine Pendulum Squat (plate loaded)",
   "group": "Legs",
   "rankInGroup": 19,
   "main": [
@@ -2625,7 +2625,7 @@
  },
  {
   "slug": "lever-horizontal-leg-press",
-  "name": "Lever Horizontal Leg Press",
+  "name": "Machine Horizontal Leg Press",
   "group": "Legs",
   "rankInGroup": 26,
   "main": [
@@ -3214,7 +3214,7 @@
  },
  {
   "slug": "lever-glute-press",
-  "name": "Lever Glute Press",
+  "name": "Machine Glute Press",
   "group": "Glutes",
   "rankInGroup": 22,
   "main": [
@@ -3598,7 +3598,7 @@
  },
  {
   "slug": "lever-seated-crunch-chest-pad",
-  "name": "Lever Seated Crunch (chest pad)",
+  "name": "Machine Seated Crunch (chest pad)",
   "group": "Core",
   "rankInGroup": 18,
   "main": [
@@ -3637,7 +3637,7 @@
  },
  {
   "slug": "lever-abdominal-leg-raise",
-  "name": "Lever Abdominal Leg Raise",
+  "name": "Machine Abdominal Leg Raise",
   "group": "Core",
   "rankInGroup": 20,
   "main": [

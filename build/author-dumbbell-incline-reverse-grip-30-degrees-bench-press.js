@@ -1,5 +1,5 @@
-// Dumbbell Incline Reverse Grip 30 Degrees Bench Press (GymVisual #22793; page not readable here, movement from the name and
-// standard coaching): back pad at 30 degrees, seat flat, glutes in the crease, upper back and head on the pad, feet planted
+// Dumbbell Incline Reverse Grip 30 Degrees Bench Press:
+// back pad at 30 degrees, seat flat, glutes in the crease, upper back and head on the pad, feet planted
 // (leg contacts). A dumbbell in each hand with an underhand (supinated) grip: palms toward the face, handles across the
 // body. Elbows tucked about 22 degrees from the trunk, forearms vertical; the dumbbells lower beside the lower chest and
 // press back up over the shoulders. Bilateral. Same builder as the flat reverse press (family b6-04.js benchPress).

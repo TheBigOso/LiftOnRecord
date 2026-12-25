@@ -1,5 +1,5 @@
-// Package b8-64 helpers (batch 8): a meta wrapper on the b7-32 generator (GymVisual reference from the package list,
-// animated-GIF wording where the listing is a GIF) plus small shared bits for the b8-64 authors. Builds on the existing
+// Package b8-64 helpers (batch 8): a meta wrapper on the b7-32 generator
+// plus small shared bits for the b8-64 authors. Builds on the existing
 // families without changing them.
 const fs = require('fs');
 const path = require('path');
@@ -8,23 +8,13 @@ const { L } = M;
 const { R, V, rig, r1, clone } = L;
 
 function meta(s) {
-  const m = M.meta(s);
-  if (/animated-gifs/.test(s.url)) {
-    const e = m.exercise;
-    e.reference.listing = e.reference.listing.replace(/^Video/, 'Animated GIF');
-    e.sources[0].title = e.sources[0].title.replace(/, video \(/, ', animated GIF (');
-    fs.writeFileSync(path.join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(m, null, 1));
-  }
-  return m;
+  return M.meta(s);
 }
-// build/meta/<id>.json from the closest existing meta (b7-12 derive), with the reference title set to the package name
+// build/meta/<id>.json from the closest existing meta (b7-12 derive), re-saved here
 function derive(baseId, id, over) {
   const B12 = require('./b7-12');
   const m = B12.derive(baseId, id, over);
-  const e = m.exercise;
-  e.reference.title = over.name;
-  e.reference.listing = e.reference.listing.replace(/\(The GymVisual page/, '(movement reference only. The GymVisual page');
-  fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 // joint-limit violations (as verify checks them)

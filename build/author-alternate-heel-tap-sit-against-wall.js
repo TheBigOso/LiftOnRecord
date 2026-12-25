@@ -1,4 +1,4 @@
-// Alternate Heel Tap Sit against Wall (GymVisual #20144; page not readable here, movement from the name and standard coaching):
+// Alternate Heel Tap Sit against Wall:
 // a wall sit (back flat on the wall, thighs about level, shins vertical, feet hip width, hands resting on the thighs).
 // One heel at a time lifts high onto the ball of the foot and taps back down: right, left, right, left per loop, while
 // the pelvis and back stay fixed on the wall and the other foot stays flat. Each foot pivots about a fixed point under

@@ -1,4 +1,4 @@
-// Top Pull-up Hold (GymVisual #21371, page not readable; movement from the name and standard coaching): overhand grip a
+// Top Pull-up Hold: overhand grip a
 // little wider than the shoulders on a free-standing pull-up bar; from the dead hang pull up until the chin is over the
 // bar, hold the top isometrically (shoulders down, chest toward the bar, legs quiet) for about 4 s, then lower slowly to
 // the hang. Bilateral. Hands planted on the bar (b6-15.js hang, the pull-up keys of author-pull-up.js).
@@ -10,7 +10,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'top-pull-up-hold';
 const meta = F8.spec({
-  id: ID, name: 'Top Pull-up Hold', url: 'https://gymvisual.com/videos/21371-top-pull-up-hold-female.html', camera: 'threeQuarter',
+  id: ID, name: 'Top Pull-up Hold', url: '', camera: 'threeQuarter',
   aliases: ['Flexed-arm hang', 'Chin-over-bar hold', 'Pull-up top isometric'], bodyPart: 'Back', secondary: ['Upper Arms (biceps)', 'Forearms (grip)'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Compound (isometric hold at the top of a pull-up)',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'infraspinatus*', 'triceps*'] },

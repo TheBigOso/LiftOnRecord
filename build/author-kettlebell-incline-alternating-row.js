@@ -1,5 +1,5 @@
-// Kettlebell Incline Alternating Row (GymVisual #25615; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): adjustable bench at 40 degrees. Straddle the seat, chest on the pad
+// Kettlebell Incline Alternating Row:
+// adjustable bench at 40 degrees. Straddle the seat, chest on the pad
 // with the chin just over the top, balls of the feet planted behind. A kettlebell in each hand by the handle, arms hanging
 // straight outside the pad (bells below the fists). Row the right bell to the lower ribs, elbow up and back close to the
 // body, squeeze, lower slowly; then the left. The chest stays on the pad; only the arms and shoulder blades move. Built on

@@ -1,4 +1,4 @@
-// Lying Crossed Legs Twist (GymVisual #21230; page not readable here, movement from the name and standard coaching).
+// Lying Crossed Legs Twist.
 // Supine on a mat, arms out in a T palms down (planted hands), hips and knees bent about 90 degrees with the right leg
 // crossed over the left at the shins (right ankle resting above the left). Lower the crossed legs to the right by
 // rolling the pelvis while the shoulders and upper back stay down, return through the middle and lower to the left.

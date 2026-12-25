@@ -10,14 +10,6 @@
       "Seated palms-up arm circles",
       "Chair arm circles"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19653",
-      "title": "Seated Underhand Arm Circle on a Chair",
-      "url": "https://gymvisual.com/videos/19653-seated-underhand-arm-circle-on-a-chair-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (side deltoids)",
     "secondaryBodyParts": [
@@ -137,11 +129,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19653, Seated Underhand Arm Circle on a Chair, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19653-seated-underhand-arm-circle-on-a-chair-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

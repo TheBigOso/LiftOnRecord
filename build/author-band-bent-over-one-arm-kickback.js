@@ -1,5 +1,5 @@
-// Band Bent over One Arm Kickback (GymVisual #14743; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing on the band, feet about hip width (planted leg contacts), the
+// Band Bent over One Arm Kickback:
+// standing on the band, feet about hip width (planted leg contacts), the
 // band under the ball of the right foot (anchorJoint toe_r), handle in the right hand. Hip hinge with a flat back (trunk
 // about 35 degrees above horizontal, soft knees); the left hand rests on the left thigh above the knee for support. The
 // right upper arm is drawn back along the side of the trunk and held still; only the elbow moves, from about 95 degrees
@@ -12,7 +12,7 @@ const D = require('./families/b7-09');
 const K = require('./families/b6-12');
 
 const meta = D.mkMeta('band-triceps-kickback', {
-  id: 'band-bent-over-one-arm-kickback', name: 'Band Bent over One Arm Kickback', url: 'https://gymvisual.com/videos/14743-band-bent-over-one-arm-kickback-male.html',
+  id: 'band-bent-over-one-arm-kickback', name: 'Band Bent over One Arm Kickback', url: '',
   aliases: ['One-arm band kickback', 'Single-arm band triceps kickback', 'Bent-over band kickback, one arm'],
   oneSide: true,
   exercise: { laterality: 'Unilateral (right arm authored; switch sides)', authoredSide: 'right' },

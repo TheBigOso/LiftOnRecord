@@ -3,7 +3,7 @@
 // sources are copied by id from meta files already in the repo). The authors read the meta files it writes.
 const G = require('./g3-meta');
 
-const GV = (n, slug, title, gif = false, fem = false) => [String(n), `https://gymvisual.com/${gif ? 'animated-gifs' : 'videos'}/${n}-${slug}${fem ? '-female' : ''}.html`, title, false];
+const GV = (n, slug, title, gif = false, fem = false) => [String(n), '', title, false];
 const BASE = ['Stop if you feel sharp, pinching or radiating pain.'];
 const TEMPO = (a) => ['Tempo', 'About ' + a + ' (clinical opinion)', []];
 
@@ -278,15 +278,15 @@ function derive(d) {
   const [productRef, url, title] = d.ref;
   const D0 = m.timeline.duration;
   m.exercise.id = d.id; m.exercise.name = d.name; m.exercise.aliases = d.aliases;
-  m.exercise.reference = { source: 'GymVisual', productRef, title, url, listing: `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
-  const gv = m.exercise.sources.find((x) => x.id === 'gymvisual');
-  if (gv) Object.assign(gv, { title: `GymVisual #${productRef}, ${title}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url });
+  m.exercise.reference = { source: '', productRef, title, url, listing: `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
+  const gv = m.exercise.sources.find((x) => x.id === 'movement-reference');
+  if (gv) Object.assign(gv, { title: `${title}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url });
   for (const [k, v] of Object.entries(d.set || {})) { const ks = k.split('.'); let o = m; for (let i = 0; i < ks.length - 1; i++) o = o[/^\d+$/.test(ks[i]) ? +ks[i] : ks[i]]; o[ks[ks.length - 1]] = v; }
   for (const [ph, txt] of Object.entries(d.cues || {})) { const c = m.exercise.cues.find((x) => x.phase === ph); if (!c) throw new Error(`${d.id}: no cue for ${ph}`); c.text = txt; }
   for (const [ph, lab] of Object.entries(d.phases || {})) { const p = m.timeline.phases.find((x) => x.id === ph); p.label = lab; }
   for (const k of m.exercise.kinematics) { k.setup = ''; k.peak = ''; }
   if (m.timeline.duration !== D0) for (const a of Object.values(m.activation)) for (const pt of a) pt[0] = +(pt[0] * m.timeline.duration / D0).toFixed(3); // activation curves follow a new loop length
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${d.id}: section symbol`);
   fs.writeFileSync(path.join(__dirname, '../meta', `${d.id}.json`), txt);
 }

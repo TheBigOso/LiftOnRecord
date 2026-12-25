@@ -1,4 +1,4 @@
-// Suspender Arm Curl to Ears (GymVisual #8102; page not readable here, movement from the name and standard coaching): two
+// Suspender Arm Curl to Ears: two
 // suspension straps hang from anchors on a pull-up bar. The athlete leans back with the body straight from heels to head,
 // heels planted, an underhand grip on the handles (palms toward the face), arms long and raised toward the anchors. Only
 // the elbows bend: the upper arms keep pointing at the anchors while the hands curl in beside the ears, pulling the body
@@ -11,7 +11,7 @@ const F = require('./families/b7-17');
 const ID = 'suspender-arm-curl-to-ears', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Arm Curl to Ears', url: 'https://gymvisual.com/videos/8102-suspender-arm-curl-to-ears-female.html', refTitle: 'Suspender Arm Curl to Ears',
+  id: ID, name: 'Suspender Arm Curl to Ears', url: '', refTitle: 'Suspender Arm Curl to Ears',
   aliases: ['Suspension biceps curl', 'TRX biceps curl to the ears', 'Suspension high curl'], bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Core'],
   equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'], mechanics: 'Isolation (elbow flexion)',
   muscles: { target: ['biceps*', 'brachialis*'], synergist: ['brachioradialis*', 'forearm_flexors*'], stabilizer: ['core', 'lats*', 'post_deltoid*', 'spinal_extensors*', 'glute_max*', 'hamstrings*'] },

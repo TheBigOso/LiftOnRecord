@@ -1,4 +1,4 @@
-// Twist Turn Lift (GymVisual #18166; page not readable here, movement from the name and standard coaching): standing tall,
+// Twist Turn Lift: standing tall,
 // feet hip width, fingertips lightly behind the head with the elbows wide. The chest turns to the right (hips facing
 // forward), then the right knee lifts up and across the body while the trunk curls and keeps turning so the left elbow comes
 // toward it; the foot goes down, the chest turns back, and the same happens on the other side. The pelvis shifts over the

@@ -1,4 +1,4 @@
-// Resistance Band Y Press (GymVisual 17716; movement reference only, page not readable): standing on the bands, feet a
+// Resistance Band Y Press: standing on the bands, feet a
 // little wider than hip width, knees soft (planted leg contacts); one band per hand under the ball of its own foot
 // (anchorJoint toe_r / toe_l). The hands start at the front of the shoulders, palms forward, elbows under the hands;
 // both arms press up AND OUT on a diagonal so they finish straight overhead in a wide Y (hands well outside the

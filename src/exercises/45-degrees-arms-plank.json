@@ -11,14 +11,6 @@
       "Long-lever high plank",
       "Plank with the hands forward"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22636",
-      "title": "45 degrees Arms Plank",
-      "url": "https://gymvisual.com/videos/22636-45-degrees-arms-plank-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (anti-extension core)",
     "secondaryBodyParts": [
@@ -135,11 +127,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22636, 45 degrees Arms Plank, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22636-45-degrees-arms-plank-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

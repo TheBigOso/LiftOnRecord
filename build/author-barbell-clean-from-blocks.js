@@ -1,4 +1,4 @@
-// Barbell Clean From Blocks (GymVisual #3379; page not readable here, movement from the name and standard coaching): the
+// Barbell Clean From Blocks: the
 // plates rest on pulling blocks so the bar sits just above the knees (block height solved so the plates rest on them in
 // the hang). Feet hip width, toes out 8 degrees, overhand grip 58 cm between the handle centres, shoulders over the bar,
 // back flat. From a dead stop: jump (hips, knees and ankles extend onto the balls of the feet with a shrug), the bar rises

@@ -1,5 +1,5 @@
-// Weighted Overhead Press Step-Up (GymVisual #10217, animated GIF; page not readable here, movement from the name and
-// standard coaching): stand facing the end of a flat 45 cm bench with a dumbbell racked at each shoulder (palms forward,
+// Weighted Overhead Press Step-Up:
+// stand facing the end of a flat 45 cm bench with a dumbbell racked at each shoulder (palms forward,
 // elbows under the wrists). Step the right foot onto the bench and drive up to stand tall on it, press both dumbbells
 // overhead and lower them to the shoulders, then step down with the left foot first and bring the right foot down. The
 // step pattern is the dumbbell step-up's (author-dumbbell-step-up.js, single.js balance solves) with the arms racked;
@@ -108,7 +108,7 @@ set('Lead knee while', 'setup', '–'); set('Lead knee while', 'peak', `≈${Mat
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 set('Shoulder elevation', 'setup', `≈${Math.round(S2.humElev(Ws))}° racked`); set('Shoulder elevation', 'peak', `≈${Math.round(S2.humElev(W('pr_top')))}° pressed on top of the bench`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 1.75 s, press 1.2 s up, 0.3 s hold, 1.2 s down, step down 2.3 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'pushA', 'drive', 'reach', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 BB.fit(ex, 'kneeFlexion', 5);
 console.log(`${meta.exercise.name}: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(info)}\n  ${JSON.stringify(db)}`);

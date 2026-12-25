@@ -7,14 +7,6 @@
    "Cable rotational row",
    "Standing cable rotation pull"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24794",
-   "title": "Cable Rotary Pull",
-   "url": "https://gymvisual.com/videos/24794-cable-rotary-pull-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Cable Rotary Pull, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24794-cable-rotary-pull-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,4 +1,4 @@
-// Scapula Pull-up (GymVisual 12460, movement reference only; page not readable at authoring time): dead hang from a
+// Scapula Pull-up: dead hang from a
 // free-standing pull-up bar, overhand, hands a little wider than the shoulders. With the elbows straight, pull the shoulder
 // blades down and slightly together so the body rises a few cm, hold, then let the shoulders rise slowly back to the full
 // hang. Legs hang with a slight knee bend. Bilateral. Hands planted on the bar (b6-15.js hang, built on author-pull-up.js);

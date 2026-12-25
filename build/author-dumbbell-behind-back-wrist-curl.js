@@ -1,4 +1,4 @@
-// Dumbbell Behind-the-Back Wrist Curl (GymVisual #636612, Dumbbell Standing Back Wrist Curl): standing tall, feet about
+// Dumbbell Behind-the-Back Wrist Curl: standing tall, feet about
 // hip width (planted leg contacts), a light dumbbell in each hand behind the hips, arms straight and hanging slightly
 // back (shoulders drawn back) so the dumbbells clear the buttocks, palms facing back. The arms stay still (one constant
 // arm pose); only the wrists move: from a straight wrist (dumbbells hanging) into flexion, curling the dumbbells up and

@@ -1,4 +1,4 @@
-// Half Chest Fly (GymVisual 15363, movement reference only; page not readable at authoring time). Standing tall, feet
+// Half Chest Fly. Standing tall, feet
 // planted, straight arms in front at shoulder height with the palms together. Open the arms only halfway (about 45
 // degrees of shoulder plane), pause, and bring the hands back together with a squeeze: the inner half of a fly.
 // Bilateral, symmetric. Closed plane solved so the hands just meet (family b7-26.js).

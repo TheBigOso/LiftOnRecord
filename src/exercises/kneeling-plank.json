@@ -12,14 +12,6 @@
       "Forearm plank on the knees",
       "Half plank"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10391",
-      "title": "Kneeling plank (male)",
-      "url": "https://gymvisual.com/videos/10391-kneeling-plank-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10391, Kneeling plank (male), video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/10391-kneeling-plank-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

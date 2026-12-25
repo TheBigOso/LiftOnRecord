@@ -1,4 +1,4 @@
-// Weighted Bag Walking Lunge (GymVisual #19697, movement reference only): a sandbag across the upper back and shoulders
+// Weighted Bag Walking Lunge: a sandbag across the upper back and shoulders
 // (behind the neck, like a back-squat bar), held near its ends; step forward with the right foot into a lunge (back heel
 // rolls up onto the ball), rise and bring the back foot through to stand, then lunge with the left leg. Two steps forward
 // per loop (the loop restarts at the start mark). Walking-lunge keys from author-walking-lunge.js; the bag is a body-mounted
@@ -8,7 +8,7 @@ const { V, r1, clone } = L;
 const { makeFamily, BALL_SHIFT } = require('./families/lunge');
 const M = require('./families/b7-32');
 const meta = M.meta({
-  id: 'weighted-bag-walking-lunge', name: 'Weighted Bag Walking Lunge', url: 'https://gymvisual.com/videos/19697-weighted-bag-walking-lunge-male.html',
+  id: 'weighted-bag-walking-lunge', name: 'Weighted Bag Walking Lunge', url: '',
   aliases: ['Sandbag walking lunge', 'Sandbag back-rack walking lunge'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Sandbag'],
   side: 'bilateral', difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'upper_traps_r', 'upper_traps_l'], lengthened: ['hip_flexors_r', 'hip_flexors_l'] },

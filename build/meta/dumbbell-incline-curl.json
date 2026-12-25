@@ -14,14 +14,6 @@
    "Incline dumbbell curl",
    "Seated incline curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "031712",
-   "title": "Dumbbell Incline Curl",
-   "url": "https://gymvisual.com/videos/8708-dumbbell-incline-curl.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Bench, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "equipment": [
    "Dumbbell",
    "Adjustable bench"
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #031712, Dumbbell Incline Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/8708-dumbbell-incline-curl.html"
-   },
    {
     "id": "oliveira2009",
     "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

@@ -7,14 +7,6 @@
       "Tall-kneeling one-arm overhead press",
       "Kneeling one-arm dumbbell press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24103",
-      "title": "Dumbbell Kneeling Single Arm Shoulder Press",
-      "url": "https://gymvisual.com/videos/24103-dumbbell-kneeling-single-arm-shoulder-press-male.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #24103, Dumbbell Kneeling Single Arm Shoulder Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/24103-dumbbell-kneeling-single-arm-shoulder-press-male.html"
-      },
       {
         "id": "saeterbakken2012",
         "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

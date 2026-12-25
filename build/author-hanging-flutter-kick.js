@@ -1,4 +1,4 @@
-// Hanging Flutter Kick (GymVisual #16196; page not readable here, movement from the name and standard coaching): dead
+// Hanging Flutter Kick: dead
 // hang from a free-standing pull-up bar (EQ.pullupBar), overhand grip a little wider than the shoulders, shoulder blades
 // set down. Lift both straight legs to about 40 degrees, then kick them up and down in small alternating beats (one
 // leg rising as the other lowers) without swinging, and lower back to the hang. Bilateral. Same bar, grip, balance solve

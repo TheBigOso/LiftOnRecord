@@ -1,5 +1,5 @@
-// Dumbbell Gobelt Curtsey Lunge (GymVisual "Dumbbell Gobelt Curtsey Lunge", movement reference only; the catalogue's
-// spelling is kept in the id): a goblet curtsy lunge. Stand tall holding one dumbbell upright against the chest (both hands
+// Dumbbell Gobelt Curtsey Lunge:
+// a goblet curtsy lunge. Stand tall holding one dumbbell upright against the chest (both hands
 // cupping the top plate, elbows down; b3-legs gobletArms); step the right foot back and across, landing on its ball behind and past the left heel, hips square
 // to the front; bend both knees until the front (left) knee is about 90 degrees, then drive through the left heel and step
 // the right foot back beside the left. The left foot stays planted all loop. Authored right leg stepping (the player mirrors).
@@ -44,7 +44,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.0,
   { t: 3.85, pose: 'unload' }, { t: 4.1, pose: 'swingIn' }, { t: 4.3, pose: 'preLand' }, { t: 4.45, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('r', 'goblet', OFF)], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = K.NOTE;
+
 const HOLDS = [{ side: 'r', grip: 'goblet', offset: OFF }];
 const rep = K.scan(ex, { holds: HOLDS, planted: ['leg_l', 'ball_r'], skip: (s, id) => /^(hand|thumb|forearm)_l$/.test(id) });
 const fr = F.report(ex), Wb = F.fk(poses.bottom), Ws = F.fk(poses.stand);

@@ -11,14 +11,6 @@
       "Dumbbell chest-hold good morning",
       "DB good morning"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "642412",
-      "title": "Dumbbell Good Morning (male)",
-      "url": "https://gymvisual.com/videos/16064-dumbbell-good-morning-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings) and lower back",
     "secondaryBodyParts": [
@@ -151,11 +143,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #642412, Dumbbell Good Morning (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/16064-dumbbell-good-morning-male.html"
-      },
       {
         "id": "vigotsky2015",
         "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)",

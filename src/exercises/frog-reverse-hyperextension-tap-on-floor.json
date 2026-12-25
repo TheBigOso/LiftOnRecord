@@ -11,14 +11,6 @@
       "Bench frog kick with toe tap",
       "Frog reverse hyper toe tap"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13587",
-      "title": "Frog Reverse Hyperextension Tap on Floor (male)",
-      "url": "https://gymvisual.com/videos/13587-frog-reverse-hyperextension-tap-on-floor-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -141,11 +133,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13587, Frog Reverse Hyperextension Tap on Floor (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/13587-frog-reverse-hyperextension-tap-on-floor-male.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

@@ -1,4 +1,4 @@
-// Dumbbell Kickback (GymVisual #033312): one-arm-row stance on a flat 42 cm bench: left knee and shin on the pad, left
+// Dumbbell Kickback: one-arm-row stance on a flat 42 cm bench: left knee and shin on the pad, left
 // hand planted under the left shoulder (palm down, constant target), right foot flat on the floor (planted leg contact),
 // trunk close to horizontal and still. The right upper arm is held along the trunk, parallel to the floor (constant
 // shoulder channels) while only the elbow moves: from about 90 degrees (forearm hanging, dumbbell under the elbow) to

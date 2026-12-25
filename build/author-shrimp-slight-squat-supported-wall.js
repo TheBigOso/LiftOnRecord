@@ -1,4 +1,4 @@
-// Shrimp Slight Squat Supported Wall (GymVisual #21386, page not readable; movement from the name and standard coaching):
+// Shrimp Slight Squat Supported Wall:
 // a partial (slight) shrimp squat with both palms resting on a wall in front for balance: stand on the right foot with the
 // left knee bent and the left heel up behind toward the glutes, sit the hips a little back and down on the right leg (a
 // quarter-depth single-leg squat, back knee well above the floor), then stand tall. Right foot and both hands planted.
@@ -14,7 +14,7 @@ const { makeSingle } = require('./families/single');
 
 const ID = 'shrimp-slight-squat-supported-wall';
 const meta = M.meta({
-  id: ID, name: 'Shrimp Slight Squat Supported Wall', url: 'https://gymvisual.com/videos/21386-shrimp-slight-squat-supported-wall-female.html',
+  id: ID, name: 'Shrimp Slight Squat Supported Wall', url: '',
   aliases: ['Wall-supported partial shrimp squat', 'Assisted shrimp quarter squat', 'Shrimp squat with wall support'], bodyPart: 'Thighs', secondary: ['Hips'],
   equipment: ['Body weight', 'Wall'], difficulty: 'Intermediate', mechanics: 'Compound (partial single-leg squat with hand support)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right', camera: 'side',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'hamstrings_l'], lengthened: ['quads_l', 'hip_flexors_l'] },

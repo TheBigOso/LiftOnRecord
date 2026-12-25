@@ -1,10 +1,10 @@
-// Korean Dip (GymVisual #21358; page not readable here, movement from the name and standard coaching): a dip on a single
+// Korean Dip: a dip on a single
 // straight bar held behind the back. Supported above a waist-high bar with straight arms, hands behind the hips on top of
 // the bar (palms down, fingers forward), the bar resting lightly against the buttocks, legs hanging with the knees bent.
 // Bend the elbows and lower the body down and forward in front of the bar so the bar rides up the back (deep shoulder
 // extension), to about 90 degrees at the elbows, then press back up. Bilateral. Hands planted on the bar (arm contacts);
 // each key solves the root (position and pitch) for a shoulder height, a forward lean and the back just touching the bar,
-// as g3-benches handsBehindDip; arms fitted to the planted hands. GymVisual #7182 (Korean dips) is the same movement.
+// as g3-benches handsBehindDip; arms fitted to the planted hands. movement reference (Korean dips) is the same movement.
 const L = require('./lib');
 const { R, V, Q, r1, clone } = L;
 const H = require('./families/hips');
@@ -13,7 +13,7 @@ const X = require('./families/b6-14');
 const T3b = require('./families/b3-triceps');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('triceps-dip-on-high-parallel-bars', {
-  id: 'korean-dip', name: 'Korean Dip', url: 'https://gymvisual.com/videos/21358-korean-dip.html',
+  id: 'korean-dip', name: 'Korean Dip', url: '',
   aliases: ['Korean dips', 'Straight bar dip behind the back', 'Reverse bar dip'],
   bodyPart: 'Chest and shoulders (front)', secondary: ['Upper arms (triceps)', 'Upper back'], equipment: ['Straight bar (waist-high bar or pull-up bar set low)', 'Body weight'], difficulty: 'Advanced',
   mechanics: 'Compound (elbow extension, shoulder flexion from deep extension)',
@@ -87,7 +87,7 @@ tryset('Upper arm angle', `${dg(-uaTilt(Wt))} below horizontal (arm down and bac
 tryset('Body travel', `Shoulders ${Math.round(shTop - BH)} cm above the bar`, `${Math.round(shTop - shBot)} cm lower at the bottom; the bar rides up the back`);
 tryset('Tempo', '0.6 s support', 'Controlled down, short pause, press up');
 for (const k of ex.exercise.kinematics) { if (!k.setup) k.setup = '-'; if (!k.peak) k.peak = '-'; }
-ex.exercise.reference.note = X.NOTE;
+
 X.fitMeasure(ex, 'trunkFlexion', 3);
 console.log(`Korean Dip: wrote ${L.write(ex)}\n  shTop ${shTop} shBot ${shBot} cost ${cost.toFixed(3)} bar ${r1(pr.bar)} low ${r1(pr.low)} slide ${rep.slide} lean ${r1(trunkLean(Wb))} sh ${JSON.stringify(poses.bottom.ch.shoulder_r)} el ${poses.bottom.ch.elbow_r.flex}`);
 X.finishChecks(ex, 'korean-dip', { slide: rep.slide, floor: rep.floor });

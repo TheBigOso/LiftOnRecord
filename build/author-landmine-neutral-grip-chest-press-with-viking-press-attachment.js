@@ -1,5 +1,5 @@
-// Landmine Neutral Grip Chest Press with Viking Press Attachment (GymVisual #19703; page not readable here, movement from
-// the name and standard coaching): standing in a staggered stance (left foot forward, both feet planted), leaning into the
+// Landmine Neutral Grip Chest Press with Viking Press Attachment:
+// standing in a staggered stance (left foot forward, both feet planted), leaning into the
 // bar from the ankles and hips (trunk about 25-30 degrees forward), facing a landmine pivot on the floor. A Viking press
 // yoke sits on the end of the bar (two neutral handles 50 cm apart; gear plug-in src/gear/b8-12-handles.js). Both hands
 // hold the handles in front of the lower chest, palms facing in, elbows tucked; press the yoke away along the bar's arc

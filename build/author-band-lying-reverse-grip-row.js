@@ -1,5 +1,5 @@
-// Band Lying Reverse Grip Row (GymVisual #16991, movement reference only; page not readable, so the movement follows the
-// name and standard coaching): lying on the back on a mat under a pull-up bar, knees bent and feet flat. A band is looped
+// Band Lying Reverse Grip Row:
+// lying on the back on a mat under a pull-up bar, knees bent and feet flat. A band is looped
 // over the bar above the chest and held in both hands, underhand (palms toward the head), arms reaching straight up.
 // The elbows pull down and back close to the sides until the upper arms reach the floor beside the ribs and the hands
 // are above the lower chest, the shoulder blades squeezing down and together, then the arms reach back up under control.
@@ -15,7 +15,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'band-lying-reverse-grip-row', name: 'Band Lying Reverse Grip Row', url: 'https://gymvisual.com/videos/16991-band-lying-reverse-grip-row.html',
+  id: 'band-lying-reverse-grip-row', name: 'Band Lying Reverse Grip Row', url: '',
   aliases: ['Supine band underhand row', 'Lying band row to the chest, palms up', 'Band supine reverse-grip pull'], bodyPart: 'Back (lats, mid back)', secondary: ['Upper arms (biceps)', 'Shoulders (rear delts)'],
   equipment: ['Resistance band', 'Pull-up bar (band anchor above the chest)', 'Mat'], mechanics: 'Compound (shoulder extension, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['lats_r', 'lats_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], synergist: ['biceps_r', 'biceps_l', 'post_deltoid_r', 'post_deltoid_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'core', 'triceps_r', 'triceps_l'] },

@@ -1,4 +1,4 @@
-// Band Incline Triceps Extension (GymVisual, Band Incline Triceps Extension; movement reference only): back pad at 30
+// Band Incline Triceps Extension: back pad at 30
 // degrees, seat flat, glutes in the crease, upper back and head on the pad, feet planted (leg contacts). A rack stands
 // behind the top of the pad with a band looped around each upright at about head height; a handle in each hand, palms
 // facing each other. The upper arms stay still, pointing up a little forward of vertical, while only the elbows bend,

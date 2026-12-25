@@ -1,4 +1,4 @@
-// Safety Bar Elevated Heel Squat (GymVisual #10249; page not readable here, movement from the name and standard coaching):
+// Safety Bar Elevated Heel Squat:
 // a squat with both heels on a low block (the balls of the feet on the floor, feet pitched about 15 degrees heel-up) and a
 // safety squat bar across the upper back: padded yoke on the upper traps, cambered sleeves, the two handles over the
 // shoulders held in front of the chest with the elbows down. The raised heels and the bar's camber keep the trunk upright

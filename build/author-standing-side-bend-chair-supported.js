@@ -1,5 +1,5 @@
-// Standing Side Bend Chair Supported (GymVisual #25745; page not readable here, movement from the name and standard
-// coaching): standing tall beside a chair, feet hip width, the left hand resting on top of the chair's backrest for
+// Standing Side Bend Chair Supported:
+// standing tall beside a chair, feet hip width, the left hand resting on top of the chair's backrest for
 // balance, the right arm long at the side. Bend the trunk straight sideways to the right, the right hand sliding down the
 // outside of the thigh, without leaning forward or back; pause, then come back up past upright, using the right obliques
 // to lift. Authored on the right (the player mirrors it). Left hand planted on the backrest (arm contact); legs and pelvis
@@ -12,7 +12,7 @@ const C = require('./families/b7-22-chair');
 
 const ID = 'standing-side-bend-chair-supported';
 const meta = F.meta({
-  id: ID, name: 'Standing Side Bend Chair Supported', url: 'https://gymvisual.com/videos/25745-standing-side-bend-chair-supported-male.html',
+  id: ID, name: 'Standing Side Bend Chair Supported', url: '',
   aliases: ['Chair-supported side bend', 'Standing lateral bend holding a chair', 'Supported standing side crunch'], bodyPart: 'Waist (obliques)', secondary: ['Quadratus lumborum and erectors', 'Abdominals'],
   equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (lateral trunk flexion)', plane: 'Frontal', side: 'right', cam: 'front',
   camPresets: { front: { yaw: 70, pitch: 14, label: 'Front' } },

@@ -1,5 +1,5 @@
-// V-up Down (with Stability ball) (GymVisual #14452, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): lying on the back on a mat holding a 55 cm stability ball overhead in both
+// V-up Down (with Stability ball):
+// lying on the back on a mat holding a 55 cm stability ball overhead in both
 // hands. V-up: trunk and legs rise together until the hands meet the shins, the legs open and squeeze the ball between
 // the lower shins, the hands let go, and the body lowers with the ball held between the feet until it touches the mat
 // (arms back overhead). The next V-up passes the ball back to the hands and the body lowers with it overhead. Two
@@ -12,7 +12,7 @@ const { L, G, B7, GA, H } = F;
 const { V, R, Q, r1, clone } = L;
 const ID = 'v-up-down-with-stability-ball';
 const meta = F.meta({
-  id: ID, name: 'V-up Down (with Stability ball)', url: 'https://gymvisual.com/videos/14452-v-up-down-with-stability-ball.html',
+  id: ID, name: 'V-up Down (with Stability ball)', url: '',
   aliases: ['Stability ball pass V-up', 'Swiss ball pass', 'Ball exchange V-up'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Adductors', 'Shoulders'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Compound (trunk and hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['core'], synergist: [...G.both('hip_flexors'), ...G.both('obliques')], stabilizer: [...G.both('adductors'), ...G.both('quads'), ...G.both('lats'), ...G.both('ant_deltoid')], lengthened: [] },

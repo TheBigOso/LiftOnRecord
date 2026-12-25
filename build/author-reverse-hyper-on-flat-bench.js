@@ -1,4 +1,4 @@
-// Reverse Hyper on Flat Bench (GymVisual #2958; page not readable here, movement from the name and standard coaching).
+// Reverse Hyper on Flat Bench.
 // Prone on a flat bench, head toward +X (past the far end, face free), the hips just past the near end so they can bend
 // freely, hands gripping the pad edges beside the shoulders (arms still: the trunk does not move). Start with the legs
 // hanging: hips flexed, knees bent, toes resting lightly on the floor. Squeeze the glutes and raise both legs, straightening

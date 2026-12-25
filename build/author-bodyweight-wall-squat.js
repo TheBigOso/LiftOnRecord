@@ -1,4 +1,4 @@
-// Bodyweight Wall Squat (GymVisual #154612): back flat on a wall, feet shoulder width and about one thigh length out,
+// Bodyweight Wall Squat: back flat on a wall, feet shoulder width and about one thigh length out,
 // slide down to 90 degrees of knee flexion (shins vertical), hold 5 s, slide up. Feet planted (constant IK targets). Bilateral.
 const L = require('./lib');
 const { R, V, rig, r1, clone } = L;

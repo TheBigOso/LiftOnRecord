@@ -1,4 +1,4 @@
-// Squat to Leg Extension (GymVisual #18458; page not readable here, movement from the name and standard coaching): stand
+// Squat to Leg Extension: stand
 // tall, feet hip width, hands together at the chest; squat to about thigh-parallel, stand up, then shift onto the left
 // leg, lift the right knee and straighten the right leg out in front (a controlled front kick / standing leg
 // extension), pause and set the foot back down. Authored on the right leg (the player mirrors). Same squat and
@@ -13,7 +13,7 @@ const M = require('./families/b7-05');
 
 const ID = 'squat-to-leg-extension';
 const meta = M.meta({
-  id: ID, name: 'Squat to Leg Extension', url: 'https://gymvisual.com/videos/18458-squat-to-leg-extension-female.html',
+  id: ID, name: 'Squat to Leg Extension', url: '',
   aliases: ['Squat to front kick', 'Squat and knee extension kick', 'Bodyweight squat with leg extension'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes, hip flexors)', 'Core'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Compound (squat plus a standing hip flexion and knee extension)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['hip_flexors_r', 'adductors_r', 'adductors_l', 'hamstrings_l'], stabilizer: ['glute_med_l', 'core', 'obliques_l', 'calves_l'], lengthened: ['hamstrings_r'] },

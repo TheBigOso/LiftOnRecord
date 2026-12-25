@@ -6,14 +6,6 @@
    "Prone back extension",
    "Floor back extension, hands behind head"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "009013",
-   "title": "Lying Floor Hyperextension",
-   "url": "https://gymvisual.com/videos/9013-lying-floor-hyperextension.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lower back)",
   "secondaryBodyParts": [
@@ -134,11 +126,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #009013, Lying Floor Hyperextension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9013-lying-floor-hyperextension.html"
-   },
    {
     "id": "kelly2016",
     "title": "Kelly et al. 2016, lumbar iliocostalis and lumbar multifidus EMG during stabilization exercises in prone, quadruped and sitting positions (J Phys Ther Sci 28(10):2950-2954)",

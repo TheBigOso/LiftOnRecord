@@ -7,14 +7,6 @@
    "Standing incline cross climber",
    "Wall knee-to-opposite-elbow drive"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17916",
-   "title": "Cross Mountain Climber against Wall",
-   "url": "https://gymvisual.com/videos/17916-cross-mountain-climber-against-wall-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17916, Cross Mountain Climber against Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17916-cross-mountain-climber-against-wall-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

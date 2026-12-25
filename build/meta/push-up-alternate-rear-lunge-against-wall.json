@@ -7,14 +7,6 @@
    "Wall press and rear lunge combo",
    "Wall push-up with alternating back lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18344",
-   "title": "Push-up Alternate Rear Lunge against Wall",
-   "url": "https://gymvisual.com/videos/18344-push-up-alternate-rear-lunge-against-wall-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (pectorals)",
   "secondaryBodyParts": [
@@ -202,11 +194,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18344, Push-up Alternate Rear Lunge against Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18344-push-up-alternate-rear-lunge-against-wall-male.html"
-   },
    {
     "id": "calatayud2015",
     "title": "Calatayud, Borreani, Colado, Martin, Tella and Andersen 2015, bench press and push-up at comparable levels of muscle activity results in similar strength gains (J Strength Cond Res 29(1):246-253; elastic-band push-ups)",

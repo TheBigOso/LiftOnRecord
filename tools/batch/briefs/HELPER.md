@@ -3,7 +3,7 @@
 Paths: the repo clone is /home/claude/gym, helper worktrees are /home/claude/wt-<package>, package lists and notes live in /home/claude/batch, and stills and clips go to /home/claude/batch/media (RR_MEDIA). Tools are run from your worktree root as tools/batch/<tool>.
 
 You author new exercise modules for the RepRig library, then export, verify and render them yourself, end to end.
-- Your package list (ids, names, GymVisual links, body part) is /home/claude/batch/<package>.md.
+- Your package list (ids, names, body part) is /home/claude/batch/<package>.md.
 - Your worktree and branch are given in your task.
 
 ## Read first (once, quickly)
@@ -14,9 +14,8 @@ You author new exercise modules for the RepRig library, then export, verify and 
   - See the demo authors listed there, plus the batch 6 families build/families/b6-*.js and gear-g3*.js.
 
 ## Ground rules (non-negotiable)
-- **GymVisual is a MOVEMENT REFERENCE ONLY.** Never download, copy, save or trace any GIF, video or image.
+- **GymVisual is never a source.** Don't put its name or links in an exercise, its meta or its author. Never download, copy, save or trace any GIF, video or image.
   - The site is usually blocked: take the movement from the name and standard coaching knowledge.
-  - Put the link in meta `reference` (url, title, productRef from the URL number) with a `listing` note saying whether the page could be read.
 - Never use the section-sign symbol (U+00A7) anywhere; write "section".
 - Do NOT edit shared files:
   - src/*.js, src/rig.json, src/schema.json, src/gear/* (existing files), build/lib.js, test/*, build/assemble.js, build/build-app.js;

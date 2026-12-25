@@ -1,4 +1,4 @@
-// Wall Triceps Dip (GymVisual #22385; page not readable here, movement from the name and standard coaching): a standing
+// Wall Triceps Dip: a standing
 // "reverse wall push-up". Stand with the back to a wall, feet about 70 cm out from it, and put the palms flat on the wall
 // behind at about hip height, fingers pointing down, arms straight, body in one line leaning back. Bend the elbows so the
 // body tips back toward the wall as one piece (pivoting at the ankles, heels down), then press with the triceps back to
@@ -12,7 +12,7 @@ const F = require('./families/b7-22');
 
 const ID = 'wall-triceps-dip';
 const meta = F.meta({
-  id: ID, name: 'Wall Triceps Dip', url: 'https://gymvisual.com/videos/22385-wall-triceps-dip-male.html',
+  id: ID, name: 'Wall Triceps Dip', url: '',
   aliases: ['Reverse wall push-up', 'Standing wall dip', 'Back-to-wall triceps dip'], bodyPart: 'Upper arms (triceps)', secondary: ['Front shoulders', 'Chest', 'Core'],
   equipment: ['Wall'], difficulty: 'Beginner', mechanics: 'Compound (elbow extension with the shoulders extended)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: F.both('triceps'), synergist: F.both('ant_deltoid', 'pec'), stabilizer: [...F.both('rhomboids_midtrap', 'glute_max', 'calves'), 'core'], lengthened: [] },

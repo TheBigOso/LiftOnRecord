@@ -1,4 +1,4 @@
-// Dumbbell Seated Double Concentration Curl (GymVisual #15733, movement reference only; the page could not be read):
+// Dumbbell Seated Double Concentration Curl:
 // seated on the end of a flat bench, feet wide and flat, trunk leaning forward from the hips, the backs of BOTH upper arms
 // braced against the insides of the thighs. Both forearms curl their dumbbells up together toward the shoulders (palms
 // up), short squeeze, slow lower to nearly straight arms. Bilateral.
@@ -10,7 +10,7 @@ const { clone, r1 } = L;
 const b = base('dumbbell-concentration-curl');
 
 const m = H.meta({
-  id: 'dumbbell-seated-double-concentration-curl', name: 'Dumbbell Seated Double Concentration Curl', url: 'https://gymvisual.com/videos/15733-dumbbell-seated-double-concentration-curl.html',
+  id: 'dumbbell-seated-double-concentration-curl', name: 'Dumbbell Seated Double Concentration Curl', url: '',
   aliases: ['Double concentration curl', 'Two-arm seated concentration curl', 'Seated double-arm concentration curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms'], equipment: ['Dumbbell (two)', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

@@ -1,6 +1,6 @@
 // Batch 7 package b7-38: metadata specs (read by b7-38-meta.js). Phases: [id, label, seconds, breath, cue text].
 // Tracks: intensity 0..1 at t = 0 and at the end of each phase. act: muscle -> [resting level, peak level, track].
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}-male.html`;
+const GV = (n, slug) => '';
 const SP_SAFETY = { cautions: ['Shoulder pain on the supporting side (instability, rotator cuff): use the knee side plank or skip.'], modify: ['Bend the knees (knee side plank) to shorten the lever.', 'Stagger the feet (top foot in front) for balance.'], regressions: ['Knee side plank.', 'Shorter holds.'], progressions: ['Longer holds.', 'Add a pause at the top of each lift.'] };
 const SP_KIN = [['Body line (frontal plane)', 'Straight line from head through hips to feet (clinical opinion)'], ['Support', 'Elbow (or hand) directly under the shoulder (clinical opinion)']];
 

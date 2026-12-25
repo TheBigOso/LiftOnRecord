@@ -1,5 +1,5 @@
-// Barbell Squat to Shoulder Press (GymVisual #3406 animated GIF; page not readable here, movement from the name and
-// standard coaching): the barbell thruster. Feet about shoulder width (ankle centres 30 cm apart), toes out 20 degrees,
+// Barbell Squat to Shoulder Press:
+// the barbell thruster. Feet about shoulder width (ankle centres 30 cm apart), toes out 20 degrees,
 // planted; overhand grip just outside the shoulders (58 cm between the handle centres). The bar starts in the front rack;
 // front squat down (hips back and down between the heels, trunk upright, elbows high) to just below parallel, then one
 // drive: the legs straighten and the bar is pressed straight up past the face to locked arms over the shoulders. The bar is

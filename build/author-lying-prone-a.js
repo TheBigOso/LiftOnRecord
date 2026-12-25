@@ -1,4 +1,4 @@
-// Lying Prone A (GymVisual #11770; page not readable here, movement from the name and standard coaching): prone on a mat,
+// Lying Prone A: prone on a mat,
 // forehead just off the mat, legs long. The straight arms lie down by the sides about 35 degrees out from the trunk (the
 // letter A, hands toward the hips) with the thumbs turned up. The shoulder blades squeeze back and down and the straight
 // arms lift off the mat, hold 2 s, lower (the low-arm "A" of the prone Y-T-A series: lower and middle trapezius, rear

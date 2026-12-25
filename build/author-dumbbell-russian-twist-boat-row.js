@@ -1,4 +1,4 @@
-// Dumbbell Russian Twist Boat Row (GymVisual #17620, movement reference only): boat (V-sit) position on the mat, trunk
+// Dumbbell Russian Twist Boat Row: boat (V-sit) position on the mat, trunk
 // leaned back about 45 degrees with a long spine, knees bent and both feet off the floor, one dumbbell held by its ends in
 // both hands. Press the dumbbell straight out from the chest and row it back in, then turn the trunk to the right with the
 // dumbbell at the chest and back to the middle; row again and turn to the left. Bilateral loop. Seated lean, legs and the
@@ -13,7 +13,7 @@ const H = require('./families/b7-15');
 const ENV = {};
 
 const m = H.meta({
-  id: 'dumbbell-russian-twist-boat-row', name: 'Dumbbell Russian Twist Boat Row', url: 'https://gymvisual.com/videos/17620-dumbbell-russian-twist-boat-row-male.html',
+  id: 'dumbbell-russian-twist-boat-row', name: 'Dumbbell Russian Twist Boat Row', url: '',
   aliases: ['Boat row with Russian twist', 'V-sit dumbbell row and twist', 'Dumbbell boat pose row twist'],
   bodyPart: 'Waist (abdominals, obliques)', secondary: ['Hips (hip flexors, isometric)', 'Back (mid back)', 'Upper arms'], equipment: ['Dumbbell (one)', 'Mat'], difficulty: 'Advanced',
   mechanics: 'Compound (isometric V-sit with a row and trunk rotation)', plane: 'Multiplanar', laterality: 'Bilateral, alternating turns', side: 'bilateral',

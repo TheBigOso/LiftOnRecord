@@ -1,5 +1,5 @@
-// Stability Ball Rollout on Knees (GymVisual #17267, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): kneeling on a mat (knees planted under the hips, toes tucked), forearms resting
+// Stability Ball Rollout on Knees:
+// kneeling on a mat (knees planted under the hips, toes tucked), forearms resting
 // on top of a 65 cm stability ball in front, hands loosely together, hips bent. Brace and roll the ball forward on the
 // forearms: the hips open, the body straightens into one line from the knees to the shoulders and the arms reach
 // overhead as the body lowers toward the ball; pause, then pull the ball back under the chest with the abs and lats.
@@ -13,7 +13,7 @@ const GA = require('./families/gear-attach');
 const EQ = require('./families/equip');
 const ID = 'stability-ball-rollout-on-knees';
 const meta = G.meta({
-  id: ID, name: 'Stability Ball Rollout on Knees', url: 'https://gymvisual.com/videos/17267-stability-ball-rollout-on-knees-male.html', refTitle: 'Stability Ball Rollout on Knees',
+  id: ID, name: 'Stability Ball Rollout on Knees', url: '', refTitle: 'Stability Ball Rollout on Knees',
   aliases: ['Swiss ball rollout', 'Kneeling exercise ball rollout', 'Ball roll-out'], bodyPart: 'Hips', secondary: ['Waist', 'Back'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Compound (anti-extension core)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['core', ...G.both('obliques')], synergist: [...G.both('lats'), ...G.both('glute_max'), ...G.both('ant_deltoid')], stabilizer: [...G.both('serratus'), ...G.both('hip_flexors'), ...G.both('triceps')], lengthened: [] },

@@ -7,14 +7,6 @@
    "Standing cable high row to the neck (rope)",
    "Wide-elbow standing rope row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8779",
-   "title": "Cable Standing Rear Delt Horizontal Row (with rope)",
-   "url": "https://gymvisual.com/animated-gifs/8779-cable-standing-rear-delt-horizontal-row-with-rope.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8779, Cable Standing Rear Delt Horizontal Row (with rope), animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/8779-cable-standing-rear-delt-horizontal-row-with-rope.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

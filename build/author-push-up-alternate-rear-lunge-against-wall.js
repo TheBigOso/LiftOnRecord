@@ -1,5 +1,5 @@
-// Push-up Alternate Rear Lunge against Wall (GymVisual #18344, movement reference only; page not readable here, movement
-// from the name and standard coaching): a wall push-up and rear lunge combination. Stand facing a wall about an arm and a
+// Push-up Alternate Rear Lunge against Wall:
+// a wall push-up and rear lunge combination. Stand facing a wall about an arm and a
 // half away, lean in onto the hands (shoulder height) and do a wall push-up; press off the wall to stand tall with the
 // hands on the hips, step the right foot straight back into a rear lunge (front knee about 90 degrees, back knee just
 // above the floor), drive up and step in, lean back onto the wall; repeat with a left rear lunge. The front foot stays
@@ -12,7 +12,7 @@ const { makeFamily } = require('./families/lunge');
 const B33 = require('./families/b7-33');
 const ID = 'push-up-alternate-rear-lunge-against-wall';
 const meta = K.meta({
-  id: ID, name: 'Push-up Alternate Rear Lunge against Wall', url: 'https://gymvisual.com/videos/18344-push-up-alternate-rear-lunge-against-wall-male.html',
+  id: ID, name: 'Push-up Alternate Rear Lunge against Wall', url: '',
   aliases: ['Wall push-up to reverse lunge', 'Wall press and rear lunge combo', 'Wall push-up with alternating back lunge'], bodyPart: 'Chest (pectorals)', secondary: ['Thighs (quadriceps)', 'Hips (glutes)', 'Upper arms (triceps)'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (incline push-up plus rear lunge)', plane: 'Sagittal', side: 'bilateral', laterality: 'Bilateral push, alternating lunge', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -45, pitch: 12, label: '3/4' } },
   muscles: { target: both('pec', 'quads', 'glute_max'), synergist: both('triceps', 'ant_deltoid', 'hamstrings', 'adductors'), stabilizer: ['core', ...both('serratus', 'glute_med', 'calves')] },

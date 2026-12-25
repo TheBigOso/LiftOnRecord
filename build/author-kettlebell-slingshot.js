@@ -1,4 +1,4 @@
-// Kettlebell Slingshot (GymVisual #8877; page not readable here, movement from the name and standard coaching): an
+// Kettlebell Slingshot: an
 // around-the-body pass. Standing tall, feet hip width (planted), knees soft. The right hand carries the kettlebell (held by
 // the handle, hanging) from in front of the hips round the right side to behind the back, where the left hand reaches in
 // and takes it; the left hand carries it round the left side to the front and hands it back. Both hands travel on mirror

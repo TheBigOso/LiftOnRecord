@@ -11,14 +11,6 @@
       "Seated heel raise with dumbbells",
       "Bench seated calf raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "137912",
-      "title": "Dumbbell Seated Calf Raise",
-      "url": "https://gymvisual.com/videos/8714-dumbbell-seated-calf-raise.html",
-      "listing": "Video; data sheet: body part Calves, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [],
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #137912, Dumbbell Seated Calf Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8714-dumbbell-seated-calf-raise.html"
-      },
       {
         "id": "kinoshita2023",
         "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

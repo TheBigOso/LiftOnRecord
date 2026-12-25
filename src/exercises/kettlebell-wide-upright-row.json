@@ -11,14 +11,6 @@
       "Double kettlebell wide upright row",
       "Kettlebell wide-grip high row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17203",
-      "title": "Kettlebell Wide Upright Row",
-      "url": "https://gymvisual.com/videos/17203-kettlebell-wide-upright-row-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (lateral deltoid) and upper trapezius",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17203, Kettlebell Wide Upright Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17203-kettlebell-wide-upright-row-male.html"
-      },
       {
         "id": "gripwidth2013",
         "title": "Effect of grip width on electromyographic activity during the upright row (J Strength Cond Res 2013;27(1):181-187, PubMed 22362088)",

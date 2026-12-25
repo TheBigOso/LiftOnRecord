@@ -1,4 +1,4 @@
-// Kettlebell Alternating Press on Floor (GymVisual 13771, movement reference only): lying on the mat, knees bent and feet
+// Kettlebell Alternating Press on Floor: lying on the mat, knees bent and feet
 // flat (planted leg contacts), a kettlebell in each hand by the handle, palms toward the feet, both arms pressed up over the
 // chest. The right bell lowers with the elbow about 45 degrees from the trunk and the forearm vertical until the back of
 // the upper arm rests on the floor, pauses, and presses back up while the left arm stays locked out; then the left does the

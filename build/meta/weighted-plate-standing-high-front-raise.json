@@ -7,14 +7,6 @@
    "Plate high front raise",
    "Full-range plate front raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12363",
-   "title": "Weighted Plate Standing High Front Raise",
-   "url": "https://gymvisual.com/animated-gifs/12363-weighted-plate-standing-high-front-raise.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored holding one weight plate by its rim at 3 and 9 o'clock in front of the thighs and raising it with long arms past shoulder height to above the head, then lowering it slowly)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12363, Weighted Plate Standing High Front Raise, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12363-weighted-plate-standing-high-front-raise.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

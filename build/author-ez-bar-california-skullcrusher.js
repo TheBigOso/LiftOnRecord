@@ -1,5 +1,5 @@
-// EZ Bar California Skullcrusher (GymVisual #10182 "EZ Bar California Skullcrusher (male)"; page not readable here,
-// movement from the name and standard coaching): lying on a flat bench (glutes on the seat, upper back and head on the pad,
+// EZ Bar California Skullcrusher:
+// lying on a flat bench (glutes on the seat, upper back and head on the pad,
 // feet planted), overhand close grip on the inner cambers of an EZ curl bar (30 cm between the grip points, the camber
 // turning the hands a little toward neutral). A skull crusher / close-grip press hybrid: as the elbows bend, the upper arms
 // tilt down toward the feet (to about 40 degrees from vertical) so the bar travels down and back toward the chin / throat,

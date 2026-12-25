@@ -1,4 +1,4 @@
-// Bodyweight Isometric Calf Raise Hold (GymVisual #22391, page not readable; movement from the name and standard coaching):
+// Bodyweight Isometric Calf Raise Hold:
 // standing tall, feet hip width, rise onto the balls of the feet and HOLD the top position (heels as high as possible,
 // ankles straight up over the balls, body tall) for about 5 s, then lower slowly. Arms hang at the sides (free-standing).
 // The rise / lower keys come from the standing calf raise author (each foot pivots about a fixed point under the ball of
@@ -11,7 +11,7 @@ const P = require('./families/b8-56');
 
 const ID = 'bodyweight-isometric-calf-raise-hold', HOLD = 5;
 const meta = P.meta({
-  id: ID, name: 'Bodyweight Isometric Calf Raise Hold', url: 'https://gymvisual.com/videos/22391-bodyweight-isometric-calf-raise-hold-male.html',
+  id: ID, name: 'Bodyweight Isometric Calf Raise Hold', url: '',
   aliases: ['Calf raise hold', 'Isometric heel raise', 'Tiptoe hold'],
   bodyPart: 'Calves', secondary: ['Feet and ankles', 'Core'], equipment: ['Body weight'], difficulty: 'Beginner', mechanics: 'Isolation (isometric ankle plantarflexion)', laterality: 'Bilateral, symmetric', camera: 'side',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['quads*', 'glute_med*', 'core', 'spinal_extensors*'] },

@@ -3,7 +3,7 @@
 // alternating arms instead of both, another grip, a bench or a chest pad added). The source author is run with L.write
 // intercepted (b7-09 capture / runAuthor) or its module is read, the captured module is edited, re-checked and written
 // under the new id. Nothing in the source authors or the shared families is changed.
-//   meta(srcId, ov)            b7-09 mkMeta (source meta + this exercise's text; GymVisual reference block)
+//   meta(srcId, ov)            b7-09 mkMeta
 //   smithFrom(id, base, opt)   gear-g3lower smithify on a module object (not an id) + meta, Smith sweep and failures
 //   resample(ex, dt)           dense keys (gear-g3lower)
 //   alternate(ex, opt)         one-arm-at-a-time loop: right rep with the left arm parked at its start, then the left
@@ -114,7 +114,7 @@ function smithRow(spec) {
   m.exercise.safety.regressions = ['Chest-supported dumbbell row.', 'Seated cable row.', 'Lighter load with a pause at the top.'];
   m.exercise.secondaryBodyParts = ['Mid back', 'Rear shoulders', 'Biceps', 'Lower back'];
   m.guides = [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.8, to: 1.9, label: spec.pathLabel || 'Bar to the lower chest' }, { id: 'elbowAngle', kind: 'jointAngle', joint: 'elbow_r', normBand: [70, 110], label: 'Elbows well bent at the top' }];
-  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   delete require.cache[require.resolve(path.join(__dirname, `../meta/${spec.id}.json`))];
   // body, hinge, bar path and Smith set-up from the underhand Smith row (already on the rails); the arms are re-solved per
   // key onto the same bar centre at the new grip width with the palms turned back (overhand), elbows out by spec.ez cm
@@ -214,17 +214,17 @@ function invRow(spec) {
 }
 module.exports.invRow = invRow;
 
-// compact meta (g3-meta write, as b7-23 meta) from a spec with its GymVisual url
+// compact meta (g3-meta write, as b7-23 meta) from a spec with its movement reference url
 function g3meta(spec) {
   const G3M = require('./g3-meta');
-  const num = spec.url.match(/\/(\d+)-/)[1];
+  const num = (spec.url.match(/\/(\d+)-/) || [])[1];
   const s = Object.assign({ difficulty: 'Beginner', equipment: ['Body weight'], camera: 'threeQuarter' }, spec, { ref: [num, spec.url, spec.name, false] });
   delete s.url;
   const m = G3M.write(s);
-  m.exercise.reference.listing = K9.LISTING(spec.url);
-  const g = m.exercise.sources.find((x) => x.id === 'gymvisual'); if (g) g.title = `GymVisual #${num}, ${spec.name}, ${/animated-gifs/.test(spec.url) ? 'animated GIF' : 'video'} (movement reference)`;
+
+  const g = m.exercise.sources.find((x) => x.id === 'movement-reference'); if (g) g.title = `${spec.name}, ${/animated-gifs/.test(spec.url) ? 'animated GIF' : 'video'} (movement reference)`;
   if (spec.props) m.props = spec.props;
-  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   delete require.cache[require.resolve(path.join(__dirname, `../meta/${spec.id}.json`))];
   return m;
 }

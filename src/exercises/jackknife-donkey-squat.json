@@ -11,14 +11,6 @@
       "Donkey squat",
       "Jackknife squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17137",
-      "title": "Jackknife (Donkey) Squat",
-      "url": "https://gymvisual.com/videos/17137-jackknife-donkey-squat-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes) and thighs",
     "secondaryBodyParts": [
@@ -178,11 +170,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17137, Jackknife (Donkey) Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17137-jackknife-donkey-squat-male.html"
-      },
       {
         "id": "muyor2020",
         "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

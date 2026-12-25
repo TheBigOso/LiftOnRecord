@@ -11,14 +11,6 @@
       "Squat with heel raise",
       "Squat to tiptoe"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18398",
-      "title": "Squat and Tip Toes",
-      "url": "https://gymvisual.com/videos/18398-squat-and-tip-toes-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18398, Squat and Tip Toes, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18398-squat-and-tip-toes-male.html"
-      },
       {
         "id": "straub2024",
         "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

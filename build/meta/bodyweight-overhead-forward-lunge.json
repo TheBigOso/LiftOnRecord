@@ -8,14 +8,6 @@
    "Arms-up forward lunge",
    "Overhead bodyweight lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21174",
-   "title": "Bodyweight Overhead Forward Lunge (male)",
-   "url": "https://gymvisual.com/videos/21174-bodyweight-overhead-forward-lunge-male.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21174, Bodyweight Overhead Forward Lunge (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/21174-bodyweight-overhead-forward-lunge-male.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

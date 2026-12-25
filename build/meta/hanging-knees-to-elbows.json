@@ -7,14 +7,6 @@
    "K2E",
    "Hanging knee-to-elbow raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13961",
-   "title": "Hanging Knees to Elbows",
-   "url": "https://gymvisual.com/videos/13961-hanging-knees-to-elbows.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13961, Hanging Knees to Elbows, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13961-hanging-knees-to-elbows.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

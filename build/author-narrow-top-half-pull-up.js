@@ -1,4 +1,4 @@
-// Narrow Top Half Pull-up (GymVisual #11315; page not readable here, movement from the name and standard coaching):
+// Narrow Top Half Pull-up:
 // overhand grip narrower than the shoulders (grip points 22 cm apart) on a free-standing pull-up bar. Partial-range
 // pull-up worked in the top half only: from a hang with the elbows bent to about 90 degrees, pull until the chin clears
 // the bar, hold briefly, lower only back to the elbows-at-90 position (never to a dead hang) and repeat. Bilateral. Hands
@@ -8,7 +8,7 @@ const { B, PULL } = F;
 
 const ID = 'narrow-top-half-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Narrow Top Half Pull-up', url: 'https://gymvisual.com/animated-gifs/11315-narrow-top-half-pull-up-female.html',
+  id: ID, name: 'Narrow Top Half Pull-up', url: '',
   aliases: ['Top-half close-grip pull-up', 'Narrow partial pull-up', 'Top-range narrow pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, brachialis, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Compound (shoulder extension, scapular depression, elbow flexion; top half of the range)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: PULL.muscles, notes: Object.assign({}, PULL.notes, { biceps_r: 'Works hard in the bent-arm top range (Youdas 2010).', biceps_l: 'Works hard in the bent-arm top range (Youdas 2010).' }),

@@ -1,4 +1,4 @@
-// Dumbbell Goblet Squat (GymVisual #176012): one dumbbell held upright against the chest, both hands cupping the top plate
+// Dumbbell Goblet Squat: one dumbbell held upright against the chest, both hands cupping the top plate
 // (carried by the right hand, grip 'goblet'; the left hand mirrors beside it), elbows down. Feet about shoulder width, toes
 // out 18 degrees. 2 s down to thighs a bit below parallel with the elbows just inside the knees, short pause, 1.2 s up.
 // Both feet planted (constant IK targets). Bilateral.

@@ -11,14 +11,6 @@
       "One-arm resistance band overhead extension",
       "Standing band French press (one arm)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12871",
-      "title": "Band Overhead Single Arm Triceps Extension",
-      "url": "https://gymvisual.com/videos/12871-band-overhead-single-arm-triceps-extension.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Overhead Single Arm Triceps Extension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/12871-band-overhead-single-arm-triceps-extension.html"
-      },
       {
         "id": "overhead2022",
         "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position (Eur J Sport Sci 2022, DOI 10.1080/17461391.2022.2100279; PubMed 35819335; 21 adults, 12 weeks, cable)",

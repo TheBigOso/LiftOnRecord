@@ -1,4 +1,4 @@
-// Ring Self Assisted Pull-up (GymVisual #16295; page not readable here, movement from the name and standard coaching):
+// Ring Self Assisted Pull-up:
 // gymnastic rings set at about chest height when standing. The athlete squats down under them, feet flat on the floor a
 // little in front of the rings, arms straight overhead holding the rings (neutral grip, palms facing). Pull up with the
 // arms while the legs push just enough to help, until the chin is above the rings, then lower under control back to the
@@ -15,7 +15,7 @@ const X14 = require('./families/b6-14');
 const ID = 'ring-self-assisted-pull-up', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Ring Self Assisted Pull-up', url: 'https://gymvisual.com/videos/16295-ring-self-assisted-pull-up-male.html', refTitle: 'Ring Self Assisted Pull-up',
+  id: ID, name: 'Ring Self Assisted Pull-up', url: '', refTitle: 'Ring Self Assisted Pull-up',
   aliases: ['Foot-assisted ring pull-up', 'Low ring pull-up with leg assist', 'Ring squat pull-up'], bodyPart: 'Back (lats)', secondary: ['Biceps', 'Thighs'], equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (pull-up with leg assistance)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*', 'quads*', 'glute_max*'], stabilizer: ['core', 'infraspinatus*', 'serratus*', 'calves*'] },

@@ -1,4 +1,4 @@
-// Lunge Twist (GymVisual #16346, movement reference only): stand tall with both arms reaching straight forward at chest
+// Lunge Twist: stand tall with both arms reaching straight forward at chest
 // height; step forward with the right foot into a lunge (left heel rolls up onto the ball of the foot) and, at the bottom,
 // rotate the trunk and arms toward the front (right) leg; turn back to the centre, push off the front foot and step back
 // to standing. Built on the forward-lunge keys (author-forward-lunge.js) with the arms and trunk rotation laid on top.
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeFamily, BALL_SHIFT } = require('./families/lunge');
 const M = require('./families/b7-32');
 const meta = M.meta({
-  id: 'lunge-twist', name: 'Lunge Twist', url: 'https://gymvisual.com/videos/16346-lunge-twist-male.html',
+  id: 'lunge-twist', name: 'Lunge Twist', url: '',
   aliases: ['Forward lunge with rotation', 'Lunge with torso twist'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core (obliques)'], equipment: ['Body weight'],
   side: 'alternating',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r', 'obliques_r', 'obliques_l'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l'], lengthened: ['hip_flexors_l'] },

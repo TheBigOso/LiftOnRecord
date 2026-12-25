@@ -7,14 +7,6 @@
    "Landmine lying one-arm fly",
    "Landmine floor fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16677",
-   "title": "Landmine Floor One Arm Chest Fly",
-   "url": "https://gymvisual.com/videos/16677-landmine-floor-one-arm-chest-fly.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16677, Landmine Floor One Arm Chest Fly, video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/16677-landmine-floor-one-arm-chest-fly.html"
-   },
    {
     "id": "solstad2020",
     "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

@@ -1,12 +1,12 @@
-// Lever Single Arm Bicep Curl (GymVisual #24354; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): the seated arm-curl machine of author-lever-bicep-curl.js (backs of the upper
+// Machine Single Arm Bicep Curl:
+// the seated arm-curl machine of author-lever-bicep-curl.js (backs of the upper
 // arms on a pad sloping about 40 degrees down and forward, one lever per side pivoting at the elbow, palms up) worked one
 // arm at a time: the right arm curls from nearly straight to full elbow flexion and lowers under control while the left
 // arm rests long on the pad holding its handle at the stop. Authored right (the player mirrors it). Family
 // build/families/b8-29.js.
 const F = require('./families/b8-29');
 const meta = F.meta('lever-bicep-curl', {
-  id: 'lever-single-arm-bicep-curl', name: 'Lever Single Arm Bicep Curl', url: 'https://gymvisual.com/videos/24354-lever-single-arm-bicep-curl.html',
+  id: 'lever-single-arm-bicep-curl', name: 'Machine Single Arm Bicep Curl', url: '',
   aliases: ['Machine one-arm biceps curl', 'Single-arm machine curl', 'Iso-lateral arm-curl machine, one arm'],
   oneSide: true,
   exercise: { laterality: 'Unilateral', authoredSide: 'right' },
@@ -22,8 +22,8 @@ const meta = F.meta('lever-bicep-curl', {
 meta.exercise.muscles.stabilizer = [...meta.exercise.muscles.stabilizer, 'obliques_r', 'obliques_l'];
 meta.activation.obliques_r = meta.activation.core; meta.activation.obliques_l = meta.activation.core;
 meta.exercise.muscleNotes = Object.assign({}, meta.exercise.muscleNotes, { obliques_r: 'Keep the trunk square against the one-sided pull.', obliques_l: 'Keep the trunk square against the one-sided pull.' });
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-single-arm-bicep-curl.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-single-arm-bicep-curl.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = F.rebaseFrom('lever-bicep-curl', meta);
 F.K9.parkArm(ex, 'l', 'top');
 F.K9.setKin(ex, 'Grip', 'peak', 'Right palm up on the handle; left arm long on the pad, holding its handle at the stop');
-F.finishVariant(ex, 'Lever Single Arm Bicep Curl');
+F.finishVariant(ex, 'Machine Single Arm Bicep Curl');

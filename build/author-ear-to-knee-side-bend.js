@@ -1,4 +1,4 @@
-// Ear to Knee Side Bend (GymVisual #16214; page not readable here, movement from the name and standard coaching): the
+// Ear to Knee Side Bend: the
 // standing side crunch. Unilateral (authored right; the player mirrors): standing tall on the left leg, fingertips behind
 // the head with the elbows wide. Lift the right knee up and out to the side (hip flexed, abducted and turned out) while
 // the trunk side-bends right, bringing the right ear and elbow down toward the right knee; squeeze, return tall. Built on the
@@ -10,7 +10,7 @@ const G = require('./families/gear-g3attach');
 const B = require('./families/b7-36');
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'ear-to-knee-side-bend', name: 'Ear to Knee Side Bend', url: 'https://gymvisual.com/videos/16214-ear-to-knee-side-bend-male.html',
+  id: 'ear-to-knee-side-bend', name: 'Ear to Knee Side Bend', url: '',
   aliases: ['Standing side crunch', 'Standing oblique crunch (knee out)', 'Elbow to knee side bend'], bodyPart: 'Waist (obliques)', secondary: ['Hip flexors and abductors', 'Balance'], equipment: ['Body weight'],
   mechanics: 'Isolation (trunk lateral flexion, hip flexion and abduction)', plane: 'Frontal', side: 'right', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['obliques_r'], synergist: ['core', 'hip_flexors_r', 'glute_med_r'], stabilizer: ['obliques_l', 'glute_med_l', 'quads_l', 'calves_l'], lengthened: [] },

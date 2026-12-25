@@ -1,4 +1,4 @@
-// Single Dumbbell Decline Overhead Sit-up (GymVisual #11535; page not read, movement from the name): lying on a 25-degree
+// Single Dumbbell Decline Overhead Sit-up: lying on a 25-degree
 // decline bench (gear pack decline_bench), feet hooked under the roller (planted contacts), knees bent. One dumbbell held by
 // its ends in both hands (palms on the plates) on straight arms overhead, in line with the trunk and a little above the
 // board. Curl up and sit all the way up with the arms locked beside the ears, pause, roll back down slowly. Trunk keys and

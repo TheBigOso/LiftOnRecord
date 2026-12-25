@@ -1,5 +1,5 @@
-// Dumbbell Cross Romanian Deadlift (GymVisual #22502, page not readable here: movement from the name and standard
-// coaching). Feet hip width (both planted), soft knees, one dumbbell in the right hand in front of the right thigh (palm
+// Dumbbell Cross Romanian Deadlift.
+// Feet hip width (both planted), soft knees, one dumbbell in the right hand in front of the right thigh (palm
 // facing the body), left hand on the left hip. Hinge at the hips with a flat back while the upper back turns a little to the
 // left (about 20 degrees through the spine) so the dumbbell travels diagonally across the body down to the front of the
 // left shin; the hips stay square and travel back to keep the body balanced over the mid-foot. Stand tall, turning back to
@@ -14,7 +14,7 @@ const DBH = require('./families/dumbbell');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-cross-romanian-deadlift', name: 'Dumbbell Cross Romanian Deadlift', url: 'https://gymvisual.com/videos/22502-dumbbell-cross-romanian-deadlift-male.html',
+  id: 'dumbbell-cross-romanian-deadlift', name: 'Dumbbell Cross Romanian Deadlift', url: '',
   aliases: ['Dumbbell cross-body RDL', 'Single-arm diagonal Romanian deadlift', 'Dumbbell RDL to opposite foot'],
   bodyPart: 'Hips (hamstrings, glutes)', secondary: ['Lower back (erector spinae)', 'Core (obliques)', 'Upper back'], equipment: ['Dumbbell'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip hinge with thoracic rotation)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

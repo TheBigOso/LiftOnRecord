@@ -1,4 +1,4 @@
-// Crunch (arms straight) (GymVisual #5038, movement reference only; page not readable here). Bilateral: supine on a mat,
+// Crunch (arms straight). Bilateral: supine on a mat,
 // knees bent about 90 degrees with the feet flat (planted), arms straight by the sides resting on the mat. Curl the head,
 // shoulders and shoulder blades off the mat while the straight arms lift and reach forward past the hips toward the knees
 // (hands outside the thighs, palms down), squeeze, then lower: shoulder blades first, head last, arms back to the mat.

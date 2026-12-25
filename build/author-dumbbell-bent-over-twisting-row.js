@@ -1,4 +1,4 @@
-// Dumbbell Bent over Twisting Row (GymVisual #20751, page not readable here: movement from the name and standard coaching).
+// Dumbbell Bent over Twisting Row.
 // Feet hip width (planted leg contacts), soft knees, hip hinge with a flat back about 25 degrees above horizontal, the left
 // hand on the left thigh just above the knee. The right dumbbell hangs under the shoulder, palm in. The right elbow rows up
 // and back past the trunk while the upper back turns open toward the right (thoracic rotation, about 30 degrees through the
@@ -12,7 +12,7 @@ const S = require('./families/b4-shoulders2');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-bent-over-twisting-row', name: 'Dumbbell Bent over Twisting Row', url: 'https://gymvisual.com/videos/20751-dumbbell-bent-over-twisting-row-male.html',
+  id: 'dumbbell-bent-over-twisting-row', name: 'Dumbbell Bent over Twisting Row', url: '',
   aliases: ['Dumbbell rotational row', 'Bent-over row with rotation', 'Dumbbell twist row'],
   bodyPart: 'Back (latissimus, rhomboids)', secondary: ['Shoulders (posterior deltoid)', 'Core (obliques)', 'Upper arms (biceps)'], equipment: ['Dumbbell'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder, elbow and thoracic rotation)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',
