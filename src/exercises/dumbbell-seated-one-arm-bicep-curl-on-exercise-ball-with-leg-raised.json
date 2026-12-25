@@ -10,14 +10,6 @@
       "Stability ball one-arm curl, leg raised",
       "Single-leg seated ball dumbbell curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "3616",
-      "title": "Dumbbell Seated One Arm Bicep Curl on Exercise Ball with Leg Raised",
-      "url": "https://gymvisual.com/animated-gifs/3616-dumbbell-seated-one-arm-bicep-curl-on-exercise-ball-with-leg-raised.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [
@@ -136,11 +128,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #3616, Dumbbell Seated One Arm Bicep Curl on Exercise Ball with Leg Raised, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/3616-dumbbell-seated-one-arm-bicep-curl-on-exercise-ball-with-leg-raised.html"
-      },
       {
         "id": "oliveira2009",
         "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

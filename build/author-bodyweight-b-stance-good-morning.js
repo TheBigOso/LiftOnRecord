@@ -1,5 +1,5 @@
-// Bodyweight B Stance Good Morning (GymVisual animated GIF #14161, movement reference only; page not readable, movement
-// from the name and standard coaching): a kickstand (B-stance) good morning with the hands behind the head. The right foot is
+// Bodyweight B Stance Good Morning:
+// a kickstand (B-stance) good morning with the hands behind the head. The right foot is
 // flat and carries most of the weight (soft knee); the left foot is set back with its toes a little behind the right heel,
 // on the ball of the foot. Fingertips behind the head, elbows wide. Hinge at the hips with a neutral spine, the hips
 // travelling back over the right mid-foot, until the trunk is close to parallel with the floor; squeeze the glutes to
@@ -15,7 +15,7 @@ const B7 = require('./families/b7-16');
 const M = require('./families/b8-54');
 const ID = 'bodyweight-b-stance-good-morning';
 const meta = M.meta({
-  id: ID, name: 'Bodyweight B Stance Good Morning', url: 'https://gymvisual.com/animated-gifs/14161-bodyweight-b-stance-good-morning.html',
+  id: ID, name: 'Bodyweight B Stance Good Morning', url: '',
   aliases: ['Kickstand good morning', 'Staggered-stance bodyweight good morning', 'B-stance hip hinge'], bodyPart: 'Hips', secondary: ['Thighs (hamstrings)', 'Back'], side: 'right',
   difficulty: 'Beginner', mechanics: 'Compound (hip hinge, mostly one leg)', laterality: 'Unilateral bias (right leg working; switch sides)', camera: 'side',
   muscles: { target: ['hamstrings_r', 'glute_max_r'], synergist: ['spinal_extensors*', 'adductors_r', 'glute_max_l', 'hamstrings_l'], stabilizer: ['glute_med_r', 'core', 'calves_r', 'rhomboids_midtrap*', 'upper_traps*'], lengthened: ['hamstrings_r'] },

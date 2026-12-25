@@ -1,5 +1,5 @@
-// Neck Bridge Prone (GymVisual #2127, animated GIF; page not readable here, movement from the name and standard
-// coaching): the wrestler's front neck bridge. Face down in an inverted V: the balls of the feet planted wide (leg
+// Neck Bridge Prone:
+// the wrestler's front neck bridge. Face down in an inverted V: the balls of the feet planted wide (leg
 // contacts, heels up), hips high, the top of the forehead on the mat, hands planted on the mat either side of the head
 // for support (the beginner version). Rock the body slowly forward so the head rolls toward the crown (neck flexing), then
 // back so it rolls toward the brow (neck extending), and return to the middle. Every key is solved for root x / y / pitch
@@ -10,7 +10,7 @@ const { L, H, V, R, rig, r1, clone, keys, deg } = B;
 const C = require('./families/core-a');
 
 const meta = B.bm({
-  id: 'neck-bridge-prone', name: 'Neck Bridge Prone', url: 'https://gymvisual.com/animated-gifs/2127-neck-bridge-prone.html',
+  id: 'neck-bridge-prone', name: 'Neck Bridge Prone', url: '',
   aliases: ['Front neck bridge', "Wrestler's front bridge", 'Prone neck bridge rocks'], bodyPart: 'Neck', secondary: ['Upper back', 'Core'],
   difficulty: 'Advanced', mechanics: 'Isometric and dynamic cervical flexion and extension under body weight', camera: 'side', sources: [], props: [B.MAT(0, 200, 80)],
   muscles: { target: ['upper_traps*'], synergist: ['spinal_extensors*'], stabilizer: ['core', 'triceps*', 'ant_deltoid*', 'quads*', 'calves*'] },

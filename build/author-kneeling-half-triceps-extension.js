@@ -1,5 +1,5 @@
-// Kneeling Half Triceps Extension (GymVisual #11296; page not readable here, movement from the name and standard
-// coaching): the floor "skull crusher" under body weight from the knees (the half-body-weight version of
+// Kneeling Half Triceps Extension:
+// the floor "skull crusher" under body weight from the knees (the half-body-weight version of
 // author-bodyweight-triceps-extension-from-plank-position.js). Knee plank on a mat (knees behind the hips, shins down,
 // body straight from the knees to the head), palms flat and close together, a forearm length ahead of where the elbows
 // will land; bend the elbows straight back until the forearms reach the floor (a kneeling forearm plank with the upper

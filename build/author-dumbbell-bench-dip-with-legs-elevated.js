@@ -1,5 +1,5 @@
-// Dumbbell Bench Dip with Legs Elevated (GymVisual #10910; page not readable here, movement from the name and standard
-// coaching): the loaded bench dip of author-dumbbell-bench-dip.js (palms on the edge of a flat 42 cm bench behind the hips,
+// Dumbbell Bench Dip with Legs Elevated:
+// the loaded bench dip of author-dumbbell-bench-dip.js (palms on the edge of a flat 42 cm bench behind the hips,
 // trunk upright, down until the upper arms are about parallel to the floor, a dumbbell lying across the thighs) with the legs
 // straight and the heels resting on a second flat bench in front (heel contacts on its pad, toes up). The dumbbell is
 // body-mounted on the right thigh (attach.joint hip_r; src/gear/attach.js) and rides on the lap. Bilateral.

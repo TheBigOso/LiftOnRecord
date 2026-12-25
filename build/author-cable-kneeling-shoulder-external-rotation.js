@@ -1,4 +1,4 @@
-// Cable Kneeling Shoulder External Rotation (GymVisual 16811; movement reference only, page not readable): tall kneeling
+// Cable Kneeling Shoulder External Rotation: tall kneeling
 // on both knees, toes tucked (planted leg contacts), side-on to a cable tower on the left with the pulley at elbow
 // height. The right hand holds a D-handle (cable attachment 'handle'), the elbow bent 90 degrees and tucked at the side;
 // the left hand rests on the left hip. With the upper arm still (shoulder plane and elevation held, so the elbow does not

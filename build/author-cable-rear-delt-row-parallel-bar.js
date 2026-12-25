@@ -1,4 +1,4 @@
-// Cable Rear Delt Row (parallel bar) (GymVisual #15169, movement reference only; the page could not be read): seated tall
+// Cable Rear Delt Row (parallel bar): seated tall
 // on a box facing a cable tower with the pulley at about shoulder height, feet flat on the floor (planted leg contacts).
 // A wide parallel-grip bar (the b8-07 shaped cable bar: two vertical handles about 50 cm apart) is held with a neutral
 // grip, palms facing in. From the arms long toward the pulley (shoulder blades forward), the elbows pull straight back,
@@ -16,7 +16,7 @@ const M = require('./families/b7-05');
 const GB = require('./families/gear-b8-07');
 const ID = 'cable-rear-delt-row-parallel-bar';
 const meta = M.meta({
-  id: ID, name: 'Cable Rear Delt Row (parallel bar)', url: 'https://gymvisual.com/videos/15169-cable-rear-delt-row-parallel-bar.html',
+  id: ID, name: 'Cable Rear Delt Row (parallel bar)', url: '',
   aliases: ['Seated cable rear delt row, neutral-grip bar', 'Wide neutral-grip cable face row', 'Cable high-elbow row (parallel grip)'], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Biceps'], equipment: ['Cable machine (pulley at shoulder height)', 'Parallel-grip (neutral) bar', 'Box or bench (seat)'],
   mechanics: 'Compound (horizontal abduction, elbow flexion)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l'], synergist: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'infraspinatus_r', 'infraspinatus_l', 'biceps_r', 'biceps_l', 'lat_deltoid_r', 'lat_deltoid_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

@@ -1,4 +1,4 @@
-// Cable Bent Over Reverse Grip Row (GymVisual 11250; movement reference only, the page could not be read): standing facing
+// Cable Bent Over Reverse Grip Row: standing facing
 // a low pulley, feet hip width (planted leg contacts), knees bent about 25 degrees, hip hinge with a flat back until the
 // trunk is about 40 degrees above level. A straight bar (cable attachment 'bar', 50 cm) is held underhand (palms forward /
 // up) about shoulder width. From the arms long reaching toward the pulley, shoulder blades forward, the bar is rowed to the
@@ -16,7 +16,7 @@ const B7 = require('./families/b7-01');
 const ID = 'cable-bent-over-reverse-grip-row';
 const meta = B7.metaFrom({
   id: ID, name: 'Cable Bent Over Reverse Grip Row', base: 'cable-standing-row',
-  url: 'https://gymvisual.com/videos/11250-cable-bent-over-reverse-grip-row.html',
+  url: '',
   aliases: ['Cable underhand bent-over row', 'Bent-over cable row, supinated grip', 'Reverse-grip cable row (bent over)'],
   cues: ['Stand facing a low pulley, feet hip width; take the straight bar underhand about shoulder width, bend the knees and hinge at the hips with a flat back until the trunk is about 40 degrees above level. Arms long toward the pulley.',
     'Breathe out; draw the shoulder blades back and row the bar to the lower stomach, elbows close to the sides.',

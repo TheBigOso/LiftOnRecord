@@ -1,4 +1,4 @@
-// Prayer Push Hold (GymVisual #18089, page not readable; movement from the name and standard coaching): standing tall, feet
+// Prayer Push Hold: standing tall, feet
 // hip width (planted leg contacts), palms pressed together in front of the chest with the fingers up and the elbows out.
 // Squeezing hard, the hands push straight forward to almost straight arms at chest height and are held there for a long
 // isometric squeeze, then drawn back to the chest. Bilateral and symmetric: the right arm is solved (wrist point, finger and
@@ -9,7 +9,7 @@ const S = require('./families/b7-25');
 
 const ID = 'prayer-push-hold';
 const meta = S.spec({
-  id: ID, name: 'Prayer Push Hold', url: 'https://gymvisual.com/videos/18089-prayer-push-hold-male.html',
+  id: ID, name: 'Prayer Push Hold', url: '',
   aliases: ['Isometric prayer press', 'Standing palm press hold', 'Prayer squeeze hold'], secondary: ['Shoulders', 'Upper Arms'],
   mechanics: 'Isometric (palm squeeze held at arm length)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*'], stabilizer: ['serratus*', 'core', 'forearm_flexors*'] },

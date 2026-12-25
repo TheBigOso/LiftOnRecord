@@ -167,7 +167,7 @@ function kinFromBase(ex, base) {
 // the bar-path row, runs the Smith sweep and the standard failures, and writes the module.
 function attachMeta(ex, meta) {
   const H = require('./hips');
-  ex.exercise = clone(meta.exercise); ex.exercise.reference.note = H.NOTE;
+  ex.exercise = clone(meta.exercise);
   ex.camera = meta.camera; ex.timeline = meta.timeline; ex.activation = meta.activation; ex.guides = meta.guides; ex.checks = clone(meta.checks);
   return ex;
 }

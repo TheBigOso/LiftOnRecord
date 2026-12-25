@@ -1,4 +1,4 @@
-// Cable Twisting Overhead Press (GymVisual 5108; movement reference only, page not readable): standing tall with a low
+// Cable Twisting Overhead Press: standing tall with a low
 // pulley about a metre out to the right and a little behind, feet hip width (planted leg contacts), knees soft, left hand
 // on the hip. The right hand holds a D-handle at the front of the right shoulder, palm turned half in, the trunk turned
 // about 25 degrees toward the pulley (spine rotation; pelvis and feet still). The hand presses up while the trunk turns

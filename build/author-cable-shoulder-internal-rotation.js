@@ -1,4 +1,4 @@
-// Cable Shoulder Internal Rotation (GymVisual 11456; movement reference only, page not readable): standing tall, feet
+// Cable Shoulder Internal Rotation: standing tall, feet
 // about hip width (planted leg contacts), side-on to a cable tower on the RIGHT with the pulley at elbow height. The right
 // hand holds a D-handle (cable attachment 'handle'), the elbow bent 90 degrees and tucked at the side; the left hand rests
 // on the left hip. With the upper arm still (shoulder plane and elevation held, so the elbow does not move) the shoulder

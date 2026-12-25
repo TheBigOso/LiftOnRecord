@@ -1,5 +1,5 @@
-// Sitting Scissors Lift Crunch on a padded stool (GymVisual #16210, movement reference only; the page could not be read,
-// so the movement follows the name and standard coaching): seated on the front half of a padded stool, leaning back on
+// Sitting Scissors Lift Crunch on a padded stool:
+// seated on the front half of a padded stool, leaning back on
 // the hands gripping the stool edges behind the hips, both legs long and hovering. Scissor the straight legs vertically:
 // lift the right leg high while the left lowers, curling the trunk a little forward as the leg rises, then switch so the
 // left lifts and the right lowers. The legs stay straight and apart enough not to brush. Both sides in one loop. Built
@@ -8,7 +8,7 @@ const F = require('./families/b8-51');
 const { H33, L, r1 } = F;
 const ID = 'sitting-scissors-lift-crunch-on-a-padded-stool';
 const m = F.meta({
-  id: ID, name: 'Sitting Scissors Lift Crunch on a padded stool', url: 'https://gymvisual.com/videos/16210-sitting-scissors-lift-crunch-on-a-padded-stool.html',
+  id: ID, name: 'Sitting Scissors Lift Crunch on a padded stool', url: '',
   aliases: ['Seated scissor lift on a stool', 'Seated scissors crunch', 'Stool scissor kicks'],
   bodyPart: 'Waist (abdominals, hip flexors)', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Padded stool'], difficulty: 'Intermediate',
   mechanics: 'Compound (alternating hip flexion with a trunk curl)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

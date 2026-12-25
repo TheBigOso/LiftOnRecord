@@ -1,4 +1,4 @@
-// Weighted Bag Wood Chop Squat (GymVisual #16303; page not readable here, movement from the name and standard coaching):
+// Weighted Bag Wood Chop Squat:
 // a sandbag held by its two carry handles. Squat down (knees about 90 degrees) turning the trunk to the left so the bag
 // comes down outside the left knee, then drive up out of the squat while turning to the right and lifting the bag on a
 // diagonal up and across until it is above the right shoulder with the arms long; chop it back down to the left knee.
@@ -13,7 +13,7 @@ const S = require('./families/b8-55');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'weighted-bag-wood-chop-squat', name: 'Weighted Bag Wood Chop Squat', url: 'https://gymvisual.com/videos/16303-weighted-bag-wood-chop-squat.html',
+  id: 'weighted-bag-wood-chop-squat', name: 'Weighted Bag Wood Chop Squat', url: '',
   aliases: ['Sandbag wood chop squat', 'Sandbag squat to rotational lift', 'Sandbag low-to-high chop with squat'],
   bodyPart: 'Waist (obliques)', secondary: ['Thighs (quadriceps)', 'Hips (glutes)', 'Shoulders'], equipment: ['Sandbag (weighted bag with handles)'],
   difficulty: 'Intermediate', mechanics: 'Compound (squat with trunk rotation and a diagonal lift)', plane: 'Multiplanar', laterality: 'Bilateral, alternating', side: 'bilateral',

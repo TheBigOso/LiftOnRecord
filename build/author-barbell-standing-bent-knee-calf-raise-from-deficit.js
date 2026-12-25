@@ -1,5 +1,5 @@
-// Barbell Standing Bent Knee Calf Raise from Deficit (GymVisual #20759; page not readable here, movement from the name and
-// standard coaching): standing with the balls of both feet on the edge of a 10 cm step (feet hip width, ankle centres 22
+// Barbell Standing Bent Knee Calf Raise from Deficit:
+// standing with the balls of both feet on the edge of a 10 cm step (feet hip width, ankle centres 22
 // cm apart, toes nearly straight), heels hanging off its back edge, a barbell on the upper back (high-bar position, 80 cm
 // overhand grip, elbows down). The knees are held bent about 25 degrees throughout (the bent-knee raise shifts the work
 // toward the soleus). From the heels dropped 14 degrees below the step the heels rise onto the balls of the feet (feet 28

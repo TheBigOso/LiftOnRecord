@@ -1,4 +1,4 @@
-// Dumbbell Rotation Reverse Fly (GymVisual #1887; page not read, movement from the name): bent-over standing form as the
+// Dumbbell Rotation Reverse Fly: bent-over standing form as the
 // rear delt fly (feet hip width and planted, knees soft, hip hinge with a flat back, trunk about 17 degrees above
 // horizontal). The dumbbells hang under the shoulders with the palms facing back (pronated, handles in line across the
 // body). The arms sweep out to the sides with soft elbows to about level with the back while the forearms rotate so the

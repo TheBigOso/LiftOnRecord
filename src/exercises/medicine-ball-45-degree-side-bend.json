@@ -11,14 +11,6 @@
       "Roman chair side bend",
       "Lateral hyperextension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22089",
-      "title": "Medicine Ball 45 degree Side Bend",
-      "url": "https://gymvisual.com/videos/22089-medicine-ball-45-degree-side-bend.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22089, Medicine Ball 45 degree Side Bend, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22089-medicine-ball-45-degree-side-bend.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

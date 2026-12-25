@@ -1,13 +1,13 @@
-// Lever Seated One Leg Squat (GymVisual 3437, animated GIF; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): the seated squat machine of author-lever-seated-squat.js (hack-squat
+// Machine Seated One Leg Squat:
+// the seated squat machine of author-lever-seated-squat.js (hack-squat
 // sled drawn with a strongly reclined back pad, shoulder pads, angled foot platform) worked one leg at a time: the right
 // foot in the middle of the platform, the left leg held up off the platform with the knee bent. From the right leg nearly
 // straight the carriage slides down until the knee bends to about 100 degrees, then drives back up. Authored on the right
 // leg (the player mirrors). Families gear-g3lower.js (hackAuthor), b8-32.js (hackFamily, free left leg).
 const F = require('./families/b8-32');
 F.hackFamily({
-  id: 'lever-seated-one-leg-squat', name: 'Lever Seated One Leg Squat', aliases: ['Seated single-leg machine squat', 'One-leg seated squat machine', 'Reclined machine single-leg squat'],
-  ref: F.gv(3437, 'lever-seated-one-leg-squat', 'Lever Seated One Leg Squat', 'animated-gifs'), equipment: ['Seated squat machine (reclined back pad and shoulder pads on a carriage, angled foot platform)'],
+  id: 'lever-seated-one-leg-squat', name: 'Machine Seated One Leg Squat', aliases: ['Seated single-leg machine squat', 'One-leg seated squat machine', 'Reclined machine single-leg squat'],
+  ref: F.gv(3437, 'lever-seated-one-leg-squat', 'Machine Seated One Leg Squat', 'animated-gifs'), equipment: ['Seated squat machine (reclined back pad and shoulder pads on a carriage, angled foot platform)'],
   single: true, topLabel: 'Top, one leg',
   setupText: 'Sit back into the reclined pad with the shoulders under the pads, right foot in the middle of the platform, left leg lifted and bent; hands on the handles, right leg nearly straight.',
   downText: 'Brace and let the carriage slide down on the right leg until you are almost sitting.',

@@ -1,5 +1,5 @@
-// Barbell Incline Wide Reverse Grip Bench Press (GymVisual #22791; page not readable here, movement from the name and
-// standard coaching): lying back on an adjustable bench with the back pad at 30 degrees (buttocks in the seat-pad crease,
+// Barbell Incline Wide Reverse Grip Bench Press:
+// lying back on an adjustable bench with the back pad at 30 degrees (buttocks in the seat-pad crease,
 // upper back and head on the pad, shoulder blades back and down, feet planted). Wide underhand (supinated) grip, 76 cm
 // between the handle centres (about 1.7 times the rig's shoulder-joint width), palms toward the face, thumbs pointing out.
 // From straight arms over the shoulders the bar lowers to the lower chest with the elbows about 30 degrees from the trunk,

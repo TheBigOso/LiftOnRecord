@@ -1,4 +1,4 @@
-// Decline Diamond Push-up (GymVisual #14701; page not readable here, movement from the name and standard coaching): feet on
+// Decline Diamond Push-up: feet on
 // a 45 cm bench on the balls of the feet, hands together on the floor under the sternum with the thumbs and index fingers
 // touching in a diamond (fingers turned in about 40 degrees), body in one straight line sloping down toward the head;
 // lower as one piece with the elbows travelling back close to the ribs until the chest is just above the hands, then press
@@ -10,7 +10,7 @@ const X = require('./families/b6-14');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'decline-diamond-push-up', name: 'Decline Diamond Push-up', url: 'https://gymvisual.com/videos/14701-decline-diamond-push-up.html',
+  id: 'decline-diamond-push-up', name: 'Decline Diamond Push-up', url: '',
   aliases: ['Feet-elevated diamond push-up', 'Decline triangle push-up', 'Feet-on-bench close-hand push-up'],
   bodyPart: 'Chest', secondary: ['Triceps', 'Front of the shoulders', 'Core'], equipment: ['Body weight', 'Flat bench'], difficulty: 'Advanced',
   mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

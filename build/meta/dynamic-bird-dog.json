@@ -7,14 +7,6 @@
    "Elbow-to-knee bird dog",
    "Bird dog with elbow-knee touch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20161",
-   "title": "Dynamic Bird Dog",
-   "url": "https://gymvisual.com/videos/20161-dynamic-bird-dog-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core, back extensors)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20161, Dynamic Bird Dog, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20161-dynamic-bird-dog-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

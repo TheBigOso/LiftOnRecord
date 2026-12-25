@@ -1,4 +1,4 @@
-// Cable Kneeling Glute Kickback (GymVisual #18903, movement reference only; the page could not be read): on all fours on
+// Cable Kneeling Glute Kickback: on all fours on
 // a mat (hands under the shoulders, knees under the hips), an ankle strap on the right ankle clipped to a low pulley
 // straight behind the athlete. From the right knee hovering under the hip, the leg kicks straight back: the hip extends
 // while the knee straightens, until the whole leg is long and about level with the trunk (toes down); short squeeze,
@@ -17,7 +17,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-kneeling-glute-kickback';
 const meta = M.meta({
-  id: ID, name: 'Cable Kneeling Glute Kickback', url: 'https://gymvisual.com/videos/18903-cable-kneeling-glute-kickback-male.html',
+  id: ID, name: 'Cable Kneeling Glute Kickback', url: '',
   aliases: ['Quadruped cable kickback, straight leg', 'Kneeling ankle-strap kickback', 'Cable glute kickback on all fours'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'quads_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_l', 'serratus_r', 'serratus_l', 'triceps_r', 'triceps_l'], lengthened: ['hip_flexors_r'] },

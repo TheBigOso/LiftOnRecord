@@ -1,5 +1,5 @@
-// Potty Squat with Support (GymVisual #17611; page not readable here, movement from the name: the deep "toilet" squat
-// holding a fixed support in front). Facing a pair of squat-stand uprights, both hands grip them from the outside (palms
+// Potty Squat with Support.
+// Facing a pair of squat-stand uprights, both hands grip them from the outside (palms
 // in, thumbs up) at about 95 cm; feet a little wider than the shoulders, toes out 25 degrees, heels down. The support
 // lets the hips sit further back and the trunk stay more upright: 2 s down to a deep squat (knees about 125 degrees), short
 // pause, about 1.2 s up. Feet and hands planted (constant IK targets; each key stores its own hand orientation as the

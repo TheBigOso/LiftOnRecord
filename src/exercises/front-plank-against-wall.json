@@ -11,14 +11,6 @@
       "Elevated forearm plank on the wall",
       "Wall-supported decline plank"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17908",
-      "title": "Front Plank against Wall",
-      "url": "https://gymvisual.com/videos/17908-front-plank-against-wall-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core, anti-extension)",
     "secondaryBodyParts": [
@@ -129,11 +121,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17908, Front Plank against Wall, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17908-front-plank-against-wall-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

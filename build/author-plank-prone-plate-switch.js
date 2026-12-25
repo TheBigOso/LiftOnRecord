@@ -1,4 +1,4 @@
-// Plank Prone Plate Switch (GymVisual #16522; page not read, movement from the name): a high plank on the hands (a little
+// Plank Prone Plate Switch: a high plank on the hands (a little
 // wider than the shoulders) and the balls of the feet, body in one line. A small plate (25 cm) lies flat on the floor outside
 // the right hand, held by the rim in the right hand (one-hand plate, pinched; its face flat on the floor). The right hand
 // slides it across the floor in front of the hands to the left side, pauses, and slides it back; the left hand and both feet

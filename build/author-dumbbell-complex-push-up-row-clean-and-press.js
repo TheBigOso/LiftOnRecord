@@ -1,5 +1,5 @@
-// Dumbbell Complex Push-up Row Clean and Press (GymVisual #9061, page not readable here: movement from the name and
-// standard coaching). One rep: high plank with each hand on a dumbbell resting on the floor (neutral grip, hands wide) ->
+// Dumbbell Complex Push-up Row Clean and Press.
+// One rep: high plank with each hand on a dumbbell resting on the floor (neutral grip, hands wide) ->
 // push-up -> renegade row right, then left -> jump the feet in to a squat-hinge with the hands still on the dumbbells ->
 // power clean both dumbbells to the shoulders (quarter-squat catch) -> stand and press them overhead -> lower to the
 // shoulders and back to the floor -> jump the feet back out to the plank. Plank, push-up and rows as
@@ -17,7 +17,7 @@ const B = require('./families/b8-43');
 const { S, H } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-complex-push-up-row-clean-and-press', name: 'Dumbbell Complex Push-up Row Clean and Press', url: 'https://gymvisual.com/animated-gifs/9061-dumbbell-complex-push-up-row-clean-and-press.html',
+  id: 'dumbbell-complex-push-up-row-clean-and-press', name: 'Dumbbell Complex Push-up Row Clean and Press', url: '',
   aliases: ['Dumbbell man maker (no thruster)', 'Push-up, renegade row, clean and press complex', 'Dumbbell push-up row clean press'],
   bodyPart: 'Full body (back, chest, hips, shoulders, thighs, waist)', secondary: ['Back (lats)', 'Chest', 'Hips (glutes)', 'Shoulders', 'Thighs', 'Waist (core)'], equipment: ['Dumbbell'],
   difficulty: 'Advanced', mechanics: 'Compound complex', plane: 'Multiplanar', laterality: 'Bilateral (rows alternate)', side: 'bilateral',

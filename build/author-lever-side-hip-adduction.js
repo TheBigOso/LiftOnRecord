@@ -1,4 +1,4 @@
-// Lever Side Hip Adduction (GymVisual; movement reference only, the page could not be read): standing hip (multi-hip)
+// Machine Side Hip Adduction: standing hip (multi-hip)
 // machine. Standing tall on the left leg (planted contact), hands on the hips, the right hip lined up with the machine's
 // fore-aft axle. A lever arm hangs from the axle with a pad on the inside of the right thigh above the knee (prop kind
 // 'lever_machine', lever.js axis 'z' with the prop turned 90 degrees (rotY) so its lever swings in the athlete's frontal
@@ -15,7 +15,7 @@ const G = require('./families/gear-g3attach');
 const G3 = require('./families/gear-g3m');
 
 const meta = G.meta({
-  id: 'lever-side-hip-adduction', name: 'Lever Side Hip Adduction', url: 'https://gymvisual.com/videos/22785-lever-side-hip-adduction.html',
+  id: 'lever-side-hip-adduction', name: 'Machine Side Hip Adduction', url: '',
   aliases: ['Standing machine hip adduction', 'Multi-hip machine adduction', 'Standing lever inner thigh sweep'], bodyPart: 'Hips (adductors)', secondary: ['Core'], equipment: ['Standing hip machine (lever arm with a thigh pad, pivot in line with the hip)'],
   mechanics: 'Isolation (hip adduction)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['adductors_r'], synergist: ['hip_flexors_r'], stabilizer: ['glute_med_l', 'core', 'obliques_r', 'calves_l'], lengthened: ['glute_med_r'] },
@@ -82,7 +82,7 @@ set('Lever', 'setup', `Axle in line with the right hip, ${r1(hip[1])} cm high; p
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', '1.2 s in, 0.5 s hold, 1.8 s out');
 ex.checks.measure = { name: 'trunkFlexion', min: 0, max: Math.ceil(trunkMax + 2) };
 require('./families/eq-cable').limits(ex.poses);
-console.log(`Lever Side Hip Adduction: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} off ${off} A1 ${A1}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })} foot ${footMin.toFixed(2)} trunk ${trunkMax.toFixed(1)} shin-gap ${legGap.toFixed(1)}`);
+console.log(`Machine Side Hip Adduction: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} off ${off} A1 ${A1}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })} foot ${footMin.toFixed(2)} trunk ${trunkMax.toFixed(1)} shin-gap ${legGap.toFixed(1)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }
 if (footMin < 0.5) { console.error('FAIL: moving foot scuffs the floor'); process.exitCode = 1; }
 if (legGap < 0.3) { console.error('FAIL: moving shin hits the stance leg'); process.exitCode = 1; }

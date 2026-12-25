@@ -7,14 +7,6 @@
    "Swiss ball prone arm lift",
    "Stability ball alternating front raise, prone"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21082",
-   "title": "Exercise Ball Alternating Arm Ups",
-   "url": "https://gymvisual.com/videos/21082-exercise-ball-alternating-arm-ups.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lower trapezius, spinal extensors)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21082, Exercise Ball Alternating Arm Ups, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21082-exercise-ball-alternating-arm-ups.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

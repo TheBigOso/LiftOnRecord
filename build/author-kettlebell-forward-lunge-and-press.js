@@ -1,5 +1,5 @@
-// Kettlebell Forward Lunge and Press (GymVisual #10535; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): stand tall with one kettlebell racked at the right shoulder (handle in
+// Kettlebell Forward Lunge and Press:
+// stand tall with one kettlebell racked at the right shoulder (handle in
 // the palm, bell on the back of the forearm, elbow tucked) and the left hand on the hip. Take a long step forward with the
 // right foot into a lunge (back heel rolls up onto the ball, back knee just above the floor); at the bottom press the bell
 // overhead to a nearly straight arm, lower it back to the rack, then push off the front foot back to standing. Body: the

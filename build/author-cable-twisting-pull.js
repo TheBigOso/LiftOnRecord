@@ -1,5 +1,5 @@
-// Cable Twisting Pull (GymVisual 14421; movement reference only, page not readable; read from the name as a one-arm
-// cross-body pull with trunk rotation). Standing with feet about hip width and knees soft (planted leg contacts), a
+// Cable Twisting Pull.
+// Standing with feet about hip width and knees soft (planted leg contacts), a
 // D-handle on a pulley at chest height to the athlete's left. The right hand reaches across the body to the handle with
 // the ribs turned left; the arm, elbow slightly bent, then pulls the handle across the front of the chest and out to the
 // right side at shoulder height while the ribs and shoulders turn to the right, shoulder blade squeezing, then returns
@@ -10,7 +10,7 @@ const { L, V, r1, K } = X;
 
 const ID = 'cable-twisting-pull';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Twisting Pull', url: 'https://gymvisual.com/videos/14421-cable-twisting-pull.html',
+  id: ID, name: 'Cable Twisting Pull', url: '',
   aliases: ['Cross-body cable pull with rotation', 'Standing one-arm rotational reverse fly', 'Single-arm twisting cable pull'],
   bodyPart: 'Back (mid-back)', secondary: ['Shoulders (posterior deltoid)', 'Waist (obliques)'], equipment: ['Cable machine (pulley at chest height)', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (horizontal abduction with trunk rotation)', plane: 'Transverse', uni: true,

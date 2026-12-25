@@ -1,5 +1,5 @@
-// Barbell Front Rack Split Squat (GymVisual #16381, movement reference only; page not readable here, movement from the name
-// and standard coaching): a barbell in the front rack (across the front delts in the fingers, hands a little wider than the
+// Barbell Front Rack Split Squat:
+// a barbell in the front rack (across the front delts in the fingers, hands a little wider than the
 // shoulders, elbows forward and up) in a long static split stance: right foot forward and flat, left heel up on the ball
 // of the foot, feet hip width apart sideways. The hips drop straight down with the trunk upright until the front thigh is
 // about parallel and the back knee just off the floor, then drive back up; the feet never move. Legs from
@@ -13,7 +13,7 @@ const X = require('./families/b5-extra');
 const M8 = require('./families/b8-15');
 const ID = 'barbell-front-rack-split-squat';
 const meta = M8.derive({
-  id: ID, base: 'barbell-low-split-squat', name: 'Barbell Front Rack Split Squat', url: 'https://gymvisual.com/videos/16381-barbell-front-rack-split-squat-female.html',
+  id: ID, base: 'barbell-low-split-squat', name: 'Barbell Front Rack Split Squat', url: '',
   aliases: ['Barbell front split squat', 'Front-loaded barbell split squat', 'Front rack static lunge'],
   cues: ['Bar in the front rack: across the front of the shoulders in the fingers, elbows forward and up, chest tall. Take a long split stance, right foot forward and flat, left heel up on the ball of the foot, feet hip width apart sideways.', 'Brace and drop the hips straight down, trunk upright, elbows high.', 'Front thigh about parallel, back knee just off the floor, front heel down.', 'Drive through the front foot to stand back up; elbows stay up; breathe out as you rise.', 'Stand tall in the split stance, re-brace, repeat, then switch legs.'],
   mistakes: [['Elbows dropping so the bar rolls forward', 'Drive the elbows up and keep the chest tall.'], ['Back knee banging the floor', 'Stop just above the floor under control.'], ['Front knee caving in', 'Knee tracks over the second toe.'], ['Leaning forward', 'The front load wants an upright trunk; stay tall over the hips.']],
@@ -39,7 +39,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.25, po
   { t: 2.75, pose: 'settle' }, { t: 2.9, pose: 'bottom' }, { t: 3.45, pose: 'r50' }, { t: 4.0, pose: 'top' }, { t: 5.0, pose: 'top' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [RACK.prop()], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const sw = X.barSweep(ex, { grip: RACK.grip, skip: /^(hand|thumb|forearm)_|^deltoid_/ });
 const rest = X.barSweep(ex, { grip: RACK.grip, n: 150 }).barBody;
 const lim = X.limits(poses), rep = F.report(ex), Wt = F.fk(poses.top), Wb = F.fk(poses.bottom);

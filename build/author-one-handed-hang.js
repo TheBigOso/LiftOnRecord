@@ -1,4 +1,4 @@
-// One Handed Hang (GymVisual #4446; page not readable here, movement from the name and standard coaching): isometric
+// One Handed Hang: isometric
 // one-arm hang from a free-standing pull-up bar. The right hand grips the bar overhand near the middle with the arm
 // straight; the left arm is free, held a little out to the side for balance; legs together and still. From a relaxed
 // hang the working shoulder is set (pulled down, an active hang) and held, then eased back. Authored on the right (the
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'one-handed-hang';
 const meta = F.meta({
-  id: ID, name: 'One Handed Hang', url: 'https://gymvisual.com/animated-gifs/4446-one-handed-hang.html',
+  id: ID, name: 'One Handed Hang', url: '',
   aliases: ['One-arm hang', 'Single-arm dead hang', 'One-arm bar hang'], bodyPart: 'Back (lats) and forearms (grip)', secondary: ['Forearms (grip)', 'Shoulders (rotator cuff)', 'Core and obliques'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Isometric (grip, scapular depression, shoulder stability)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['forearm_flexors_r', 'lats_r'], synergist: ['rhomboids_midtrap_r', 'infraspinatus_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'biceps_r', 'triceps_r', 'serratus_r', 'lat_deltoid_l'], lengthened: ['lats_r', 'pec_r'] },

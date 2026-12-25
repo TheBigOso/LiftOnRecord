@@ -7,14 +7,6 @@
    "Side plank hip tap",
    "Side bridge dips"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19311",
-   "title": "Side Floor Tap Plank (male)",
-   "url": "https://gymvisual.com/videos/19311-side-floor-tap-plank-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19311, Side Floor Tap Plank (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/19311-side-floor-tap-plank-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

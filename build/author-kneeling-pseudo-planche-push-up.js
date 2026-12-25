@@ -1,4 +1,4 @@
-// Kneeling Pseudo Planche Push-up (GymVisual #22694, page not readable; movement from the name and standard coaching): a
+// Kneeling Pseudo Planche Push-up: a
 // knee push-up with the hands far back beside the waist, fingers turned out to the sides, and the shoulders leaning well
 // ahead of the hands; the body lowers as one piece with the elbows tucked straight back along the ribs, keeping the forward
 // lean, then presses up. Bilateral. Palms planted with the hands turned out (arm contacts, constant targets, handRot),
@@ -10,7 +10,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'kneeling-pseudo-planche-push-up';
 const meta = F8.pushSpec({
-  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Pseudo Planche Push up', url: 'https://gymvisual.com/videos/22694-kneeling-pseudo-planche-push-up.html', knees: true,
+  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Pseudo Planche Push up', url: '', knees: true,
   aliases: ['Kneeling pseudo planche push-up', 'Knee pseudo planche push-up', 'Lean-forward knee push-up, hands by the hips'], difficulty: 'Intermediate',
   secondary: ['Shoulders (front delts)', 'Upper Arms'],
   muscles: { target: ['ant_deltoid*', 'pec*', 'triceps*'], synergist: ['serratus*', 'biceps*'], stabilizer: ['core', 'obliques*', 'forearm_flexors*', 'glute_max*'] },

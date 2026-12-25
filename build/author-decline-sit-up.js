@@ -1,4 +1,4 @@
-// Decline Sit-up (GymVisual #028213; page not readable here, movement from the name and standard coaching): lying on a
+// Decline Sit-up: lying on a
 // 25-degree decline board (gear pack decline_bench), head toward the low end, knees bent about 90 degrees, feet flat on
 // the board near the high end and hooked under the ankle roller (planted contacts), fingertips lightly behind the head,
 // elbows wide. Curl the head and shoulder blades up, keep curling and sit up until the chest is close to the thighs,

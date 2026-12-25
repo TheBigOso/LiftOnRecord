@@ -1,4 +1,4 @@
-// Resistance Band Lying Supine Hip Abduction (GymVisual 22169; movement reference only, page not readable): lying on the
+// Resistance Band Lying Supine Hip Abduction: lying on the
 // back on a mat with both legs straight, toes up, arms resting on the floor, a mini band looped round both shins just
 // above the ankles. Keeping the pelvis still and the kneecaps pointing up, both legs slide apart along the mat against
 // the band (hip abduction), pause, and come back together slowly. Bilateral, symmetric. Gear: the gear-pack band loop
@@ -9,7 +9,7 @@ const GA = require('./families/gear-attach');
 
 const ID = 'resistance-band-lying-supine-hip-abduction';
 const meta = K.writeMeta({
-  id: ID, name: 'Resistance Band Lying Supine Hip Abduction', url: 'https://gymvisual.com/videos/22169-resistance-band-lying-supine-hip-abduction-female.html',
+  id: ID, name: 'Resistance Band Lying Supine Hip Abduction', url: '',
   aliases: ['Supine straight-leg band abduction', 'Lying banded leg slides apart', 'Mini-band supine hip abduction'],
   bodyPart: 'Hips (gluteus medius)', secondary: ['Hips (tensor fasciae latae, gluteus minimus)'], equipment: ['Mini band (loop)', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction)', plane: 'Frontal', noCable: true,

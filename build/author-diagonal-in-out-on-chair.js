@@ -1,4 +1,4 @@
-// Diagonal In Out on Chair (GymVisual #16582; page not readable here, movement from the name and standard coaching):
+// Diagonal In Out on Chair:
 // sitting on the front half of a chair, leaning back a little, hands gripping the seat beside the hips, feet lifted off
 // the floor with the knees tucked in toward the chest. Extend both legs together out on a diagonal to the right, pull the
 // knees back in, then extend toward the left: a seated knee tuck with a diagonal reach that works the obliques. Both
@@ -13,7 +13,7 @@ const B5 = require('./families/b5-cablepull');
 
 const ID = 'diagonal-in-out-on-chair';
 const meta = F.meta({
-  id: ID, name: 'Diagonal In Out on Chair', url: 'https://gymvisual.com/videos/16582-diagonal-in-out-on-chair-male.html',
+  id: ID, name: 'Diagonal In Out on Chair', url: '',
   aliases: ['Seated diagonal knee tuck', 'Chair diagonal in-and-out', 'Seated oblique tuck on a chair'], bodyPart: 'Waist (abdominals, obliques)', secondary: ['Hip flexors', 'Quadriceps'],
   equipment: ['Chair'], difficulty: 'Intermediate', mechanics: 'Compound (hip flexion and extension with the trunk held, diagonal leg reach)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   camPresets: { threeQuarter: { yaw: 40, pitch: 14, label: '3/4' } },

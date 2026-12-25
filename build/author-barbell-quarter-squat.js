@@ -1,5 +1,5 @@
-// Barbell Quarter Squat (GymVisual #11615 "Barbell Quarter Squat"; page not readable here, movement from the name and
-// standard coaching): high-bar back squat cut to the top quarter of the range. Bar on the upper traps just below C7 (fixed
+// Barbell Quarter Squat:
+// high-bar back squat cut to the top quarter of the range. Bar on the upper traps just below C7 (fixed
 // in the spine_t6 frame, b5-bbsquat backBar), 80 cm overhand grip, elbows down; feet a little wider than the hips (ankle
 // centres 40 cm apart), toes out 20 degrees, both feet planted. Dip until the knees are about 60 degrees with a small
 // forward lean (hips and knees bending together), short pause, drive back up. 1.2 s down, 0.3 s pause, 1 s up.
@@ -28,7 +28,7 @@ ex.props = [BB.barbellProp(), EQ.rack({ x: RACK_X, hookY: HOOK_Y, height: 200, w
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 120).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');
 set('Knee flexion', 'setup', d(F.kneeOf(Wt, 'r'))); set('Knee flexion', 'peak', `${d(r.knee[1])} (hips ${r1(Wb.hip_r.p[1] - Wb.knee_r.p[1])} cm above the knees)`);

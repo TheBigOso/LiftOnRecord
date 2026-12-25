@@ -1,4 +1,4 @@
-// Ring Neutral Grip Inverted Row (GymVisual #18310; page not readable here, movement from the name and standard coaching):
+// Ring Neutral Grip Inverted Row:
 // gymnastic rings hang from a pull-up bar at shoulder width. The athlete leans back under them with the body straight from
 // heels to head, heels planted, a neutral grip on the rings (palms facing each other, thumbs toward the head), arms long.
 // Pull the chest up between the rings, elbows close to the sides, squeeze the shoulder blades, lower under control. The
@@ -10,7 +10,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-neutral-grip-inverted-row', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Ring Neutral Grip Inverted Row', url: 'https://gymvisual.com/videos/18310-ring-neutral-grip-inverted-row.html', refTitle: 'Ring Neutral Grip Inverted Row',
+  id: ID, name: 'Ring Neutral Grip Inverted Row', url: '', refTitle: 'Ring Neutral Grip Inverted Row',
   aliases: ['Ring hammer grip row', 'Neutral grip ring row', 'Ring inverted row (palms in)'], bodyPart: 'Back', secondary: ['Biceps', 'Rear shoulders', 'Core'],
   cues: ['Lean back under the rings, heels down, body straight; palms face each other, arms long.', 'Breathe out and pull the chest up between the rings, elbows close to the sides.', 'Squeeze the shoulder blades together; keep the body in one line.', 'Breathe in and lower slowly to long arms.', 'Brace; repeat.'],
   mistakes: [['Hips sagging', 'Squeeze the glutes; move as one piece.'], ['Elbows flaring wide', 'Keep them close to the ribs with the palms facing.'], ['Shrugging', 'Shoulder blades back and down.'], ['Head poking forward', 'Keep the neck long.']],

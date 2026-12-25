@@ -1,4 +1,4 @@
-// Glute Bridge Walk (GymVisual #17712, page not readable; movement from the name): bridge walk-out. Lift into a glute bridge
+// Glute Bridge Walk: bridge walk-out. Lift into a glute bridge
 // (b6-14 makeBridge, the author-glute-bridge.js solve), then keep the hips up while the heels take small alternating steps
 // away (right, left, right, left: 2 x 10 cm), hold, step back in, and lower. Each foot configuration has its own pelvis
 // roll (the knee-hip-shoulder line kept straight, averaged over the two legs), so the hips sink a little as the knees
@@ -49,7 +49,7 @@ set('Knee flexion', 'setup', `≈${Math.round(H.kneeOf(Wl, 'r'))}° lying, ≈${
 set('Hip height', 'setup', `Hip joint ${r1(Wl.hip_r.p[1])} cm above the floor`); set('Hip height', 'peak', `${r1(Wt.hip_r.p[1])} cm at the top, ${r1(Wout.hip_r.p[1])} cm walked out`);
 set('Walk-out', 'setup', `Feet ${A0} cm from the hip line at the top (feet x)`); set('Walk-out', 'peak', `${NSTEP} heel steps of ${STEP} cm per foot (feet ${r1(A0 + NSTEP * STEP)} cm); each foot lifts about ${LIFT} cm mid-step`);
 set('Tempo', 'setup', `Lying ${ph[0]} s; ${r1(ph[1] - ph[0])} s up`); set('Tempo', 'peak', `${r1(dt)} s per step out, ${r1(ph[3] - ph[2])} s hold, ${r1(di)} s per step in, ${r1(ph[5] - ph[4])} s down`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'kneeFlexion');
 console.log(`Glute Bridge Walk: feet ${A0} -> ${A0 + NSTEP * STEP}, rolls ${JSON.stringify(memo)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} stepping foot min ${footMin.toFixed(2)} peak knee ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'glute-bridge-walk', rep);

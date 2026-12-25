@@ -1,5 +1,5 @@
-// Barbell Zercher Bulgarian Split Squat (GymVisual #18135 "Barbell Zercher Bulgarian Split Squat (male)"; page not readable
-// here, movement from the name and standard coaching): the top of the left foot (laces) rests on the near end of a flat
+// Barbell Zercher Bulgarian Split Squat:
+// the top of the left foot (laces) rests on the near end of a flat
 // 45 cm bench behind, the right foot is planted about a leg length ahead. A barbell is cradled in the crooks of the elbows
 // (Zercher hold): elbows bent hard and forward-low, hands clasped in front of the chest, trunk tall. The pelvis drops until
 // the front thigh is about parallel, then rises. Both feet stay planted. The bar is a body-mounted barbell between the two

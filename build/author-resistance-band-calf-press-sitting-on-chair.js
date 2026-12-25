@@ -1,5 +1,5 @@
-// Resistance Band Calf Press Sitting on Chair (GymVisual 23808; movement reference only, the page could not be read, so
-// the movement follows the name and standard rehab coaching). Seated tall on a chair (seat and back drawn as boxes), the
+// Resistance Band Calf Press Sitting on Chair.
+// Seated tall on a chair (seat and back drawn as boxes), the
 // left foot flat on the floor (planted leg contact); the right leg out in front, knee almost straight, heel just off the
 // floor, its channels driven directly (leg contact weight 0). A band is looped round the ball of the right foot
 // (anchorJoint toe_r) and both hands hold its ends at the lap (two strands from the foot). The ankle goes from toes pulled

@@ -1,4 +1,4 @@
-// Smith Seated Single Arm Neutral Grip Shoulders Press (GymVisual; movement reference only, the page could not be read):
+// Smith Seated Single Arm Neutral Grip Shoulders Press:
 // seated tall on an upright bench (85 degree back pad; body and legs from the authored module seated-dumbbell-shoulder-
 // press) set sideways inside a Smith machine, so the bar runs fore and aft just outside the right shoulder (Smith prop
 // turned 90 degrees, rails in front of and behind the athlete). The right hand holds the bar with a neutral grip (palm
@@ -18,7 +18,7 @@ const F5 = require('./families/b5-bbpress');
 const ID = 'smith-seated-single-arm-neutral-grip-shoulders-press';
 const meta = B7.metaFrom({
   id: ID, name: 'Smith Seated Single Arm Neutral Grip Shoulders Press', base: 'seated-dumbbell-shoulder-press',
-  url: 'https://gymvisual.com/videos/23700-smith-seated-single-arm-neutral-grip-shoulders-press-male.html',
+  url: '',
   aliases: ['Smith one-arm seated neutral-grip shoulder press', 'Single-arm Smith machine hammer press, seated', 'Smith sideways one-arm overhead press'],
   uni: true, addStab: ['obliques_r', 'obliques_l'], keepLeft: ['obliques_l'],
   set: {

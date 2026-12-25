@@ -1,4 +1,4 @@
-// Power Sled Biceps Curl (GymVisual #6715; movement reference only, the page could not be read): standing tall facing a
+// Power Sled Biceps Curl: standing tall facing a
 // loaded power sled about 1.5 m away, feet about hip width (planted leg contacts), knees soft, leaning back very slightly
 // against the load. A strap handle in each hand (underhand), each strap running from the sled's front ring. The upper
 // arms stay pinned at the sides while the elbows curl the handles from the thighs to the shoulders against the straps,
@@ -14,7 +14,7 @@ const EQ = require('./families/equip');
 
 const ID = 'power-sled-biceps-curl';
 const meta = K.writeMeta({
-  id: ID, name: 'Power Sled Biceps Curl', url: 'https://gymvisual.com/animated-gifs/6715-power-sled-biceps-curl.html', noCable: true,
+  id: ID, name: 'Power Sled Biceps Curl', url: '', noCable: true,
   aliases: ['Sled strap curl', 'Standing sled curl with straps', 'Power sled curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Core'], equipment: ['Power sled', 'Strap handles'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow)', plane: 'Sagittal', camera: 'side',

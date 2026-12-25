@@ -1,5 +1,5 @@
-// Cable Split Stance Horizontal Pallof Press (GymVisual 23437; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): standing side-on to a cable tower, the pulley at chest height on the
+// Cable Split Stance Horizontal Pallof Press:
+// standing side-on to a cable tower, the pulley at chest height on the
 // athlete's right (authored right; the player mirrors), in a split stance (right foot forward, left foot back, knees soft;
 // planted leg contacts, b5-bandpush staggered base). Both hands hold the D-handle together against the middle of the chest
 // (attach wrist_r with wrist_l), press straight out to arm's length, hold square against the cable's turning pull, and

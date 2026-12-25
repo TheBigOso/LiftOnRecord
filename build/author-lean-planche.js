@@ -1,4 +1,4 @@
-// Lean Planche (GymVisual #22567; page not readable here, movement from the name and standard coaching): the planche lean.
+// Lean Planche: the planche lean.
 // From a high plank (hands about shoulder width, fingers turned out, arms locked, body in one line on the balls of the
 // feet), shift the whole body forward until the shoulders are well ahead of the hands, the ankles pointing as the feet
 // roll onto the toes; shoulders protracted and depressed, glutes and abdominals tight. Hold, then ease back to the plank.
@@ -11,7 +11,7 @@ const P = require('./families/b8-64');
 const ID = 'lean-planche';
 const both = P.M.both;
 const meta = P.meta({
-  id: ID, name: 'Lean Planche', url: 'https://gymvisual.com/videos/22567-lean-planche.html',
+  id: ID, name: 'Lean Planche', url: '',
   aliases: ['Planche lean', 'Pseudo planche lean', 'Straight-arm plank lean'],
   bodyPart: 'Waist (core) and shoulders', secondary: ['Front shoulders', 'Chest', 'Upper back (serratus)', 'Wrists and forearms'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound isometric (straight-arm shoulder flexion hold in a forward-leaning plank)', plane: 'Sagittal', side: 'bilateral',

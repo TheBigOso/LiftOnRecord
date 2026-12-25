@@ -1,4 +1,4 @@
-// 123 Back Drill (GymVisual #598413): three-cone triangle, facing forward the whole lap.
+// 123 Back Drill: three-cone triangle, facing forward the whole lap.
 // Cone 1 (apex) at the back, cone 3 front-right, cone 2 front-left (anticlockwise order, Physitrack).
 // Sprint 1 -> 3, lateral shuffle 3 -> 2, diagonal backpedal 2 -> 1, back into the start stance (seamless loop).
 // Footwork is authored as a footstep table: each foot strike is a leg contact with weight 1 and a constant

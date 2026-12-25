@@ -1,5 +1,5 @@
-// Seated Single Leg Curl on Chair (GymVisual #22971; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, hands holding the sides of the seat (planted), left foot flat. The
+// Seated Single Leg Curl on Chair:
+// sitting tall near the front of a chair, hands holding the sides of the seat (planted), left foot flat. The
 // right leg starts long in front with the heel just off the floor; bend the knee and draw the heel back under the
 // chair edge (hamstrings), then reach it forward again. The heel skims just above the floor; the right leg is FK.
 // Authored on the right (the player mirrors).
@@ -7,7 +7,7 @@ const L = require('./lib');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'seated-single-leg-curl-on-chair', name: 'Seated Single Leg Curl on Chair', url: 'https://gymvisual.com/videos/22971-seated-single-leg-curl-on-chair-male.html',
+  id: 'seated-single-leg-curl-on-chair', name: 'Seated Single Leg Curl on Chair', url: '',
   aliases: ['Seated heel drag', 'Chair hamstring curl', 'Seated knee flexion'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'], equipment: ['Chair'],
   mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['hamstrings_r'], synergist: ['calves_r'], stabilizer: ['core', 'hip_flexors_r', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['quads_r'] },

@@ -1,5 +1,5 @@
-// Barbell Squat (on knees) (GymVisual #7433; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a kneeling squat on a mat with the barbell across the upper back (high bar):
+// Barbell Squat (on knees):
+// a kneeling squat on a mat with the barbell across the upper back (high bar):
 // from tall kneeling (knees hip width, toes tucked), sit the hips back toward the heels with a flat back and a slight
 // forward lean, pause just above the heels, then drive the hips forward and up to tall kneeling, squeezing the glutes.
 // Bilateral. Built from the kneeling pulse author (tall-kneel base, thighs tipping back about the planted knees) with the
@@ -9,7 +9,7 @@ const G = require('./families/b8-42');
 
 const T = [0, 0.8, 2.2, 2.5, 3.6, 4.6];
 const meta = G.mkMeta('kneeling-pulse', {
-  id: 'barbell-squat-on-knees', name: 'Barbell Squat (on knees)', url: 'https://gymvisual.com/videos/7433-barbell-squat-on-knees.html',
+  id: 'barbell-squat-on-knees', name: 'Barbell Squat (on knees)', url: '',
   aliases: ['Kneeling barbell squat', 'Barbell kneeling squat', 'Kneeling back squat', 'Barbell squat on the knees'],
   exercise: { equipment: ['Barbell', 'Exercise mat', 'Squat rack (to set the bar)'], difficulty: 'Intermediate', bodyPart: 'Thighs', secondaryBodyParts: ['Hips (glutes)', 'Lower back'],
     muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], synergist: ['quads_r', 'quads_l', 'adductors_r', 'adductors_l', 'spinal_extensors_r', 'spinal_extensors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'upper_traps_r', 'upper_traps_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], lengthened: ['quads_r', 'quads_l'] } },

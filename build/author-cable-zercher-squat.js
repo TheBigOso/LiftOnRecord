@@ -1,5 +1,5 @@
-// Cable Zercher Squat (GymVisual 21628, male; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): a straight cable bar from a low pulley in front is cradled in the crooks of
+// Cable Zercher Squat:
+// a straight cable bar from a low pulley in front is cradled in the crooks of
 // the elbows (Zercher hold), hands clasped in front of the chest, elbows forward and down, trunk tall. Feet about
 // shoulder width, toes out; squat down to the thighs a little below parallel, the elbows passing just inside the knees,
 // then drive back up. Both feet planted. The bar is a body-mounted cable bar between the two elbow joints (attach

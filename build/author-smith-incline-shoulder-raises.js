@@ -1,5 +1,5 @@
-// Smith Incline Shoulder Raises (GymVisual #2242; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): lying on a 30 degree incline bench under the Smith bar, overhand grip about
+// Smith Incline Shoulder Raises:
+// lying on a 30 degree incline bench under the Smith bar, overhand grip about
 // shoulder width (46 cm between the bar grips), arms straight up over the shoulders. Only the shoulder blades move: they
 // pinch back (bar sinks a few cm down the rails), then reach forward around the ribs (scapular protraction), raising the
 // bar up the rails with the elbows straight; pause, lower under control. Body set-up from the Smith incline press
@@ -18,7 +18,7 @@ const timeline = { duration: D, fps: 60, loop: true, interpolation: 'monotoneCub
 const cur = (lo, hi) => [[0, lo], [0.8, lo], [1.8, hi], [2.4, hi], [3.8, lo], [D, lo]];
 const activation = { serratus_r: cur(0.2, 0.85), serratus_l: cur(0.2, 0.85), pec_r: cur(0.15, 0.35), pec_l: cur(0.15, 0.35), ant_deltoid_r: cur(0.25, 0.4), ant_deltoid_l: cur(0.25, 0.4), triceps_r: cur(0.25, 0.3), triceps_l: cur(0.25, 0.3), rhomboids_midtrap_r: cur(0.35, 0.15), rhomboids_midtrap_l: cur(0.35, 0.15), core: cur(0.2, 0.25) };
 const meta = F.meta('smith-incline-close-grip-bench-press', {
-  id: 'smith-incline-shoulder-raises', name: 'Smith Incline Shoulder Raises', url: 'https://gymvisual.com/animated-gifs/2242-smith-incline-shoulder-raises.html',
+  id: 'smith-incline-shoulder-raises', name: 'Smith Incline Shoulder Raises', url: '',
   aliases: ['Smith incline scapular protraction', 'Smith incline serratus press', 'Smith machine incline shoulder-blade raise'],
   exercise: {
     bodyPart: 'Back (shoulder blades; serratus anterior)', secondaryBodyParts: ['Chest', 'Front shoulders'], mechanics: 'Isolation (shoulder blade protraction / retraction)',

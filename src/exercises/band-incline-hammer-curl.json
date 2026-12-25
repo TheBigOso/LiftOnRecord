@@ -11,14 +11,6 @@
       "Resistance band incline neutral-grip curl",
       "Band incline bench hammer curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16992",
-      "title": "Band Incline Hammer Curl",
-      "url": "https://gymvisual.com/videos/16992-band-incline-hammer-curl.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Biceps",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Incline Hammer Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16992-band-incline-hammer-curl.html"
-      },
       {
         "id": "oliveira2009",
         "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

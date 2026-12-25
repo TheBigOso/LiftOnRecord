@@ -1,5 +1,5 @@
-// Dumbbell Kneeling Single Arm Shoulder Press (GymVisual #24103; page not readable here, movement from the name; its
-// sibling #24102 is the half-kneeling version, author-kneeling-single-arm-dumbbell-shoulder-press.js): tall kneeling on both
+// Dumbbell Kneeling Single Arm Shoulder Press:
+// tall kneeling on both
 // knees (thighs about vertical, toes tucked, knees on a pad), trunk tall, left hand on the hip. One dumbbell in the right
 // hand at the shoulder (palm forward, forearm vertical, elbow a little in front of the body) pressed straight up over the
 // shoulder to a nearly straight arm: 1.4 s up, 0.4 s at the top, 2 s down. Same arm solve as the half-kneeling author on

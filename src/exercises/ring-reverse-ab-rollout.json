@@ -11,14 +11,6 @@
       "Ring kneeling fallout",
       "Ring ab rollout from the knees"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15613",
-      "title": "Ring Reverse Ab Rollout",
-      "url": "https://gymvisual.com/videos/15613-ring-reverse-ab-rollout.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15613, Ring Reverse Ab Rollout, video (movement reference)",
-        "url": "https://gymvisual.com/videos/15613-ring-reverse-ab-rollout.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

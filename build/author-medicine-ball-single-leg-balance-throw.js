@@ -1,4 +1,4 @@
-// Medicine Ball Single Leg Balance Throw (GymVisual #21984; page not read, movement from the name): standing on the left
+// Medicine Ball Single Leg Balance Throw: standing on the left
 // leg (planted, soft knee) with the right knee lifted in front (hip and knee bent), a 24 cm medicine ball held in both hands
 // at the chest, elbows down. Push the ball out explosively in a chest pass to arm's length (the release point is drawn; the
 // ball stays between the hands), hold the follow-through, bring it back to the chest, keeping the balance on one leg.

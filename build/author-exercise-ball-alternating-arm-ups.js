@@ -1,5 +1,5 @@
-// Exercise Ball Alternating Arm Ups (GymVisual #21082; page not readable here, movement from the name and standard
-// coaching): face down over a 55 cm exercise ball with it under the belly, legs long and a little apart, toes on the
+// Exercise Ball Alternating Arm Ups:
+// face down over a 55 cm exercise ball with it under the belly, legs long and a little apart, toes on the
 // floor, trunk about level, hands just off the floor in front of the ball. Lift the straight right arm forward until it
 // is in line with the body (thumb up), hold, lower; then the left arm. The body stays still on the ball. Prone pose:
 // b8-49.js proneBall (abdomen resting on the ball top, toes on the floor, solved once); only the arms move. Bilateral,

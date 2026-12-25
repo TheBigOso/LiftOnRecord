@@ -1,4 +1,4 @@
-// Grasshopper Push up (GymVisual #1967; page not readable here, movement from the name and standard coaching): push-up
+// Grasshopper Push up: push-up
 // from a high plank (hands a little wider than the shoulders, on the balls of the feet). After each push-up, at the top
 // one knee is drawn forward under the body and across toward the opposite elbow (hip flexion with adduction, the hips
 // piking up a little), then returned; the next push-up is followed by the other knee. Both sides in one loop. Palms
@@ -14,7 +14,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'grasshopper-push-up';
 const meta = F.meta({
-  id: ID, name: 'Grasshopper Push up', url: 'https://gymvisual.com/animated-gifs/1967-grasshopper-push-up.html',
+  id: ID, name: 'Grasshopper Push up', url: '',
   aliases: ['Grasshopper push-up', 'Cross-body knee push-up', 'Push-up with knee to opposite elbow'], bodyPart: 'Waist (obliques, abs) and chest', secondary: ['Chest', 'Arms (triceps)', 'Hip flexors', 'Shoulders'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate', mechanics: 'Compound (push-up plus hip flexion and trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter', props: [C.MAT],
   muscles: { target: ['core', ...F.both('obliques', 'pec')], synergist: F.both('triceps', 'ant_deltoid', 'hip_flexors'), stabilizer: F.both('serratus', 'glute_max', 'quads', 'adductors'), lengthened: [] },

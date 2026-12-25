@@ -1,11 +1,11 @@
-// Leg Bench Side Bridge (GymVisual #4404; page not readable here, movement from the name and standard coaching): forearm
+// Leg Bench Side Bridge: forearm
 // side bridge on the right forearm (elbow under the shoulder) with both feet stacked up on a flat bench, body in one
 // straight line, top arm resting along the side. The hips lower a few centimetres toward the mat (side bend) and lift back
 // up to the straight line, short hold at the top; two dips per loop. The right forearm and both feet (on the bench) stay
 // planted. Body solver from author-elbow-to-knee-decline-side-plank.js (place(): the planted elbow stays on its mat point).
 const F = require('./families/b7-29');
 const meta = F.meta({
-  id: 'leg-bench-side-bridge', name: 'Leg Bench Side Bridge', url: 'https://gymvisual.com/animated-gifs/4404-leg-bench-side-bridge.html',
+  id: 'leg-bench-side-bridge', name: 'Leg Bench Side Bridge', url: '',
   aliases: ['Feet-elevated side plank', 'Decline side bridge', 'Side plank with feet on a bench'],
   bodyPart: 'Waist (obliques)', secondary: ['Hips (gluteus medius)', 'Core', 'Shoulders'], equipment: ['Flat bench', 'Exercise mat', 'Body weight'],
   difficulty: 'Intermediate', mechanics: 'Isolation (lateral trunk flexion against gravity, isometric hold)', plane: 'Frontal', laterality: 'Unilateral', side: 'right',

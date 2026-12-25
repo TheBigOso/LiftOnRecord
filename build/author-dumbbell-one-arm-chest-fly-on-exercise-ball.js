@@ -1,5 +1,5 @@
-// Dumbbell One Arm Chest Fly on Exercise Ball (GymVisual #3058, page not readable here: movement from the name and standard
-// coaching). Upper back and head-neck supported on a stability ball, hips lifted level with the knees (table top), feet
+// Dumbbell One Arm Chest Fly on Exercise Ball.
+// Upper back and head-neck supported on a stability ball, hips lifted level with the knees (table top), feet
 // flat and hip width. One dumbbell held straight up over the right shoulder, palm in, elbow soft; the left hand rests on
 // the stomach. The arm opens out to the side in a wide arc until it is about level with the trunk (palm up), then closes
 // back over the chest while the hips stay up and level. Family build/families/b8-43-ball.js. Authored on the right.
@@ -7,7 +7,7 @@ const B = require('./families/b8-43');
 const BB = require('./families/b8-43-ball');
 const { S } = B;
 const meta = B.meta({
-  id: 'dumbbell-one-arm-chest-fly-on-exercise-ball', name: 'Dumbbell One Arm Chest Fly on Exercise Ball', url: 'https://gymvisual.com/animated-gifs/3058-dumbbell-one-arm-chest-fly-on-exercise-ball.html',
+  id: 'dumbbell-one-arm-chest-fly-on-exercise-ball', name: 'Dumbbell One Arm Chest Fly on Exercise Ball', url: '',
   aliases: ['Single-arm stability ball dumbbell fly', 'One-arm Swiss ball chest fly'],
   bodyPart: 'Chest (pectoralis major)', secondary: ['Shoulders (front deltoid)', 'Core (obliques)', 'Hips (glutes)'], equipment: ['Dumbbell (one)', 'Stability ball'],
   difficulty: 'Intermediate', mechanics: 'Isolation (horizontal adduction)', plane: 'Transverse', laterality: 'Unilateral (switch sides)', side: 'right',

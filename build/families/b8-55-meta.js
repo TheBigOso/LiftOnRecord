@@ -1,11 +1,11 @@
 // Batch 8, package b8-55: metadata derived from the closest existing module (same author engine, so the kinematics rows,
 // timeline and activation curves line up) through the b7-36 derive() helper; each spec rewrites the names, reference,
 // equipment, cues, mistakes and anything else that differs. Run `node build/families/b8-55-meta.js [id ...]`; the authors
-// fill the measured kinematics rows. GymVisual is a movement reference only: the pages could not be read here.
+// fill the measured kinematics rows. The outside reference is a movement reference only: the pages could not be read here.
 const { derive } = require('./b7-36-meta');
 const SPECS = [
   {
-    id: 'safety-bar-lunge', base: 'barbell-front-rack-lunge', name: 'Safety Bar Lunge', url: 'https://gymvisual.com/videos/25631-safety-bar-lunge.html',
+    id: 'safety-bar-lunge', base: 'barbell-front-rack-lunge', name: 'Safety Bar Lunge', url: '',
     aliases: ['Safety squat bar lunge', 'SSB forward lunge', 'Safety bar step lunge'],
     equipment: ['Safety squat bar', 'Squat rack'],
     cues: ['Unrack the safety bar: yoke on the upper traps, handles in front of the chest held with the elbows down, chest tall.', 'Brace and take a long step forward with the right foot, heel first.', 'Drop straight down until the front knee is about 90 degrees and the back knee is just above the floor; trunk stays upright.', 'Drive through the front heel and step back to standing.', 'Stand tall and reset; alternate legs or finish the set on one side.'],
@@ -18,7 +18,7 @@ const SPECS = [
     dropKin: ['Front rack'], kin: { 'Bar position': { norm: 'Yoke on the upper traps, handles in front of the chest, elbows down; the cambered bar rides with the trunk (clinical opinion)' }, 'Trunk inclination': { norm: 'Upright; more lean shifts work to the hip extensors (Farrokhi 2008)', sources: ['farrokhi2008'] } },
   },
   {
-    id: 'safety-bar-split-squat', base: 'barbell-low-split-squat', name: 'Safety Bar Split Squat', url: 'https://gymvisual.com/videos/25648-safety-bar-split-squat.html',
+    id: 'safety-bar-split-squat', base: 'barbell-low-split-squat', name: 'Safety Bar Split Squat', url: '',
     aliases: ['Safety squat bar split squat', 'SSB split squat', 'Safety bar static lunge'],
     equipment: ['Safety squat bar', 'Squat rack'],
     cues: ['Safety bar yoke on the upper traps, handles in front of the chest held with the elbows down. Take a long split stance, right foot forward and flat, left heel up on the ball of the foot, feet hip width apart sideways.', 'Brace and drop the hips straight down, trunk upright.', 'Front knee about 90 degrees, back knee just off the floor, front heel down.', 'Drive through the front foot to stand back up; breathe out as you rise.', 'Stand tall in the split stance, re-brace, repeat, then switch legs.'],
@@ -29,7 +29,7 @@ const SPECS = [
     kin: { 'Front knee flexion': { norm: 'About 90 degrees at the bottom (clinical opinion)' } },
   },
   {
-    id: 'safety-bar-elevated-heel-squat', base: 'barbell-elevated-heel-squat', name: 'Safety Bar Elevated Heel Squat', url: 'https://gymvisual.com/animated-gifs/10249-safety-bar-elevated-heel-squat.html',
+    id: 'safety-bar-elevated-heel-squat', base: 'barbell-elevated-heel-squat', name: 'Safety Bar Elevated Heel Squat', url: '',
     aliases: ['Heels-elevated safety squat bar squat', 'SSB heel-raised squat', 'Safety bar squat on a heel wedge'],
     equipment: ['Safety squat bar', 'Heel block (plates or wedge)'],
     cues: ['Safety bar yoke on the upper traps, handles in front of the chest held with the elbows down. Heels on a low block, balls of the feet on the floor, feet about hip width, toes nearly straight.', 'Brace and sit straight down: knees travel well forward over the toes, trunk stays upright.', 'Hips below the knees, heels pressed into the block, back flat.', 'Drive up through the whole foot, chest leading; breathe out as you pass the hardest part.', 'Stand tall, re-brace.'],
@@ -41,7 +41,7 @@ const SPECS = [
     replace: [[/barbell/gi, 'safety bar']],
   },
   {
-    id: 'hanging-toes-to-bar', base: 'hanging-knees-to-elbows', name: 'Hanging Toes to Bar', url: 'https://gymvisual.com/videos/11267-hanging-toes-to-bar.html',
+    id: 'hanging-toes-to-bar', base: 'hanging-knees-to-elbows', name: 'Hanging Toes to Bar', url: '',
     aliases: ['Toes to bar', 'T2B', 'Hanging toes-to-bar raise'],
     cues: ['Hang from the bar with a wide overhand grip, arms straight.', 'Pull the shoulder blades down and press the bar toward the thighs (lats on).', 'Lift the nearly straight legs and curl the pelvis so the feet travel up toward the bar.', 'Touch the toes to the bar between the hands and pause.', 'Lower slowly to the hang without swinging.'],
     phaseLabels: [null, null, 'Legs up', 'Toes to the bar'],
@@ -52,7 +52,7 @@ const SPECS = [
     replace: [[/knees travel up to the elbows/g, 'feet travel up to the bar']],
   },
   {
-    id: 'kneeling-pike-push-up-on-bench', base: 'pike-push-up', name: 'Kneeling Pike Push-up (on Bench)', url: 'https://gymvisual.com/videos/18690-kneeling-pike-push-up-on-bench-female.html',
+    id: 'kneeling-pike-push-up-on-bench', base: 'pike-push-up', name: 'Kneeling Pike Push-up (on Bench)', url: '',
     aliases: ['Knees-on-bench pike push-up', 'Elevated kneeling pike press', 'Bench kneeling pike push-up'],
     equipment: ['Body weight', 'Flat bench'], difficulty: 'Intermediate',
     cues: ['Kneel with the shins on a flat bench, hands on the floor shoulder width in front of it, hips high over the hands so the trunk points down; head between the arms.', 'Breathe in and bend the elbows back toward the bench, lowering the top of the head toward the floor a little in front of the hands.', 'Head just above the floor, hips still high: hands and head form a triangle.', 'Breathe out and press the floor away until the arms are straight.', 'Keep the hips high over the hands, then go again.'],
@@ -63,7 +63,7 @@ const SPECS = [
     props: [],
   },
   {
-    id: 'bench-dip-with-legs-on-bench', base: 'bench-dip', bilateral: true, name: 'Bench Dip with Legs on Bench', url: 'https://gymvisual.com/videos/25935-bench-dip-with-legs-on-bench.html',
+    id: 'bench-dip-with-legs-on-bench', base: 'bench-dip', bilateral: true, name: 'Bench Dip with Legs on Bench', url: '',
     aliases: ['Feet-elevated bench dip', 'Bench dip, feet on a bench', 'Two-bench dip'],
     equipment: ['Body weight', 'Flat bench (x2)'], difficulty: 'Intermediate',
     cues: ['Hands on the edge of one bench beside the hips, fingers forward; heels up on a second bench in front, legs nearly straight; arms straight.', 'Breathe in and bend the elbows straight back, lowering the hips close to the bench.', 'Stop when the upper arms are about parallel to the floor; shoulders down, chest open.', 'Breathe out and push through the palms to straighten the arms.', 'Arms straight but not locked; shoulders away from the ears; repeat.'],

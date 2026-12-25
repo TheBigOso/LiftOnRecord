@@ -1,4 +1,4 @@
-// Reverse Plank Leg Lift (GymVisual #22514; page not readable here, movement from the name and standard coaching).
+// Reverse Plank Leg Lift.
 // Reverse plank on a mat: hands flat on the mat a little outside and slightly toward the feet from the shoulders, fingers
 // pointing toward the feet (planted), arms straight, heels on the mat (planted), hips lifted so the body is one straight
 // line from the shoulders to the heels, face up. Keeping the hips up, lift the straight right leg, pause, lower it to its

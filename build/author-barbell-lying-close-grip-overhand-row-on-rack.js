@@ -1,5 +1,5 @@
-// Barbell Lying Close Grip Overhand Row on Rack (GymVisual #12199; page not readable here, movement from the name and
-// standard coaching): lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the pad,
+// Barbell Lying Close Grip Overhand Row on Rack:
+// lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the pad,
 // chin past the end, legs straight; overhand grip with the hands close together (32 cm between the handle centres, inside
 // shoulder width). Each rep starts with the bar on the rack's safety pins under straight arms, rows it up with the elbows
 // driving back close to the sides of the bench until it touches the underside of the bench below the lower chest,

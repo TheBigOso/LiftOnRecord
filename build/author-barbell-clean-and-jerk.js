@@ -1,4 +1,4 @@
-// Barbell Clean and Jerk (GymVisual #11458; page not readable here, movement from the name and standard coaching): power
+// Barbell Clean and Jerk: power
 // clean from the floor and a power jerk. Feet hip width, toes out 8 degrees, planted throughout (heels rise in the jumps);
 // overhand grip just outside the shoulders (58 cm between the handle centres). Clean as in author-barbell-clean-and-press
 // (first pull with the back angle held, jump, pull under, quarter-squat catch on the front of the shoulders, stand). Jerk:

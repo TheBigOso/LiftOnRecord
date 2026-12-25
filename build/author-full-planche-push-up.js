@@ -1,4 +1,4 @@
-// Full Planche Push-up (GymVisual #13334; page not readable here, movement from the name and standard coaching): a push-up
+// Full Planche Push-up: a push-up
 // held in a full planche on the floor. Palms flat by the waist with the fingers turned back and out, arms straight, the
 // body straight and level with the feet off the floor and the shoulders far in front of the hands; bend the elbows back
 // along the body and lower the level body until the chest is close to the floor, then press back up without piking.

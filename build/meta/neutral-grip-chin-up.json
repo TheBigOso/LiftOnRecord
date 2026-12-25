@@ -7,14 +7,6 @@
    "Shoulder-width neutral-grip pull-up",
    "Hammer-grip chin-up on parallel handles"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18773",
-   "title": "Neutral Grip Chin-up",
-   "url": "https://gymvisual.com/videos/18773-neutral-grip-chin-up-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats) and arms (biceps, brachialis)",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18773, Neutral Grip Chin-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18773-neutral-grip-chin-up-male.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

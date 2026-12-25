@@ -11,14 +11,6 @@
       "High-to-low dumbbell chop",
       "Standing dumbbell chop"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18794",
-      "title": "Dumbbell Wood Chop (male)",
-      "url": "https://gymvisual.com/videos/18794-dumbbell-wood-chop-male.html",
-      "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (high-to-low diagonal chop with one dumbbell in both hands).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18794, Dumbbell Wood Chop (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/18794-dumbbell-wood-chop-male.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

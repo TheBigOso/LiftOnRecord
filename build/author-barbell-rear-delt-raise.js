@@ -1,4 +1,4 @@
-// Barbell Rear Delt Raise (GymVisual "Barbell Rear Delt Raise", movement reference only): feet hip width and planted, soft
+// Barbell Rear Delt Raise: feet hip width and planted, soft
 // knees, hip hinge with a flat back until the trunk is about 18 degrees above level; wide overhand grip (hands well outside
 // the shoulders). From straight arms hanging under the shoulders, the elbows lift out wide to the sides (upper arms about
 // 80-90 degrees from the trunk) until they are level with the back, the forearms hanging about vertical and the bar rising

@@ -11,14 +11,6 @@
       "Cable bar Zercher squat",
       "Low-pulley Zercher squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21628",
-      "title": "Cable Zercher Squat (male)",
-      "url": "https://gymvisual.com/videos/21628-cable-zercher-squat-male.html",
-      "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (straight cable bar from a low pulley held in the elbow crooks, squat).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -176,11 +168,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21628, Cable Zercher Squat (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/21628-cable-zercher-squat-male.html"
-      },
       {
         "id": "zawadka2020",
         "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

@@ -1,4 +1,4 @@
-// Superman Floor Touch (GymVisual #16022; page not readable here, movement from the name and standard coaching): prone on
+// Superman Floor Touch: prone on
 // a mat, arms straight overhead, legs straight. Lift the arms, chest and legs into the superman (spine and hip extension,
 // neck long); holding the chest and legs up, lower the straight arms until the hands touch the mat in front, lift them
 // back level with the head, touch again, then lower everything. Built from author-superman.js (same prone solve, root
@@ -9,7 +9,7 @@ const { R, V, Q, rig, clone } = L;
 const P = require('./families/prone');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('superman', {
-  id: 'superman-floor-touch', name: 'Superman Floor Touch', url: 'https://gymvisual.com/videos/16022-superman-floor-touch-male.html',
+  id: 'superman-floor-touch', name: 'Superman Floor Touch', url: '',
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 1.8, to: 2.4, label: 'Hands touch the mat' }],
   breathing: { pattern: 'Exhale as you lift, breathe lightly while the hands touch down and lift, inhale as you lower.', cadence: 'About 1 s up, two 1.2 s floor touches, 0.8 s down' },
   rx: { reps: '6-10', tempo: '1 s up, 2 touches, 1 s down', progression: 'More touches per lift, then light plates in the hands' },
@@ -115,7 +115,7 @@ set('Spine extension', 'setup', '0°'); set('Spine extension', 'peak', `${deg(-m
 set('Hip extension', 'setup', `${deg(m0.hip)}`); set('Hip extension', 'peak', `${deg(m1.hip)}`);
 set('Shoulder flexion', 'setup', `${deg(m0.elev)} (arms overhead, hands on the mat)`); set('Shoulder flexion', 'peak', `${deg(m1.elev)} lifted; ${deg(poses.touch.ch.shoulder_r.elev)} with the hands touching the mat`);
 set('Tempo', 'setup', '1 s relaxed'); set('Tempo', 'peak', '1 s up, two 1.2 s floor touches, 0.8 s down');
-ex.exercise.reference.note = P.NOTE;
+
 require('./families/b6-14').fitMeasure(ex, 'hipFlexion', 3);
 console.log(`Superman Floor Touch: wrote ${L.write(ex)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(6)} chest=${m.chest.toFixed(1)} hands=${m.hands.toFixed(1)} feet=${m.feet.toFixed(1)} knee=${m.knee.toFixed(1)} head=${m.head.toFixed(1)} spine=${m.spine.toFixed(1)} hip=${m.hip} elev=${m.elev} pron=${poses[n].ch.wrist_r.pron} min=${m.min.y.toFixed(2)}(${m.min.id}) rootY=${poses[n].root.pos[1]}`); }

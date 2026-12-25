@@ -1,5 +1,5 @@
-// Weighted Decline Twist Sit-up (GymVisual 17139, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Lying on a 25-degree decline bench, feet hooked under the roller (planted
+// Weighted Decline Twist Sit-up.
+// Lying on a 25-degree decline bench, feet hooked under the roller (planted
 // contacts), a plate hugged flat against the chest with the hands at 3 and 9 o'clock. Sit up, turn the chest and plate to
 // the right at the top, turn back to the middle and roll down slowly. Authored turning right; the player mirrors it for the
 // next rep. Trunk keys from g3-benches declineSitup (sit-up keys plus a twisted top), plate grip as the g3-benches 45-degree

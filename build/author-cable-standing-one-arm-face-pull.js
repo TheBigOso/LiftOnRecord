@@ -1,4 +1,4 @@
-// Cable Standing One Arm Face Pull (GymVisual 13750; movement reference only, page not readable): standing tall facing a
+// Cable Standing One Arm Face Pull: standing tall facing a
 // cable pulley set a little above eye level, feet hip width (planted leg contacts), knees soft, left hand on the hip. The
 // right hand holds a D-handle with a neutral grip (palm in). From the arm long toward the pulley, the elbow travels out
 // and back at about shoulder height while the shoulder blade draws back, and the hand finishes beside the right side of
@@ -10,7 +10,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-standing-one-arm-face-pull';
 const meta = P.meta({
-  id: ID, name: 'Cable Standing One Arm Face Pull', url: 'https://gymvisual.com/videos/13750-cable-standing-one-arm-face-pull.html',
+  id: ID, name: 'Cable Standing One Arm Face Pull', url: '',
   aliases: ['Single-arm cable face pull', 'One-arm face pull (D-handle)', 'Unilateral standing face pull'],
   bodyPart: 'Shoulders (rear deltoid, rotator cuff)', secondary: ['Upper back'], equipment: ['Cable machine (pulley at face height)', 'D-handle'],
   mechanics: 'Compound (pull)', plane: 'Transverse', uni: true,

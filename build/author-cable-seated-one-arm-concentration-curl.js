@@ -1,4 +1,4 @@
-// Cable Seated One Arm Concentration Curl (GymVisual 14788; movement reference only, page not readable): seated on the end
+// Cable Seated One Arm Concentration Curl: seated on the end
 // of a flat bench facing a low pulley, feet wide and flat (planted leg contacts), trunk leaning forward from the hips. The
 // back of the right upper arm, just above the elbow, is braced against the inside of the right thigh; the left hand rests
 // on the left thigh. The right hand holds a D-handle (cable attachment 'handle'); the cable runs forward and down to a

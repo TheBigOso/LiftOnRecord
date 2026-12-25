@@ -1,5 +1,5 @@
-// Barbell Banded Romanian Deadlift (GymVisual #10205; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a barbell Romanian deadlift with a resistance band looped over each
+// Barbell Banded Romanian Deadlift:
+// a barbell Romanian deadlift with a resistance band looped over each
 // end of the bar (on the sleeve, just inside the plates) and run down under the feet, so the band tension rises as the bar
 // rises. Stand tall with the bar in front of the thighs, overhand grip just outside the legs (50 cm between the handle
 // centres), feet hip width. Unlock the knees (about 20 degrees, then fixed), push the hips back with a flat back and slide

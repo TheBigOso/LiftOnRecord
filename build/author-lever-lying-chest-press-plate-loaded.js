@@ -1,4 +1,4 @@
-// Lever Lying Chest Press (plate loaded) (GymVisual; movement reference only, the page could not be read): lying on a
+// Machine Lying Chest Press (plate loaded): lying on a
 // flat bench (same lying base as the barbell bench press: head, upper back and buttocks on the pad, feet planted) under a
 // plate-loaded iso-lateral press (prop kind 'lever_machine', type chest_press with no seat or back pad, plates on the
 // horns). The levers pivot behind the head, so the handles ride an arc from beside the middle of the chest up and a little
@@ -22,4 +22,4 @@ const R = G3.arcPress(meta, {
   partSkip: {},
 });
 G3.kinPress(R, { grip: 'Palms down on horizontal handles', top: 'with the arms extended', bottom: 'with the hands beside the chest', rows: { Bench: ['Head, upper back and buttocks on the bench, feet flat', 'Unchanged'] }, tempo: ['Pause 0.5 s with the arms long', '2 s down, 0.3 s pause, 1.3 s press'] });
-console.log(G3.summary('Lever Lying Chest Press (plate loaded)', R));
+console.log(G3.summary('Machine Lying Chest Press (plate loaded)', R));

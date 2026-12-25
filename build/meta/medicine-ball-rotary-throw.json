@@ -7,14 +7,6 @@
    "Side toss",
    "Rotational med ball wall throw"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18015",
-   "title": "Medicine Ball Rotary Throw",
-   "url": "https://gymvisual.com/videos/18015-medicine-ball-rotary-throw-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18015, Medicine Ball Rotary Throw, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18015-medicine-ball-rotary-throw-male.html"
-   },
    {
     "id": "ikeda2009",
     "title": "Ikeda, Miyatsuji, Kawabata, Fuchimoto and Ito 2009, analysis of trunk muscle activity in the side medicine-ball throw (J Strength Cond Res 23(8):2231-2240)",

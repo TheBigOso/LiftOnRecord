@@ -1,4 +1,4 @@
-// Dumbbell Split Jerk (GymVisual #1170512): dumbbells racked on the shoulders (neutral grip), feet hip width. Dip (a short
+// Dumbbell Split Jerk: dumbbells racked on the shoulders (neutral grip), feet hip width. Dip (a short
 // knee bend with an upright trunk), drive up hard onto the balls of the feet, then split the feet (right foot forward
 // flat, left foot back on its ball) while punching the dumbbells overhead to straight arms. Hold the split with the
 // dumbbells locked out, recover (front foot steps back, back foot steps up) to stand with the dumbbells overhead, then

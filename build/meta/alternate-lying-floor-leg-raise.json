@@ -7,14 +7,6 @@
    "Alternating straight-leg raise",
    "Supine alternating leg lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "976",
-   "title": "Alternate Lying Floor Leg Raise",
-   "url": "https://gymvisual.com/videos/976-alternate-lying-floor-leg-raise.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors) and waist",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 976, Alternate Lying Floor Leg Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/976-alternate-lying-floor-leg-raise.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,5 +1,5 @@
-// Cable Kneeling Pulldown (GymVisual 24397, Cable Kneeling Pulldown (version 3); movement reference only, page not
-// readable): tall kneeling on a mat facing a high pulley, knees about hip width under the hips, toes tucked (planted leg
+// Cable Kneeling Pulldown:
+// tall kneeling on a mat facing a high pulley, knees about hip width under the hips, toes tucked (planted leg
 // contacts). A lat bar (cable attachment 'bar', 120 cm) held overhand a little wider than the shoulders (about 52 cm
 // between the grip points). From the arms long, reaching up toward the pulley (shoulders lifted), the shoulder blades
 // draw down and the bar comes down in front of the face to the upper chest, the elbows sweeping down and slightly back,

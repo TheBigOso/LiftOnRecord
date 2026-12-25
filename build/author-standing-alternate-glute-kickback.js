@@ -1,5 +1,5 @@
-// Standing Alternate Glute Kickback (GymVisual #24720; page not readable here, movement from the name and standard
-// coaching): stand tall, feet hip width, hands on the hips. Shift onto the left leg and kick the right leg straight back
+// Standing Alternate Glute Kickback:
+// stand tall, feet hip width, hands on the hips. Shift onto the left leg and kick the right leg straight back
 // (hip extension about 18 degrees, knee soft, the trunk tipping forward only a little), squeeze, return and set the foot
 // down; then the same with the left leg. Both legs in one loop (alternating, no support). The right-leg kick is built with
 // gear-g3attach standLeg (left leg planted, hands on the hips); the left-leg kick is its mirror (core-b mirror). Between
@@ -10,7 +10,7 @@ const G = require('./families/gear-g3attach');
 const CB = require('./families/core-b');
 
 const meta = F.meta({
-  id: 'standing-alternate-glute-kickback', name: 'Standing Alternate Glute Kickback', url: 'https://gymvisual.com/videos/24720-standing-alternate-glute-kickback-male.html',
+  id: 'standing-alternate-glute-kickback', name: 'Standing Alternate Glute Kickback', url: '',
   aliases: ['Alternating standing kickbacks', 'Standing alternating hip extension', 'Free-standing glute kickback, alternating'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Core', 'Balance'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip extension)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

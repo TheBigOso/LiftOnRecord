@@ -11,14 +11,6 @@
       "Wide overhand pull-up",
       "Wide pull-up on a bar"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2897",
-      "title": "Wide Grip Pull-Up",
-      "url": "https://gymvisual.com/videos/2897-wide-grip-pull-up.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2897, Wide Grip Pull-Up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/2897-wide-grip-pull-up.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

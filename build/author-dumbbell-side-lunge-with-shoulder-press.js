@@ -1,5 +1,5 @@
-// Dumbbell Side Lunge with Shoulder Press (GymVisual #10939, animated GIF; page not readable here, movement from the name
-// and standard coaching): stand tall, feet together, a dumbbell racked at each shoulder (palms forward, elbows under the
+// Dumbbell Side Lunge with Shoulder Press:
+// stand tall, feet together, a dumbbell racked at each shoulder (palms forward, elbows under the
 // wrists). Step wide to the right and sit the hips back over the right foot (right knee about 85 degrees, left leg
 // straight, both heels down), push back to the middle and stand, then press both dumbbells overhead and lower them to the
 // shoulders. Lunge keys from author-side-lunge.js (lunge.js family) with the arms racked; press keys from
@@ -67,6 +67,6 @@ set('Straight leg', 'setup', `≈${Math.round(F.kneeOf(Ws, 'l'))}°`); set('Stra
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Shoulder elevation', 'setup', `≈${Math.round(S2.humElev(Ws))}° racked`); set('Shoulder elevation', 'peak', `≈${Math.round(S2.humElev(F.fk(poses.pr_top)))}° pressed`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step out 0.6 s, 1.2 s down, 0.3 s pause, 0.85 s up, step in 0.65 s; press 1.2 s up, 1.4 s down');
-ex.exercise.reference.note = H.NOTE;
+
 console.log(`${meta.exercise.name}: clear ${JSON.stringify(scan.clear)} jump ${JSON.stringify(scan.jump)} wide ${JSON.stringify(wideTop.root)} bottom ${JSON.stringify(bottom.root)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}  hipL ${JSON.stringify(poses.bottom.ch.hip_l)}`);
 if (rep.slide > 0.05 || scan.clear.d < -0.5) { console.error('FAIL: planted foot slides or dumbbell clearance'); process.exitCode = 1; }

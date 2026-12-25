@@ -1,4 +1,4 @@
-// Incline Elbow Plank (GymVisual #18354; page not readable here, movement from the name and standard coaching): the
+// Incline Elbow Plank: the
 // forearm plank with the forearms on a 45 cm flat bench. Forearms flat and parallel on the bench, elbows under the
 // shoulders; start with the knees on the floor (toes tucked), lift the knees into one straight line from the shoulders to
 // the ankles on the balls of the feet, hold about 9 s with steady breathing, lower the knees. Built from
@@ -8,7 +8,7 @@ const { R, V, Q, rig, clone } = L;
 const P = require('./families/prone');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('front-plank', {
-  id: 'incline-elbow-plank', name: 'Incline Elbow Plank', url: 'https://gymvisual.com/videos/18354-incline-elbow-plank-male.html',
+  id: 'incline-elbow-plank', name: 'Incline Elbow Plank', url: '',
   guides: [{ id: 'elbowAngle', kind: 'jointAngle', joint: 'elbow_r', normBand: [80, 100], label: 'Elbows under shoulders, about 90' }],
   aliases: ['Incline forearm plank', 'Bench forearm plank', 'Elevated elbow plank'],
   equipment: ['Body weight', 'Flat bench'], difficulty: 'Beginner',
@@ -105,7 +105,7 @@ set('Hip flexion', 'setup', deg(mk.hip)); set('Hip flexion', 'peak', deg(mp.hip)
 set('Knee flexion', 'setup', deg(mk.knee)); set('Knee flexion', 'peak', deg(mp.knee));
 set('Trunk angle', 'setup', deg(mk.trunk)); set('Trunk angle', 'peak', deg(mp.trunk));
 set('Tempo', 'setup', 'Set up in the plank'); set('Tempo', 'peak', '9 s hold with breathing settles');
-ex.exercise.reference.note = P.NOTE;
+
 require('./families/b6-14').fitMeasure(ex, 'kneeFlexion', 3);
 meta.props[0].center = [r3((E.r[0] + WT.r[0]) / 2 + 2), 0, 0]; ex.props = meta.props;
 console.log(`Incline Elbow Plank: wrote ${L.write(ex)}`);

@@ -11,14 +11,6 @@
       "Smith calf raise on a block",
       "Smith machine deficit calf raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2519",
-      "title": "Smith Calf Raise (with block)",
-      "url": "https://gymvisual.com/animated-gifs/2519-smith-calf-raise-with-block.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2519, Smith Calf Raise (with block), animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2519-smith-calf-raise-with-block.html"
-      },
       {
         "id": "kinoshita2023",
         "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

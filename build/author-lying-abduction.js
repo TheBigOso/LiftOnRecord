@@ -1,4 +1,4 @@
-// Lying Abduction (GymVisual #24135; page not readable here, movement from the name and standard coaching): supine on a
+// Lying Abduction: supine on a
 // mat, palms planted by the hips (arm contacts), both straight legs raised to about vertical. The legs open out to the
 // sides into a wide V, pause, and squeeze back together over the hips; two reps per loop. The pelvis and trunk stay
 // still. Bilateral and symmetric.

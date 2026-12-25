@@ -1,5 +1,5 @@
-// Elevanted Pike Push-up from deficit with parallettes (GymVisual #18433; page not read, movement from the name; the
-// catalogue spells "Elevated" as "Elevanted"): the feet on a box (balls of the feet on its top edge, heels up), the hands
+// Elevanted Pike Push-up from deficit with parallettes:
+// the feet on a box (balls of the feet on its top edge, heels up), the hands
 // on two low parallettes a little wider than the shoulders (palms on the bars, planted), hips piked high with straight
 // legs. The elbows bend back toward the feet and the head lowers between the parallettes until it is below hand level
 // (the deficit), then the arms press back to straight. Bilateral. Adapted from author-pike-push-up.js: every key is solved

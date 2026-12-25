@@ -3,24 +3,24 @@
 const G = require('./g3-meta');
 
 const REF = {
-  'diamond-push-up-against-wall': ['17111', 'https://gymvisual.com/videos/17111-diamond-push-up-against-wall-male.html', 'Diamond Push-up against wall (male)'],
-  'frog-crunch-2': ['18835', 'https://gymvisual.com/videos/18835-frog-crunch-male.html', 'Frog Crunch (male)'],
-  'vertical-leg-raise-on-parallel-bars': ['13494', 'https://gymvisual.com/animated-gifs/13494-vertical-leg-raise-on-parallel-bars-male.html', 'Vertical Leg Raise (on parallel bars) (male)'],
-  'seated-twist-straight-arm': ['9797', 'https://gymvisual.com/videos/9797-seated-twist-straight-arm-male.html', 'Seated Twist (Straight Arm) (male)'],
-  'side-plank-pull': ['15160', 'https://gymvisual.com/videos/15160-side-plank-pull-male.html', 'Side Plank Pull (male)'],
-  'standing-ab-twist': ['11848', 'https://gymvisual.com/videos/11848-standing-ab-twist-male.html', 'Standing Ab Twist (male)'],
-  'standing-side-bend-bent-arm': ['9278', 'https://gymvisual.com/videos/9278-standing-side-bend-bent-arm-male.html', 'Standing Side Bend (bent arm) (male)'],
-  'bottoms-up': ['14629', 'https://gymvisual.com/videos/14629-bottoms-up-male.html', 'Bottoms-up (male)'],
-  'front-plank-toe-tap': ['8966', 'https://gymvisual.com/videos/8966-front-plank-toe-tap-male.html', 'Front Plank Toe Tap (male)'],
-  'lying-ab-press': ['21369', 'https://gymvisual.com/videos/21369-lying-ab-press-male.html', 'Lying Ab Press (male)'],
-  'plank-row': ['20137', 'https://gymvisual.com/videos/20137-plank-row-male.html', 'Plank Row (male)'],
-  'russian-twist-chop': ['18100', 'https://gymvisual.com/videos/18100-russian-twist-chop-male.html', 'Russian Twist Chop (male)'],
-  'scissors-advanced': ['12861', 'https://gymvisual.com/videos/12861-scissors-advanced-male.html', 'Scissors (advanced) (male)'],
-  'sitting-side-crunch': ['13043', 'https://gymvisual.com/videos/13043-sitting-side-crunch-male.html', 'Sitting Side Crunch (male)'],
-  'sitting-windshield-wipers': ['13044', 'https://gymvisual.com/videos/13044-sitting-windshield-wipers-male.html', 'Sitting Windshield Wipers (male)'],
-  'side-floor-tap-plank': ['19311', 'https://gymvisual.com/videos/19311-side-floor-tap-plank-male.html', 'Side Floor Tap Plank (male)'],
-  'side-plank-raise': ['18442', 'https://gymvisual.com/videos/18442-side-plank-raise-male.html', 'Side Plank Raise (male)'],
-  'standing-side-crunch': ['14680', 'https://gymvisual.com/videos/14680-standing-side-crunch-male.html', 'Standing Side Crunch (male)'],
+  'diamond-push-up-against-wall': ['', '', 'Diamond Push-up against wall (male)'],
+  'frog-crunch-2': ['', '', 'Frog Crunch (male)'],
+  'vertical-leg-raise-on-parallel-bars': ['', '', 'Vertical Leg Raise (on parallel bars) (male)'],
+  'seated-twist-straight-arm': ['', '', 'Seated Twist (Straight Arm) (male)'],
+  'side-plank-pull': ['', '', 'Side Plank Pull (male)'],
+  'standing-ab-twist': ['', '', 'Standing Ab Twist (male)'],
+  'standing-side-bend-bent-arm': ['', '', 'Standing Side Bend (bent arm) (male)'],
+  'bottoms-up': ['', '', 'Bottoms-up (male)'],
+  'front-plank-toe-tap': ['', '', 'Front Plank Toe Tap (male)'],
+  'lying-ab-press': ['', '', 'Lying Ab Press (male)'],
+  'plank-row': ['', '', 'Plank Row (male)'],
+  'russian-twist-chop': ['', '', 'Russian Twist Chop (male)'],
+  'scissors-advanced': ['', '', 'Scissors (advanced) (male)'],
+  'sitting-side-crunch': ['', '', 'Sitting Side Crunch (male)'],
+  'sitting-windshield-wipers': ['', '', 'Sitting Windshield Wipers (male)'],
+  'side-floor-tap-plank': ['', '', 'Side Floor Tap Plank (male)'],
+  'side-plank-raise': ['', '', 'Side Plank Raise (male)'],
+  'standing-side-crunch': ['', '', 'Standing Side Crunch (male)'],
 };
 const MAT = { id: 'mat', kind: 'mat', center: [0, 0, 0], size: [190, 0.6, 62] };
 const STOP = 'Stop if sharp pain, numbness or tingling occurs.';
@@ -362,6 +362,6 @@ function build(id) {
   if (s.cameraPresets) Object.assign(m.camera.presets, s.cameraPresets);
   return m;
 }
-function write(id) { const fs = require('fs'), path = require('path'); const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(m, null, 1)); return m; }
+function write(id) { const fs = require('fs'), path = require('path'); const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); return m; }
 if (require.main === module) { const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SPECS); for (const id of ids) { write(id); console.log('meta', id); } }
 module.exports = { SPECS, REF, build, write, MAT, STOP, BP, SIDE_PLANK_SAFETY, SUPINE_SAFETY, STAND_SAFETY };

@@ -1,4 +1,4 @@
-// Dumbbell Reverse Wrist Curl (GymVisual #038512, Dumbbell Reverse Wrist Curl): seated on the end of a flat bench, feet
+// Dumbbell Reverse Wrist Curl: seated on the end of a flat bench, feet
 // flat (planted leg contacts), forearms along the tops of the thighs with the palms down and the wrists just past the
 // knees (same seated base as the wrist curl, measured on the skinned mesh). The forearms stay still; only the wrists
 // move: from flexion (hands hanging down) to extension (knuckles lifted), pause, slow lower. Bilateral.

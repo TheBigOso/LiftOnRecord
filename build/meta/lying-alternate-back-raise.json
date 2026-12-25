@@ -7,14 +7,6 @@
    "Prone opposite arm and leg raise",
    "Prone alternating back extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20165",
-   "title": "Lying Alternate Back Raise",
-   "url": "https://gymvisual.com/videos/20165-lying-alternate-back-raise-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (spinal extensors)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20165, Lying Alternate Back Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20165-lying-alternate-back-raise-male.html"
-   },
    {
     "id": "kim2014",
     "title": "Kim et al. 2014, selective activation of lumbar paraspinal muscles during exercises in the prone position (J Phys Ther Sci 26(8):1223-1224)",

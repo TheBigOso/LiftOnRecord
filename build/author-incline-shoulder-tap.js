@@ -1,4 +1,4 @@
-// Incline Shoulder Tap (GymVisual #7481, page not readable; movement from the name and standard coaching): a high plank
+// Incline Shoulder Tap: a high plank
 // with the hands on the edge of a 45 cm bench (shoulder width, arms straight) and the feet on the balls on the floor a little
 // wider than the hips. The right hand lifts and taps the left shoulder while the body shifts a little onto the left hand,
 // then returns; then the left hand taps the right shoulder. Hips stay level. Bilateral, alternating. Plank keys from push.js
@@ -16,7 +16,7 @@ const ID = 'incline-shoulder-tap';
 const BENCH_H = 45, BENCH_W = 30, BENCH_L = 110, HAND_X = 29, HAND_Z = 21, EDGE_IN = 4;
 const bench = { id: 'bench', kind: 'bench', center: [HAND_X - EDGE_IN + BENCH_W / 2, 0, 0], size: [BENCH_W, BENCH_H, BENCH_L] };
 const meta = F8.spec({
-  id: ID, name: 'Incline Shoulder Tap', url: 'https://gymvisual.com/videos/7481-incline-shoulder-tap.html', camera: 'threeQuarter',
+  id: ID, name: 'Incline Shoulder Tap', url: '', camera: 'threeQuarter',
   aliases: ['Hands-elevated shoulder taps', 'Bench plank shoulder tap', 'Incline plank shoulder taps'], bodyPart: 'Chest', secondary: ['Waist (abdominals, obliques)', 'Shoulders'],
   equipment: ['Body weight', 'Bench or box'], difficulty: 'Beginner', mechanics: 'Isometric (anti-rotation plank) with alternating arm lifts', plane: 'Transverse', laterality: 'Bilateral, alternating',
   muscles: { target: ['core', 'obliques*'], synergist: ['serratus*', 'ant_deltoid*', 'pec*', 'triceps*'], stabilizer: ['glute_max*', 'glute_med*', 'rhomboids_midtrap*', 'quads*'] },

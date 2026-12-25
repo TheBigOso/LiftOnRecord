@@ -1,5 +1,5 @@
-// Band Lying Reverse Grip Pressdown (GymVisual #12057, movement reference only; page not readable, so the movement follows
-// the name and standard coaching: the triceps pressdown done lying on the back). Lying on the back on a mat, knees bent and
+// Band Lying Reverse Grip Pressdown.
+// Lying on the back on a mat, knees bent and
 // feet flat, head toward a rack. A band looped round the rack upright behind the head, a little above floor level, is
 // held in both hands, underhand (palms toward the head). The upper arms lie along the floor at the sides and stay still;
 // only the elbows move: from about 90 degrees (forearms pointing up) the elbows straighten until the hands are beside the
@@ -14,7 +14,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'band-lying-reverse-grip-pressdown', name: 'Band Lying Reverse Grip Pressdown', url: 'https://gymvisual.com/animated-gifs/12057-band-lying-reverse-grip-pressdown.html',
+  id: 'band-lying-reverse-grip-pressdown', name: 'Band Lying Reverse Grip Pressdown', url: '',
   aliases: ['Supine band reverse-grip triceps pressdown', 'Lying underhand band triceps extension to the hips', 'Floor band reverse pressdown'], bodyPart: 'Upper arms (triceps)', secondary: ['Forearms'],
   equipment: ['Resistance band', 'Rack upright (band anchor behind the head)', 'Mat'], mechanics: 'Isolation (elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['triceps_r', 'triceps_l'], synergist: [], stabilizer: ['lats_r', 'lats_l', 'forearm_flexors_r', 'forearm_flexors_l', 'core'] },

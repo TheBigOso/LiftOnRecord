@@ -1,5 +1,5 @@
-// Cable High Pulley Overhead Tricep Extension (GymVisual 3734, Cable High Pulley Overhead Tricep Extension; movement
-// reference only, page not readable): standing facing away from a high pulley, feet about hip width (planted leg
+// Cable High Pulley Overhead Tricep Extension:
+// standing facing away from a high pulley, feet about hip width (planted leg
 // contacts), knees soft, trunk leaning forward about 25 degrees from the hips. A rope (cable attachment 'rope') in both
 // hands, palms facing; the upper arms point forward and up beside the head (about 45 degrees forward of vertical, elbows
 // about shoulder width) and stay still while only the elbows bend, letting the rope draw the hands back behind the head,

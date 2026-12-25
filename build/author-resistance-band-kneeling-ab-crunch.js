@@ -1,4 +1,4 @@
-// Resistance Band Kneeling Ab Crunch (GymVisual 12414; movement reference only, page not readable): tall kneeling on a
+// Resistance Band Kneeling Ab Crunch: tall kneeling on a
 // mat facing a power rack (both knees down, toes tucked: planted leg contacts), a resistance band looped high on the near
 // upright, one strand in each hand, the hands held beside the temples. Keeping the hips over the knees, the athlete curls
 // the trunk down, ribs toward the pelvis (spine flexion with a small pelvic tilt), elbows travelling toward the thighs,
@@ -14,7 +14,7 @@ const K = require('./families/b7-06');
 const B5 = require('./families/b5-bandcore');
 const ID = 'resistance-band-kneeling-ab-crunch';
 const meta = K.writeMeta({
-  id: ID, name: 'Resistance Band Kneeling Ab Crunch', url: 'https://gymvisual.com/animated-gifs/12414-resistance-band-kneeling-ab-crunch.html',
+  id: ID, name: 'Resistance Band Kneeling Ab Crunch', url: '',
   aliases: ['Band kneeling crunch', 'Kneeling banded crunch', 'Resistance band kneeling cable-style crunch'],
   bodyPart: 'Waist (rectus abdominis)', secondary: ['Waist (obliques)'], equipment: ['Resistance band', 'Power rack upright (band anchor)', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (spine flexion)', plane: 'Sagittal', noCable: true,
@@ -67,7 +67,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: ph.crunch.start, pose: 'top' }, .
 const ex = H.module_(meta, contacts, poses, keyframes);
 const rk = B5.uprightX(95, 0, { toward: 1, hookY: 150 }), ANCHOR = rk.anchor(185);
 ex.props = [{ id: 'mat', kind: 'mat', center: [0, 0, 0], size: [80, 0.6, 60] }, rk.prop, B5.band('band', { joint: 'wrist_r', with: 'wrist_l' }, ANCHOR)];
-{ const pk = require('./families/b6-08').measurePeak(ex), m = ex.checks.measure; m.min = Math.floor(pk - 6); m.max = Math.ceil(pk + 6); const fs = require('fs'), f = require('path').join(__dirname, `meta/${ID}.json`), mj = JSON.parse(fs.readFileSync(f, 'utf8')); mj.checks.measure = { ...m }; fs.writeFileSync(f, JSON.stringify(mj, null, 1)); }
+{ const pk = require('./families/b6-08').measurePeak(ex), m = ex.checks.measure; m.min = Math.floor(pk - 6); m.max = Math.ceil(pk + 6); const fs = require('fs'), f = require('path').join(__dirname, `meta/${ID}.json`), mj = JSON.parse(fs.readFileSync(f, 'utf8')); mj.checks.measure = { ...m }; fs.writeFileSync(f, JSON.stringify(require('./clean-meta')(mj), null, 1)); }
 
 // loop checks: knees and feet planted, floor, channel jumps, band strands clear of the body, hands clear of the head,
 // elbows clear of the thighs

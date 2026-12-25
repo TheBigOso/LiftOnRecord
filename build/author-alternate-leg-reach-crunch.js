@@ -1,4 +1,4 @@
-// Alternate Leg Reach Crunch (GymVisual #17839; page not readable here, movement from the name and standard coaching):
+// Alternate Leg Reach Crunch:
 // supine on a mat, legs long, arms overhead on the mat. The straight right leg rises toward vertical while the head and
 // shoulders curl straight up (no twist) and both hands reach up along the raised leg toward the foot (they reach the
 // shin: with a straight leg the toes are out of reach for most people); squeeze, lower; then the left leg. The pelvis

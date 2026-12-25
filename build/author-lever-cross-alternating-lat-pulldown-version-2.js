@@ -1,4 +1,4 @@
-// Lever Cross Alternating Lat Pulldown (VERSION 2) (GymVisual; movement reference only, the page could not be read): the
+// Machine Cross Alternating Lat Pulldown (VERSION 2): the
 // frontal-plane lever pulldown of author-lever-cross-lat-pulldown.js (seated, thighs under the roller, each arm on a
 // fore-aft axle above and outside its shoulder; handles start high and close together over the head) worked one arm at a
 // time, alternating: the right handle is pulled down and out to beside the shoulder and returned while the left arm
@@ -17,8 +17,8 @@ const PH = [['setup', 'Hands crossed overhead', 0, 0.5, 'natural'], ['pullR', 'R
   ['pullL', 'Left arm pulls down and out', 3.9, 5.2, 'exhale'], ['squeezeL', 'Squeeze (left)', 5.2, 5.5, 'hold'], ['returnL', 'Left handle back up and in', 5.5, 7.3, 'inhale'], ['reset', 'Stretch', 7.3, 7.8, 'natural']];
 const D = 7.8, BB = [0, 0.5, 1.8, 2.2, 4.2, 4.7];
 const meta = B7.metaFrom({
-  id: 'lever-cross-alternating-lat-pulldown-version-2', name: 'Lever Cross Alternating Lat Pulldown (VERSION 2)', base: 'lever-cross-lat-pulldown',
-  url: 'https://gymvisual.com/videos/25616-lever-cross-alternating-lat-pulldown-version-2-male.html',
+  id: 'lever-cross-alternating-lat-pulldown-version-2', name: 'Machine Cross Alternating Lat Pulldown (VERSION 2)', base: 'lever-cross-lat-pulldown',
+  url: '',
   aliases: ['Alternating iso-lateral crossover pulldown', 'Alternating frontal-plane lever pulldown', 'One-arm-at-a-time converging lat pulldown'],
   set: {
     'exercise.laterality': 'Bilateral, alternating',
@@ -82,4 +82,4 @@ set('Lever', 'setup', `Axles ${r1(piv[1] - S[1])} cm above and ${r1(piv[2] - S[2
 set('Alternation', 'setup', 'Both arms long overhead'); set('Alternation', 'peak', 'Right rep, then left rep; the resting arm holds its handle overhead');
 set('Tempo', 'setup', 'Pause 0.5 s with the arms long'); set('Tempo', 'peak', 'Each arm: 1.3 s down, 0.3 s squeeze, 1.8 s up');
 G3.fillDash(ex);
-console.log(`Lever Cross Alternating Lat Pulldown (VERSION 2): wrote ${L.write(ex)}\n  pivot ${piv} A1 ${A1} grip ${arms.worstGrip}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Cross Alternating Lat Pulldown (VERSION 2): wrote ${L.write(ex)}\n  pivot ${piv} A1 ${A1} grip ${arms.worstGrip}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

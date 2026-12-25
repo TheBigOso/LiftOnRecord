@@ -12,14 +12,6 @@
       "Front-loaded dumbbell lunge",
       "Dumbbell goblet step lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18602",
-      "title": "Dumbbell Goblet Lunge",
-      "url": "https://gymvisual.com/videos/18602-dumbbell-goblet-lunge.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18602, Dumbbell Goblet Lunge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18602-dumbbell-goblet-lunge.html"
-      },
       {
         "id": "lopez2023",
         "title": "López-de-Celis, Labata-Lezaun et al. 2023, effect of load distribution on trunk muscle activity with lunge exercises in amateur athletes (Healthcare 11(6):916)",

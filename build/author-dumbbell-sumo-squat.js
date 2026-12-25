@@ -1,4 +1,4 @@
-// Dumbbell Sumo Squat (GymVisual #232212): wide stance (ankle centres 60 cm, about 1.6x shoulder width), toes out 30
+// Dumbbell Sumo Squat: wide stance (ankle centres 60 cm, about 1.6x shoulder width), toes out 30
 // degrees, one dumbbell hanging upright between the legs with its top plate squeezed between the palms (arms long, palms
 // facing each other). 2 s down to thighs about parallel with the knees pushed out over the toes and the trunk fairly upright,
 // short pause, 1.2 s up. Both feet planted (constant IK targets). Bilateral.
@@ -20,7 +20,7 @@ const { ex, report: r, contacts, poses } = F.author({
     { t: 3.0, pose: 'bottomSettle' }, { t: 3.2, pose: 'bottom' }, { t: 3.8, pose: 'rise50' }, { t: 4.4, pose: 'stand' }, { t: 6, pose: 'stand' }],
 }, meta);
 ex.props = [B.heldProp('r', 'end', K.SUMO_OFFSET)];
-ex.exercise.reference.note = K.NOTE;
+
 const HOLDS = [{ side: 'r', grip: 'end', offset: K.SUMO_OFFSET }];
 // the left hand squeezes the other side of the top plate: its hand/forearm are left out (the right ones always are)
 const rep = K.scan(ex, { holds: HOLDS, planted: ['leg_r', 'leg_l'], skip: (s, id) => /^(hand|thumb|forearm)_l$/.test(id) });

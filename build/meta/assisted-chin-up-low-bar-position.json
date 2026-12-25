@@ -7,14 +7,6 @@
    "Seated low-bar chin-up",
    "Heel-supported chin-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21113",
-   "title": "Assisted Chin-up (low bar position)",
-   "url": "https://gymvisual.com/videos/21113-assisted-chin-up-low-bar-position.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21113, Assisted Chin-up (low bar position), video (movement reference)",
-    "url": "https://gymvisual.com/videos/21113-assisted-chin-up-low-bar-position.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

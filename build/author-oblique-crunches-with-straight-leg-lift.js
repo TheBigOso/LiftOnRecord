@@ -1,5 +1,5 @@
-// Oblique Crunches with Straight Leg Lift (GymVisual #8017; page not readable here, movement from the name and standard
-// coaching): supine on a mat, both legs long on the floor, fingertips behind the head with the elbows wide. Lift the
+// Oblique Crunches with Straight Leg Lift:
+// supine on a mat, both legs long on the floor, fingertips behind the head with the elbows wide. Lift the
 // straight right leg toward vertical while curling up and turning the upper trunk so the left elbow reaches toward the
 // right knee; lower the leg and the shoulders together, then repeat with the left leg and the right elbow. The resting
 // leg stays long on the mat. Bilateral, alternating (the left rep is the mirror of the right). Built on b8-59 lieSeq.
@@ -8,7 +8,7 @@ const { V, r1 } = L;
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'oblique-crunches-with-straight-leg-lift', name: 'Oblique Crunches with Straight Leg Lift', url: 'https://gymvisual.com/videos/8017-oblique-crunches-with-straight-leg-lift.html',
+  id: 'oblique-crunches-with-straight-leg-lift', name: 'Oblique Crunches with Straight Leg Lift', url: '',
   aliases: ['Cross crunch with straight leg raise', 'Single straight-leg oblique crunch', 'Elbow to straight-leg crunch'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Trunk flexion with rotation plus single-leg hip flexion', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides', side: 'bilateral',

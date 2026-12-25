@@ -1,5 +1,5 @@
-// Bar Band Kneeling Incline Press (GymVisual 11159, animated GIF; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching). Tall kneeling on a mat, knees hip width, toes tucked (planted leg
+// Bar Band Kneeling Incline Press.
+// Tall kneeling on a mat, knees hip width, toes tucked (planted leg
 // contacts, b5-cablepush tallKneel), facing away from a rack. A light bar is held overhand in both hands a little wider
 // than the shoulders; a band runs from each end of the bar back to a rack upright behind, low (about hip height), so the
 // band pulls back and down. From the bar at the upper chest (elbows about 45 degrees from the trunk), the bar is pressed
@@ -17,7 +17,7 @@ const B8 = require('./families/b8-36');
 const ID = 'bar-band-kneeling-incline-press';
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = B8.meta({
-  id: ID, name: 'Bar Band Kneeling Incline Press', url: 'https://gymvisual.com/animated-gifs/11159-bar-band-kneeling-incline-press.html',
+  id: ID, name: 'Bar Band Kneeling Incline Press', url: '',
   aliases: ['Kneeling band bar incline press', 'Band bar kneeling incline chest press', 'Tall-kneeling resistance band bar press'],
   bodyPart: 'Chest', secondary: ['Shoulders (front)', 'Upper Arms (triceps)'], equipment: ['Band bar (light bar)', 'Resistance band (two)', 'Rack (band anchor)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (shoulder flexion and horizontal adduction, elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

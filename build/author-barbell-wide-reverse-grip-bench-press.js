@@ -1,5 +1,5 @@
-// Barbell Wide Reverse Grip Bench Press (GymVisual #22800; page not readable here, movement from the name and standard
-// coaching): lying face up on a flat bench (the bench-press base: glutes on the seat, upper back and head on the pad,
+// Barbell Wide Reverse Grip Bench Press:
+// lying face up on a flat bench (the bench-press base: glutes on the seat, upper back and head on the pad,
 // shoulder blades back and down, feet planted). Underhand (supinated) grip clearly wider than the shoulders (66 cm between
 // the handle centres), palms toward the face, thumbs pointing out. From straight arms over the shoulders the bar lowers to
 // the bottom of the chest with the elbows about 35 degrees out from the trunk, touches lightly and is pressed back up over

@@ -1,5 +1,5 @@
-// Decline Cross Sit-up (GymVisual 21525, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching: the cross-arm sit-up on a decline board). Lying on a 25-degree decline bench (gear pack
+// Decline Cross Sit-up.
+// Lying on a 25-degree decline bench (gear pack
 // decline_bench), head toward the low end, knees bent, feet hooked under the ankle roller (planted contacts), arms crossed
 // on the chest. Curl up and sit up until the chest comes toward the thighs, pause, roll back down slowly. Trunk keys and
 // board fit from g3-benches declineSitup (as author-decline-sit-up.js); the crossed arms are fixed in the chest frame

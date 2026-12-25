@@ -1,4 +1,4 @@
-// Cable Standing Y raises (with rope attachment) (GymVisual #19212, movement reference only; the page could not be read):
+// Cable Standing Y raises (with rope attachment):
 // standing tall facing a low pulley, feet hip width (planted leg contacts), knees soft. The hands hold the two rope ends
 // (thumbs up, palms facing in) with the rope pulled apart as far as it goes, about 56 cm between the hands, kept constant
 // (the hands stay on the rope ends). From the hands in front of the thighs the straight arms (soft, fixed elbows) rise
@@ -18,7 +18,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-standing-y-raises-with-rope-attachment';
 const meta = M.meta({
-  id: ID, name: 'Cable Standing Y raises (with rope attachment)', url: 'https://gymvisual.com/videos/19212-cable-standing-y-raises-with-rope-attachment-male.html',
+  id: ID, name: 'Cable Standing Y raises (with rope attachment)', url: '',
   aliases: ['Standing rope Y raise', 'Low-pulley rope Y raise', 'Cable rope overhead Y raise'], bodyPart: 'Shoulders (deltoids, lower trapezius)', secondary: ['Upper back (trapezius)', 'Serratus anterior', 'Core'], equipment: ['Cable machine (low pulley)', 'Rope attachment'],
   mechanics: 'Isolation (shoulder flexion and elevation)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], synergist: ['upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], stabilizer: ['infraspinatus_r', 'infraspinatus_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

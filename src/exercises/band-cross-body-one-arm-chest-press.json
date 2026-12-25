@@ -11,14 +11,6 @@
       "One-arm band crossover press",
       "Band across-body chest press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9447",
-      "title": "Band Cross Body One Arm Chest Press",
-      "url": "https://gymvisual.com/videos/9447-band-cross-body-one-arm-chest-press-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Cross Body One Arm Chest Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9447-band-cross-body-one-arm-chest-press-male.html"
-      },
       {
         "id": "andersen2010",
         "title": "Andersen, Andersen, Mortensen, Poulsen, Bjornlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

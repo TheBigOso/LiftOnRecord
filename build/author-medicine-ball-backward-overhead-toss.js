@@ -1,5 +1,5 @@
-// Medicine Ball Backward Overhead Toss (GymVisual #22150, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing with the feet a little wider than the shoulders (planted),
+// Medicine Ball Backward Overhead Toss:
+// standing with the feet a little wider than the shoulders (planted),
 // a medicine ball held in both hands at the chest. Swing the ball down between the knees in a deep hip hinge and squat
 // (flat back), then extend the hips, knees and trunk explosively, swinging the straight arms up and back so the ball
 // leaves the hands overhead and slightly behind the head (the release point is drawn; the ball stays between the hands).
@@ -9,7 +9,7 @@ const { L, H, G } = B7;
 const { V, r1 } = L;
 const ID = 'medicine-ball-backward-overhead-toss';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Backward Overhead Toss', url: 'https://gymvisual.com/videos/22150-medicine-ball-backward-overhead-toss-male.html', refTitle: 'Medicine Ball Backward Overhead Toss',
+  id: ID, name: 'Medicine Ball Backward Overhead Toss', url: '', refTitle: 'Medicine Ball Backward Overhead Toss',
   aliases: ['Backward medicine ball throw', 'Overhead back toss', 'Med ball scoop toss backward'], bodyPart: 'Hips', secondary: ['Thighs', 'Shoulders', 'Back'], equipment: ['Medicine ball'],
   mechanics: 'Compound (power)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: [...G.both('glute_max'), ...G.both('hamstrings')], synergist: [...G.both('quads'), ...G.both('spinal_extensors'), ...G.both('ant_deltoid'), ...G.both('calves')], stabilizer: ['core', ...G.both('upper_traps')], lengthened: [] },

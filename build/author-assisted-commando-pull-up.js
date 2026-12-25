@@ -1,4 +1,4 @@
-// Assisted Commando Pull up (GymVisual #10897; movement reference only, the page could not be read): the commando
+// Assisted Commando Pull up: the commando
 // pull-up (author-commando-pull-up.js: the bar turned to run front to back over the head, neutral close staggered grip,
 // pull up with the head passing the right side of the bar, lower, then the left side) performed kneeling on the
 // counterweighted knee pad of an assisted pull-up machine. The upper body is the commando module's motion unchanged
@@ -20,7 +20,7 @@ const base = clone(require('../src/exercises/commando-pull-up.json'));
 const ph = base.timeline.phases;
 const cues = ['Kneel on the assist pad, hands close and staggered on the front-to-back bar (palms facing), arms long.', 'Set the shoulders down and back without bending the elbows.', 'Breathe out and pull up, bringing the head past the right side of the bar.', 'Chin above the bar on the right; brief hold.', 'Lower under control to the centre hang.', 'Pause in the hang with the shoulders set.', 'Pull up again, the head passing the left side of the bar.', 'Chin above the bar on the left; brief hold.', 'Lower under control.', 'Hang, then repeat.'];
 const meta = K.writeMeta({
-  id: ID, name: 'Assisted Commando Pull up', url: 'https://gymvisual.com/animated-gifs/10897-assisted-commando-pull-up.html', noCable: true,
+  id: ID, name: 'Assisted Commando Pull up', url: '', noCable: true,
   aliases: ['Machine-assisted commando pull-up', 'Kneeling assisted commando chin-up', 'Counterweight commando pull-up'],
   bodyPart: 'Back (lats)', secondary: ['Biceps', 'Waist (obliques)', 'Forearms'], equipment: ['Assisted pull-up machine (knee pad)', 'Pull-up bar (front to back)'],
   difficulty: 'Intermediate', mechanics: 'Compound', plane: 'Multiplanar', camera: 'threeQuarter',

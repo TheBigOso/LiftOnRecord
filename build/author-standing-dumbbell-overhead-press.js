@@ -1,4 +1,4 @@
-// Standing Dumbbell Overhead Press (GymVisual #042612): standing tall, feet about hip width (planted leg contacts), knees
+// Standing Dumbbell Overhead Press: standing tall, feet about hip width (planted leg contacts), knees
 // soft. Dumbbells at shoulder height with the elbows under the wrists and a little in front of the body (scapular plane),
 // palms forward; press up and slightly in to nearly straight arms (about 1.5 s), short pause, lower in about 2 s.
 // Bilateral, a dumbbell in each hand (handle grip). Press path shared with the seated press (family b4-shoulders2.js).

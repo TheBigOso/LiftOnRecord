@@ -11,14 +11,6 @@
       "Isometric one-leg glute bridge",
       "Straight-leg single bridge hold"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16288",
-      "title": "Single Straight Leg Glute Bridge Hold",
-      "url": "https://gymvisual.com/videos/16288-single-straight-leg-glute-bridge-hold-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16288, Single Straight Leg Glute Bridge Hold, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16288-single-straight-leg-glute-bridge-hold-male.html"
-      },
       {
         "id": "lehecka2017",
         "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

@@ -1,4 +1,4 @@
-// Dumbbell Cossack Squats (GymVisual "Dumbbell Cossack Squats", version 2, movement reference only): the cossack squat with
+// Dumbbell Cossack Squats: the cossack squat with
 // one dumbbell held upright against the chest (both hands cupping the top plate, elbows down; b3-legs gobletArms, solved in
 // the upper-trunk frame so the hold follows the pelvis tilt and side bend). Very wide stance (ankle centres 92 cm), toes out
 // 20 degrees. Sit down over the right foot (right knee about 105, heel down; the pelvis tilts 18 degrees down toward it and the

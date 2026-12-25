@@ -1,4 +1,4 @@
-// Cable Half Kneeling External Rotation Press (GymVisual 19960; movement reference only, page not readable): half
+// Cable Half Kneeling External Rotation Press: half
 // kneeling (right knee down under the hip, toes tucked; left foot flat in front, knee at about 90 degrees: both legs
 // planted) facing a pulley set at shoulder height, trunk tall, left hand on the hip. The right hand holds a D-handle with
 // the upper arm out at shoulder height in the scapular plane and the elbow bent 90 degrees, forearm pointing at the
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-half-kneeling-external-rotation-press';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Half Kneeling External Rotation Press', url: 'https://gymvisual.com/videos/19960-cable-half-kneeling-external-rotation-press-male.html',
+  id: ID, name: 'Cable Half Kneeling External Rotation Press', url: '',
   aliases: ['Half-kneeling cable 90/90 external rotation to press', 'Cable Cuban press, half kneeling, one arm', 'Half-kneeling cable rotate and press'],
   bodyPart: 'Shoulders (rotator cuff, deltoids)', secondary: ['Upper back (trapezius)', 'Core', 'Hips (stability)'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (rotate and press)', plane: 'Multiplanar', uni: true,

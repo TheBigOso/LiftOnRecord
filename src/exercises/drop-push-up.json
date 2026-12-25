@@ -12,14 +12,6 @@
       "Plyometric drop push-up",
       "Shock push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "3047",
-      "title": "Drop Push Up",
-      "url": "https://gymvisual.com/animated-gifs/3047-drop-push-up.html",
-      "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Plyometrics",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -187,11 +179,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #3047, Drop Push Up, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/3047-drop-push-up.html"
-      },
       {
         "id": "koch2012",
         "title": "Koch, Riemann and Davies 2012, ground reaction force patterns in plyometric push-ups (J Strength Cond Res 26(8):2220-2227)",

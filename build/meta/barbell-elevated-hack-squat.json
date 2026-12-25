@@ -7,14 +7,6 @@
    "Barbell hack squat on a heel block",
    "Elevated-heel hack squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21877",
-   "title": "Barbell Elevated Hack Squat",
-   "url": "https://gymvisual.com/videos/21877-barbell-elevated-hack-squat-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -186,11 +178,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Elevated Hack Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21877-barbell-elevated-hack-squat-male.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

@@ -1,4 +1,4 @@
-// Dumbbell Lying Rear Delt Row (GymVisual #5289, page not readable here): lying face down on a flat bench raised so the
+// Dumbbell Lying Rear Delt Row: lying face down on a flat bench raised so the
 // arms can hang (bench top BENCH_H cm), chest on the pad with the chin just past its end, legs straddling the bench with
 // the balls of the feet planted on the floor. The dumbbells hang under the shoulders with a pronated grip (palms toward
 // the feet, handles across the body); the elbows pull up and out wide, in line with the shoulders, until the upper arms
@@ -65,7 +65,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [bench.prop, B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['pelvis', 'ankle_r', 'ankle_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen'] });
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);

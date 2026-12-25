@@ -1,5 +1,5 @@
-// Dumbbell Russian Twist Close Grip Shoulder Press Sit-up (GymVisual #23153, movement reference only; the page could not
-// be read): lying on the back, knees bent, feet flat and anchored, two dumbbells held together in front of the chest and
+// Dumbbell Russian Twist Close Grip Shoulder Press Sit-up:
+// lying on the back, knees bent, feet flat and anchored, two dumbbells held together in front of the chest and
 // chin (neutral grip, plates touching). Sit up; at the top turn the trunk to the right and to the left (Russian twist,
 // dumbbells riding with the chest), come back to the middle, sit tall and press both dumbbells overhead; lower them to
 // the chin and roll back down. Bilateral. Body keys: the library sit-up (src/exercises/sit-up.json) with the Russian
@@ -7,7 +7,7 @@
 // closePressKeys), carried by the trunk (b8-20.js situpPress).
 const B = require('./families/b8-20');
 B.situpPress({
-  id: 'dumbbell-russian-twist-close-grip-shoulder-press-sit-up', name: 'Dumbbell Russian Twist Close Grip Shoulder Press Sit-up', url: 'https://gymvisual.com/videos/23153-dumbbell-russian-twist-close-grip-shoulder-press-sit-up.html',
+  id: 'dumbbell-russian-twist-close-grip-shoulder-press-sit-up', name: 'Dumbbell Russian Twist Close Grip Shoulder Press Sit-up', url: '',
   aliases: ['Sit-up, Russian twist and close-grip press', 'Dumbbell sit-up twist press', 'Sit-up twist to overhead press'],
   bodyPart: 'Waist (abdominals, obliques)', secondary: ['Shoulders (front deltoids)', 'Upper arms (triceps)', 'Hip flexors'], equipment: ['Dumbbell (two)', 'Exercise mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (trunk flexion and rotation plus overhead press)', plane: 'Multiplanar', laterality: 'Bilateral, alternating twist', side: 'bilateral',

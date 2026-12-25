@@ -2,7 +2,7 @@
 // exercise below (or only the ids given), each derived from the closest authored model's meta (b8-04.js derive) with the
 // names, reference, muscles and coaching text replaced; the authors fill the kinematics setup / peak values.
 const { derive, both } = require('./b8-04');
-const U = (s) => `https://gymvisual.com/${s}.html`;
+const U = (s) => '';
 const act = (muscles, pts) => { const o = {}; for (const m of muscles) o[m] = pts.map((p) => p.slice()); return o; };
 const cue = (id, phase, text) => ({ id, phase, text });
 const mis = (id, mistake, fix) => ({ id, mistake, fix });
@@ -23,7 +23,7 @@ T['sled-one-leg-calf-press-on-leg-press'] = () => derive({
 });
 
 T['lever-seated-single-leg-squat-calf-raise-on-leg-press-machine'] = () => derive({
-  id: 'lever-seated-single-leg-squat-calf-raise-on-leg-press-machine', name: 'Lever Seated Single Leg Squat Calf Raise on Leg Press Machine', url: U('videos/17382-lever-seated-single-leg-squat-calf-raise-on-leg-press-machine-female'), model: 'lever-seated-calf-press',
+  id: 'lever-seated-single-leg-squat-calf-raise-on-leg-press-machine', name: 'Machine Seated Single Leg Squat Calf Raise on Leg Press Machine', url: U('videos/17382-lever-seated-single-leg-squat-calf-raise-on-leg-press-machine-female'), model: 'lever-seated-calf-press',
   aliases: ['Single-leg press to calf raise', 'One-leg leg press with calf press', 'Seated lever single-leg press calf raise'],
   laterality: 'Unilateral', authoredSide: 'right', mechanics: 'Compound (knee, hip, ankle)', difficulty: 'Intermediate', equipment: ['Seated lever leg press (plate-loaded)'],
   muscles: { target: ['calves_r', 'quads_r'], synergist: ['glute_max_r', 'hamstrings_r', 'adductors_r'], stabilizer: ['glute_med_r', 'forearm_flexors_r', 'forearm_flexors_l', 'core'] },
@@ -79,7 +79,7 @@ T['hack-one-leg-calf-raise'] = () => hackCalfMeta({
   checks: { stillJoints: [], plantedContacts: [] },
 });
 T['lever-linear-calf-raise'] = () => hackCalfMeta({
-  id: 'lever-linear-calf-raise', name: 'Lever Linear Calf Raise', url: U('videos/24117-lever-linear-calf-raise-male'), machine: 'linear calf machine',
+  id: 'lever-linear-calf-raise', name: 'Machine Linear Calf Raise', url: U('videos/24117-lever-linear-calf-raise-male'), machine: 'linear calf machine',
   aliases: ['Linear standing calf raise machine', 'Plate-loaded linear calf raise', 'Standing calf machine (linear)'],
   laterality: 'Bilateral, symmetric', authoredSide: 'bilateral', equipment: ['Linear standing calf raise machine (plate-loaded, carriage on near-vertical rails)', 'Foot block'],
   muscles: { target: both('calves'), synergist: [], stabilizer: [...both('quads'), 'core', ...both('forearm_flexors')] }, notes: HACK_NOTE, activation: hackAct(false),
@@ -90,7 +90,7 @@ T['lever-linear-calf-raise'] = () => hackCalfMeta({
 });
 
 T['lever-parallel-chest-press'] = () => derive({
-  id: 'lever-parallel-chest-press', name: 'Lever Parallel Chest Press', url: U('videos/19784-lever-parallel-chest-press'), model: 'lever-incline-hammer-chest-press', checks: { measure: { name: 'hipFlexion', min: 60, max: 90 } },
+  id: 'lever-parallel-chest-press', name: 'Machine Parallel Chest Press', url: U('videos/19784-lever-parallel-chest-press'), model: 'lever-incline-hammer-chest-press', checks: { measure: { name: 'hipFlexion', min: 60, max: 90 } },
   aliases: ['Neutral-grip machine chest press', 'Seated lever chest press, parallel grip', 'Hammer-grip chest press machine'],
   equipment: ['Seated lever chest press (vertical parallel handles)'],
   kins: [['Elbow flexion', 'From about 90 degrees or more at the chest to nearly straight (common coaching)'], ['Elbow flare', 'A neutral grip keeps the elbows closer to the trunk than a palms-down grip (common coaching)'], ['Grip', 'Neutral, palms facing each other on vertical handles'], ['Lever', 'The handles ride the lever arc forward and slightly up (machine design)'], ['Trunk', 'Back flat on the pad, shoulder blades set (common coaching)'], ['Tempo', 'About 1.3 s press, 2 s back (clinical opinion)']],
@@ -100,7 +100,7 @@ T['lever-parallel-chest-press'] = () => derive({
 
 const CAM = (def, yaw, pitch) => ({ default: 'threeQuarter', presets: { threeQuarter: { yaw: def[0], pitch: def[1], label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 0, pitch: 6, label: 'Side' }, back: { yaw: -130, pitch: 18, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } });
 T['lever-incline-chest-supported-reverse-delt-fly-plate-loaded'] = () => derive({
-  id: 'lever-incline-chest-supported-reverse-delt-fly-plate-loaded', name: 'Lever Incline Chest Supported Reverse Delt Fly (plate loaded)', url: U('videos/25237-lever-incline-chest-supported-reverse-delt-fly-plate-loaded'), model: 'lever-seated-reverse-fly',
+  id: 'lever-incline-chest-supported-reverse-delt-fly-plate-loaded', name: 'Machine Incline Chest Supported Reverse Delt Fly (plate loaded)', url: U('videos/25237-lever-incline-chest-supported-reverse-delt-fly-plate-loaded'), model: 'lever-seated-reverse-fly',
   aliases: ['Plate-loaded incline rear delt fly machine', 'Chest-supported incline reverse fly (machine)', 'Incline rear delt machine'],
   equipment: ['Plate-loaded incline chest-supported rear delt machine (incline chest pad, lever arms on fore-aft axles at the shoulders, handles)', 'Weight plates'],
   kins: [['Horizontal abduction', 'From the arms hanging under the shoulders out to the sides at about shoulder level (clinical opinion)'], ['Elbow', 'Held softly bent, about 10-20 degrees (clinical opinion)'], ['Trunk', 'Chest supported on the incline pad, so the low back is unloaded (machine design)'], ['Lever', 'Each handle swings about a fore-aft axle lined up with the shoulder joint (machine design)'], ['Rear deltoid EMG', 'Posterior deltoid works hardest in horizontal abduction (Franke 2015)', ['franke2015']], ['Tempo', 'About 1.3 s up and 2 s down (clinical opinion)']],
@@ -110,7 +110,7 @@ T['lever-incline-chest-supported-reverse-delt-fly-plate-loaded'] = () => derive(
   phaseLabels: ['Arms hanging', 'Arms out', 'Squeeze', 'Arms down', 'Reset'],
 });
 T['lever-lateral-raise-with-chest-support'] = () => derive({
-  id: 'lever-lateral-raise-with-chest-support', name: 'Lever Lateral Raise with Chest Support', url: U('videos/16353-lever-lateral-raise-with-chest-support-male'), model: 'lever-standing-lateral-raise',
+  id: 'lever-lateral-raise-with-chest-support', name: 'Machine Lateral Raise with Chest Support', url: U('videos/16353-lever-lateral-raise-with-chest-support-male'), model: 'lever-standing-lateral-raise',
   aliases: ['Seated chest-supported lateral raise machine', 'Machine lateral raise, chest pad', 'Seated lever lateral raise with handles'],
   equipment: ['Seated lateral raise machine (seat, chest pad, lever arms on fore-aft axles at the shoulders, handles)'],
   kins: [['Shoulder abduction', 'From the arms near the sides to about level with the shoulders (clinical opinion)'], ['Elbow', 'Held softly bent, about 10-20 degrees (clinical opinion)'], ['Trunk', 'Seated upright with the chest on the pad, which stops leaning and swinging (machine design)'], ['Lever', 'Each handle turns about a fore-aft axle lined up with the shoulder joint (machine design)'], ['Deltoid EMG', 'Lateral raise variations load the lateral deltoid most in the frontal plane (Coratella 2020; Campos 2020)', ['coratella2020', 'campos2020']], ['Tempo', 'About 1.3 s up and 2 s down (clinical opinion)']],
@@ -122,7 +122,7 @@ T['lever-lateral-raise-with-chest-support'] = () => derive({
 const crunchKins = (pad) => [['Trunk flexion', 'From sitting tall to the trunk curled forward over the pelvis (clinical opinion)'], ['Pelvis', 'Pelvis stays on the seat; the spine curls (clinical opinion)'], ['Lever', `The ${pad} rides an arc about a pivot level with the lower back (machine design)`], ['Abdominal EMG', 'Crunch variations activate the rectus abdominis well; machine and loaded crunches allow progressive load (Escamilla 2006; Sarti 1996)', ['escamilla2006', 'sarti1996']], ['Tempo', 'About 1.3 s down and 2 s back up (clinical opinion)']];
 const crunchMis = [mis('m1', 'Pulling with the arms', 'Let the arms only hold on; curl the trunk with the abdominals.'), mis('m2', 'Hinging at the hips with a flat back', 'Curl the spine: ribs toward the pelvis, chin tucked.'), mis('m3', 'Letting the weight stack slam between reps', 'Return slowly and keep a little tension at the top.')];
 T['lever-seated-crunch-chest-pad'] = () => derive({
-  id: 'lever-seated-crunch-chest-pad', name: 'Lever Seated Crunch (chest pad)', url: U('videos/5071-lever-seated-crunch-chest-pad'), model: 'lever-lying-crunch',
+  id: 'lever-seated-crunch-chest-pad', name: 'Machine Seated Crunch (chest pad)', url: U('videos/5071-lever-seated-crunch-chest-pad'), model: 'lever-lying-crunch',
   aliases: ['Seated ab crunch machine (chest pad)', 'Machine crunch with chest pad', 'Selectorized seated crunch'],
   equipment: ['Seated ab crunch machine (seat, back pad, lever with a chest pad and handles)'], kins: crunchKins('chest pad'), mistakes: crunchMis,
   cues: [cue('c1', 'setup', 'Sit with the back on the pad and the feet flat. Set the chest pad on the upper chest and hold the handles beside it.'), cue('c2', 'work', 'Breathe out and curl the trunk forward, ribs toward the pelvis, pushing the pad down with the chest.'), cue('c3', 'hold', 'Squeeze the abdominals for a moment at the bottom.'), cue('c4', 'return', 'Uncurl slowly back to sitting tall.'), cue('c5', 'reset', 'Keep the hips on the seat throughout.')],
@@ -130,7 +130,7 @@ T['lever-seated-crunch-chest-pad'] = () => derive({
   phaseLabels: ['Sitting tall', 'Curl down', 'Squeeze', 'Uncurl', 'Reset'],
 });
 T['lever-seated-crunch-hands-pad'] = () => derive({
-  id: 'lever-seated-crunch-hands-pad', name: 'Lever Seated Crunch (hands pad)', url: U('videos/4361-lever-seated-crunch-hands-pad'), model: 'lever-lying-crunch',
+  id: 'lever-seated-crunch-hands-pad', name: 'Machine Seated Crunch (hands pad)', url: U('videos/4361-lever-seated-crunch-hands-pad'), model: 'lever-lying-crunch',
   aliases: ['Seated ab crunch machine (overhead handles)', 'Machine crunch, hands by the head', 'Ab crunch machine with hand grips'],
   equipment: ['Seated ab crunch machine (seat, back pad, lever with handles beside the head)'], kins: crunchKins('handle bar behind the head'), mistakes: crunchMis,
   muscles: { target: ['core'], synergist: both('obliques'), stabilizer: [...both('hip_flexors'), ...both('forearm_flexors'), ...both('lats')], lengthened: ['core'] },
@@ -142,7 +142,7 @@ T['lever-seated-crunch-hands-pad'] = () => derive({
 });
 
 T['lever-seated-leg-raise-crunch-plate-loaded'] = () => derive({
-  id: 'lever-seated-leg-raise-crunch-plate-loaded', name: 'Lever Seated Leg Raise Crunch (plate loaded)', url: U('videos/915-lever-seated-leg-raise-crunch-plate-loaded'), model: 'lever-lying-crunch',
+  id: 'lever-seated-leg-raise-crunch-plate-loaded', name: 'Machine Seated Leg Raise Crunch (plate loaded)', url: U('videos/915-lever-seated-leg-raise-crunch-plate-loaded'), model: 'lever-lying-crunch',
   aliases: ['Plate-loaded seated knee raise crunch', 'Seated leg raise crunch machine', 'Machine seated knee tuck'],
   equipment: ['Plate-loaded seated leg raise crunch machine (seat, back pad, side handles, a roller over the knees on a lever)', 'Weight plates'],
   muscles: { target: ['core', ...both('hip_flexors')], synergist: both('obliques'), stabilizer: [...both('forearm_flexors'), ...both('quads')], lengthened: [] },
@@ -156,7 +156,7 @@ T['lever-seated-leg-raise-crunch-plate-loaded'] = () => derive({
 });
 
 T['lever-reverse-grip-preacher-curl'] = () => derive({
-  id: 'lever-reverse-grip-preacher-curl', name: 'Lever Reverse Grip Preacher Curl', url: U('videos/22819-lever-reverse-grip-preacher-curl'), model: 'lever-preacher-curl-turned-torso',
+  id: 'lever-reverse-grip-preacher-curl', name: 'Machine Reverse Grip Preacher Curl', url: U('videos/22819-lever-reverse-grip-preacher-curl'), model: 'lever-preacher-curl-turned-torso',
   aliases: ['Machine reverse preacher curl', 'Lever preacher curl, overhand grip', 'Pronated machine preacher curl'],
   laterality: 'Bilateral', authoredSide: 'bilateral', equipment: ['Lever preacher curl machine (sloped arm pad, levers with handles aligned with the elbows)'],
   muscles: { target: [...both('forearm_extensors'), ...both('biceps')], synergist: both('forearm_flexors'), stabilizer: [...both('ant_deltoid'), 'core'], lengthened: both('biceps') },

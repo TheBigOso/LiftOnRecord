@@ -1,4 +1,4 @@
-// Cable Fly with Chest Supported (GymVisual 21219; movement reference only, the page could not be read): face down on an
+// Cable Fly with Chest Supported: face down on an
 // incline bench set at 40 degrees between two cable towers (body set-up of author-lever-lying-t-bar-row.js via b7-01
 // proneRow: chest on the pad, chin over its top edge, balls of the feet planted behind). A D-handle in each hand on a cable
 // from a pulley high and out to the side. From the arms open wide, out to the sides at about shoulder level with the elbows
@@ -12,7 +12,7 @@ const B7 = require('./families/b7-01');
 const ID = 'cable-fly-with-chest-supported';
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Fly with Chest Supported', url: 'https://gymvisual.com/videos/21219-cable-fly-with-chest-supported.html',
+  id: ID, name: 'Cable Fly with Chest Supported', url: '',
   aliases: ['Chest-supported cable fly', 'Prone incline cable fly', 'Face-down cable fly on an incline bench'],
   bodyPart: 'Chest', secondary: ['Shoulders (anterior deltoid)'], equipment: ['Cable machine (two towers, pulleys high)', 'Two D-handles', 'Adjustable bench (incline)'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Transverse',

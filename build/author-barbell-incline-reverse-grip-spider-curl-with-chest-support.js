@@ -1,5 +1,5 @@
-// Barbell Incline Reverse grip Spider Curl with Chest Support (GymVisual #10076; page not readable here, movement from the
-// name and standard coaching): back pad set low (30 degrees); lying chest-down high on the pad so the shoulders sit at the
+// Barbell Incline Reverse grip Spider Curl with Chest Support:
+// back pad set low (30 degrees); lying chest-down high on the pad so the shoulders sit at the
 // top edge, balls of the feet planted behind the bench (b4-curls2.js chestOnPad, the dumbbell spider curl setup). A
 // barbell held overhand (palms down / back, right thumb in), 42 cm between the handle points; the upper arms hang straight
 // down in front of the pad's top edge and stay still while the forearms curl the bar up toward the face; short squeeze,

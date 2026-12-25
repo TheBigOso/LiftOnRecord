@@ -1,4 +1,4 @@
-// Dumbbell Svend Press (GymVisual #14301; page not readable here, movement from the name): standing tall, feet about hip
+// Dumbbell Svend Press: standing tall, feet about hip
 // width (planted leg contacts), knees soft. One dumbbell held horizontally across the body, squeezed between the flat palms
 // (two-hand item: attach.with; fingers forward, thumbs up) in front of the lower chest. Squeezing hard, the hands press
 // straight forward at chest height until the arms are nearly straight, pause, then draw back to the chest. Bilateral and

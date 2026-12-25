@@ -1,5 +1,5 @@
-// Alternating Leg V-up (GymVisual 22904, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Supine, legs long, arms straight overhead on the mat. Lift the trunk and the straight right
+// Alternating Leg V-up.
+// Supine, legs long, arms straight overhead on the mat. Lift the trunk and the straight right
 // leg together, folding at the hip, and reach both hands toward the right shin while the left leg stays long on the mat;
 // lower both under control; repeat with the left leg (mirror image). Body shapes from the V-up author (b7-39 body).
 const L = require('./lib');

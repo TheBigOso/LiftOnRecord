@@ -3,14 +3,6 @@
   "id": "band-back-extension",
   "name": "Band Back Extension",
   "aliases": ["Standing band back extension", "Band good morning extension", "Banded standing hip hinge"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2366",
-   "title": "Band back extension",
-   "url": "https://gymvisual.com/animated-gifs/2366-band-back-extension.html",
-   "listing": "Animated GIF (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; authored as a standing back extension: band under the feet, held at the front of the shoulders, hinge and stand tall)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lower back, erector spinae)",
   "secondaryBodyParts": ["Hamstrings", "Hips (glutes)"],
@@ -61,7 +53,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Slow, controlled hinge (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Band back extension, animated GIF (movement reference)", "url": "https://gymvisual.com/animated-gifs/2366-band-back-extension.html"},
    {"id": "vigotsky2015", "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)", "url": "https://peerj.com/articles/708"},
    {"id": "mcallister2014", "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)", "url": "https://digitalcommons.memphis.edu/facpubs/9934"},
    {"id": "mcgill1998", "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)", "url": "https://pubmed.ncbi.nlm.nih.gov/9672547/"}

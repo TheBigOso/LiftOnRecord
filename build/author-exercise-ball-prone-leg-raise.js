@@ -1,5 +1,5 @@
-// Exercise Ball Prone Leg Raise (GymVisual #3113, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): lying face down over an exercise ball with the hips and belly on top of it,
+// Exercise Ball Prone Leg Raise:
+// lying face down over an exercise ball with the hips and belly on top of it,
 // both hands planted on the floor in front, both legs long behind with the toes resting just off the floor. Keeping the
 // knee straight, raise one leg (the right; the player mirrors) until it is level with the body, pause, lower, then the
 // other. The single-leg prone version of the ball reverse hyper (the bilateral one is
@@ -8,7 +8,7 @@
 const F = require('./families/b8-51');
 const { H33, L } = F;
 const m = F.meta({
-  id: 'exercise-ball-prone-leg-raise', name: 'Exercise Ball Prone Leg Raise', url: 'https://gymvisual.com/animated-gifs/3113-exercise-ball-prone-leg-raise.html',
+  id: 'exercise-ball-prone-leg-raise', name: 'Exercise Ball Prone Leg Raise', url: '',
   aliases: ['Stability ball prone single-leg raise', 'Swiss ball prone hip extension', 'Ball prone leg lift'],
   bodyPart: 'Back', secondary: ['Hips (glutes)', 'Thighs (hamstrings)'], equipment: ['Stability ball'], difficulty: 'Beginner',
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

@@ -1,5 +1,5 @@
-// Resistance Band Kneeling Wrist Flexion Curl (GymVisual 19402; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching): kneeling on both knees (toes tucked, planted leg contacts) facing
+// Resistance Band Kneeling Wrist Flexion Curl:
+// kneeling on both knees (toes tucked, planted leg contacts) facing
 // the side of a flat bench set crosswise, trunk leaning forward from the hips, both forearms lying across the pad with the
 // palms up and the wrists just past the far edge. A band end is in each hand; each band runs down past the far edge of
 // the bench to an anchor on the floor just beyond it. The forearms stay still; only the wrists move: from extension
@@ -15,7 +15,7 @@ const G = require('./families/b6-10');
 const B8 = require('./families/b8-36');
 const ID = 'resistance-band-kneeling-wrist-flexion-curl';
 const meta = B8.meta({
-  id: ID, name: 'Resistance Band Kneeling Wrist Flexion Curl', url: 'https://gymvisual.com/videos/19402-resistance-band-kneeling-wrist-flexion-curl-female.html',
+  id: ID, name: 'Resistance Band Kneeling Wrist Flexion Curl', url: '',
   aliases: ['Band wrist curl over a bench', 'Kneeling band wrist curl', 'Resistance band palms-up wrist curl'],
   bodyPart: 'Forearms', secondary: [], equipment: ['Resistance band (two)', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (wrist flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

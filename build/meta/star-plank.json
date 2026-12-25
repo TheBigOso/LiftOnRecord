@@ -7,14 +7,6 @@
    "Star side plank",
    "Straight-arm side plank with arm and leg raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17621",
-   "title": "Star Plank (male)",
-   "url": "https://gymvisual.com/videos/17621-star-plank-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -135,11 +127,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17621, Star Plank, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/17621-star-plank-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

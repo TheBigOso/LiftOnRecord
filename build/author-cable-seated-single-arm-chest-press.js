@@ -1,4 +1,4 @@
-// Cable Seated Single Arm Chest Press (GymVisual 18692; movement reference only, page not readable): sitting tall on the
+// Cable Seated Single Arm Chest Press: sitting tall on the
 // end of a flat bench with the back to a cable tower (no back support), feet flat in front (planted leg contacts). The
 // right hand holds a D-handle (pronated) on the cable from a pulley at about shoulder height behind and out to the right;
 // the left hand rests on the left thigh. From the handle beside the chest (elbow back and out about 50 degrees from the

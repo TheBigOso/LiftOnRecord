@@ -15,14 +15,6 @@
    "Seated incline KB curl, alternating",
    "Kettlebell incline bench curl (alternate arms)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16941",
-   "title": "Kettlebell Incline Alternate Curl",
-   "url": "https://gymvisual.com/videos/16941-kettlebell-incline-alternate-curl.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "equipment": [
    "Kettlebells (2)",
    "Adjustable bench (incline)"
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16941, Kettlebell Incline Alternate Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16941-kettlebell-incline-alternate-curl.html"
-   },
    {
     "id": "oliveira2009",
     "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

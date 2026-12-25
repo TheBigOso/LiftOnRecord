@@ -7,14 +7,6 @@
    "Ring tuck planche hold",
    "Gymnastic ring tuck planche"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17990",
-   "title": "Ring Tuck Planche",
-   "url": "https://gymvisual.com/videos/17990-ring-tuck-planche-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored on rings at about hip height: straight arms, shoulders protracted and leaning ahead of the hands, the knees tucked tight to the chest and the feet off the floor, back rounded and roughly level; set up, lean a little further and brace, hold, ease back)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core) and shoulders",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17990, Ring Tuck Planche, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17990-ring-tuck-planche-male.html"
-   },
    {
     "id": "mckenzie2022",
     "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

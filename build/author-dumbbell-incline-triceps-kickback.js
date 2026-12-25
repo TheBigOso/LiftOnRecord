@@ -1,4 +1,4 @@
-// Dumbbell Incline Triceps Kickback (GymVisual #18613, movement reference only): adjustable bench with the back pad at 45
+// Dumbbell Incline Triceps Kickback: adjustable bench with the back pad at 45
 // degrees; straddle the seat and lie chest-down on the pad, balls of the feet planted behind (the chest-supported setup of
 // author-dumbbell-prone-incline-curl.js, b4-curls2 chestOnPad). Upper arms held back beside the trunk (elbows a little out), elbows bent
 // about 90 degrees with the forearms hanging, neutral grip. Extend both elbows until the arms are straight in line with
@@ -12,7 +12,7 @@ const D = require('./families/dumbbell');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-incline-triceps-kickback', name: 'Dumbbell Incline Triceps Kickback', url: 'https://gymvisual.com/videos/18613-dumbbell-incline-triceps-kickback-male.html',
+  id: 'dumbbell-incline-triceps-kickback', name: 'Dumbbell Incline Triceps Kickback', url: '',
   aliases: ['Chest-supported triceps kickback', 'Prone incline kickback', 'Incline bench dumbbell kickback'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (rear deltoid, isometric)'], equipment: ['Dumbbell (two)', 'Adjustable bench (45 degrees)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

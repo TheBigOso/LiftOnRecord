@@ -5,7 +5,7 @@
 You author exercises that need the newly built gear. Your list is /home/claude/batch/<group>.md. Work in your own worktree and branch, given in your task.
 
 ## Read first
-- tools/batch/briefs/AUTHORING.md: authoring rules, meta, checks, GymVisual links only, the shared heavy-step lock (mandatory: `flock /tmp/rr-heavy.lock` for verify, export and renders), no the section-sign symbol (U+00A7). Ignore its "don't use the new gear" section; the gear is exactly what you use now.
+- tools/batch/briefs/AUTHORING.md: authoring rules, meta, checks, no GymVisual names or links, the shared heavy-step lock (mandatory: `flock /tmp/rr-heavy.lock` for verify, export and renders), no the section-sign symbol (U+00A7). Ignore its "don't use the new gear" section; the gear is exactly what you use now.
 - tools/batch/briefs/GEAR_PACK.md: the gear plug-in framework.
 - **The gear, in src/gear/ (each file documents its params at the top) with authoring helpers in build/families/gear-*.js:**
   - smith.js / gear-smith.js: Smith machine; the bar slides on rails, following the hands.

@@ -1,4 +1,4 @@
-// Bodyweight Good Morning Row (GymVisual #14621; page not readable here, movement from the name and standard coaching):
+// Bodyweight Good Morning Row:
 // feet hip width, knees soft. Push the hips back and tip the trunk forward with a flat back (good morning) until it is close
 // to level, arms hanging straight toward the floor; row both elbows back past the ribs, squeezing the shoulder blades
 // together, lower the arms, then drive the hips forward to stand tall. Unloaded; both feet planted. Bilateral. Hinge from

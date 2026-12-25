@@ -1,4 +1,4 @@
-// Bodyweight Row Door Handle (GymVisual #18737, page not readable; movement from the name and standard coaching): an open door,
+// Bodyweight Row Door Handle: an open door,
 // the athlete facing its edge, holding the handle on each side of the door (hands close together, neutral grip, thumbs up),
 // feet either side of the door (straddling it) with the heels down, leaning back with the body straight and the arms long; row the chest toward
 // the door edge by driving the elbows back past the ribs and squeezing the shoulder blades, then lower back to long arms.
@@ -11,7 +11,7 @@ const P = require('./families/b8-56');
 const ID = 'bodyweight-row-door-handle', ENV = (k, d) => +(process.env[k] ?? d);
 const ROW = require('./families/b8-56-rowmeta');
 const meta = P.meta(ROW.spec({
-  id: ID, name: 'Bodyweight Row Door Handle', url: 'https://gymvisual.com/videos/18737-bodyweight-row-door-handle-female.html',
+  id: ID, name: 'Bodyweight Row Door Handle', url: '',
   aliases: ['Door handle row', 'Door knob row', 'Towel-free door row'], equipment: ['Body weight', 'Open door with a handle on both sides (wedge or lock it so it cannot swing)'],
   setup: 'Open the door, wedge it, and face its edge; hold both handles (one each side), feet either side of the door, lean back with straight arms and a straight body.',
   extraMistake: ['Door swinging or the handle turning', 'Wedge the door open with the latch side toward you and use a sturdy handle; test it before leaning back.'],

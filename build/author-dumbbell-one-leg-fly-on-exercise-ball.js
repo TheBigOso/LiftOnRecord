@@ -1,5 +1,5 @@
-// Dumbbell One Leg Fly on Exercise Ball (GymVisual #3064; page not readable here, movement from the name and standard
-// coaching): upper back on a 55 cm stability ball (gear pack stability_ball), hips lifted level with the shoulders and
+// Dumbbell One Leg Fly on Exercise Ball:
+// upper back on a 55 cm stability ball (gear pack stability_ball), hips lifted level with the shoulders and
 // knees, left foot flat (planted leg contact), right leg lifted straight in line with the body (build/families/b8-45.js
 // ballBridge raise 'r'). Neutral grip; the arms open in a wide arc with the elbows held at a soft fixed bend until the
 // upper arms are about level with the shoulders, pause, then sweep back up. Fly path from b3-chest.js flyPath, keys from

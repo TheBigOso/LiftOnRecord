@@ -1,5 +1,5 @@
-// Medicine Ball Throw Squat with Wall (GymVisual #11883, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): the wall ball. Standing an arm's length from a wall, feet a little
+// Medicine Ball Throw Squat with Wall:
+// the wall ball. Standing an arm's length from a wall, feet a little
 // wider than the shoulders (planted), the medicine ball held at the chest with the elbows under it. Squat down to about
 // thighs parallel with the chest up, drive up hard and, as the legs straighten, push the ball up and throw it high onto
 // the wall above the head; catch it overhead as it comes down and ride it straight into the next squat. The release point
@@ -9,7 +9,7 @@ const F = require('./families/b8-51');
 const { H33, r1 } = F;
 const ID = 'medicine-ball-throw-squat-with-wall';
 const m = F.meta({
-  id: ID, name: 'Medicine Ball Throw Squat with Wall', url: 'https://gymvisual.com/videos/11883-medicine-ball-throw-squat-with-wall.html',
+  id: ID, name: 'Medicine Ball Throw Squat with Wall', url: '',
   aliases: ['Wall ball', 'Wall ball shot', 'Medicine ball squat and wall throw'],
   bodyPart: 'Shoulders', secondary: ['Thighs', 'Hips', 'Upper Arms'], equipment: ['Medicine ball', 'Wall'], difficulty: 'Intermediate',
   mechanics: 'Compound (squat and overhead throw)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

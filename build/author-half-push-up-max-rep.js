@@ -1,4 +1,4 @@
-// Half Push-up Max Rep (GymVisual 20284, movement reference only; page not readable at authoring time). High plank,
+// Half Push-up Max Rep. High plank,
 // hands a little wider than the shoulders, palms flat, on the balls of the feet, body in one straight line. Quick
 // half-range reps: lower halfway (chest halfway between the top and a full push-up's bottom: the top half of a push-up) and press straight back up,
 // three reps per loop at about 1 s each (the set goes to max reps). Bilateral. Every key is solved with family push.js

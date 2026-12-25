@@ -6,14 +6,6 @@
    "Standing side leg raise holding a chair",
    "Chair-supported hip abduction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25751",
-   "title": "Standing Leg Abduction Chair Supported",
-   "url": "https://gymvisual.com/videos/25751-standing-leg-abduction-chair-supported-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -130,11 +122,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25751, Standing Leg Abduction Chair Supported, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25751-standing-leg-abduction-chair-supported-male.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

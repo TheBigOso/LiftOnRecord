@@ -1,4 +1,4 @@
-// Wide Stance Thoracic Rotation (GymVisual #20583; page not readable here, movement from the name and standard coaching).
+// Wide Stance Thoracic Rotation.
 // Standing with the feet wide (about twice shoulder width, toes slightly out, planted), knees soft, hinged forward at the
 // hips with a long back and the arms hanging. Rotate the upper back to the right: the right arm opens straight up toward
 // the ceiling while the left hand reaches down toward the right ankle; return through the centre and rotate to the left.
@@ -15,7 +15,7 @@ const B = require('./families/b7-36');
 
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'wide-stance-thoracic-rotation', name: 'Wide Stance Thoracic Rotation', url: 'https://gymvisual.com/videos/20583-wide-stance-thoracic-rotation-male.html',
+  id: 'wide-stance-thoracic-rotation', name: 'Wide Stance Thoracic Rotation', url: '',
   aliases: ['Wide-stance windmill reach', 'Standing bent-over thoracic rotation', 'Wide-stance T-spine rotation'], bodyPart: 'Waist (obliques)', secondary: ['Upper back (thoracic rotation)', 'Hamstrings and adductors (lengthened)'], equipment: ['Body weight'],
   mechanics: 'Isolation (thoracic rotation in a hip hinge)', plane: 'Transverse', side: 'bilateral', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['obliques_r', 'obliques_l'], synergist: ['spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], stabilizer: ['core', 'glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], lengthened: ['adductors_r', 'adductors_l'] },

@@ -7,14 +7,6 @@
    "Chair march",
    "Seated alternating knee lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25384",
-   "title": "Seated Marches (legs only) on a Chair",
-   "url": "https://gymvisual.com/videos/25384-seated-marches-legs-only-on-a-chair-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (hip flexors)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25384, Seated Marches (legs only) on a Chair, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25384-seated-marches-legs-only-on-a-chair-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

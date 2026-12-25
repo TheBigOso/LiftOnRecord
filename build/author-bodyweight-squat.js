@@ -1,4 +1,4 @@
-// Bodyweight Squat (GymVisual #119712): feet about shoulder width, toes out 15 degrees, arms reaching forward at shoulder
+// Bodyweight Squat: feet about shoulder width, toes out 15 degrees, arms reaching forward at shoulder
 // height. 2 s down to thighs about parallel, brief pause, about 1.2 s up. Both feet planted (constant IK targets). Bilateral.
 const L = require('./lib');
 const { r1 } = L;

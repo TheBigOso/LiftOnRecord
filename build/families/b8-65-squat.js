@@ -110,7 +110,7 @@ function author(cfg, meta) {
     trunkTop: +trunkLean(Wt).toFixed(1), trunkBottom: +trunkLean(Wb).toFixed(1), hipTop: poses[cfg.topPose || 'stand'].ch.hip_r.flex, hipBottom: poses.bottom.ch.hip_r.flex, pelvisBottom: Wb.pelvis.p.map(r1), Wb, Wt };
   if (dorsi > 34) { console.error('FAIL: ankle dorsiflexion beyond the rig limit'); process.exitCode = 1; }
   if (feet > 0.05) { console.error('FAIL: feet move'); process.exitCode = 1; }
-  ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
   return { ex, report, kneeOf, trunkLean, SHOULDER_W, contacts, poses };
 }
 module.exports = { author, kneeOf, trunkLean, SHOULDER_W };

@@ -1,5 +1,5 @@
-// Resistance Band Alternating Split Stance Pallof Press (GymVisual #22490, movement reference only; the page could not be
-// read): split stance side-on to a rack (planted leg contacts), hips and shoulders square to the front; the band is looped
+// Resistance Band Alternating Split Stance Pallof Press:
+// split stance side-on to a rack (planted leg contacts), hips and shoulders square to the front; the band is looped
 // round the upright on the right at chest height and both hands hold it at the middle of the chest. The hands press
 // straight out to long arms, hold against the band's pull toward the rack, and return. "Alternating": the lead leg and
 // side are switched between sets (cued). Body and arm motion are the authored module src/exercises/

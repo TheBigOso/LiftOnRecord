@@ -10,14 +10,6 @@
       "Same-side single-leg stiff-leg deadlift",
       "Ipsilateral single-leg dumbbell deadlift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18306",
-      "title": "Dumbbell Ipsilateral Single Leg Stiff Leg Deadlift",
-      "url": "https://gymvisual.com/videos/18306-dumbbell-ipsilateral-single-leg-stiff-leg-deadlift-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hamstrings, glutes)",
     "secondaryBodyParts": [
@@ -151,11 +143,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18306, Dumbbell Ipsilateral Single Leg Stiff Leg Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18306-dumbbell-ipsilateral-single-leg-stiff-leg-deadlift-male.html"
-      },
       {
         "id": "mo2023",
         "title": "Mo, Ngai, Ng, Sin, Luk & Ho 2023, effects of loading positions on the activation of trunk and hip muscles during flywheel and dumbbell single-leg Romanian deadlift exercises (Front Physiol 14:1264604)",

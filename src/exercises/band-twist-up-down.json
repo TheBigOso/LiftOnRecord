@@ -11,14 +11,6 @@
       "Band high-to-low chop",
       "Band downward twist"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9028",
-      "title": "Band twist (up-down)",
-      "url": "https://gymvisual.com/videos/9028-band-twist-up-down.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement follows the exercise name and standard coaching: a high-to-low chop)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band twist (up-down), video (movement reference)",
-        "url": "https://gymvisual.com/videos/9028-band-twist-up-down.html"
-      },
       {
         "id": "torso2015",
         "title": "Torso-twist exercise with elastic resistance vs a training machine: core muscle EMG (Scientifica 2015:403068; PubMed 26557405)",

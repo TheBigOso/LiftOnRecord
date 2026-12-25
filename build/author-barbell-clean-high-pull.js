@@ -1,4 +1,4 @@
-// Barbell Clean High Pull (GymVisual #14329; page not readable here, movement from the name and standard coaching): from the
+// Barbell Clean High Pull: from the
 // floor with the clean grip (overhand, 58 cm between the handle centres), feet hip width, toes out 8 degrees, planted
 // throughout (heels rise in the jump). First pull with the back angle held to above the knees; jump: hips, knees and ankles
 // extend onto the balls of the feet with a shrug and the bar keeps rising close to the body to the lower chest with the

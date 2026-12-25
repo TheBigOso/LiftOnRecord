@@ -1,4 +1,4 @@
-// Dumbbell Seated Kickback (GymVisual #964; page not read, movement from the name): sitting on the end of a flat 45 cm
+// Dumbbell Seated Kickback: sitting on the end of a flat 45 cm
 // bench, feet flat on the floor (planted), leaning well forward from the hips with a long back. Both upper arms are held
 // back along the sides of the trunk (constant shoulder channels), elbows bent about 90 degrees with the dumbbells hanging
 // below the elbows, palms facing in (neutral grip). Only the elbows move: straighten back, squeeze, and swing slowly back

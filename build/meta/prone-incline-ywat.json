@@ -7,14 +7,6 @@
    "Chest-supported YWAT",
    "Prone incline letter raises"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22188",
-   "title": "Prone Incline YWAT",
-   "url": "https://gymvisual.com/videos/22188-prone-incline-ywat.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22188, Prone Incline YWAT, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22188-prone-incline-ywat.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

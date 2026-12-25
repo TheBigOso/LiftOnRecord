@@ -7,14 +7,6 @@
    "Kip handstand push-up",
    "Wall kipping handstand push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11873",
-   "title": "Kipping Handstand Push-up",
-   "url": "https://gymvisual.com/videos/11873-kipping-handstand-push-up.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -175,13 +167,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11873, Kipping Handstand Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11873-kipping-handstand-push-up.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

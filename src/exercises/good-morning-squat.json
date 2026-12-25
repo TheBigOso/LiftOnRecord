@@ -10,14 +10,6 @@
       "Barbell good morning to squat",
       "Good morning into squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10552",
-      "title": "Good Morning Squat",
-      "url": "https://gymvisual.com/videos/10552-good-morning-squat.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10552, Good Morning Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/10552-good-morning-squat.html"
-      },
       {
         "id": "vigotsky2015",
         "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)",

@@ -1,5 +1,5 @@
-// Barbell Incline Shoulders Press (GymVisual #16937 "Barbell Incline Shoulders Press (male)"; page not readable here,
-// movement from the name and standard coaching): a high-incline barbell press. Lying back on an adjustable bench with the back
+// Barbell Incline Shoulders Press:
+// a high-incline barbell press. Lying back on an adjustable bench with the back
 // pad at 60 degrees (buttocks in the seat-pad crease, upper back and head on the pad, feet planted). Overhand grip a little
 // wider than the shoulders (62 cm between the handle centres). From straight arms over the shoulders the bar lowers to the top
 // of the chest just under the chin (forearms about vertical, elbows a little in front of the bar), touches lightly and is

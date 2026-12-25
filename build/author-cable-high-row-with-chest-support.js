@@ -1,4 +1,4 @@
-// Cable High Row with Chest Support (GymVisual 18178; movement reference only, the page could not be read): seated on a
+// Cable High Row with Chest Support: seated on a
 // box facing a pulley set above head height, feet flat and apart (planted leg contacts), trunk leaning about 10 degrees
 // forward with the sternum against a chest pad (a padded block on a post standing between the knees). A straight bar (cable
 // attachment 'bar', 100 cm) is held overhand wider than the shoulders and rowed from the arms long, reaching up toward the
@@ -9,7 +9,7 @@ const B7 = require('./families/b7-01');
 const ID = 'cable-high-row-with-chest-support';
 const meta = B7.metaFrom({
   id: ID, name: 'Cable High Row with Chest Support', base: 'cable-high-row',
-  url: 'https://gymvisual.com/videos/18178-cable-high-row-with-chest-support.html',
+  url: '',
   aliases: ['Chest-supported cable high row', 'Cable high row against a chest pad', 'Seated supported high row (cable)'],
   cues: ['Sit facing a pulley set above head height with the sternum against the chest pad and the feet flat; hold the bar overhand, wider than the shoulders, arms long and reaching up toward the pulley.',
     'Breathe out; draw the shoulder blades together and row the bar down to just in front of the pad, elbows high and out to the sides.',

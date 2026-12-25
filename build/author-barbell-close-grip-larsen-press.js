@@ -1,5 +1,5 @@
-// Barbell Close Grip Larsen Press (GymVisual #15748; page not readable here, movement from the name and standard
-// coaching): close-grip bench press with no leg drive. Lying flat with the glutes near the end of the seat, upper back and
+// Barbell Close Grip Larsen Press:
+// close-grip bench press with no leg drive. Lying flat with the glutes near the end of the seat, upper back and
 // head on the pad, legs held straight out and off the floor (no foot contacts; the legs stay still; b4-benchpress
 // larsenBase). Overhand grip about shoulder width (36 cm between the handle centres); the bar lowers to the lower chest with
 // the elbows tucked about 25 degrees from the trunk, pauses lightly on it and presses back up over the shoulders.

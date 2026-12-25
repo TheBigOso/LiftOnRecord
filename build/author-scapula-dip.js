@@ -1,4 +1,4 @@
-// Scapula Dip (GymVisual #9138; page not readable here, movement from the name and standard coaching): scapular dip on
+// Scapula Dip: scapular dip on
 // parallel bars. Supported on a dip station with straight arms, hands planted on the bars, knees bent with the feet
 // behind. Keeping the elbows straight, let the shoulders rise toward the ears so the body sinks a few centimetres
 // (shoulder blades elevate), then press the shoulders down away from the ears to lift the body back up (shoulder blades
@@ -6,7 +6,7 @@
 const { derive, barDip, dg } = require('./families/b8-60');
 const L = require('./lib');
 const meta = derive('deep-dip', {
-  id: 'scapula-dip', name: 'Scapula Dip', url: 'https://gymvisual.com/videos/9138-scapula-dip.html',
+  id: 'scapula-dip', name: 'Scapula Dip', url: '',
   aliases: ['Scapular dip', 'Scap dip', 'Parallel bar shrug (depression)', 'Straight-arm dip shrug'],
   bodyPart: 'Back (lower trapezius, serratus)', secondaryBodyParts: ['Chest (lower pecs)', 'Lats'],
   equipment: ['Dip station (parallel bars)', 'Body weight'], difficulty: 'Beginner', mechanics: 'Isolation (scapular depression and elevation)',

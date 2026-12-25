@@ -1,5 +1,5 @@
-// Barbell Pendlay Row from Deficit (GymVisual #24012; page not readable here, movement from the name and standard
-// coaching): a Pendlay row standing on a 5 cm platform (60 cm wide, between the plates), so the bar starts lower relative to
+// Barbell Pendlay Row from Deficit:
+// a Pendlay row standing on a 5 cm platform (60 cm wide, between the plates), so the bar starts lower relative to
 // the feet. Feet about hip width, toes out 8 degrees, planted on the platform; knees bent, hips hinged until the trunk is
 // close to level with a flat back; overhand grip a little wider than the shoulders (56 cm between the handle centres).
 // Every rep starts with the plates dead on the floor: the bar is pulled explosively from straight arms to the lower chest /

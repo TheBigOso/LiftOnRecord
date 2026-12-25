@@ -1,4 +1,4 @@
-// Seated Twist (Straight Arm) (GymVisual #9797; page not readable here, movement from the name and standard coaching):
+// Seated Twist (Straight Arm):
 // seated on the mat, knees bent, feet flat (planted), trunk leaned back about 40 degrees with a long spine, both arms
 // straight out in front of the chest with the palms together. Turn the trunk and the straight arms to the right about 45
 // degrees, back through the middle and to the left; the arms stay straight and travel with the chest, the hands at

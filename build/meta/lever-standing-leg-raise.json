@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-standing-leg-raise",
-  "name": "Lever Standing Leg Raise",
+  "name": "Machine Standing Leg Raise",
   "aliases": [
    "Standing hip flexion machine",
    "Machine standing leg raise",
    "Lever standing hip flexion"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22786",
-   "title": "Lever Standing Leg Raise",
-   "url": "https://gymvisual.com/videos/22786-lever-standing-leg-raise.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22786, Lever Standing Leg Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22786-lever-standing-leg-raise.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

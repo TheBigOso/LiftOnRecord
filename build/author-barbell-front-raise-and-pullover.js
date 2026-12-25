@@ -1,5 +1,5 @@
-// Barbell Front Raise And Pullover (GymVisual #22760; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): lying along a flat bench, feet planted, a light barbell held with an
+// Barbell Front Raise And Pullover:
+// lying along a flat bench, feet planted, a light barbell held with an
 // overhand grip about shoulder width on straight arms (small fixed elbow bend). The bar starts low over the hips, is raised
 // in a long arc on straight arms over the chest (the lying front raise) and carried on past the head into the pullover
 // until the arms are about in line with the body, pauses in the stretch, and is brought back the same way over the chest

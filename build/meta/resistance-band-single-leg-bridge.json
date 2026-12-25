@@ -7,14 +7,6 @@
    "Mini band one-leg hip bridge",
    "Single-leg bridge with knee band"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22705",
-   "title": "Resistance Band Single Leg Bridge",
-   "url": "https://gymvisual.com/videos/22705-resistance-band-single-leg-bridge-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22705, Resistance Band Single Leg Bridge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22705-resistance-band-single-leg-bridge-male.html"
-   },
    {
     "id": "lehecka2017",
     "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

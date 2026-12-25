@@ -1,5 +1,5 @@
-// Medicine Ball Chest Push Multiple Response (GymVisual #3077, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching): standing tall, feet about shoulder width (planted), a medicine ball held at the chest
+// Medicine Ball Chest Push Multiple Response:
+// standing tall, feet about shoulder width (planted), a medicine ball held at the chest
 // with the hands on its sides and the elbows down. Dip the knees slightly, then extend the legs and push the ball
 // explosively straight forward from the chest to arm's length, then catch it back at the chest and push again at once:
 // three rapid pushes in a row with a short knee dip before each (multiple response: rebound off a wall or partner; the
@@ -9,7 +9,7 @@ const F = require('./families/b8-50');
 const { G } = F;
 const ID = 'medicine-ball-chest-push-multiple-response';
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Chest Push Multiple Response', url: 'https://gymvisual.com/animated-gifs/3077-medicine-ball-chest-push-multiple-response.html',
+  id: ID, name: 'Medicine Ball Chest Push Multiple Response', url: '',
   aliases: ['Rapid medicine ball chest pushes', 'Repeated chest pass', 'Wall rebound chest push'], bodyPart: 'Chest (pectoralis major)', secondary: ['Triceps', 'Shoulders'], equipment: ['Medicine ball'],
   mechanics: 'Compound (push, power)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('pec'), synergist: [...G.both('triceps'), ...G.both('ant_deltoid')], stabilizer: ['core', ...G.both('serratus'), ...G.both('quads'), ...G.both('glute_max')], lengthened: [] },

@@ -1,4 +1,4 @@
-// Sissy Squat (GymVisual #148912): bodyweight, feet hip width on the balls of the feet (heels up 35 degrees), left hand
+// Sissy Squat: bodyweight, feet hip width on the balls of the feet (heels up 35 degrees), left hand
 // resting on a wall beside the body for balance, right arm reaching forward. The knees drive forward and down while the body
 // leans back in one straight line from the knees to the shoulders (hips stay extended), down to about 100 degrees of knee
 // flexion, then back up. Feet and the wall hand are planted (constant IK targets). Bilateral legs; the one-hand support is on

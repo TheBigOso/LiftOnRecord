@@ -1,4 +1,4 @@
-// Weighted Seated Tuck Crunch on Floor (GymVisual #14532; page not read, movement from the name): seated on a mat,
+// Weighted Seated Tuck Crunch on Floor: seated on a mat,
 // balancing on the seat (no hands on the floor) with a weight plate hugged to the chest in both hands at 3 and 9 o'clock.
 // From leaning back with the legs long and hovering (knees almost straight, heels a few cm off the floor), draw the knees
 // in toward the chest while the trunk curls forward to meet them, squeeze, push the legs back out. The lowest point of the

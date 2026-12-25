@@ -1,5 +1,5 @@
-// Resistance Band 45 degrees Hyperextension (GymVisual 21362; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): a 45-degree back extension with a band. Soles on the foot plate under
+// Resistance Band 45 degrees Hyperextension:
+// a 45-degree back extension with a band. Soles on the foot plate under
 // the heel roller, legs straight, thighs on the hip pad just below the hip crease; the band is anchored low on the floor
 // in front of the bench (under where the head hangs at the bottom) and both ends are held crossed on the chest, so the
 // band resists the rise. The trunk hinges down at the hips to nearly vertical and rises back to the leg line against the
@@ -14,7 +14,7 @@ const BC = require('./families/b5-bandcore');
 const B8 = require('./families/b8-36');
 const ID = 'resistance-band-45-degrees-hyperextension';
 const meta = B8.meta({
-  id: ID, name: 'Resistance Band 45 degrees Hyperextension', url: 'https://gymvisual.com/videos/21362-resistance-band-45-degrees-hyperextension.html',
+  id: ID, name: 'Resistance Band 45 degrees Hyperextension', url: '',
   aliases: ['Banded 45-degree back extension', 'Band 45 hyperextension', 'Resistance band roman chair back extension'],
   bodyPart: 'Hips', secondary: ['Back (spinal erectors)', 'Thighs (hamstrings)'], equipment: ['45-degree hyperextension bench', 'Resistance band'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip extension with spinal extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

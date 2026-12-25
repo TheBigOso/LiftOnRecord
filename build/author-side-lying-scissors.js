@@ -1,4 +1,4 @@
-// Side Lying Scissors (GymVisual #10802; page not readable here, movement from the name and standard Pilates coaching):
+// Side Lying Scissors:
 // lying on the left side on a mat, head resting on the outstretched left arm, right hand on the mat in front of the chest
 // (planted contact), hips stacked, legs long (the side-lying base of the hip abduction author). Both legs lift off the mat
 // together (bottom leg a few centimetres, top leg a little higher), then scissor: the top leg swings forward as the

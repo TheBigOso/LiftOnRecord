@@ -1,4 +1,4 @@
-// Suspender Woodchopper (GymVisual #23806; page not readable here, movement from the name and standard coaching): two
+// Suspender Woodchopper: two
 // suspension straps from one anchor on a pull-up bar in front; the athlete faces it with the feet flat a little wider
 // than the hips, holds both handles together on straight arms and leans back a little. From high on the right (trunk
 // turned right), turn the trunk and sweep the straight arms down and across to the left hip while the knees soften, then

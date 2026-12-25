@@ -1,4 +1,4 @@
-// Dumbbell Seated Side Bend (GymVisual "Dumbbell Seated Side Bend (male)"; movement reference only). Authored on the right:
+// Dumbbell Seated Side Bend. Authored on the right:
 // seated tall on the end of a flat bench (no back support), thighs on the seat, feet flat a little wider than the hips
 // (planted). One dumbbell in the right hand hangs straight down beside the bench (neutral grip, palm in), left fingertips
 // lightly behind the head. Bend straight sideways toward the dumbbell (the pelvis stays square and still on the seat, so the
@@ -37,7 +37,6 @@ const poses = {
 const keyframes = [{ t: 0, pose: 'sit' }, { t: 0.7, pose: 'sit' }, { t: 1.5, pose: 'down1' }, { t: 2.3, pose: 'bottom' }, { t: 2.8, pose: 'bottomHold' }, { t: 3.6, pose: 'up1' }, { t: 4.3, pose: 'past' }, { t: 4.8, pose: 'sit' }, { t: 5.4, pose: 'sit' }];
 const ex = H.module_(meta, base.contacts, poses, keyframes);
 ex.props = [base.bench.prop, B3.heldProp('r', 'handle')];
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 const box = { center: base.bench.prop.center, size: base.bench.prop.size };
 const rep = CA.scan(ex, { lat: (W) => lat(W), trunk: (W) => V.angle(V.sub(W.neck_c7.p, W.pelvis.p), [0, 1, 0]), armVert: (W) => V.angle(V.sub(W.wrist_r.p, W.shoulder_r.p), [0, -1, 0]) });

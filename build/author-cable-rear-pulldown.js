@@ -1,4 +1,4 @@
-// Cable Rear Pulldown (GymVisual 5270; movement reference only, the page could not be read): behind-the-neck lat pulldown.
+// Cable Rear Pulldown: behind-the-neck lat pulldown.
 // Seated on the end of a flat bench under a high pulley, feet flat (planted leg contacts). A lat bar (cable attachment
 // 'bar', 120 cm) hangs from the pulley; overhand (pronated) wide grip, about 76 cm between the grip points. From the arms
 // long overhead the head tips a little forward and the elbows drive down and out to the sides in the frontal plane,

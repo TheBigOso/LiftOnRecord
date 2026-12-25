@@ -1,11 +1,11 @@
-// Slow Muscle Up (GymVisual #23862; page not readable here, movement from the name and standard coaching): a strict bar
+// Slow Muscle Up: a strict bar
 // muscle-up done slowly with no swing or kip: a slow pull from the dead hang to the lower chest, a slow, controlled
 // transition with the wrists rolling over the bar and the chest passing over it, a slow press out of the dip to support,
 // a pause, and a slow lowering back to the hang. Same key path as author-muscle-up.js (b8-28 muscleUp), longer phases.
 const W8 = require('./families/b8-28');
 const MM = require('./families/b8-28-meta');
 const meta = MM.fresh(MM.muSpec({
-  id: 'slow-muscle-up', name: 'Slow Muscle Up', url: 'https://gymvisual.com/videos/23862-slow-muscle-up.html',
+  id: 'slow-muscle-up', name: 'Slow Muscle Up', url: '',
   aliases: ['Slow strict muscle-up', 'Tempo muscle-up', 'Controlled muscle-up'],
   breathing: { pattern: 'Breathe out slowly through the pull and the press, breathe in on the way down; never hold the breath for long.', cadence: 'About two breaths per rep' },
   rx: { sets: '3-4', reps: '1-3', tempo: 'About 2.5 s pull, 1.5 s transition, 2 s press, 1 s hold, 3 s down', frequency: '2 times a week', progression: 'Longer pauses at the chest and in the dip, then a weight belt' },

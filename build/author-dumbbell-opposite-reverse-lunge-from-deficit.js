@@ -1,5 +1,5 @@
-// Dumbbell Opposite Reverse Lunge from Deficit (GymVisual #22734; page not readable here, movement from the name and
-// standard coaching): contralateral loading. Stand on a 10 cm step with ONE dumbbell hanging in the left hand (the hand
+// Dumbbell Opposite Reverse Lunge from Deficit:
+// contralateral loading. Stand on a 10 cm step with ONE dumbbell hanging in the left hand (the hand
 // opposite the working front leg), neutral grip, the right hand empty at the side. Step the left foot back off the step and land on its ball on the floor,
 // lower until the back knee is just above the floor (the raised front foot gives a deeper front hip and knee than a floor
 // lunge), drive up through the front heel and step back up onto the step. The right foot stays planted on the step.
@@ -13,7 +13,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-opposite-reverse-lunge-from-deficit', name: 'Dumbbell Opposite Reverse Lunge from Deficit', url: 'https://gymvisual.com/videos/22734-dumbbell-opposite-reverse-lunge-from-deficit-male.html',
+  id: 'dumbbell-opposite-reverse-lunge-from-deficit', name: 'Dumbbell Opposite Reverse Lunge from Deficit', url: '',
   aliases: ['Contralateral deficit reverse lunge', 'Offset-load deficit reverse lunge', 'Single-dumbbell deficit reverse lunge (opposite hand)'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (quadriceps)', 'Hamstrings', 'Core (obliques)', 'Forearms (grip)'], equipment: ['Dumbbell (one)', 'Step or low box (10 cm)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral (alternate legs)', side: 'right',

@@ -1,4 +1,4 @@
-// Cable Standing High Cross Neutral Grip Triceps Extension (GymVisual 24139; movement reference only, page not readable):
+// Cable Standing High Cross Neutral Grip Triceps Extension:
 // standing between two cable towers with the pulleys set high, feet hip width (planted leg contacts), a slight forward
 // lean. The cables cross in front of the face: the right hand holds the D-handle from the left pulley and the left hand
 // the one from the right, neutral grip (thumbs up). The upper arms are held still, raised forward and out at about 70
@@ -10,7 +10,7 @@ const { L, V, r1, clone, K } = X;
 
 const ID = 'cable-standing-high-cross-neutral-grip-triceps-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing High Cross Neutral grip Triceps Extension', url: 'https://gymvisual.com/videos/24139-cable-standing-high-cross-neutral-grip-triceps-extension.html',
+  id: ID, name: 'Cable Standing High Cross Neutral grip Triceps Extension', url: '',
   aliases: ['High cable cross triceps extension', 'Crossed high-pulley triceps extension, neutral grip', 'Cable crossover triceps extension (high pulleys)'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (isometric)', 'Core (isometric)'], equipment: ['Cable machine (two high pulleys)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Frontal',

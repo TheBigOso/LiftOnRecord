@@ -1,5 +1,5 @@
-// Dumbbell One Arm Decline Chest Press (GymVisual #3059, page not readable here: movement from the name and standard
-// coaching). Lying on a 25-degree decline bench (gear pack decline_bench, head low, feet hooked under the roller). One
+// Dumbbell One Arm Decline Chest Press.
+// Lying on a 25-degree decline bench (gear pack decline_bench, head low, feet hooked under the roller). One
 // dumbbell in the right hand beside the lower chest, overhand grip (palm toward the feet), forearm vertical, elbow about 50
 // degrees from the trunk; the left hand rests on the stomach. Press straight up until the arm is straight over the
 // shoulder, then lower under control. Built by g3-benches.declineArms (both arms solved, then the left arm is set to rest
@@ -11,7 +11,7 @@ const B = require('./families/b8-43');
 const { S, H } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-one-arm-decline-chest-press', name: 'Dumbbell One Arm Decline Chest Press', url: 'https://gymvisual.com/animated-gifs/3059-dumbbell-one-arm-decline-chest-press.html',
+  id: 'dumbbell-one-arm-decline-chest-press', name: 'Dumbbell One Arm Decline Chest Press', url: '',
   aliases: ['Single-arm decline dumbbell press', 'One-arm decline dumbbell bench press'],
   bodyPart: 'Chest (lower pectoralis)', secondary: ['Upper arms (triceps)', 'Shoulders (front deltoid)', 'Core (obliques)'], equipment: ['Dumbbell (one)', 'Decline bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (horizontal press)', plane: 'Transverse', laterality: 'Unilateral (switch sides)', side: 'right',

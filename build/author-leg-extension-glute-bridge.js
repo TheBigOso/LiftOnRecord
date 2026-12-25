@@ -1,4 +1,4 @@
-// Leg Extension Glute Bridge (GymVisual #16638; page not readable here, movement from the name and standard coaching):
+// Leg Extension Glute Bridge:
 // supine glute bridge on both feet; at the top, holding the hips high and level, straighten the right knee until the leg
 // is in line with the left thigh, hold, set the foot back down and lower. Authored on the right; the player mirrors it
 // for the other side. Bridge solve: b6-14 makeBridge (as author-glute-bridge-march.js); the extending leg hands over to
@@ -7,7 +7,7 @@ const B = require('./families/b8-57');
 const { L, H, X, r1, deg, keys } = B;
 
 const meta = B.bm({
-  id: 'leg-extension-glute-bridge', name: 'Leg Extension Glute Bridge', url: 'https://gymvisual.com/videos/16638-leg-extension-glute-bridge-female.html',
+  id: 'leg-extension-glute-bridge', name: 'Leg Extension Glute Bridge', url: '',
   aliases: ['Glute bridge with leg extension', 'Bridge and knee extension', 'Glute bridge single-leg extension'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension) with an isometric single-leg hold', laterality: 'Unilateral (alternate sides)', side: 'right',
   muscles: { target: ['glute_max*'], synergist: ['hamstrings*', 'glute_med*'], stabilizer: ['core', 'obliques*', 'quads_r', 'hip_flexors_r', 'spinal_extensors*'] },

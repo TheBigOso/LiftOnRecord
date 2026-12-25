@@ -7,14 +7,6 @@
    "Single-arm high-to-low cable fly",
    "Unilateral cable crossover"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15556",
-   "title": "Cable Single Arm Crossover",
-   "url": "https://gymvisual.com/videos/15556-cable-single-arm-crossover.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (lower pectoralis major)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15556, Cable Single Arm Crossover, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15556-cable-single-arm-crossover.html"
-   },
    {
     "id": "welsch2005",
     "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

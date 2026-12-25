@@ -1,11 +1,11 @@
-// Single Leg Dip on Floor (GymVisual #10385; page not readable here, movement from the name and standard coaching): the
+// Single Leg Dip on Floor: the
 // floor triceps dip with one leg held straight out. Sitting on a mat, palms flat just behind the hips, fingers forward
 // (planted); the left knee bent with that foot flat (planted), the right leg straight and lifted off the floor. Press
 // the hips up on straight arms, bend the elbows straight back to lower toward the floor, press back up; the raised leg
 // stays up throughout. Built by b8-60 floorDip with opt.lift. Authored with the right leg raised (the player mirrors).
 const { derive, floorDip } = require('./families/b8-60');
 const meta = derive('bench-dip-on-floor', {
-  id: 'single-leg-dip-on-floor', name: 'Single Leg Dip on floor', url: 'https://gymvisual.com/videos/10385-single-leg-dip-on-floor.html',
+  id: 'single-leg-dip-on-floor', name: 'Single Leg Dip on floor', url: '',
   aliases: ['Single-leg floor triceps dip', 'One-leg floor dip', 'Floor dip with leg raised', 'Single-leg crab dip'],
   equipment: ['Mat', 'Body weight'], difficulty: 'Intermediate', laterality: 'Unilateral (legs); arms bilateral', authoredSide: 'right',
   muscles: { target: ['triceps_r', 'triceps_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'pec_r', 'pec_l'], stabilizer: ['lats_r', 'lats_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'forearm_flexors_r', 'forearm_flexors_l', 'core', 'obliques_r', 'obliques_l', 'hip_flexors_r', 'quads_r', 'glute_max_l'] },

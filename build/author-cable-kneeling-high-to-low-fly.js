@@ -1,4 +1,4 @@
-// Cable Kneeling High to Low Fly (GymVisual 16367; movement reference only, page not readable): tall kneeling midway
+// Cable Kneeling High to Low Fly: tall kneeling midway
 // between two cable towers, both knees on the floor about hip width, toes tucked, hips over the knees (planted leg contacts,
 // b5-cablepush tallKneel), trunk leaning slightly forward. One D-handle in each hand, each on its own cable from its own
 // pulley set high and wide (tower_r on the right, tower_l on the left). From the arms open, up and out toward the pulleys

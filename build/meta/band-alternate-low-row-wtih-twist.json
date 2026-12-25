@@ -7,14 +7,6 @@
    "Band alternating low row with rotation",
    "Rotational band low row, alternating"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8347",
-   "title": "Band Alternate Low Row wtih Twist",
-   "url": "https://gymvisual.com/animated-gifs/8347-band-alternate-low-row-wtih-twist.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats, mid back)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Alternate Low Row wtih Twist, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/8347-band-alternate-low-row-wtih-twist.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

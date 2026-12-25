@@ -1,4 +1,4 @@
-// Cable Single Arm Crossover (GymVisual #17149, movement reference only; the page could not be read): standing, feet hip
+// Cable Single Arm Crossover: standing, feet hip
 // width (planted leg contacts), knees soft, trunk leaning a little forward, with a cable tower on the right and its pulley
 // set HIGH (above head height). The right hand holds a D-handle. From the arm open up and out toward the pulley (stretch
 // across the chest), the arm sweeps down and across the body on a wide arc with a soft fixed elbow until the hand
@@ -15,7 +15,7 @@ const EQgrip = (W) => require('./families/equip').gripPoint(W, 'r').p;
 
 const ID = 'cable-single-arm-crossover';
 const meta = M.meta({
-  id: ID, name: 'Cable Single Arm Crossover', url: 'https://gymvisual.com/videos/15556-cable-single-arm-crossover.html',
+  id: ID, name: 'Cable Single Arm Crossover', url: '',
   aliases: ['One-arm high cable crossover', 'Single-arm high-to-low cable fly', 'Unilateral cable crossover'], bodyPart: 'Chest (lower pectoralis major)', secondary: ['Front of the shoulder', 'Core (anti-rotation)'], equipment: ['Cable machine (high pulley)', 'D-handle'],
   mechanics: 'Isolation (shoulder adduction and horizontal adduction)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['pec_r'], synergist: ['ant_deltoid_r', 'lats_r', 'serratus_r', 'biceps_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'triceps_r'], lengthened: ['pec_r', 'ant_deltoid_r'] },

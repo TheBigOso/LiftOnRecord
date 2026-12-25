@@ -1,4 +1,4 @@
-// Decline Push-up (GymVisual #027912): feet on a 45 cm bench on the balls of the feet (toes curled over its far edge), hands
+// Decline Push-up: feet on a 45 cm bench on the balls of the feet (toes curled over its far edge), hands
 // on the floor a little wider than the shoulders, body in one straight line sloping down toward the head; lower as one piece
 // with the elbows tucked about 30-45 degrees until the chest is a hand's width above the floor, then press up. Bilateral.
 // Palms planted with arm contacts, feet planted on the bench top with leg contacts (constant targets). Family b4-floorpush.js.

@@ -1,5 +1,5 @@
-// Barbell Reverse Grip Skull crusher (GymVisual #22827; page not readable here, movement from the name and standard
-// coaching): lying face up on a flat bench (the bench-press base, feet planted). Underhand (supinated) grip about shoulder
+// Barbell Reverse Grip Skull crusher:
+// lying face up on a flat bench (the bench-press base, feet planted). Underhand (supinated) grip about shoulder
 // width (36 cm between the handle centres), palms toward the face, thumbs pointing out. The upper arms are held still,
 // tilted about 8 degrees back toward the head from vertical, and only the elbows bend: the bar arcs down until it is about
 // 3 cm above the forehead (bottom bend by bisection on the head clearance), pauses, and the elbows straighten. As

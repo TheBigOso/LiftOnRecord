@@ -11,14 +11,6 @@
       "Seated cable row, one arm at a time",
       "Alternating D-handle low row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5025",
-      "title": "Cable Seated One Arm Alternate Row",
-      "url": "https://gymvisual.com/videos/5025-cable-seated-one-arm-alternate-row.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats and mid-back)",
     "secondaryBodyParts": [
@@ -202,11 +194,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5025, Cable Seated One Arm Alternate Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5025-cable-seated-one-arm-alternate-row.html"
-      },
       {
         "id": "lehman2004",
         "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

@@ -11,14 +11,6 @@
       "Side plank with dumbbell reach",
       "Weighted side bridge, arm up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11396",
-      "title": "Dumbbell Side Bridge",
-      "url": "https://gymvisual.com/videos/11396-dumbbell-side-bridge.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -181,11 +173,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11396, Dumbbell Side Bridge, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/11396-dumbbell-side-bridge.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

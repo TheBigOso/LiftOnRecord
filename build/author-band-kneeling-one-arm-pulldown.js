@@ -1,4 +1,4 @@
-// Band Kneeling One Arm Pulldown (GymVisual, Band kneeling one arm pulldown; movement reference only, page not readable):
+// Band Kneeling One Arm Pulldown:
 // tall kneeling facing a rack, both knees on the floor about hip width, toes tucked, hips over the knees (planted leg
 // contacts, b5-cablepush tallKneel). The band is looped round the rack upright in line with the right shoulder, well above
 // head height and a little in front; the right hand holds it, arm reaching up toward the upright, palm facing in, shoulder

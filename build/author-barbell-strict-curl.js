@@ -1,5 +1,5 @@
-// Barbell Strict Curl (GymVisual #14792, "Barbell Srtict Curl"; page not readable here, movement from the name and the
-// library's Dumbbell Strict Curl): standing with the glutes, upper back and head against a wall, heels a few centimetres
+// Barbell Strict Curl:
+// standing with the glutes, upper back and head against a wall, heels a few centimetres
 // forward, underhand grip (palms forward/up) about shoulder width (42 cm between the handle points). The backs of the
 // elbows stay on the wall, so the upper arms sit a little behind the trunk and the bar starts on the thighs with the elbows
 // somewhat bent (the wall removes the bottom of the range, as in a real wall curl). Both arms curl, short squeeze, slow

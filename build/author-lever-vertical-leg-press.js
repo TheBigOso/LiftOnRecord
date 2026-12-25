@@ -1,5 +1,5 @@
-// Lever Vertical Leg Press (GymVisual 19267; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): lying on the back on a nearly flat back pad (80 degrees back from vertical) under a
+// Machine Vertical Leg Press:
+// lying on the back on a nearly flat back pad (80 degrees back from vertical) under a
 // plate-loaded lever machine whose footplate travels nearly straight up (82 degrees to the floor) on a long lever arm.
 // Hands on the side handles. Both feet hip width on the plate press from knees at about 90 degrees to nearly straight
 // overhead, and the plate is lowered back under control; the plate follows the balls of the feet on its arc. Bilateral.
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-03');
 const ID = 'lever-vertical-leg-press';
 B7.meta({
-  id: ID, name: 'Lever Vertical Leg Press', url: B7.gv(ID, 19267), aliases: ['Vertical leg press', 'Lying vertical leg press machine', 'Plate-loaded vertical leg press'],
+  id: ID, name: 'Machine Vertical Leg Press', url: B7.gv(ID, 19267), aliases: ['Vertical leg press', 'Lying vertical leg press machine', 'Plate-loaded vertical leg press'],
   bodyPart: 'Thighs', secondary: ['Hips (glutes)', 'Calves'], equipment: ['Lever (plate-loaded vertical leg press)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip and knee extension, lying)', laterality: 'Bilateral, symmetric',
   muscles: { target: ['quads*'], synergist: ['glute_max*', 'adductors*', 'hamstrings*'], stabilizer: ['calves*', 'core'], lengthened: ['glute_max*'] },

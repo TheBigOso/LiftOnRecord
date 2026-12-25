@@ -11,14 +11,6 @@
       "Plate seated tuck crunch",
       "Weighted in-and-out (hands free)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14532",
-      "title": "Weighted Seated Tuck Crunch on Floor",
-      "url": "https://gymvisual.com/videos/14532-weighted-seated-tuck-crunch-on-floor.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored balanced on the seat with a weight plate hugged to the chest (no hands on the floor): from leaning back with the legs long and hovering, the knees draw in toward the chest as the trunk curls up to meet them, then the legs push back out)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14532, Weighted Seated Tuck Crunch on Floor, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14532-weighted-seated-tuck-crunch-on-floor.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

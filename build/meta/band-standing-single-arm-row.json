@@ -7,14 +7,6 @@
    "Single-arm band row (standing)",
    "Band one-arm row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12298",
-   "title": "Band Standing Single Arm Row",
-   "url": "https://gymvisual.com/animated-gifs/12298-band-standing-single-arm-row.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats, middle trapezius, rhomboids)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Standing Single Arm Row, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12298-band-standing-single-arm-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

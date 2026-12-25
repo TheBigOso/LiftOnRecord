@@ -1,5 +1,5 @@
-// Barbell Hang Snatch Below the Knees (GymVisual #20062; page not readable here, movement from the name and standard
-// coaching): author-barbell-hang-snatch.js with a lower hang. Stand tall with a wide snatch grip (90 cm between the handle
+// Barbell Hang Snatch Below the Knees:
+// author-barbell-hang-snatch.js with a lower hang. Stand tall with a wide snatch grip (90 cm between the handle
 // centres), feet hip width, planted; push the hips back and slide the bar down past the knees to just below them (the low
 // hang, further down the same first-pull hinge path, f = 0.36 of the way from the floor position to standing); jump with a
 // shrug, high pull with the elbows high and out, turn over in front of the face and catch on locked arms overhead in a deep

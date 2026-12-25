@@ -1,4 +1,4 @@
-// Standing Biceps Curl Door Frame (GymVisual #18735; movement reference only, the page could not be read): standing in a
+// Standing Biceps Curl Door Frame: standing in a
 // doorway with the feet between the jambs, each hand holding a jamb (neutral grip, palms toward the jambs, thumbs up),
 // the body straight and leaning back from the heels on long arms; curl the body toward the frame by bending the elbows
 // (upper arms pointing at the frame), lean back slowly. The hands stay fixed on the frame while the body turns about the

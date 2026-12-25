@@ -1,4 +1,4 @@
-// Cable Bent Over Single Arm Horizontal Row (GymVisual 23272; movement reference only, page not readable): standing facing
+// Cable Bent Over Single Arm Horizontal Row: standing facing
 // a low pulley, feet about hip width (planted leg contacts), knees bent about 25 degrees, hip hinge with a flat back until
 // the trunk is about 35 degrees above level; the left hand is braced on the front of the left thigh above the knee. The
 // right hand holds a D-handle (cable attachment 'handle', overhand) on the cable from a pulley low in front. From the arm

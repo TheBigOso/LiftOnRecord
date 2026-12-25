@@ -1,4 +1,4 @@
-// Barbell Lying Row on Rack (GymVisual #14306; page not readable here, movement from the name and standard coaching):
+// Barbell Lying Row on Rack:
 // lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the pad, chin past the
 // end, legs straight; overhand grip about shoulder width (54 cm between the handle centres). Each rep starts with the bar
 // resting on the rack's safety pins under straight arms, rows it up with the elbows driving back toward the hips until it

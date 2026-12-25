@@ -7,14 +7,6 @@
    "Dumbbell cossack squat",
    "Dumbbell side-to-side squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14492",
-   "title": "Dumbbell Cossack Squats",
-   "url": "https://gymvisual.com/videos/14492-dumbbell-cossack-squats-version-2-male.html",
-   "listing": "Page could not be read (gymvisual.com blocked from this environment); movement taken from the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength and mobility",
   "bodyPart": "Hips (adductors, glutes)",
   "secondaryBodyParts": [
@@ -182,11 +174,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14492, Dumbbell Cossack Squats, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14492-dumbbell-cossack-squats-version-2-male.html"
-   },
    {
     "id": "riemann2013",
     "title": "Riemann et al. 2013, biomechanical comparison of forward and lateral lunges at varying step lengths (J Sports Med Phys Fitness 53:130-138)",

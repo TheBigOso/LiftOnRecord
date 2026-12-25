@@ -1,5 +1,5 @@
-// Medicine Ball Single Leg Balance Around Head Rotation (GymVisual #22178, movement reference only; the page could not be
-// read, so the movement follows the name and standard coaching): the medicine ball halo on one leg. Balanced on the left
+// Medicine Ball Single Leg Balance Around Head Rotation:
+// the medicine ball halo on one leg. Balanced on the left
 // leg (planted, knee soft), the right knee lifted to hip height, a small (18 cm) medicine ball held in both hands at its
 // sides in front of the face. The ball circles the head close to it: past the right ear, behind the head (elbows forward
 // and up), past the left ear and back to the front, then the same circle the other way round. Trunk tall and still.
@@ -11,7 +11,7 @@ const { L, G, B7 } = F;
 const { V, R, r1, clone } = L;
 const ID = 'medicine-ball-single-leg-balance-around-head-rotation';
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Single Leg Balance Around Head Rotation', url: 'https://gymvisual.com/videos/22178-medicine-ball-single-leg-balance-around-head-rotation.html',
+  id: ID, name: 'Medicine Ball Single Leg Balance Around Head Rotation', url: '',
   aliases: ['Single-leg medicine ball halo', 'One-leg ball halo', 'Balance halo with medicine ball'], bodyPart: 'Shoulders (deltoids)', secondary: ['Core', 'Hips', 'Upper back'], equipment: ['Medicine ball'],
   mechanics: 'Compound (shoulder circumduction, balance)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter',
   muscles: { target: [...G.both('ant_deltoid'), ...G.both('lat_deltoid')], synergist: [...G.both('triceps'), ...G.both('upper_traps'), ...G.both('serratus')], stabilizer: ['core', ...G.both('obliques'), 'glute_med_l', 'glute_max_l', 'calves_l', 'hip_flexors_r'], lengthened: [] },

@@ -11,14 +11,6 @@
       "Wide-stance dumbbell pull-through",
       "Dumbbell sumo hinge between the legs"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17231",
-      "title": "Dumbbell Sumo Pull Through",
-      "url": "https://gymvisual.com/videos/17231-dumbbell-sumo-pull-through.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17231, Dumbbell Sumo Pull Through, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17231-dumbbell-sumo-pull-through.html"
-      },
       {
         "id": "escamilla2002",
         "title": "Escamilla et al. 2002, an electromyographic analysis of sumo and conventional style deadlifts (Med Sci Sports Exerc 34(4):682-688; PubMed 11932579)",

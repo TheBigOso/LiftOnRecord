@@ -12,14 +12,6 @@
       "Jumping negative pull-up",
       "Pull-up negatives"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18108",
-      "title": "Pull-up (negative)",
-      "url": "https://gymvisual.com/videos/18108-pull-up-negative-male.html",
-      "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats) and arms",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 18108, Pull-up (negative), video (movement reference)",
-        "url": "https://gymvisual.com/videos/18108-pull-up-negative-male.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

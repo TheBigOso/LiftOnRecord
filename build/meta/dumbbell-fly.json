@@ -7,14 +7,6 @@
    "Dumbbell flye",
    "Chest fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "030812",
-   "title": "Dumbbell Fly",
-   "url": "https://gymvisual.com/videos/2886-dumbbell-fly.html",
-   "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -182,11 +174,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #030812, Dumbbell Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/2886-dumbbell-fly.html"
-   },
    {
     "id": "solstad2020",
     "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

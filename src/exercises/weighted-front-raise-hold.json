@@ -11,14 +11,6 @@
       "Isometric plate front hold",
       "Front plate hold"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18169",
-      "title": "Weighted Front Raise Hold",
-      "url": "https://gymvisual.com/videos/18169-weighted-front-raise-hold.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with one weight plate held by its rim at 3 and 9 o'clock: raised with long arms to shoulder height, held still for several seconds, then lowered)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior deltoid)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18169, Weighted Front Raise Hold, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18169-weighted-front-raise-hold.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

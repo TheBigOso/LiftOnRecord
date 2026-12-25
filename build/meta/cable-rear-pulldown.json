@@ -7,14 +7,6 @@
    "Cable pulldown behind the neck",
    "Rear lat pulldown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5270",
-   "title": "Cable Rear Pulldown",
-   "url": "https://gymvisual.com/videos/5270-cable-rear-pulldown.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5270, Cable Rear Pulldown, video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/5270-cable-rear-pulldown.html"
-   },
    {
     "id": "lusk2010",
     "title": "Lusk, Hale and Russell 2010, grip width and forearm orientation effects on muscle activity during the lat pull-down (J Strength Cond Res 24(7):1895-1900)",

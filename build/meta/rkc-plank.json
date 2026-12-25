@@ -7,14 +7,6 @@
    "RKC hardstyle plank",
    "Long-lever tension plank"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15696",
-   "title": "RKC Plank",
-   "url": "https://gymvisual.com/videos/15696-rkc-plank-female.html",
-   "listing": "Video (movement reference only. The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -179,11 +171,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15696, RKC Plank, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/15696-rkc-plank-female.html"
-   },
    {
     "id": "schoenfeld2014",
     "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

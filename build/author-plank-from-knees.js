@@ -1,4 +1,4 @@
-// Plank from Knees (GymVisual #21240; page not readable here, movement from the name and standard coaching). Forearms on
+// Plank from Knees. Forearms on
 // a mat with the elbows under the shoulders (planted), toes tucked: start in a kneeling forearm plank (knees on the mat,
 // body straight from the knees to the head), then brace and lift the knees until the body is one line from the heels to
 // the head (full forearm plank on the balls of the feet), hold 3 s, set the knees back down softly. The forearms stay

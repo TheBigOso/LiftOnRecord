@@ -1,4 +1,4 @@
-// Ab Twist Toe Tap (GymVisual #19825; page not readable here, movement from the name and standard coaching). Bilateral,
+// Ab Twist Toe Tap. Bilateral,
 // alternating: supine on a mat, both legs straight up over the hips (knees soft, feet together), arms long on the mat by
 // the sides. Curl up and turn the right shoulder toward the left leg while the straight right arm reaches up across to
 // tap toward the left foot (the fingertips reach the lower shin; the toes are out of reach with straight legs); lower;

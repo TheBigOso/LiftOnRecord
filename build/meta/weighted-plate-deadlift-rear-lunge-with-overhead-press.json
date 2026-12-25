@@ -7,14 +7,6 @@
    "Plate deadlift, lunge and press complex",
    "Plate Romanian deadlift reverse lunge overhead press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22494",
-   "title": "Weighted Plate Deadlift Rear Lunge with Overhead Press",
-   "url": "https://gymvisual.com/videos/22494-weighted-plate-deadlift-rear-lunge-with-overhead-press.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as one complex with a weight plate held by the rim: a Romanian deadlift (hips back, plate down the front of the legs to the shins) and back up, the plate brought up to the chest, a reverse lunge with the right leg stepping back and in again, then the plate pressed overhead and lowered back to the thighs (the player mirrors the stepping leg))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes, hamstrings)",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22494, Weighted Plate Deadlift Rear Lunge with Overhead Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22494-weighted-plate-deadlift-rear-lunge-with-overhead-press.html"
-   },
    {
     "id": "mcallister2014",
     "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

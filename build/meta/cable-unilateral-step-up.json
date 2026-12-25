@@ -7,14 +7,6 @@
    "Offset cable step-up",
    "One-hand cable bench step-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22158",
-   "title": "Cable Unilateral Step-up",
-   "url": "https://gymvisual.com/videos/22158-cable-unilateral-step-up-male.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips and thighs (gluteus maximus, quadriceps)",
   "secondaryBodyParts": [
@@ -179,11 +171,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22158, Cable Unilateral Step-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22158-cable-unilateral-step-up-male.html"
-   },
    {
     "id": "smutnick2009",
     "title": "Smutnick & Bohannon 2009, hip and knee flexion of lead and trail limbs during ascent of a step of different heights by normal adults (Physiotherapy 95(4))",

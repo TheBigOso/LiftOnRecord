@@ -8,14 +8,6 @@
    "Lying leg crossovers",
    "Scissor crossovers"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15532",
-   "title": "Lying Scissors Cross",
-   "url": "https://gymvisual.com/videos/15532-lying-scissors-cross-male.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15532, Lying Scissors Cross, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/15532-lying-scissors-cross-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

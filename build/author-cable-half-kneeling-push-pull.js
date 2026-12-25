@@ -1,4 +1,4 @@
-// Cable Half Kneeling Push Pull (GymVisual 10258; movement reference only, page not readable): half kneeling between two
+// Cable Half Kneeling Push Pull: half kneeling between two
 // cable towers, right knee down with the toes tucked and the left foot flat in front (planted leg contacts), trunk tall.
 // The right hand holds a D-handle from a pulley at shoulder height behind the athlete, the left hand one from a pulley at
 // shoulder height in front. In one movement the right arm presses forward from beside the chest while the left arm rows
@@ -9,7 +9,7 @@ const { L, V, r1, clone, K } = X;
 
 const ID = 'cable-half-kneeling-push-pull';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Half Kneeling Push Pull', url: 'https://gymvisual.com/animated-gifs/10258-cable-half-kneeling-push-pull.html',
+  id: ID, name: 'Cable Half Kneeling Push Pull', url: '',
   aliases: ['Half-kneeling cable press and row', 'Cable push-pull, half kneeling', 'Half-kneeling alternating press-row (two towers)'],
   bodyPart: 'Back (lats, mid-back)', secondary: ['Chest', 'Shoulders (anterior deltoid)', 'Core (anti-rotation)'], equipment: ['Cable machine (two towers, pulleys at shoulder height)', 'D-handles', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (one-arm press with one-arm row)', plane: 'Transverse', uni: true,

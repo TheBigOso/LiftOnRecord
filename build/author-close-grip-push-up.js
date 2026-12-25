@@ -1,4 +1,4 @@
-// Close-grip Push-up (GymVisual #025912): high plank with the hands under the chest, closer than shoulder width, on the
+// Close-grip Push-up: high plank with the hands under the chest, closer than shoulder width, on the
 // balls of the feet; lower as one piece with the elbows tucked back along the ribs until the chest is just above the hands,
 // then press up. Bilateral. Palms planted with arm contacts (constant targets), feet with leg contacts. Family b4-floorpush.js
 // (the batch 2 push-up solver; the top is solved for straight, unlocked rig arms with the palms on the floor).
@@ -24,7 +24,7 @@ set('Elbow tuck', 'setup', `${d(top.flare)} (arms near vertical)`); set('Elbow t
 set('Body line', 'setup', `Trunk ${d(top.bodyAng)} above horizontal; trunk-to-leg bend ${top.bend.toFixed(1)}°`); set('Body line', 'peak', `Trunk ${d(bot.bodyAng)}; bend ${bot.bend.toFixed(1)}°`);
 set('Wrist extension', 'setup', d(top.wristExt)); set('Wrist extension', 'peak', `${d(bot.wristExt)} at the bottom`);
 set('Tempo', 'setup', `Top ${T.hold} s`); set('Tempo', 'peak', `${T.down.toFixed(1)} s down, ${T.pause.toFixed(1)} s pause, ${T.up.toFixed(1)} s up, ${(T.D - T.hold - T.down - T.pause - T.up).toFixed(1)} s at the top`);
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const f1 = (s) => `elbow ${s.elbow.toFixed(0)} flare ${s.flare.toFixed(0)} wristExt ${s.wristExt.toFixed(0)} chest ${s.chestY.toFixed(1)} sh ${s.sh.toFixed(1)} shAhead ${s.shAhead.toFixed(1)} body ${s.bodyAng.toFixed(1)} bend ${s.bend.toFixed(1)} knee ${s.knee.toFixed(0)} dorsi ${s.dorsi.toFixed(0)}`;
 console.log(`Close-grip Push-up: wrote ${L.write(ex)}\n  top: ${f1(top)}\n  bottom: ${f1(bot)}\n  sweep ${JSON.stringify(sw)}`);
 if (sw.arm > 0.05 || sw.leg > 0.05) { console.error('FAIL: planted contact slides'); process.exitCode = 1; }

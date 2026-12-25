@@ -1,4 +1,4 @@
-// Barbell Narrow Stance Squat (GymVisual "Barbell Narrow Stance Squat"): high-bar back squat with the feet close
+// Barbell Narrow Stance Squat: high-bar back squat with the feet close
 // together. Bar on the upper traps just below C7 (fixed in the spine_t6 frame), 80 cm overhand grip, elbows down; feet
 // about hip width (ankle centres 20 cm apart), toes nearly straight (8 degrees out), both feet planted. The narrow stance
 // lets the knees travel well forward over the toes (ankle dorsiflexion is the depth limit), so the squat goes to about
@@ -30,7 +30,7 @@ ex.props = [BB.barbellProp(), EQ.rack({ x: RACK_X, hookY: HOOK_Y, height: 200, w
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 120).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const hk = (W) => { const v = r1(W.knee_r.p[1] - W.hip_r.p[1]); return v >= 0 ? `${v} cm below` : `${-v} cm above`; };
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres (≈${(2 * STANCE / F.SHOULDER_W).toFixed(1)}x the rig's ${Math.round(F.SHOULDER_W)} cm shoulder width), toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');

@@ -1,4 +1,4 @@
-// Cable Bent over Contralateral Rear Delt Row (GymVisual 21882; movement reference only, page not readable): hip hinge
+// Cable Bent over Contralateral Rear Delt Row: hip hinge
 // with a flat back (trunk about 25 degrees above horizontal), knees bent about 20 degrees, feet hip width (planted leg
 // contacts), left hand on the hip. The right hand holds a D-handle from a low pulley on the LEFT (contralateral), so the
 // hand starts across the body under the chest, palm facing back. The elbow travels up and out wide until the upper arm
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-bent-over-contralateral-rear-delt-row';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Bent over Contralateral Rear Delt Row', url: 'https://gymvisual.com/videos/21882-cable-bent-over-contralateral-rear-delt-row-male.html',
+  id: ID, name: 'Cable Bent over Contralateral Rear Delt Row', url: '',
   aliases: ['Bent-over cross-body cable rear delt row', 'Single-arm cable rear delt row from the opposite pulley', 'Contralateral cable wide row'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Lower back (isometric)'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (pull)', plane: 'Transverse', uni: true,

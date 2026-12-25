@@ -10,14 +10,6 @@
       "DB deadlift",
       "Dumbbell suitcase-style deadlift (two dumbbells)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "030012",
-      "title": "Dumbbell Deadlift",
-      "url": "https://gymvisual.com/videos/9371-dumbbell-deadlift.html",
-      "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes) and thighs",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #030012, Dumbbell Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9371-dumbbell-deadlift.html"
-      },
       {
         "id": "swinton2011",
         "title": "Swinton et al. 2011, a biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads (J Strength Cond Res 25(7):2000-2009)",

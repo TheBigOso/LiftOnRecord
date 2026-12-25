@@ -1,5 +1,5 @@
-// Sitting Woodchopper on a Chair (GymVisual #19033; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair (a seat box with a backrest), feet flat and wide (planted). Both
+// Sitting Woodchopper on a Chair:
+// sitting tall near the front of a chair (a seat box with a backrest), feet flat and wide (planted). Both
 // hands hold a light weight plate by its rim at 3 and 9 o'clock. From up beside the right shoulder with the chest turned
 // right, chop the plate down across the body to the outside of the left knee, the chest turning left and the trunk
 // leaning forward from the hips; then lift it back up the same path. The plate centre follows a curved diagonal; each arm

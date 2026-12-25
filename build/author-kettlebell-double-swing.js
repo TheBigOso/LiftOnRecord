@@ -1,5 +1,5 @@
-// Kettlebell Double Swing (GymVisual #21557; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a Russian swing with a kettlebell in each hand. Feet wider than for a one-bell
+// Kettlebell Double Swing:
+// a Russian swing with a kettlebell in each hand. Feet wider than for a one-bell
 // swing, toes slightly out; one bell per hand (overhand, palms toward the body), hands a little apart. Hike both bells
 // back between the thighs with a hip hinge (flat back, soft knees), snap the hips forward to stand tall so the straight
 // arms float the bells to about chest height, let them fall into the next hinge. Two swings per loop, then park. Both
@@ -8,7 +8,7 @@
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('kettlebell-swing', {
-  id: 'kettlebell-double-swing', name: 'Kettlebell Double Swing', url: 'https://gymvisual.com/videos/21557-kettlebell-double-swing-male.html',
+  id: 'kettlebell-double-swing', name: 'Kettlebell Double Swing', url: '',
   aliases: ['Double kettlebell swing', 'Two-kettlebell swing', 'Double KB Russian swing'],
   exercise: { equipment: ['Kettlebells (2)'], difficulty: 'Intermediate' },
   guideLabels: ['Hips snap, bells float', 'Hinge at the bottom'],

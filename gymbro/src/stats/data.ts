@@ -111,13 +111,18 @@ function setCount(sets: StatsSet[]): number {
   return sets.reduce((sum, set) => sum + (set.half ? 0.5 : 1), 0);
 }
 
+/** An exercise goes by the library's name today, also in a workout saved under an older name (GYM-367). */
+function shownName(id: string, saved: string): string {
+  return exerciseById(id)?.name ?? saved;
+}
+
 /** The finished workouts of today and the stand-in history as one list, newest first. Weights are in `units`. */
 export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[], units: Units, now = new Date()): StatsWorkout[] {
   const today: StatsWorkout[] = finished.map((workout) => {
     const daysAgo = daysSince(workout.finishedAt, now);
     const exercises = workout.exercises.map((exercise) => ({
       id: exercise.id,
-      name: exercise.name,
+      name: shownName(exercise.id, exercise.name),
       sets: exercise.sets.map((set: PlannedSet) => ({ weight: set.weight, reps: set.reps, done: set.done, half: set.half })),
     }));
     // Measured from the start when the finished workout has it (set at Finish), else 2.5 minutes a checked set.
@@ -142,7 +147,7 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     const groups = [...new Set(entries.map((entry) => exerciseById(entry.id)?.group).filter((group): group is string => !!group))];
     const exercises = entries.map((entry) => ({
       id: entry.id,
-      name: entry.name,
+      name: shownName(entry.id, entry.name),
       sets: Array.from({ length: entry.sets }, () => ({ weight: convert(entry.kg, 'kg', units), reps: entry.reps, done: true })),
     }));
     return {
@@ -172,7 +177,7 @@ export function withPastWorkouts(all: StatsWorkout[], past: PastWorkout[], units
     .map((workout) => {
       const exercises = workout.exercises.map((exercise) => ({
         id: exercise.id,
-        name: exercise.name,
+        name: shownName(exercise.id, exercise.name),
         sets: exercise.sets.map((set) => ({ weight: convert(set.weight, set.unit, units), reps: set.reps, done: true, half: set.half })),
       }));
       const measured = workout.startedAt > 0 && workout.finishedAt > workout.startedAt;

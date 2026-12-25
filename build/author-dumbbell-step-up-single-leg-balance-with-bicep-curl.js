@@ -1,5 +1,5 @@
-// Dumbbell Step-up Single Leg Balance with Bicep Curl (GymVisual #21347; page not readable here, movement from the name and
-// standard coaching): the dumbbell step-up of author-dumbbell-step-up.js (45 cm flat bench, right foot leads) with the arms
+// Dumbbell Step-up Single Leg Balance with Bicep Curl:
+// the dumbbell step-up of author-dumbbell-step-up.js (45 cm flat bench, right foot leads) with the arms
 // hanging palms forward; at the top the left knee drives up to hip height and stays there: balancing on the right leg, both
 // dumbbells curl to the shoulders and lower, then the left foot steps down behind and the right foot follows. Arm states
 // as author-dumbbell-biceps-curl.js (b3-curls setArm), a little wider at the bottom so the dumbbells clear the thighs.
@@ -107,7 +107,7 @@ set('Lead hip flexion (foot on bench)', 'setup', `≈${Math.round(poses.stand.ch
 set('Lead knee while', 'setup', '–'); set('Lead knee while', 'peak', `≈${Math.round(F.kneeOf(Wr, 'r'))}° when the left toes touch down`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 0.65 s, drive 0.9 s, balance and curl 2.6 s (1 s up, 0.3 s squeeze, 1.1 s down), step down 1.4 s, right foot down 0.75 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'pushA', 'drive', 'reach', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 const cr = C.loopCheck(ex, {});
 console.log(`curl clearance ${JSON.stringify(cr.body)}`);

@@ -1,5 +1,5 @@
-// Dumbbell Pullover Hip Extension on Exercise Ball (GymVisual #13791; page not readable here, movement from the name and
-// standard coaching): upper back and head on a 55 cm stability ball, knees bent and feet planted hip width (leg contacts),
+// Dumbbell Pullover Hip Extension on Exercise Ball:
+// upper back and head on a 55 cm stability ball, knees bent and feet planted hip width (leg contacts),
 // one dumbbell over the chest with both palms cupping the top plate. As the dumbbell lowers in an arc behind the head the
 // hips sink toward the floor (the body tilts about the upper-back contact on the ball, about 24 degrees); as the dumbbell is
 // pulled back over the chest the hips drive up into a full bridge (table top), squeeze, repeat. Bilateral. Families

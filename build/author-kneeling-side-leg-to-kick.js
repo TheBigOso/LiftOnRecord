@@ -1,4 +1,4 @@
-// Kneeling Side Leg to Kick (GymVisual #10855; page not readable here, movement from the name and standard coaching).
+// Kneeling Side Leg to Kick.
 // All fours on a mat (the bird dog's base). The bent right leg lifts out to the side as in the fire hydrant (hip
 // abduction to the rig's 45-degree limit, shin level), then the knee straightens and the hip opens so the straight leg
 // kicks out level with the hip, about 45 degrees out from straight back (abduction at its limit); short hold, bend back
@@ -65,7 +65,7 @@ set('Knee extension', 'setup', `≈${Math.round(P.kneeAngle(Wh, 'r'))}° in the 
 set('Pelvis and trunk', 'setup', `Trunk ${Math.round(-fours.root.rot.pitch)}° from vertical`); set('Pelvis and trunk', 'peak', 'Unchanged (pelvis fixed, no lean)');
 set('Hands and knees', 'setup', `Hands under the shoulders, knees under the hips (hip ${Math.round(h0.flex)}°)`); set('Hands and knees', 'peak', 'Hands and the left knee stay planted');
 set('Tempo', 'setup', '0.8 s on all fours'); set('Tempo', 'peak', '0.8 s lift, 0.6 s kick, 0.4 s hold, 0.6 s bend, 0.8 s lower');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Kneeling Side Leg to Kick: wrote ${L.write(ex)}  kick=${JSON.stringify(kick.ch.hip_r)} measure=${JSON.stringify(ex.checks.measure)}\n  sweep ${JSON.stringify(sw)} liftedFootMin ${footMin.toFixed(2)}`);
 const lim = CA.scan(ex).limits;
 if (sw.slide > 0.05 || sw.drift > 0.05 || sw.floor < -0.5 || lim.length || footMin < -0.3) { console.error('FAIL kneeling-side-leg-to-kick', lim.slice(0, 4)); process.exitCode = 1; }

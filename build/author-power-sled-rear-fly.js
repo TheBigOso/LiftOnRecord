@@ -1,5 +1,5 @@
-// Power Sled Rear Fly (GymVisual 6719, animated GIF; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): standing facing a loaded power sled about 1.7 m away (prop kind 'sled', type
+// Power Sled Rear Fly:
+// standing facing a loaded power sled about 1.7 m away (prop kind 'sled', type
 // power_sled, held still), feet about hip width (planted leg contacts), knees soft, trunk tall and braced. A strap handle
 // in each hand (two 'rings' props, style 'handle'; the straps run from the sled's front ring to the hands). From the arms
 // long in front at about chest height, palms facing each other, the arms sweep out and back with a fixed soft elbow bend

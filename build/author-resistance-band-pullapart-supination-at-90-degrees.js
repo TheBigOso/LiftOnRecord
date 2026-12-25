@@ -1,5 +1,5 @@
-// Resistance Band Pullapart (Supination at 90 Degrees) (GymVisual #6743, movement reference only; the page could not be
-// read): standing tall (planted leg contacts), a band held in both hands in front of the chest, arms straight forward at
+// Resistance Band Pullapart (Supination at 90 Degrees):
+// standing tall (planted leg contacts), a band held in both hands in front of the chest, arms straight forward at
 // shoulder height (90 degrees of flexion), palms UP (supinated), hands about shoulder width. The straight arms sweep out to
 // the sides at shoulder height until the band reaches the chest, palms staying up, then return. Body, wrist and elbow
 // paths are the authored band pull-apart (src/exercises/band-pull-apart.json, overhand); each arm pose is re-solved for

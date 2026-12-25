@@ -11,14 +11,6 @@
       "Belt squat on boxes",
       "Weighted deficit squat (dip belt)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17888",
-      "title": "Weighted Full Squat from Deficit",
-      "url": "https://gymvisual.com/videos/17888-weighted-full-squat-from-deficit-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -179,11 +171,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Weighted Full Squat from Deficit, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17888-weighted-full-squat-from-deficit-male.html"
-      },
       {
         "id": "straub2024",
         "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

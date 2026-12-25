@@ -1,4 +1,4 @@
-// Barbell Preacher Curl (GymVisual #007013; page not readable here, movement from the name and standard coaching):
+// Barbell Preacher Curl:
 // seated on a preacher bench (gear pack preacher_bench), chest against the top of a 45-degree arm pad, armpits on its
 // rolled top edge, the backs of both upper arms flat on the pad. Underhand grip about shoulder width (42 cm between the
 // handle points). From nearly straight arms (bar a little above the pad, not hanging off it) the bar curls up about the

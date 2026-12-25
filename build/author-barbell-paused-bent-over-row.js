@@ -1,4 +1,4 @@
-// Barbell Paused Bent Over Row (GymVisual #14012; page not readable here, movement from the name and standard coaching):
+// Barbell Paused Bent Over Row:
 // feet hip width and planted, soft knees, hip hinge with a flat back until the trunk is about 35 degrees above level;
 // overhand grip a little wider than the shoulders (64 cm between the handle centres). The bar hangs from straight arms in
 // front of the knees, is rowed to the lower ribs / upper belly with the elbows travelling back and a little out from

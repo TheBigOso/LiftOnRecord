@@ -1,5 +1,5 @@
-// Dumbbell Seated Alternating Arnold Press (GymVisual #25638, page not readable here: movement from the name and standard
-// coaching). Seated on the adjustable bench (back pad 85 degrees, back on the pad, feet planted), both dumbbells in front
+// Dumbbell Seated Alternating Arnold Press.
+// Seated on the adjustable bench (back pad 85 degrees, back on the pad, feet planted), both dumbbells in front
 // of the shoulders at chin height, palms facing you, elbows in front. The right elbow opens out, the palm turns forward
 // and the dumbbell presses overhead, then comes back down while the left waits at the chin; then the left arm does the
 // same. Arm path from the seated Arnold press (author-dumbbell-arnold-press.js). Bilateral, alternating.
@@ -9,7 +9,7 @@ const B = require('./families/b8-43');
 const { F, S, H } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-seated-alternating-arnold-press', name: 'Dumbbell Seated Alternating Arnold Press', url: 'https://gymvisual.com/videos/25638-dumbbell-seated-alternating-arnold-press.html',
+  id: 'dumbbell-seated-alternating-arnold-press', name: 'Dumbbell Seated Alternating Arnold Press', url: '',
   aliases: ['Alternating seated Arnold press', 'Seated alternate Arnold press'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Upper arms (triceps)', 'Upper back (trapezius)'], equipment: ['Dumbbell', 'Adjustable bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow, with forearm rotation)', plane: 'Multiplanar', laterality: 'Bilateral (alternating)', side: 'bilateral',

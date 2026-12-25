@@ -1,5 +1,5 @@
-// Elbow Plank Thigh Tap (GymVisual 22701, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Forearm plank on a mat, elbows under the shoulders, feet hip width. The right forearm peels
+// Elbow Plank Thigh Tap.
+// Forearm plank on a mat, elbows under the shoulders, feet hip width. The right forearm peels
 // off the mat and the right hand reaches back along the side to tap the outside of the right thigh, then returns under the
 // shoulder; then the left. Pelvis and trunk stay still and square (root fixed), so the support forearm and both feet stay
 // planted. Plank and contacts from b6-18 forearmPlank; the reaching arm's contact weight goes to 0 (FK arm channels fitted

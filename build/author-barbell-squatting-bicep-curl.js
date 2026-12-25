@@ -1,4 +1,4 @@
-// Barbell Squatting Bicep Curl (GymVisual #25649; page not readable here, movement from the name and standard coaching):
+// Barbell Squatting Bicep Curl:
 // the lifter sits into a squat hold (feet 32 cm apart at the ankles, toes out 15 degrees, knees about 88 degrees, trunk
 // leaning forward with a flat back, heels down; the body balanced over mid-foot by b3-back.js hinge) and holds it still
 // while curling a barbell: underhand grip about shoulder width (44 cm between the handle points), upper arms hanging

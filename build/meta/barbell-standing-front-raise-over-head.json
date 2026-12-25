@@ -7,14 +7,6 @@
    "Standing barbell full front raise",
    "Overhead barbell front raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "title": "Barbell Standing Front Raise Over Head",
-   "url": "https://gymvisual.com/animated-gifs/1605-barbell-standing-front-raise-over-head.html",
-   "productRef": "1605",
-   "listing": "Video (title and number from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media was downloaded, copied, saved or traced."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1605, Barbell Standing Front Raise Over Head, video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/1605-barbell-standing-front-raise-over-head.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

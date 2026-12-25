@@ -1,5 +1,5 @@
-// Kettlebell Kickstand One Leg Deadlift (GymVisual #14468; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): a B-stance (kickstand) Romanian deadlift with a kettlebell in each
+// Kettlebell Kickstand One Leg Deadlift:
+// a B-stance (kickstand) Romanian deadlift with a kettlebell in each
 // hand. The right foot is flat and carries most of the weight with a soft knee; the left foot is set back with its toes
 // about level with the right heel, heel up, as a kickstand. Push the hips back with a flat back, the bells sliding down
 // the front of the legs to about mid-shin, then drive the right hip forward to stand tall. Both feet planted. Authored on

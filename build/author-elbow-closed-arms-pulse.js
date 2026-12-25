@@ -1,4 +1,4 @@
-// Elbow Closed Arms Pulse (GymVisual 18298, movement reference only; page not readable at authoring time). Standing
+// Elbow Closed Arms Pulse. Standing
 // tall, feet planted. Arms raised in front, elbows bent 90 degrees and pressed together at about shoulder height,
 // forearms vertical and hands up, palms facing each other. Pulse the closed elbows up about 10 degrees and back, six
 // quick pulses, keeping them together. Bilateral, symmetric. The shoulder plane is solved so the forearms just touch.

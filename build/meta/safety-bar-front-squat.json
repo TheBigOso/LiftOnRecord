@@ -7,14 +7,6 @@
    "Reversed safety squat bar front squat",
    "Safety squat bar front-rack squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14596",
-   "title": "Safety Bar Front Squat",
-   "url": "https://gymvisual.com/videos/14596-safety-bar-front-squat.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14596, Safety Bar Front Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14596-safety-bar-front-squat.html"
-   },
    {
     "id": "frontsquat2009",
     "title": "Gullett, Tillman, Gutierrez & Chow 2009, a biomechanical comparison of back and front squats in healthy trained individuals (J Strength Cond Res 23(1):284-292; PubMed 19002072)",

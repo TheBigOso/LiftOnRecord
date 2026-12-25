@@ -1,4 +1,4 @@
-// Weighted Straight Leg Toe Touch Crunch (GymVisual #10152; page not read, movement from the name): supine on a mat with
+// Weighted Straight Leg Toe Touch Crunch: supine on a mat with
 // both legs straight up toward the ceiling (hips about 85 degrees, knees soft, still), a weight plate (30 cm) held in both
 // hands at 3 and 9 o'clock with long arms above the chest. Curl the head and shoulder blades off the mat and reach the
 // plate up along the legs toward the toes, squeeze, lower with control. The pelvis and legs stay still; the curl is spine

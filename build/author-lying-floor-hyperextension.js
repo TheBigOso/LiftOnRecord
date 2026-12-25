@@ -1,4 +1,4 @@
-// Lying Floor Hyperextension (GymVisual reference: page not readable here, movement from the name and standard coaching):
+// Lying Floor Hyperextension:
 // prone on a mat, legs straight, fingertips behind the head and elbows wide; lift the head and chest a few centimetres, hold briefly, lower.
 // Built by g3-benches.floorExt (prone lying pose of author-superman.js; pelvis fixed, chest lifts by spine extension).
 // Bilateral.

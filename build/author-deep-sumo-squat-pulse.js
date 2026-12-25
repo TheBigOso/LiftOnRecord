@@ -1,4 +1,4 @@
-// Deep Sumo Squat Pulse (GymVisual #23988; page not readable here, movement from the name and standard coaching): wide stance
+// Deep Sumo Squat Pulse: wide stance
 // (ankle centres about 60 cm apart), toes out 30 degrees, hands clasped in front of the chest. Sit down between the heels
 // into a deep sumo squat (thighs just below parallel, knees out over the toes, trunk fairly upright), then pulse: four small
 // bounces of a few cm up and back down without standing, then stand. Both feet planted. Bilateral. Squat family

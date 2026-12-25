@@ -1,4 +1,4 @@
-// Standing Side Crunch (GymVisual #14680; page not readable here, movement from the name and standard coaching): standing
+// Standing Side Crunch: standing
 // tall, feet hip width, right fingertips behind the head with the elbow out to the side, left hand on the hip. Shift the
 // weight onto the left foot, then draw the right knee up and out to the side while the trunk side-bends to the right so
 // the right elbow and knee come toward each other; lower the foot back to the floor. Authored on the right (the player

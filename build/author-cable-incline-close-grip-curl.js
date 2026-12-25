@@ -1,4 +1,4 @@
-// Cable Incline Close grip Curl (GymVisual 12131; movement reference only, page not readable): back on an adjustable bench
+// Cable Incline Close grip Curl: back on an adjustable bench
 // set to about 55 degrees, feet flat on the floor (planted leg contacts), facing a pulley set about knee height at the
 // foot end. Both hands hold a straight cable bar with a close underhand grip (hands about 16 cm apart). The upper arms
 // hang down along the trunk beside the bench back and stay still while the elbows bend, bringing the bar from just above
@@ -9,7 +9,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-incline-close-grip-curl';
 const meta = P.meta({
-  id: ID, name: 'Cable Incline Close grip Curl', url: 'https://gymvisual.com/animated-gifs/12131-cable-incline-close-grip-curl.html',
+  id: ID, name: 'Cable Incline Close grip Curl', url: '',
   aliases: ['Incline bench close-grip cable curl', 'Close-grip cable curl on an incline', 'Incline cable bar curl, narrow grip'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms'], equipment: ['Cable machine (pulley about knee height)', 'Straight cable bar', 'Adjustable bench (about 55 degrees)'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal',

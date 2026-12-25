@@ -1,4 +1,4 @@
-// Deep Knee Bend (GymVisual #19070, movement reference only): the classic calisthenic deep knee bend. Stand tall with the
+// Deep Knee Bend: the classic calisthenic deep knee bend. Stand tall with the
 // feet close together and the arms straight out in front; rise onto the balls of the feet, then, staying up on the toes
 // with the trunk upright, bend the knees fully until the hips are close to the heels; rise back up and lower the heels.
 // The feet roll about the balls of the feet in place. Bilateral.
@@ -8,7 +8,7 @@ const { r1 } = L;
 const { makeSingle, com } = require('./families/single');
 
 const meta = M.meta({
-  id: 'deep-knee-bend', name: 'Deep Knee Bend', url: 'https://gymvisual.com/videos/19070-deep-knee-bend-male.html',
+  id: 'deep-knee-bend', name: 'Deep Knee Bend', url: '',
   aliases: ['Deep knee bend on the toes', 'Heels-up deep squat'], bodyPart: 'Thighs (quadriceps)', secondary: ['Calves', 'Hips (glutes)'], equipment: ['Body weight'], difficulty: 'Intermediate',
   side: 'bilateral',
   muscles: { target: ['quads_r', 'quads_l'], synergist: ['glute_max_r', 'glute_max_l', 'calves_r', 'calves_l'], stabilizer: ['core', 'adductors_r', 'adductors_l', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

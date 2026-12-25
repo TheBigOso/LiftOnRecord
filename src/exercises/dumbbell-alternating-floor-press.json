@@ -11,14 +11,6 @@
       "Alternate-arm floor press",
       "Seesaw floor press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13814",
-      "title": "Dumbbell Alternating Floor Press",
-      "url": "https://gymvisual.com/videos/13814-dumbbell-alternating-floor-press.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13814, Dumbbell Alternating Floor Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/13814-dumbbell-alternating-floor-press.html"
-      },
       {
         "id": "saeterbakken2011",
         "title": "Saeterbakken, van den Tillaar and Fimland 2011, a comparison of muscle activity and 1-RM strength of three chest-press exercises with different stability requirements (J Sports Sci 29(5):533-538; PubMed 21225489)",

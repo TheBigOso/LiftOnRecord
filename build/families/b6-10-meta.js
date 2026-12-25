@@ -9,7 +9,7 @@ const right = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r
 // source entries copied from the meta files already in the repo
 const SRC = (() => {
   const out = {};
-  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
+  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
   return out;
 })();
 const CAMERA = { default: 'threeQuarter', presets: { threeQuarter: { yaw: 40, pitch: 18, label: '3/4' }, side: { yaw: 0, pitch: 6, label: 'Side' }, front: { yaw: 90, pitch: 10, label: 'Front' }, back: { yaw: -120, pitch: 20, label: 'Back' }, top: { yaw: 20, pitch: 70, label: 'Top' } } };
@@ -37,12 +37,12 @@ function make(s) {
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), lv = s.act[m] || s.act[base]; if (!lv) throw new Error(`${s.id}: no activation for ${m}`); activation[m] = curve(phases, lv[0], lv[1]); }
   const muscleNotes = {};
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), n = s.notes[m] || s.notes[base]; if (n) muscleNotes[m] = n; }
-  const url = s.url, productRef = url.match(/\/(\d+)-/)[1];
+  const url = s.url, productRef = (url.match(/\/(\d+)-/) || [])[1];
   const lift = phases[1];
   return {
     exercise: {
       id: s.id, name: s.name, aliases: s.aliases,
-      reference: { source: 'GymVisual', productRef, title: s.name, url, listing: `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)`, note: '' },
+      reference: { source: '', productRef, title: s.name, url, listing: `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)`, note: '' },
       type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty || 'Beginner', mechanics: s.mechanics, plane: s.plane,
       laterality: s.uni ? 'Unilateral' : 'Bilateral', authoredSide: s.uni ? 'right' : 'bilateral',
       muscles: s.muscles,
@@ -51,7 +51,7 @@ function make(s) {
       cues: s.phases.map((p, i) => ({ id: `c${i + 1}`, phase: ids[i], text: p[1] })),
       mistakes: s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix })),
       kinematics: s.kin.map(([measure, norm, sources = []]) => ({ measure, setup: '', peak: '', norm, sources })),
-      sources: [{ id: 'gymvisual', title: `GymVisual, ${s.name}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
+      sources: [{ id: 'movement-reference', title: `${s.name}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
       safety: { cautions: [...BAND_SAFETY, ...s.safety.cautions, ...TAIL_SAFETY], modify: s.safety.modify, regressions: s.safety.regressions, progressions: s.safety.progressions },
       muscleNotes,
     },
@@ -73,7 +73,7 @@ const BANDS_EMG = ['Band', 'Elastic resistance can give muscle activity comparab
 
 const SPECS = [
   {
-    id: 'band-low-chest-press', name: 'Band Low Chest Press', url: 'https://gymvisual.com/videos/9445-band-low-chest-press-male.html',
+    id: 'band-low-chest-press', name: 'Band Low Chest Press', url: '',
     aliases: ['Standing band decline chest press', 'High-to-low band chest press', 'Band lower chest press'],
     bodyPart: 'Chest (lower, sternal fibres)', secondary: ['Front of the shoulders', 'Triceps'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -97,7 +97,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 22 } },
   },
   {
-    id: 'resistance-band-overhead-shoulder-press', name: 'Resistance Band Overhead Shoulder Press', url: 'https://gymvisual.com/videos/11519-resistance-band-overhead-shoulder-press.html',
+    id: 'resistance-band-overhead-shoulder-press', name: 'Resistance Band Overhead Shoulder Press', url: '',
     aliases: ['Standing band shoulder press', 'Band overhead press', 'Banded military press (standing)'],
     bodyPart: 'Shoulders (anterior and lateral deltoid)', secondary: ['Triceps', 'Upper trapezius', 'Core'], equipment: ['Resistance band (two, or one long band under both feet)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Frontal',
@@ -121,7 +121,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 20 } },
   },
   {
-    id: 'band-chest-fly', name: 'Band Chest Fly', url: 'https://gymvisual.com/videos/9446-band-chest-fly-male.html',
+    id: 'band-chest-fly', name: 'Band Chest Fly', url: '',
     aliases: ['Standing band fly', 'Resistance band chest fly', 'Band pec fly'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Biceps (stabiliser)'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder)', plane: 'Transverse',
@@ -145,7 +145,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 22 } },
   },
   {
-    id: 'band-high-fly', name: 'Band High Fly', url: 'https://gymvisual.com/videos/8659-band-high-fly-male.html',
+    id: 'band-high-fly', name: 'Band High Fly', url: '',
     aliases: ['Band high-to-low fly', 'Standing band decline fly', 'Band crossover fly (high anchor)'],
     bodyPart: 'Chest (lower, sternal fibres)', secondary: ['Front of the shoulders', 'Lats (assist)'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder)', plane: 'Transverse',
@@ -169,7 +169,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 22 } },
   },
   {
-    id: 'resistance-band-bent-over-reverse-fly', name: 'Resistance Band Bent Over Reverse Fly', url: 'https://gymvisual.com/videos/24716-resistance-band-bent-over-reverse-fly-male.html',
+    id: 'resistance-band-bent-over-reverse-fly', name: 'Resistance Band Bent Over Reverse Fly', url: '',
     aliases: ['Bent-over band rear delt fly', 'Band bent-over lateral raise', 'Resistance band rear fly (bent over)'],
     bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (middle trapezius, rhomboids)'], equipment: ['Resistance band (two, or one long band under both feet)'],
     mechanics: 'Isolation (shoulder)', plane: 'Transverse',
@@ -193,7 +193,7 @@ const SPECS = [
     checks: { measure: { name: 'trunkFlexion', min: 50, max: 75 } },
   },
   {
-    id: 'band-kneeling-single-arm-horizontal-row', name: 'Band Kneeling Single Arm Horizontal Row', url: 'https://gymvisual.com/videos/23274-band-kneeling-single-arm-horizontal-row-male.html', uni: true,
+    id: 'band-kneeling-single-arm-horizontal-row', name: 'Band Kneeling Single Arm Horizontal Row', url: '', uni: true,
     aliases: ['Kneeling one-arm band row', 'Tall-kneeling single-arm band row', 'Band kneeling one-arm horizontal row'],
     bodyPart: 'Back (lats, middle trapezius, rhomboids)', secondary: ['Rear of the shoulder', 'Biceps', 'Core (anti-rotation)'], equipment: ['Resistance band', 'Rack (band anchor)', 'Exercise mat (optional)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -217,7 +217,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 80, max: 110 } },
   },
   {
-    id: 'band-narrow-grip-high-row', name: 'Band Narrow Grip High Row', url: 'https://gymvisual.com/videos/12877-band-narrow-grip-high-row.html',
+    id: 'band-narrow-grip-high-row', name: 'Band Narrow Grip High Row', url: '',
     aliases: ['Band close grip high row', 'Standing band high row (neutral grip)', 'Band narrow-grip row to the chest'],
     bodyPart: 'Back (lats, middle trapezius, rhomboids)', secondary: ['Rear of the shoulders', 'Biceps'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal',
@@ -241,7 +241,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 20 } },
   },
   {
-    id: 'band-standing-single-arm-row', name: 'Band Standing Single Arm Row', url: 'https://gymvisual.com/animated-gifs/12298-band-standing-single-arm-row.html', uni: true,
+    id: 'band-standing-single-arm-row', name: 'Band Standing Single Arm Row', url: '', uni: true,
     aliases: ['Standing one-arm band row', 'Single-arm band row (standing)', 'Band one-arm row'],
     bodyPart: 'Back (lats, middle trapezius, rhomboids)', secondary: ['Rear of the shoulder', 'Biceps', 'Core (anti-rotation)'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -265,7 +265,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 22 } },
   },
   {
-    id: 'band-high-pulley-overhead-triceps-extension', name: 'Band High Pulley Overhead Triceps Extension', url: 'https://gymvisual.com/videos/14742-band-high-pulley-overhead-triceps-extension.html',
+    id: 'band-high-pulley-overhead-triceps-extension', name: 'Band High Pulley Overhead Triceps Extension', url: '',
     aliases: ['Band overhead triceps extension (high anchor)', 'Standing band overhead extension facing away', 'Band French press (high anchor)'],
     bodyPart: 'Triceps', secondary: ['Shoulders (stabilisers)', 'Core'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Isolation (elbow)', plane: 'Sagittal',
@@ -289,7 +289,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 22 } },
   },
   {
-    id: 'band-kneeling-one-arm-pulldown', name: 'Band Kneeling One Arm Pulldown', url: 'https://gymvisual.com/videos/8995-band-kneeling-one-arm-pulldown.html', uni: true,
+    id: 'band-kneeling-one-arm-pulldown', name: 'Band Kneeling One Arm Pulldown', url: '', uni: true,
     aliases: ['Kneeling single-arm band pulldown', 'Band one-arm lat pulldown (kneeling)', 'Tall-kneeling band pulldown'],
     bodyPart: 'Back (lats)', secondary: ['Biceps', 'Rear of the shoulder', 'Lower trapezius'], equipment: ['Resistance band', 'Rack (band anchor)', 'Exercise mat (optional)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Frontal',
@@ -313,7 +313,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 80, max: 110 } },
   },
   {
-    id: 'band-close-grip-biceps-curl', name: 'Band Close Grip Biceps Curl', url: 'https://gymvisual.com/videos/10723-band-close-grip-biceps-curl.html',
+    id: 'band-close-grip-biceps-curl', name: 'Band Close Grip Biceps Curl', url: '',
     aliases: ['Band narrow-grip curl', 'Close-grip resistance band curl', 'Standing band curl (hands close)'],
     bodyPart: 'Biceps', secondary: ['Forearms (brachioradialis)'], equipment: ['Resistance band (two, or one long band under both feet)'],
     mechanics: 'Isolation (elbow)', plane: 'Sagittal',
@@ -337,7 +337,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 20 } },
   },
   {
-    id: 'band-incline-hammer-curl', name: 'Band Incline Hammer Curl', url: 'https://gymvisual.com/videos/16992-band-incline-hammer-curl.html',
+    id: 'band-incline-hammer-curl', name: 'Band Incline Hammer Curl', url: '',
     aliases: ['Incline band hammer curl', 'Resistance band incline neutral-grip curl', 'Band incline bench hammer curl'],
     bodyPart: 'Biceps', secondary: ['Forearms (brachioradialis)'], equipment: ['Resistance band (two)', 'Adjustable bench', 'Rack (band anchor)'],
     mechanics: 'Isolation (elbow)', plane: 'Sagittal',
@@ -362,7 +362,7 @@ const SPECS = [
     checks: { measure: { name: 'trunkFlexion', min: 25, max: 50 } },
   },
   {
-    id: 'band-prone-incline-hammer-curl', name: 'Band Prone Incline Hammer Curl', url: 'https://gymvisual.com/videos/16990-band-prone-incline-hammer-curl.html',
+    id: 'band-prone-incline-hammer-curl', name: 'Band Prone Incline Hammer Curl', url: '',
     aliases: ['Band chest-supported hammer curl', 'Prone incline band hammer curl', 'Band spider hammer curl (incline bench)'],
     bodyPart: 'Biceps', secondary: ['Forearms (brachioradialis)'], equipment: ['Resistance band (two)', 'Adjustable bench', 'Rack (band anchor)'],
     mechanics: 'Isolation (elbow)', plane: 'Sagittal',
@@ -392,7 +392,7 @@ if (require.main === module) {
   for (const s of SPECS) {
     if (only.length && !only.includes(s.id)) continue;
     const m = make(s);
-    fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(m, null, 1) + '\n');
+    fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
     console.log(`wrote build/meta/${s.id}.json`);
   }
 }

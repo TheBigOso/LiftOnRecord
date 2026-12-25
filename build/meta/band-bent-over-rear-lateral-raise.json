@@ -7,14 +7,6 @@
    "Band rear delt raise",
    "Resistance band bent-over rear delt fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9240",
-   "title": "Band bent over rear lateral raise",
-   "url": "https://gymvisual.com/videos/9240-band-bent-over-rear-lateral-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -177,11 +169,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9240, Band bent over rear lateral raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9240-band-bent-over-rear-lateral-raise-male.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

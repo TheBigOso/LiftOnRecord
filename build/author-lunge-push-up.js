@@ -1,4 +1,4 @@
-// Lunge Push up (GymVisual #2107, animated GIF; page not readable here, movement from the name and standard coaching): a
+// Lunge Push up: a
 // push-up combined with a low lunge from the plank. High plank, do one push-up, then step the right foot forward to land
 // on its ball beside the right arm (low lunge: right knee deeply bent, left leg long behind), pause, and step it
 // back to the plank. Authored with the right foot stepping (the player mirrors it; alternate sides in practice). Hands
@@ -14,7 +14,7 @@ const P = require('./families/b8-64');
 const ID = 'lunge-push-up';
 const both = P.M.both;
 const meta = P.meta({
-  id: ID, name: 'Lunge Push up', url: 'https://gymvisual.com/animated-gifs/2107-lunge-push-up.html',
+  id: ID, name: 'Lunge Push up', url: '',
   aliases: ['Push-up to lunge', 'Push-up with forward lunge step', 'Plank lunge push-up'], bodyPart: 'Thighs (hip flexors and quadriceps) and chest', secondary: ['Chest', 'Arms (triceps)', 'Front shoulders', 'Core'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (push-up plus hip and knee flexion of the stepping leg)', plane: 'Sagittal', side: 'alternating',
   muscles: { target: [...both('pec', 'triceps'), 'hip_flexors_r', 'core'], synergist: [...both('ant_deltoid'), 'quads_r', ...both('serratus')], stabilizer: [...both('obliques'), 'glute_max_l', 'quads_l', ...both('spinal_extensors')], lengthened: ['hip_flexors_l'] },

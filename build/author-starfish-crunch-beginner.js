@@ -1,4 +1,4 @@
-// Starfish Crunch (beginner) (GymVisual #8965, movement reference only; page not readable here). Bilateral, alternating:
+// Starfish Crunch (beginner). Bilateral, alternating:
 // lie in a star on the mat, legs straight and apart, arms overhead in a wide V. Beginner version: curl up and turn,
 // reaching the right hand across toward the left shin while the left knee bends and draws in (instead of lifting the
 // straight leg to the hand, the advanced form); the left arm stays on the mat. Lower back to the star and repeat with the

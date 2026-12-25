@@ -1,5 +1,5 @@
-// Standing Archer Alternate Arm Row (GymVisual #21225; page not readable here, movement from the name and standard
-// coaching): standing tall, feet hip width, both arms reaching straight forward at shoulder height, palms facing in.
+// Standing Archer Alternate Arm Row:
+// standing tall, feet hip width, both arms reaching straight forward at shoulder height, palms facing in.
 // One arm rows back like drawing a bow (elbow high and back past the trunk, hand finishing by the front of the
 // shoulder, shoulder blade squeezed back) while the other arm stays reaching forward and the upper back turns a little
 // toward the rowing side; the arm returns and the other side rows. Alternating, body weight; both sides are animated

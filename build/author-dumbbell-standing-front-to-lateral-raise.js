@@ -1,5 +1,5 @@
-// Dumbbell Standing Front to Lateral Raise (GymVisual #17824; page not readable here, movement from the name and standard
-// coaching): standing tall, feet hip width (planted), knees soft, dumbbells in front of the thighs, palms facing the
+// Dumbbell Standing Front to Lateral Raise:
+// standing tall, feet hip width (planted), knees soft, dumbbells in front of the thighs, palms facing the
 // thighs. Both straight arms rise forward to shoulder height (palms down), sweep out to the sides at shoulder height
 // (horizontal abduction, a T), lower slowly from the sides to the thighs, and come back in front of the thighs.
 // Bilateral (right arm solved, left mirrored). Family b8-47.js raiseSeq (b7-14 chain / seqFrames / finish).
@@ -8,7 +8,7 @@ const X = require('./families/b8-47');
 const B = require('./families/b7-14');
 const ID = 'dumbbell-standing-front-to-lateral-raise';
 const meta = X.derive({
-  base: 'dumbbell-front-raise-shoulders-press-combo', id: ID, name: 'Dumbbell Standing Front to Lateral Raise', url: 'https://gymvisual.com/videos/17824-dumbbell-standing-front-to-lateral-raise.html',
+  base: 'dumbbell-front-raise-shoulders-press-combo', id: ID, name: 'Dumbbell Standing Front to Lateral Raise', url: '',
   aliases: ['Front-to-lateral raise', 'Dumbbell front raise to T', 'Front raise to side sweep', 'Dumbbell front and lateral sweep'],
   bodyPart: 'Shoulders (anterior and middle deltoid)', secondaryBodyParts: ['Rear deltoid', 'Upper trapezius', 'Upper chest'], mechanics: 'Isolation (shoulder flexion, horizontal abduction, abduction)', plane: 'Multiplanar', difficulty: 'Intermediate',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], synergist: ['post_deltoid_r', 'post_deltoid_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l', 'pec_r', 'pec_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'spinal_extensors_r', 'spinal_extensors_l', 'obliques_r', 'obliques_l', 'core'] },

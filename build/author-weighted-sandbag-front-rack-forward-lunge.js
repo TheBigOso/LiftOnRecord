@@ -1,5 +1,5 @@
-// Weighted Sandbag Front Rack Forward Lunge (GymVisual #25041; page not readable here, movement from the name and
-// standard coaching): a 60 cm sandbag held in the front rack, cradled on the forearms against the upper chest, elbows
+// Weighted Sandbag Front Rack Forward Lunge:
+// a 60 cm sandbag held in the front rack, cradled on the forearms against the upper chest, elbows
 // down and in front, hands gripping its underside. Take a long step forward with the right foot (heel first, the left
 // heel rolling up onto its ball), lower until the front knee is about 90 degrees and the back knee is just above the
 // floor, push back off the front foot to standing. The left foot never leaves the floor. Built on lunge.js through
@@ -12,7 +12,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'weighted-sandbag-front-rack-forward-lunge', name: 'Weighted Sandbag Front Rack Forward Lunge', url: 'https://gymvisual.com/videos/25041-weighted-sandbag-front-rack-forward-lunge-male.html',
+  id: 'weighted-sandbag-front-rack-forward-lunge', name: 'Weighted Sandbag Front Rack Forward Lunge', url: '',
   aliases: ['Sandbag front rack lunge', 'Sandbag forward lunge', 'Front-loaded sandbag lunge'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core', 'Upper back'], equipment: ['Sandbag'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

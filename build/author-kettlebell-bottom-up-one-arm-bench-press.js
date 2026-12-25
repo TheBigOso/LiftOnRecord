@@ -1,5 +1,5 @@
-// Kettlebell Bottom Up One Arm Bench Press (GymVisual #8926; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): lying on a flat bench, glutes on the seat, upper back and head on
+// Kettlebell Bottom Up One Arm Bench Press:
+// lying on a flat bench, glutes on the seat, upper back and head on
 // the pad, feet planted. One kettlebell held upside down by the handle in the right hand (bell balanced above the fist:
 // the player draws a one-hand bell past the knuckles, which with a vertical forearm and a straight wrist is exactly the
 // bottoms-up position), palm facing in (neutral), crushing the handle; the left hand rests on the stomach. Lower with the

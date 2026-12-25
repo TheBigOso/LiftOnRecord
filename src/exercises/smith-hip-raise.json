@@ -11,14 +11,6 @@
       "Smith bar anchored leg raise",
       "Lying hip raise holding a Smith bar"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5086",
-      "title": "Smith Hip Raise",
-      "url": "https://gymvisual.com/videos/5086-smith-hip-raise.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, hip flexors)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5086, Smith Hip Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5086-smith-hip-raise.html"
-      },
       {
         "id": "andersson1997",
         "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

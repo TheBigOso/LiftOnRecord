@@ -1,5 +1,5 @@
-// Band Lying Reverse Grip Pressdown (Skull Crusher) (GymVisual 12873; movement reference only, the page could not be
-// read, so the movement follows the name and standard coaching): lying face up on a flat bench (the barbell bench press
+// Band Lying Reverse Grip Pressdown (Skull Crusher):
+// lying face up on a flat bench (the barbell bench press
 // base: glutes on the seat, upper back and head on the pad, feet planted), head toward a rack. A band is looped round each
 // rack upright behind the head; a band handle in each hand with a reverse (underhand) grip, palms facing the head, hands a
 // little inside shoulder width. The upper arms are held still, tilted about 8 degrees back toward the head from vertical,
@@ -9,7 +9,7 @@
 const B8 = require('./families/b8-36');
 const ID = 'band-lying-reverse-grip-pressdown-skull-crusher';
 const meta = B8.meta({
-  id: ID, name: 'Band Lying Reverse Grip Pressdown (Skull Crusher)', url: 'https://gymvisual.com/videos/12873-band-lying-reverse-grip-pressdown-skull-crusher.html',
+  id: ID, name: 'Band Lying Reverse Grip Pressdown (Skull Crusher)', url: '',
   aliases: ['Band reverse-grip skull crusher', 'Band lying supinated triceps extension', 'Underhand band lying triceps extension'],
   bodyPart: 'Upper Arms', secondary: ['Forearms'], equipment: ['Resistance band (two)', 'Flat bench', 'Rack (band anchor)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

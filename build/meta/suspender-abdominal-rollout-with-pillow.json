@@ -7,14 +7,6 @@
    "TRX kneeling fallout on a pad",
    "Suspension ab fallout from the knees"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21872",
-   "title": "Suspender Abdominal Rollout with Pillow",
-   "url": "https://gymvisual.com/videos/21872-suspender-abdominal-rollout-with-pillow-female.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21872, Suspender Abdominal Rollout with Pillow, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21872-suspender-abdominal-rollout-with-pillow-female.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

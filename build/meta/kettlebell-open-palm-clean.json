@@ -7,14 +7,6 @@
    "Open palm kettlebell clean drill",
    "One-arm kettlebell clean (open palm rack)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22229",
-   "title": "Kettlebell Open Palm Clean",
-   "url": "https://gymvisual.com/videos/22229-kettlebell-open-palm-clean.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Power (clean)",
   "bodyPart": "Hips, thighs and upper back (weightlifting)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22229, Kettlebell Open Palm Clean, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22229-kettlebell-open-palm-clean.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

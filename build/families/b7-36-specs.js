@@ -1,6 +1,6 @@
 // Batch 7, package b7-36: the meta specs (see b7-36-meta.js). One entry per exercise; each derives from the meta of the
-// closest existing module (`base`) and rewrites what differs. GymVisual is a movement reference only.
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}-male.html`;
+// closest existing module (`base`) and rewrites what differs. The outside reference is a movement reference only.
+const GV = (n, slug) => '';
 const MAT = (len = 190, w = 66, x = -10) => [{ id: 'mat', kind: 'mat', center: [x, 0, 0], size: [len, 0.6, w] }];
 const TAIL = ['Stop if you feel sharp, radiating or nerve-type pain.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.'];
 
@@ -10,7 +10,7 @@ module.exports = [
     aliases: ['Half sit-up, hands behind head', 'Partial sit-up (45 degrees)', 'Mid-range sit-up'],
     cues: [null, null, 'Keep peeling the spine up, ribs toward the hips, until the trunk is about halfway up (about 40-50 degrees from the floor). Feet stay down.', 'Pause briefly at the halfway point. Elbows stay wide; the hands only cradle the head.'],
     phaseLabels: [null, null, 'Rise to halfway'],
-    kin: { 'Trunk angle (pelvis to C7) from the floor': { norm: 'About 40-50 degrees from the floor (halfway up); no study defines the half sit-up end point', sources: ['gymvisual'] } },
+    kin: { 'Trunk angle (pelvis to C7) from the floor': { norm: 'About 40-50 degrees from the floor (halfway up); no study defines the half sit-up end point', sources: ['movement-reference'] } },
     mistakes: [['Pulling on the head with the hands (neck strain)', 'Fingertips only, elbows wide; or cross the arms on the chest.'], ['Jerking up with momentum, then flopping down', 'About 2 s up and a controlled lowering.'], ['Feet lifting or sliding', 'Reduce the range; regress rather than anchor the feet.'], ['Heaving up with a flat, stiff back (hip flexors doing the lift)', 'Curl the head and shoulders first, then the trunk, and stop at halfway.'], ['Dropping back to the mat at the bottom', 'Lower the low back first, then the upper back, head last.'], ['Holding the breath', 'Exhale on the way up, inhale on the way down.']],
     prescription: { progression: 'Crunch, then half sit-up, then 3/4 and full sit-up' },
     replace: [[/the 3\/4 point/g, 'the halfway point'], [/3\/4 sit-up/g, 'half sit-up']],

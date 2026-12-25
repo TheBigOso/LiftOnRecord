@@ -1,4 +1,4 @@
-// Medicine Ball Scoop Toss (GymVisual #25250; page not readable here, movement from the name and standard coaching):
+// Medicine Ball Scoop Toss:
 // standing with the feet wider than the hips (planted), a medicine ball held in both hands at the chest. Squat down and
 // hinge, lowering the ball between the knees; then drive explosively through the legs and hips and scoop the ball up and
 // forward, arms long, finishing tall with the ball released high in front overhead. The ball is drawn staying in the
@@ -14,7 +14,7 @@ const F = require('./families/b7-17');
 const ID = 'medicine-ball-scoop-toss', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Scoop Toss', url: 'https://gymvisual.com/videos/25250-medicine-ball-scoop-toss-male.html', refTitle: 'Medicine Ball Scoop Toss',
+  id: ID, name: 'Medicine Ball Scoop Toss', url: '', refTitle: 'Medicine Ball Scoop Toss',
   aliases: ['Med ball scoop throw', 'Underhand medicine ball toss', 'Squat scoop throw'], bodyPart: 'Waist (core) and hips', secondary: ['Thighs', 'Shoulders', 'Lower back'], equipment: ['Medicine ball'],
   mechanics: 'Compound (power: triple extension with an underhand throw)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max*', 'core', 'spinal_extensors*'], synergist: ['quads*', 'hamstrings*', 'ant_deltoid*', 'calves*'], stabilizer: ['obliques*', 'upper_traps*', 'forearm_flexors*', 'adductors*'] },

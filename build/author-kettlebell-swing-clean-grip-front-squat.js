@@ -1,5 +1,5 @@
-// Kettlebell Swing Clean Grip Front Squat (GymVisual #18439; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): one kettlebell held in both hands by the horns in front of the
+// Kettlebell Swing Clean Grip Front Squat:
+// one kettlebell held in both hands by the horns in front of the
 // chest (the two-hand grip used for swings, bell hanging below the handle against the sternum, elbows down; b7-10 goblet,
 // solved once and carried with the trunk), feet about shoulder width, toes out 15 degrees. 2 s down to thighs about
 // parallel with the trunk upright, short pause, 1.2 s up. Both feet planted. Bilateral. Squat family (squat.js) as

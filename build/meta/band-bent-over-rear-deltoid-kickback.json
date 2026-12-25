@@ -7,14 +7,6 @@
    "Band rear delt kickback",
    "Bent-over band straight-arm extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19800",
-   "title": "Band Bent Over Rear Deltoid Kickback",
-   "url": "https://gymvisual.com/videos/19800-band-bent-over-rear-deltoid-kickback-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19800, Band Bent Over Rear Deltoid Kickback, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19800-band-bent-over-rear-deltoid-kickback-male.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

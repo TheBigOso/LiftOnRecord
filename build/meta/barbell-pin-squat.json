@@ -7,14 +7,6 @@
    "Dead-stop squat from safety pins",
    "Back squat to pins"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21374",
-   "title": "Barbell Pin Squat",
-   "url": "https://gymvisual.com/videos/21374-barbell-pin-squat.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -183,11 +175,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Pin Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21374-barbell-pin-squat.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

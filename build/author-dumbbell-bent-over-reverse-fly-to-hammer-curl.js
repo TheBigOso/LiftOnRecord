@@ -1,4 +1,4 @@
-// Dumbbell Bent Over Reverse Fly to Hammer Curl (GymVisual #17973; page not read, movement from the name): bent-over
+// Dumbbell Bent Over Reverse Fly to Hammer Curl: bent-over
 // standing form as the rear delt fly (feet hip width and planted, knees soft, hip hinge with a flat back, trunk about 17
 // degrees above horizontal), dumbbells hanging under the shoulders with the palms facing in. Each rep: a reverse fly (the
 // arms sweep out to the sides with soft elbows to about level with the back, shoulder blades squeezing; slow lowering),

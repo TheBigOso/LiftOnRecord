@@ -1,4 +1,4 @@
-// Smith Unilateral Bulgarian Split Squat from Deficit (GymVisual; movement reference only, the page could not be read):
+// Smith Unilateral Bulgarian Split Squat from Deficit:
 // one leg at a time, the laces of the left foot on a flat 45 cm bench behind, the whole right foot on a 10 cm step in
 // front (the deficit lets the back knee drop below the front foot), bar on the upper traps (b5-bbsquat.js high-bar back
 // bar, 80 cm grip). The leg set-up follows author-dumbbell-bulgarian-split-squat.js (rear foot pitched over on the pad,
@@ -17,7 +17,7 @@ const B7 = require('./families/b7-01');
 const ID = 'smith-unilateral-bulgarian-split-squat-from-deficit';
 const meta = B7.metaFrom({
   id: ID, name: 'Smith Unilateral Bulgarian Split Squat from Deficit', base: 'dumbbell-bulgarian-split-squat',
-  url: 'https://gymvisual.com/videos/24990-smith-unilateral-bulgarian-split-squat-from-deficit-male.html',
+  url: '',
   aliases: ['Smith deficit Bulgarian split squat', 'Smith rear-foot-elevated split squat from a step', 'Smith machine Bulgarian split squat, front foot elevated'],
   set: {
     'exercise.equipment': ['Smith machine', 'Flat bench', 'Low step (about 10 cm)'],

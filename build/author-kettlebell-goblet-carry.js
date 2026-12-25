@@ -1,5 +1,5 @@
-// Kettlebell Goblet Carry (GymVisual #6730; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): one kettlebell held by the horns against the chest (goblet), elbows down,
+// Kettlebell Goblet Carry:
+// one kettlebell held by the horns against the chest (goblet), elbows down,
 // standing tall with the ribs down. Walk forward with short, controlled steps (a half step, full steps and a closing step,
 // about 1.1 m), trunk upright and the bell pinned to the chest, then stand with the feet together; the loop restarts at
 // the start mark. Planted feet use flat contacts; each step rolls the back foot onto its ball before it swings through.
@@ -8,7 +8,7 @@
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('dumbbell-farmers-carry', {
-  id: 'kettlebell-goblet-carry', name: 'Kettlebell Goblet Carry', url: 'https://gymvisual.com/animated-gifs/6730-kettlebell-goblet-carry.html',
+  id: 'kettlebell-goblet-carry', name: 'Kettlebell Goblet Carry', url: '',
   aliases: ['Goblet carry', 'Kettlebell goblet walk', 'Front-loaded kettlebell carry'],
   exercise: { equipment: ['Kettlebell'], bodyPart: 'Thighs and core (front-loaded carry)', secondaryBodyParts: ['Waist (core)', 'Upper back', 'Upper arms (biceps, isometric)', 'Forearms (grip)'],
     muscles: { target: ['core', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'spinal_extensors_r', 'spinal_extensors_l'], synergist: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'glute_med_r', 'glute_med_l', 'biceps_r', 'biceps_l', 'ant_deltoid_r', 'ant_deltoid_l', 'upper_traps_r', 'upper_traps_l'], stabilizer: ['obliques_r', 'obliques_l', 'forearm_flexors_r', 'forearm_flexors_l', 'calves_r', 'calves_l'] } },

@@ -1,5 +1,5 @@
-// Cable Half Kneeling Face Pull (GymVisual 18427, Cable Half Kneeling Face Pull; movement reference only, page not
-// readable): half kneeling on a mat facing a cable column, right knee down under the hip with the toes tucked, left foot
+// Cable Half Kneeling Face Pull:
+// half kneeling on a mat facing a cable column, right knee down under the hip with the toes tucked, left foot
 // flat in front with the knee bent about 90 degrees (planted leg contacts), trunk tall. A rope (cable attachment 'rope')
 // runs from a pulley set a little above face height; the hands hold the rope ends overhand, thumbs toward the face,
 // 40 cm apart (kept constant: the hands stay on the rope ends). From the arms long toward the pulley (shoulder blades

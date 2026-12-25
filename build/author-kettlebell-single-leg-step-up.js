@@ -1,5 +1,5 @@
-// Kettlebell Single Leg Step-Up (GymVisual #10186; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing facing the end of a bench, a kettlebell in each hand hanging
+// Kettlebell Single Leg Step-Up:
+// standing facing the end of a bench, a kettlebell in each hand hanging
 // at the sides by the handles. Place the whole right foot on the bench and drive through the right heel to stand up on
 // it, the left foot following without pushing; stand tall, then step the left foot down behind slowly with the right leg
 // doing the lowering, and bring the right foot down. Same leg each rep (single-leg emphasis), right side authored. Built
@@ -8,7 +8,7 @@
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('dumbbell-step-up', {
-  id: 'kettlebell-single-leg-step-up', name: 'Kettlebell Single Leg Step-Up', url: 'https://gymvisual.com/animated-gifs/10186-kettlebell-single-leg-step-up-male.html',
+  id: 'kettlebell-single-leg-step-up', name: 'Kettlebell Single Leg Step-Up', url: '',
   aliases: ['Kettlebell step-up', 'Double kettlebell step-up', 'Kettlebell bench step-up'],
   exercise: { equipment: ['Kettlebells (2)', 'Flat bench or box'] },
   cues: [

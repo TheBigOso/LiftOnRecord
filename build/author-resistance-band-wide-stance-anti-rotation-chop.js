@@ -1,5 +1,5 @@
-// Resistance Band Wide Stance Anti Rotation Chop (GymVisual #18765, movement reference only; page not readable, so the
-// movement follows the name and standard coaching). Standing side-on to a rack upright with the band tied high on it on
+// Resistance Band Wide Stance Anti Rotation Chop.
+// Standing side-on to a rack upright with the band tied high on it on
 // the athlete's right (authored right; the player mirrors). Feet wide (about twice shoulder width), toes slightly out,
 // knees bent in a shallow squat (planted leg contacts). Both hands on the band handle, arms long, starting up by the
 // anchor. The hands chop down and across to outside the left hip while the hips and ribs stay square to the front
@@ -17,7 +17,7 @@ const K = require('./families/b7-08');
 const ENV = (k, d) => +(process.env[k] ?? d);
 
 const m = K.meta({
-  id: 'resistance-band-wide-stance-anti-rotation-chop', name: 'Resistance Band Wide Stance Anti Rotation Chop', url: 'https://gymvisual.com/videos/18765-resistance-band-wide-stance-anti-rotation-chop-male.html',
+  id: 'resistance-band-wide-stance-anti-rotation-chop', name: 'Resistance Band Wide Stance Anti Rotation Chop', url: '',
   aliases: ['Band wide-stance chop', 'Anti-rotation band chop', 'Banded high-to-low chop, square hips'], bodyPart: 'Shoulders and core (obliques)', secondary: ['Shoulders', 'Back (latissimus)', 'Hips'],
   equipment: ['Resistance band', 'Rack (high band anchor)'], mechanics: 'Compound (shoulder; trunk anti-rotation)', plane: 'Multiplanar', side: 'right', cam: 'front',
   muscles: { target: ['obliques_r', 'obliques_l', 'core'], synergist: ['lats_r', 'lats_l', 'triceps_r', 'post_deltoid_r', 'pec_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'glute_max_r', 'glute_max_l', 'quads_r', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l'] },

@@ -1,4 +1,4 @@
-// Chin-Up (GymVisual 2896, movement reference only; page not readable at authoring time): underhand (supinated) grip,
+// Chin-Up: underhand (supinated) grip,
 // palms facing the body, hands about shoulder width (a little narrower than the pull-up) on a free-standing pull-up bar
 // (EQ.pullupBar). From a dead hang set the shoulder blades down, pull with the elbows travelling down and forward of the
 // trunk until the chin clears the bar, hold briefly, lower under control to a full hang. Legs hang with a slight knee

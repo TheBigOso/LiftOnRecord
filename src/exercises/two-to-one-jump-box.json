@@ -12,13 +12,6 @@
       "Box jump with single-leg landing",
       "2-1 box jump"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "420813",
-      "title": "2 to 1 Jump Box (male)",
-      "url": "https://gymvisual.com/animated-gifs/10240-2-to-1-jump-box-male.html",
-      "note": "Used only to identify the movement. This rig, artwork and animation are original. Box height is not given by the reference; the animation uses a 30 cm box."
-    },
     "type": "Plyometric (lower-body power and single-leg landing control)",
     "bodyPart": "Legs (quadriceps, glutes, calves)",
     "secondaryBodyParts": [
@@ -240,11 +233,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual420813",
-        "title": "GymVisual #420813: 2 to 1 Jump Box (male), movement reference only",
-        "url": "https://gymvisual.com/animated-gifs/10240-2-to-1-jump-box-male.html"
-      },
       {
         "id": "mchugh2024",
         "title": "McHugh et al. 2024, Effect of countermovement depth on the neuromechanics of a vertical jump (Transl Sports Med)",

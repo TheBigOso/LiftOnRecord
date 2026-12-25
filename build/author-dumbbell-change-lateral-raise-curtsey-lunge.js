@@ -1,4 +1,4 @@
-// Dumbbell Change Lateral Raise Curtsey Lunge (GymVisual #17647, movement reference only): stand tall with a light
+// Dumbbell Change Lateral Raise Curtsey Lunge: stand tall with a light
 // dumbbell in each hand at the sides. Step the right foot back and across behind the left (curtsy lunge) and raise both
 // dumbbells out to the sides to shoulder height as you lower; lower the dumbbells as you drive up and step back in; then
 // the same with the left foot stepping back ("change" = alternate legs). Bilateral loop (right then left).
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-change-lateral-raise-curtsey-lunge', name: 'Dumbbell Change Lateral Raise Curtsey Lunge', url: 'https://gymvisual.com/videos/17647-dumbbell-change-lateral-raise-curtsey-lunge-male.html',
+  id: 'dumbbell-change-lateral-raise-curtsey-lunge', name: 'Dumbbell Change Lateral Raise Curtsey Lunge', url: '',
   aliases: ['Alternating curtsy lunge with lateral raise', 'Curtsy lunge lateral raise', 'Dumbbell curtsy lunge to lateral raise'],
   bodyPart: 'Thighs (quadriceps, glutes)', secondary: ['Hips (glute medius)', 'Shoulders (side deltoid)', 'Core'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Compound (curtsy lunge plus lateral raise)', plane: 'Multiplanar', laterality: 'Alternating', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Seated Single Leg Hugging Knee Flexion (GymVisual #23056, movement reference only): seated tall at the front of a bench
+// Seated Single Leg Hugging Knee Flexion: seated tall at the front of a bench
 // (chair height), left foot flat. Lift the right thigh toward the chest and hold it with both hands clasped under the thigh
 // just above the knee; with the thigh held still, straighten the knee to lift the foot forward, then bend it back as far as
 // is comfortable and repeat. The hands keep the hip still so the knee works alone through its range. Authored on the right.
@@ -8,7 +8,7 @@ const { V, r1, clone } = L;
 const G = require('./families/gear-g3attach');
 
 const meta = M.meta({
-  id: 'seated-single-leg-hugging-knee-flexion', name: 'Seated Single Leg Hugging Knee Flexion', url: 'https://gymvisual.com/videos/23056-seated-single-leg-hugging-knee-flexion-male.html',
+  id: 'seated-single-leg-hugging-knee-flexion', name: 'Seated Single Leg Hugging Knee Flexion', url: '',
   aliases: ['Seated knee bends with the thigh held', 'Thigh-hug knee extension and flexion'], bodyPart: 'Thighs (quadriceps, hamstrings)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Bench or chair'],
   mechanics: 'Isolation (knee flexion and extension)', cam: 'side',
   muscles: { target: ['quads_r', 'hamstrings_r'], synergist: ['hip_flexors_r', 'biceps_r', 'biceps_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l'] },

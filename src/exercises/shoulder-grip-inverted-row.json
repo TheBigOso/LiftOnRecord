@@ -12,14 +12,6 @@
       "Australian pull-up",
       "Supine bar row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23118",
-      "title": "Shoulder grip Inverted Row",
-      "url": "https://gymvisual.com/videos/23118-shoulder-grip-inverted-row-male.html",
-      "listing": "Video (movement reference only; the page could not be read from this environment (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (latissimus dorsi, rhomboids, middle trapezius)",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23118, Shoulder grip Inverted Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23118-shoulder-grip-inverted-row-male.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

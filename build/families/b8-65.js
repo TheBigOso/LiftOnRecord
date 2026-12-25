@@ -1,5 +1,5 @@
 // Batch 8, package b8-65: small helpers shared by the b8-65 authors. Built on the existing families without changing them.
-//  - meta(o): build/meta/<id>.json through b7-25 spec() (g3-meta build), with the GymVisual product number taken from
+//  - meta(o): build/meta/<id>.json through b7-25 spec() (g3-meta build), with the movement reference product number taken from
 //    either a /videos/ or an /animated-gifs/ URL, and the "page not readable" listing note.
 //  - kfs(list): [[t, pose], ...] -> keyframes.
 //  - mirror(p): left-right mirror of a pose (core-b mirror).
@@ -10,8 +10,8 @@ function meta(o) {
   const num = (o.url.match(/(?:videos|animated-gifs)\/(\d+)-/) || [])[1];
   const m = S.spec(Object.assign({ ref: [num, o.url, o.name, false] }, o));
   if (/animated-gifs/.test(o.url)) {
-    m.exercise.reference.listing = 'Animated GIF (title and number from the catalog listing; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)';
-    require('fs').writeFileSync(require('path').join(__dirname, '../meta', `${o.id}.json`), JSON.stringify(m, null, 1));
+
+    require('fs').writeFileSync(require('path').join(__dirname, '../meta', `${o.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   }
   return m;
 }

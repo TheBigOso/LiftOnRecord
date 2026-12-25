@@ -1,4 +1,4 @@
-// Band Prone Incline Hammer Curl (GymVisual, Band Prone Incline Hammer Curl; movement reference only, page not readable):
+// Band Prone Incline Hammer Curl:
 // adjustable bench with the back pad at 40 degrees. Straddle the seat and lie chest-down on the pad with the chin just over
 // the top, the balls of the feet planted on the floor behind (planted leg contacts; body set-up as the dumbbell prone
 // incline curl, b4-curls2 chestOnPad). A power rack stands under the hands, its uprights outside the arms, a little behind

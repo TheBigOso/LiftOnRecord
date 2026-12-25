@@ -1,5 +1,5 @@
-// Glute Bridge One Leg on Floor (bent knee) (GymVisual #15706, video; page not readable here, movement from the name and
-// standard coaching): supine on a mat, right knee bent about 90 degrees with the foot flat (planted leg contact), hands on
+// Glute Bridge One Leg on Floor (bent knee):
+// supine on a mat, right knee bent about 90 degrees with the foot flat (planted leg contact), hands on
 // the floor beside the hips (planted). The left leg is held up with the knee bent about 90 degrees and the thigh about
 // vertical (hip at 90 degrees, shin level). Press through the right heel and lift the pelvis until the right knee, hip and
 // shoulder line up, squeeze, and lower. Authored on the right (working) leg. Bridge solve: b6-14 makeBridge (as
@@ -9,7 +9,7 @@ const { L, r1, H, X } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'glute-bridge-one-leg-on-floor-bent-knee', name: 'Glute Bridge One Leg on Floor (bent knee)', url: 'https://gymvisual.com/videos/15706-glute-bridge-one-leg-on-floor-bent-knee-female.html',
+  id: 'glute-bridge-one-leg-on-floor-bent-knee', name: 'Glute Bridge One Leg on Floor (bent knee)', url: '',
   aliases: ['Single-leg glute bridge, bent knee up', 'One-leg bridge with the free knee held up', 'Tabletop-leg single-leg bridge'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension), single leg', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

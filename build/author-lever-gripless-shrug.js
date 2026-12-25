@@ -1,4 +1,4 @@
-// Lever Gripless Shrug (GymVisual; movement reference only, the page could not be read): standing under a plate-loaded
+// Machine Gripless Shrug: standing under a plate-loaded
 // gripless shrug machine (prop kind 'lever_machine', type calf_raise re-fitted: one lever from a pivot behind the athlete,
 // a yoke behind the neck carrying a pad on top of each shoulder, plates on the horn), feet planted, arms hanging relaxed.
 // The shoulder blades lift straight up toward the ears against the pads, hold, and lower to a full stretch; the lever
@@ -44,4 +44,4 @@ set('Arms', 'setup', 'Hanging relaxed, no grip'); set('Arms', 'peak', 'Unchanged
 set('Lever', 'setup', `Pivot ${r1(S[0] - M.P.pivot[0])} cm behind the shoulders; pads on the trapezius`); set('Lever', 'peak', `Lever turns ${Math.abs(A1)}°; pads within ${G3.offArcOf(rep)} cm of the shoulders`);
 set('Tempo', 'setup', 'Pause 0.5 s at the bottom'); set('Tempo', 'peak', '1.3 s up, 0.5 s hold, 2 s down');
 G3.fillDash(ex);
-console.log(`Lever Gripless Shrug: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} rise ${rise}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Gripless Shrug: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} rise ${rise}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

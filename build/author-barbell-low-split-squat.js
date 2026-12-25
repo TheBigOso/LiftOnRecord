@@ -1,4 +1,4 @@
-// Barbell Low Split Squat (GymVisual "Barbell Low Split Squat"): high-bar barbell on the upper traps (fixed in the
+// Barbell Low Split Squat: high-bar barbell on the upper traps (fixed in the
 // spine_t6 frame, 80 cm overhand grip, elbows down); a long split stance, right foot forward and flat, left heel up on the
 // ball of the foot. The pelvis drops straight down into a deep ("low") split squat: the back knee comes to just above
 // the floor and the front thigh passes parallel (front knee about 104 degrees), trunk upright under the bar, then rises.
@@ -34,7 +34,7 @@ set('Front knee', 'setup', `≈${Math.round(F.kneeOf(Wt, 'r'))}°`); set('Front 
 set('Back knee', 'setup', `≈${Math.round(F.kneeOf(Wt, 'l'))}°`); set('Back knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°, ${r1(Wb.knee_l.p[1])} cm above the floor (knee joint centre)`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Tempo', 'setup', 'Hold 0.8 s'); set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, 1.0 s reset');
-ex.exercise.reference.note = S5.NOTE;
+
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 150).barBody, lim = S5.limits(ex);

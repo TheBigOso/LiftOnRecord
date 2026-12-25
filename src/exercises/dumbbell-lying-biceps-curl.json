@@ -18,14 +18,6 @@
       "Flat bench lying curl",
       "Supine curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "035012",
-      "title": "Dumbbell Lying Supine Curl",
-      "url": "https://gymvisual.com/videos/5044-dumbbell-lying-supine-curl.html",
-      "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Bench, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "difficulty": "Intermediate",
     "equipment": [
       "Dumbbell",
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #035012, Dumbbell Lying Supine Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5044-dumbbell-lying-supine-curl.html"
-      },
       {
         "id": "attarieh2025",
         "title": "Attarieh, Nunes, Khani, Negahdar, Goli, Nazarirad, Nazarirad, Mojtahedi, Nosaka and Soori 2025, shoulder flexed versus extended elbow-flexion training: preacher versus Bayesian cable curls, regional hypertrophy and strength (Eur J Sport Sci 25(4):e12279; PMC11906226)",

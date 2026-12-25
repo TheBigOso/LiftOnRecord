@@ -1,5 +1,5 @@
-// Overhead Sit-up with Legs on Bench (GymVisual #17894; page not readable here, movement from the name and standard
-// coaching). Supine on a mat with the calves resting across the end of a flat bench (hips and knees about 90 degrees),
+// Overhead Sit-up with Legs on Bench.
+// Supine on a mat with the calves resting across the end of a flat bench (hips and knees about 90 degrees),
 // arms straight overhead on the mat. Bring the straight arms up over the face while curling the head and shoulder blades
 // up, keep curling and sit up (the pelvis rolls toward the thighs) until the chest is close to the vertical thighs with
 // the hands reaching past the knees; pause, roll back down with the arms returning overhead.
@@ -85,7 +85,7 @@ set('Hip flexion', 'setup', `${B.deg(lie.ch.hip_r.flex)} (calves on a ${BENCH_H}
 set('Arm position', 'setup', 'Straight overhead, resting on the mat'); set('Arm position', 'peak', `Reaching past the knees (fingertips ${Math.round(Wt.handtip_r.p[0] - Wt.knee_r.p[0])} cm beyond the knee joint)`);
 set('Spinal flexion', 'setup', `${B.deg(lie.ch.spine_l5.flex + lie.ch.spine_t12.flex + lie.ch.spine_t6.flex)} (resting curve)`); set('Spinal flexion', 'peak', B.deg(pk.ch.spine_l5.flex + pk.ch.spine_t12.flex + pk.ch.spine_t6.flex));
 set('Tempo', 'setup', 'Lie 0.8 s'); set('Tempo', 'peak', '1.4 s up, 0.4 s pause, 2 s down, 1.4 s rest');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Overhead Sit-up with Legs on Bench: wrote ${L.write(ex)}  bench=${JSON.stringify(bench.prop)} measure=${JSON.stringify(ex.checks.measure)}\n  ${JSON.stringify(rep)}`);
 for (const n of Object.keys(poses)) { const p = poses[n], W = L.fk(p, contacts); console.log(`  ${n.padEnd(8)} pitch=${p.root.rot.pitch} hip=${p.ch.hip_r.flex} knee=${r1(CA.kneeOf(W, 'r'))} trunk=${trunkFromFloor(W).toFixed(1)} sh=${p.ch.shoulder_r.plane}/${p.ch.shoulder_r.elev}/${p.ch.shoulder_r.axial} min=${JSON.stringify(L.shapeMinY(W))}`); }
 M.guard('overhead-sit-up-with-legs-on-bench', ex, rep, [rep.onBench[0] < -0.6 && `leg sinks into the bench ${rep.onBench[0]}`, rep.onBench[1] > 1.5 && `leg floats above the bench ${rep.onBench[1]}`]);

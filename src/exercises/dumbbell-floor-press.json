@@ -11,14 +11,6 @@
       "Lying dumbbell floor press",
       "Floor chest press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "366812",
-      "title": "Dumbbell Lying on Floor Chest Press",
-      "url": "https://gymvisual.com/videos/8012-dumbbell-lying-on-floor-chest-press.html",
-      "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #366812, Dumbbell Lying on Floor Chest Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8012-dumbbell-lying-on-floor-chest-press.html"
-      },
       {
         "id": "saeterbakken2011",
         "title": "Saeterbakken, van den Tillaar and Fimland 2011, a comparison of muscle activity and 1-RM strength of three chest-press exercises with different stability requirements (J Sports Sci 29(5):533-538; PubMed 21225489)",

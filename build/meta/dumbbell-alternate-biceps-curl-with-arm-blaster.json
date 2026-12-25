@@ -15,14 +15,6 @@
    "Alternate curl with arm blaster",
    "Strict alternating dumbbell curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5412",
-   "title": "Dumbbell Alternate Biceps Curl (with arm blaster)",
-   "url": "https://gymvisual.com/animated-gifs/5412-dumbbell-alternate-biceps-curl-with-arm-blaster.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "equipment": [
    "Dumbbell",
    "Arm blaster"
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5412, Dumbbell Alternate Biceps Curl (with arm blaster), animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/5412-dumbbell-alternate-biceps-curl-with-arm-blaster.html"
-   },
    {
     "id": "marcolin2018",
     "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

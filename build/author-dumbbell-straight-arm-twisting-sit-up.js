@@ -1,5 +1,5 @@
-// Dumbbell Straight Arm Twisting Sit-up (GymVisual #9699, page not readable here: movement from the name and standard
-// coaching). Supine, knees bent about 90 degrees, feet anchored (planted contacts). One dumbbell held by its ends in both
+// Dumbbell Straight Arm Twisting Sit-up.
+// Supine, knees bent about 90 degrees, feet anchored (planted contacts). One dumbbell held by its ends in both
 // hands, arms straight out from the chest (pointing at the ceiling while lying). Sit up, turn the chest and the straight
 // arms to the right at the top, turn back and roll down; the next rep turns to the left. Body keys from b6-17 sitUpBody
 // (as the crossed-body twist sit-up); the arms are solved once on the untwisted top key with the b7-14 two-hand dumbbell
@@ -13,7 +13,7 @@ const B7 = require('./families/b7-14');
 const G = require('./families/b6-06');
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-straight-arm-twisting-sit-up', name: 'Dumbbell Straight Arm Twisting Sit-up', url: 'https://gymvisual.com/videos/9699-dumbbell-straight-arm-twisting-sit-up.html',
+  id: 'dumbbell-straight-arm-twisting-sit-up', name: 'Dumbbell Straight Arm Twisting Sit-up', url: '',
   aliases: ['Weighted straight-arm twisting sit-up', 'Dumbbell sit-up with a twist', 'Straight-arm dumbbell rotation sit-up'],
   laterality: 'Bilateral (turns alternate sides)', side: 'bilateral',
   bodyPart: 'Waist (abdominals, obliques)', secondary: ['Hip flexors', 'Shoulders (hold the arms up)'], equipment: ['Dumbbell', 'Exercise mat (optional)'], difficulty: 'Intermediate',

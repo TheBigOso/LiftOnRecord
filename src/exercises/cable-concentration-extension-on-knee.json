@@ -11,14 +11,6 @@
       "Kneeling one-arm cable triceps extension",
       "Half-kneeling concentration pushdown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14630",
-      "title": "Cable Concentration Extension (on knee)",
-      "url": "https://gymvisual.com/videos/14630-cable-concentration-extension-on-knee.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching: half-kneeling facing a pulley set at about head height, working upper arm braced on the inside of the front thigh)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Cable Concentration Extension (on knee), video (movement reference)",
-        "url": "https://gymvisual.com/videos/14630-cable-concentration-extension-on-knee.html"
-      },
       {
         "id": "kholinne2018",
         "title": "The different role of each head of the triceps brachii muscle in elbow extension (Acta Orthop Traumatol Turc 2018;52(3):201-205; PubMed 29503079; EMG plus OpenSim at 0-180 degrees of shoulder elevation)",

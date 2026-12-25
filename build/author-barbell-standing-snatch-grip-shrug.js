@@ -1,5 +1,5 @@
-// Barbell Standing Snatch Grip Shrug (GymVisual #12378, movement reference only; page not readable here, movement from the
-// name and standard coaching): standing tall, feet hip width and planted, knees soft, wide snatch grip (88 cm between the
+// Barbell Standing Snatch Grip Shrug:
+// standing tall, feet hip width and planted, knees soft, wide snatch grip (88 cm between the
 // handle centres), arms long with the bar hanging at the hip crease. Shrug the shoulders straight up toward the ears
 // (arms stay straight, no elbow bend, no roll), hold 1 s at the top, lower slowly to a full stretch. b6-02.js oly() kit
 // (author-barbell-shoulder-grip-upright-row.js): both arms solved onto the bar at every key on one continuous branch, so
@@ -13,7 +13,7 @@ const W6 = require('./families/b6-02');
 const M8 = require('./families/b8-15');
 const ID = 'barbell-standing-snatch-grip-shrug';
 const meta = M8.derive({
-  id: ID, base: 'dumbbell-shrug', name: 'Barbell Standing Snatch Grip Shrug', url: 'https://gymvisual.com/animated-gifs/12378-barbell-standing-snatch-grip-shrug.html',
+  id: ID, base: 'dumbbell-shrug', name: 'Barbell Standing Snatch Grip Shrug', url: '',
   aliases: ['Snatch-grip barbell shrug', 'Wide-grip barbell shrug', 'Snatch-grip shrug'],
   equipment: ['Barbell'], bodyPart: 'Back (upper trapezius)', retime: [0.8, 1.8, 2.8, 4.3, 5.0],
   cues: ['Stand tall, feet hip width, knees soft. Wide snatch grip, arms long, bar hanging at the hip crease.', 'Shrug the shoulders straight up toward the ears; arms stay straight.', 'Hold the top for a second, neck long, chin level.', 'Lower slowly to a full stretch, shoulders down.', 'Reset the grip and posture.'],

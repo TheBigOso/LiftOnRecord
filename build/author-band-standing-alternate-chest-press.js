@@ -1,5 +1,5 @@
-// Band Standing Alternate Chest Press (GymVisual 9450; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): staggered stance (right foot forward, knees soft, planted leg contacts) with
+// Band Standing Alternate Chest Press:
+// staggered stance (right foot forward, knees soft, planted leg contacts) with
 // the back to a rack, a band looped round each upright at shoulder height, one band end per hand. From both hands beside
 // the chest (elbows back and out about 45 degrees, palms down) the right hand presses straight forward at chest height to
 // nearly straight and returns, then the left; the resting hand stays at the chest. Same press path as

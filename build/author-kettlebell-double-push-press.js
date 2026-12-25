@@ -1,4 +1,4 @@
-// Kettlebell Double Push Press (GymVisual 13775, movement reference only): standing with the feet about hip to shoulder
+// Kettlebell Double Push Press: standing with the feet about hip to shoulder
 // width, a kettlebell in each hand racked at the shoulders (fists in front of the shoulders, forearms vertical, elbows down
 // and in, palms facing in). A short, quick dip of the knees with the trunk upright, then an explosive drive of the legs
 // that launches the bells, and the arms finish the press to lockout overhead (palms forward-in, biceps by the ears); the
@@ -48,7 +48,7 @@ ex.keyframes = [{ t: 0, pose: 'stand' }, { t: ph.dip.start, pose: 'stand' }, { t
   { t: ph.lower.end, pose: 'stand' }, { t: D, pose: 'stand' }];
 delete poses.drive;
 ex.props = [X.kbProp('r'), X.kbProp('l')];
-ex.exercise.reference.note = X.NOTE;
+
 const rep = X.scan(ex, { planted: ['leg_r', 'leg_l'], kb: ['r', 'l'] });
 const Wt = L.fk(poses.stand, contacts), Wl = L.fk(poses.lock, contacts), Wd = L.fk(poses.bottom, contacts);
 const elev = (W) => V.angle(V.sub(W.elbow_r.p, W.shoulder_r.p), [0, -1, 0]);

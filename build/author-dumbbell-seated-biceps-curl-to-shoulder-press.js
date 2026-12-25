@@ -1,5 +1,5 @@
-// Dumbbell Seated Biceps Curl to Shoulder Press (GymVisual #7797; animated GIF page not readable here, movement from the
-// name and standard coaching): sitting tall on the end of a flat bench, feet flat, a dumbbell in each hand hanging beside
+// Dumbbell Seated Biceps Curl to Shoulder Press:
+// sitting tall on the end of a flat bench, feet flat, a dumbbell in each hand hanging beside
 // the bench end, palms forward. Curl both dumbbells to the shoulders, lift the elbows out and turn the palms forward, press
 // overhead, lower to the shoulders, turn back and lower the curl. Bilateral. Seat and curl arc exactly as
 // author-seated-dumbbell-curl.js (b4-curls2 arcCurl, dumbbells clear of the bench end); press path from b4-shoulders2
@@ -13,7 +13,7 @@ const D = require('./families/dumbbell');
 const S2 = require('./families/b4-shoulders2');
 const X = require('./families/b8-19');
 const m = X.meta(Object.assign(X.CURL_PRESS_SPEC({ seated: true }), {
-  id: 'dumbbell-seated-biceps-curl-to-shoulder-press', name: 'Dumbbell Seated Biceps Curl to Shoulder Press', url: 'https://gymvisual.com/animated-gifs/7797-dumbbell-seated-biceps-curl-to-shoulder-press.html',
+  id: 'dumbbell-seated-biceps-curl-to-shoulder-press', name: 'Dumbbell Seated Biceps Curl to Shoulder Press', url: '',
   aliases: ['Seated dumbbell curl and press', 'Seated curl to overhead press', 'Bench curl press combo'],
 }));
 const ENV = (k, d) => +(process.env[k] ?? d);

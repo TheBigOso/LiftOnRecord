@@ -49,11 +49,11 @@ function easedKeys(name, FS, t0, t1, reverse = false) {
 }
 // Drop duplicate times (keep the later key) and sort
 function cleanKeys(keys) { const m = new Map(); for (const k of keys) m.set(k.t, k); return [...m.values()].sort((a, b) => a.t - b.t); }
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 function makeEx(meta, { poses, keyframes, props, contacts }) {
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
     timeline: meta.timeline, poses, keyframes: cleanKeys(keyframes), activation: meta.activation, guides: meta.guides, checks: meta.checks };
-  ex.exercise.reference.note = NOTE;
+
   for (const k in poses) for (const f of ['__fit', '__h', '__cost', '__handle', '__armCost']) delete poses[k][f];
   return ex;
 }

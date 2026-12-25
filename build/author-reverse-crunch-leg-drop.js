@@ -1,4 +1,4 @@
-// Reverse Crunch Leg Drop (GymVisual #17832; page not readable here, movement from the name and standard coaching).
+// Reverse Crunch Leg Drop.
 // Supine on a mat, arms by the sides palms down (planted hands), hips and knees bent about 90 degrees (tabletop). Curl
 // the pelvis up off the mat bringing the knees toward the chest (reverse crunch), roll back down to tabletop, then
 // straighten the legs and lower them to about 20 degrees from the floor, hover, and bend them back to tabletop. The

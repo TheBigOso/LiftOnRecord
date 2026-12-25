@@ -1,4 +1,4 @@
-// EZ Barbell Reverse Grip Curl (GymVisual #5279; page not readable here, movement from the name and standard coaching):
+// EZ Barbell Reverse Grip Curl:
 // standing tall, feet about hip width (planted), overhand (palms down) close grip on the inner cambers of an EZ curl bar
 // (30 cm between the grip points), so the hands sit semi-pronated: the camber turns each hand's thumb-side axis 22 degrees
 // from the bar axis away from the palm (thumbs up a little from flat). The bar starts just off the front of the thighs; both

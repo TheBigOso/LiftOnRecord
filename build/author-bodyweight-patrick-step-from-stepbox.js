@@ -1,5 +1,5 @@
-// Bodyweight Patrick Step from StepBox (GymVisual #24721; page not readable here, movement from the name and standard
-// coaching): standing on a 20 cm step box on the left leg, the right leg held long in front of the box. Bend the left knee
+// Bodyweight Patrick Step from StepBox:
+// standing on a 20 cm step box on the left leg, the right leg held long in front of the box. Bend the left knee
 // so it travels forward over the toes (heel down) and lower until the right heel taps the floor in front of the box, then
 // straighten the left leg to rise (a forward-facing heel tap that loads the knee extensors through a deep knee bend).
 // The left foot is planted on the box top; the right leg is FK. Authored standing on the left leg, tapping with the
@@ -11,7 +11,7 @@ const C = require('./families/b7-20');
 const G = require('./families/gear-g3attach');
 
 const m = C.meta({
-  id: 'bodyweight-patrick-step-from-stepbox', name: 'Bodyweight Patrick Step from StepBox', url: 'https://gymvisual.com/videos/24721-bodyweight-patrick-step-from-stepbox-male.html',
+  id: 'bodyweight-patrick-step-from-stepbox', name: 'Bodyweight Patrick Step from StepBox', url: '',
   aliases: ['Patrick step', 'Forward heel tap from a step', 'Peterson step-down variation'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (gluteus medius)', 'Calves'], equipment: ['Step box'],
   mechanics: 'Compound (single-leg knee and hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['quads_l'], synergist: ['glute_max_l', 'calves_l'], stabilizer: ['glute_med_l', 'core', 'hip_flexors_r', 'quads_r', 'adductors_l'] },

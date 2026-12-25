@@ -7,14 +7,6 @@
    "Barbell lying straight-arm raise and pullover",
    "Bench barbell raise-pullover"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22760",
-   "title": "Barbell Front Raise And Pullover",
-   "url": "https://gymvisual.com/videos/22760-barbell-front-raise-and-pullover.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest and back (lats)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22760, Barbell Front Raise And Pullover, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22760-barbell-front-raise-and-pullover.html"
-   },
    {
     "id": "teixeira2022",
     "title": "Teixeira, Gomes, da Silva, Magalhães and Marchetti 2022, differences between pullover and pulldown exercises on maximal isometric force and myoelectric activity in recreationally-trained men (Int J Exerc Sci 15(4):797-807; PMC9362894)",

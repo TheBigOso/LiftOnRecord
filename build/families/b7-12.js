@@ -1,7 +1,7 @@
 // b7-12 package helpers.
 //  - derive(baseId, id, over): build build/meta/<id>.json from an existing meta (the closest model exercise), replacing
 //    the exercise fields given in `over` (shallow per field; `top` replaces top-level keys such as timeline / checks).
-//    The GymVisual block is rebuilt from the package list (url, title, productRef) with a listing note; the reference
+//    The movement reference block is rebuilt from the package list (url, title, productRef) with a listing note; the reference
 //    source entry is rebuilt to match. Muscle shorthand 'x*' expands to x_r, x_l. Activation curves for muscles that are
 //    no longer listed are dropped; muscleNotes likewise.
 //  - one-sided helpers used by the unilateral authors.
@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const META = path.join(__dirname, '../meta');
 const mus = (list = []) => list.flatMap((m) => (m.endsWith('*') ? [`${m.slice(0, -1)}_r`, `${m.slice(0, -1)}_l`] : [m]));
-const LISTING = 'The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.';
+const LISTING = 'The page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.';
 
 function derive(baseId, id, over = {}) {
   const base = JSON.parse(fs.readFileSync(path.join(META, `${baseId}.json`), 'utf8'));
@@ -18,7 +18,7 @@ function derive(baseId, id, over = {}) {
   e.id = id;
   const [url, kind] = [over.url, /animated-gifs/.test(over.url) ? 'Animated GIF' : 'Video'];
   const num = (url.match(/\/(\d+)-/) || [])[1];
-  e.reference = { source: 'GymVisual', productRef: num, title: `${over.name} (male)`, url, listing: `${kind} (${LISTING})`, note: '' };
+  e.reference = { source: '', productRef: num, title: `${over.name} (male)`, url, listing: `${kind} (${LISTING})`, note: '' };
   const skip = new Set(['url', 'top', 'muscles', 'dropKin', 'kinNorm', 'cueText', 'addMistake', 'retime', 'labels', 'addKin']);
   for (const [k, v] of Object.entries(over)) if (!skip.has(k)) e[k] = v;
   if (over.dropKin) e.kinematics = e.kinematics.filter((k) => !over.dropKin.some((p) => k.measure.startsWith(p)));
@@ -33,9 +33,9 @@ function derive(baseId, id, over = {}) {
   const listed = new Set(Object.values(e.muscles).flat());
   if (e.muscleNotes) for (const k of Object.keys(e.muscleNotes)) if (!listed.has(k)) delete e.muscleNotes[k];
   if (e.muscleNotes) for (const k of listed) if (!e.muscleNotes[k] && over.noteFor) e.muscleNotes[k] = over.noteFor(k);
-  // sources: replace the gymvisual entry
-  e.sources = (e.sources || []).filter((s) => s.id !== 'gymvisual');
-  e.sources.unshift({ id: 'gymvisual', title: `GymVisual #${num}, ${over.name}, ${kind.toLowerCase()} (movement reference only)`, url });
+  // sources: replace the movement reference entry
+  e.sources = (e.sources || []).filter((s) => s.id !== 'movement-reference');
+  e.sources.unshift({ id: 'movement-reference', title: `${over.name}, ${kind.toLowerCase()} (movement reference only)`, url });
   for (const k of e.kinematics || []) k.sources = (k.sources || []).filter((s) => e.sources.some((x) => x.id === s));
   if (over.top) Object.assign(m, over.top);
   if (over.labels) for (const p of m.timeline.phases) if (over.labels[p.id]) p.label = over.labels[p.id];
@@ -57,7 +57,7 @@ function derive(baseId, id, over = {}) {
   }
   delete e.addActivation; delete e.noteFor;
   if (m.activation && !listed.has('core') && m.activation.core && !(e.muscles.stabilizer || []).includes('core')) delete m.activation.core;
-  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 // copy activation curve of one muscle to another id (for unilateral variants)

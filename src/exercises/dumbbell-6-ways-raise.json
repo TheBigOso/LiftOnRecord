@@ -12,14 +12,6 @@
       "6-way lateral raise",
       "Six-way deltoid raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12383",
-      "title": "Dumbbell 6 Ways Raise",
-      "url": "https://gymvisual.com/animated-gifs/12383-dumbbell-6-ways-raise.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (all three deltoid heads)",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12383, Dumbbell 6 Ways Raise, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/12383-dumbbell-6-ways-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

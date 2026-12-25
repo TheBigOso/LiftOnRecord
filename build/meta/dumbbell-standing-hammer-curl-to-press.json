@@ -7,14 +7,6 @@
    "Neutral-grip curl to overhead press",
    "Dumbbell hammer curl press combo"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17823",
-   "title": "Dumbbell Standing Hammer Curl to Press",
-   "url": "https://gymvisual.com/videos/17823-dumbbell-standing-hammer-curl-to-press.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored standing with a neutral (palms-in) grip throughout: hammer curl to the shoulders, press overhead, lower to the shoulders, uncurl)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior and middle deltoid)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17823, Dumbbell Standing Hammer Curl to Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17823-dumbbell-standing-hammer-curl-to-press.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

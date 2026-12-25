@@ -11,14 +11,6 @@
       "Cable SZ-bar curl",
       "Low-pulley EZ curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5130",
-      "title": "Cable Biceps Curl (SZ bar)",
-      "url": "https://gymvisual.com/videos/5130-cable-biceps-curl-sz-bar.html",
-      "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5130, Cable Biceps Curl (SZ bar), video (movement reference)",
-        "url": "https://gymvisual.com/videos/5130-cable-biceps-curl-sz-bar.html"
-      },
       {
         "id": "marcolin2018",
         "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

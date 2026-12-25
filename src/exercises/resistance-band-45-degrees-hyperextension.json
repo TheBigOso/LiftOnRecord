@@ -11,14 +11,6 @@
       "Band 45 hyperextension",
       "Resistance band roman chair back extension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21362",
-      "title": "Resistance Band 45 degrees Hyperextension",
-      "url": "https://gymvisual.com/videos/21362-resistance-band-45-degrees-hyperextension.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21362, Resistance Band 45 degrees Hyperextension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21362-resistance-band-45-degrees-hyperextension.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

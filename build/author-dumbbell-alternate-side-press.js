@@ -1,5 +1,5 @@
-// Dumbbell Alternate Side Press (GymVisual #1352; page not readable here, movement from the name and the see-saw / alternating
-// side press description): standing, feet about hip width (planted leg contacts), a dumbbell in each hand held in front of
+// Dumbbell Alternate Side Press:
+// standing, feet about hip width (planted leg contacts), a dumbbell in each hand held in front of
 // the shoulders at chin height with the palms facing you (the Arnold-press start). The right arm presses overhead, the
 // forearm turning so the palm faces forward at the top and the elbow opening out to the side, while the trunk bends sideways
 // away from it (to the left, about 15 degrees) so the arm reaches up and over toward the opposite side; it lowers back to the

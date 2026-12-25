@@ -11,14 +11,6 @@
       "Seated banded knee flexion",
       "Band seated single-leg hamstring curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25639",
-      "title": "Resistance Band Seated Hamstring Curl",
-      "url": "https://gymvisual.com/videos/25639-resistance-band-seated-hamstring-curl-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings)",
     "secondaryBodyParts": [
@@ -139,11 +131,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25639, Resistance Band Seated Hamstring Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25639-resistance-band-seated-hamstring-curl-male.html"
-      },
       {
         "id": "andersen2010",
         "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

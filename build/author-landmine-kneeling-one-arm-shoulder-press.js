@@ -1,5 +1,5 @@
-// Landmine Kneeling One Arm Shoulder Press (GymVisual #8849 / #14304; page not readable here, movement from the name and
-// standard coaching): tall kneeling on both knees on a pad (thighs about vertical, toes tucked), facing a landmine pivot on
+// Landmine Kneeling One Arm Shoulder Press:
+// tall kneeling on both knees on a pad (thighs about vertical, toes tucked), facing a landmine pivot on
 // the floor, left hand on the hip. The right hand holds the end of the bar's sleeve in front of the right shoulder (neutral
 // grip, the sleeve running from the thumb side down to the pivot, one plate on it) and presses it up and forward along the
 // bar's arc until the arm is long, then lowers it back to the shoulder. The hand stays on the sphere of the bar (216 cm from

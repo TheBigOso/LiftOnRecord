@@ -1,5 +1,5 @@
-// Dumbbell Rotational Grip Bench Press (GymVisual #12351; page not readable here, movement from the name and standard
-// coaching): lying on a flat bench, feet planted (leg contacts). The dumbbells start pressed up over the shoulders with a
+// Dumbbell Rotational Grip Bench Press:
+// lying on a flat bench, feet planted (leg contacts). The dumbbells start pressed up over the shoulders with a
 // pronated grip (palms toward the feet) and turn smoothly to a neutral grip (palms facing, elbows tucked about 30 degrees)
 // as they come down beside the chest; the turn reverses on the press. The handle axis is interpolated per press key
 // (b6-04.js twistAx). Bilateral; the left arm mirrors the right. Family b6-04.js (benchPress), flat bench as

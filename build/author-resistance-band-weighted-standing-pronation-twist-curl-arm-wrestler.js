@@ -1,5 +1,5 @@
-// Resistance Band Weighted Standing Pronation Twist Curl (Arm Wrestler) (GymVisual #22538, movement reference only; the
-// page could not be read, so the movement follows the name and the arm wrestler's "top roll"): standing side-on to a rack,
+// Resistance Band Weighted Standing Pronation Twist Curl (Arm Wrestler):
+// standing side-on to a rack,
 // feet hip width, knees soft (planted leg contacts), left hand on the hip. The band is looped round the upright on the right
 // at about hand height. The right elbow is bent about 90 degrees just in front of the hip, forearm forward, palm up, the
 // hand drawn out toward the band; the hand turns palm down (pronation) and curls in (wrist flexion) as the forearm sweeps

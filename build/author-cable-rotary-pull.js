@@ -1,5 +1,5 @@
-// Cable Rotary Pull (GymVisual 24794; movement reference only, the page could not be read, so the movement is read from
-// the name as a standing rotational pull). Standing side-on to a cable tower with the pulley at chest height on the
+// Cable Rotary Pull.
+// Standing side-on to a cable tower with the pulley at chest height on the
 // athlete's right (authored right; the player mirrors), feet a little wider than the hips, knees soft (planted leg
 // contacts). Both hands on one D-handle. Start turned toward the pulley with the arms reaching toward it; the pelvis and
 // ribs turn left together while the arms pull the handle in across the front of the chest (elbows bending), finishing

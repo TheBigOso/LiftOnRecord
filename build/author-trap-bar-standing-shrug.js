@@ -1,4 +1,4 @@
-// Trap Bar Standing Shrug (GymVisual #11697; page not readable here, movement from the name and standard coaching): standing
+// Trap Bar Standing Shrug: standing
 // tall inside a hex (trap) bar, feet hip width, neutral grip on the side handles, arms long. The shoulder girdles elevate
 // straight up (sc elevate about 20 degrees from the relaxed hang), hold, then lower slowly to a slight stretch. The arms re-solve to the handles
 // at each key (seeded from the previous key) so the bar rises with the shoulders. Body, bar and arm solve copied from author-trap-bar-deadlift.js (b3-back

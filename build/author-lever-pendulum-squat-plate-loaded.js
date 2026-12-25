@@ -1,4 +1,4 @@
-// Lever Pendulum Squat (plate loaded) (GymVisual; movement reference only, the page could not be read): deep squat in a
+// Machine Pendulum Squat (plate loaded): deep squat in a
 // plate-loaded pendulum squat (prop kind 'lever_machine', calf_raise preset re-fitted). GYM-242 rebuild:
 //  - the athlete stands on a fixed footplate (PH cm high, flat: a toes-up plate would push the ankles past the rig's 35
 //    degree dorsiflexion limit, which the deep squat already nearly reaches);

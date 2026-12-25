@@ -1,4 +1,4 @@
-// Dumbbell Wrist Curl (GymVisual #040112, Dumbbell Seated Palms-up Wrist Curl): seated on the end of a flat bench, feet
+// Dumbbell Wrist Curl: seated on the end of a flat bench, feet
 // flat (planted leg contacts), trunk leaning forward from the hips so both forearms lie along the tops of the thighs,
 // palms up, wrists just past the knees, a light dumbbell in each hand. The forearms stay still (one constant arm pose);
 // only the wrists move: from extension (dumbbells lowered) to flexion (hands curled up), short squeeze, slow lower.

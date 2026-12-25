@@ -1,5 +1,5 @@
-// Dumbbell Lying Pronation on Floor (GymVisual #14641; page not readable here, movement from the name and standard
-// coaching): lying on the back on the mat, knees bent and feet flat (planted leg contacts). The right upper arm rests on the
+// Dumbbell Lying Pronation on Floor:
+// lying on the back on the mat, knees bent and feet flat (planted leg contacts). The right upper arm rests on the
 // floor beside the trunk, a little out from the body, with the elbow bent so the forearm points straight up; a dumbbell in
 // the hand (handle grip). From supinated (palm toward the head) the forearm turns about its own axis to pronated (palm
 // toward the feet), pauses, and turns back; the elbow and upper arm stay still on the floor. Authored on the right (the

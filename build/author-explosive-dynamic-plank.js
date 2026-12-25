@@ -1,4 +1,4 @@
-// Explosive Dynamic Plank (GymVisual #18588; page not readable here, movement from the name and standard coaching): the
+// Explosive Dynamic Plank: the
 // plyometric plank up-down. From a forearm plank (feet a little wider than hip width, planted), push the floor away hard
 // with both forearms at once so the arms leave the mat together, and land with both hands under the shoulders in a high
 // plank; hold briefly, then hop both hands off and drop back onto both forearms together. Two reps per loop. Built on the
@@ -66,7 +66,7 @@ set('Shoulder height', 'setup', `${Math.round(W0.shoulder_r.p[1])} cm (forearm p
 set('Body line', 'setup', `${B.deg(B.bodyLine(W0))} off straight`); set('Body line', 'peak', `${B.deg(B.bodyLine(Wh))} off straight in the high plank`);
 set('Arm flight', 'setup', 'Both forearms planted'); set('Arm flight', 'peak', 'Both arms leave the mat together for about 0.35 s each way; the feet stay planted');
 set('Tempo', 'setup', '0.6 s forearm plank'); set('Tempo', 'peak', '0.5 s pop up, 0.7 s high plank, 0.5 s hop down, 0.5 s forearm plank; 2 reps per loop');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Explosive dynamic plank: wrote ${L.write(ex)} HP cost ${HP.cost.toFixed(4)}\n  sweep ${JSON.stringify(sw)} scan ${JSON.stringify(sc)}`);
 if (sw.slide > 0.05 || sw.floor < -0.5 || sc.limits.length || sc.slide > 0.05) { console.error('FAIL explosive-dynamic-plank'); process.exitCode = 1; }
 if (process.env.DBG) for (const [n, p] of Object.entries(poses)) { const W = L.fk(p, contacts), W2 = L.R.evalPose(L.rig, p, contacts); console.log(n, L.shapeMinY(W2).id, L.shapeMinY(W2).y.toFixed(1), 'legErr', ['r', 'l'].map((s) => V.len(V.sub(W2[`ankle_${s}`].p, AT[s])).toFixed(2)), 'fkVsIk ankle', V.len(V.sub(W.ankle_r.p, W2.ankle_r.p)).toFixed(2), 'wristY', W2.wrist_r.p[1].toFixed(1), 'elbow', P.elbowAngle(W2, 'r').toFixed(0)); }

@@ -1,5 +1,5 @@
-// Dumbbell Full Swing (GymVisual 7582; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): the American (overhead) swing. One dumbbell held vertically in both hands by the handle
+// Dumbbell Full Swing:
+// the American (overhead) swing. One dumbbell held vertically in both hands by the handle
 // (grip 'end' on the right hand, the left hand on the other side of the handle, as in author-dumbbell-swing.js), feet
 // wider than the hips. Hike the dumbbell back between the thighs with a hip hinge, snap the hips forward to stand tall
 // and let the straight arms carry the dumbbell all the way overhead (arms by the ears, dumbbell vertical over the

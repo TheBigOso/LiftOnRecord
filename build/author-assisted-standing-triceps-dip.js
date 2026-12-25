@@ -1,4 +1,4 @@
-// Assisted Standing Triceps Dip (GymVisual #2497; movement reference only, the page could not be read): standing on the
+// Assisted Standing Triceps Dip: standing on the
 // counterweighted foot platform of an assisted dip machine (the gear-pack dip_station with params.assist,
 // src/gear/g3-benches-assist.js: the platform rides down and up under the feet), hands on the parallel dip handles,
 // legs straight and together under the hips, trunk upright (triceps emphasis). Lower until the upper arms are about
@@ -14,7 +14,7 @@ const H = require('./families/hips');
 
 const ID = 'assisted-standing-triceps-dip';
 const meta = K.writeMeta({
-  id: ID, name: 'Assisted Standing Triceps Dip', url: 'https://gymvisual.com/animated-gifs/2497-assisted-standing-triceps-dip.html', noCable: true,
+  id: ID, name: 'Assisted Standing Triceps Dip', url: '', noCable: true,
   aliases: ['Machine assisted dip (standing platform)', 'Counterweight assisted triceps dip, standing', 'Assisted parallel-bar dip on the foot platform'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Shoulders'], equipment: ['Assisted dip machine (foot platform)'],
   difficulty: 'Beginner', mechanics: 'Compound', plane: 'Sagittal', camera: 'side',

@@ -7,14 +7,6 @@
    "Flat bench crunch",
    "Crunch lying on a bench"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9019",
-   "title": "Crunch (on bench)",
-   "url": "https://gymvisual.com/videos/9019-crunch-on-bench-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9019, Crunch (on bench), video (movement reference)",
-    "url": "https://gymvisual.com/videos/9019-crunch-on-bench-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

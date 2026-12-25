@@ -1,5 +1,5 @@
-// Suspender Mountain Climber Push-up (GymVisual #16240; page not readable here, movement from the name and standard
-// coaching): feet in suspension foot cradles (one strap per foot from a pull-up bar), hands planted under the shoulders:
+// Suspender Mountain Climber Push-up:
+// feet in suspension foot cradles (one strap per foot from a pull-up bar), hands planted under the shoulders:
 // a high plank with the feet about 50 cm off the floor. One push-up (chest toward the floor, elbows about 45 degrees from
 // the body, press back), then mountain climbers: the right knee drives in toward the chest with its foot riding forward in
 // the strap and returns, then the left. Push-up keys from author-suspender-push-up-with-knee-tuck.js (root solve with

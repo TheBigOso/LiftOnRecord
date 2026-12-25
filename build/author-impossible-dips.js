@@ -1,4 +1,4 @@
-// Impossible dips (GymVisual #7183; page not readable here, movement from the name and standard coaching): an advanced
+// Impossible dips: an advanced
 // parallel-bar move. From straight-arm support on a dip station, hands planted on the bars, lower by bending the elbows
 // straight back until the forearms lie along the tops of the bars (elbows down to the bars behind the hands, upper arms
 // nearly vertical, body leaning forward), then press back up to straight arms without lifting the hands. The hands stay
@@ -9,7 +9,7 @@ const L = require('./lib');
 const { V, r1 } = L;
 const FORE = 25.7;
 const meta = derive('deep-dip', {
-  id: 'impossible-dips', name: 'Impossible dips', url: 'https://gymvisual.com/animated-gifs/7183-impossible-dips.html',
+  id: 'impossible-dips', name: 'Impossible dips', url: '',
   aliases: ['Impossible dip', 'Forearm-to-bar dip', 'Elbow-down parallel bar dip', 'Russian-style bar dip to forearms'],
   bodyPart: 'Upper arms (triceps)', secondaryBodyParts: ['Waist (abdominals)', 'Chest', 'Front shoulders'],
   equipment: ['Dip station (parallel bars)', 'Body weight'], difficulty: 'Advanced', mechanics: 'Compound (elbow extension, shoulder flexion)',

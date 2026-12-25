@@ -1,5 +1,5 @@
-// Weighted Crunch (bent knee) (GymVisual #2312, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): the floor crunch with a weight plate hugged flat to the chest. Lying on the
+// Weighted Crunch (bent knee):
+// the floor crunch with a weight plate hugged flat to the chest. Lying on the
 // back on a mat, knees bent about 90 degrees and the feet flat (planted), a plate held on the chest with both hands on
 // its rim at 3 and 9 o'clock. Curl the head, shoulders and shoulder blades off the mat while the low back stays down,
 // squeeze, and lower with control. Built on the floor crunch (build/families/core-a.js lie, plantFeet, spine, neck); the
@@ -13,7 +13,7 @@ const GB = require('./families/gear-benches');
 const GBR = require('./families/gear-bars');
 const ID = 'weighted-crunch-bent-knee';
 const m = F8.meta({
-  id: ID, name: 'Weighted Crunch (bent knee)', url: 'https://gymvisual.com/animated-gifs/2312-weighted-crunch-bent-knee.html',
+  id: ID, name: 'Weighted Crunch (bent knee)', url: '',
   aliases: ['Plate crunch', 'Weighted floor crunch', 'Crunch with a plate on the chest'],
   bodyPart: 'Waist (rectus abdominis)', secondary: ['Waist (obliques)'], equipment: ['Weight plate', 'Exercise mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (trunk flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

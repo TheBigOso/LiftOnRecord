@@ -1,5 +1,5 @@
-// Barbell Wide Stance Stiff Leg Deadlift (GymVisual #3410; page not readable here, movement from the name and standard
-// coaching): stand tall with the feet wide (ankle centres 52 cm apart), toes out 25 degrees, both feet planted; overhand
+// Barbell Wide Stance Stiff Leg Deadlift:
+// stand tall with the feet wide (ankle centres 52 cm apart), toes out 25 degrees, both feet planted; overhand
 // grip with the hands inside the legs (36 cm between the handle centres), bar in front of the thighs. Keeping the knees
 // nearly straight (soft, about 8 degrees, pointing over the toes) the hips hinge back with a flat back and the bar travels
 // down between the legs to about mid-shin, plates well off the floor, then the hips drive forward to stand tall. As

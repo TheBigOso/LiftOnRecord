@@ -1,4 +1,4 @@
-// Kneeling Clock Push-up (GymVisual #16297; page not readable here, movement from the name and standard coaching): a
+// Kneeling Clock Push-up: a
 // kneeling push-up whose hand position moves around a clock face. Knee plank on a mat (knees behind the hips, shins flat),
 // hands a little wider than the shoulders. One push-up; then the hands walk one step at a time to the right (right hand,
 // then left), the body pivoting about the knees about 14 degrees, like a clock hand; a second push-up there; then the hands
@@ -15,7 +15,7 @@ const BF = require('./families/b4-floorpush');
 const ID = 'kneeling-clock-push-up';
 const PH = [0.6, 2.0, 2.2, 3.0, 4.6, 6.0, 6.2, 7.0, 8.6];
 const meta = S.pushSpec({
-  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Clock Push-up', url: 'https://gymvisual.com/videos/16297-kneeling-clock-push-up-male.html', knees: true,
+  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Clock Push-up', url: '', knees: true,
   aliases: ['Clock push-up on the knees', 'Around-the-clock kneeling push-up', 'Kneeling rotating push-up'],
   breathing: ['Breathe in as you lower, breathe out as you press up; breathe easily while the hands walk.', 'About 1.4 s down, 0.8 s up, 1.6 s to walk the hands'],
   rx: ['2-3', '4-6 positions each way', '1.5-0-1-0', '2-3 times a week', 'Bigger steps around the clock, then the full clock push-up on the toes'],
@@ -102,7 +102,7 @@ const sw = F.sweep(ex), st = F.stats(rep.poses.top), bot = F.stats(rep.poses.bot
 X.pushKin(H.setKin(ex), st, bot, { T, botNote: `chest ${BOT_CHEST} cm above the floor`, handNote: (s) => `Wrists ${2 * HAND_Z} cm apart (shoulder joints ${Math.round(s.shW)} cm); knees ${Math.round(HAND_X - F.K.r[0])} cm behind the wrists` });
 const set = H.setKin(ex);
 set('Clock step', 'setup', '12 o\'clock: hands straight ahead of the knees'); set('Clock step', 'peak', `Body pivoted ${Math.abs(YAW)}° about the knees in two hand steps (hands lift ${LIFT} cm)`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Kneeling Clock Push-up: wrote ${L.write(ex)} handX ${HAND_X}\n  sweep ${JSON.stringify(sw)} peak ${pk.toFixed(1)}`);
 X.finishChecks(ex, ID, { floor: sw.floor });

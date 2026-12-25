@@ -1,5 +1,5 @@
-// Band Assisted Wheel Rollout (GymVisual 21352; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching). Kneeling on a thin mat, knees about hip width, toes tucked; an ab wheel on the
+// Band Assisted Wheel Rollout.
+// Kneeling on a thin mat, knees about hip width, toes tucked; an ab wheel on the
 // floor in front, hands on its handles under the shoulders, arms straight. A long band hangs from an overhead bar (a
 // free-standing frame straddling the athlete) and loops round the waist (attached at the lower back, spine_l5 frame), so
 // it takes some of the body weight as the trunk lowers. Brace and roll the wheel forward: the thighs tilt forward about

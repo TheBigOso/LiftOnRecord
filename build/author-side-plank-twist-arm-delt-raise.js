@@ -1,4 +1,4 @@
-// Side Plank Twist Arm Delt Raise (GymVisual #18583; page not readable here, movement from the name and standard coaching):
+// Side Plank Twist Arm Delt Raise:
 // forearm side plank, right side down (the player mirrors). The hips lift into one straight line with the top (left) hand
 // on the hip; the chest then turns toward the floor while the top arm threads under the body (reach-through), and turns
 // back open as the arm sweeps up to point straight at the ceiling (a raise through the deltoid), twice; then the hand goes

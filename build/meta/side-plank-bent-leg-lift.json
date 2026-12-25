@@ -7,14 +7,6 @@
    "Bent-knee side plank leg raise",
    "Half side plank hip abduction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16207",
-   "title": "Side Plank Bent Leg Lift (male)",
-   "url": "https://gymvisual.com/videos/16207-side-plank-bent-leg-lift-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16207, Side Plank Bent Leg Lift, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/16207-side-plank-bent-leg-lift-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

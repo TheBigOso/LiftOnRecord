@@ -1,4 +1,4 @@
-// Half Sit-up (GymVisual #14670; page not readable here, movement from the name and standard coaching). Built from the
+// Half Sit-up. Built from the
 // 3/4 sit-up author. Bilateral, symmetric: supine, knees ~90°, feet flat and free,
 // fingertips behind the head with elbows wide; curl head and shoulders first, then the trunk to ~40–50°
 // from the floor (halfway up); lower under control, low back first and head last.
@@ -165,7 +165,7 @@ kin[2].setup = d(lie.ch.spine_t12.flex + lie.ch.spine_t6.flex) + ' (resting curv
 kin[3].setup = `${d(lie.ch.hip_r.flex)} flexion (thigh ${d(Math.atan2(Wlie.knee_r.p[1] - Wlie.hip_r.p[1], Wlie.knee_r.p[0] - Wlie.hip_r.p[0]) / R.DEG)} above the floor)`; kin[3].peak = d(pk.ch.hip_r.flex) + ' flexion (pelvis rolled toward the thighs)';
 kin[4].setup = d(R.measures(Wlie).knee); kin[4].peak = d(M.knee) + ', feet unchanged';
 kin[5].setup = 'Fingertips behind head, elbows wide'; kin[5].peak = 'Elbows still wide, in line with the ears';
-ex.exercise.reference.note = 'Used only to identify the movement. This rig, model and animation are original.';
+
 console.log(`Half sit-up: pitch0=${P0} root=${ROOT} knee=${KNEE} feet=${tR} wrote ${L.write(ex)}`);
 report.forEach((r) => console.log('  ' + r));
 console.log(`  trunk ${minTrunk.toFixed(1)}–${maxTrunk.toFixed(1)}° from floor; hipFlexion band ${JSON.stringify(ex.checks.measure)}; lowest ${floor.y.toFixed(2)} (${floor.id} @${floor.t}s); feet move ${footLift.toFixed(3)} cm; pelvis drift ${pelvisDrift.toFixed(3)} cm; buttock/pelvis bottom max ${buttockMax.toFixed(2)} cm`);

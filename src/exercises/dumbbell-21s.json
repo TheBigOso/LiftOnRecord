@@ -11,14 +11,6 @@
       "21s biceps curl",
       "Dumbbell 7-7-7 curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13339",
-      "title": "Dumbbell 21s",
-      "url": "https://gymvisual.com/videos/13339-dumbbell-21s.html",
-      "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (7 lower-half, 7 upper-half and 7 full curls).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [
@@ -184,11 +176,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13339, Dumbbell 21s, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13339-dumbbell-21s.html"
-      },
       {
         "id": "marcolin2018",
         "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

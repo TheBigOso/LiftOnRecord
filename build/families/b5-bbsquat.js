@@ -10,7 +10,7 @@ const { V, Q, rig, r1, clone } = L;
 const BB = require('./barbell');
 const EQ = require('./equip');
 
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 
 /* ---------------- bar on the back ---------------- */
 // cfg: { barT6, elbowT6, gw, sc, guesses }

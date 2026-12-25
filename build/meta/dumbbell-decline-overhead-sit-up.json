@@ -7,14 +7,6 @@
    "Weighted decline overhead sit-up",
    "Decline arms-overhead dumbbell sit-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14325",
-   "title": "Dumbbell Decline Overhead Sit-up",
-   "url": "https://gymvisual.com/videos/14325-dumbbell-decline-overhead-sit-up.html",
-   "listing": "Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -143,11 +135,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14325, Dumbbell Decline Overhead Sit-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14325-dumbbell-decline-overhead-sit-up.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

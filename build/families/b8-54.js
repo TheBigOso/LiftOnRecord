@@ -1,13 +1,13 @@
-// Batch 8 package b8-54 helpers. A meta writer on top of g3-meta.js (same shape as b7-25 spec, but it also takes
-// GymVisual animated-GIF links), plus small shared bits. Builds on other families by importing them, never editing them.
+// Batch 8 package b8-54 helpers. A meta writer on top of g3-meta.js,
+// plus small shared bits. Builds on other families by importing them, never editing them.
 const fs = require('fs');
 const path = require('path');
 const GM = require('./g3-meta');
 const H = require('./hips');
 
-const LISTING = (url) => `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; title and number from the package list; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)`;
+const LISTING = (url) => `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; title and number from the package list; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`;
 
-// o: g3-meta spec without `ref`; o.url = the GymVisual link. Writes build/meta/<id>.json and returns the meta.
+// o: g3-meta spec without `ref`; o.url = the movement reference link. Writes build/meta/<id>.json and returns the meta.
 function meta(o) {
   const url = o.url, num = (url.match(/\/(\d+)-/) || [])[1];
   const s = Object.assign({
@@ -17,24 +17,23 @@ function meta(o) {
   s.safety = Object.assign({ cautions: [], modify: [], regressions: [], progressions: [] }, s.safety || {});
   if (!s.safety.cautions.some((c) => /sharp pain/.test(c))) s.safety.cautions.unshift('Stop if sharp pain, numbness or tingling occurs.');
   const m = GM.build(s);
-  m.exercise.reference.listing = LISTING(url);
-  m.exercise.reference.note = H.NOTE;
+
   if (o.props) m.props = o.props;
   if (o.cameraFull) m.camera = o.cameraFull;
   if (o.checks) Object.assign(m.checks, o.checks);
   if (o.guidesFull) m.guides = o.guidesFull;
   if (o.prescriptionExtra) Object.assign(m.exercise.prescription, o.prescriptionExtra);
-  fs.writeFileSync(path.join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 
 // Patch an existing meta object (from another family's writer) with this package's reference block, then rewrite it.
 function relink(m, url, name) {
   const num = (url.match(/\/(\d+)-/) || [])[1];
-  m.exercise.reference = { source: 'GymVisual', productRef: num, title: name, url, listing: LISTING(url), note: H.NOTE };
-  const g = m.exercise.sources.find((x) => x.id === 'gymvisual');
-  if (g) { g.title = `GymVisual #${num}, ${name}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`; g.url = url; }
-  fs.writeFileSync(path.join(__dirname, '../meta', `${m.exercise.id}.json`), JSON.stringify(m, null, 1));
+  m.exercise.reference = { source: '', productRef: num, title: name, url, listing: LISTING(url), note: H.NOTE };
+  const g = m.exercise.sources.find((x) => x.id === 'movement-reference');
+  if (g) { g.title = `${name}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`; g.url = url; }
+  fs.writeFileSync(path.join(__dirname, '../meta', `${m.exercise.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

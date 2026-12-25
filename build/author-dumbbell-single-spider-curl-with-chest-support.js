@@ -1,5 +1,5 @@
-// Dumbbell Single Spider Curl with Chest Support (GymVisual #10053; page not readable here, movement from the name and
-// standard coaching): back pad set low (30 degrees), chest-down high on the pad with the shoulders at the top edge, balls of
+// Dumbbell Single Spider Curl with Chest Support:
+// back pad set low (30 degrees), chest-down high on the pad with the shoulders at the top edge, balls of
 // the feet planted behind the bench. One dumbbell in the right hand: the arm hangs straight down in front of the pad, palm
 // forward, and curls about the elbow hinge to the top; short squeeze, slow lower. The left arm hangs relaxed, still, beside
 // the pad. Authored on the right (the player mirrors). Built with the chest-on-pad curl builder

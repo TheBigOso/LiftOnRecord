@@ -8,14 +8,6 @@
    "One-arm dumbbell wrist extension",
    "Dumbbell One Arm Revers Wrist Curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5046",
-   "title": "Dumbbell One arm Reverse Wrist Curl",
-   "url": "https://gymvisual.com/videos/5046-dumbbell-one-arm-reverse-wrist-curl.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (wrist extensors)",
   "secondaryBodyParts": [],
@@ -130,13 +122,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5046, Dumbbell One arm Reverse Wrist Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5046-dumbbell-one-arm-reverse-wrist-curl.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or tingling occurs.",

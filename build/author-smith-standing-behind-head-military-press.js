@@ -1,4 +1,4 @@
-// Smith Standing Behind Head Military Press (GymVisual #22782; movement reference only, the page could not be read):
+// Smith Standing Behind Head Military Press:
 // standing tall under the Smith bar (feet hip width and planted, knees soft), chin slightly tucked. The vertical rails run
 // 3 cm behind the back of the head, so the bar travels straight down behind the head to about the base of the skull (the
 // lowest height where the bar clears the head, neck and traps by 1 cm) and back up to nearly straight arms. Wide overhand
@@ -8,7 +8,7 @@
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-standing-behind-head-military-press', name: 'Smith Standing Behind Head Military Press', base: 'smith-behind-neck-press',
-  url: 'https://gymvisual.com/videos/22782-smith-standing-behind-head-military-press.html',
+  url: '',
   aliases: ['Smith machine standing behind-the-neck press', 'Standing Smith behind-the-head press'],
   set: { 'exercise.equipment': ['Smith machine'], 'exercise.secondaryBodyParts': ['Upper arms (triceps)', 'Upper back (trapezius)', 'Core'] },
   cues: ['Stand tall under the Smith bar so it runs just behind the head; feet hip width, knees soft, glutes and abs braced. Wide overhand grip, turn the bar off the pegs and hold it overhead with the arms nearly straight.', 'Breathe in and lower the bar behind the head, elbows out to the sides and under the bar, chin slightly tucked so the bar passes clear.', 'Stop with the bar at about the base of the skull, upper arms about level; do not drop it onto the neck.', 'Breathe out and press straight up the rails to nearly straight arms without leaning back.', 'Hold the top briefly, re-brace, go again; after the last rep turn the bar back onto the pegs.'],

@@ -1,5 +1,5 @@
-// Dumbbell Alternate V-up (GymVisual 16927; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): lying on the back on a mat, legs long, one dumbbell held overhead between the flat
+// Dumbbell Alternate V-up:
+// lying on the back on a mat, legs long, one dumbbell held overhead between the flat
 // palms on its end plates (two-hand item). Lift the trunk and the straight right leg together, folding at the hips, and
 // reach the dumbbell up toward the right shin while the left leg stays long on the mat; lower both under control, then
 // repeat with the left leg. Body shapes from the V-up author (core-a lie / setLeg / spine), one leg raised at a time; the

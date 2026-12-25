@@ -1,4 +1,4 @@
-// Dumbbell Prone Incline Twist Curl (GymVisual #19834; page not read, movement from the name): the prone incline curl set-up
+// Dumbbell Prone Incline Twist Curl: the prone incline curl set-up
 // (45-degree back pad, chest down, chin just over the top, balls of the feet planted behind, arms hanging straight down
 // outside the pad) with a neutral grip at the bottom (palms facing each other, handles front to back). Both forearms curl
 // about the elbow hinge while turning so the palms face up at the top (supinated, handles across), squeeze, then lower and

@@ -1,5 +1,5 @@
-// Double Palm Tap Russian Twist (GymVisual 19938, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Seated lean-back as the body-weight Russian twist (author-russian-twist.js:
+// Double Palm Tap Russian Twist.
+// Seated lean-back as the body-weight Russian twist (author-russian-twist.js:
 // knees bent, heels planted, trunk about 45 degrees back, hands together in front of the chest). Turn to the right and tap
 // both palms on the floor beside the right hip twice (hands lift a few cm between taps), turn through the middle to the
 // left and tap twice there, then back to the middle. Pelvis and feet still; body, leg fit and hand solver copied from

@@ -11,14 +11,6 @@
       "Kneeling cable side bend",
       "High-pulley kneeling side crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16657",
-      "title": "Cable Kneeling Side Crunch",
-      "url": "https://gymvisual.com/videos/16657-cable-kneeling-side-crunch-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist",
     "secondaryBodyParts": [
@@ -151,11 +143,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Cable Kneeling Side Crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16657-cable-kneeling-side-crunch-male.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

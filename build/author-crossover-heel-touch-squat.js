@@ -1,4 +1,4 @@
-// Crossover Heel Touch Squat (GymVisual 23001; movement reference only, page not readable): bodyweight squat with a
+// Crossover Heel Touch Squat: bodyweight squat with a
 // cross-body reach. Feet a little wider than the hips (planted leg contacts), toes out a little. From standing tall the
 // athlete sits down into a squat while turning the trunk to the left and reaching the right hand down across the body to
 // touch the inside of the left heel, left hand on the left hip; then stands back up, turning back to the front. Authored
@@ -14,7 +14,7 @@ const K = require('./families/b7-06');
 
 const ID = 'crossover-heel-touch-squat';
 const meta = K.writeMeta({
-  id: ID, name: 'Crossover Heel Touch Squat', url: 'https://gymvisual.com/videos/23001-crossover-heel-touch-squat-male.html',
+  id: ID, name: 'Crossover Heel Touch Squat', url: '',
   aliases: ['Squat with cross-body heel touch', 'Cross-reach squat', 'Rotational heel-touch squat'],
   bodyPart: 'Thighs (quadriceps, glutes)', secondary: ['Waist (obliques)', 'Hamstrings', 'Lower back'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Compound (lower body with rotation)', plane: 'Multiplanar', laterality: 'Alternating', uni: true,

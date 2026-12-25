@@ -1,5 +1,5 @@
-// EZ Bar Incline Lying Rear Delt Raise (GymVisual #21213; page not readable here, movement from the name and standard
-// coaching): lying face down on an adjustable bench set to 45 degrees, chest on the pad with the chin just over the top,
+// EZ Bar Incline Lying Rear Delt Raise:
+// lying face down on an adjustable bench set to 45 degrees, chest on the pad with the chin just over the top,
 // straddling the seat on the balls of the feet (gear-g3-bars proneIncline). Both hands hold an EZ curl bar overhand on the
 // outer cambers (grip points 50 cm apart, set on the bar's params), arms hanging straight down. The elbows lift out wide to
 // the sides until the upper arms are about level with the shoulders and square to the trunk, the forearms hanging about

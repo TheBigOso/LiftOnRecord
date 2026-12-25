@@ -1,5 +1,5 @@
-// Bear Plank Floating Leg Extension (GymVisual #22511; page not readable here, movement from the name and standard
-// coaching): bear plank on a mat (hands flat under the shoulders, balls of the feet planted hip width, hips over the knees,
+// Bear Plank Floating Leg Extension:
+// bear plank on a mat (hands flat under the shoulders, balls of the feet planted hip width, hips over the knees,
 // knees hovering a few centimetres off the floor, back flat). Keeping the hips level and the knees floating, the right leg
 // peels off the floor and extends straight back to about hip height, pauses, and returns to the hover. Authored on the
 // right leg. Bear base: b7-29 bearBase (as the bear position in author-dumbbell-bear-crawl-push-up, hands flat). The
@@ -8,7 +8,7 @@ const F = require('./families/b7-29');
 const { L, V, r1, clone, H } = F;
 
 const meta = F.meta({
-  id: 'bear-plank-floating-leg-extension', name: 'Bear Plank Floating Leg Extension', url: 'https://gymvisual.com/videos/22511-bear-plank-floating-leg-extension-male.html',
+  id: 'bear-plank-floating-leg-extension', name: 'Bear Plank Floating Leg Extension', url: '',
   aliases: ['Bear hover leg extension', 'Bear plank kickback', 'Hovering quadruped leg reach'],
   bodyPart: 'Hips (glutes)', secondary: ['Core', 'Shoulders', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip extension with an anti-rotation hold)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

@@ -1,5 +1,5 @@
-// Bodyweight Rear Delt and Back Raise (GymVisual #20989; page not readable here, movement from the name and standard
-// coaching): prone on a mat, straight arms out to the sides in a T. The shoulder blades squeeze, the straight arms rise
+// Bodyweight Rear Delt and Back Raise:
+// prone on a mat, straight arms out to the sides in a T. The shoulder blades squeeze, the straight arms rise
 // (horizontal abduction) and the chest lifts a few cm (thoracic and lumbar extension) while the legs stay down; hold,
 // lower. Bilateral. Prone T base from author-dumbbell-lying-on-floor-rear-delt-raise.js (no dumbbells here); spine lift
 // as in author-around-the-world-superman.js.

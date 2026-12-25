@@ -1,5 +1,5 @@
-// Dumbbell Front Plank Arm Leg Raise (GymVisual #17596; page not readable here, movement from the name and standard
-// coaching): high plank with each hand gripping a hex dumbbell resting on the floor under the shoulder, feet about hip width.
+// Dumbbell Front Plank Arm Leg Raise:
+// high plank with each hand gripping a hex dumbbell resting on the floor under the shoulder, feet about hip width.
 // Raise the right dumbbell straight forward to about shoulder height (neutral grip, thumb up) while the straight left leg
 // lifts a little past the body line, hold, lower both, re-brace, then the left arm with the right leg. The pelvis is held
 // still; each hand and foot is planted while it is down (lifting limbs go FK with contact weight 0, channels fitted to the

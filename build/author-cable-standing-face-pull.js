@@ -1,4 +1,4 @@
-// Cable Standing Face Pull (GymVisual 14055, Cable Standing Face Pull; movement reference only, page not readable):
+// Cable Standing Face Pull:
 // standing tall facing a cable pulley set at about eye level, feet hip width (planted leg contacts), knees soft. A rope
 // (cable attachment 'rope', two hands, 44 cm between the grip points throughout) is pulled from the arms reaching toward
 // the pulley to beside the face: the elbows travel out and back at about shoulder height, the shoulder blades draw

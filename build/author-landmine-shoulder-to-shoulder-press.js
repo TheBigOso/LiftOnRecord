@@ -1,5 +1,5 @@
-// Landmine Shoulder To Shoulder Press (GymVisual #16519 "Landmine Shoulder To Shoulder Press (male)"; page not readable
-// here, movement from the name and standard coaching): standing tall, feet about shoulder width and planted, facing a
+// Landmine Shoulder To Shoulder Press:
+// standing tall, feet about shoulder width and planted, facing a
 // landmine pivot on the floor; both hands hold the end of the bar's sleeve (right hand at the end, left hand just behind
 // it, one plate on the sleeve). From arms extended up and forward over the midline, the bar end is lowered in an arc to
 // the front of the right shoulder, pressed back up and over to the top, lowered to the front of the left shoulder and

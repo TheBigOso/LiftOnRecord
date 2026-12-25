@@ -11,14 +11,6 @@
       "Push-up on dumbbells",
       "Deep dumbbell push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22911",
-      "title": "Deep Push-up between Dumbbells",
-      "url": "https://gymvisual.com/videos/22911-deep-push-up-between-dumbbells-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest (pectoralis major)",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22911, Deep Push-up between Dumbbells, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22911-deep-push-up-between-dumbbells-male.html"
-      },
       {
         "id": "marcolin2015",
         "title": "Marcolin, Petrone, Moro, Battaglia, Bianco and Paoli 2015, selective activation of shoulder, trunk and arm muscles: a comparative analysis of different push-up variants (J Athl Train 50(11):1126-1132)",

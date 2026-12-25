@@ -1,5 +1,5 @@
-// Hands Assisted Sit To Stand on a Chair (GymVisual #25391; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, feet flat and a little back, hands on the thighs near the knees.
+// Hands Assisted Sit To Stand on a Chair:
+// sitting tall near the front of a chair, feet flat and a little back, hands on the thighs near the knees.
 // Lean the chest forward over the feet ("nose over toes"), push down through the hands on the thighs and the feet to
 // lift off the seat and stand up tall (the hands slide up the thighs), then reach the hips back and sit down slowly
 // the same way. Feet planted (leg contacts). Each rising key: knee angle, root x and trunk pitch set, root height solved
@@ -11,7 +11,7 @@ const F = require('./families/b3-shoulders');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'hands-assisted-sit-to-stand-on-a-chair', name: 'Hands Assisted Sit To Stand on a Chair', url: 'https://gymvisual.com/videos/25391-hands-assisted-sit-to-stand-on-a-chair-male.html',
+  id: 'hands-assisted-sit-to-stand-on-a-chair', name: 'Hands Assisted Sit To Stand on a Chair', url: '',
   aliases: ['Sit to stand with hands on thighs', 'Assisted chair stand', 'Chair rise'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (gluteus maximus)'], equipment: ['Chair'],
   mechanics: 'Compound (hip and knee extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['hamstrings_r', 'hamstrings_l', 'triceps_r', 'triceps_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'calves_r', 'calves_l', 'glute_med_r', 'glute_med_l'] },

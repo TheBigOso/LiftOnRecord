@@ -1,4 +1,4 @@
-// Cable Front Shoulder Raise (GymVisual 21414; movement reference only, page not readable): standing tall facing a low
+// Cable Front Shoulder Raise: standing tall facing a low
 // pulley, feet hip width (planted leg contacts), knees soft. A straight bar (cable 'bar', 50 cm) held overhand, hands
 // about shoulder width, rests in front of the thighs. With the elbows soft and fixed both arms rise straight forward in
 // the sagittal plane to shoulder height and lower under control; the cable runs forward and down to the pulley in front

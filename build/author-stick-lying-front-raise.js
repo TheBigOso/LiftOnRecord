@@ -1,4 +1,4 @@
-// Stick Lying Front Raise (GymVisual #23102; page not read, movement from the name): lying on the back on a mat, knees
+// Stick Lying Front Raise: lying on the back on a mat, knees
 // bent and feet flat (planted), a light stick held in both hands with an overhand grip about shoulder width, resting on
 // the thighs with straight arms. The straight arms raise the stick up over the chest and on overhead toward the floor
 // behind the head (full shoulder flexion), pause, and bring it back to the thighs. Bilateral. The stick centre travels on a

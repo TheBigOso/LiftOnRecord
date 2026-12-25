@@ -1,5 +1,5 @@
-// Sitting Floor Side to Side Leg Raise In Out Crunch (GymVisual #20656; page not readable here, movement from the name and
-// standard coaching): seated on a mat leaning back on the hands (planted behind the hips), legs together and hovering.
+// Sitting Floor Side to Side Leg Raise In Out Crunch:
+// seated on a mat leaning back on the hands (planted behind the hips), legs together and hovering.
 // Extend the legs out long toward the left diagonal while leaning back, draw the knees in to the chest in the middle as
 // the trunk curls up to meet them (the in-out crunch), then extend out toward the right diagonal, and back in; the feet
 // never touch down. Bilateral, alternating sides. Seated base and planted hands as author-weighted-leg-extension-crunch.js
@@ -9,7 +9,7 @@ const { r1 } = L;
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'sitting-floor-side-to-side-leg-raise-in-out-crunch', name: 'Sitting Floor Side to Side Leg Raise In Out Crunch', url: 'https://gymvisual.com/videos/20656-sitting-floor-side-to-side-leg-raise-in-out-crunch.html',
+  id: 'sitting-floor-side-to-side-leg-raise-in-out-crunch', name: 'Sitting Floor Side to Side Leg Raise In Out Crunch', url: '',
   aliases: ['Seated diagonal in-and-out', 'Side-to-side seated knee tuck', 'Seated in-out crunch, alternating sides'],
   bodyPart: 'Waist (abdominals, obliques)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip and trunk flexion) with the legs extending to alternate diagonals', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides', side: 'bilateral',

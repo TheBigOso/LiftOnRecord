@@ -1,4 +1,4 @@
-// Dumbbell Bent Over Face Pull (GymVisual #14654; page not readable here, movement from the name and standard coaching):
+// Dumbbell Bent Over Face Pull:
 // feet hip width, soft knees, hip hinge with a flat back (trunk about 30 degrees above the floor), a light dumbbell in each
 // hand hanging under the shoulders, palms facing back. Pull the elbows up and out wide until the upper arms are level with
 // the shoulders and the elbows are bent about 90 degrees (high row), then rotate the forearms up toward the head
@@ -24,7 +24,7 @@ const m = X.meta(Object.assign(X.ROW_SPEC({
   sources: ['reinold2007'],
   safety: { cautions: ['Shoulder pain in the rotation: stop at the high row without rotating.'], modify: ['Chest supported on an incline bench to take the load off the back.'], regressions: ['Band face pull.', 'Lighter dumbbells.'], progressions: ['2 s hold at the top.', 'Slightly heavier dumbbells.'] },
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.8, to: 2.4, label: 'Elbows up and out, then the forearms rotate up' }],
-}), { id: 'dumbbell-bent-over-face-pull', name: 'Dumbbell Bent Over Face Pull', url: 'https://gymvisual.com/videos/14654-dumbbell-bent-over-face-pull.html',
+}), { id: 'dumbbell-bent-over-face-pull', name: 'Dumbbell Bent Over Face Pull', url: '',
   aliases: ['Bent-over dumbbell face pull', 'Dumbbell high row to external rotation', 'Bent-over dumbbell W pull'] }));
 const ROW = { top: { du: -10, dz: 8, wx: 8, wz: 2, tilt: 0 }, sc: [{ protract: 6, elevate: -2 }, { protract: -14, elevate: -2 }], hang: [2, 6], palm: [-1, 0, 0], thumb: () => [0, 0, -1] };
 const PITCH = +(process.env.P ?? -64);

@@ -1,5 +1,5 @@
-// Lying Upper Body Superman Row (GymVisual #21239; page not readable here, movement from the name and standard
-// coaching): prone on a mat, legs long and resting. The chest lifts a few cm (thoracic and lumbar extension, pelvis and
+// Lying Upper Body Superman Row:
+// prone on a mat, legs long and resting. The chest lifts a few cm (thoracic and lumbar extension, pelvis and
 // legs stay down) with the straight arms reaching overhead off the mat, palms down. Holding the chest up, the elbows
 // pull down and back to the sides of the ribs (hands finish out to the sides in a W, like a lat pulldown), the shoulder blades
 // squeeze back and down, then the arms reach overhead again; three rows, then the chest and arms lower. Bilateral, body

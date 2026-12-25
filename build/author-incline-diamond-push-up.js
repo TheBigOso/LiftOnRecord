@@ -1,4 +1,4 @@
-// Incline Diamond Push-up (GymVisual #22384; page not readable here, movement from the name and standard coaching): hands
+// Incline Diamond Push-up: hands
 // together on the near edge of a 45 cm bench with the thumbs and index fingers touching in a diamond (fingers turned in
 // about 40 degrees), feet on the balls on the floor, body in one line; lower the chest toward the hands with the elbows
 // travelling back along the ribs, then press away. Bilateral. Built as author-incline-close-grip-push-up.js (b4-floorpush
@@ -8,7 +8,7 @@ const B = require('./families/b4-floorpush');
 const X = require('./families/b6-14');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('incline-close-grip-push-up', {
-  id: 'incline-diamond-push-up', name: 'Incline Diamond Push-up', url: 'https://gymvisual.com/videos/22384-incline-diamond-push-up-male.html',
+  id: 'incline-diamond-push-up', name: 'Incline Diamond Push-up', url: '',
   aliases: ['Incline diamond press-up', 'Hands-elevated diamond push-up', 'Bench diamond push-up'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Shoulders (front)', 'Core'],
   labels: { setup: 'Diamond hands on the bench', lower: 'Lower to the hands', bottom: 'Chest near the hands' },

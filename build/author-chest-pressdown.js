@@ -1,4 +1,4 @@
-// Chest Pressdown (GymVisual #15567, page not readable; movement from the name and standard coaching): standing tall, feet
+// Chest Pressdown: standing tall, feet
 // hip width (planted leg contacts), palms pressed together in front of the face with the fingers up and the elbows out.
 // Squeezing the palms hard, the hands press straight down in front of the body to the level of the navel (fingers turning
 // forward), then rise back to the face without easing the squeeze. Bilateral and symmetric: right arm solved (wrist point,
@@ -9,7 +9,7 @@ const S = require('./families/b7-25');
 
 const ID = 'chest-pressdown';
 const meta = S.spec({
-  id: ID, name: 'Chest Pressdown', url: 'https://gymvisual.com/videos/15567-chest-pressdown-male.html',
+  id: ID, name: 'Chest Pressdown', url: '',
   aliases: ['Prayer pressdown', 'Standing palm press down', 'Palm squeeze pressdown'], secondary: ['Shoulders', 'Upper Arms'],
   mechanics: 'Compound (isometric palm squeeze with shoulder extension and elbow movement)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*'], stabilizer: ['serratus*', 'core', 'forearm_flexors*'] },

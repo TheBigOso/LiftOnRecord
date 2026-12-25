@@ -1,4 +1,4 @@
-// Frog Hip Thrust (GymVisual #646412): upper back across the edge of a 45 cm bench, soles of the feet pressed together close
+// Frog Hip Thrust: upper back across the edge of a 45 cm bench, soles of the feet pressed together close
 // to the hips with the feet on their outer edges and the knees wide (hips abducted and turned out), arms spread along the
 // bench (planted hands). The trunk pivots on the bench edge: hips drop toward the floor, then drive up until the trunk is
 // level; 0.8 s squeeze, 2 s down. Bilateral. Built on the single-leg and dumbbell hip thrusts (same bench-edge pivot).

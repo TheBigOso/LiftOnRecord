@@ -1,5 +1,5 @@
-// Cable Bent Over Single Arm Crossover (GymVisual 17310; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): standing beside a cable tower, feet about hip width (planted leg
+// Cable Bent Over Single Arm Crossover:
+// standing beside a cable tower, feet about hip width (planted leg
 // contacts), knees bent, hips hinged with a flat back until the trunk is about 35 degrees above level; the left hand is
 // braced on the front of the left thigh (the trunk and legs of author-cable-bent-over-single-arm-horizontal-row.js). The right
 // hand holds a D-handle on the cable from a pulley at about shoulder height out to the right. From the arm open toward the

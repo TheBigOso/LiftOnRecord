@@ -1,5 +1,5 @@
-// Resistance Band Lateral Hit (GymVisual 23107; movement reference only, the page could not be read, so the movement is
-// read from the name as a banded hook punch: a horizontal "lateral" strike with a bent arm). Staggered stance, left foot
+// Resistance Band Lateral Hit.
+// Staggered stance, left foot
 // forward (knees soft, planted leg contacts), side-on to a rack standing out to the right; one band looped round its near upright at
 // a little above head height (so the band runs over the bent arm), the right hand holding the other end; the left hand on the hip. From the right arm
 // out to the side at shoulder height (elbow bent about 90 degrees, forearm forward, fist palm down) the bent arm swings

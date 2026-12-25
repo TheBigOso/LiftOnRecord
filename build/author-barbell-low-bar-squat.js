@@ -1,4 +1,4 @@
-// Barbell Low Bar Squat (GymVisual "Barbell Low Bar Squat"): the powerlifting-style back squat. The bar sits about 6 cm
+// Barbell Low Bar Squat: the powerlifting-style back squat. The bar sits about 6 cm
 // lower than in the high-bar squat, across the rear delts on the spine of the shoulder blades (fixed in the spine_t6
 // frame), held there by an 84 cm overhand grip with the elbows lifted back. Feet about shoulder width (ankle centres
 // 44 cm apart), toes out 25 degrees, both feet planted. The lower bar asks for a deeper hip hinge: the hips travel back,
@@ -30,7 +30,7 @@ ex.props = [BB.barbellProp(), EQ.rack({ x: RACK_X, hookY: HOOK_Y, height: 200, w
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^deltoid_|^chest$|^neck$/; // the bar rests on the rear delts and traps
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 120).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const hk = (W) => { const v = r1(W.knee_r.p[1] - W.hip_r.p[1]); return v >= 0 ? `${v} cm below` : `${-v} cm above`; };
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres (≈${(2 * STANCE / F.SHOULDER_W).toFixed(1)}x the rig's ${Math.round(F.SHOULDER_W)} cm shoulder width), toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');

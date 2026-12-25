@@ -1,4 +1,4 @@
-// Straddle Planche (GymVisual #22566; page not readable here, movement from the name and standard coaching): on the floor,
+// Straddle Planche: on the floor,
 // hands planted a little wider than the shoulders with the fingers turned out, arms locked straight, shoulders protracted
 // and depressed and leaning well ahead of the hands; the body is held horizontal with the legs straight and spread wide
 // (straddle), toes pointed, feet off the floor, the centre of mass over the hands. Set up, lean into the full position
@@ -10,7 +10,7 @@ const P = require('./families/b8-64');
 const ID = 'straddle-planche';
 const both = P.M.both;
 const meta = P.meta({
-  id: ID, name: 'Straddle Planche', url: 'https://gymvisual.com/videos/22566-straddle-planche.html',
+  id: ID, name: 'Straddle Planche', url: '',
   aliases: ['Floor straddle planche', 'Straddle planche hold', 'Straddle planche on the floor'],
   bodyPart: 'Waist (core) and shoulders', secondary: ['Front shoulders', 'Chest', 'Arms (triceps, biceps)', 'Upper back (serratus)'], equipment: ['Body weight', 'Mat'], difficulty: 'Advanced',
   mechanics: 'Compound isometric (straight-arm shoulder flexion hold with a horizontal body)', plane: 'Sagittal', side: 'bilateral',

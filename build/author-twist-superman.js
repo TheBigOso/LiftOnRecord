@@ -1,4 +1,4 @@
-// Twist Superman (GymVisual #10370; page not readable here, movement from the name and standard coaching): prone on a mat,
+// Twist Superman: prone on a mat,
 // arms straight overhead, legs straight. Lift the arms, chest and legs off the mat (superman), then turn the chest and
 // arms toward the right (thoracic rotation, right arm higher), back to the middle, toward the left, back to the middle,
 // and lower. The pelvis stays on the mat. Bilateral (both sides in one loop). Prone pose and lift copied from
@@ -8,7 +8,7 @@ const { R, V, Q, rig, clone } = L;
 const P = require('./families/prone');
 const F = require('./families/b7-29');
 const meta = F.meta({
-  id: 'twist-superman', name: 'Twist Superman', url: 'https://gymvisual.com/videos/10370-twist-superman-male.html',
+  id: 'twist-superman', name: 'Twist Superman', url: '',
   aliases: ['Superman with rotation', 'Rotating superman', 'Prone twisting back extension'],
   bodyPart: 'Hips (glutes)', secondary: ['Lower back (erector spinae)', 'Upper back', 'Core (obliques)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (spine and hip extension with rotation)', plane: 'Multiplanar', laterality: 'Bilateral, alternating', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Cable Reverse Grip Front Raise (GymVisual #23126, movement reference only; the page could not be read): standing with
+// Cable Reverse Grip Front Raise: standing with
 // the back to a cable tower, feet a little wider than hip width (planted leg contacts), knees soft. Both hands hold a
 // straight cable bar with an underhand (supinated, palms up / forward) grip about shoulder width; the cable runs from the
 // low pulley behind, forward between the legs to the bar. From the bar hanging in front of the thighs, the long arms
@@ -15,7 +15,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-reverse-grip-front-raise';
 const meta = M.meta({
-  id: ID, name: 'Cable Reverse Grip Front Raise', url: 'https://gymvisual.com/videos/23126-cable-reverse-grip-front-raise-male.html',
+  id: ID, name: 'Cable Reverse Grip Front Raise', url: '',
   aliases: ['Cable underhand front raise', 'Supinated cable bar front raise', 'Cable front raise, palms up'], bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest (clavicular pectoralis)', 'Biceps (long head)'], equipment: ['Cable machine (low pulley)', 'Straight cable bar'],
   mechanics: 'Isolation (shoulder flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l'], synergist: ['pec_r', 'pec_l', 'biceps_r', 'biceps_l', 'serratus_r', 'serratus_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l', 'upper_traps_r', 'upper_traps_l'], lengthened: ['lats_r', 'lats_l'] },

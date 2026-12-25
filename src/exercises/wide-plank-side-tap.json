@@ -11,14 +11,6 @@
       "Plank side toe tap",
       "Wide plank foot tap out"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17796",
-      "title": "Wide Plank Side Tap",
-      "url": "https://gymvisual.com/videos/17796-wide-plank-side-tap-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (anti-rotation core)",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17796, Wide Plank Side Tap, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17796-wide-plank-side-tap-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

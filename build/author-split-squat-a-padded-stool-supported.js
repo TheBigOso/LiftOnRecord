@@ -1,5 +1,5 @@
-// Split Squat, Padded Stool Supported (GymVisual #13058; page not readable here, movement from the name and standard
-// coaching): a rear-foot-supported split squat: the top of the left foot (laces) rests on a padded stool (45 cm) behind,
+// Split Squat, Padded Stool Supported:
+// a rear-foot-supported split squat: the top of the left foot (laces) rests on a padded stool (45 cm) behind,
 // the right foot is planted about a leg length ahead, the hands rest on the hips. The pelvis drops until the front thigh
 // is about parallel, then rises. Both feet stay planted (constant IK targets and foot orientations: the rear foot lies
 // upside down on the stool top). Authored right leg in front (the player mirrors). Same solve as

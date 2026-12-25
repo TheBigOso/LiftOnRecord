@@ -1,5 +1,5 @@
-// Smith Squat to Bench (GymVisual #13924; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): the Smith back squat of author-smith-squat.js (bar on the upper traps, vertical rails, feet
+// Smith Squat to Bench:
+// the Smith back squat of author-smith-squat.js (bar on the upper traps, vertical rails, feet
 // a little in front of the bar line, both feet planted) squatting down to a flat bench placed lengthwise behind the heels.
 // The bench height is set from the loop: its top sits at the lowest point of the buttocks at the bottom, so the glutes
 // just touch it (a light touch, no sitting back or relaxing), then the bar is driven back up the rails. Same timing, stance,
@@ -10,7 +10,7 @@ const F = require('./families/b8-29');
 const DB = require('./families/dumbbell');
 const SG = require('./families/gear-smith');
 const meta = F.meta('smith-squat', {
-  id: 'smith-squat-to-bench', name: 'Smith Squat to Bench', url: 'https://gymvisual.com/videos/13924-smith-squat-to-bench.html',
+  id: 'smith-squat-to-bench', name: 'Smith Squat to Bench', url: '',
   aliases: ['Smith machine box squat', 'Smith squat to a bench', 'Smith bench squat'],
   exercise: { equipment: ['Smith machine', 'Flat bench'] },
   cues: [

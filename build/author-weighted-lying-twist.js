@@ -1,4 +1,4 @@
-// Weighted Lying Twist (GymVisual #1010; page not read, movement from the name): supine on a mat, hips and knees bent about
+// Weighted Lying Twist: supine on a mat, hips and knees bent about
 // 90 degrees with the knees together (legs off the floor, tabletop), a weight plate (30 cm) held straight up over the chest
 // in both hands at 3 and 9 o'clock. Lower both knees to one side under control by rolling the pelvis while the shoulders,
 // upper back and plate stay still, return through the middle and lower to the other side. The pelvis twist is the one in

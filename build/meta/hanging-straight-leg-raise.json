@@ -7,14 +7,6 @@
    "Strict hanging leg raise",
    "Hanging leg raise to level"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2948",
-   "title": "Hanging Straight Leg Raise",
-   "url": "https://gymvisual.com/videos/2948-hanging-straight-leg-raise.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 2948, Hanging Straight Leg Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/2948-hanging-straight-leg-raise.html"
-   },
    {
     "id": "axler1997",
     "title": "Axler and McGill 1997, low-back loads over a variety of abdominal exercises: searching for the safest abdominal challenge (Med Sci Sports Exerc 29(6):804-811)",

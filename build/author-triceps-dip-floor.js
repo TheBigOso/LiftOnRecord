@@ -1,11 +1,11 @@
-// Triceps Dip Floor (GymVisual #1402; page not readable here, movement from the name and standard coaching): floor dip
+// Triceps Dip Floor: floor dip
 // with no bench. Sitting on a mat, palms flat on the floor just behind the hips, fingers forward, knees bent and feet
 // flat (all planted). Press the hips a hand's width off the floor with straight arms, then bend the elbows straight back
 // to lower the hips toward the floor without sitting down, and press back up. Built by b8-60 floorDip (the floor branch
 // of g3-benches.handsBehindDip). Bilateral.
 const { derive, floorDip } = require('./families/b8-60');
 const meta = derive('bench-dip-on-floor', {
-  id: 'triceps-dip-floor', name: 'Triceps Dip Floor', url: 'https://gymvisual.com/videos/1402-triceps-dip-floor.html',
+  id: 'triceps-dip-floor', name: 'Triceps Dip Floor', url: '',
   aliases: ['Floor triceps dip', 'Floor dip', 'Crab dip', 'Floor tricep dip (no bench)'],
   equipment: ['Mat', 'Body weight'], difficulty: 'Beginner',
   muscles: { target: ['triceps_r', 'triceps_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'pec_r', 'pec_l'], stabilizer: ['lats_r', 'lats_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'forearm_flexors_r', 'forearm_flexors_l', 'core', 'quads_r', 'quads_l'] },

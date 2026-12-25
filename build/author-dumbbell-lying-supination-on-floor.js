@@ -1,5 +1,5 @@
-// Dumbbell Lying Supination on Floor (GymVisual #6110; page not read, movement from the name and the standard side-lying
-// supination drill): lying on the left side on a mat, hips and knees bent and stacked, the bottom (left) hand under the side
+// Dumbbell Lying Supination on Floor:
+// lying on the left side on a mat, hips and knees bent and stacked, the bottom (left) hand under the side
 // of the head (the side-lying base of author-side-lying-external-rotation.js, b6-06 sideLie). The right upper arm rests
 // along the side of the trunk, the elbow bent 90 degrees and the forearm pointing straight forward, level with the floor.
 // A light dumbbell in the right hand starts with the palm turned toward the feet (pronated); the forearm rotates about its
@@ -15,7 +15,7 @@ const ID = 'dumbbell-lying-supination-on-floor';
 
 const meta = GM.write({
   id: ID, name: 'Dumbbell Lying Supination on Floor', aliases: ['Side-lying dumbbell supination', 'Lying forearm supination', 'Dumbbell supination on the floor'],
-  ref: ['6110', 'https://gymvisual.com/animated-gifs/6110-dumbbell-lying-supination-on-floor.html', 'Dumbbell Lying Supination on Floor', false],
+  ref: ['', '', 'Dumbbell Lying Supination on Floor', false],
   bodyPart: 'Forearms (supinators)', secondary: ['Biceps'], equipment: ['Dumbbell', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (forearm supination)', plane: 'Transverse', laterality: 'Unilateral (authored on the right)', side: 'right',
   muscles: { target: ['biceps_r', 'forearm_extensors_r'], synergist: ['forearm_flexors_r'], stabilizer: ['infraspinatus_r', 'obliques*', 'core'] },

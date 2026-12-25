@@ -1,5 +1,5 @@
-// Exercise Ball Serratus Anterior Activation (GymVisual #22170, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching): an incline plank with both hands on top of a 55 cm exercise ball
+// Exercise Ball Serratus Anterior Activation:
+// an incline plank with both hands on top of a 55 cm exercise ball
 // (planted, a little narrower than the shoulders), arms straight, on the balls of the feet with the body in one line.
 // Keeping the elbows straight, let the chest sink between the shoulder blades (retraction), then push the ball away and
 // spread the shoulder blades around the ribs (protraction, a push-up plus); hold briefly. Bilateral.
@@ -12,7 +12,7 @@ const PS = require('./families/push');
 const GA = require('./families/gear-attach');
 const ID = 'exercise-ball-serratus-anterior-activation';
 const meta = G.meta({
-  id: ID, name: 'Exercise Ball Serratus Anterior Activation', url: 'https://gymvisual.com/videos/22170-exercise-ball-serratus-anterior-activation-male.html', refTitle: 'Exercise Ball Serratus Anterior Activation',
+  id: ID, name: 'Exercise Ball Serratus Anterior Activation', url: '', refTitle: 'Exercise Ball Serratus Anterior Activation',
   aliases: ['Stability ball push-up plus', 'Swiss ball scapular push-up', 'Ball plank protraction'], bodyPart: 'Chest', secondary: ['Shoulders', 'Waist'], equipment: ['Stability ball'],
   mechanics: 'Isolation (scapular protraction)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: G.both('serratus'), synergist: [...G.both('pecs'), ...G.both('ant_deltoid')], stabilizer: ['core', ...G.both('triceps'), ...G.both('glute_max'), ...G.both('rotator_cuff')], lengthened: G.both('rhomboids_midtrap') },

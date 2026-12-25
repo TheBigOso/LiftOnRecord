@@ -1,4 +1,4 @@
-// Smith Decline Reverse Grip Press (GymVisual #22778; movement reference only, the page could not be read): the Smith
+// Smith Decline Reverse Grip Press: the Smith
 // decline press set-up (20-degree decline board, head at the low end, feet hooked under the ankle roller) with an underhand
 // (supinated) grip a little wider than the shoulders (52 cm between the bar grips), palms toward the face, thumbs out;
 // elbows tucked about 20 degrees from the trunk, the vertical rails through the lower chest 16 cm toward the feet from the
@@ -6,7 +6,7 @@
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-decline-reverse-grip-press', name: 'Smith Decline Reverse Grip Press', base: 'smith-decline-bench-press',
-  url: 'https://gymvisual.com/videos/22778-smith-decline-reverse-grip-press.html',
+  url: '',
   aliases: ['Smith machine decline reverse-grip bench press', 'Smith decline underhand press'],
   addSources: ['lehman2005'],
   set: {

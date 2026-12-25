@@ -1,5 +1,5 @@
-// Barbell Wide Pullover (GymVisual #12126; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): lying along a flat bench with the head near its end, glutes on the seat, feet planted.
+// Barbell Wide Pullover:
+// lying along a flat bench with the head near its end, glutes on the seat, feet planted.
 // A straight barbell held overhand with a wide grip (handle centres about 80 cm apart, outside the shoulders), arms straight
 // over the chest with a small fixed elbow bend. The bar travels in a long arc over and past the head until the arms are about
 // in line with the body, pauses in the stretch, and is pulled back over the chest. Bilateral. Same construction as the EZ bar
@@ -12,7 +12,7 @@ const G = require('./families/gear-bars');
 const T = require('./families/b7-10');
 const GG = require('./families/b8-42');
 const meta = GG.mkMeta('ez-bar-lying-straight-arms-pullover', {
-  id: 'barbell-wide-pullover', name: 'Barbell Wide Pullover', url: 'https://gymvisual.com/animated-gifs/12126-barbell-wide-pullover.html',
+  id: 'barbell-wide-pullover', name: 'Barbell Wide Pullover', url: '',
   aliases: ['Wide-grip barbell pullover', 'Barbell straight-arm pullover (wide grip)', 'Lying wide-grip barbell pullover'],
   exercise: { equipment: ['Barbell', 'Flat bench'], bodyPart: 'Back', secondaryBodyParts: ['Chest', 'Upper arms'] },
   labels: ['Bar over the chest, wide grip'],

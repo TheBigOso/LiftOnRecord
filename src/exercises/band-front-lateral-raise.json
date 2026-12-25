@@ -11,14 +11,6 @@
       "Band anterolateral raise",
       "Band raise between front and side"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9226",
-      "title": "Band front lateral raise",
-      "url": "https://gymvisual.com/videos/9226-band-front-lateral-raise.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior and lateral deltoid)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9226, Band front lateral raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9226-band-front-lateral-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

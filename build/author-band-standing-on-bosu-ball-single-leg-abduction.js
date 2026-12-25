@@ -1,4 +1,4 @@
-// Band Standing on Bosu Ball Single Leg Abduction (GymVisual #23236, movement reference only; page not readable): a mini
+// Band Standing on Bosu Ball Single Leg Abduction: a mini
 // band looped around both ankles. Stand tall with the left foot on the middle of a bosu dome (planted contact, the sole
 // pressed about 1 cm into the soft dome), knee soft, hands on the hips. The straight right leg sweeps out to the side
 // against the band to about 30 degrees of hip abduction, toes forward, pauses and returns slowly, staying off the dome.
@@ -13,7 +13,7 @@ const K = require('./families/b7-08');
 const { V, clone } = L;
 
 const meta = K.meta({ band: false,
-  id: 'band-standing-on-bosu-ball-single-leg-abduction', name: 'Band Standing on Bosu Ball Single Leg Abduction', url: 'https://gymvisual.com/videos/23236-band-standing-on-bosu-ball-single-leg-abduction-male.html',
+  id: 'band-standing-on-bosu-ball-single-leg-abduction', name: 'Band Standing on Bosu Ball Single Leg Abduction', url: '',
   aliases: ['Bosu banded hip abduction', 'Mini band single-leg abduction on a bosu', 'Unstable-surface banded side leg raise'], bodyPart: 'Hips (gluteus medius)', secondary: ['Core'], equipment: ['Resistance band (mini loop around the ankles)', 'Bosu ball (dome up)'],
   mechanics: 'Isolation (hip abduction) with single-leg balance', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Intermediate',
   muscles: { target: ['glute_med_r'], synergist: ['glute_max_r'], stabilizer: ['glute_med_l', 'core', 'obliques_l', 'calves_l', 'quads_l'], lengthened: ['adductors_r'] },

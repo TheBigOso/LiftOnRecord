@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-belt-squat",
-  "name": "Lever Belt Squat",
+  "name": "Machine Belt Squat",
   "aliases": [
    "Belt squat",
    "Belt squat machine",
    "Hip belt squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14610",
-   "title": "Lever Belt Squat",
-   "url": "https://gymvisual.com/videos/14610-lever-belt-squat.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -113,7 +105,6 @@
     "peak": "",
     "norm": "About shoulder width (Zawadka 2020 protocol)",
     "sources": [
-     "gymvisual",
      "zawadka2020"
     ]
    },
@@ -158,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Belt Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14610-lever-belt-squat.html"
-   },
    {
     "id": "zawadka2020",
     "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

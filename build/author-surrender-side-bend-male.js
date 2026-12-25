@@ -1,4 +1,4 @@
-// Surrender Side Bend (Male) (GymVisual #14060; page not readable here, movement from the name and standard coaching):
+// Surrender Side Bend (Male):
 // standing tall, feet hip width (planted). The arms rise into a "surrender" goalpost (upper arms level with the shoulders,
 // elbows bent about 90 degrees, forearms vertical, palms forward); keeping it, the trunk bends straight sideways to the
 // right, back through the centre, to the left and back, and the arms come down. The bend is spine lateral flexion with a

@@ -1,5 +1,5 @@
-// Suspender Weighted Inverted Row (GymVisual #21834; page not readable here, movement from the name and standard
-// coaching): the suspended row with a weight vest. Two straps hang from one anchor on a pull-up bar; the athlete leans
+// Suspender Weighted Inverted Row:
+// the suspended row with a weight vest. Two straps hang from one anchor on a pull-up bar; the athlete leans
 // back with the body straight from heels to head, heels planted (the pivot), a handle in each hand (neutral grip), a
 // weight vest snug on the chest (src/gear/g3-bars.js 'vest', body-mounted on spine_t6). Pull the chest up to the hands,
 // elbows close to the body, squeeze, lower under control. The body turns as one piece about the heels; the hands ride

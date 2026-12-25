@@ -1,4 +1,4 @@
-// Weighted Full Squat from Deficit (GymVisual; movement reference only, the page could not be read): full-depth squat standing
+// Weighted Full Squat from Deficit: full-depth squat standing
 // with one foot on each of two 20 cm boxes, loaded by a dip belt whose chains hold a plate between the legs (held item kind
 // 'sled', item 'dip_belt', mounted between the hip joints so it hangs upright; src/gear/g3lower-sled.js). The leg and trunk
 // motion is the authored barbell full squat (feet a little wider than the hips, toes out, hip crease below the knees),

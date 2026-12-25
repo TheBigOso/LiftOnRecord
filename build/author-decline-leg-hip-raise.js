@@ -1,4 +1,4 @@
-// Decline Leg Hip Raise (GymVisual #16183; page not readable here, movement from the name and standard coaching): lying
+// Decline Leg Hip Raise: lying
 // head-up on a steep 35-degree decline bench (gear pack decline_bench, steeper than the 25-degree incline leg hip raise),
 // hands gripping the roller behind the head (planted), legs straight and angled a little up from the board. Raise the straight legs past
 // vertical, then curl the hips off the board pushing the feet toward the ceiling; lower the hips, then the legs, slowly.
@@ -9,7 +9,7 @@ const G = require('./families/g3-benches');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'decline-leg-hip-raise', name: 'Decline Leg Hip Raise', url: 'https://gymvisual.com/videos/16183-decline-leg-hip-raise.html',
+  id: 'decline-leg-hip-raise', name: 'Decline Leg Hip Raise', url: '',
   aliases: ['Decline bench leg and hip raise', 'Steep slant board leg raise with hip lift', 'Decline reverse crunch, legs straight'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors'], equipment: ['Decline bench (steep, holding the roller behind the head)'], difficulty: 'Advanced',
   mechanics: 'Hip flexion with posterior pelvic tilt (reverse crunch)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',
@@ -28,7 +28,7 @@ const m = H.meta({
   safety: { cautions: ['Low back pain: bend the knees or use a flatter board.', 'Hold the roller firmly and get on and off the bench with control.'], modify: ['Bend the knees (incline hip raise).'], regressions: ['Incline leg hip raise on a flatter board.', 'Lying leg hip raise on the floor.'], progressions: ['Steeper board.', 'Hold the top 2 s.'] },
   camera: 'side', planted: ['arm_r', 'arm_l'], measure: 'hipFlexion',
 });
-fs.writeFileSync(path.join(__dirname, 'meta/decline-leg-hip-raise.json'), JSON.stringify(m, null, 1));
+fs.writeFileSync(path.join(__dirname, 'meta/decline-leg-hip-raise.json'), JSON.stringify(require('./clean-meta')(m), null, 1));
 const keys = [
   { name: 'low', thigh: +(process.env.LT || 26), knee: 4, curl: 0, ankle: -15 },
   { name: 'l1', thigh: 48, knee: 4, curl: 0, ankle: -15 },
@@ -45,5 +45,5 @@ const rows = (set, poses, W, pr) => {
 };
 const ex = G.declineHeadUp(m, { keys, kf, rows, reachX: 46, angle: 35 });
 m.checks = JSON.parse(JSON.stringify(ex.checks));
-fs.writeFileSync(path.join(__dirname, 'meta/decline-leg-hip-raise.json'), JSON.stringify(m, null, 1));
+fs.writeFileSync(path.join(__dirname, 'meta/decline-leg-hip-raise.json'), JSON.stringify(require('./clean-meta')(m), null, 1));
 module.exports = { ex };

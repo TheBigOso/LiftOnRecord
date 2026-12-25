@@ -1,5 +1,5 @@
-// Lying Supine Isometric Single Leg Hamstring Curl (GymVisual #22168; page not readable here, movement from the name and
-// standard coaching): lying on the back on a mat, arms by the sides, left leg straight on the mat, right knee bent to
+// Lying Supine Isometric Single Leg Hamstring Curl:
+// lying on the back on a mat, arms by the sides, left leg straight on the mat, right knee bent to
 // about 80 degrees with the right heel on the mat and the toes pulled up. Without moving, dig the right heel down into
 // the mat and pull it toward the buttock as if curling the leg, hold the contraction, then relax. The right heel is a
 // planted leg contact (foot pitched toes-up, heel on the floor); the hold adds only a small brace (hamstring tension is
@@ -12,7 +12,7 @@ const F = require('./families/b7-17');
 const ID = 'lying-supine-isometric-single-leg-hamstring-curl', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Lying Supine Isometric Single Leg Hamstring Curl', url: 'https://gymvisual.com/videos/22168-lying-supine-isometric-single-leg-hamstring-curl-female.html', refTitle: 'Lying Supine Isometric Single Leg Hamstring Curl',
+  id: ID, name: 'Lying Supine Isometric Single Leg Hamstring Curl', url: '', refTitle: 'Lying Supine Isometric Single Leg Hamstring Curl',
   aliases: ['Supine heel dig', 'Isometric heel dig hamstring hold', 'Lying hamstring set'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'], equipment: ['Mat', 'Body weight'],
   mechanics: 'Isometric (knee flexion)', plane: 'Sagittal', side: 'right', laterality: 'Unilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['hamstrings_r'], synergist: ['calves_r'], stabilizer: ['glute_max_r', 'core'] },

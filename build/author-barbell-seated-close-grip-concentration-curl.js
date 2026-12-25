@@ -1,5 +1,5 @@
-// Barbell Seated Close grip Concentration Curl (GymVisual #921; page not readable here, movement from the name and standard
-// coaching): seated on the end of a flat bench (45 cm), feet wide and flat a little in front of the knees, trunk leaning
+// Barbell Seated Close grip Concentration Curl:
+// seated on the end of a flat bench (45 cm), feet wide and flat a little in front of the knees, trunk leaning
 // forward from the hips with a flat back. Close underhand grip (palms up, 30 cm between the handle points); the backs of
 // both upper arms, just above the elbows, rest against the insides of the thighs near the knees, so the upper arms stay
 // still and hang nearly vertical. The forearms curl the bar up toward the face, short squeeze, slow lower until the arms

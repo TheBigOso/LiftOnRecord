@@ -1,4 +1,4 @@
-// Cable Rear Lunge from Stepbox (GymVisual 8194; movement reference only, page not readable): a deficit reverse lunge
+// Cable Rear Lunge from Stepbox: a deficit reverse lunge
 // holding two D-handles from low pulleys in front. Standing tall on a low step box (10 cm), a handle in each hand with the
 // arms long at the sides, the athlete steps the left foot back off the box onto the ball of the foot on the floor, lowers
 // straight down until the back knee is just above the floor (the front foot stays flat on the box: planted contact), then
@@ -14,7 +14,7 @@ const H = require('./families/b7-15');
 const G = require('./families/g3-meta');
 const KC = require('./families/b7-06');
 
-const URL = 'https://gymvisual.com/animated-gifs/8194-cable-rear-lunge-from-stepbox.html';
+const URL = '';
 const m = G.build({
   id: 'cable-rear-lunge-from-stepbox', name: 'Cable Rear Lunge from Stepbox', ref: ['8194', URL, 'Cable Rear Lunge from Stepbox', false],
   aliases: ['Cable deficit reverse lunge', 'Low-pulley reverse lunge off a step', 'Cable rear lunge from a box'],

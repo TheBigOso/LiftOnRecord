@@ -11,14 +11,6 @@
       "Smith incline serratus press",
       "Smith machine incline shoulder-blade raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2242",
-      "title": "Smith Incline Shoulder Raises",
-      "url": "https://gymvisual.com/animated-gifs/2242-smith-incline-shoulder-raises.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (shoulder blades; serratus anterior)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2242, Smith Incline Shoulder Raises, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2242-smith-incline-shoulder-raises.html"
-      },
       {
         "id": "saeterbakken2021",
         "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

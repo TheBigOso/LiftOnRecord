@@ -1,19 +1,11 @@
 {
  "exercise": {
   "id": "lever-horizontal-leg-press",
-  "name": "Lever Horizontal Leg Press",
+  "name": "Machine Horizontal Leg Press",
   "aliases": [
    "Horizontal leg press",
    "Lever horizontal leg press machine"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16480",
-   "title": "Lever Horizontal Leg Press",
-   "url": "https://gymvisual.com/videos/16480-lever-horizontal-leg-press.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Horizontal Leg Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16480-lever-horizontal-leg-press.html"
-   },
    {
     "id": "escamilla1998",
     "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

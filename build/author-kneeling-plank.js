@@ -1,4 +1,4 @@
-// Kneeling Plank (GymVisual #10391; page not readable here, movement from the name and standard coaching). Forearms and
+// Kneeling Plank. Forearms and
 // knees on a mat, toes tucked: start with the hips sitting back a little, roll the hips forward until shoulders, hips and
 // knees make one line (elbows under the shoulders), hold 9 s with small breathing settles, then sit the hips back.
 // Contacts: forearms (wrist IK targets, the elbow point stays on the mat because the shoulder stays one upper-arm length
@@ -68,7 +68,7 @@ set('Hip flexion', 'setup', B.deg(mb.hip)); set('Hip flexion', 'peak', B.deg(ml.
 set('Knee flexion', 'setup', `${B.deg(mb.knee)}, knees on the mat, toes tucked`); set('Knee flexion', 'peak', B.deg(ml.knee));
 set('Trunk angle', 'setup', B.deg(mb.trunk)); set('Trunk angle', 'peak', B.deg(ml.trunk));
 set('Tempo', 'setup', '1 s hips back'); set('Tempo', 'peak', '1 s into line, 9 s hold with breathing settles, 1 s back, 1 s rest');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Kneeling Plank: wrote ${L.write(ex)}  measure=${JSON.stringify(ex.checks.measure)} kneelCost=${kSol.cost.toFixed(4)} ankles=${JSON.stringify(AT)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} line=${m.line.toFixed(1)} trunk=${m.trunk.toFixed(1)} elbow=${m.elbow.toFixed(1)} knee=${m.knee.toFixed(1)} hip=${m.hip} pitch=${poses[n].root.rot.pitch} min=${m.min.y.toFixed(2)}(${m.min.id})`); }
 const sw = P.sweep(ex, [...['r', 'l'].map((s) => ({ joint: `elbow_${s}`, p: E[s] })), ...['r', 'l'].map((s) => ({ joint: `knee_${s}`, p: K[s] }))]);

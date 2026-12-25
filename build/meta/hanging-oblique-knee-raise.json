@@ -7,14 +7,6 @@
    "Hanging side knee raise",
    "Hanging knee raise to the side"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5136",
-   "title": "Hanging Oblique Knee Raise",
-   "url": "https://gymvisual.com/videos/5136-hanging-oblique-knee-raise.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques, abdominals)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 5136, Hanging Oblique Knee Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5136-hanging-oblique-knee-raise.html"
-   },
    {
     "id": "axler1997",
     "title": "Axler and McGill 1997, low-back loads over a variety of abdominal exercises: searching for the safest abdominal challenge (Med Sci Sports Exerc 29(6):804-811)",

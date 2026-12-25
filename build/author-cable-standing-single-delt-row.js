@@ -1,4 +1,4 @@
-// Cable Standing Single Delt Row (GymVisual #16767, movement reference only; the page could not be read): standing tall
+// Cable Standing Single Delt Row: standing tall
 // facing a cable tower with the pulley at shoulder height, set a little to the left. The right hand holds a D-handle
 // overhand (palm down); the left hand rests on the left hip. From the arm long toward the pulley, the elbow pulls straight
 // back and out at shoulder height (upper arm out to the side) until the hand is in front of the shoulder and the shoulder
@@ -14,7 +14,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-standing-single-delt-row';
 const meta = M.meta({
-  id: ID, name: 'Cable Standing Single Delt Row', url: 'https://gymvisual.com/videos/16767-cable-standing-single-delt-row-male.html',
+  id: ID, name: 'Cable Standing Single Delt Row', url: '',
   aliases: ['One-arm cable rear delt row', 'Standing single-arm high cable row (elbow out)', 'Cable single-arm rear deltoid row'], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Biceps'], equipment: ['Cable machine (pulley at shoulder height)', 'D-handle'],
   mechanics: 'Compound (horizontal abduction, elbow flexion)', plane: 'Transverse', side: 'right', cam: 'top',
   muscles: { target: ['post_deltoid_r'], synergist: ['rhomboids_midtrap_r', 'infraspinatus_r', 'biceps_r', 'lat_deltoid_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'upper_traps_r'], lengthened: [] },

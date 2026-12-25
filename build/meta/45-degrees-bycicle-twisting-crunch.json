@@ -7,14 +7,6 @@
    "Seated bicycle crunch",
    "V-sit bicycle twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1347",
-   "title": "45 degrees Bycicle Twisting Crunch",
-   "url": "https://gymvisual.com/videos/1347-45-degrees-bycicle-twisting-crunch.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, obliques)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1347, 45 degrees Bycicle Twisting Crunch, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/1347-45-degrees-bycicle-twisting-crunch.html"
-   },
    {
     "id": "ace2001",
     "title": "ACE-sponsored study, Francis and Davis (San Diego State University Biomechanics Lab) 2001, best and worst abdominal exercises, 30 adults, EMG relative to a crunch (ACE FitnessMatters, May/June 2001)",

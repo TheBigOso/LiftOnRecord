@@ -7,14 +7,6 @@
    "Plank scapular push-up",
    "Serratus push-up on the toes"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18953",
-   "title": "Plank Scapula Push-up",
-   "url": "https://gymvisual.com/videos/18953-plank-scapula-push-up-male.html",
-   "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (scapular stabilisers) and serratus anterior",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18953, Plank Scapula Push-up, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/18953-plank-scapula-push-up-male.html"
-   },
    {
     "id": "ludewig2004",
     "title": "Ludewig, Hoff, Osowski, Meschke and Rundquist 2004, relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises (Am J Sports Med 32(2):484-493)",

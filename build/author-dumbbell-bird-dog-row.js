@@ -1,5 +1,5 @@
-// Dumbbell Bird Dog Row (GymVisual #25098; page not readable here, movement from the name and the usual coaching
-// description): tabletop on a flat bench, balanced on the right knee (shin along the pad, foot pointed back) and the left hand
+// Dumbbell Bird Dog Row:
+// tabletop on a flat bench, balanced on the right knee (shin along the pad, foot pointed back) and the left hand
 // (planted under the shoulder), the left leg held straight back about level with the hip (the bird-dog line). The right arm
 // rows the dumbbell (neutral grip) from a straight-arm hang to the side of the ribs, elbow close, shoulder blade squeezing back;
 // pause; lower slowly. Trunk, pelvis and supports stay still and square. Authored right arm / left leg (the player mirrors).
@@ -26,7 +26,7 @@ kf.push({ t: D, pose: 'r0' });
 const keyframes = [...new Map(kf.map((k) => [+k.t.toFixed(3), { t: +k.t.toFixed(3), pose: k.pose }])).values()].sort((a, b) => a.t - b.t);
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [bench.prop, B.heldProp('r', 'handle', SIZE)], contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = B.NOTE;
+
 const rep = B.sweep(ex, { held: [{ side: 'r', grip: 'handle', size: DSZ }], fixed: ['knee_r', 'ankle_r', 'pelvis', 'ankle_l'], boxes, bodySkip: ['hand_l', 'thumb_l', 'forearm_l', 'shank_r', 'calf_r', 'foot_r', 'thigh_r', 'quad_r'] });
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);
 const legAng = Math.atan2(W0.ankle_l.p[1] - W0.hip_l.p[1], W0.hip_l.p[0] - W0.ankle_l.p[0]) / L.R.DEG;

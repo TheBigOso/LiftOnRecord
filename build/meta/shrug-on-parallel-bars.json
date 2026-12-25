@@ -8,14 +8,6 @@
    "Scapular dip",
    "Dip bar scapular depression"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21101",
-   "title": "Shrug (on parallel bars)",
-   "url": "https://gymvisual.com/videos/21101-shrug-on-parallel-bars.html",
-   "listing": "Video (title and number from the catalog listing; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21101, Shrug (on parallel bars), video (movement reference)",
-    "url": "https://gymvisual.com/videos/21101-shrug-on-parallel-bars.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

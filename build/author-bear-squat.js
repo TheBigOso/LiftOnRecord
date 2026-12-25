@@ -1,4 +1,4 @@
-// Bear Squat (GymVisual #21381; page not readable here, movement from the name and standard coaching): from the bear
+// Bear Squat: from the bear
 // hover on a mat (hands flat under the shoulders, balls of the feet planted hip width, knees under the hips hovering a few
 // centimetres off the floor, back flat), push the hips back and down toward the heels while the knees keep floating and
 // the arms stay straight (the trunk tips up as the hips sink), pause, then drive forward back to the bear. Bilateral.
@@ -11,7 +11,7 @@ const G = require('./families/gear-g3attach');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'bear-squat', name: 'Bear Squat', url: 'https://gymvisual.com/videos/21381-bear-squat-female.html',
+  id: 'bear-squat', name: 'Bear Squat', url: '',
   aliases: ['Bear hover squat', 'Bear sit-back', 'Bear plank squat back'],
   bodyPart: 'Core (abdominals)', secondary: ['Thighs (quadriceps)', 'Shoulders', 'Hips (glutes)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip and knee flexion in a quadruped hover)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

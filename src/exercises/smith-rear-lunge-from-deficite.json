@@ -11,14 +11,6 @@
       "Smith reverse lunge from a step",
       "Smith deficit rear lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19851",
-      "title": "Smith Rear Lunge from Deficite",
-      "url": "https://gymvisual.com/videos/19851-smith-rear-lunge-from-deficite-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -173,11 +165,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19851, Smith Rear Lunge from Deficite, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19851-smith-rear-lunge-from-deficite-male.html"
-      },
       {
         "id": "lunge2015",
         "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

@@ -7,14 +7,6 @@
    "Dead-stop front squat",
    "Anderson front squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "title": "Barbell Pin Front Squat",
-   "url": "https://gymvisual.com/videos/16197-barbell-pin-front-squat.html",
-   "productRef": "16197",
-   "listing": "Video (title and number from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media was downloaded, copied, saved or traced."
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -186,11 +178,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16197, Barbell Pin Front Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16197-barbell-pin-front-squat.html"
-   },
    {
     "id": "frontsquat2009",
     "title": "Gullett, Tillman, Gutierrez & Chow 2009, a biomechanical comparison of back and front squats in healthy trained individuals (J Strength Cond Res 23(1):284-292; PubMed 19002072)",

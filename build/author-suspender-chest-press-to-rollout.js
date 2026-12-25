@@ -1,5 +1,5 @@
-// Suspender Chest Press to Rollout (GymVisual #19791; page not readable here, movement from the name and standard
-// coaching): facing away from a suspension anchor on a pull-up bar, a handle in each hand (palms down), leaning forward
+// Suspender Chest Press to Rollout:
+// facing away from a suspension anchor on a pull-up bar, a handle in each hand (palms down), leaning forward
 // on the balls of the feet with the body straight and the arms long in front of the chest. Lower the chest between the
 // hands and press back out (suspender chest press), then keep the arms long and let them sweep forward and up overhead
 // while the body lowers into a rollout (fallout); pull back with the arms straight to the start. The body turns about the
@@ -15,7 +15,7 @@ const ID = 'suspender-chest-press-to-rollout', ENV = (k, d) => +(process.env[k] 
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Chest Press to Rollout', url: 'https://gymvisual.com/videos/19791-suspender-chest-press-to-rollout-male.html', refTitle: 'Suspender Chest Press to Rollout',
+  id: ID, name: 'Suspender Chest Press to Rollout', url: '', refTitle: 'Suspender Chest Press to Rollout',
   aliases: ['Suspension chest press to fallout', 'TRX press to rollout', 'Suspension push-up with fallout'], bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps', 'Core'], equipment: ['Suspension trainer straps', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (press plus straight-arm rollout)', difficulty: 'Intermediate',
   T: [0.5, 2.3, 2.6, 3.6, 5.2, 5.6, 7.0, 7.5], phaseIds: ['setup', 'lower', 'bottom', 'press', 'rollout', 'out', 'return', 'reset'],

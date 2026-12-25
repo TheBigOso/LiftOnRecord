@@ -1,4 +1,4 @@
-// Seated Dumbbell Curl (GymVisual #039112): sitting tall on the end of a flat bench (no back support), feet flat and a little
+// Seated Dumbbell Curl: sitting tall on the end of a flat bench (no back support), feet flat and a little
 // wider than the hips, dumbbells hanging beside the bench with the palms forward. Both arms curl together with the elbows
 // by the sides, short squeeze, slow lower until the arms are straight with the dumbbells clear of the bench. Bilateral.
 const L = require('./lib');
