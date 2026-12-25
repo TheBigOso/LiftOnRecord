@@ -38,15 +38,26 @@ No recording: only words change, nothing moves differently.
 - Older tickets (`frontend-tickets.md`, `docs/tickets/`) that mention the gymbro name. The contacts and Facebook wording in `docs/tickets/GYM-98/08a-consent.md` was updated to match the app.
 - Old change notes, reviews, dated decisions, applied migrations, archives and the mockup sources.
 
-## How it was tested (once, 2026-12-21)
-- Type check: passed. Web test build: exported.
-- `check-auth-server`, `check-social-server`, `check-stats-server`, `check-profile-server`: 0 failures.
-- `check-sign-in-switch`: 4 failures, and the same 4 appear on the code before this change.
-- The contacts consent screen and Find friends looked at in a browser at 390 x 844.
-- `check-social.py` (169 checks) and `check-sign-in.py` (200 checks), once at phone size in the App proof workflow on 2026-12-21: 0 failures.
+## How it was tested
+Before the merge, 2026-12-25, on GitHub at phone, tablet and desktop sizes ([main run](https://github.com/TheBigOso/LiftOnRecord/actions/runs/51810171196), 1,363 runs on this branch and 130 on main). Nothing failed that does not also fail on main.
+
+| Check | Result |
+|---|---|
+| finish, home, workout, pick, pick-top, stats, stats-latest-bar, shell, your-workout, nav, coach, find-box, back, straight-to-workout, flow-sheets, joining, save-on-device, exercise-order, suggested-weight, watch-it-done, workout-settings, menu, a11y, leaderboard, plan, developer, sign-in (three builds), confirm-emails, confirmed-page | 10 of 10 at every size |
+| profile, social-server, profile-server, auth-server, after the invite link and key fixes ([run](https://github.com/TheBigOso/LiftOnRecord/actions/runs/51813250737)) | 10 of 10 |
+| top 250 exercises | 10 of 10 with 20 spread over the list; all 250 once at each size, 0 failures |
+| The other unit tests: back-trail, home-layout, sync, today-plan, not-trained, workout-ideas, give-me-a-workout, calendar, stats-server, coach-dev-server, ppl-tags, youtube, body-picture, model-source, model-turn | 10 of 10 |
+| social | 10 of 10 on phone and desktop. Tablet: 3 of 10 failed after the fixes, 0 of 10 before. Repeated [30 times on each version](https://github.com/TheBigOso/LiftOnRecord/actions/runs/51822249164): 2 of 30 fail here and 2 of 30 on main, at the same step (a friend's profile sheet still open) |
+| slim | 10 of 10 on phone and desktop, 9 of 10 on tablet; main fails the same step in 9 of 12 repeats on a PC ("Set done" pressed right after typing) |
+| top 50 exercises | the same failures as main every run (group tile pictures and turning the model) |
+| saved-detail, saved-search, calendar in the browser, sign-in-switch, plan-server, reps-per-set | the same failures as main every run |
+| model-storage, once per size | does not finish; stops at the same step on main |
+
+Type check, lint and the web export pass. [Validation](../validation/GYM-324-folder.md): the first pass found three problems, all fixed; the second pass is a PASS. Steve's review, 2026-12-25: approved.
 
 ## Not done / follow-ups
-- Owed before the merge: tablet and desktop sizes, the 10 runs, independent validation and Steve's check.
+- Not tried: iPhone, Android, the live server and an installed build.
+- The checks above that fail on main need their own fix; nothing here was changed to make them pass.
 - The server's own wording still says gymbro (the Pro ending notice, the AI coach's instructions and the ticket draft instructions).
 - The database's reserved name list does not have "liftonrecord" yet; that needs a migration.
 - Profile's own rename box accepts reserved names (admin, support, gymbro, liftonrecord). It did before this change too; sign-up refuses them.
