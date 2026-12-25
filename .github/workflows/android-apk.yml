@@ -5,7 +5,7 @@ name: Android app file
 on:
   push:
     branches: ['claude/try-models']
-    paths: ['liftonrecord/**', '.github/**']
+    paths: ['liftonrecord/**', '.github/workflows/android-apk.yml']
 permissions:
   contents: read
 concurrency:

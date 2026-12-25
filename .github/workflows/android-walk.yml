@@ -1,0 +1,35 @@
+# Walks an already built x86_64 app file through a workout on an emulator (the arm64 one does not start there).
+name: Android walk
+on:
+  push:
+    branches: ['claude/try-models']
+    paths: ['.github/walk-run-id', '.github/walk.py', '.github/workflows/android-walk.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { disk: ['', 6000M] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh run download "$(cat .github/walk-run-id)" -n check-emulator -n check-old -D . && mv check-*/*.apk .
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          ram-size: 4096M
+          disk-size: ${{ matrix.disk }}
+          script: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'walk-proof${{ matrix.disk }}', path: proof, retention-days: 1 }

@@ -1,6 +1,6 @@
 """Walk a whole workout on an emulator with the network off, in the old app, then install the new one over it, check the
 workout is still there, and walk another. Fails if the app dies or a workout is missing. Usage: walk.py OLD.apk NEW.apk"""
-import os, re, subprocess, sys, time
+import base64, os, re, subprocess, sys, time
 APP = 'com.liftonrecord.trial'
 os.makedirs('proof', exist_ok=True)
 n = 0
@@ -23,7 +23,12 @@ def finish(code, why):
 def shot(name):
     global n
     n += 1
-    open(f'proof/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', text=False))
+    path = f'proof/{n:02d}-{name}.png'
+    open(path, 'wb').write(adb('exec-out', 'screencap', '-p', text=False))
+    # A small copy goes into the log, so it can be looked at without the download.
+    if re.search('play|failed|missing|home|recent|model|finish', name):
+        small = subprocess.run(['convert', path, '-resize', '360x', '-quality', '60', 'jpg:-'], capture_output=True).stdout
+        print(f'SHOT {n:02d}-{name} ' + base64.b64encode(small).decode())
 
 start_pid = ''
 def alive(after):
@@ -75,9 +80,14 @@ def launch():
     adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
     for _ in range(40):
         time.sleep(2)
+        wait = find('Wait')  # Android's own 'is not responding' box on a slow emulator
+        if wait: l, t, r, b = wait['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); print('a not responding box was closed')
         if find('Build a workout|home-start-workout|start-workout'): break
     start_pid = pid()
-    if not start_pid or not find('Build a workout|home-start-workout|start-workout'): finish(1, 'the app died at start-up')
+    if not start_pid or not find('Build a workout|home-start-workout|start-workout'):
+        shot('start-failed')
+        print('on screen', texts(), '| dump says', adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')[:200])
+        finish(1, 'the app died at start-up' if not start_pid else 'the app runs but Home was not found')
 
 def scroll(times, up=False):
     y = ('900', '1500') if up else ('1500', '900')
