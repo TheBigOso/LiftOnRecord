@@ -2,7 +2,9 @@
   "shots": [
     { "name": "consent-contacts", "path": "/consent?slim=off", "sizes": ["phone", "tablet", "desktop"], "steps": [ {"waitFor": "consent-allow"} ] },
     { "name": "consent-facebook", "path": "/social?slim=off", "sizes": ["phone", "tablet", "desktop"], "steps": [ {"waitFor": "from-facebook"}, {"click": "from-facebook"}, {"waitFor": "consent-facebook"} ] },
-    { "name": "contact-not-on-app", "path": "/consent?slim=off", "sizes": ["phone", "tablet", "desktop"], "steps": [ {"click": "consent-allow"}, {"waitFor": "people-you-may-know"}, {"scroll": "invite-contact:Chris P."} ] }
+    { "name": "contact-not-on-app", "path": "/consent?slim=off", "sizes": ["phone", "tablet", "desktop"], "steps": [ {"click": "consent-allow"}, {"waitFor": "people-you-may-know"}, {"scroll": "invite-contact:Chris P."} ] },
+    { "name": "invite-link", "path": "/social?slim=off", "sizes": ["phone", "tablet", "desktop"], "steps": [ {"click": "show-qr"}, {"waitFor": "qr-link"} ] },
+    { "name": "two-factor-key", "path": "/profile?slim=off", "sizes": ["phone", "tablet", "desktop"], "steps": [ {"click": "security-turn-on"}, {"waitFor": "security-key"}, {"scroll": "security-stand-in"} ] }
   ],
   "checks": [
     "python3 scripts/check-social.py phone 1",

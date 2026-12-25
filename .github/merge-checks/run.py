@@ -44,7 +44,7 @@ def work():
         if got: fails = got.get('fails') or ([f"failed {got['failed']}: " + txt[-600:]] if got.get('failed') else [])
         if fails: code = f'{len(fails)} fails'
         elif code == 0 and fails is None and size != 'unit': code = 'no result'
-        if code != 0 and not fails: fails = [txt[-600:]]
+        if code != 0 and not fails: fails = [' '.join(re.findall(r'line \d+, in run', txt)) + ' ' + txt[-500:]]
         with lock:
             row = dict(name=name, size=size, rep=rep, code=code, fails=[str(f)[:600] for f in (fails or [])][:12], secs=round(time.time() - t)); out.write(json.dumps(row) + '\n'); out.flush()
             if code != 0: print(row, flush=True)
