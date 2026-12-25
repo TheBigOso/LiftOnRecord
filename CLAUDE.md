@@ -27,7 +27,7 @@ This file loads into every session, so it holds only what every session needs. K
 ## Settled (don't reopen without asking)
 - **Name:** Lift On Record for people, LiftOnRecord where one word is needed, liftonrecord only in addresses and schemes. The player screen is the **Exercise** page, never "RepRig".
 - **Stack:** React Native + Expo Router in TypeScript, exported to the web; Rust services; Postgres on Supabase with row-level security on every table.
-- **Look:** black #0A0A0A background, white lettering, bright orange #FF7A1A behind buttons and selections with **black bold** lettering on it. Space Grotesk headings, Inter body.
+- **Look:** black #0A0A0A background, white lettering, bright orange #FF7A1A behind buttons and selections with **black bold** lettering on it. Barlow Condensed headings, Barlow body.
 - **Exercises:** never rename library exercises (Ryan's one exception: "Lever ..." became "Machine ...", ids unchanged, GYM-367). Models come from Supabase Storage, not the app bundle. GymVisual and Lyfta are references only: never their media.
 - **References:** ACSM first, then peer-reviewed studies. Never invent a study. Rules in `.claude/skills/acsm-references/SKILL.md`.
 

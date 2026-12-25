@@ -156,7 +156,7 @@ Nothing works without these.
 - [ ] CI produces a web build, an iOS build and an Android build on every pull request.
 **Skill tasks** (each becomes its own issue)
 - [ ] GYM-22.1 `skill:expo-app` Create the Expo app (TypeScript, Expo Router) with web export enabled; record the stack choice in README
-- [ ] GYM-22.2 `skill:design` Design tokens from the mockups: colours (black, white, bright orange), Space Grotesk and Inter type scale, spacing, radii
+- [ ] GYM-22.2 `skill:design` Design tokens from the mockups: colours (black, white, bright orange), Barlow Condensed and Barlow type scale, spacing, radii
 - [ ] GYM-22.3 `skill:expo-app` Responsive layout hook with phone, tablet and desktop breakpoints, plus two-pane layout primitive
 - [ ] GYM-22.4 `skill:devops` CI: EAS builds for iOS and Android plus a web build on every pull request
 - [ ] GYM-22.5 `skill:qa` Device test matrix file and a Playwright smoke test on Chrome and Edge
