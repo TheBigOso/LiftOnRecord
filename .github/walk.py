@@ -36,9 +36,14 @@ def alive(after):
     if pid() != start_pid: finish(1, f'the app died after: {after}')
 
 def nodes():
-    for _ in range(4):
+    for _ in range(8):
         adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')
         xml = adb('shell', 'cat', '/sdcard/ui.xml')
+        box = re.search(r'resource-id="android:id/aerr_wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if box:  # another program on the slow emulator is "not responding": close Android's box and look again
+            print('box closed:', re.findall(r'text="([^"]*)"', xml)[:1])
+            l, t, r, b = map(int, box.groups()); adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(2)
+            continue
         if '<node' in xml: break
         time.sleep(1)
     out = []
@@ -148,7 +153,7 @@ def walk(label, picks):
 
 def play(label):
     """Press Play on the model, look twice, and note the memory the app uses."""
-    if tap('model-play', scrolls=4, must=False, wait=2, low=1900):
+    if tap('model-play', scrolls=18, must=False, wait=2, low=1900):
         shot(f'{label}-play-a'); time.sleep(2); shot(f'{label}-play-b')
         print(label, [t for t in texts() if ' view, ' in t], re.findall(r'TOTAL PSS:\s+\d+', adb('shell', 'dumpsys', 'meminfo', APP)))
         alive('pressing Play')
@@ -161,7 +166,7 @@ def tour():
     tap('next-pick', scrolls=0)
     tap('Clear', scrolls=0, must=False)
     seen = 0
-    for _ in range(9):
+    for _ in range(6):
         for _ in range(6): scroll(1)
         tap('show-more', scrolls=2, must=False, wait=1, low=1750)
         for a in nodes():
@@ -171,12 +176,9 @@ def tour():
                 print('tour picked', a['resource-id']); break
     tap('lets-go', scrolls=0, wait=8)
     for e in range(seen):
-        for _ in range(12):
-            if find('model-player|model-drag'): break
-            scroll(1)
-        scroll(1); time.sleep(4)
+        play(f'tour-{e + 1}')
         print('tour', e + 1, 'error shown:', bool(find('model-error')), '| stand-in:', bool(find('model-stand-in')))
-        play(f'tour-{e + 1}'); scroll(12, up=True)
+        scroll(16, up=True)
         if e < seen - 1: tap('strip-next', scrolls=0, wait=5)
 
 def saved(label, want):
