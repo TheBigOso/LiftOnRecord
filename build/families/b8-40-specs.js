@@ -1,11 +1,10 @@
 // Batch 8, package b8-40: meta specs (read by b8-40-meta.js). One entry per exercise: [base meta id, overrides].
 // cueList: one cue per phase of the base timeline (in order); mistakeList: [mistake, fix] pairs.
 const S = {};
-const GV = '';
 
 /* ---------------- lying barbell presses ---------------- */
 const boardSpec = (n, num, cm) => ['barbell-pin-bench-press-conventional-grip', {
-  url: `${GV}animated-gifs/${num}-barbell-bench-press-with-${n}-board.html`, name: `Barbell Bench Press with ${n} board`,
+  url: '', name: `Barbell Bench Press with ${n} board`,
   aliases: [`${n}-board press`, `${n === 2 ? 'Two' : 'Three'}-board bench press`, 'Board press'],
   equipment: ['Barbell', 'Flat bench', 'Bench-press stands', `${n} stacked 2x6 boards (held on the chest by a partner or strapped on)`],
   labels: { bottom: 'Pause on the boards' }, dropKin: ['Pin height'],
@@ -24,7 +23,7 @@ S['barbell-bench-press-with-2-board'] = boardSpec(2, 10136, 7.5);
 S['barbell-bench-press-with-3-board'] = boardSpec(3, 10135, 11);
 
 S['barbell-pin-close-grip-bench-press'] = ['barbell-pin-bench-press-conventional-grip', {
-  url: `${GV}animated-gifs/12372-barbell-pin-close-grip-bench-press.html`, name: 'Barbell Pin Close Grip Bench Press',
+  url: '', name: 'Barbell Pin Close Grip Bench Press',
   aliases: ['Close-grip pin press', 'Dead-stop close-grip bench press', 'Close-grip bench press from pins'],
   kinNorm: { 'Grip width': 'About shoulder width for a close grip (common coaching; Saeterbakken 2021 compared narrow, medium and wide grips)' },
   bodyPart: 'Upper Arms', secondaryBodyParts: ['Chest', 'Front of the shoulders'],
@@ -41,7 +40,7 @@ S['barbell-pin-close-grip-bench-press'] = ['barbell-pin-bench-press-conventional
 }];
 
 S['barbell-reverse-close-grip-bench-press'] = ['barbell-close-grip-bench-press', {
-  url: `${GV}animated-gifs/4222-barbell-reverse-close-grip-bench-press.html`, name: 'Barbell Reverse Close-grip Bench Press',
+  url: '', name: 'Barbell Reverse Close-grip Bench Press',
   aliases: ['Reverse-grip close bench press', 'Underhand close-grip bench press', 'Supinated close-grip bench press', 'Barbell Reverse Close grip Bench Pres'],
   bodyPart: 'Upper Arms', secondaryBodyParts: ['Chest', 'Front of the shoulders'],
   cueList: [
@@ -56,7 +55,7 @@ S['barbell-reverse-close-grip-bench-press'] = ['barbell-close-grip-bench-press',
 }];
 
 S['barbell-pause-decline-bench-press'] = ['barbell-pin-bench-press-conventional-grip', {
-  url: `${GV}videos/11756-barbell-pause-decline-bench-press.html`, name: 'Barbell Pause Decline Bench Press',
+  url: '', name: 'Barbell Pause Decline Bench Press',
   aliases: ['Paused decline bench press', 'Decline barbell bench press with a pause', 'Decline pause press'],
   equipment: ['Barbell', 'Decline bench (with ankle roller)', 'Bench-press stands or spotter'],
   labels: { bottom: 'Pause on the chest' }, dropKin: ['Pin height'],
@@ -74,7 +73,7 @@ S['barbell-pause-decline-bench-press'] = ['barbell-pin-bench-press-conventional-
 }];
 
 S['barbell-reverse-grip-bench-press-on-floor'] = ['dumbbell-floor-press', {
-  url: `${GV}videos/16705-barbell-reverse-grip-bench-press-on-floor.html`, name: 'Barbell Reverse Grip Bench Press on Floor',
+  url: '', name: 'Barbell Reverse Grip Bench Press on Floor',
   aliases: ['Reverse-grip barbell floor press', 'Underhand floor press', 'Supinated barbell floor press'],
   equipment: ['Barbell', 'Mat', 'Rack or spotter to hand the bar out'],
   muscles: { target: ['pec*', 'triceps*'], synergist: ['ant_deltoid*'], stabilizer: ['serratus*', 'biceps*', 'forearm_flexors*', 'core'] },
@@ -91,7 +90,7 @@ S['barbell-reverse-grip-bench-press-on-floor'] = ['dumbbell-floor-press', {
 
 /* ---------------- barbell squat from the pins ---------------- */
 S['barbell-anderson-squat'] = ['barbell-full-squat', {
-  url: `${GV}animated-gifs/14133-barbell-anderson-squat.html`, name: 'Barbell Anderson Squat',
+  url: '', name: 'Barbell Anderson Squat',
   aliases: ['Pin squat (bottom start)', 'Dead-stop squat from pins', 'Bottom-up squat'],
   equipment: ['Barbell', 'Power rack with safety pins'], difficulty: 'Advanced',
   phases: [['setup', 'Under the bar on the pins', 0.8, 'hold'], ['rise', 'Stand up', 1.3, 'exhale'], ['top', 'Stand tall', 0.6, 'inhale'], ['lower', 'Lower to the pins', 1.9, 'hold'], ['bottom', 'Dead stop on the pins', 1.4, 'hold']],
@@ -109,7 +108,7 @@ S['barbell-anderson-squat'] = ['barbell-full-squat', {
 
 /* ---------------- lying barbell extension + pullover ---------------- */
 S['barbell-triceps-extension-bent-arms-pullover'] = ['barbell-lying-triceps-extension-skull-crusher', {
-  url: `${GV}videos/25716-barbell-triceps-extension-bent-arms-pullover.html`, name: 'Barbell Triceps Extension Bent Arms Pullover',
+  url: '', name: 'Barbell Triceps Extension Bent Arms Pullover',
   aliases: ['Skull crusher to pullover', 'Barbell extension-pullover combo', 'Lying extension and bent-arm pullover'],
   bodyPart: 'Back', secondaryBodyParts: ['Upper Arms', 'Chest'], mechanics: 'Compound (elbow, then shoulder)',
   muscles: { target: ['lats*', 'triceps*'], synergist: ['pec*', 'post_deltoid*'], stabilizer: ['serratus*', 'forearm_flexors*', 'core'] },
@@ -129,7 +128,7 @@ S['barbell-triceps-extension-bent-arms-pullover'] = ['barbell-lying-triceps-exte
 
 /* ---------------- single-leg barbell glute bridge ---------------- */
 S['barbell-single-leg-glute-bridge-hands-on-bar'] = ['barbell-glute-bridge-hands-on-bar', {
-  url: `${GV}videos/25645-barbell-single-leg-glute-bridge-hands-on-bar.html`, name: 'Barbell Single Leg Glute Bridge (hands on bar)',
+  url: '', name: 'Barbell Single Leg Glute Bridge (hands on bar)',
   aliases: ['Single-leg barbell glute bridge', 'One-leg barbell hip bridge', 'Barbell single-leg bridge'],
   laterality: 'Unilateral', authoredSide: 'right', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'adductors_r'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'obliques_r', 'obliques_l', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l'] },
@@ -147,7 +146,7 @@ S['barbell-single-leg-glute-bridge-hands-on-bar'] = ['barbell-glute-bridge-hands
 
 /* ---------------- one-arm barbell side (suitcase) deadlift ---------------- */
 S['barbell-one-arm-side-deadlift'] = ['kettlebell-suitcase-deadlift', {
-  url: `${GV}videos/11392-barbell-one-arm-side-deadlift.html`, name: 'Barbell One Arm Side Deadlift',
+  url: '', name: 'Barbell One Arm Side Deadlift',
   aliases: ['Barbell suitcase deadlift', 'One-arm barbell deadlift', 'Single-arm side barbell deadlift'],
   equipment: ['Barbell (held at its middle)', 'Weight plates'], difficulty: 'Intermediate',
   secondaryBodyParts: ['Waist (obliques)', 'Back', 'Forearms (grip)'],
@@ -164,7 +163,7 @@ S['barbell-one-arm-side-deadlift'] = ['kettlebell-suitcase-deadlift', {
 
 /* ---------------- landmine split-stance press ---------------- */
 S['landmine-split-stance-single-arm-press'] = ['landmine-press', {
-  url: `${GV}videos/25792-landmine-split-stance-single-arm-press.html`, name: 'Landmine Split Stance Single Arm Press',
+  url: '', name: 'Landmine Split Stance Single Arm Press',
   aliases: ['Split-stance landmine press', 'Half split squat landmine press', 'Single-arm landmine press in a split stance'],
   laterality: 'Unilateral', authoredSide: 'right',
   cueList: [
@@ -179,7 +178,7 @@ S['landmine-split-stance-single-arm-press'] = ['landmine-press', {
 
 /* ---------------- standing EZ-bar work ---------------- */
 S['ez-bar-front-twist-raise'] = ['dumbbell-standing-front-raise-twist', {
-  url: `${GV}animated-gifs/10074-ez-bar-front-twist-raise.html`, name: 'EZ bar Front Twist Raise',
+  url: '', name: 'EZ bar Front Twist Raise',
   aliases: ['EZ-bar front raise with twist', 'EZ bar front raise and rotation', 'Front raise twist with an EZ bar'],
   equipment: ['EZ curl bar'], labels: { setup: 'Bar at the thighs' },
   dropKin: ['Dumbbell'], addKin: { measure: 'Bar', setup: '', peak: '', norm: 'A light bar: the arms stay straight at shoulder height while the trunk turns (common coaching)', sources: [] },
@@ -193,7 +192,7 @@ S['ez-bar-front-twist-raise'] = ['dumbbell-standing-front-raise-twist', {
   mistakeList: [['Twisting the hips and knees', 'Keep the hips square; turn from the trunk.'], ['Letting the bar drop as you turn', 'Keep it at shoulder height throughout.'], ['Bending the elbows', 'Keep the arms long with a soft elbow.'], ['Leaning back to lift the bar', 'Brace and stay tall; use a lighter bar.']],
 }];
 S['ez-bar-up-down-twist'] = ['barbell-standing-twist', {
-  url: `${GV}animated-gifs/10222-ez-bar-up-down-twist.html`, name: 'EZ Bar-Up Down Twist',
+  url: '', name: 'EZ Bar-Up Down Twist',
   aliases: ['EZ bar high-low twist', 'EZ bar diagonal twist', 'EZ bar up and down rotation'],
   equipment: ['EZ curl bar'], secondaryBodyParts: ['Shoulders'],
   muscles: { target: ['obliques*'], synergist: ['core', 'ant_deltoid*', 'spinal_extensors*'], stabilizer: ['serratus*', 'upper_traps*', 'glute_med*', 'glute_max*', 'forearm_flexors*'] },
@@ -210,7 +209,7 @@ S['ez-bar-up-down-twist'] = ['barbell-standing-twist', {
   muscleNotes: { ant_deltoid: 'Hold the straight arms up and lift the bar on the high diagonal.' },
 }];
 S['ez-bar-standing-upright-row'] = ['barbell-shoulder-grip-upright-row', {
-  url: `${GV}videos/17386-ez-bar-standing-upright-row-female.html`, name: 'EZ Bar Standing Upright Row',
+  url: '', name: 'EZ Bar Standing Upright Row',
   aliases: ['EZ-bar upright row', 'EZ curl bar upright row', 'Cambered-bar upright row'],
   equipment: ['EZ curl bar'], labels: { setup: 'Bar in front of the thighs' },
   cueList: [
@@ -225,7 +224,7 @@ S['ez-bar-standing-upright-row'] = ['barbell-shoulder-grip-upright-row', {
 
 /* ---------------- wall sit with an adductor squeeze ---------------- */
 S['adductor-squeeze-sit-wall'] = ['wall-sit-narrow-stance', {
-  url: `${GV}videos/25807-adductor-squeeze-sit-wall.html`, name: 'Adductor Squeeze Sit Wall',
+  url: '', name: 'Adductor Squeeze Sit Wall',
   aliases: ['Wall sit with ball squeeze', 'Wall sit adductor squeeze', 'Isometric wall sit with a knee squeeze'],
   bodyPart: 'Hips', secondaryBodyParts: ['Thighs'], equipment: ['Wall', 'Small soft ball (about 20 cm) between the knees'],
   muscles: { target: ['adductors*', 'quads*'], synergist: ['glute_max*'], stabilizer: ['core', 'calves*', 'spinal_extensors*'] },
@@ -242,7 +241,7 @@ S['adductor-squeeze-sit-wall'] = ['wall-sit-narrow-stance', {
 
 /* ---------------- seated alternate leg raise with a barbell ---------------- */
 S['barbell-sitting-alternate-leg-raise'] = ['siting-floor-leg-raise', {
-  url: `${GV}videos/21696-barbell-sitting-alternate-leg-raise.html`, name: 'Barbell Sitting Alternate Leg Raise',
+  url: '', name: 'Barbell Sitting Alternate Leg Raise',
   aliases: ['Seated alternate leg raise with a barbell on the back', 'Barbell long-sit alternating leg lift', 'Sitting barbell leg raise'],
   equipment: ['Barbell', 'Mat'], laterality: 'Bilateral, alternating', difficulty: 'Intermediate',
   muscles: { target: ['hip_flexors*'], synergist: ['quads*', 'core'], stabilizer: ['spinal_extensors*', 'obliques*', 'upper_traps*', 'rhomboids_midtrap*', 'forearm_flexors*'] },
@@ -264,7 +263,7 @@ S['barbell-sitting-alternate-leg-raise'] = ['siting-floor-leg-raise', {
 
 /* ---------------- EZ-bar Russian twist sit-up ---------------- */
 S['ez-bar-russian-twist-sit-up'] = ['crossed-body-twist-sit-up', {
-  url: `${GV}animated-gifs/12441-ez-bar-russian-twist-sit-up.html`, name: 'EZ-Bar Russian Twist Sit-up',
+  url: '', name: 'EZ-Bar Russian Twist Sit-up',
   aliases: ['EZ bar sit-up with a twist', 'Weighted Russian twist sit-up (EZ bar)', 'EZ-bar twisting sit-up'],
   equipment: ['EZ curl bar', 'Exercise mat', 'Foot anchor or partner'], difficulty: 'Intermediate',
   muscles: { target: ['core', 'obliques*'], synergist: ['hip_flexors*'], stabilizer: ['quads*', 'ant_deltoid*', 'serratus*', 'forearm_flexors*'] },
@@ -285,7 +284,7 @@ S['ez-bar-russian-twist-sit-up'] = ['crossed-body-twist-sit-up', {
 
 /* ---------------- EZ-bar French press on a stability ball ---------------- */
 S['ez-bar-french-press-on-exercise-ball'] = ['ez-bar-california-skullcrusher', {
-  url: `${GV}animated-gifs/3759-ez-bar-french-press-on-exercise-ball.html`, name: 'EZ Bar French Press on Exercise Ball',
+  url: '', name: 'EZ Bar French Press on Exercise Ball',
   aliases: ['EZ-bar skull crusher on a stability ball', 'Swiss ball EZ lying triceps extension', 'EZ French press in a ball bridge'],
   equipment: ['EZ curl bar', 'Stability ball'], difficulty: 'Intermediate',
   muscles: { target: ['triceps*'], synergist: ['forearm_flexors*'], stabilizer: ['glute_max*', 'hamstrings*', 'core', 'spinal_extensors*', 'lats*'] },
@@ -303,7 +302,7 @@ S['ez-bar-french-press-on-exercise-ball'] = ['ez-bar-california-skullcrusher', {
 /* ---------------- seated alternate squeeze press ---------------- */
 const kin = (rows) => rows.map(([m, n]) => ({ measure: m, setup: '', peak: '', norm: n, sources: [] }));
 S['dumbbell-seated-upright-alternate-squeeze-press'] = ['dumbbell-squeeze-press', {
-  url: `${GV}videos/22616-dumbbell-seated-upright-alternate-squeeze-press.html`, name: 'Dumbbell Seated Upright Alternate Squeeze Press',
+  url: '', name: 'Dumbbell Seated Upright Alternate Squeeze Press',
   aliases: ['Seated alternating dumbbell squeeze press', 'Seated upright alternating chest squeeze press', 'Seated neutral-grip alternating front press'],
   equipment: ['Dumbbell', 'Flat bench or box (seat)'], laterality: 'Bilateral, alternating', mechanics: 'Compound (shoulder and elbow)', difficulty: 'Beginner',
   muscles: { target: ['pec*', 'ant_deltoid*'], synergist: ['triceps*', 'serratus*'], stabilizer: ['forearm_flexors*', 'biceps*', 'core', 'spinal_extensors*'] },
@@ -324,7 +323,7 @@ S['dumbbell-seated-upright-alternate-squeeze-press'] = ['dumbbell-squeeze-press'
 
 /* ---------------- kettlebell slingshot ---------------- */
 S['kettlebell-slingshot'] = ['kettlebell-around-head-rotation', {
-  url: `${GV}animated-gifs/8877-kettlebell-slingshot.html`, name: 'Kettlebell Slingshot',
+  url: '', name: 'Kettlebell Slingshot',
   aliases: ['Kettlebell around the body pass', 'Kettlebell around the world (waist)', 'Kettlebell halo pass at the waist'],
   difficulty: 'Beginner', secondaryBodyParts: ['Waist', 'Forearms (grip)'],
   muscles: { target: ['ant_deltoid*', 'post_deltoid*', 'forearm_flexors*'], synergist: ['lat_deltoid*', 'lats*', 'biceps*', 'triceps*'], stabilizer: ['core', 'obliques*', 'glute_med*', 'spinal_extensors*'] },
