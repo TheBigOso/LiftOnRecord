@@ -1,4 +1,4 @@
-// Dumbbell Rear Lunge to Single Arm Shoulders Press (GymVisual #22137, movement reference only): stand tall with one
+// Dumbbell Rear Lunge to Single Arm Shoulders Press: stand tall with one
 // dumbbell at the right shoulder (palm forward, elbow under the wrist) and the left hand on the hip. Step the left foot
 // back into a rear lunge (back knee just above the floor), drive up and step back in, then press the dumbbell overhead
 // and lower it to the shoulder. The right foot stays planted. Authored right arm / right leg working (the player
@@ -13,7 +13,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-rear-lunge-to-single-arm-shoulders-press', name: 'Dumbbell Rear Lunge to Single Arm Shoulders Press', url: 'https://gymvisual.com/videos/22137-dumbbell-rear-lunge-to-single-arm-shoulders-press-male.html',
+  id: 'dumbbell-rear-lunge-to-single-arm-shoulders-press', name: 'Dumbbell Rear Lunge to Single Arm Shoulders Press', url: '',
   aliases: ['Reverse lunge to single-arm press', 'Rear lunge and press', 'Dumbbell reverse lunge press'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders (deltoids)', 'Upper arms (triceps)', 'Core'], equipment: ['Dumbbell (one)'], difficulty: 'Intermediate',
   mechanics: 'Compound (lunge plus overhead press)', plane: 'Sagittal', laterality: 'Unilateral (switch sides)', side: 'right',

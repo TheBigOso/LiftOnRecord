@@ -12,14 +12,6 @@
       "Seated crossover rear delt fly",
       "Cable rear delt fly, seated"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21841",
-      "title": "Cable Seated Reverse Fly (male)",
-      "url": "https://gymvisual.com/videos/21841-cable-seated-reverse-fly-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (rear deltoid)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Cable Seated Reverse Fly (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/21841-cable-seated-reverse-fly-male.html"
-      },
       {
         "id": "schoenfeld2013",
         "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

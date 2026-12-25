@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-glute-abductors-press",
-  "name": "Lever Glute Abductors Press",
+  "name": "Machine Glute Abductors Press",
   "aliases": [
    "Leaning-forward hip abduction machine",
    "Glute abduction machine, trunk forward",
    "Seated hip abduction, forward lean"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16545",
-   "title": "Lever Glute Abductors Press",
-   "url": "https://gymvisual.com/videos/16545-lever-glute-abductors-press-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Glute Abductors Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16545-lever-glute-abductors-press-male.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

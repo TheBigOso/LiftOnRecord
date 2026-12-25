@@ -11,14 +11,6 @@
       "Partial sit-up (45 degrees)",
       "Mid-range sit-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14670",
-      "title": "Half Sit-up",
-      "url": "https://gymvisual.com/videos/14670-half-sit-up-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Used only to identify the movement. This rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -147,9 +139,7 @@
         "setup": "Lying flat",
         "peak": "≈45° from the floor",
         "norm": "About 40-50 degrees from the floor (halfway up); no study defines the half sit-up end point",
-        "sources": [
-          "gymvisual"
-        ]
+        "sources": []
       },
       {
         "measure": "Lumbar flexion",
@@ -183,7 +173,6 @@
         "peak": "≈90°, feet unchanged",
         "norm": "About 90 degrees, feet flat, hip-width, not anchored",
         "sources": [
-          "gymvisual",
           "fitnessvolt"
         ]
       },
@@ -198,11 +187,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Half Sit-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14670-half-sit-up-male.html"
-      },
       {
         "id": "fitnessvolt",
         "title": "FitnessVolt, 3/4 sit-up guide (partial-ascent reading; hands behind head, elbows wide, feet not anchored)",

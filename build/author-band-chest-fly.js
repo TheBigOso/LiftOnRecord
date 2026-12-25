@@ -1,4 +1,4 @@
-// Band Chest Fly (GymVisual, Band Chest Fly; movement reference only, page not readable): standing in a staggered stance
+// Band Chest Fly: standing in a staggered stance
 // (right foot forward, knees soft, planted leg contacts) with the back to a rack. A band is looped round each rack upright
 // behind the lifter at about shoulder height, one band end per hand. From the arms out to the sides at shoulder height
 // (a little behind the body line, elbows bent about 20 degrees, palms forward) the straight-ish arms hug forward in a wide

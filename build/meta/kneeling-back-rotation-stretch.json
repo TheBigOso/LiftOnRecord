@@ -7,14 +7,6 @@
       "Quadruped T-spine rotation",
       "Open-book reach from all fours"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "429713",
-      "title": "Kneeling Back Rotation Stretch (female)",
-      "url": "https://gymvisual.com/animated-gifs/12089--kneeling-back-rotation-stretch-female.html",
-      "listing": "First item on https://gymvisual.com/13-media-content (sorted A to Z), viewed 2026-11-26",
-      "note": "Used only to identify the movement. This rig, artwork and animation are original."
-    },
     "type": "Stretching / dynamic mobility",
     "bodyPart": "Back (thoracic spine)",
     "secondaryBodyParts": [
@@ -227,11 +219,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual \u2014 Kneeling Back Rotation Stretch (female), ref. 429713",
-        "url": "https://gymvisual.com/animated-gifs/12089--kneeling-back-rotation-stretch-female.html"
-      },
       {
         "id": "physitrack",
         "title": "Physitrack \u2014 Quadruped Thoracic Rotation / Extension-Rotation",

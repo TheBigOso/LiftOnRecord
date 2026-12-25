@@ -1,4 +1,4 @@
-// Bear Plank Shoulder Tap (GymVisual #25617; page not readable here, movement from the name and standard coaching): bear
+// Bear Plank Shoulder Tap: bear
 // hover on a mat (hands flat under the shoulders, balls of the feet planted hip width, knees under the hips hovering a few
 // centimetres off the floor, back flat). The right hand lifts and taps the left shoulder while the body shifts a little
 // onto the left hand, then returns; then the left hand taps the right shoulder. Hips stay level and the knees keep
@@ -11,7 +11,7 @@ const CB = require('./families/core-b');
 const S20 = require('./families/b6-20');
 
 const meta = F.meta({
-  id: 'bear-plank-shoulder-tap', name: 'Bear Plank Shoulder Tap', url: 'https://gymvisual.com/videos/25617-bear-plank-shoulder-tap.html',
+  id: 'bear-plank-shoulder-tap', name: 'Bear Plank Shoulder Tap', url: '',
   aliases: ['Bear hover shoulder tap', 'Bear position shoulder taps', 'Quadruped hover shoulder tap'],
   bodyPart: 'Core (abdominals and obliques)', secondary: ['Shoulders', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (anti-rotation hold on three points)', plane: 'Transverse', laterality: 'Bilateral, alternating', side: 'bilateral',

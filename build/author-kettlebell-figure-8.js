@@ -1,5 +1,5 @@
-// Kettlebell Figure 8 (GymVisual #17436; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): feet wide, knees bent, hips back and the trunk hinged forward with a flat back
+// Kettlebell Figure 8:
+// feet wide, knees bent, hips back and the trunk hinged forward with a flat back
 // (held still). One kettlebell is passed between the legs and around them in a figure 8: the right hand brings the bell
 // from outside the right knee to the middle and passes it back between the legs, where the left hand, reaching around the
 // outside of the left leg from behind, takes it; the left hand carries it around the outside of the left leg to the front,

@@ -1,5 +1,5 @@
-// Barbell Standing Back Wrist Curl (GymVisual #4366; page not readable here, movement from the name and standard coaching;
-// the barbell version of author-dumbbell-behind-back-wrist-curl.js): standing tall, feet about hip width (planted leg
+// Barbell Standing Back Wrist Curl:
+// standing tall, feet about hip width (planted leg
 // contacts), the bar held behind the thighs, palms facing back (right thumb toward the midline), hands about shoulder width,
 // arms straight and hanging slightly back with the shoulders drawn back so the bar clears the backs of the thighs and the
 // buttocks. Only the wrists move: from a nearly straight wrist (bar hanging) into flexion, curling the bar up and back,

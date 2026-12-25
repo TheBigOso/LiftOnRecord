@@ -7,14 +7,6 @@
    "Pendlay-style dumbbell row",
    "Dumbbell row from the floor"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1188712",
-   "title": "Dumbbell Pendlay Row",
-   "url": "https://gymvisual.com/videos/25642-dumbbell-pendlay-row.html",
-   "listing": "Video; data sheet: body part Back, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength / power",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -143,11 +135,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1188712, Dumbbell Pendlay Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25642-dumbbell-pendlay-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

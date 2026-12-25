@@ -6,14 +6,6 @@
    "Seated alternating dumbbell press",
    "Alternating DB shoulder press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "397212",
-   "title": "Dumbbell Alternate Shoulder Press (male)",
-   "url": "https://gymvisual.com/videos/9241-dumbbell-alternate-shoulder-press-male.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #397212, Dumbbell Alternate Shoulder Press (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/9241-dumbbell-alternate-shoulder-press-male.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

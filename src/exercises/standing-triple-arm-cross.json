@@ -11,14 +11,6 @@
       "Standing arm cross pulses",
       "Straight-arm scissor cross"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21380",
-      "title": "Standing Triple Arm Cross",
-      "url": "https://gymvisual.com/videos/21380-standing-triple-arm-cross-male.html",
-      "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -139,11 +131,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21380, Standing Triple Arm Cross, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21380-standing-triple-arm-cross-male.html"
-      },
       {
         "id": "solstad2020",
         "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

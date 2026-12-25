@@ -1,4 +1,4 @@
-// Chest Tap Push-up (GymVisual #6956, page not readable; movement from the name and standard coaching): a full push-up
+// Chest Tap Push-up: a full push-up
 // (high plank on the balls of the feet, hands a little wider than the shoulders, body in one line); at the top of each rep
 // one hand lifts and taps the middle of the chest while the body shifts slightly onto the other hand, then plants again;
 // right hand after the first rep, left after the second. Push-up keys from b4-floorpush makePushG (palms and feet planted);
@@ -14,7 +14,7 @@ const ID = 'chest-tap-push-up';
 const T = { hold: 0.3, down: 1.4, pause: 0.1, up: 1.0, D: 2.85 }, A = 1.4, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Chest Tap Push-up', url: 'https://gymvisual.com/videos/6956-chest-tap-push-up-male.html',
+  id: ID, name: 'Chest Tap Push-up', url: '',
   aliases: ['Push-up with chest tap', 'Push-up to sternum tap', 'Alternating chest tap push-up'], laterality: 'Bilateral, alternating taps',
   breathing: ['Breathe in as you lower, out as you press; steady breathing through the tap.', 'About 2.8 s per push-up plus 1.4 s per tap'],
   rx: ['3', '6-12 (each with a tap)', '1.5-0-1-tap', '2-3 times a week', 'Slower taps with a longer one-arm hold, then shoulder-tap and plyometric push-ups'],

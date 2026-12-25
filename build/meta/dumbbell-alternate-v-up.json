@@ -7,14 +7,6 @@
    "Weighted single-leg V-up",
    "Dumbbell alternating toe touch V-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16927",
-   "title": "Dumbbell Alternate V up",
-   "url": "https://gymvisual.com/videos/16927-dumbbell-alternate-v-up.html",
-   "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (V-up raising one leg at a time, dumbbell held in both hands).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16927, Dumbbell Alternate V up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16927-dumbbell-alternate-v-up.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

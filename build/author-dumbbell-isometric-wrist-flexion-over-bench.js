@@ -1,5 +1,5 @@
-// Dumbbell Isometric Wrist Flexion over Bench (GymVisual #22058; page not readable here, movement from the name and
-// standard coaching): kneeling at the side of a flat bench, both forearms lying across the pad palms up with the wrists
+// Dumbbell Isometric Wrist Flexion over Bench:
+// kneeling at the side of a flat bench, both forearms lying across the pad palms up with the wrists
 // just past the far edge, a light dumbbell in each hand. Curl the hands up into wrist flexion, then HOLD that position
 // still for about 5 s (isometric), lower slowly and rest. Bilateral. Kneeling base and checks from b6-05.js wristCurl.
 const fs = require('fs');
@@ -7,7 +7,7 @@ const F = require('./families/b6-05');
 const X = require('./families/b8-19');
 const id = 'dumbbell-isometric-wrist-flexion-over-bench';
 const m = X.meta({
-  id, name: 'Dumbbell Isometric Wrist Flexion over Bench', url: 'https://gymvisual.com/videos/22058-dumbbell-isometric-wrist-flexion-over-bench-male.html',
+  id, name: 'Dumbbell Isometric Wrist Flexion over Bench', url: '',
   aliases: ['Isometric dumbbell wrist curl hold', 'Over-bench wrist flexion hold', 'Static wrist curl over a bench'],
   bodyPart: 'Forearms (wrist flexors)', secondary: ['Grip'], equipment: ['Dumbbell (two, light)', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (wrist), isometric', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',
@@ -28,7 +28,7 @@ const m = X.meta({
   guides: [{ id: 'wristAngle', kind: 'jointAngle', joint: 'wrist_r', label: 'Wrist held flexed' }],
   planted: ['leg_r', 'leg_l'], still: [], measure: 'trunkFlexion',
 });
-fs.writeFileSync(`${__dirname}/meta/${id}.json`, JSON.stringify(m, null, 1));
+fs.writeFileSync(`${__dirname}/meta/${id}.json`, JSON.stringify(require('./clean-meta')(m), null, 1));
 const LOW = -40, HIGH = 40;
 F.wristCurl(m, {
   base: 'kneel', baseOpt: { lean: 44.5, uaFwd: 12, palm: 'up', over: 2.5, dz: -4 }, channel: 'flex',

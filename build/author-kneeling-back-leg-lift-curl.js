@@ -1,5 +1,5 @@
-// Kneeling Back Leg Lift Curl (GymVisual #14409, movement reference only; page not readable, movement from the name and
-// standard coaching): on all fours on a mat (hands under the shoulders, knees under the hips). The right leg lifts back and
+// Kneeling Back Leg Lift Curl:
+// on all fours on a mat (hands under the shoulders, knees under the hips). The right leg lifts back and
 // straightens to about level with the trunk; keeping the thigh up there, the knee curls the heel toward the glute (about
 // 90-100 degrees) and straightens again, twice; then the leg lowers to the mat. Hands and the left knee stay planted,
 // pelvis still. All-fours base and the straight-leg lift as b7-27 straightKickback (prone.js allFours), with a hamstring
@@ -13,7 +13,7 @@ const S = require('./families/b7-27');
 const M = require('./families/b8-54');
 const ID = 'kneeling-back-leg-lift-curl';
 const meta = M.meta({
-  id: ID, name: 'Kneeling Back Leg Lift Curl', url: 'https://gymvisual.com/videos/14409-kneeling-back-leg-lift-curl-female.html',
+  id: ID, name: 'Kneeling Back Leg Lift Curl', url: '',
   aliases: ['Quadruped leg lift with hamstring curl', 'All-fours kickback curl', 'Kneeling leg extension and curl'], bodyPart: 'Hips', secondary: ['Thighs (hamstrings)', 'Waist'], side: 'right',
   difficulty: 'Beginner', mechanics: 'Isolation (hip extension held, knee flexion)', laterality: 'Unilateral (right leg; switch sides)', camera: 'side',
   muscles: { target: ['glute_max_r', 'hamstrings_r'], synergist: ['spinal_extensors*', 'calves_r'], stabilizer: ['core', 'obliques*', 'glute_med*', 'serratus*', 'triceps*'] },

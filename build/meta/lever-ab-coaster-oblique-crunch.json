@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-ab-coaster-oblique-crunch",
-  "name": "Lever Ab Coaster Oblique Crunch",
+  "name": "Machine Ab Coaster Oblique Crunch",
   "aliases": [
    "Ab coaster oblique crunch",
    "Ab coaster twist",
    "Kneeling ab coaster knee raise to the side"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18730",
-   "title": "Lever Ab Coaster Oblique Crunch",
-   "url": "https://gymvisual.com/videos/18730-lever-ab-coaster-oblique-crunch-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18730, Lever Ab Coaster Oblique Crunch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18730-lever-ab-coaster-oblique-crunch-female.html"
-   },
    {
     "id": "axler1997",
     "title": "Axler and McGill 1997, low-back loads over a variety of abdominal exercises: searching for the safest abdominal challenge (Med Sci Sports Exerc 29(6):804-811)",

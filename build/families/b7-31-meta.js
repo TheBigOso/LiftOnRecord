@@ -1,7 +1,7 @@
 // Batch 7, package b7-31: metadata for the b7-31 modules (build/meta/<id>.json). Run `node build/families/b7-31-meta.js
 // [id ...]` to (re)write the meta files; the author scripts fill the measured kinematics rows, props and measure windows.
 // The generator follows build/families/b7-14-meta.js (another branch). Literature is cited only from sources already used
-// in the repo (titles and links copied from the existing meta files). GymVisual links are movement references only (the
+// in the repo (titles and links copied from the existing meta files). movement reference links are movement references only (the
 // pages could not be read here).
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
@@ -10,7 +10,7 @@ const both = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`
 const right = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`]));
 const SRC = (() => {
   const out = {};
-  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
+  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
   return out;
 })();
 const CAM = (yaw = 50, pitch = 14) => ({ default: 'threeQuarter', presets: { threeQuarter: { yaw, pitch, label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 0, pitch: 6, label: 'Side' }, back: { yaw: -120, pitch: 18, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } });
@@ -58,13 +58,13 @@ function make(s) {
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), lv = s.act[m] || s.act[base]; if (!lv) throw new Error(`${s.id}: no activation for ${m}`); activation[m] = curve(phases, lv); }
   const muscleNotes = {};
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), n = (s.notes || {})[m] || (s.notes || {})[base] || NOTE[base]; if (n) muscleNotes[m] = n; }
-  const url = s.url, productRef = url.match(/\/(\d+)-/)[1];
+  const url = s.url, productRef = (url.match(/\/(\d+)-/) || [])[1];
   const work = phases.find((p) => p.id === s.pathPhase) || phases[1];
   const loaded = !(s.equipment.length === 1 && s.equipment[0] === 'Body weight');
   return {
     exercise: {
       id: s.id, name: s.name, aliases: s.aliases,
-      reference: { source: 'GymVisual', productRef, title: s.name, url, listing: `Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice${s.interp ? `; ${s.interp}` : ''})`, note: '' },
+      reference: { source: '', productRef, title: s.name, url, listing: `Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice${s.interp ? `; ${s.interp}` : ''})`, note: '' },
       type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty || 'Beginner', mechanics: s.mechanics, plane: s.plane,
       laterality: s.laterality || (s.uni ? 'Unilateral' : 'Bilateral (both arms together)'), authoredSide: s.uni ? 'right' : 'bilateral',
       muscles: s.muscles,
@@ -73,7 +73,7 @@ function make(s) {
       cues: phases.map((p) => ({ id: p.cue, phase: p.id, text: p.text })),
       mistakes: s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix })),
       kinematics: s.kin.map(([measure, norm, sources = []]) => ({ measure, setup: '', peak: '', norm, sources })),
-      sources: [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${s.name}, video (movement reference)`, url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
+      sources: [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
       safety: { cautions: [...(loaded ? LOAD_CAUTION : BW_CAUTION), ...(s.safety.cautions || []), ...TAIL], modify: s.safety.modify, regressions: s.safety.regressions, progressions: s.safety.progressions },
       muscleNotes,
     },
@@ -95,7 +95,7 @@ const BW_PROG = ['Slower tempo.', 'Hold the end position 2 s.', 'Light dumbbells
 
 const SPECS = [
   {
-    id: 'standing-shoulders-full-flexion', name: 'Standing Shoulders Full Flexion', url: 'https://gymvisual.com/videos/13831-standing-shoulders-full-flexion-male.html',
+    id: 'standing-shoulders-full-flexion', name: 'Standing Shoulders Full Flexion', url: '',
     aliases: ['Standing arm raise to overhead', 'Active shoulder flexion', 'Full-range bodyweight front raise'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Serratus anterior', 'Upper trapezius', 'Upper chest'], equipment: ['Body weight'],
     mechanics: 'Isolation (shoulder flexion, full range)', plane: 'Sagittal',
@@ -119,7 +119,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'stick-standing-front-raise', name: 'Stick Standing Front Raise', url: 'https://gymvisual.com/videos/20464-stick-standing-front-raise-male.html',
+    id: 'stick-standing-front-raise', name: 'Stick Standing Front Raise', url: '',
     aliases: ['Dowel front raise', 'PVC pipe front raise', 'Stick front raise'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest', 'Serratus anterior'], equipment: ['Stick (dowel)'],
     mechanics: 'Isolation (shoulder flexion)', plane: 'Sagittal',
@@ -143,7 +143,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'stick-lying-front-raise', name: 'Stick Lying Front Raise', url: 'https://gymvisual.com/videos/23102-stick-lying-front-raise-male.html',
+    id: 'stick-lying-front-raise', name: 'Stick Lying Front Raise', url: '',
     aliases: ['Supine stick shoulder flexion', 'Lying dowel raise to overhead', 'Supine stick pullover raise'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Serratus anterior', 'Latissimus dorsi (lengthened)', 'Upper chest'], equipment: ['Stick (dowel)', 'Mat'],
     mechanics: 'Isolation (shoulder flexion, full range)', plane: 'Sagittal',
@@ -167,7 +167,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 60, max: 120 } }, camera: CAM(60, 30),
   },
   {
-    id: 'standing-angel-wall-supported', name: 'Standing Angel Wall Supported', url: 'https://gymvisual.com/videos/19347-standing-angel-wall-supported-male.html',
+    id: 'standing-angel-wall-supported', name: 'Standing Angel Wall Supported', url: '',
     aliases: ['Wall angel', 'Wall slide W to Y', 'Back-to-wall snow angel'],
     bodyPart: 'Shoulders (scapular upward rotators)', secondary: ['Lower and middle trapezius', 'Serratus anterior', 'Rotator cuff'], equipment: ['Body weight', 'Wall'],
     mechanics: 'Isolation (shoulder abduction with external rotation against a wall)', plane: 'Frontal',
@@ -191,7 +191,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'side-lying-internal-rotation', name: 'Side Lying Internal Rotation', url: 'https://gymvisual.com/videos/17533-side-lying-internal-rotation-male.html',
+    id: 'side-lying-internal-rotation', name: 'Side Lying Internal Rotation', url: '',
     aliases: ['Side-lying shoulder internal rotation', 'Bottom-arm internal rotation', 'Lying internal rotation'], uni: true,
     bodyPart: 'Shoulders (rotator cuff: internal rotators)', secondary: ['Pectoralis major', 'Latissimus dorsi', 'Anterior deltoid'], equipment: ['Body weight', 'Mat'],
     mechanics: 'Isolation (shoulder internal rotation)', plane: 'Transverse', laterality: 'Unilateral (one arm at a time)',
@@ -215,7 +215,7 @@ const SPECS = [
     checks: { plantedContacts: [], measure: { name: 'trunkFlexion', min: 0, max: 180 } },
   },
   {
-    id: 'arms-forward-and-behind-the-neck', name: 'Arms Forward and Behind the Neck', url: 'https://gymvisual.com/videos/18300-arms-forward-and-behind-the-neck-male.html',
+    id: 'arms-forward-and-behind-the-neck', name: 'Arms Forward and Behind the Neck', url: '',
     aliases: ['Reach forward and hands behind the head', 'Arm reach and neck pull drill', 'Forward reach to behind-neck'],
     bodyPart: 'Shoulders (deltoids)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff'], equipment: ['Body weight'],
     mechanics: 'Isolation (shoulder flexion, horizontal abduction and external rotation)', plane: 'Multiplanar',
@@ -240,7 +240,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'elbow-touch-and-press-up', name: 'Elbow Touch and Press-up', url: 'https://gymvisual.com/videos/18294-elbow-touch-and-press-up-male.html',
+    id: 'elbow-touch-and-press-up', name: 'Elbow Touch and Press-up', url: '',
     aliases: ['Elbow squeeze to overhead press', 'Elbows together and press up', 'Bodyweight elbow touch press'],
     bodyPart: 'Shoulders (deltoids)', secondary: ['Upper chest', 'Upper trapezius', 'Serratus anterior', 'Triceps'], equipment: ['Body weight'],
     mechanics: 'Compound drill (horizontal adduction, then overhead press)', plane: 'Multiplanar',
@@ -265,7 +265,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'forward-side-top-presses', name: 'Forward Side Top Presses', url: 'https://gymvisual.com/videos/18524-forward-side-top-presses-male.html',
+    id: 'forward-side-top-presses', name: 'Forward Side Top Presses', url: '',
     aliases: ['Front, side and overhead punches', 'Three-way arm press', 'Forward-side-up presses'],
     bodyPart: 'Shoulders (deltoids)', secondary: ['Triceps', 'Serratus anterior', 'Upper trapezius'], equipment: ['Body weight'],
     mechanics: 'Compound drill (presses in three directions)', plane: 'Multiplanar',
@@ -292,7 +292,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'weighted-stone-standing-power-overhead-press', name: 'Weighted Stone Standing Power Overhead Press', url: 'https://gymvisual.com/videos/25182-weighted-stone-standing-power-overhead-press-male.html',
+    id: 'weighted-stone-standing-power-overhead-press', name: 'Weighted Stone Standing Power Overhead Press', url: '',
     aliases: ['Stone push press', 'Atlas stone overhead press (light stone)', 'Stone power press'],
     bodyPart: 'Shoulders (anterior and middle deltoid)', secondary: ['Triceps', 'Quadriceps and glutes (leg drive)', 'Core'], equipment: ['Stone (or medicine ball)'],
     difficulty: 'Intermediate', mechanics: 'Compound (leg drive and overhead press)', plane: 'Sagittal',
@@ -317,7 +317,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 30 } },
   },
   {
-    id: 'weighted-plate-front-rotation-raise', name: 'Weighted Plate Front Rotation Raise', url: 'https://gymvisual.com/videos/24299-weighted-plate-front-rotation-raise-male.html',
+    id: 'weighted-plate-front-rotation-raise', name: 'Weighted Plate Front Rotation Raise', url: '',
     aliases: ['Plate steering wheel raise', 'Plate front raise with rotation', 'Front raise steering wheel'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Rotator cuff', 'Forearms', 'Core (anti-rotation)'], equipment: ['Weight plate'],
     mechanics: 'Isolation (shoulder flexion with a rotation hold)', plane: 'Multiplanar',
@@ -344,7 +344,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'elevanted-pike-push-up-from-deficit-with-parallettes', name: 'Elevanted Pike Push-up from deficit with parallettes', url: 'https://gymvisual.com/videos/18433-elevanted-pike-push-up-from-deficit-with-parallettes-male.html',
+    id: 'elevanted-pike-push-up-from-deficit-with-parallettes', name: 'Elevanted Pike Push-up from deficit with parallettes', url: '',
     aliases: ['Elevated pike push-up from deficit with parallettes', 'Feet-elevated deficit pike push-up', 'Parallette pike push-up, feet on a box'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Triceps', 'Upper trapezius', 'Serratus anterior', 'Upper chest'], equipment: ['Body weight', 'Parallettes', 'Box'],
     difficulty: 'Advanced', mechanics: 'Compound (vertical push, elbow extension)', plane: 'Sagittal',
@@ -373,7 +373,7 @@ const SPECS = [
 function write(id) {
   const s = SPECS.find((x) => x.id === id); if (!s) throw new Error(`no spec ${id}`);
   const m = make(s), f = path.join(META, `${s.id}.json`);
-  fs.writeFileSync(f, JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(f, JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
   return m;
 }
 if (require.main === module) {

@@ -1,5 +1,5 @@
-// Dumbbell Lying Bench Pullover Leg Raise (GymVisual #24204; page not readable here, movement from the name and standard
-// coaching): lying along a flat bench, glutes on the seat, head at the end of the pad, one dumbbell held in both palms by
+// Dumbbell Lying Bench Pullover Leg Raise:
+// lying along a flat bench, glutes on the seat, head at the end of the pad, one dumbbell held in both palms by
 // the top plate with the arms overhead (pullover stretch) and the legs straight, heels hovering. Pull the dumbbell up over
 // the chest on nearly straight arms while raising both straight legs to vertical; pause; lower the dumbbell back behind
 // the head and the legs back down together, under control. Bilateral. Bench, grip and pullover arc exactly as
@@ -10,7 +10,7 @@ const C = require('./families/b3-chest');
 const H = require('./families/hips');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-lying-bench-pullover-leg-raise', name: 'Dumbbell Lying Bench Pullover Leg Raise', url: 'https://gymvisual.com/videos/24204-dumbbell-lying-bench-pullover-leg-raise-male.html',
+  id: 'dumbbell-lying-bench-pullover-leg-raise', name: 'Dumbbell Lying Bench Pullover Leg Raise', url: '',
   aliases: ['Bench pullover with leg raise', 'Dumbbell pullover leg lift', 'Lying pullover and straight-leg raise'],
   bodyPart: 'Back (lats), waist (abdominals)', secondary: ['Chest', 'Hip flexors', 'Upper arms (triceps, long head)'], equipment: ['Dumbbell (one)', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Compound (shoulder extension plus hip flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

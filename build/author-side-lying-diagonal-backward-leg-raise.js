@@ -1,5 +1,5 @@
-// Side Lying Diagonal Backward Leg Raise (GymVisual #16807; page not readable here, movement from the name and standard
-// coaching): lying on the left side on a mat, legs long and stacked, head on the outstretched left arm, right hand planted
+// Side Lying Diagonal Backward Leg Raise:
+// lying on the left side on a mat, legs long and stacked, head on the outstretched left arm, right hand planted
 // in front of the chest. The straight top leg lifts on a diagonal up and back (hip abduction with extension, toes pointing
 // forward and a little down), pauses, and lowers slowly onto the bottom leg. The pelvis stays stacked and still.
 // Authored on the right (top) leg. Base solve: b7-29 sideBase / stackedStraight.
@@ -8,7 +8,7 @@ const { L, V, r1, clone, H } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'side-lying-diagonal-backward-leg-raise', name: 'Side Lying Diagonal Backward Leg Raise', url: 'https://gymvisual.com/videos/16807-side-lying-diagonal-backward-leg-raise-female.html',
+  id: 'side-lying-diagonal-backward-leg-raise', name: 'Side Lying Diagonal Backward Leg Raise', url: '',
   aliases: ['Side-lying posterior diagonal leg lift', 'Side-lying hip abduction with extension', 'Side-lying diagonal kickback'],
   bodyPart: 'Hips (gluteus medius and maximus)', secondary: ['Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction with extension)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

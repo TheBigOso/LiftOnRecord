@@ -1,5 +1,5 @@
-// Lever VMX Multy Mode Rope Lat Pulldown (GymVisual 11555, animated GIF; movement reference only, the page could not be
-// read, so the movement follows the name and standard coaching): seated under the high pulley of a multi-mode lever /
+// Machine VMX Multy Mode Rope Lat Pulldown:
+// seated under the high pulley of a multi-mode lever /
 // cable station (drawn as a high-pulley tower over a box seat; the machine's thigh pads and lever housing are not
 // modelled), feet flat (planted leg contacts). A triceps rope (cable attachment 'rope', two hands, the rope ends held with
 // a neutral grip, thumbs back, about 16 cm apart) is pulled from the arms long overhead down in front of the face to the
@@ -12,8 +12,8 @@ const EQ = require('./families/equip');
 const F = require('./families/b8-32');
 const ID = 'lever-vmx-multy-mode-rope-lat-pulldown', BASE = 'cable-neutral-grip-lat-pulldown';
 const meta = F.meta({
-  id: ID, name: 'Lever VMX Multy Mode Rope Lat Pulldown', aliases: ['Multi-mode machine rope lat pulldown', 'Rope lat pulldown (lever station)', 'Seated rope pulldown'],
-  ref: F.gv(11555, 'lever-vmx-multy-mode-rope-lat-pulldown', 'Lever VMX Multy Mode Rope Lat Pulldown', 'animated-gifs'),
+  id: ID, name: 'Machine VMX Multy Mode Rope Lat Pulldown', aliases: ['Multi-mode machine rope lat pulldown', 'Rope lat pulldown (lever station)', 'Seated rope pulldown'],
+  ref: F.gv(11555, 'lever-vmx-multy-mode-rope-lat-pulldown', 'Machine VMX Multy Mode Rope Lat Pulldown', 'animated-gifs'),
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Back (mid-back)'], equipment: ['Multi-mode lever / cable station (high pulley, seat)', 'Triceps rope'],
   difficulty: 'Beginner', mechanics: 'Compound (shoulder adduction and extension with elbow flexion)', plane: 'Frontal', laterality: 'Bilateral, symmetric',
   muscles: { target: ['lats*'], synergist: ['biceps*', 'rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'upper_traps*', 'spinal_extensors*'], lengthened: ['lats*'] },

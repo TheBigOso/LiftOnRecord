@@ -1,4 +1,4 @@
-// Diamond Push-up (GymVisual #7571, page not readable; movement from the name): high plank on the balls of the feet with the
+// Diamond Push-up: high plank on the balls of the feet with the
 // hands together under the sternum, thumbs and index fingers touching in a diamond (fingers turned in about 40 degrees);
 // lower as one piece with the elbows travelling back and a little out until the chest is just above the hands, press up.
 // Bilateral. Palms planted (arm contacts, constant targets, palms turned in), feet planted (leg contacts).

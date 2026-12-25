@@ -1,4 +1,4 @@
-// Stick Standing Shoulder Press (GymVisual #20469; page not read, movement from the name and standard coaching): standing
+// Stick Standing Shoulder Press: standing
 // tall, feet hip width (planted), knees soft, a light stick (dowel) held in front of the shoulders (front rack) with an
 // overhand grip a little wider than the shoulders, palms forward, elbows down and slightly in front. Press the stick
 // straight up, the head easing back so the stick passes in front of the face, to straight arms overhead with the stick
@@ -9,7 +9,7 @@ const L = require('./lib');
 const { V, r1, clone } = L;
 const B = require('./families/b7-31');
 const meta = require('./families/b8-28-meta').derive('stick-standing-front-raise', {
-  id: 'stick-standing-shoulder-press', name: 'Stick Standing Shoulder Press', url: 'https://gymvisual.com/videos/20469-stick-standing-shoulder-press-male.html',
+  id: 'stick-standing-shoulder-press', name: 'Stick Standing Shoulder Press', url: '',
   aliases: ['Dowel overhead press', 'PVC pipe shoulder press', 'Stick military press'],
   ex: { bodyPart: 'Shoulders (anterior and lateral deltoid)', secondaryBodyParts: ['Arms (triceps)', 'Upper trapezius', 'Serratus anterior'], mechanics: 'Compound (overhead press)', plane: 'Sagittal',
     muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], synergist: ['triceps_r', 'triceps_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l'] },

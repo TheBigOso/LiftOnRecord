@@ -1,4 +1,4 @@
-// Band One Arm Seated Delt Row (GymVisual #22132, movement reference only; the page could not be read): sitting tall on a
+// Band One Arm Seated Delt Row: sitting tall on a
 // box facing a rack, feet flat (planted leg contacts), left hand on the hip. The band is looped round the upright in line
 // with the right shoulder at shoulder height. From the arm straight forward (palm down) the elbow pulls out and back at
 // shoulder height until it is level with the trunk, the forearm in line with the band (b8-35 rowAt), the shoulder blade

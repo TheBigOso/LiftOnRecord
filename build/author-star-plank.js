@@ -1,4 +1,4 @@
-// Star Plank (GymVisual #17621; page not readable here, movement from the name and standard coaching): side star plank on
+// Star Plank: side star plank on
 // the right hand (the player mirrors). Straight-arm side plank, hand under the shoulder, feet stacked, top hand on the hip;
 // the top arm rises to point at the ceiling and the top leg lifts (hip abduction) into a star, held with steady breathing,
 // then both come back down. Contacts: right hand (wrist IK target; the root solve keeps the shoulder straight above it) and

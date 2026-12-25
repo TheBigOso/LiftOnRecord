@@ -1,5 +1,5 @@
-// Seated Open-up and Under Swing on a Chair (GymVisual #19651; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, feet flat (planted), arms long and reaching forward at shoulder
+// Seated Open-up and Under Swing on a Chair:
+// sitting tall near the front of a chair, feet flat (planted), arms long and reaching forward at shoulder
 // height. The arms open wide out to the sides (palms forward, chest lifting, shoulder blades squeezing), swing back to the
 // front, then swing down and in "under" until the hands meet low in front of the knees, and swing back up to the front.
 // Elbows stay soft and nearly straight; key arm channel sets interpolate in joint space. Bilateral, no load (a gentle
@@ -11,7 +11,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-open-up-and-under-swing-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Open-up and Under Swing on a Chair', aliases: ['Chair open and under arm swing', 'Seated chest opener swing', 'Seated arm open and scoop'],
-  ref: ['19651', 'https://gymvisual.com/videos/19651-seated-open-up-and-under-swing-on-a-chair-male.html', 'Seated Open-up and Under Swing on a Chair', false],
+  ref: ['', '', 'Seated Open-up and Under Swing on a Chair', false],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Upper back'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder horizontal abduction / adduction and flexion / extension)', plane: 'Transverse',
   muscles: { target: ['pec*', 'post_deltoid*'], synergist: ['ant_deltoid*', 'rhomboids_midtrap*', 'lats*', 'lat_deltoid*'], stabilizer: ['serratus*', 'upper_traps*', 'core'], lengthened: ['pec*'] },
   notes: { pec: 'Brings the arms back in to the front and down across the body.', post_deltoid: 'Opens the arms out to the sides.', ant_deltoid: 'Holds the arms up in front.', rhomboids_midtrap: 'Squeezes the shoulder blades together as the arms open.', lats: 'Draws the long arms down for the under swing.', lat_deltoid: 'Holds the arms at shoulder height.', serratus: 'Moves the shoulder blades around the ribcage.', upper_traps: 'Supports the raised arms.', core: 'Keeps the trunk tall.' },

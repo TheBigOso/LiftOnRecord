@@ -1,4 +1,4 @@
-// Weighted Counterbalanced Squat (GymVisual #11221, movement reference only): feet about hip width, a weight plate held by
+// Weighted Counterbalanced Squat: feet about hip width, a weight plate held by
 // its rim at 3 and 9 o'clock with the arms straight out in front at shoulder height. The plate acts as a counterweight, so
 // the trunk stays fairly upright while the hips sit down to a deep squat (knees about 110 degrees), then stand. Feet stay
 // planted. Bilateral. Squat family (build/families/squat.js) with the arms solved on the plate rim (gear-bars.js armTo).
@@ -10,7 +10,7 @@ const GB = require('./families/gear-bars');
 
 const PD = 45, TH = 4, GW = GB.plateGripWidth(PD);
 const meta = M.meta({
-  id: 'weighted-counterbalanced-squat', name: 'Weighted Counterbalanced Squat', url: 'https://gymvisual.com/videos/11221-weighted-counterbalanced-squat-male.html',
+  id: 'weighted-counterbalanced-squat', name: 'Weighted Counterbalanced Squat', url: '',
   aliases: ['Plate counterbalance squat', 'Counterweight squat'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders'], equipment: ['Weight plate'],
   side: 'bilateral',
   muscles: { target: both('quads', 'glute_max'), synergist: both('adductors', 'hamstrings', 'calves'), stabilizer: ['core', ...both('spinal_extensors', 'ant_deltoid', 'upper_traps')] },

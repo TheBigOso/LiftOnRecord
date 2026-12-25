@@ -1,4 +1,4 @@
-// Wide Grip Rear Pull-Up (GymVisual #5115; page not readable here, movement from the name and standard coaching):
+// Wide Grip Rear Pull-Up:
 // behind-the-neck pull-up. Overhand grip well wider than the shoulders (grip points 78 cm apart) on a free-standing
 // pull-up bar. From a dead hang the body rises in front of the bar with the trunk upright and the head tipped forward, so
 // the bar passes behind the head and the upper back of the neck comes up toward it; the elbows drive straight down to
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'wide-grip-rear-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Wide Grip Rear Pull-Up', url: 'https://gymvisual.com/videos/5115-wide-grip-rear-pull-up.html',
+  id: ID, name: 'Wide Grip Rear Pull-Up', url: '',
   aliases: ['Behind-the-neck pull-up', 'Wide-grip behind-neck pull-up', 'Rear pull-up'], bodyPart: 'Back (lats, upper back)', secondary: ['Arms (biceps, forearms)', 'Mid-back (rhomboids, middle trapezius)', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder adduction in the frontal plane, scapular depression and retraction, elbow flexion)', plane: 'Frontal', side: 'bilateral', cam: 'threeQuarter',
   muscles: PULL.muscles, notes: Object.assign({}, PULL.notes, F.notes2({ rhomboids_midtrap: 'Squeeze the shoulder blades together as the elbows come down behind the line of the body (clinical opinion).' })),

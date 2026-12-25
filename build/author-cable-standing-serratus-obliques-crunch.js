@@ -1,4 +1,4 @@
-// Cable Standing Serratus (Obliques) crunch (GymVisual 4166; movement reference only, the page could not be read):
+// Cable Standing Serratus (Obliques) crunch:
 // standing tall, feet about hip width (planted leg contacts), knees soft, side-on to a cable tower with the pulley high on
 // the athlete's right. The right hand holds a D-handle beside the right temple (grip point fixed in the head frame), the
 // left hand rests on the left hip. The pelvis stays still while the trunk crunches down and across to the left (spine
@@ -20,7 +20,7 @@ const M = K.M;
 const ID = 'cable-standing-serratus-obliques-crunch';
 const meta = M.meta({
   id: ID, name: 'Cable Standing Serratus (Obliques) crunch', aliases: ['Standing cable oblique crunch', 'Standing high-cable diagonal crunch', 'Cable standing side crunch (handle at the head)'],
-  ref: K.ref('https://gymvisual.com/videos/4166-cable-standing-serratus-obliques-crunch.html', 'Cable Standing Serratus (Obliques) crunch'),
+  ref: K.ref('', 'Cable Standing Serratus (Obliques) crunch'),
   bodyPart: 'Waist (obliques)', secondary: ['Waist (abdominals)', 'Chest (serratus anterior)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk side bend and flexion)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',
   equipment: ['Cable machine (high pulley)', 'D-handle'],

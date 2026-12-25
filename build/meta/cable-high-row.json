@@ -3,14 +3,6 @@
   "id": "cable-high-row",
   "name": "Cable High Row",
   "aliases": ["Seated cable high row", "High cable row to the chest", "Wide-grip high row", "Cable rear delt high row"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16301",
-   "title": "Cable High Row",
-   "url": "https://gymvisual.com/videos/16301-cable-high-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (upper back and rear deltoid)",
   "secondaryBodyParts": ["Shoulders (rear deltoid)", "Upper arms (biceps)"],
@@ -62,7 +54,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Controlled, about 1 s pull and 2 s return (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Cable High Row, video (movement reference)", "url": "https://gymvisual.com/videos/16301-cable-high-row.html"},
    {"id": "schoenfeld2013", "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)", "url": "https://scholars.nova.edu/en/publications/effect-of-hand-position-on-emg-activity-of-the-posterior-shoulder/"},
    {"id": "oyama2010", "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)", "url": "https://chs.uky.edu/sites/default/files/2023-12/Oyama_2010_Three-Dimensional%20Scapular%20and%20Clavicular%20Kinematics.pdf"}
   ],

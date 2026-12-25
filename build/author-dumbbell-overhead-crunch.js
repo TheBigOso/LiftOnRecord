@@ -1,4 +1,4 @@
-// Dumbbell overhead crunch (GymVisual #1087312, Weighted Dumbbell Crunch (hands overhead)). Bilateral: supine on a mat, knees bent
+// Dumbbell overhead crunch. Bilateral: supine on a mat, knees bent
 // about 90 degrees with the feet flat (planted), arms straight overhead holding one dumbbell by its top plate (grip 'end',
 // both palms on the handle either side, offset as the seated overhead triceps extension). Curl the
 // head, shoulders and shoulder blades off the mat while the arms stay in line with the upper trunk (the long lever makes

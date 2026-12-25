@@ -1,5 +1,5 @@
-// Dumbbell Kroc Row (GymVisual #22536 "Dumbbell Kroc Row (male)"; page not readable here, movement from the name and
-// standard coaching): a heavy, high-rep one-arm row. Staggered stance (left foot forward, right foot back, both planted),
+// Dumbbell Kroc Row:
+// a heavy, high-rep one-arm row. Staggered stance (left foot forward, right foot back, both planted),
 // soft knees, hip hinge with a flat back until the trunk is about 30 degrees above level; the left hand is braced flat on a
 // box / low bench ahead of the left shoulder. The right hand holds a heavy dumbbell (neutral grip) at full stretch, the
 // shoulder blade let forward, and rows it powerfully to the hip with the elbow driving up and back past the trunk; the

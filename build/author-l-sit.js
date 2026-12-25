@@ -1,4 +1,4 @@
-// L-sit (GymVisual #4244; page not readable here, movement from the name and standard coaching): floor L-sit on a mat.
+// L-sit: floor L-sit on a mat.
 // Sit tall with the legs straight and together, hands flat beside the hips (fingers forward, planted contacts). Lock the
 // elbows, push the floor away and pull the shoulders down (clavicle depression to the rig's -10 degree limit): the hips
 // and the straight legs lift off the mat together, legs level, toes pointed; hold 4 s, lower. With the rig's arm length
@@ -57,7 +57,7 @@ set('Elbow', 'setup', `${B.deg(P.elbowAngle(Ws, 'r'))} (hands beside the hips)`)
 set('Shoulder depression', 'setup', 'Neutral'); set('Shoulder depression', 'peak', `Clavicle elevation ${poses.top.ch.sc_r.elevate}° (rig limit -10°)`);
 set('Clearance', 'setup', 'Buttocks and legs on the mat'); set('Clearance', 'peak', `Hips ${r1(CA.minOf(Wt, BUT))} cm, legs ${r1(CA.minOf(Wt, LEGS))} cm off the mat`);
 set('Tempo', 'setup', 'Sit 1 s'); set('Tempo', 'peak', '0.6 s press, 4 s hold, 0.8 s lower, 1.6 s rest');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`L-sit: wrote ${L.write(ex)}  hands=${JSON.stringify(HT)} measure=${JSON.stringify(ex.checks.measure)}\n  ${JSON.stringify(rep)}`);
 for (const n of Object.keys(poses)) { const W = L.fk(poses[n], contacts); console.log(`  ${n.padEnd(5)} y=${poses[n].root.pos[1]} butt=${r1(CA.minOf(W, BUT))} legs=${r1(CA.minOf(W, LEGS))} elbow=${r1(P.elbowAngle(W, 'r'))} sh=${JSON.stringify(poses[n].ch.shoulder_r)} wr=${JSON.stringify(poses[n].ch.wrist_r)}`); }
 CA.guard('l-sit', rep, [CA.minOf(Wt, BUT) < 1.5 && 'hips do not clear the mat', CA.minOf(Wt, LEGS) < 1.5 && 'legs do not clear the mat']);

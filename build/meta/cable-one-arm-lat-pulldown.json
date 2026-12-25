@@ -7,14 +7,6 @@
    "Seated one-arm pulldown (D-handle)",
    "Unilateral lat pulldown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5106",
-   "title": "Cable one arm lat pulldown",
-   "url": "https://gymvisual.com/videos/5106-cable-one-arm-lat-pulldown.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (latissimus dorsi)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5106, Cable one arm lat pulldown, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5106-cable-one-arm-lat-pulldown.html"
-   },
    {
     "id": "lusk2010",
     "title": "Lusk, Hale and Russell 2010, grip width and forearm orientation effects on muscle activity during the lat pull-down (J Strength Cond Res 24(7):1895-1900)",

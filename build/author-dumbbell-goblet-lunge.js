@@ -1,4 +1,4 @@
-// Dumbbell Goblet Lunge (GymVisual #18602; page not readable here, movement from the name and standard coaching): stand
+// Dumbbell Goblet Lunge: stand
 // tall holding one dumbbell upright against the chest, both hands cupping the top plate, elbows down (b3-legs gobletArms,
 // as in the goblet split squat); take a long step forward with the right foot and land heel first while the left
 // heel rolls up onto the ball of the foot; lower until the front knee is about 90 degrees and the back knee is just above
@@ -11,7 +11,7 @@ const B = require('./families/b3-legs');
 const G = require('./families/b6-03');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-lunge', id: 'dumbbell-goblet-lunge', name: 'Dumbbell Goblet Lunge', url: 'https://gymvisual.com/videos/18602-dumbbell-goblet-lunge.html',
+  base: 'dumbbell-lunge', id: 'dumbbell-goblet-lunge', name: 'Dumbbell Goblet Lunge', url: '',
   aliases: ['Goblet lunge', 'Goblet forward lunge', 'Front-loaded dumbbell lunge', 'Dumbbell goblet step lunge'], equipment: ['Dumbbell (one)'],
   muscles: { stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l', 'biceps_r', 'biceps_l'] },
   act: { biceps_r: [0.15, 0.25], biceps_l: [0.15, 0.25] }, notes: { biceps_r: 'Hold the elbows bent under the dumbbell at the chest.', biceps_l: 'Hold the elbows bent under the dumbbell at the chest.', core: 'Braces the trunk upright behind the front-loaded dumbbell.' },
@@ -69,7 +69,7 @@ set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kn
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Dumbbell', 'setup', 'Upright at the sternum, hands cupping the top plate'); set('Dumbbell', 'peak', `Stays at the chest, ≥${db.dbClear} cm from the body and thighs (rig shapes)`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Dumbbell Goblet Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5) { console.error('FAIL: dumbbell passes through the legs or the floor'); process.exitCode = 1; }
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

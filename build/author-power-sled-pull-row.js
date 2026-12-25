@@ -1,4 +1,4 @@
-// Power Sled Pull Row (GymVisual #18599; movement reference only, the page could not be read): facing a power sled (prop
+// Power Sled Pull Row: facing a power sled (prop
 // kind 'sled', type power_sled, style drag: strap handles to the sled's front ring), knees bent and hips hinged a little,
 // holding the handle at waist height. Row: the hands pull from the arms long to beside the waist, elbows driving back,
 // dragging the sled 30 cm toward the body; then short shuffle steps back while the arms reach long again (the hands, and so

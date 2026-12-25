@@ -7,14 +7,6 @@
    "High-to-low band chest press",
    "Band lower chest press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9445",
-   "title": "Band Low Chest Press",
-   "url": "https://gymvisual.com/videos/9445-band-low-chest-press-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (lower, sternal fibres)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Low Chest Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9445-band-low-chest-press-male.html"
-   },
    {
     "id": "rodriguez2020",
     "title": "Rodríguez-Ridao, Antequera-Vique, Martín-Fuentes and Muyor 2020, effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid and triceps brachii during the bench press exercise (Int J Environ Res Public Health 17(19):7339; PMC7579505)",

@@ -25,7 +25,7 @@ h=[f'''<!DOCTYPE html><html><head><meta charset="utf-8"><title>RepRig batch {tag
 h1,h2{{color:#2fd1c0}} table{{border-collapse:collapse;width:100%}} td,th{{border-bottom:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}}
 th{{color:#9aa}} code{{color:#f5c46b}} img{{width:100%;margin:8px 0;border-radius:6px}} .muted{{color:#99a}}</style></head><body>
 <h1>RepRig batch {tag}: {total-int(sys.argv[6]) if len(sys.argv)>6 else total} new exercises</h1>
-<p>Packages {B}-{lo:02d} to {B}-{hi:02d}, built by 20 parallel helpers, every package checked again by a QA helper. All {total} pass the scoped verify checks (contacts, joint limits, grip width, GLB present). GymVisual was used as a link-only reference; no media was copied.</p>
+<p>Packages {B}-{lo:02d} to {B}-{hi:02d}, built by 20 parallel helpers, every package checked again by a QA helper. All {total} pass the scoped verify checks (contacts, joint limits, grip width, GLB present).</p>
 '''+(f'<p><b>Integrator changes:</b> {e(sys.argv[5])}</p>' if len(sys.argv)>5 else '')+f'''<h2>Shared files changed</h2><ul><li><code>package.json</code>: {total} <code>node build/author-&lt;id&gt;.js</code> entries appended to the <code>author</code> script (one line changed).</li>
 <li>New gear plug-ins (new files, existing gear untouched): {', '.join('<code>'+g+'</code>' for r in rows for g in r[3]) or 'none'}</li>
 <li>No existing source file edited. Everything else is new: authors, metas, exercise JSONs, GLBs, <code>build/families/{B}-*.js</code> helpers.</li></ul>

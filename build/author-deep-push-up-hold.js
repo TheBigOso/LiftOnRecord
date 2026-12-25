@@ -1,4 +1,4 @@
-// Deep Push-up Hold (GymVisual #19367, page not readable; movement from the name and standard coaching): the deep
+// Deep Push-up Hold: the deep
 // (deficit) push-up of author-deep-push-up.js with an isometric hold at the bottom: each hand on a low block (15 cm), a
 // little wider than the shoulders, on the balls of the feet, body in one line. Lower until the chest sinks between the
 // blocks below hand level, hold there for about 4 s, then press up. Bilateral. Palms planted on the block tops (arm
@@ -12,7 +12,7 @@ const ID = 'deep-push-up-hold';
 const BLOCK_H = 15, BLOCK = [22, 16], HAND_X = 46, HAND_Z = 33, BOT_CHEST = -3;
 const blocks = ['r', 'l'].map((s) => ({ id: `block_${s}`, kind: 'box', center: [HAND_X + 3, 0, s === 'r' ? HAND_Z : -HAND_Z], size: [BLOCK[0], BLOCK_H, BLOCK[1]] }));
 const meta = S.pushSpec({
-  id: ID, name: 'Deep Push-up Hold', url: 'https://gymvisual.com/videos/19367-deep-push-up-hold-male.html', equipment: ['Body weight', 'Box'], props: blocks,
+  id: ID, name: 'Deep Push-up Hold', url: '', equipment: ['Body weight', 'Box'], props: blocks,
   planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], mechanics: 'Compound (closed-chain horizontal press with an isometric hold in the stretch)',
   aliases: ['Deficit push-up hold', 'Bottom push-up hold on blocks', 'Isometric deep push-up'],
   breathing: ['Breathe in as you lower, keep breathing slowly through the hold, breathe out as you press up.', '4 s hold at the bottom'],

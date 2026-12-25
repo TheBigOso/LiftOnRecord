@@ -1,5 +1,5 @@
-// Barbell Staggered Stance Stiff Legged Deadlift (GymVisual #25346; page not readable here, movement from the name and
-// standard coaching): a B-stance (kickstand) stiff-leg deadlift with a barbell. The right foot is flat and carries most of
+// Barbell Staggered Stance Stiff Legged Deadlift:
+// a B-stance (kickstand) stiff-leg deadlift with a barbell. The right foot is flat and carries most of
 // the weight, its knee nearly straight (soft, about 8-10 degrees); the left foot is set back with its toes about level with
 // the right heel, on the ball of the foot, as a kickstand. Overhand grip just outside the legs (50 cm between the handle
 // centres), bar in front of the thighs. The hips hinge back with a flat back and square hips, the bar sliding down the

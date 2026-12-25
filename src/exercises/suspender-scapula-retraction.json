@@ -11,14 +11,6 @@
       "Suspension scapular row",
       "Strap scap pull"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17984",
-      "title": "Suspender Scapula Retraction",
-      "url": "https://gymvisual.com/videos/17984-suspender-scapula-retraction.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (mid trapezius, rhomboids)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17984, Suspender Scapula Retraction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17984-suspender-scapula-retraction.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

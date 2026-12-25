@@ -1,5 +1,5 @@
-// Kettlebell Goblet Single Leg Split Squat (GymVisual #24123; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): rear-foot-elevated (Bulgarian) split squat with a goblet hold. The
+// Kettlebell Goblet Single Leg Split Squat:
+// rear-foot-elevated (Bulgarian) split squat with a goblet hold. The
 // top of the left foot rests on a flat bench behind, the right foot planted about a leg length ahead; one kettlebell held by
 // the horns against the chest, elbows down. Drop the hips straight down until the front thigh is about parallel, then
 // drive up through the front foot. Both feet planted. Right leg working (the player mirrors). Built from the dumbbell
@@ -7,7 +7,7 @@
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('dumbbell-bulgarian-split-squat', {
-  id: 'kettlebell-goblet-single-leg-split-squat', name: 'Kettlebell Goblet Single Leg Split Squat', url: 'https://gymvisual.com/videos/24123-kettlebell-goblet-single-leg-split-squat.html',
+  id: 'kettlebell-goblet-single-leg-split-squat', name: 'Kettlebell Goblet Single Leg Split Squat', url: '',
   aliases: ['Kettlebell goblet Bulgarian split squat', 'Goblet rear-foot-elevated split squat', 'Kettlebell goblet single-leg squat, rear foot on a bench'],
   exercise: { equipment: ['Kettlebell', 'Flat bench'] },
   labels: ['Set up, kettlebell at the chest', 'Lower', 'Bottom: front thigh about parallel', 'Drive up', 'Top, reset'],

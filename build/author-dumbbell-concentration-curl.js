@@ -1,4 +1,4 @@
-// Dumbbell Concentration Curl (GymVisual #029712): seated on the end of a flat bench, feet wide and flat, trunk leaning
+// Dumbbell Concentration Curl: seated on the end of a flat bench, feet wide and flat, trunk leaning
 // forward from the hips. The back of the right upper arm, just above the elbow, is braced against the inside of the right
 // thigh; the left hand rests on the left thigh. The right forearm curls the dumbbell up toward the right shoulder, short
 // squeeze, slow lower to a straight arm. authoredSide 'right' (the player mirrors for the left arm).

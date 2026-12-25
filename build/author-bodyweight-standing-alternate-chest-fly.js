@@ -1,5 +1,5 @@
-// Bodyweight Standing Alternate Chest Fly (GymVisual #15565, page not readable; movement from the name and standard
-// coaching): standing tall, feet hip width (planted leg contacts), both arms out to the sides at shoulder height, elbows
+// Bodyweight Standing Alternate Chest Fly:
+// standing tall, feet hip width (planted leg contacts), both arms out to the sides at shoulder height, elbows
 // soft, palms forward. The right arm sweeps forward in a wide arc (a fly) until the hand is in front of the chest at the
 // midline, squeezes, and opens back out; then the left arm does the same while the other arm holds out to the side.
 // Bilateral, alternating: each arm is solved on its own from the same right-arm solver (the left spec is z-mirrored), with
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'bodyweight-standing-alternate-chest-fly';
 const meta = S.spec({
-  id: ID, name: 'Bodyweight Standing Alternate Chest Fly', url: 'https://gymvisual.com/videos/15565-bodyweight-standing-alternate-chest-fly-male.html',
+  id: ID, name: 'Bodyweight Standing Alternate Chest Fly', url: '',
   aliases: ['Standing alternating air fly', 'Single-arm bodyweight fly', 'Alternating arm hug'], secondary: ['Shoulders'], plane: 'Transverse', laterality: 'Bilateral, alternating',
   mechanics: 'Isolation (horizontal shoulder adduction, one arm at a time)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*'], stabilizer: ['lat_deltoid*', 'post_deltoid*', 'core'] },
@@ -45,7 +45,7 @@ for (const [n, u] of [['r1', 0.3], ['r2', 0.6], ['r3', 0.85], ['rIn', 1], ['rHol
 for (const [n, u] of [['l1', 0.3], ['l2', 0.6], ['l3', 0.85], ['lIn', 1], ['lHold', 0.98]]) keys[n] = { sc: sc(0), scL: sc(u), r: arm(0), l: left(u) };
 const { poses, errs } = S.solveKeys(base, keys, contacts);
 const P = meta.timeline.phases.map((p) => p.end), D = meta.timeline.duration, at = (a, b, f) => a + (b - a) * f;
-const sweep = (t0, t1, s) => [[at(t0, t1, 0.3), `${s}1`], [at(t0, t1, 0.55), `${s}2`], [at(t0, t1, 0.78), `${s}3`], [t1 - 0.25, `${s}In`], [t1, `${s}Hold`]];
+const sweep = (t0, t1, s) => [[at(t0, t1, 0.25), `${s}1`], [at(t0, t1, 0.45), `${s}2`], [at(t0, t1, 0.62), `${s}3`], [t1 - 0.25, `${s}In`], [t1, `${s}Hold`]];
 const back = (t0, t1, s) => [[at(t0, t1, 0.22), `${s}3`], [at(t0, t1, 0.45), `${s}2`], [at(t0, t1, 0.7), `${s}1`], [t1, 'out']];
 const frames = [[0, 'out'], [P[0], 'out'], ...sweep(P[0], P[1], 'r'), ...back(P[1], P[2], 'r'), ...sweep(P[2], P[3], 'l'), ...back(P[3], P[4], 'l'), [D, 'out']];
 const { ex, sw, clr } = S.standingModule(meta, contacts, poses, S.kf(frames));

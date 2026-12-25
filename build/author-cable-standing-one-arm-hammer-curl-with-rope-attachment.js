@@ -1,5 +1,5 @@
-// Cable Standing One Arm Hammer Curl with Rope Attachment (GymVisual 21220; movement reference only, the page could not be
-// read, so the movement follows the name and standard coaching): standing tall facing a low pulley, feet about hip width
+// Cable Standing One Arm Hammer Curl with Rope Attachment:
+// standing tall facing a low pulley, feet about hip width
 // (planted leg contacts), knees soft, left hand on the hip. The right fist holds one end of a short triceps rope (single
 // rope, gear g3-bars 'rope1': the cable runs to the fist, the tail hangs past the little finger) with a neutral grip, thumb
 // forward. The upper arm stays pinned at the side while the elbow bends from nearly straight to about 135 degrees, the

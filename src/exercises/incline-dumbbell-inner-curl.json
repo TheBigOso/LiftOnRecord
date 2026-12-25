@@ -19,14 +19,6 @@
       "Incline out-curl",
       "Incline curl with arms out"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "032212",
-      "title": "Dumbbell Incline Inner Biceps Curl",
-      "url": "https://gymvisual.com/videos/907-dumbbell-incline-inner-biceps-curl.html",
-      "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Bench, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "equipment": [
       "Dumbbell",
       "Adjustable bench"
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #032212, Dumbbell Incline Inner Biceps Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/907-dumbbell-incline-inner-biceps-curl.html"
-      },
       {
         "id": "oliveira2009",
         "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29; PMC3737788)",

@@ -11,14 +11,6 @@
       "Single-arm banded side raise",
       "Band unilateral lateral raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19261",
-      "title": "Resistance Band Standing Single Arm Lateral Raise",
-      "url": "https://gymvisual.com/videos/19261-resistance-band-standing-single-arm-lateral-raise-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (lateral deltoid)",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19261, Resistance Band Standing Single Arm Lateral Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19261-resistance-band-standing-single-arm-lateral-raise-male.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

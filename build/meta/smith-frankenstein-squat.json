@@ -7,14 +7,6 @@
    "Smith zombie squat",
    "Smith hands-free front squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22818",
-   "title": "Smith Frankenstein Squat",
-   "url": "https://gymvisual.com/videos/22818-smith-frankenstein-squat.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -178,11 +170,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22818, Smith Frankenstein Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22818-smith-frankenstein-squat.html"
-   },
    {
     "id": "frontsquat2009",
     "title": "Gullett, Tillman, Gutierrez & Chow 2009, a biomechanical comparison of back and front squats in healthy trained individuals (J Strength Cond Res 23(1):284-292; PubMed 19002072)",

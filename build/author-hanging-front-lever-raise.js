@@ -1,5 +1,5 @@
-// Hanging Front Lever Raise (GymVisual 17628; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching, read as the calisthenics "front lever raise"): on a pull-up bar (overhand grip, hands
+// Hanging Front Lever Raise:
+// on a pull-up bar (overhand grip, hands
 // about shoulder width), from a front lever (body straight, horizontal, face up) the athlete keeps the arms and body
 // straight and pulls the arms down toward the hips to raise the body up to an inverted hang (feet above the bar, body
 // just in front of it), then lowers back to the horizontal lever under control. Hands planted on the bar; each key solves

@@ -1,4 +1,4 @@
-// Suspender Spiderman Push-up (GymVisual #16265; page not readable here, movement from the name and standard coaching):
+// Suspender Spiderman Push-up:
 // feet in suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js 'cradle'), hands planted a
 // little wider than the shoulders: a high plank with the feet about 50 cm off the floor. Lower into a push-up while the
 // right knee swings out and up toward the right elbow (hip flexed and abducted, the foot staying in its cradle and

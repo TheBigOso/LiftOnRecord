@@ -1,5 +1,5 @@
-// Hand Opposite Knee Crunch (GymVisual animated GIF #1969; page not readable here, movement from the name and standard
-// coaching): supine on a mat, knees bent about 90 degrees with the feet flat (planted), arms long on the mat by the sides.
+// Hand Opposite Knee Crunch:
+// supine on a mat, knees bent about 90 degrees with the feet flat (planted), arms long on the mat by the sides.
 // Curl the head and shoulders up and turn the upper trunk so the straight right arm reaches across to touch the outside
 // of the left knee; lower with control, then reach the left hand to the right knee. The low back and pelvis stay down;
 // the resting arm stays on the mat. Bilateral, alternating (the left rep is the mirror of the right). Lying base and
@@ -13,7 +13,7 @@ const F38 = require('./families/b7-38');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'hand-opposite-knee-crunch', name: 'Hand Opposite Knee Crunch', url: 'https://gymvisual.com/animated-gifs/1969-hand-opposite-knee-crunch.html',
+  id: 'hand-opposite-knee-crunch', name: 'Hand Opposite Knee Crunch', url: '',
   aliases: ['Cross-body reach crunch', 'Hand to opposite knee curl-up', 'Diagonal reach crunch'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: [], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Trunk flexion with rotation (diagonal curl-up)', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides', side: 'bilateral',

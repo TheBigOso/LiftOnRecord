@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-seated-one-leg-squat",
-  "name": "Lever Seated One Leg Squat",
+  "name": "Machine Seated One Leg Squat",
   "aliases": [
    "Seated single-leg machine squat",
    "One-leg seated squat machine",
    "Reclined machine single-leg squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3437",
-   "title": "Lever Seated One Leg Squat",
-   "url": "https://gymvisual.com/animated-gifs/3437-lever-seated-one-leg-squat.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3437, Lever Seated One Leg Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3437-lever-seated-one-leg-squat.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

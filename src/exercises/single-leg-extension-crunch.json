@@ -11,14 +11,6 @@
       "Alternating seated leg extension crunch",
       "Seated one-leg tuck and extend"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17639",
-      "title": "Single Leg Extension Crunch",
-      "url": "https://gymvisual.com/videos/17639-single-leg-extension-crunch-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17639, Single Leg Extension Crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17639-single-leg-extension-crunch-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

@@ -1,4 +1,4 @@
-// Hanging L Sit (GymVisual #25633; page not readable here, movement from the name and standard coaching): isometric
+// Hanging L Sit: isometric
 // hold in a dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. Set the
 // shoulders, raise the straight legs together until they are level with the hips (an L), and hold with the toes
 // pointed and the pelvis braced; lower slowly without swinging. Bilateral. Hands planted on the bar; root solved per key
@@ -10,7 +10,7 @@ const C = require('./families/b8-62');
 
 const ID = 'hanging-l-sit';
 const meta = F.meta({
-  id: ID, name: 'Hanging L Sit', url: 'https://gymvisual.com/videos/25633-hanging-l-sit.html',
+  id: ID, name: 'Hanging L Sit', url: '',
   aliases: ['Hanging L-sit hold', 'L-hang', 'Hanging L hold'], bodyPart: 'Waist (abs, hip flexors)', secondary: ['Hip flexors and quads', 'Forearms (grip)', 'Lats and shoulders (hang)'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Isometric (hip flexion held at 90 degrees in a hang)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['core', ...F.both('hip_flexors')], synergist: F.both('obliques', 'quads'), stabilizer: F.both('lats', 'forearm_flexors', 'rhomboids_midtrap', 'serratus', 'triceps'), lengthened: F.both('hamstrings') },

@@ -1,5 +1,5 @@
-// Barbell Pin Squat (GymVisual #21374, movement reference only; page not readable here, movement from the name and
-// standard coaching): high-bar back squat inside a power rack with the safety pins set at the bottom position (about
+// Barbell Pin Squat:
+// high-bar back squat inside a power rack with the safety pins set at the bottom position (about
 // parallel). Bar on the upper traps, hands about 80 cm apart, feet a little wider than the hips, toes out. 2 s down until
 // the bar settles on the pins, a dead stop of about 1 s with the bar resting on them (brace held, no bounce), then drive
 // up from the dead stop. Cloned from author-barbell-full-squat.js (squat family, barbell.js arms, bar fixed in the spine_t6

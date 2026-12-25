@@ -1,4 +1,4 @@
-// Barbell Split Clean (GymVisual #11627; page not readable here, movement from the name and standard coaching): a clean from
+// Barbell Split Clean: a clean from
 // the floor caught in a split. Feet hip width (toes out 8 degrees), overhand grip 58 cm between the handle centres. First
 // pull from the floor to above the knees with the back angle held; jump (hips, knees and ankles extend onto the balls of the
 // feet with a shrug), the bar rising close to the body with the elbows high; the feet leave the floor briefly (no planted

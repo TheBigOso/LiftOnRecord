@@ -1,4 +1,4 @@
-// Single Arm Hanging Toes to Bar (GymVisual #24227; page not readable here, movement from the name and standard coaching):
+// Single Arm Hanging Toes to Bar:
 // hang from the pull-up bar with the right hand only (overhand, shoulder engaged), left arm by the side; raise the straight
 // legs, curling the pelvis and flexing the spine, until the toes come up toward the bar; lower under control; two reps.
 // Pull-up bar, right-hand grip and hang from author-hanging-straight-leg-raise.js (left hand released). Each key is

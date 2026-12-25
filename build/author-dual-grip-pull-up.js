@@ -1,4 +1,4 @@
-// Dual grip Pull-up (GymVisual #21871; page not readable here, movement from the name and standard coaching): mixed grip
+// Dual grip Pull-up: mixed grip
 // on a free-standing pull-up bar, right hand overhand and left hand underhand, hands about shoulder width (grip points
 // 46 cm apart). Dead hang, set the shoulder blades, pull until the chin clears the bar keeping the body square, lower to a
 // full hang. Authored with the right hand overhand (the player mirrors it); switch hands from set to set. Hands planted
@@ -9,7 +9,7 @@ const { B, PULL } = F;
 
 const ID = 'dual-grip-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Dual grip Pull-up', url: 'https://gymvisual.com/videos/21871-dual-grip-pull-up-male.html',
+  id: ID, name: 'Dual grip Pull-up', url: '',
   aliases: ['Mixed-grip pull-up', 'Alternating-grip pull-up', 'Over-under grip pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Compound (shoulder extension and adduction, scapular depression, elbow flexion)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter',
   muscles: PULL.muscles, notes: PULL.notes, breathing: PULL.breathing, rx: Object.assign({}, PULL.rx, { reps: '5-10 per grip' }),

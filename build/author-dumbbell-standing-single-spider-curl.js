@@ -1,4 +1,4 @@
-// Dumbbell Standing Single Spider Curl (GymVisual #14476; page not read, movement from the name): standing, feet hip width
+// Dumbbell Standing Single Spider Curl: standing, feet hip width
 // and planted, knees soft, hinged forward at the hips with a flat back until the trunk is about 65 degrees from vertical,
 // the left hand braced on the left thigh just above the knee. One dumbbell in the right hand; the right arm hangs straight
 // down from the shoulder, palm forward (the spider-curl arm position, upper arm vertical). Curl the dumbbell toward the
@@ -14,7 +14,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-standing-single-spider-curl', name: 'Dumbbell Standing Single Spider Curl', url: 'https://gymvisual.com/videos/14476-dumbbell-standing-single-spider-curl.html',
+  id: 'dumbbell-standing-single-spider-curl', name: 'Dumbbell Standing Single Spider Curl', url: '',
   aliases: ['Standing one-arm spider curl', 'Bent-over single-arm spider curl', 'Hinged one-arm hanging curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Lower back (isometric)', 'Hamstrings (isometric)'], equipment: ['Dumbbell'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

@@ -1,4 +1,4 @@
-// Rocky Pull-up Pulldown (GymVisual 16053, movement reference only; page not readable at authoring time): "Rocky"
+// Rocky Pull-up Pulldown: "Rocky"
 // pull-ups on a free-standing pull-up bar, wide overhand grip (grip points 64 cm apart). One rep in front of the bar (chin
 // over the bar, chest toward it), lower to a full hang, then one rep behind the neck (body forward under the bar, head
 // tilted a little forward, elbows straight down by the sides, bar level with the base of the neck), lower to a full hang.

@@ -1,4 +1,4 @@
-// Tip Toe Glute Bridge (GymVisual #20842; page not readable here, movement from the name and standard coaching): supine
+// Tip Toe Glute Bridge: supine
 // glute bridge with the heels lifted, on the balls of both feet (feet planted with leg contacts at a world foot
 // orientation pitched 26 degrees toes-down, ankle height set so the forefoot rests on the mat). Press through the balls
 // of the feet and lift the hips until knees, hips and shoulders line up, squeeze, lower; the heels stay up throughout,
@@ -9,7 +9,7 @@ const { L, Q, H, X, r1, deg, clone } = B;
 const G = require('./families/gear-g3attach');
 
 const meta = B.bm({
-  id: 'tip-toe-glute-bridge', name: 'Tip Toe Glute Bridge', url: 'https://gymvisual.com/videos/20842-tip-toe-glute-bridge-female.html',
+  id: 'tip-toe-glute-bridge', name: 'Tip Toe Glute Bridge', url: '',
   aliases: ['Glute bridge on the toes', 'Heels-up glute bridge', 'Tiptoe hip bridge'],
   mechanics: 'Isolation (hip extension) with isometric ankle plantarflexion', secondary: ['Thighs (quadriceps)', 'Calves', 'Core'],
   muscles: { target: ['glute_max*'], synergist: ['quads*', 'hamstrings*', 'calves*'], stabilizer: ['core', 'glute_med*', 'spinal_extensors*'] },

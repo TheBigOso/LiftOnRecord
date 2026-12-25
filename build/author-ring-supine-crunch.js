@@ -1,4 +1,4 @@
-// Ring Supine Crunch (GymVisual #15625; page not readable here, movement from the name and standard coaching): lying on
+// Ring Supine Crunch: lying on
 // the back on a mat, both feet in ring foot cradles (one strap per foot from a bar above; src/gear/g3-bars.js 'cradle'),
 // legs straight and raised about 40 degrees, arms long beside the body. Curl the head and shoulders up off the mat,
 // reaching the hands toward the knees, hold briefly, uncurl slowly. The pelvis and legs stay still, so the straps hang

@@ -1,11 +1,11 @@
-// Lever Pronated Grip Seated Row (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on a lever row machine (prop kind
+// Machine Pronated Grip Seated Row (plate loaded): seated on a lever row machine (prop kind
 // 'lever_machine', type seated_row re-fitted: iso-lateral arms on a pivot ahead of the athlete, chest pad), feet flat, chest
 // on the pad. Palms down on horizontal handles: from the arms reaching forward both handles are rowed back along the lever arc to the lower chest, elbows travelling back at about 45 degrees from the trunk, shoulder blades squeezed, then returned.
 // Bilateral, right arm solved on the arc and mirrored. Family build/families/b8-05.js (row).
 const B = require('./families/b8-05');
 const m = B.meta({
-  id: 'lever-pronated-grip-seated-row-plate-loaded', name: "Lever Pronated Grip Seated Row (plate loaded)", base: 'cable-seated-wide-grip-row',
-  url: 'https://gymvisual.com/videos/13282-lever-pronated-grip-seated-row-plate-loaded.html',
+  id: 'lever-pronated-grip-seated-row-plate-loaded', name: "Machine Pronated Grip Seated Row (plate loaded)", base: 'cable-seated-wide-grip-row',
+  url: '',
   aliases: ["Plate-loaded seated row, overhand grip","Iso-lateral seated row (palms down)","Machine pronated-grip row"],
   equipment: ["Plate-loaded seated row machine (iso-lateral lever arms, chest pad, horizontal handles)","Weight plates"],
   measure: { name: 'hipFlexion', min: 70, max: 100 },

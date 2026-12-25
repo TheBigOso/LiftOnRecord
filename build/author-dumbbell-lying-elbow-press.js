@@ -1,4 +1,4 @@
-// Dumbbell Lying Elbow Press (GymVisual #22771; page not readable here, movement from the name and standard coaching): the
+// Dumbbell Lying Elbow Press: the
 // Tate-style elbow press. Lying face up on a flat 42 cm bench, feet flat (planted). A dumbbell in each hand over the chest
 // with an overhand grip (palms toward the feet, handles in one line across the body). The elbows bend and flare out to the
 // sides while the forearms fold in toward the midline, lowering the inner ends of the dumbbells to just above the chest;

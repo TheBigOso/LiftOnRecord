@@ -11,14 +11,6 @@
       "Floor angels",
       "Lying W to Y slide"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20218",
-      "title": "Lying Arms Slide (male)",
-      "url": "https://gymvisual.com/videos/20218-lying-arms-slide-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (rotator cuff, scapular muscles)",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20218, Lying Arms Slide (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/20218-lying-arms-slide-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

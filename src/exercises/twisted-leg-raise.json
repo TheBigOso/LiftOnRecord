@@ -11,14 +11,6 @@
       "Rotating leg raise",
       "Side-to-side lying leg raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14523",
-      "title": "Twisted Leg Raise",
-      "url": "https://gymvisual.com/videos/14523-twisted-leg-raise.html",
-      "listing": "Video (movement reference only. The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, hip flexors)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14523, Twisted Leg Raise, video (movement reference only)",
-        "url": "https://gymvisual.com/videos/14523-twisted-leg-raise.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

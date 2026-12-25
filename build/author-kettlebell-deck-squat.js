@@ -1,5 +1,5 @@
-// Kettlebell Deck Squat (GymVisual #8878; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): one kettlebell held by the horns against the chest (goblet). Squat all the way down, sit
+// Kettlebell Deck Squat:
+// one kettlebell held by the horns against the chest (goblet). Squat all the way down, sit
 // the hips back to the floor and roll back onto the upper back with the knees tucked toward the chest and the chin tucked,
 // then roll forward with momentum, plant the feet back under the hips and drive up out of the deep squat to standing.
 // Feet planted in the squat (IK contacts at weight 1); during the roll the legs are drawn from their channels (contacts at
@@ -11,7 +11,7 @@ const F = require('./families/squat');
 const B = require('./families/b8-39');
 const { D, T, CB } = B;
 const meta = D.mkMeta('kettlebell-goblet-pulse-squat', {
-  id: 'kettlebell-deck-squat', name: 'Kettlebell Deck Squat', url: 'https://gymvisual.com/animated-gifs/8878-kettlebell-deck-squat.html',
+  id: 'kettlebell-deck-squat', name: 'Kettlebell Deck Squat', url: '',
   aliases: ['Goblet deck squat', 'Kettlebell rock-back squat', 'Squat to roll-back with a kettlebell'],
   exercise: { type: 'Strength and mobility (deep squat with a roll back)', bodyPart: 'Thighs, hips, back and waist', secondaryBodyParts: ['Hips (glutes)', 'Waist (abdominals, hip flexors)', 'Back'],
     mechanics: 'Compound (deep squat, controlled roll onto the back, roll up and stand)', difficulty: 'Intermediate',

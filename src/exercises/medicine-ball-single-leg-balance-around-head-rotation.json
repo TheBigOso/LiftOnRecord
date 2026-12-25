@@ -11,14 +11,6 @@
       "One-leg ball halo",
       "Balance halo with medicine ball"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22178",
-      "title": "Medicine Ball Single Leg Balance Around Head Rotation",
-      "url": "https://gymvisual.com/videos/22178-medicine-ball-single-leg-balance-around-head-rotation.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22178, Medicine Ball Single Leg Balance Around Head Rotation, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22178-medicine-ball-single-leg-balance-around-head-rotation.html"
-      },
       {
         "id": "behm2010",
         "title": "Behm, Drinkwater, Willardson and Cowley 2010, the use of instability to train the core musculature (Appl Physiol Nutr Metab 35(1):91-108)",

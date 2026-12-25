@@ -1,4 +1,4 @@
-// Half Squat Side Reach (GymVisual 15140, movement reference only; bodyweight): stand with the feet a little wider than the
+// Half Squat Side Reach: stand with the feet a little wider than the
 // hips, toes slightly out, hands together in front of the chest. Sit back into a half squat (knees about 70 degrees) and at
 // the same time reach both arms out to the right at about shoulder height, the chest turning about 30 degrees toward the
 // hands and the eyes following them; stand back up as the hands return to the chest, then repeat to the left. Both feet stay

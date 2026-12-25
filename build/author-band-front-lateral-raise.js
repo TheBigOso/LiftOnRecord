@@ -1,5 +1,5 @@
-// Band Front Lateral Raise (GymVisual #9226, Band front lateral raise; movement reference only, the page could not be read
-// here, so the movement follows the name): a raise on the diagonal between a front raise and a lateral raise. Standing
+// Band Front Lateral Raise:
+// a raise on the diagonal between a front raise and a lateral raise. Standing
 // tall on the middle of the band, feet about hip width (planted leg contacts), knees soft, one band end under the ball of
 // each foot. Hands start in front of the thighs, thumbs forward; the straight arms (soft elbows) rise forward and out,
 // about 55 degrees in front of the frontal plane (halfway between the front raise at 80-90 and the scapular-plane lateral

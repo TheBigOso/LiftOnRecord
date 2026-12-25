@@ -1,5 +1,5 @@
-// Band Standing Single Arm Biceps Curl (GymVisual #15535; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): standing tall, feet about hip width (planted leg contacts), the
+// Band Standing Single Arm Biceps Curl:
+// standing tall, feet about hip width (planted leg contacts), the
 // band looped under the ball of the right foot (anchorJoint toe_r) with its handle in the right hand. Supinated grip (palm
 // forward and up); the right arm curls with the elbow by the side, short squeeze at the top where the band is most
 // stretched, slow lower. The left arm hangs relaxed at the side. Unilateral, right side authored (the player mirrors it).
@@ -11,7 +11,7 @@ const C = require('./families/b3-curls');
 const L = require('./lib');
 
 const meta = D.mkMeta('band-standing-hammer-curl', {
-  id: 'band-standing-single-arm-biceps-curl', name: 'Band Standing Single Arm Biceps Curl', url: 'https://gymvisual.com/videos/15535-band-standing-single-arm-biceps-curl-male.html',
+  id: 'band-standing-single-arm-biceps-curl', name: 'Band Standing Single Arm Biceps Curl', url: '',
   aliases: ['Single-arm band curl', 'One-arm resistance band curl', 'Standing band curl, one arm'],
   oneSide: true,
   exercise: { bodyPart: 'Upper arms (biceps)', secondaryBodyParts: ['Forearms'], laterality: 'Unilateral (right arm authored; switch sides)', authoredSide: 'right', muscles: { target: ['biceps_r'], synergist: ['forearm_extensors_r', 'forearm_flexors_r'], stabilizer: ['ant_deltoid_r', 'core'] } },

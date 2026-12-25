@@ -1,4 +1,4 @@
-// Single-Arm Lying Dumbbell Triceps Extension (GymVisual #036212, Dumbbell One Arm Triceps Extension on bench): lying on a
+// Single-Arm Lying Dumbbell Triceps Extension: lying on a
 // flat bench, glutes on the seat, upper back and head on the pad, feet planted (leg contacts). One dumbbell in the right
 // hand, palm facing in (neutral handle grip). The right upper arm stays vertical over the shoulder (constant shoulder
 // channels) while the elbow bends, lowering the dumbbell beside the head, then straightens. The left hand rests on the

@@ -11,14 +11,6 @@
       "Isometric heel raise",
       "Tiptoe hold"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22391",
-      "title": "Bodyweight Isometric Calf Raise Hold",
-      "url": "https://gymvisual.com/videos/22391-bodyweight-isometric-calf-raise-hold-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [
@@ -146,13 +138,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22391, Bodyweight Isometric Calf Raise Hold, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22391-bodyweight-isometric-calf-raise-hold-male.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness, tingling or giving-way occurs.",

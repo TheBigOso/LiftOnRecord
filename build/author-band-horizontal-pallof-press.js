@@ -1,5 +1,5 @@
-// Band Horizontal Pallof Press (GymVisual 9299, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Standing side-on to a rack upright with the band tied round it at chest
+// Band Horizontal Pallof Press.
+// Standing side-on to a rack upright with the band tied round it at chest
 // height on the athlete's right (authored right; the player mirrors for the left). Feet about shoulder width, knees soft
 // (planted leg contacts). Both hands hold the band handle together against the middle of the chest (two-hand band with
 // an anchor: two strands from the upright to the hands), press straight out to arm's length, hold square, return. The

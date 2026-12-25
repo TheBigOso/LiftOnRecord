@@ -1,4 +1,4 @@
-// Cable Hip Abduction, standing (GymVisual #087912, Cable hip abduction (version 2)): an ankle strap on the right ankle,
+// Cable Hip Abduction, standing: an ankle strap on the right ankle,
 // clipped to a low pulley on the athlete's left. Stand tall on the left leg (planted contact), hands on the hips, the
 // strapped leg straight and slightly forward so the cable runs in front of the stance shin. The right leg sweeps out to
 // the side to about 35 degrees of hip abduction with the toes forward, pauses, and returns slowly against the cable. The

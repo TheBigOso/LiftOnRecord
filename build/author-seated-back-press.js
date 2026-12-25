@@ -1,5 +1,5 @@
-// Seated Back Press (GymVisual #20125; page not readable here, movement from the name and standard coaching; taken as
-// the seated goalpost press-back): sitting tall on the end of a flat bench, feet flat. Arms in a goalpost: upper arms
+// Seated Back Press:
+// sitting tall on the end of a flat bench, feet flat. Arms in a goalpost: upper arms
 // out to the sides at shoulder height, elbows bent 90 degrees, forearms vertical, palms forward. The elbows and hands
 // press back a few cm as the shoulder blades squeeze together, hold, release. Bilateral, body weight. Feet planted;
 // arm keys in the trunk frame (b7-23.js armKey); the seat is a flat bench (b4-shoulders3 seatedFlat).

@@ -1,4 +1,4 @@
-// Cable Wide Grip Rear Pulldown Behind Neck (GymVisual 2859; movement reference only, page not readable): seated tall on a
+// Cable Wide Grip Rear Pulldown Behind Neck: seated tall on a
 // box under a high pulley, feet flat on the floor (planted leg contacts). Both hands hold a long lat bar with a wide
 // overhand grip (hands about 76 cm apart). With the head tipped forward, the bar is pulled down behind the head to the
 // base of the neck as the elbows drive down and out to the sides and the shoulder blades draw down and together; then the
@@ -9,7 +9,7 @@ const { K, L, V, B, r1 } = P;
 
 const ID = 'cable-wide-grip-rear-pulldown-behind-neck';
 const meta = P.meta({
-  id: ID, name: 'Cable Wide Grip Rear Pulldown Behind Neck', url: 'https://gymvisual.com/videos/2859-cable-wide-grip-rear-pulldown-behind-neck.html',
+  id: ID, name: 'Cable Wide Grip Rear Pulldown Behind Neck', url: '',
   aliases: ['Behind-the-neck lat pulldown', 'Wide-grip rear lat pulldown', 'Behind-neck pulldown'],
   bodyPart: 'Back (lats, mid back)', secondary: ['Upper arms (biceps)', 'Shoulders (rear)'], equipment: ['Cable machine (high pulley)', 'Long lat bar', 'Box or bench seat'],
   mechanics: 'Compound (pull)', plane: 'Frontal', difficulty: 'Advanced',

@@ -1,4 +1,4 @@
-// Cable Standing Wrist Roll (GymVisual 15746; movement reference only, page not readable): standing facing a low pulley,
+// Cable Standing Wrist Roll: standing facing a low pulley,
 // feet hip width and knees soft (planted leg contacts), a straight bar on the cable held overhand about shoulder width
 // with the arms straight out in front a little below shoulder height. The arms stay still while the wrists roll the bar
 // like a wrist roller, one hand bending back while the other bends down, then the other way. Bilateral (alternating
@@ -9,7 +9,7 @@ const { L, V, r1, clone, K } = X;
 
 const ID = 'cable-standing-wrist-roll';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Wrist Roll', url: 'https://gymvisual.com/videos/15746-cable-standing-wrist-roll.html',
+  id: ID, name: 'Cable Standing Wrist Roll', url: '',
   aliases: ['Cable wrist roller', 'Standing cable bar wrist roll', 'Alternating cable wrist flexion and extension'],
   bodyPart: 'Forearms (wrist flexors and extensors)', secondary: ['Shoulders (isometric)'], equipment: ['Cable machine (low pulley)', 'Straight bar'],
   difficulty: 'Beginner', mechanics: 'Isolation (wrist)', plane: 'Sagittal', laterality: 'Bilateral, alternating',

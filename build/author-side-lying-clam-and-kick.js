@@ -1,4 +1,4 @@
-// Side Lying Clam and Kick (GymVisual #16611; page not readable here, movement from the name and standard coaching):
+// Side Lying Clam and Kick:
 // lying on the left side on a mat, head on the outstretched left arm, right hand planted in front of the chest, hips
 // flexed about 45 degrees and knees about 90 degrees, knees and feet stacked. One clam (top knee opens about 40 degrees with
 // the feet together, closes), then the kick: the top leg straightens out long, hovering just above the bottom leg at hip
@@ -8,7 +8,7 @@ const F = require('./families/b7-29');
 const { L, V, Q, r1, clone, H } = F;
 
 const meta = F.meta({
-  id: 'side-lying-clam-and-kick', name: 'Side Lying Clam and Kick', url: 'https://gymvisual.com/videos/16611-side-lying-clam-and-kick-male.html',
+  id: 'side-lying-clam-and-kick', name: 'Side Lying Clam and Kick', url: '',
   aliases: ['Clamshell and kick', 'Side-lying clam to leg extension', 'Clam and kick-out'],
   bodyPart: 'Hips (gluteus medius)', secondary: ['Glutes (gluteus maximus)', 'Thighs (quadriceps)', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction and external rotation, knee extension)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

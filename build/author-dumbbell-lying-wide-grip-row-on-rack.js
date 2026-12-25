@@ -1,5 +1,5 @@
-// Dumbbell Lying Wide Grip Row on Rack (GymVisual #12201; page not readable here, movement from the name and standard
-// coaching): lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the pad, chin
+// Dumbbell Lying Wide Grip Row on Rack:
+// lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the pad, chin
 // past the end, legs straight along the pad (b6-02 proneOnPad, as in the barbell lying row on rack). A dumbbell in each
 // hand with a pronated grip (palms toward the feet, handles across the body) hangs under the shoulders; the elbows pull up
 // and out wide (about 60-70 degrees from the trunk) until the upper arms are about level with the back, shoulder blades
@@ -14,7 +14,7 @@ const EQ = require('./families/equip');
 const G = require('./families/b6-03');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'barbell-lying-row-on-rack', id: 'dumbbell-lying-wide-grip-row-on-rack', name: 'Dumbbell Lying Wide Grip Row on Rack', url: 'https://gymvisual.com/animated-gifs/12201-dumbbell-lying-wide-grip-row-on-rack.html',
+  base: 'barbell-lying-row-on-rack', id: 'dumbbell-lying-wide-grip-row-on-rack', name: 'Dumbbell Lying Wide Grip Row on Rack', url: '',
   aliases: ['Dumbbell wide-grip bench row on a rack', 'Prone wide dumbbell row on a high bench', 'Dumbbell seal row, wide grip', 'Chest-supported wide-grip dumbbell row (high bench)'],
   equipment: ['Dumbbell (pair)', 'Flat bench', 'Power rack'],
   muscles: { target: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'post_deltoid_r', 'post_deltoid_l'], synergist: ['lats_r', 'lats_l', 'biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l', 'infraspinatus_r', 'infraspinatus_l'] },
@@ -55,7 +55,7 @@ const rk = EQ.rack({ x: r1(W0.shoulder_r.p[0] - 30), depth: 120, height: 210, wi
 const props = [bench.prop, rk.prop, B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: [],
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['pelvis', 'knee_r', 'knee_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen', 'quad_r', 'quad_l', 'thigh_r', 'thigh_l', 'pelvis', 'buttock_r', 'buttock_l', 'shank_r', 'shank_l', 'calf_r', 'calf_l', 'foot_r', 'foot_l'] });
 const set = H_set(ex);

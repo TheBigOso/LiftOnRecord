@@ -1,4 +1,4 @@
-// Cable Standing One Leg Calf Raise (GymVisual #16272; movement reference only, the page could not be read): standing
+// Cable Standing One Leg Calf Raise: standing
 // on the right foot facing a wall-mounted low pulley, a D-handle in the right hand (neutral grip, arm hanging) on the
 // cable from the pulley in front of the right foot, so the cable pulls down and forward; left fingertips resting on the
 // wall for balance (planted hand contact), left knee bent with the foot lifted behind. The right foot rolls up onto the
@@ -16,7 +16,7 @@ const EQ = require('./families/equip');
 
 const ID = 'cable-standing-one-leg-calf-raise';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing One Leg Calf Raise', url: 'https://gymvisual.com/videos/16272-cable-standing-one-leg-calf-raise.html', uni: true,
+  id: ID, name: 'Cable Standing One Leg Calf Raise', url: '', uni: true,
   aliases: ['Single-leg cable calf raise', 'One-leg standing calf raise with cable handle', 'Low-pulley single-leg calf raise'],
   bodyPart: 'Calves', secondary: ['Feet and ankles'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Wall for balance'],
   difficulty: 'Beginner', mechanics: 'Isolation (ankle)', plane: 'Sagittal', camera: 'side',

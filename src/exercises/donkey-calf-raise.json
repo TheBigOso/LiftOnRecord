@@ -11,14 +11,6 @@
       "Hip-hinged calf raise",
       "Donkey heel raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "028412",
-      "title": "Donkey Calf Raise",
-      "url": "https://gymvisual.com/videos/8707-donkey-calf-raise.html",
-      "listing": "Video; data sheet: body part Calves, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [],
@@ -151,11 +143,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #028412, Donkey Calf Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8707-donkey-calf-raise.html"
-      },
       {
         "id": "kinoshita2023",
         "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

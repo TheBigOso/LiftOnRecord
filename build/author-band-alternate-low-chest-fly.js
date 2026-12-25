@@ -1,5 +1,5 @@
-// Band Alternate Low Chest Fly (GymVisual 9449; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching: a low-to-high fly). Staggered stance (right foot forward, knees soft, planted leg
+// Band Alternate Low Chest Fly.
+// Staggered stance (right foot forward, knees soft, planted leg
 // contacts) with the back to a rack, a band looped LOW round each upright, one band end per hand. From the arms low beside
 // the hips (a little out and back, elbows bent about 20 degrees, palms forward) one arm sweeps forward and up in a wide
 // arc until the hand is in front of the upper chest (palm up) and lowers again, the right arm first, then the left, the

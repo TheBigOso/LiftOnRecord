@@ -1,4 +1,4 @@
-// Cable Biceps Curl (SZ bar) (GymVisual #5130, movement reference only; the page could not be read): standing tall facing
+// Cable Biceps Curl (SZ bar): standing tall facing
 // a low pulley, feet hip width (planted leg contacts), knees soft. An SZ (EZ) cable bar (b8-07 shaped cable bar, hands on
 // the angled grips about 32 cm apart, underhand / semi-supinated) runs from the pulley in front of the feet. The upper
 // arms stay still beside the trunk (the shoulder's plane and elevation are held, so the elbows do not move) and the
@@ -16,7 +16,7 @@ const C = require('./families/eq-cable');
 const B = require('./families/b5-cablearms');
 const ID = 'cable-biceps-curl-sz-bar';
 const meta = M.meta({
-  id: ID, name: 'Cable Biceps Curl (SZ bar)', url: 'https://gymvisual.com/videos/5130-cable-biceps-curl-sz-bar.html',
+  id: ID, name: 'Cable Biceps Curl (SZ bar)', url: '',
   aliases: ['Standing cable EZ-bar curl', 'Cable SZ-bar curl', 'Low-pulley EZ curl'], bodyPart: 'Upper arms (biceps)', secondary: ['Forearm flexors (brachioradialis)'], equipment: ['Cable machine (low pulley)', 'SZ (EZ) cable bar'],
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['biceps_r', 'biceps_l'], synergist: ['forearm_flexors_r', 'forearm_flexors_l'], stabilizer: ['ant_deltoid_r', 'ant_deltoid_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['biceps_r', 'biceps_l'] },

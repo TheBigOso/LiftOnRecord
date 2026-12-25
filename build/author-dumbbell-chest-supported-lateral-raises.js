@@ -1,11 +1,11 @@
-// Dumbbell Chest Supported Lateral Raises (GymVisual #13957, movement reference only; the page could not be read): chest on
+// Dumbbell Chest Supported Lateral Raises: chest on
 // an adjustable bench set at about 40 degrees, chin over the top, balls of the feet on the floor behind. From arms hanging
 // straight down (palms in), both arms sweep out to the sides to about shoulder height with soft elbows, the palms turning
 // down, then lower slowly. The pad stops any swing. Bilateral. Body, bench and contacts are the chest-supported dumbbell
 // row's (src/exercises/chest-supported-dumbbell-row.json); the arm keys are solved by b8-20.js proneRaise ('lateral').
 const B = require('./families/b8-20');
 B.proneRaise({
-  id: 'dumbbell-chest-supported-lateral-raises', name: 'Dumbbell Chest Supported Lateral Raises', url: 'https://gymvisual.com/videos/13957-dumbbell-chest-supported-lateral-raises.html',
+  id: 'dumbbell-chest-supported-lateral-raises', name: 'Dumbbell Chest Supported Lateral Raises', url: '',
   aliases: ['Chest-supported lateral raise', 'Incline prone lateral raise', 'Prone incline dumbbell raise to the side'],
   bodyPart: 'Shoulders (side and rear deltoids)', secondary: ['Upper back'], equipment: ['Dumbbell (two)', 'Adjustable bench (incline)'], difficulty: 'Beginner',
   mechanics: 'Isolation (shoulder abduction)', plane: 'Frontal', laterality: 'Bilateral, symmetric', side: 'bilateral',

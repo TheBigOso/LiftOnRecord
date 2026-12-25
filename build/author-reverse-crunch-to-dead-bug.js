@@ -1,5 +1,5 @@
-// Reverse Crunch to Dead Bug (GymVisual #10148 animated GIF, page not readable; movement from the name and standard
-// coaching): supine on a mat in tabletop (hips and knees 90 degrees), arms straight up over the shoulders. Reverse crunch:
+// Reverse Crunch to Dead Bug:
+// supine on a mat in tabletop (hips and knees 90 degrees), arms straight up over the shoulders. Reverse crunch:
 // the pelvis curls up off the mat, knees toward the chest, then rolls back down (root and lower spine solved so the T6
 // segment keeps its place, as author-reverse-crunch.js). Dead bug: the right arm reaches overhead while the left leg
 // straightens toward the floor, return; then the same with the other side after a second reverse crunch (dead bug keys as
@@ -8,7 +8,7 @@ const L = require('./lib');
 const { R, V, Q, rig, r1, clone } = L;
 const C = require('./families/core-b');
 const meta = require('./families/b8-25').spec({
-  id: 'reverse-crunch-to-dead-bug', name: 'Reverse Crunch to Dead Bug', url: 'https://gymvisual.com/animated-gifs/10148-reverse-crunch-to-dead-bug-male.html', bodyPart: 'Waist',
+  id: 'reverse-crunch-to-dead-bug', name: 'Reverse Crunch to Dead Bug', url: '', bodyPart: 'Waist',
   aliases: ['Reverse crunch and dead bug combo', 'Tabletop reverse crunch to dead bug', 'Dead bug with reverse crunch'], secondary: ['Hips'], difficulty: 'Intermediate',
   mechanics: 'Compound (posterior pelvic tilt with hip flexion, then contralateral limb extension)',
   muscles: { target: ['core', 'obliques*'], synergist: ['hip_flexors*'], stabilizer: ['ant_deltoid*', 'serratus*', 'quads*'] },

@@ -1,5 +1,5 @@
-// Barbell Wide Grip Upright Row (front POV) (GymVisual #17204 "Barbell Wide Grip Upright Row (front POV)"; page not readable here,
-// movement from the name and standard coaching): standing tall, feet about hip width and planted, knees soft, overhand grip
+// Barbell Wide Grip Upright Row (front POV):
+// standing tall, feet about hip width and planted, knees soft, overhand grip
 // about 1.5 times shoulder width (66 cm between the handle centres), the bar hanging at arm's length against the front of the thighs.
 // Leading with the elbows, the bar travels straight up close to the body to the lower chest while the elbows rise out to
 // the sides to about shoulder height, above the wrists; short pause; lower along the same path under control. The trunk

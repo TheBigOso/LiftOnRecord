@@ -1,4 +1,4 @@
-// Dumbbell Incline Close Grip Press Variation (GymVisual #14315, movement reference only; the page could not be read):
+// Dumbbell Incline Close Grip Press Variation:
 // lying on an adjustable bench with the back pad at 30 degrees, glutes in the crease, feet planted. Two dumbbells held
 // together in a neutral grip (palms facing, handles along the trunk, plates touching) are lowered together to the upper
 // chest with the elbows tucked close to the ribs, then pressed back up over the shoulders, still touching. Bilateral.
@@ -13,7 +13,7 @@ const C = require('./families/b3-chest');
 const T3 = require('./families/b3-triceps');
 
 const m = B.meta({
-  id: 'dumbbell-incline-close-grip-press-variation', name: 'Dumbbell Incline Close Grip Press Variation', url: 'https://gymvisual.com/videos/14315-dumbbell-incline-close-grip-press-variation.html',
+  id: 'dumbbell-incline-close-grip-press-variation', name: 'Dumbbell Incline Close Grip Press Variation', url: '',
   aliases: ['Incline close-grip dumbbell press', 'Incline crush press (dumbbells together)', 'Incline neutral-grip squeeze press'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest (upper)', 'Shoulders (front)'], equipment: ['Dumbbell (two)', 'Adjustable bench (30 degree incline)'], difficulty: 'Intermediate',
   mechanics: 'Compound (elbow extension and shoulder flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

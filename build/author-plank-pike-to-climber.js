@@ -1,4 +1,4 @@
-// Plank Pike to Climber (GymVisual #20662; page not readable here, movement from the name and standard coaching). High
+// Plank Pike to Climber. High
 // plank on a mat: hands under the shoulders (planted), body in one line on the balls of the feet (planted). Pike: lift the
 // hips high with straight legs and arms, head between the arms, then lower back to the plank; mountain climber: drive the
 // right knee toward the chest and set the foot back. Pike again, then the left knee. Built from
@@ -14,7 +14,7 @@ const F = require('./families/b6-20');
 const K = require('./families/b7-37');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('plank-leg-lift-mountain-climber', {
-  id: 'plank-pike-to-climber', name: 'Plank Pike to Climber', url: 'https://gymvisual.com/videos/20662-plank-pike-to-climber-male.html',
+  id: 'plank-pike-to-climber', name: 'Plank Pike to Climber', url: '',
   breathing: { pattern: 'Breathe out as the hips pike up and on each knee drive, in as you return to the plank.', cadence: 'About 1.8 s per pike, 1.4 s per knee drive' },
   rx: { reps: '6-10 pike-and-climber rounds', tempo: 'Controlled: pike 0.9 s up and down, knee drive 1.4 s', progression: 'Faster tempo, then cross-body knee drives' },
   aliases: ['Pike to mountain climber', 'Plank pike and knee drive', 'Pike climber combo'],

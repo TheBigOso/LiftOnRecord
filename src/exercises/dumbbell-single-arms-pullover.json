@@ -11,14 +11,6 @@
       "Single-arm lying pullover",
       "Unilateral dumbbell pullover"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17151",
-      "title": "Dumbbell Single Arms Pullover",
-      "url": "https://gymvisual.com/videos/17151-dumbbell-single-arms-pullover-male.html",
-      "listing": "Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -174,11 +166,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17151, Dumbbell Single Arms Pullover, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17151-dumbbell-single-arms-pullover-male.html"
-      },
       {
         "id": "teixeira2022",
         "title": "Teixeira, Gomes, da Silva, Magalhães and Marchetti 2022, differences between pullover and pulldown exercises on maximal isometric force and myoelectric activity in recreationally-trained men (Int J Exerc Sci 15(4):797-807; PMC9362894)",

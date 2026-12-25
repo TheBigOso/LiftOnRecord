@@ -1,5 +1,5 @@
-// Cable Reverse Woodchop (GymVisual 19021; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching: a low-to-high cable chop). Standing side-on to a cable tower with the pulley low on the
+// Cable Reverse Woodchop.
+// Standing side-on to a cable tower with the pulley low on the
 // athlete's right (authored right; the player mirrors). Feet a little wider than the hips (planted leg contacts). Both
 // hands on one D-handle. Start in a quarter squat turned toward the pulley with the hands low outside the right knee;
 // drive up and across to above the left shoulder, arms long, as the legs straighten and the pelvis (root yaw over the

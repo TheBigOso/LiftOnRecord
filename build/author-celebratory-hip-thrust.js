@@ -1,5 +1,5 @@
-// Celebratory Hip Thrust (GymVisual #15174; page not readable here, so the movement is taken from the name and standard
-// coaching; interpretation: a standing pelvic thrust with a "touchdown" arm raise). Stand with the feet a little wider
+// Celebratory Hip Thrust.
+// Stand with the feet a little wider
 // than the hips (planted), knees soft. Sit the hips back into a small hinge with the elbows bent at the sides, then drive
 // the hips forward hard, squeezing the glutes and tucking the pelvis, while both arms punch up overhead into a V; return.
 // Bilateral. Body: hinge / thrust on planted feet (the medicine-ball slam body solve: root pitch and position, legs fitted
@@ -13,7 +13,7 @@ const B = require('./families/b7-36');
 
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'celebratory-hip-thrust', name: 'Celebratory Hip Thrust', url: 'https://gymvisual.com/videos/15174-celebratory-hip-thrust-male.html',
+  id: 'celebratory-hip-thrust', name: 'Celebratory Hip Thrust', url: '',
   aliases: ['Standing hip thrust with arms up', 'Touchdown hip thrust', 'Standing pelvic thrust with V-raise'], bodyPart: 'Waist (lower abdominals) and hips', secondary: ['Glutes', 'Shoulders'], equipment: ['Body weight'],
   mechanics: 'Compound (hip extension with posterior pelvic tilt, arm raise)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['glute_max_r', 'glute_max_l', 'core'], synergist: ['hamstrings_r', 'hamstrings_l', 'ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], stabilizer: ['obliques_r', 'obliques_l', 'quads_r', 'quads_l', 'calves_r', 'calves_l'], lengthened: ['hip_flexors_r', 'hip_flexors_l'] },

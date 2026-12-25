@@ -7,14 +7,6 @@
    "Cable reverse dip behind the back",
    "Behind-the-back cable triceps extension (bar)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21472",
-   "title": "Cable Behind The Back Tricep Dip",
-   "url": "https://gymvisual.com/videos/21472-cable-behind-the-back-tricep-dip-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21472, Cable Behind The Back Tricep Dip, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21472-cable-behind-the-back-tricep-dip-male.html"
-   },
    {
     "id": "mckenzie2022",
     "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

@@ -1,10 +1,10 @@
-// Wide Squat Wall Supported (GymVisual #21770, page not readable; movement from the name and standard coaching): a
+// Wide Squat Wall Supported: a
 // bodyweight wide-stance (sumo) squat facing a wall with both palms resting on it at chest height for balance: feet wide,
 // toes turned out, sit straight down between the heels until the thighs are about parallel, knees tracking over the toes,
 // then stand. Feet and hands planted. Built on build/families/b8-65-squat.js through b8-65.js squatAuthor (wall hands as in
 // author-narrow-lunge-with-wall-supported.js).
 require('./families/b8-65').squatAuthor({
-  id: 'wide-squat-wall-supported', name: 'Wide Squat Wall Supported', url: 'https://gymvisual.com/videos/21770-wide-squat-wall-supported-female.html',
+  id: 'wide-squat-wall-supported', name: 'Wide Squat Wall Supported', url: '',
   aliases: ['Wall-supported sumo squat', 'Wide stance squat holding a wall', 'Assisted wide squat'], bodyPart: 'Hips', secondary: ['Thighs'],
   equipment: ['Body weight', 'Wall'], mechanics: 'Compound (wide-stance squat with hand support)', camera: 'back',
   muscles: { target: ['glute_max*', 'adductors*', 'quads*'], synergist: ['hamstrings*', 'calves*'], stabilizer: ['glute_med*', 'core', 'spinal_extensors*'] },

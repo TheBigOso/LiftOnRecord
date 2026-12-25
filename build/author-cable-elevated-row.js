@@ -1,5 +1,5 @@
-// Cable Elevated Row (GymVisual 13784, Cable Elevated Row; movement reference only, page not readable; read as a seated
-// row to a pulley raised to about chest height): seated tall on a box facing the cable column, feet flat on the floor
+// Cable Elevated Row:
+// seated tall on a box facing the cable column, feet flat on the floor
 // (planted leg contacts). A close-grip V-handle (drawn as a 20 cm cable 'bar' attachment, neutral palms-facing grip, 16
 // cm between the grip points) is rowed straight back, level with the pulley, from the arms long (shoulder blades
 // forward, trunk about 4 degrees forward) to the lower chest, elbows close to the sides and travelling back past the

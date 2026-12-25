@@ -7,13 +7,6 @@
       "Eka Pada Chaturanga Dandasana from three-legged dog",
       "One-legged four-limbed staff pose flow"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "#591513",
-      "title": "3 Leg Chaturanga Pose (female)",
-      "url": "https://gymvisual.com/animated-gifs/14868-3-leg-chatarunga-pose-female.html",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored or copied; this rig, model and animation are original."
-    },
     "type": "Yoga flow: bodyweight upper-body strength plus hamstring and calf mobility",
     "bodyPart": "Upper body (triceps, chest, shoulders) and core",
     "secondaryBodyParts": [
@@ -245,11 +238,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #591513, 3 Leg Chaturanga Pose (female), movement reference only",
-        "url": "https://gymvisual.com/animated-gifs/14868-3-leg-chatarunga-pose-female.html"
-      },
       {
         "id": "fitwill",
         "title": "FitWill, 3 Leg Chatarunga Pose (written guide)",

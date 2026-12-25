@@ -7,14 +7,6 @@
    "Lying side raise",
    "Floor side-lying abduction raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19485",
-   "title": "Dumbbell Side Lying Lateral Raise",
-   "url": "https://gymvisual.com/videos/19485-dumbbell-side-lying-lateral-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (middle deltoid)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19485, Dumbbell Side Lying Lateral Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19485-dumbbell-side-lying-lateral-raise-male.html"
-   },
    {
     "id": "sung2023",
     "title": "Sung, Jung, Wang and Kim 2023, the effects of body positions and abduction angles on shoulder muscle activity patterns during external rotation exercises (Healthcare 11(14):1977)",

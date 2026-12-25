@@ -1,5 +1,5 @@
-// Dumbbell Seated Bent Arm Lateral Raise to Triceps Extension to Biceps Curl (GymVisual #22982, page not readable here:
-// movement from the name and standard coaching). Seated tall on the end of a flat bench (no back support), feet planted,
+// Dumbbell Seated Bent Arm Lateral Raise to Triceps Extension to Biceps Curl.
+// Seated tall on the end of a flat bench (no back support), feet planted,
 // a dumbbell in each hand. One rep is three moves: (1) bent-arm lateral raise: elbows bent 90 at the sides, forearms
 // forward, the upper arms rise out to shoulder height and lower; (2) overhead triceps extension: arms straight overhead,
 // the elbows bend to lower the dumbbells behind the head and straighten again; (3) biceps curl: arms hanging beside the
@@ -11,7 +11,7 @@ const { F, S } = B;
 
 const meta = B.meta({
   id: 'dumbbell-seated-bent-arm-lateral-raise-to-triceps-extension-to-biceps-curl', name: 'Dumbbell Seated Bent Arm Lateral Raise to Triceps Extension to Biceps Curl',
-  url: 'https://gymvisual.com/videos/22982-dumbbell-seated-bent-arm-lateral-raise-to-triceps-extension-to-biceps-curl.html',
+  url: '',
   aliases: ['Seated three-way arm complex', 'Seated lateral raise, overhead extension and curl combo'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Upper arms (triceps, biceps)', 'Core'], equipment: ['Dumbbell', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Isolation complex (shoulder abduction, elbow extension, elbow flexion)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',

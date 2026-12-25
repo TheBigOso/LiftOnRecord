@@ -1,4 +1,4 @@
-// Seated Open Wings (GymVisual #20126; page not readable here, movement from the name and standard coaching): sitting
+// Seated Open Wings: sitting
 // tall on the end of a flat bench, feet flat, hands resting behind the head with the fingertips at the back of the head.
 // From the elbows pointing forward beside the face (wings closed), the elbows open wide and back
 // (wings open) as the shoulder blades squeeze together and the chest lifts; hold, close again. Bilateral, body weight.

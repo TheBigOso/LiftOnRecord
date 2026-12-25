@@ -1,4 +1,4 @@
-// Side Step Squat (GymVisual #23079; page not readable here, movement from the name and standard coaching): standing
+// Side Step Squat: standing
 // with the feet together, hands on the hips. Step the right foot out to the side into a stance a little wider than the
 // shoulders, sit back and down into a squat (thighs near parallel, chest up), stand up, and step the right foot back in.
 // The left foot stays planted the whole loop; the right foot is planted from landing to lift-off. Built on the lunge
@@ -13,7 +13,7 @@ const { makeFamily } = require('./families/lunge');
 
 const ID = 'side-step-squat';
 const meta = G.meta({
-  id: ID, name: 'Side Step Squat', url: 'https://gymvisual.com/videos/23079-side-step-squat-male.html',
+  id: ID, name: 'Side Step Squat', url: '',
   aliases: ['Step-out squat', 'Lateral step squat', 'Side step to squat'], bodyPart: 'Thighs (quadriceps and glutes)', secondary: ['Hip abductors', 'Adductors'], equipment: ['Bodyweight'],
   mechanics: 'Compound (knee and hip extension, hip abduction)', plane: 'Frontal', side: 'right', cam: 'front',
   camPresets: { front: { yaw: 70, pitch: 12, label: 'Front' } },

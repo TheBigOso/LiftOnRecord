@@ -7,14 +7,6 @@
    "Hip hinge row (no weight)",
    "Bent-over bodyweight row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14621",
-   "title": "Bodyweight Good Morning Row (male)",
-   "url": "https://gymvisual.com/videos/14621-bodyweight-good-morning-row-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes, hamstrings)",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14621, Bodyweight Good Morning Row (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/14621-bodyweight-good-morning-row-male.html"
-   },
    {
     "id": "vigotsky2015",
     "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)",

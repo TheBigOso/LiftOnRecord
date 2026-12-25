@@ -1,5 +1,5 @@
-// Kettlebell Kneeling Shoulder Bottom-up Hold (GymVisual #16516; movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching): half-kneeling, right knee down on a pad under the hip, left foot
+// Kettlebell Kneeling Shoulder Bottom-up Hold:
+// half-kneeling, right knee down on a pad under the hip, left foot
 // flat in front, trunk tall, left hand on the hip. One kettlebell held upside down (bottom up) in the right hand at shoulder
 // height: forearm vertical, upper arm about level and a little in front of the body, wrist straight, crush grip. Hold the
 // bell balanced while breathing behind the brace (the shoulder blade settles a little with each breath); no pressing.
@@ -10,7 +10,7 @@ const { clone, r1 } = L;
 const B = require('./families/b8-39');
 const { D } = B;
 const meta = D.mkMeta('kettlebell-kneeling-one-arm-bottoms-up-press', {
-  id: 'kettlebell-kneeling-shoulder-bottom-up-hold', name: 'Kettlebell Kneeling Shoulder Bottom-up Hold', url: 'https://gymvisual.com/videos/16516-kettlebell-kneeling-shoulder-bottom-up-hold.html',
+  id: 'kettlebell-kneeling-shoulder-bottom-up-hold', name: 'Kettlebell Kneeling Shoulder Bottom-up Hold', url: '',
   aliases: ['Half-kneeling bottoms-up kettlebell hold', 'Kneeling bottoms-up kettlebell shoulder hold', 'Bottoms-up kettlebell rack hold (kneeling)'],
   oneSide: true,
   exercise: { type: 'Strength (isometric hold)', bodyPart: 'Shoulders (rotator cuff and deltoids)', secondaryBodyParts: ['Forearms (grip)', 'Core'], mechanics: 'Isometric (shoulder and grip stability, no joint motion)', laterality: 'Unilateral (right arm authored; switch sides)', authoredSide: 'right',

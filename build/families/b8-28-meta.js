@@ -3,7 +3,7 @@
 //    reused), replaces the identity, reference, text and timeline; activation curves and guide windows are re-timed
 //    piecewise from the model's phase boundaries to the new ones.
 //  - fresh(s): a new meta from a spec, through build/families/b7-38-meta.js build() (imported, not edited).
-// GymVisual is a movement reference only: the pages could not be read here (the proxy refuses the site), so each movement
+// The outside reference is a movement reference only: the pages could not be read here (the proxy refuses the site), so each movement
 // follows the exercise name and standard coaching. Literature only from sources already used in the repo.
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
@@ -14,12 +14,12 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 // every source already used in the repo, by id
 const SRC = (() => {
   const out = {};
-  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id && s.id !== 'gymvisual' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
+  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id && s.id !== 'movement-reference' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
   return out;
 })();
 for (const [k, v] of Object.entries(SRC)) if (!B38.SRC[k]) B38.SRC[k] = v;   // in-memory only: lets fresh() cite them
 
-const ref = (s) => { const productRef = s.url.match(/videos\/(\d+)-/)[1]; return { productRef, reference: { source: 'GymVisual', productRef, title: s.name, url: s.url, listing: LISTING, note: '' }, gv: { id: 'gymvisual', title: `GymVisual #${productRef}, ${s.name}, video (movement reference; page not readable here)`, url: s.url } }; };
+const ref = (s) => { const productRef = (s.url.match(/videos\/(\d+)-/) || [])[1]; return { productRef, reference: { source: '', productRef, title: s.name, url: s.url, listing: LISTING, note: '' }, gv: { id: 'movement-reference', title: `${s.name}, video (movement reference; page not readable here)`, url: s.url } }; };
 
 function retimer(oldPh, newPh) {
   const a = [0, ...oldPh.map((p) => p.end)], b = [0, ...newPh.map((p) => p.end)];
@@ -35,7 +35,7 @@ function derive(model, s) {
   if (s.ex) Object.assign(e, clone(s.ex));
   if (s.mistakes) e.mistakes = s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix }));
   if (s.kin) { const old = e.kinematics || []; e.kinematics = s.kin.map(([measure, norm, src, setup, peak]) => { const o = old.find((k) => k.measure === measure) || {}; return { measure, setup: setup ?? o.setup ?? '', peak: peak ?? o.peak ?? '', norm, sources: src || [] }; }); }
-  const srcIds = s.sources || e.sources.filter((x) => x.id !== 'gymvisual').map((x) => x.id);
+  const srcIds = s.sources || e.sources.filter((x) => x.id !== 'movement-reference').map((x) => x.id);
   e.sources = [R.gv, ...srcIds.map((k) => { if (!SRC[k]) throw new Error(`${s.id}: unknown source ${k}`); return SRC[k]; })];
   if (s.phases) {
     const old = m.timeline.phases;
@@ -52,13 +52,13 @@ function derive(model, s) {
     m.timeline.phases = ph; m.timeline.duration = +t.toFixed(3); e.cues = cues;
   }
   if (s.mod) s.mod(m);
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes('§')) throw new Error(`section symbol in ${s.id}`);
   fs.writeFileSync(path.join(META, `${s.id}.json`), txt + '\n');
   return m;
 }
 
-function fresh(s) { const m = B38.build(s); m.exercise.reference.listing = LISTING; m.exercise.reference.title = s.name; fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(m, null, 1) + '\n'); return m; }
+function fresh(s) { const m = B38.build(s); fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n'); return m; }
 
 module.exports = { derive, fresh, SRC, LISTING, MAT: B38.MAT, CAMERA: B38.CAMERA };
 

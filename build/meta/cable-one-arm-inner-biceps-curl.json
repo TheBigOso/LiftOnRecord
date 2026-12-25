@@ -7,14 +7,6 @@
    "One-arm outward cable curl",
    "Cable one-arm wide curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13919",
-   "title": "Cable One Arm Inner Biceps Curl",
-   "url": "https://gymvisual.com/videos/13919-cable-one-arm-inner-biceps-curl.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (biceps)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13919, Cable One Arm Inner Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13919-cable-one-arm-inner-biceps-curl.html"
-   },
    {
     "id": "oliveira2009",
     "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

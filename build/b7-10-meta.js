@@ -10,8 +10,8 @@ const G = require('./families/g3-meta');
 const META = path.join(__dirname, 'meta');
 const S = {};
 const LISTING = 'Video (title and number from the package list; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)';
-const gvRef = (n, slug, title) => ({ source: 'GymVisual', productRef: String(n), title, url: `https://gymvisual.com/videos/${n}-${slug}.html`, listing: LISTING, note: '' });
-const gvG = (n, slug, title) => [String(n), `https://gymvisual.com/videos/${n}-${slug}.html`, title, false];
+const gvRef = (n, slug, title) => ({ source: '', productRef: String(n), title, url: '', listing: LISTING, note: '' });
+const gvG = (n, slug, title) => [String(n), '', title, false];
 const mus = G.mus;
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -50,10 +50,10 @@ function derive(baseId, o) {
   if (o.kinNorm) for (const [pre, norm] of Object.entries(o.kinNorm)) { const k = e.kinematics.find((x) => x.measure.startsWith(pre)); if (k) k.norm = norm; }
   if (o.kinAdd) for (const [measure, norm, src = []] of o.kinAdd) e.kinematics.push({ measure, setup: '', peak: '', norm, sources: src });
   if (o.kinDrop) e.kinematics = e.kinematics.filter((k) => !o.kinDrop.some((d) => k.measure.startsWith(d)));
-  // sources: GymVisual first, then the base's other sources (minus o.dropSources), then o.sources
-  const keep = (e.sources || []).filter((s) => s.id !== 'gymvisual' && !(o.dropSources || []).includes(s.id));
+  // sources: the base's other sources (minus o.dropSources), then o.sources
+  const keep = (e.sources || []).filter((s) => s.id !== 'movement-reference' && !(o.dropSources || []).includes(s.id));
   const extra = (o.sources || []).filter((id) => !keep.some((s) => s.id === id)).map(G.source);
-  e.sources = [{ id: 'gymvisual', title: `GymVisual #${n}, ${title}, video (movement reference)`, url: e.reference.url }, ...keep, ...extra];
+  e.sources = [...keep, ...extra];
   const ids = e.sources.map((s) => s.id);
   for (const k of e.kinematics) k.sources = (k.sources || []).filter((s) => ids.includes(s));
   if (o.safety) e.safety = Object.assign({ cautions: [], modify: [], regressions: [], progressions: [] }, o.safety);
@@ -384,7 +384,7 @@ const want = process.argv.slice(2);
 for (const [id, fn] of Object.entries(S)) {
   if (want.length && !want.includes(id)) continue;
   const m = fn();
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('./clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${id}: section symbol`);
   fs.writeFileSync(path.join(META, `${id}.json`), txt);
   console.log(`meta ${id}`);

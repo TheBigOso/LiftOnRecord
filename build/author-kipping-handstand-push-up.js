@@ -1,4 +1,4 @@
-// Kipping Handstand Push-up (GymVisual #11873; page not readable here, movement from the name and standard coaching):
+// Kipping Handstand Push-up:
 // wall-supported, back to the wall. From a locked-out handstand (hands just wider than the shoulders about a hand length
 // from the wall, heels on it) lower under control until the head touches the mat in front of the hands, bring the knees
 // down toward the chest (hips and knees flex), then kick the legs back up the wall hard and press to locked arms as the
@@ -13,7 +13,7 @@ const X = require('./families/b6-14');
 const F7 = require('./families/b7-22');
 const ID = 'kipping-handstand-push-up';
 const meta = F7.meta({
-  id: ID, name: 'Kipping Handstand Push-up', url: 'https://gymvisual.com/videos/11873-kipping-handstand-push-up.html',
+  id: ID, name: 'Kipping Handstand Push-up', url: '',
   aliases: ['Kipping HSPU', 'Kip handstand push-up', 'Wall kipping handstand push-up'], bodyPart: 'Shoulders (deltoids)', secondary: ['Arms (triceps)', 'Upper chest and trapezius', 'Core and hip flexors (kip)', 'Glutes (kick)'],
   equipment: ['Wall', 'Mat'], difficulty: 'Advanced', mechanics: 'Compound (shoulder flexion and elbow extension, assisted by a hip and knee kip)', plane: 'Sagittal', side: 'bilateral', cam: 'side', props: [{ id: 'mat', kind: 'mat', center: [-8, 0, 0], size: [70, 0.6, 61] }],
   muscles: { target: F7.both('ant_deltoid', 'triceps'), synergist: [...F7.both('lat_deltoid', 'upper_traps', 'pec', 'serratus'), 'core'], stabilizer: F7.both('hip_flexors', 'glute_max', 'obliques', 'forearm_flexors'), lengthened: [] },
@@ -108,7 +108,7 @@ set('Head path', 'setup', `Crown ${r1(headLow(Wt))} cm above the floor`); set('H
 set('Kip', 'setup', 'Legs straight, heels on the wall'); set('Kip', 'peak', `Hips ${TUCK.hip}°, knees ${TUCK.knee}° at the bottom, then kick straight in ${r1((ph[3] - ph[2]) / 2)} s`);
 set('Body line', 'setup', `Trunk ${Math.round(trunkFromVert(Wt))}° from vertical; heels on the wall`); set('Body line', 'peak', `${Math.round(trunkFromVert(Wb))}° at the bottom; heels slide down the wall ${r1(Wt.ankle_r.p[1] - Wb.ankle_r.p[1])} cm`);
 set('Tempo', 'setup', `${ph[0]} s at the top`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s down, ${r1(ph[2] - ph[1])} s tuck, ${r1(ph[3] - ph[2])} s kick and press, ${r1(Dur - ph[3])} s lock-out`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Kipping Handstand Push-up: wrote ${L.write(ex)} WALL ${WALL}\n  top elbow ${mt.elbowR.toFixed(0)} head ${headLow(Wt).toFixed(1)} trunk ${trunkFromVert(Wt).toFixed(1)}; bottom elbow ${mb.elbowR.toFixed(0)} head ${headLow(Wb).toFixed(1)} headX ${headX(Wb).toFixed(1)} trunk ${trunkFromVert(Wb).toFixed(1)}\n  costs ${JSON.stringify(costs)}\n  sweep ${JSON.stringify(sw)} wallPen ${wallPen.toFixed(2)} heelGap ${wallGap.toFixed(2)} elbowMax ${elbowMax.toFixed(0)} peak ${pk.toFixed(1)}`);
 console.log('  top ch', JSON.stringify({ sh: poses.top.ch.shoulder_r, el: poses.top.ch.elbow_r, wr: poses.top.ch.wrist_r }), 'bottom', JSON.stringify({ sh: poses.bottom.ch.shoulder_r, el: poses.bottom.ch.elbow_r, wr: poses.bottom.ch.wrist_r }));

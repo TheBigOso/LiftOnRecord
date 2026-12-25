@@ -2,7 +2,7 @@
 // one leg, rep rhythm, strap probe), eq-cable.js (C: right-arm solve on the grip point, loop scan, gate), b5-cablepull.js
 // (B: pullKeys / pullFrames) and equip.js (EQ) without changing them.
 //  - meta(spec): the gear-g3attach.js meta generator, but literature ids are looked up in every meta file already in the
-//    repo (titles and links copied from them), and the GymVisual listing note says the page was not readable.
+//    repo (titles and links copied from them), and the movement reference listing note says the page was not readable.
 //  - armModule(opt): one cable arm module from a base pose: right grip path, palm and handle axis per key (pullKeys),
 //    mirrored for two-arm moves or with the left arm held by a free-arm function, cable props from opt.props(W0), and
 //    the usual loop checks (floor, planted contacts, channel jumps, each cable line clear of the body, joint limits).
@@ -20,7 +20,7 @@ const META = path.join(__dirname, '../meta');
 const SRC = (() => {
   const out = {};
   for (const f of fs.readdirSync(META)) {
-    try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !out[s.id] && s.url) out[s.id] = { title: s.title, url: s.url }; } catch (e) { /* skip */ }
+    try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !out[s.id] && s.url) out[s.id] = { title: s.title, url: s.url }; } catch (e) { /* skip */ }
   }
   return out;
 })();
@@ -29,7 +29,7 @@ const CAM = {
   back: { yaw: -120, pitch: 16, label: 'Back' }, top: { yaw: -15, pitch: 70, label: 'Top' },
 };
 const CAUTIONS = ['Stop if sharp pain, numbness or cramping occurs.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.'];
-const LISTING = 'Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.';
+const LISTING = 'Video; the page could not be read here, so the movement follows the exercise name and standard coaching.';
 // spec: id, name, url, aliases, bodyPart, secondary, equipment, difficulty, mechanics, plane, side ('right' | 'bilateral'),
 // cam, muscles, notes, breathing, rx, phases [{ id, label, end, breath, cue, w }], mistakes [[m, fix]], kin [[measure,
 // norm, [src]]], safety, act { muscle: [rest, peak] }, props, guides, checks
@@ -42,10 +42,10 @@ function meta(s) {
   for (const [m, [lo, hi]] of Object.entries(s.act)) activation[m] = work.map(([t, w]) => [+t.toFixed(2), +(lo + (hi - lo) * w).toFixed(2)]);
   const ids = [...new Set([...(s.sources || []), ...s.kin.flatMap((k) => k[2] || [])])];
   for (const id of ids) if (!SRC[id]) throw new Error(`unknown source ${id}`);
-  const sources = [{ id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url: s.url }, ...ids.map((id) => ({ id, title: SRC[id].title, url: SRC[id].url }))];
+  const sources = [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url }, ...ids.map((id) => ({ id, title: SRC[id].title, url: SRC[id].url }))];
   const ex = {
     id: s.id, name: s.name, aliases: s.aliases || [],
-    reference: { source: 'GymVisual', productRef: num, title: s.name, url: s.url, listing: LISTING, note: '' },
+    reference: { source: '', productRef: num, title: s.name, url: s.url, listing: LISTING, note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary || [], equipment: s.equipment, difficulty: s.difficulty || 'Beginner',
     mechanics: s.mechanics || 'Isolation', plane: s.plane || 'Sagittal', laterality: s.side === 'bilateral' ? 'Bilateral' : 'Unilateral', authoredSide: s.side || 'right',
     muscles: s.muscles, breathing: s.breathing,
@@ -58,7 +58,7 @@ function meta(s) {
     muscleNotes: s.notes || {},
   };
   const m = { exercise: ex, camera: { default: s.cam || 'threeQuarter', presets: Object.assign(clone(CAM), s.camPresets || {}) }, props: s.props || [], timeline: { duration, fps: 60, loop: true, interpolation: 'monotoneCubic', phases }, activation, guides: s.guides || [], checks: Object.assign({ floorTolerance: 0.5 }, s.checks || {}) };
-  fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 // standard five phases for a cable arm move: setup, go, hold, back, reset (ids given; times in s)

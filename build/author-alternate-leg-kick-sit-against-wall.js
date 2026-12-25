@@ -1,4 +1,4 @@
-// Alternate Leg Kick Sit against Wall (GymVisual #20153, movement reference only): wall sit with the back flat on the wall,
+// Alternate Leg Kick Sit against Wall: wall sit with the back flat on the wall,
 // feet hip width about a thigh length out, knees at about 90 degrees. Holding the sit, straighten the right knee to kick the
 // right leg out level with the hip, hold, lower it back to the floor, then do the same with the left leg. The pelvis stays
 // put on the wall; the standing foot stays planted. Both sides in one loop (bilateral clip).
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeSingle } = require('./families/single');
 
 const meta = M.meta({
-  id: 'alternate-leg-kick-sit-against-wall', name: 'Alternate Leg Kick Sit against Wall', url: 'https://gymvisual.com/videos/20153-alternate-leg-kick-sit-against-wall-male.html',
+  id: 'alternate-leg-kick-sit-against-wall', name: 'Alternate Leg Kick Sit against Wall', url: '',
   aliases: ['Wall sit with alternating leg extensions', 'Wall sit kicks'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors', 'Core'], equipment: ['Body weight', 'Wall'], difficulty: 'Intermediate',
   side: 'bilateral',
   muscles: { target: ['quads_r', 'quads_l'], synergist: ['glute_max_r', 'glute_max_l', 'hip_flexors_r', 'hip_flexors_l'], stabilizer: ['core', 'adductors_r', 'adductors_l', 'calves_r', 'calves_l', 'glute_med_r', 'glute_med_l'] },

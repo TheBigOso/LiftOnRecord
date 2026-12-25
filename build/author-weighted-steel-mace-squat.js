@@ -1,4 +1,4 @@
-// Weighted Steel Mace Squat (GymVisual #22717; page not readable here, movement from the name and standard coaching): a
+// Weighted Steel Mace Squat: a
 // 100 cm steel mace held upright in front of the chest, hands stacked on the handle (right above left, thumbs up), the
 // ball overhead in front of the face. Feet about shoulder width, toes out 15 degrees; squat to thighs about parallel
 // keeping the mace vertical and close, then stand. Both feet planted. Bilateral (hand order swaps between sets). Built on
@@ -10,7 +10,7 @@ const F = require('./families/squat');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'weighted-steel-mace-squat', name: 'Weighted Steel Mace Squat', url: 'https://gymvisual.com/videos/22717-weighted-steel-mace-squat-male.html',
+  id: 'weighted-steel-mace-squat', name: 'Weighted Steel Mace Squat', url: '',
   aliases: ['Steel mace squat', 'Mace front squat', 'Mace upright squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core', 'Forearms (grip)'], equipment: ['Steel mace'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

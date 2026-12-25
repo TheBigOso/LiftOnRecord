@@ -1,4 +1,4 @@
-// Deep Push-Up (GymVisual #9292, page not readable; movement from the name): a deficit push-up with each hand on a low
+// Deep Push-Up: a deficit push-up with each hand on a low
 // block (15 cm), a little wider than the shoulders, feet on the balls on the floor, body in one line. The chest sinks
 // between the blocks below hand level (a longer stretch across the chest than a floor push-up), then presses up.
 // Bilateral. Palms planted on the block tops (arm contacts, constant targets), feet planted (leg contacts).

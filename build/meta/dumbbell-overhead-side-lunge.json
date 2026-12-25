@@ -8,14 +8,6 @@
    "Waiter side lunge",
    "One-arm overhead side lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3663",
-   "title": "Dumbbell Overhead Side Lunge",
-   "url": "https://gymvisual.com/animated-gifs/3663-dumbbell-overhead-side-lunge.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, adductors)",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3663, Dumbbell Overhead Side Lunge, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3663-dumbbell-overhead-side-lunge.html"
-   },
    {
     "id": "riemann2013",
     "title": "Riemann et al. 2013, biomechanical comparison of forward and lateral lunges at varying step lengths (J Sports Med Phys Fitness 53:130-138)",

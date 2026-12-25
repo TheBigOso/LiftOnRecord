@@ -6,14 +6,6 @@
    "Alternate-grip deadlift",
    "Over-under grip deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17597",
-   "title": "Barbell Mixed grip Deadlift",
-   "url": "https://gymvisual.com/videos/17597-barbell-mixed-grip-deadlift-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -172,11 +164,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17597, Barbell Mixed grip Deadlift, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17597-barbell-mixed-grip-deadlift-male.html"
-   },
    {
     "id": "escamilla2002",
     "title": "Escamilla et al. 2002, an electromyographic analysis of sumo and conventional style deadlifts (Med Sci Sports Exerc 34(4):682-688; PubMed 11932579)",

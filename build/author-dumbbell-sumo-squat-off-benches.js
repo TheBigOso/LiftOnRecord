@@ -1,4 +1,4 @@
-// Dumbbell Sumo Squat Off Benches (GymVisual #14600, page not readable here: movement from the name and standard coaching).
+// Dumbbell Sumo Squat Off Benches.
 // Standing with one foot on each of two flat benches (45 cm high) set side by side with a gap between them; wide stance
 // (ankle centres 60 cm), toes out 30 degrees. One dumbbell hangs upright between the legs, its top plate squeezed between
 // the palms. Squat down with the knees pushed out over the toes and the trunk fairly upright; because the feet are raised,
@@ -14,7 +14,7 @@ const BK = require('./families/b3-back');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-sumo-squat-off-benches', name: 'Dumbbell Sumo Squat Off Benches', url: 'https://gymvisual.com/videos/14600-dumbbell-sumo-squat-off-benches-male.html',
+  id: 'dumbbell-sumo-squat-off-benches', name: 'Dumbbell Sumo Squat Off Benches', url: '',
   aliases: ['Dumbbell deficit sumo squat between benches', 'Bench-straddle sumo squat', 'Dumbbell plie squat on benches'],
   bodyPart: 'Hips (glutes, adductors)', secondary: ['Thighs (quadriceps)', 'Core'], equipment: ['Dumbbell', 'Flat bench (two)'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',
@@ -63,7 +63,7 @@ for (const p of Object.values(ex.poses)) { p.root.pos[1] = r1(p.root.pos[1] + BE
 const ft = ex.poses.stand.ik.leg_r.target;
 const benches = ['r', 'l'].map((s) => ({ id: `bench_${s}`, kind: 'box', center: [r1(ft[0] + 5), 0, s === 'r' ? r1(ft[2] + 2) : r1(-ft[2] - 2)], size: [110, BENCH_H, 28] }));
 ex.props = [...benches, B.heldProp('r', 'end', K.SUMO_OFFSET)];
-ex.exercise.reference.note = K.NOTE;
+
 const HOLDS = [{ side: 'r', grip: 'end', offset: K.SUMO_OFFSET }];
 let boxClr = 1e9;
 const boxes = benches.map((b) => ({ id: b.id, c: [b.center[0], b.size[1] / 2, b.center[2]], ax: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], h: b.size.map((v) => v / 2) }));

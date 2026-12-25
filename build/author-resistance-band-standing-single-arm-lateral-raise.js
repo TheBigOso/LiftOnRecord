@@ -1,4 +1,4 @@
-// Resistance Band Standing Single Arm Lateral Raise (GymVisual #19261, movement reference only; page not readable):
+// Resistance Band Standing Single Arm Lateral Raise:
 // standing tall, feet hip width (planted leg contacts), the band looped under the ball of the right foot, left hand on the
 // hip. The right arm, elbow soft, rises out to the side in the scapular plane (about 30 degrees in front of the frontal
 // plane) to shoulder height, thumb slightly forward, then lowers slowly against the band. Arm keys from b6-11 raiseKeys
@@ -14,7 +14,7 @@ const G10 = require('./families/b6-10');
 const K = require('./families/b7-08');
 
 const m = K.meta({
-  id: 'resistance-band-standing-single-arm-lateral-raise', name: 'Resistance Band Standing Single Arm Lateral Raise', url: 'https://gymvisual.com/videos/19261-resistance-band-standing-single-arm-lateral-raise-male.html',
+  id: 'resistance-band-standing-single-arm-lateral-raise', name: 'Resistance Band Standing Single Arm Lateral Raise', url: '',
   aliases: ['One-arm band lateral raise', 'Single-arm banded side raise', 'Band unilateral lateral raise'], bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper back (trapezius)'],
   equipment: ['Resistance band (under the right foot)'], mechanics: 'Isolation (shoulder abduction)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['lat_deltoid_r'], synergist: ['ant_deltoid_r', 'upper_traps_r', 'serratus_r'], stabilizer: ['infraspinatus_r', 'forearm_flexors_r', 'obliques_l', 'core'] },

@@ -1,4 +1,4 @@
-// Hyperextension (GymVisual #048913; page not readable here, movement from the name and standard coaching): 45-degree
+// Hyperextension: 45-degree
 // back extension bench (gear pack hyperextension_bench, angle 45). Soles on the foot plate under the heel roller (planted
 // leg contacts with the foot plate orientation from gear-benches.hyperFeet), legs straight, the fronts of the thighs on
 // the hip pad with its top edge just below the hip crease, fingertips behind the head, elbows wide. From the body in one

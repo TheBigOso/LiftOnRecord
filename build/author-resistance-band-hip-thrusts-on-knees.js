@@ -1,4 +1,4 @@
-// Resistance Band Hip Thrusts on Knees (GymVisual 21161; movement reference only, page not readable): kneeling on a mat
+// Resistance Band Hip Thrusts on Knees: kneeling on a mat
 // on both knees, knees hip width, toes tucked (planted leg contacts: shins and feet stay put), facing away from a squat
 // rack. A band is anchored round each rack upright behind at about hip height and the hands hold the strands at the
 // sides of the hips, on the iliac crests (the usual band across the front of the hips is drawn as these two strands to the hands). From the

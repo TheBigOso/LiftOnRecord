@@ -12,14 +12,6 @@
       "Thumbs-up front raise",
       "Palms-in front raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21595",
-      "title": "Dumbbell Standing Neutral Grip Front Raises",
-      "url": "https://gymvisual.com/videos/21595-dumbbell-standing-neutral-grip-front-raises.html",
-      "listing": "Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior deltoid)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21595, Dumbbell Standing Neutral Grip Front Raises, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21595-dumbbell-standing-neutral-grip-front-raises.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

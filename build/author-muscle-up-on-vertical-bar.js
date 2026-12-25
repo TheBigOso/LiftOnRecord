@@ -1,5 +1,5 @@
-// Muscle-up (On Vertical Bar) (GymVisual #25923, movement reference only; page not readable here, movement from the name
-// and standard coaching): the bar muscle-up on a free-standing pull-up bar (the bar between two vertical posts).
+// Muscle-up (On Vertical Bar):
+// the bar muscle-up on a free-standing pull-up bar (the bar between two vertical posts).
 // From a dead hang with an overhand grip a little wider than the shoulders, pull hard with the body leaning back until the
 // bar reaches the lower chest, then turn the wrists over the bar and drive the chest forward over it (transition), press
 // out of the bottom of the dip to straight arms in front support with the bar at the hips; lower back through the dip and
@@ -14,7 +14,7 @@ const EQ = require('./families/equip');
 const X14 = require('./families/b6-14');
 const ID = 'muscle-up-on-vertical-bar';
 const meta = K.meta({
-  id: ID, name: 'Muscle-up (On Vertical Bar)', url: 'https://gymvisual.com/videos/25923-muscle-up-on-vertical-bar.html', refTitle: 'Muscle-up (On Vertical Bar)',
+  id: ID, name: 'Muscle-up (On Vertical Bar)', url: '', refTitle: 'Muscle-up (On Vertical Bar)',
   aliases: ['Bar muscle-up', 'Strict bar muscle-up', 'Pull-up to straight bar dip'], bodyPart: 'Back (lats)', secondary: ['Upper arms (triceps, biceps)', 'Chest', 'Shoulders'], equipment: ['Pull-up bar'],
   mechanics: 'Compound (explosive vertical pull, transition and dip)', difficulty: 'Advanced', side: 'bilateral', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -45, pitch: 10, label: '3/4' }, side: { yaw: 0, pitch: 4, label: 'Side' } },
   muscles: { target: both('lats', 'triceps'), synergist: both('biceps', 'pec', 'ant_deltoid', 'rhomboids_midtrap', 'forearm_flexors'), stabilizer: ['core', ...both('serratus', 'post_deltoid', 'infraspinatus', 'hip_flexors')] },

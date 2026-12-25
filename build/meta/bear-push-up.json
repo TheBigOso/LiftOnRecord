@@ -7,14 +7,6 @@
    "Bent-knee pike push-up",
    "Bear crawl push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18007",
-   "title": "Bear Push-up",
-   "url": "https://gymvisual.com/videos/18007-bear-push-up-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18007, Bear Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18007-bear-push-up-male.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

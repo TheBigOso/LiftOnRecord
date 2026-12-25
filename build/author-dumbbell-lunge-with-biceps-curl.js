@@ -1,5 +1,5 @@
-// Dumbbell Lunge with Biceps Curl (GymVisual #13801; page not readable here, movement from the name and standard
-// coaching): stand tall, a dumbbell in each hand at the sides (palms in). Step the right foot forward into a lunge (back
+// Dumbbell Lunge with Biceps Curl:
+// stand tall, a dumbbell in each hand at the sides (palms in). Step the right foot forward into a lunge (back
 // knee just above the floor), push back up and step back to standing, then curl both dumbbells (palms turning up) and lower
 // them. Authored right leg leading (the player mirrors). Forward lunge exactly as author-dumbbell-lunge.js (lunge family,
 // heel-roll keys), curl arms as the standing curl (b8-19 curlPoses).
@@ -11,7 +11,7 @@ const C = require('./families/b3-curls');
 const K = require('./families/b4-squats2');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-lunge-with-biceps-curl', name: 'Dumbbell Lunge with Biceps Curl', url: 'https://gymvisual.com/videos/13801-dumbbell-lunge-with-biceps-curl.html',
+  id: 'dumbbell-lunge-with-biceps-curl', name: 'Dumbbell Lunge with Biceps Curl', url: '',
   aliases: ['Forward lunge to biceps curl', 'Dumbbell lunge and curl', 'Lunge curl combo'],
   bodyPart: 'Upper arms (biceps), thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hamstrings', 'Forearms (grip)'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Compound (lunge) plus isolation (curl)', plane: 'Sagittal', laterality: 'Unilateral legs (alternate sides), bilateral curl', side: 'right',

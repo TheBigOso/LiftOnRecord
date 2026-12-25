@@ -1,5 +1,5 @@
-// Standing Isometric Shoulder Internal Rotation against Wall (GymVisual #22050, page not readable; movement from the name
-// and standard rehab practice): standing tall beside a door frame (or the end of a wall), feet hip width (planted leg
+// Standing Isometric Shoulder Internal Rotation against Wall:
+// standing tall beside a door frame (or the end of a wall), feet hip width (planted leg
 // contacts). The right elbow is bent 90 degrees and tucked at the side, the forearm points straight ahead and the palm rests
 // flat against the wall face on its inner side. The hand presses inward into the wall (internal rotation) without moving,
 // holds for about 5 s, relaxes, and the arm lowers. Authored on the right (the player mirrors it). The arm is FK (b7-25.js
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'standing-isometric-shoulder-internal-rotation-against-wall';
 const meta = S.spec({
-  id: ID, name: 'Standing Isometric Shoulder Internal Rotation against Wall', url: 'https://gymvisual.com/videos/22050-standing-isometric-shoulder-internal-rotation-against-wall-male.html',
+  id: ID, name: 'Standing Isometric Shoulder Internal Rotation against Wall', url: '',
   aliases: ['Isometric internal rotation', 'Wall press internal rotation hold', 'Door frame internal rotation isometric'], secondary: ['Shoulders'], plane: 'Transverse',
   laterality: 'Unilateral', side: 'right', equipment: ['Body weight', 'Wall'], camera: 'rightBack', cameraOver: { rightBack: { yaw: -25, pitch: 12, label: 'Right side' } },
   mechanics: 'Isolation (isometric shoulder internal rotation)',

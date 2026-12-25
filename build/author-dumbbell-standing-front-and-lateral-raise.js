@@ -1,5 +1,5 @@
-// Dumbbell Standing Front and Lateral Raise (GymVisual #17919, page not readable here: movement from the name and standard
-// coaching). Standing tall, feet hip width (planted), knees soft, dumbbells at the sides. Raise both dumbbells straight
+// Dumbbell Standing Front and Lateral Raise.
+// Standing tall, feet hip width (planted), knees soft, dumbbells at the sides. Raise both dumbbells straight
 // forward (palms down, elbows soft) to shoulder height, lower to the thighs, then raise them out to the sides in the
 // scapular plane (thumbs forward) to shoulder height and lower to the sides: one front plus one lateral raise per rep.
 // Key paths as the dumbbell front raise and lateral raise authors (b3-shoulders armKeys). Bilateral.
@@ -9,7 +9,7 @@ const B = require('./families/b8-43');
 const { F, S, H } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-standing-front-and-lateral-raise', name: 'Dumbbell Standing Front and Lateral Raise', url: 'https://gymvisual.com/videos/17919-dumbbell-standing-front-and-lateral-raise.html',
+  id: 'dumbbell-standing-front-and-lateral-raise', name: 'Dumbbell Standing Front and Lateral Raise', url: '',
   aliases: ['Front-to-lateral raise combo', 'Front raise and lateral raise', 'Dumbbell front lateral raise combo'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Upper back (trapezius)', 'Chest (clavicular pectoralis)'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',

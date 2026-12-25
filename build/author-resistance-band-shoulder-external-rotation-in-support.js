@@ -1,5 +1,5 @@
-// Resistance Band Shoulder External Rotation in Support (GymVisual 25372; movement reference only, the page could not be
-// read, so the movement is read from the name as a supported 90/90 external rotation: the elbow rests on a support).
+// Resistance Band Shoulder External Rotation in Support.
+// 
 // Seated tall on the end of a flat bench, feet flat (planted leg contacts); a padded box stands beside the bench under
 // the right elbow, its top at elbow height with the upper arm out at about shoulder height in the scapular plane (about
 // 30 degrees forward of the frontal plane). The band is looped round a rack upright in front, in line with the forearm,

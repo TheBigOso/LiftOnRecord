@@ -11,14 +11,6 @@
       "One-arm kettlebell deadlift",
       "Kettlebell side deadlift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11700",
-      "title": "Kettlebell Suitcase Deadlift",
-      "url": "https://gymvisual.com/videos/11700-kettlebell-suitcase-deadlift-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes) and thighs",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11700, Kettlebell Suitcase Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11700-kettlebell-suitcase-deadlift-male.html"
-      },
       {
         "id": "swinton2011",
         "title": "Swinton et al. 2011, a biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads (J Strength Cond Res 25(7):2000-2009)",

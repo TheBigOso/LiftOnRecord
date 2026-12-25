@@ -1,4 +1,4 @@
-// Inverted Shrug (on parallel bars) (GymVisual #22576, page not readable; movement from the name and standard coaching):
+// Inverted Shrug (on parallel bars):
 // hanging under low parallel bars in the inverted-row position, one hand on each bar with a neutral grip, arms straight,
 // body straight from the heels (on the floor) to the head. Keeping the elbows straight, squeeze the shoulder blades
 // together so the chest rises a few centimetres toward the bars (scapular retraction), hold, then let the shoulder blades
@@ -14,7 +14,7 @@ const GB = require('./families/gear-benches');
 const ENV = (k, d) => +(process.env[k] ?? d);
 const ID = 'inverted-shrug-on-parallel-bars';
 const m = C.spec({
-  id: ID, name: 'Inverted Shrug (on parallel bars)', url: 'https://gymvisual.com/videos/22576-inverted-shrug-on-parallel-bars.html', bodyPart: 'Back',
+  id: ID, name: 'Inverted Shrug (on parallel bars)', url: '', bodyPart: 'Back',
   aliases: ['Inverted row scapular retraction', 'Scap row on parallel bars', 'Inverted scapular shrug', 'Body-row shrug'], secondary: ['Rear shoulders'], equipment: ['Parallel bars (low)'],
   mechanics: 'Isolation (scapular retraction, body weight)', laterality: 'Bilateral, symmetric',
   muscles: { target: ['rhomboids_midtrap*'], synergist: ['post_deltoid*', 'lats*', 'upper_traps*'], stabilizer: ['glute_max*', 'core', 'hamstrings*', 'spinal_extensors*', 'forearm_flexors*'] },

@@ -1,4 +1,4 @@
-// Dumbbell Squeeze Press (GymVisual #368112): lying on a flat bench, glutes on the seat, upper back and head on the pad, feet
+// Dumbbell Squeeze Press: lying on a flat bench, glutes on the seat, upper back and head on the pad, feet
 // planted (leg contacts). Two dumbbells held with a neutral grip (palms facing each other) and pressed together, plates
 // touching, over the chest; they lower together to just above the sternum with the elbows close to the body, then press
 // straight up while still squeezing. Bilateral; the left arm mirrors the right. Lying base and dumbbell arm solve from

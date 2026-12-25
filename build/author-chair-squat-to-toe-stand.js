@@ -1,4 +1,4 @@
-// Chair Squat to Toe Stand (GymVisual #20140; page not readable here, movement from the name and standard coaching):
+// Chair Squat to Toe Stand:
 // standing in front of a chair, arms reaching forward. Squat back until the buttocks just touch the seat, stand up, and
 // continue straight up onto the balls of the feet (heels high), pause, then lower the heels. The feet stay in place: each
 // foot pivots about the ball of the foot for the toe stand (ankle IK target on that arc, foot pitch in ik handRot, as in
@@ -13,7 +13,7 @@ const F = require('./families/b7-21');
 
 const ID = 'chair-squat-to-toe-stand';
 const meta = G.meta({
-  id: ID, name: 'Chair Squat to Toe Stand', url: 'https://gymvisual.com/videos/20140-chair-squat-to-toe-stand-male.html',
+  id: ID, name: 'Chair Squat to Toe Stand', url: '',
   aliases: ['Chair squat to calf raise', 'Box squat to heel raise', 'Squat and rise onto the toes'], bodyPart: 'Thighs (quadriceps and glutes)', secondary: ['Calves', 'Core'], equipment: ['Chair'],
   mechanics: 'Compound (knee and hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...G.both('quads', 'glute_max')], synergist: G.both('calves', 'hamstrings', 'adductors'), stabilizer: ['core', ...G.both('spinal_extensors', 'ant_deltoid')], lengthened: [] },

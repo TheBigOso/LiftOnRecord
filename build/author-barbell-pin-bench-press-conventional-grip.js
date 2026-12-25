@@ -1,5 +1,5 @@
-// Barbell Pin Bench Press Conventional grip (GymVisual #18278; page not readable here, movement from the name and standard
-// coaching): flat bench press inside a power rack, the safety pins set so the bar rests 5 cm above the lower chest. Lying
+// Barbell Pin Bench Press Conventional grip:
+// flat bench press inside a power rack, the safety pins set so the bar rests 5 cm above the lower chest. Lying
 // on the bench (glutes on the seat, upper back and head on the pad, shoulder blades set, feet planted); conventional
 // overhand grip, 78 cm between the handle centres. Each rep starts from straight arms over the shoulders, lowers under
 // control onto the pins, settles there for a dead stop (the bar sinks onto the pins a few mm), then presses back up. The

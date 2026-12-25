@@ -1,4 +1,4 @@
-// Staggered Leg Glute Bridge (GymVisual #17895; page not readable here, movement from the name and standard coaching):
+// Staggered Leg Glute Bridge:
 // supine glute bridge with the feet staggered: the right foot flat close to the hips (knee about 90 degrees at the top,
 // the working leg) and the left foot flat about 15 cm further forward with the knee more open, so the right leg does
 // most of the work. Press through the heels, lift until knees, hips and shoulders line up, squeeze, lower. Hands planted
@@ -9,7 +9,7 @@ const { L, H, X, r1, deg } = B;
 const G = require('./families/gear-g3attach');
 
 const meta = B.bm({
-  id: 'staggered-leg-glute-bridge', name: 'Staggered Leg Glute Bridge', url: 'https://gymvisual.com/videos/17895-staggered-leg-glute-bridge-female.html',
+  id: 'staggered-leg-glute-bridge', name: 'Staggered Leg Glute Bridge', url: '',
   aliases: ['Staggered-stance glute bridge', 'B-stance glute bridge', 'Offset-feet hip bridge'],
   mechanics: 'Isolation (hip extension), biased to one leg', laterality: 'Bilateral, asymmetric (staggered)', side: 'right',
   muscles: { target: ['glute_max_r'], synergist: ['glute_max_l', 'hamstrings*', 'glute_med_r'], stabilizer: ['core', 'obliques*', 'spinal_extensors*'] },

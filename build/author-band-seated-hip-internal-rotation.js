@@ -1,5 +1,5 @@
-// Band Seated Hip Internal Rotation (GymVisual #14269, movement reference only; page not readable, so the movement follows
-// the name and standard rehab coaching): seated tall on the end of a flat bench, hands on the bench behind the hips
+// Band Seated Hip Internal Rotation:
+// seated tall on the end of a flat bench, hands on the bench behind the hips
 // (planted), left foot flat on the floor (planted), a mini band looped round both ankles. The right foot hovers just off
 // the floor with the knee bent 90 degrees. Keeping the knees in place, the hip turns in: the right foot swings out to the
 // side against the band to about 35 degrees, pause, and returns slowly. Authored on the right. Seat from gear-g3attach
@@ -7,7 +7,7 @@
 const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 const m = K.meta({
-  id: 'band-seated-hip-internal-rotation', name: 'Band Seated Hip Internal Rotation', url: 'https://gymvisual.com/videos/14269-band-seated-hip-internal-rotation.html',
+  id: 'band-seated-hip-internal-rotation', name: 'Band Seated Hip Internal Rotation', url: '',
   aliases: ['Seated banded hip internal rotation', 'Seated mini band hip IR', 'Banded seated hip rotation, in'], bodyPart: 'Hips (glute medius, minimus)', secondary: ['Thighs'],
   equipment: ['Resistance band (mini loop around the ankles)', 'Flat bench'], mechanics: 'Isolation (hip internal rotation)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['glute_med_r'], synergist: ['adductors_r', 'hip_flexors_r'], stabilizer: ['core', 'hamstrings_r', 'quads_l', 'glute_med_l'], lengthened: ['glute_max_r'] },

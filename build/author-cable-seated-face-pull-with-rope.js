@@ -1,4 +1,4 @@
-// Cable Seated Face Pull (with rope) (GymVisual 15719; movement reference only, page not readable): seated tall on a box
+// Cable Seated Face Pull (with rope): seated tall on a box
 // facing a cable pulley set at about eye level, feet flat on the floor (planted leg contacts). A rope (cable attachment
 // 'rope', two hands, 44 cm between the grip points throughout) is pulled from the arms reaching toward the pulley to
 // beside the face: the elbows travel out and back at about shoulder height, the shoulder blades draw together and the

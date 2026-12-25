@@ -1,4 +1,4 @@
-// Lying Tuck Crunch (GymVisual #11956; page not readable here, movement from the name and standard coaching): supine on a
+// Lying Tuck Crunch: supine on a
 // mat, legs lifted into a tabletop (hips and knees about 90 degrees), fingertips behind the head with the elbows wide. In
 // one move curl the head and shoulder blades off the mat while drawing the knees in toward the chest (a tuck: the trunk
 // and knees meet over the belly), squeeze, then lower the shoulders and return the legs to the tabletop. The pelvis stays
@@ -9,7 +9,7 @@ const { V, r1 } = L;
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'lying-tuck-crunch', name: 'Lying Tuck Crunch', url: 'https://gymvisual.com/videos/11956-lying-tuck-crunch.html',
+  id: 'lying-tuck-crunch', name: 'Lying Tuck Crunch', url: '',
   aliases: ['Tabletop tuck crunch', 'Knee-tuck crunch', 'Lying knees-to-chest crunch'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Trunk flexion with hip flexion (tuck)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

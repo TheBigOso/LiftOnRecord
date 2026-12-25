@@ -1,5 +1,5 @@
-// Dumbbell Romanian Deadlift to Bent Over Row (GymVisual #17970; page not readable here, movement from the name and
-// standard coaching): feet hip width, a dumbbell in each hand at the sides (palms in). Romanian deadlift down (soft knees,
+// Dumbbell Romanian Deadlift to Bent Over Row:
+// feet hip width, a dumbbell in each hand at the sides (palms in). Romanian deadlift down (soft knees,
 // hips back, flat back) until the trunk is about 30 degrees above the floor, row both dumbbells to the lower ribs from
 // that hinge, lower them, then drive the hips forward to stand. Both feet planted. Bilateral. Hinge frames as
 // author-dumbbell-romanian-deadlift-to-squat.js (b3-back hinge, hangToLegs 'side'); row as the bent-over row (rowArm).
@@ -26,7 +26,7 @@ const m = X.meta(Object.assign(X.ROW_SPEC({
   camera: 'side', cameraOver: { side: { yaw: 0, pitch: 6, label: 'Side' }, threeQuarter: { yaw: 50, pitch: 14, label: '3/4' } },
   guides: [{ id: 'hipPath', kind: 'path', joint: 'pelvis', from: 0.6, to: 2.4, label: 'Hips back in the hinge' }],
   still: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], measure: 'hipFlexion',
-}), { id: 'dumbbell-romanian-deadlift-to-bent-over-row', name: 'Dumbbell Romanian Deadlift to Bent Over Row', url: 'https://gymvisual.com/videos/17970-dumbbell-romanian-deadlift-to-bent-over-row.html',
+}), { id: 'dumbbell-romanian-deadlift-to-bent-over-row', name: 'Dumbbell Romanian Deadlift to Bent Over Row', url: '',
   aliases: ['Dumbbell RDL to row', 'Romanian deadlift and bent-over row complex', 'Dumbbell hinge and row'] }));
 const PB = +(process.env.P ?? -60), KB = 20;
 const hk = (f) => { const g = f * f * (3 - 2 * f) * 0.35 + f * 0.65; return [r1(PB * g), r1(6 + (KB - 6) * Math.min(1, f / 0.35)), { l5: r1(-3 * g), t12: 0, t6: r1(1 * g) }]; };

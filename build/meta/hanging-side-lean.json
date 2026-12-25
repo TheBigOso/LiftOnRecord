@@ -7,14 +7,6 @@
    "Hanging hip hike",
    "Hanging lateral lean"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20912",
-   "title": "Hanging Side Lean",
-   "url": "https://gymvisual.com/videos/20912-hanging-side-lean-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20912, Hanging Side Lean, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20912-hanging-side-lean-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

@@ -1,5 +1,5 @@
-// Narrow Push-Up on Exercise Ball (GymVisual #5180, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): an incline push-up with both hands close together on top of a 55 cm exercise
+// Narrow Push-Up on Exercise Ball:
+// an incline push-up with both hands close together on top of a 55 cm exercise
 // ball (planted, about 16 cm apart), on the balls of the feet with the body in one straight line. Bend the elbows, keeping
 // them in along the ribs, and lower the chest toward the ball; press back up to straight arms. The close hands put the
 // load on the triceps; the ball adds instability. Bilateral. Gear: stability ball as a static prop (src/gear/attach.js).
@@ -9,7 +9,7 @@ const { L, V, r1, clone, H33, B7, G } = F8;
 const GA = require('./families/gear-attach');
 const ID = 'narrow-push-up-on-exercise-ball';
 const m = F8.meta({
-  id: ID, name: 'Narrow Push-Up on Exercise Ball', url: 'https://gymvisual.com/animated-gifs/5180-narrow-push-up-on-exercise-ball.html',
+  id: ID, name: 'Narrow Push-Up on Exercise Ball', url: '',
   aliases: ['Close-grip stability ball push-up', 'Hands-on-ball narrow push-up', 'Swiss ball triceps push-up'],
   bodyPart: 'Upper Arms', secondary: ['Chest', 'Shoulders', 'Core'], equipment: ['Stability ball'], difficulty: 'Intermediate',
   mechanics: 'Compound (elbow extension and shoulder flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

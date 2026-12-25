@@ -1,5 +1,5 @@
-// Dumbbell Seated One Arm Bicep Curl on Exercise Ball with Leg Raised (GymVisual #3616, page not readable here: movement
-// from the name and standard coaching). Sitting tall on a stability ball, the right foot flat on the floor, the left leg
+// Dumbbell Seated One Arm Bicep Curl on Exercise Ball with Leg Raised.
+// Sitting tall on a stability ball, the right foot flat on the floor, the left leg
 // raised straight out in front at about seat height (balance challenge). One dumbbell in the right hand hanging outside
 // the thigh, palm in; the left hand rests on the hip. Curl the dumbbell to the shoulder, turning the palm up, elbow by the
 // side, then lower slowly; the raised leg stays up and the trunk stays tall. Authored with the right arm working and the
@@ -11,7 +11,7 @@ const { F, S, H } = B;
 
 const meta = B.meta({
   id: 'dumbbell-seated-one-arm-bicep-curl-on-exercise-ball-with-leg-raised', name: 'Dumbbell Seated One Arm Bicep Curl on Exercise Ball with Leg Raised',
-  url: 'https://gymvisual.com/animated-gifs/3616-dumbbell-seated-one-arm-bicep-curl-on-exercise-ball-with-leg-raised.html',
+  url: '',
   aliases: ['Stability ball one-arm curl, leg raised', 'Single-leg seated ball dumbbell curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Core (obliques)', 'Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Dumbbell (one)', 'Stability ball'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow flexion) with a balance hold', plane: 'Sagittal', laterality: 'Unilateral (switch sides)', side: 'right',

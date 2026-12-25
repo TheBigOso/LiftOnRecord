@@ -1,4 +1,4 @@
-// Cable Squatting Curl (GymVisual 6293; movement reference only, page not readable): holding a squat facing a low pulley,
+// Cable Squatting Curl: holding a squat facing a low pulley,
 // feet wide and turned out (planted leg contacts), knees bent about 65 degrees (a half squat), back flat and leaning about 35 degrees
 // forward. A straight bar (cable 'bar', 50 cm) held underhand about 30 cm wide; the upper arms hang straight down between
 // the knees and stay still while the elbows bend from nearly straight (bar just clear of the legs) to about 130 degrees

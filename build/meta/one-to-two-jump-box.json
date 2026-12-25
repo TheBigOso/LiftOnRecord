@@ -7,13 +7,6 @@
       "1-to-2 box jump",
       "Single leg box jump, two foot landing"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "420913",
-      "title": "1 to 2 Jump Box (male)",
-      "url": "https://gymvisual.com/animated-gifs/10241-1-to-2-jump-box-male.html",
-      "note": "Used only to identify the movement. This rig, artwork and animation are original."
-    },
     "type": "Plyometric / lower-body power",
     "bodyPart": "Legs (quadriceps, glutes, calves)",
     "secondaryBodyParts": [
@@ -187,8 +180,7 @@
         "peak": "Inclined forward ≈25° with the arm swing",
         "norm": "Slightly forward trunk on a single-leg push-off",
         "sources": [
-          "ace",
-          "gymvisual"
+          "ace"
         ]
       },
       {
@@ -234,11 +226,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #420913, 1 to 2 Jump Box (male), movement reference only",
-        "url": "https://gymvisual.com/animated-gifs/10241-1-to-2-jump-box-male.html"
-      },
       {
         "id": "opex",
         "title": "OPEX Fitness, Single Leg Box Jump (video)",

@@ -1,4 +1,4 @@
-// Standing Back Squeeze (GymVisual #23985; page not readable here, movement from the name and standard coaching): standing
+// Standing Back Squeeze: standing
 // tall, feet hip width (planted). The arms start in front with the elbows bent 90 degrees, close together at shoulder height
 // and the forearms upright; the elbows open out and back to beside the shoulders (a goal-post position) while the shoulder
 // blades pinch together (clavicle retraction), hold two seconds, and come back together in front. Bodyweight. Bilateral.

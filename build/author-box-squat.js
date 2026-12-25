@@ -1,4 +1,4 @@
-// Box Squat (GymVisual #1016812): bodyweight, arms reaching forward; feet a little wider than the shoulders, toes out 18
+// Box Squat: bodyweight, arms reaching forward; feet a little wider than the shoulders, toes out 18
 // degrees, a box behind the heels. Push the hips back with the shins close to vertical and sit lightly on the box (about
 // 0.6 s, staying braced), then stand. Both feet planted (constant IK targets). Bilateral. The box height and position come
 // from the skinned mesh: its top sits under the lowest point of the buttocks at the bottom (b2/scratch/sq2/mesh.mjs).
@@ -21,7 +21,7 @@ const { ex, report: r, contacts, poses } = F.author({
 // box: top under the buttocks, front edge 9 cm in front of their lowest point
 const BOX_H = r1(SEAT[1]), FRONT = r1(SEAT[0] + 9);
 ex.props = [{ id: 'box', kind: 'box', center: [r1(FRONT - 20), 0, 0], size: [40, BOX_H, 40] }];
-ex.exercise.reference.note = K.NOTE;
+
 const rep = K.scan(ex, { planted: ['leg_r', 'leg_l'] });
 const Wt = L.fk(poses.stand, contacts), Wb = L.fk(poses.bottom, contacts);
 const shin = (W) => Math.atan2(W.knee_r.p[0] - W.ankle_r.p[0], W.knee_r.p[1] - W.ankle_r.p[1]) / R.DEG;

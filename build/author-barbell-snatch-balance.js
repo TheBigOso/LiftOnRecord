@@ -1,4 +1,4 @@
-// Barbell Snatch Balance (GymVisual #11624; page not readable here, movement from the name and standard coaching): the bar
+// Barbell Snatch Balance: the bar
 // on the upper back behind the neck with a wide snatch grip (86 cm between the handle centres), feet planted where the
 // snatch is received (toes out). A small, quick unweighting dip with almost no drive (heels stay down), then a fast drop
 // under the bar, punching the arms straight to catch it overhead in a deep squat; stand up with the bar overhead and lower

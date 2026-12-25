@@ -8,14 +8,6 @@
    "One-leg dumbbell Romanian deadlift",
    "Single-leg dumbbell deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "975212",
-   "title": "Dumbbell Single Leg Romanian Deadlift (male)",
-   "url": "https://gymvisual.com/videos/21423-dumbbell-single-leg-romanian-deadlift-male.html",
-   "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and thighs (hamstrings)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #975212, Dumbbell Single Leg Romanian Deadlift (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/21423-dumbbell-single-leg-romanian-deadlift-male.html"
-   },
    {
     "id": "mo2023",
     "title": "Mo, Ngai, Ng, Sin, Luk & Ho 2023, effects of loading positions on the activation of trunk and hip muscles during flywheel and dumbbell single-leg Romanian deadlift exercises (Front Physiol 14:1264604)",

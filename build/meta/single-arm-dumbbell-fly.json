@@ -7,14 +7,6 @@
    "Unilateral dumbbell fly",
    "One arm bench fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "128512",
-   "title": "Dumbbell One Arm Bench Fly",
-   "url": "https://gymvisual.com/videos/21344-dumbbell-one-arm-bench-fly.html",
-   "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -142,7 +134,7 @@
     "measure": "Free arm",
     "setup": "",
     "peak": "",
-    "norm": "Rests on the stomach (clinical opinion; the GymVisual reference is used only to identify the movement)",
+    "norm": "Rests on the stomach (clinical opinion)",
     "sources": []
    },
    {
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #128512, Dumbbell One Arm Bench Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21344-dumbbell-one-arm-bench-fly.html"
-   },
    {
     "id": "solstad2020",
     "title": "Solstad, Andersen, Shaw, Hoel, Vonheim and Saeterbakken 2020, a comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males (J Sports Sci Med 19(4):645-651; PMC7675616)",

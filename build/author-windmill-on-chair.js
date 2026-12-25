@@ -1,4 +1,4 @@
-// Windmill on Chair (GymVisual #16581; page not readable here, movement from the name and standard coaching): sitting
+// Windmill on Chair: sitting
 // tall on the front of a chair with the feet flat and wide, arms out to the sides at shoulder height. Hinge forward from
 // the hips and turn to the left, reaching the right hand down toward the left foot while the left arm points up; sit
 // back up to the T, then reach the left hand toward the right foot. The arms stay in one line. Both sides in one loop.
@@ -11,7 +11,7 @@ const F = require('./families/b7-21');
 
 const ID = 'windmill-on-chair';
 const meta = G.meta({
-  id: ID, name: 'Windmill on Chair', url: 'https://gymvisual.com/videos/16581-windmill-on-chair-male.html',
+  id: ID, name: 'Windmill on Chair', url: '',
   aliases: ['Seated windmill', 'Chair windmill toe touch', 'Seated cross toe reach'], bodyPart: 'Waist (obliques)', secondary: ['Lower back', 'Shoulders'], equipment: ['Chair'],
   mechanics: 'Compound (trunk rotation and flexion, hip hinge)', plane: 'Transverse', side: 'bilateral', cam: 'front',
   camPresets: { front: { yaw: 75, pitch: 12, label: 'Front' } },

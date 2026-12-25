@@ -1,7 +1,7 @@
 // Batch 8 package b8-46: metadata derivation for the b8-46 modules. Each module's meta (build/meta/<id>.json) is derived
 // from the closest existing module's meta (same timeline phase ids as the author it reuses): the reference, names, aliases,
 // cues, mistakes and other text are replaced; the kinematics measured rows are cleared for the author to fill. Literature
-// stays whatever the source meta already cites (sources already used in the repo). GymVisual links are movement
+// stays whatever the source meta already cites (sources already used in the repo). movement reference links are movement
 // references only (the pages could not be read here).
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
@@ -13,10 +13,10 @@ const both = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`
 function derive(src, o) {
   const m = load(src), e = m.exercise;
   e.id = o.id; e.name = o.name; e.aliases = o.aliases;
-  const productRef = o.url.match(/\/(\d+)-/)[1], gif = /animated-gifs/.test(o.url);
-  e.reference = { source: 'GymVisual', productRef, title: o.name, url: o.url,
-    listing: `${gif ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching${o.interp ? `; ${o.interp}` : ''})`, note: '' };
-  e.sources = [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${o.name}, ${gif ? 'animated GIF' : 'video'} (movement reference)`, url: o.url }, ...(e.sources || []).filter((s) => s.id !== 'gymvisual')];
+  const productRef = (o.url.match(/\/(\d+)-/) || [])[1], gif = /animated-gifs/.test(o.url);
+  e.reference = { source: '', productRef, title: o.name, url: o.url,
+    listing: `${gif ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be read from the authoring environment (the proxy refuses the page), so the movement follows the exercise name and standard coaching${o.interp ? `; ${o.interp}` : ''})`, note: '' };
+  e.sources = [{ id: 'movement-reference', title: `${o.name}, ${gif ? 'animated GIF' : 'video'} (movement reference)`, url: o.url }, ...(e.sources || []).filter((s) => s.id !== 'movement-reference')];
   for (const k of ['type', 'bodyPart', 'secondaryBodyParts', 'equipment', 'difficulty', 'mechanics', 'plane', 'laterality', 'authoredSide', 'breathing']) if (o[k] !== undefined) e[k] = o[k];
   if (o.prescription) Object.assign(e.prescription, o.prescription);
   if (o.phases) {
@@ -47,7 +47,7 @@ function rescaleActivation(m) {
     if (Math.abs(last - D) > 1e-6 && last > 0) m.activation[k] = c.map(([t, v]) => [+(t * D / last).toFixed(2), v]).filter((p, i, a) => i === 0 || p[0] > a[i - 1][0]);
   }
 }
-function write(m) { const f = path.join(META, `${m.exercise.id}.json`); fs.writeFileSync(f, JSON.stringify(m, null, 1) + '\n'); return f; }
+function write(m) { const f = path.join(META, `${m.exercise.id}.json`); fs.writeFileSync(f, JSON.stringify(require('../clean-meta')(m), null, 1) + '\n'); return f; }
 // derive + write when run as a script for one spec module (build/meta-src/...) is not needed: authors call meta(id)
 // add a muscle to a group with an activation curve copied from another muscle (scaled)
 function addMuscle(m, group, id, from, k = 1) {
@@ -58,7 +58,7 @@ function moveMuscle(m, id, to) { const g = m.exercise.muscles; for (const k of [
 // a literature source already used in the repo, by id
 let SRC = null;
 function src(id) {
-  if (!SRC) { SRC = {}; for (const f of fs.readdirSync(META)) { try { for (const s of JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')).exercise.sources || []) if (s.id !== 'gymvisual' && !SRC[s.id]) SRC[s.id] = s; } catch (e) { /* skip */ } } }
+  if (!SRC) { SRC = {}; for (const f of fs.readdirSync(META)) { try { for (const s of JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')).exercise.sources || []) if (s.id !== 'movement-reference' && !SRC[s.id]) SRC[s.id] = s; } catch (e) { /* skip */ } } }
   if (!SRC[id]) throw new Error(`unknown source ${id}`); return SRC[id];
 }
 module.exports = { derive, write, load, both, addMuscle, moveMuscle, src };

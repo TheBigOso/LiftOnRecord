@@ -1,4 +1,4 @@
-// Holding Squat (GymVisual #15882; page not readable here, movement from the name and standard coaching): a bodyweight
+// Holding Squat: a bodyweight
 // squat with an isometric hold at the bottom. Feet about shoulder width, toes out 15 degrees, arms reaching forward at
 // shoulder height as a counterbalance; 2 s down to thighs about parallel, hold 4 s (breathing), 1.2 s up. Both feet
 // planted. Bilateral. Built on the squat family (squat.js) as author-bodyweight-squat.js.
@@ -7,7 +7,7 @@ const F = require('./families/squat');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'holding-squat', name: 'Holding Squat', url: 'https://gymvisual.com/videos/15882-holding-squat-male.html',
+  id: 'holding-squat', name: 'Holding Squat', url: '',
   aliases: ['Squat hold', 'Isometric bodyweight squat', 'Paused bodyweight squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle; isometric hold)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

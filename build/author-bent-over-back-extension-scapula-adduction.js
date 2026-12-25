@@ -1,5 +1,5 @@
-// Bent Over Back Extension Scapula Adduction (GymVisual #20047; page not readable here, movement from the name and standard
-// coaching): feet hip width (both feet planted), knees soft, hinged at the hips with a flat back until the trunk is about
+// Bent Over Back Extension Scapula Adduction:
+// feet hip width (both feet planted), knees soft, hinged at the hips with a flat back until the trunk is about
 // 70 degrees forward, arms hanging. Raise the trunk to about 40 degrees forward by driving the hips through, while the
 // elbows bend and pull back and out into a W and the shoulder blades squeeze together; hold, then hinge back down and let
 // the arms hang. The pelvis is the root (pitch = the hinge, x back to keep the weight over the feet, height set by the
@@ -52,7 +52,7 @@ set('Shoulder blade retraction', 'setup', `Relaxed (clavicle protraction +${pose
 set('Arm position', 'setup', 'Hanging straight down, elbows soft'); set('Arm position', 'peak', `W: upper arms ${-poses.top.ch.shoulder_r.plane}° behind the shoulder line and ${poses.top.ch.shoulder_r.elev}° out, elbows ${poses.top.ch.elbow_r.flex}°, forearms turned up`);
 set('Knees', 'setup', `≈${Math.round(H.kneeOf(Wb, 'r'))}°`); set('Knees', 'peak', `≈${Math.round(H.kneeOf(Wt, 'r'))}°`);
 set('Tempo', 'setup', 'Bent over 0.8 s'); set('Tempo', 'peak', '1.4 s up, 1 s squeeze, 1.6 s down, 0.4 s reset');
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 let armGap = 1e9; const EQ = require('./families/equip');
 for (const n of Object.keys(poses)) { const W = L.fk(poses[n], contacts); for (const s of ['r', 'l']) for (const id of ['thigh_r', 'thigh_l', 'quad_r', 'quad_l', 'shank_r', 'shank_l', 'head']) { try { armGap = Math.min(armGap, EQ.pointShape(W, W[`wrist_${s}`].p, id)); } catch (e) { /* shape id absent */ } } }

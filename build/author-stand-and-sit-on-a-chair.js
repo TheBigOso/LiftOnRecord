@@ -1,4 +1,4 @@
-// Stand and Sit on a Chair (GymVisual #25392; page not readable here, movement from the name and standard coaching):
+// Stand and Sit on a Chair:
 // standing in front of a sturdy chair, feet hip width, arms reaching forward. Push the hips back and bend the knees to
 // sit down on the chair with control, settle onto the seat for a moment, then lean forward ("nose over toes") and stand
 // back up. Both feet planted; bilateral. Built on the squat family (build/families/squat.js); the seat height is taken
@@ -12,7 +12,7 @@ const F = require('./families/b7-21');
 
 const ID = 'stand-and-sit-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Stand and Sit on a Chair', url: 'https://gymvisual.com/videos/25392-stand-and-sit-on-a-chair-male.html',
+  id: ID, name: 'Stand and Sit on a Chair', url: '',
   aliases: ['Chair sit-to-stand', 'Sit to stand', 'Chair stand'], bodyPart: 'Thighs (quadriceps and glutes)', secondary: ['Hamstrings', 'Core'], equipment: ['Chair'],
   mechanics: 'Compound (knee and hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...G.both('quads', 'glute_max')], synergist: G.both('hamstrings', 'adductors'), stabilizer: ['core', ...G.both('spinal_extensors', 'calves', 'ant_deltoid')], lengthened: [] },

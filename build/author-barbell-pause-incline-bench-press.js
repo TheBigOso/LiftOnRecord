@@ -1,5 +1,5 @@
-// Barbell Pause Incline Bench Press (GymVisual #11757; page not readable here, movement from the name and standard
-// coaching): incline barbell bench press on an adjustable bench with the back pad at 30 degrees (buttocks in the seat-pad
+// Barbell Pause Incline Bench Press:
+// incline barbell bench press on an adjustable bench with the back pad at 30 degrees (buttocks in the seat-pad
 // crease, upper back and head on the pad, shoulder blades back and down, feet planted). Overhand grip, 78 cm between the
 // handle centres. The bar lowers under control to the upper chest (14 cm toward the feet from the shoulder joints) with the
 // elbows about 55 degrees from the trunk and stops dead on the chest for 2 s (no sinking, the body stays tight), then is

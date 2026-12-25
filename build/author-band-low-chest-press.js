@@ -1,4 +1,4 @@
-// Band Low Chest Press (GymVisual, Band Low Chest Press; movement reference only, page not readable): standing in a
+// Band Low Chest Press: standing in a
 // staggered stance (right foot forward, knees soft, planted leg contacts) with the back to a rack. A band is looped round
 // each rack upright behind the lifter, above shoulder height, one band end per hand. From the hands beside the chest
 // (elbows back and out about 45 degrees, palms down) the arms press forward and down (the hands travel about 17 degrees below

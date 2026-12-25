@@ -1,4 +1,4 @@
-// Suspender Leg Curl (GymVisual #24724; page not readable here, movement from the name and standard coaching): lying on
+// Suspender Leg Curl: lying on
 // the back, heels in suspension foot cradles (one strap per foot from a pull-up bar above the feet; src/gear/g3-bars.js
 // 'cradle' at the heel), palms on the floor beside the hips. Lift the hips so the body is straight from the shoulders to
 // the heels, then pull the heels in toward the buttocks (knees to about 110 degrees) while the hips stay lifted with a

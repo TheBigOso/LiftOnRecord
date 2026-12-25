@@ -7,14 +7,6 @@
    "Arm reach and neck pull drill",
    "Forward reach to behind-neck"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18300",
-   "title": "Arms Forward and Behind the Neck",
-   "url": "https://gymvisual.com/videos/18300-arms-forward-and-behind-the-neck-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored from the hands at the chest: both straight arms reach forward at shoulder height, come back to the chest, then the hands go behind the neck with the elbows pulled wide and back, and back to the chest)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18300, Arms Forward and Behind the Neck, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18300-arms-forward-and-behind-the-neck-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

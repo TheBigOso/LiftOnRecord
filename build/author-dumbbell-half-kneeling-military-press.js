@@ -1,5 +1,5 @@
-// Dumbbell Half Kneeling Military Press (GymVisual #22583; page not readable here, movement from the name and standard
-// coaching): half-kneeling on a mat, right knee down under the hip with the toes tucked, left foot flat in front (both
+// Dumbbell Half Kneeling Military Press:
+// half-kneeling on a mat, right knee down under the hip with the toes tucked, left foot flat in front (both
 // knees about 90 degrees), trunk tall. A dumbbell in each hand at the shoulders, palms forward, elbows a little in front;
 // both press up and slightly in to nearly straight arms and lower in about 2 s. Authored with the right knee down (the
 // player mirrors). Family b8-21-arms.js press on the b4-shoulders3 halfKneel base.

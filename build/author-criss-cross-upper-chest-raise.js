@@ -1,4 +1,4 @@
-// Criss Cross Upper Chest Raise (GymVisual 18296, movement reference only; page not readable at authoring time).
+// Criss Cross Upper Chest Raise.
 // Standing tall, feet planted, straight arms in front at about hip height, palms down. Scissor the arms over and under
 // each other (alternating which arm is on top) while raising them up to above the head over 3 s, then keep crossing on
 // the way back down. Bilateral; the top arm alternates every cross (about 0.75 s). Each cross key sits 10 degrees of

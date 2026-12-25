@@ -1,4 +1,4 @@
-// Split Squat Heel Raise (GymVisual #20147, movement reference only): split stance, right foot forward, left foot back on
+// Split Squat Heel Raise: split stance, right foot forward, left foot back on
 // its ball, hands on the hips. Lower into the split squat, and at the bottom raise the front heel (the front foot rolls up
 // onto its ball while the pelvis holds its height), lower the heel, then stand back up. Both feet stay in place (the front
 // foot rolls about the ball of the foot). Authored right leg in front (the player mirrors).
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeSingle } = require('./families/single');
 
 const meta = M.meta({
-  id: 'split-squat-heel-raise', name: 'Split Squat Heel Raise', url: 'https://gymvisual.com/videos/20147-split-squat-heel-raise-male.html',
+  id: 'split-squat-heel-raise', name: 'Split Squat Heel Raise', url: '',
   aliases: ['Split squat with calf raise', 'Lunge hold heel raise'], bodyPart: 'Thighs (quadriceps)', secondary: ['Calves', 'Hips (glutes)'], equipment: ['Body weight'],
   muscles: { target: ['quads_r', 'calves_r'], synergist: ['glute_max_r', 'adductors_r', 'hamstrings_r'], stabilizer: ['glute_med_r', 'core', 'calves_l'], lengthened: ['hip_flexors_l'] },
   notes: { quads_r: 'Hold the bent front knee through the whole set (clinical opinion).', calves_r: 'Raise the front heel with the knee bent, which shifts more of the work to soleus (Hébert-Losier 2012).', glute_max_r: 'Front-leg hip extensor in the squat.', adductors_r: 'Assist hip extension.', hamstrings_r: 'Steady the front knee.', glute_med_r: 'Keeps the pelvis level and the knee over the toes.', core: 'Keeps the trunk tall.', calves_l: 'The back calf holds the heel up.', hip_flexors_l: 'Rear-leg hip flexors lengthen at the bottom.' },

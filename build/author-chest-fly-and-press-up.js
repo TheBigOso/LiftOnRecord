@@ -1,5 +1,5 @@
-// Chest Fly and Press-up (GymVisual #18297, page not readable; movement from the name and the neighbouring standing
-// bodyweight chest drills in the same series): standing tall, feet hip width (planted leg contacts), arms out to the sides at
+// Chest Fly and Press-up:
+// standing tall, feet hip width (planted leg contacts), arms out to the sides at
 // shoulder height, palms forward. Fly: both straight arms sweep forward until the palms press together in front of the
 // chest. Press up: keeping the palms pressed together, the straight arms rise overhead, then come back down to the front,
 // and the arms open out to the sides again. "Press-up" is read here as pressing the joined hands up overhead (not a floor
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'chest-fly-and-press-up';
 const meta = S.spec({
-  id: ID, name: 'Chest Fly and Press-up', url: 'https://gymvisual.com/videos/18297-chest-fly-and-press-up-male.html',
+  id: ID, name: 'Chest Fly and Press-up', url: '',
   aliases: ['Standing fly to overhead palm press', 'Air fly and press up', 'Bodyweight fly and raise'], secondary: ['Shoulders'], plane: 'Multiplanar',
   mechanics: 'Compound (horizontal shoulder adduction, then shoulder flexion with a palm squeeze)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*'], stabilizer: ['lat_deltoid*', 'serratus*', 'core'] },

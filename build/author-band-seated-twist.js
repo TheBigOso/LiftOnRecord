@@ -1,5 +1,5 @@
-// Band Seated Twist (GymVisual 23083, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Seated on the mat side-on to a rack upright, the band tied round it at chest height on the
+// Band Seated Twist.
+// Seated on the mat side-on to a rack upright, the band tied round it at chest height on the
 // athlete's right (authored right; the player mirrors for the left). Knees bent, feet flat (planted contacts), trunk tall
 // and leaning back a little. Both hands hold the band handle together, arms long in front of the chest (two-hand band with
 // an anchor). The ribs and shoulders turn away from the anchor (to the left) through the spine channels, mostly

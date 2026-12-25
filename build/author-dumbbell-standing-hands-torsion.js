@@ -1,5 +1,5 @@
-// Dumbbell Standing Hands Torsion (GymVisual 17299, male; movement reference only, the page could not be read, so the
-// movement follows the name and a written description of the same catalog exercise): standing tall, feet hip width
+// Dumbbell Standing Hands Torsion:
+// standing tall, feet hip width
 // (planted leg contacts). One dumbbell is held in front of the belly in both hands, the right fist on the lower
 // half of the handle and the left fist stacked above it (as in dumbbell-halo), elbows bent and close to the ribs, forearms
 // angled a little down and the handle square to them, wrists straight. Turning

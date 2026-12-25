@@ -1,4 +1,4 @@
-// Barbell Jefferson Deadlift (GymVisual #14258; page not readable here, movement from the name and standard coaching): the
+// Barbell Jefferson Deadlift: the
 // straddle lift. The bar runs front to back between the feet (bar axis along the lifter's forward direction); wide stance
 // (ankle centres 60 cm apart), toes out 30 degrees, knees out over the toes. The right hand grips the bar in front of the
 // body and the left hand behind it, both between the legs, palms facing in (each hand like a suitcase handle), 30 cm

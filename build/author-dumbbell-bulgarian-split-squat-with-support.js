@@ -1,4 +1,4 @@
-// Dumbbell Bulgarian Split Squat with Support (GymVisual #19360, movement reference only): the Bulgarian split squat of
+// Dumbbell Bulgarian Split Squat with Support: the Bulgarian split squat of
 // author-dumbbell-bulgarian-split-squat.js (laces of the left foot on a 45 cm bench behind, right foot about a leg length
 // ahead, pelvis dropping until the front thigh is about parallel) with one dumbbell in the left hand and the right hand
 // resting on top of a tall box beside the front foot for balance (planted hand contact). The leg and trunk motion is the
@@ -11,7 +11,7 @@ const H = require('./families/b7-15');
 const base = require('../src/exercises/dumbbell-bulgarian-split-squat.json');
 
 const m = H.meta({
-  id: 'dumbbell-bulgarian-split-squat-with-support', name: 'Dumbbell Bulgarian Split Squat with Support', url: 'https://gymvisual.com/videos/19360-dumbbell-bulgarian-split-squat-with-support-male.html',
+  id: 'dumbbell-bulgarian-split-squat-with-support', name: 'Dumbbell Bulgarian Split Squat with Support', url: '',
   aliases: ['Supported Bulgarian split squat', 'Single-dumbbell rear-foot-elevated split squat with hand support', 'Assisted-balance Bulgarian split squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hamstrings'], equipment: ['Dumbbell (one)', 'Flat bench', 'Box or sturdy support'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral (switch legs)', side: 'right',

@@ -1,5 +1,5 @@
-// Barbell Wide Grip Upright Row (GymVisual #1391, movement reference only; page not readable here, movement from the name
-// and standard coaching): standing tall, feet about hip width and planted, knees soft, overhand grip wide (70 cm between
+// Barbell Wide Grip Upright Row:
+// standing tall, feet about hip width and planted, knees soft, overhand grip wide (70 cm between
 // the handle centres, well outside the shoulders), bar hanging at arm's length against the thighs. Leading with the
 // elbows, the bar travels straight up close to the body to the lower chest while the elbows rise out to the sides to
 // about shoulder height; short pause; lower along the same path. Cloned from author-barbell-shoulder-grip-upright-row.js

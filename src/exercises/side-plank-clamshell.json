@@ -11,14 +11,6 @@
       "Kneeling side plank with clamshell",
       "Side bridge clam"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "984912",
-      "title": "Side Plank Clamshell (male)",
-      "url": "https://gymvisual.com/videos/21581-side-plank-clamshell-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #984912, Side Plank Clamshell (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/21581-side-plank-clamshell-male.html"
-      },
       {
         "id": "boren2011",
         "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

@@ -1,4 +1,4 @@
-// Dumbbell Single Arm Z Press (GymVisual #22004; page not readable here, movement from the name and standard coaching):
+// Dumbbell Single Arm Z Press:
 // seated on the floor (a mat) with the legs straight in front, about hip width, heels down and toes up (planted leg
 // contacts), trunk tall over the sit bones with no back support, left hand on the hip. One dumbbell at the right shoulder,
 // palm forward, elbow under the wrist and a little in front (scapular plane); press up and slightly in to a nearly straight

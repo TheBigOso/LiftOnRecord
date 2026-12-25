@@ -1,5 +1,5 @@
-// Cable Standing Single Arm Overhead Triceps Extension (VERSION 3) (GymVisual 24423; movement reference only, page not
-// readable): standing tall facing away from a low pulley set behind and a little to the right, feet hip width (planted leg
+// Cable Standing Single Arm Overhead Triceps Extension (VERSION 3):
+// standing tall facing away from a low pulley set behind and a little to the right, feet hip width (planted leg
 // contacts), knees soft, left hand on the hip. The right hand holds a D-handle (neutral grip, palm in) behind the head;
 // the cable runs down behind the back to the pulley. The upper arm points straight up beside the head (about 10 degrees
 // forward of vertical) and stays still while only the elbow straightens until the arm is long overhead, then bends back
@@ -10,7 +10,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-standing-single-arm-overhead-triceps-extension-version-3';
 const meta = P.meta({
-  id: ID, name: 'Cable Standing Single Arm Overhead Triceps Extension (VERSION 3)', url: 'https://gymvisual.com/videos/24423-cable-standing-single-arm-overhead-triceps-extension-version-3.html',
+  id: ID, name: 'Cable Standing Single Arm Overhead Triceps Extension (VERSION 3)', url: '',
   aliases: ['Standing one-arm low-pulley overhead triceps extension', 'Single-arm cable overhead extension (low pulley behind)', 'One-arm cable French press, standing'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine (low pulley)', 'D-handle'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal', uni: true,

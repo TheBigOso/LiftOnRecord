@@ -11,14 +11,6 @@
       "Landmine squat (neutral handles)",
       "Landmine yoke squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19677",
-      "title": "Landmine Squat with Linebacker Attachment",
-      "url": "https://gymvisual.com/videos/19677-landmine-squat-with-linebacker-attachment-male.html",
-      "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19677, Landmine Squat with Linebacker Attachment, video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/19677-landmine-squat-with-linebacker-attachment-male.html"
-      },
       {
         "id": "collins2021",
         "title": "Collins, Klawitter, Waldera, Mahoney & Christensen 2021, differences in muscle activity and kinetics between the goblet squat and landmine squat in men and women (J Strength Cond Res 35(10):2661-2668)",

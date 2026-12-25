@@ -1,5 +1,5 @@
-// Resistance Band Lying Leg Press (GymVisual 18957; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): lying on the back on a mat, a band looped round the balls of both feet, one
+// Resistance Band Lying Leg Press:
+// lying on the back on a mat, a band looped round the balls of both feet, one
 // end in each hand at the chest (elbows down beside the ribs). From the knees drawn in toward the chest the legs press up
 // and forward against the band until they are nearly straight at about 45 degrees to the floor, then bend back in under
 // control. The hands stay at the chest; the band runs from each hand to the ball of the same foot. Bilateral.

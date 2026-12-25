@@ -7,14 +7,6 @@
    "Anti-rotation band chop",
    "Banded high-to-low chop, square hips"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18765",
-   "title": "Resistance Band Wide Stance Anti Rotation Chop",
-   "url": "https://gymvisual.com/videos/18765-resistance-band-wide-stance-anti-rotation-chop-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders and core (obliques)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18765, Resistance Band Wide Stance Anti Rotation Chop, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18765-resistance-band-wide-stance-anti-rotation-chop-male.html"
-   },
    {
     "id": "mcgill2010core",
     "title": "McGill and Karpowicz 2009, exercises for spine stabilization: motion/motor patterns, stability progressions, and clinical technique (Arch Phys Med Rehabil 90(1):118-126), bird dog progressions",

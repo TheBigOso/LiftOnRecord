@@ -11,14 +11,6 @@
       "Single leg RDL with the back foot on a step",
       "Step-supported single leg dumbbell deadlift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8034",
-      "title": "Dumbbell Single Leg Deadlift with Stepbox Support",
-      "url": "https://gymvisual.com/animated-gifs/8034-dumbbell-single-leg-deadlift-with-stepbox-support.html",
-      "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored as a single leg deadlift on the right leg with the ball of the left foot resting on a 20 cm step box behind for support, a dumbbell in each hand in front of the thighs)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings) and hips",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #8034, Dumbbell Single Leg Deadlift with Stepbox Support, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/8034-dumbbell-single-leg-deadlift-with-stepbox-support.html"
-      },
       {
         "id": "mccurdy2025",
         "title": "McCurdy & Koldenhoven 2025, comparison of muscle activation and range of motion between the traditional and landmine Romanian deadlift (Int J Strength Cond 5(1))",

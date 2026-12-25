@@ -1,4 +1,4 @@
-// EZ bar Incline Front Raise (GymVisual #21196; page not readable here, movement from the name and standard coaching):
+// EZ bar Incline Front Raise:
 // lying back on an adjustable bench with the back pad inclined (the body of author-incline-dumbbell-front-raise.js:
 // buttocks in the seat crease, upper back and head on the pad, feet planted). Both hands hold an EZ curl bar overhand on
 // the outer cambers (44 cm between the grip points) with the arms long and the bar just above the thighs. With the

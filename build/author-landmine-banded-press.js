@@ -1,4 +1,4 @@
-// Landmine Banded Press (GymVisual 22017; movement reference only, page not readable): the standing one-arm landmine press
+// Landmine Banded Press: the standing one-arm landmine press
 // (author-landmine-press.js: staggered stance, left foot forward, left hand on the hip, right hand on the end of the
 // sleeve in front of the right shoulder, pressed up and forward along the bar's arc) with a band from under the ball of
 // the front (left) foot up to the bar end in the right hand (anchorJoint toe_l). The band stretches as the bar rises, so

@@ -1,4 +1,4 @@
-// Barbell One Arm Bent over Row (GymVisual "Barbell One Arm Bent over Row", movement reference only): feet a little wider
+// Barbell One Arm Bent over Row: feet a little wider
 // than the hips and planted, soft knees, hip hinge with a flat back until the trunk is about 28 degrees above level, left
 // hand braced on the left thigh just above the knee. The right hand holds one barbell by its middle (its balance point) with
 // a neutral grip, palm facing in, the bar pointing front to back beside the right leg, level. The right arm rows from a

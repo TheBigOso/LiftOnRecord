@@ -7,14 +7,6 @@
    "Suspended decline push-up with vest",
    "Weight vest ring decline push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18609",
-   "title": "Ring Weighted Vest Decline Push-up",
-   "url": "https://gymvisual.com/videos/18609-ring-weighted-vest-decline-push-up.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18609, Ring Weighted Vest Decline Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18609-ring-weighted-vest-decline-push-up.html"
-   },
    {
     "id": "calatayud2015",
     "title": "Calatayud, Borreani, Colado, Martin, Tella and Andersen 2015, bench press and push-up at comparable levels of muscle activity results in similar strength gains (J Strength Cond Res 29(1):246-253; elastic-band push-ups)",

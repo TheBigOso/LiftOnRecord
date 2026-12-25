@@ -1,5 +1,5 @@
-// Bosu Ball Balance Single Leg Squat (GymVisual #21983, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing on the left foot in the middle of a bosu ball (dome up,
+// Bosu Ball Balance Single Leg Squat:
+// standing on the left foot in the middle of a bosu ball (dome up,
 // planted), the right leg lifted in front with a soft knee, arms reaching forward for balance. Sit the hips back and
 // down into a single-leg squat (knee about 75 degrees, trunk leaning forward a little, knee tracking over the toes),
 // then stand back up. Authored on the right free leg (left leg squats); the player mirrors.
@@ -10,7 +10,7 @@ const { L, H, G } = B7;
 const { r1 } = L;
 const ID = 'bosu-ball-balance-single-leg-squat';
 const meta = G.meta({
-  id: ID, name: 'Bosu Ball Balance Single Leg Squat', url: 'https://gymvisual.com/videos/21983-bosu-ball-balance-single-leg-squat-male.html', refTitle: 'Bosu Ball Balance Single Leg Squat',
+  id: ID, name: 'Bosu Ball Balance Single Leg Squat', url: '', refTitle: 'Bosu Ball Balance Single Leg Squat',
   aliases: ['Single-leg squat on a bosu', 'Bosu one-leg squat', 'Unstable single-leg squat'], bodyPart: 'Thighs', secondary: ['Hips', 'Calves'], equipment: ['Bosu ball'],
   mechanics: 'Compound', plane: 'Sagittal', side: 'right', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['quads_l', 'glute_max_l'], synergist: ['hamstrings_l', 'adductors_l', 'calves_l'], stabilizer: ['glute_med_l', 'core', 'obliques_r', 'obliques_l', 'tibialis_l', 'hip_flexors_r'], lengthened: [] },

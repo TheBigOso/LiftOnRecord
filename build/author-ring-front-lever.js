@@ -1,5 +1,5 @@
-// Ring Front Lever (GymVisual 17993; movement reference only, the page could not be read, so the movement follows the name
-// and standard coaching): hanging from gymnastic rings (wooden rings on vertical straps from an overhead bar, gripped
+// Ring Front Lever:
+// hanging from gymnastic rings (wooden rings on vertical straps from an overhead bar, gripped
 // overhand, hands about shoulder width), the athlete pulls the straight arms down toward the hips and lifts the straight
 // body to horizontal, face up; holds about 3 s with the shoulder blades down and the body braced, then lowers to the
 // hang. Hands planted in the rings; each key solves the root so the centre of mass stays under the hands; each ring

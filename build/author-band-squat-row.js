@@ -1,5 +1,5 @@
-// Band Squat Row (GymVisual #21079; movement reference only, the page could not be read here, so the movement follows the
-// name and standard coaching): facing a rack upright with a band looped round it at about waist height, one band end in
+// Band Squat Row:
+// facing a rack upright with a band looped round it at about waist height, one band end in
 // each hand, feet about shoulder width (planted). Arms long toward the anchor, squat to about parallel, stand up, then row
 // both hands to the lower ribs (elbows close to the sides, shoulder blades squeezed), pause, and let the arms go long
 // again before the next squat. Body: the bodyweight squat (author-bodyweight-squat.js, captured) for the legs and trunk;

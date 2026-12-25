@@ -1,4 +1,4 @@
-// Straight Leg Sit-Up (GymVisual #9307; page not readable here, movement from the name and standard coaching). Supine on a
+// Straight Leg Sit-Up. Supine on a
 // mat with the legs straight and together, resting on the mat, arms long by the sides. Curl the head and shoulders up and
 // keep curling into a full sit-up with the arms reaching forward over the legs, until the trunk is nearly upright and the
 // hands are over the knees; roll back down one segment at a time. The legs stay on the mat. Built like
@@ -10,7 +10,7 @@ const F = require('./families/b7-39');
 const P = require('./families/b8-64');
 const ID = 'straight-leg-sit-up';
 const meta = P.derive('wide-leg-sit-up', ID, {
-  url: 'https://gymvisual.com/videos/9307-straight-leg-sit-up.html', name: 'Straight Leg Sit-Up',
+  url: '', name: 'Straight Leg Sit-Up',
   aliases: ['Straight-leg sit-up', 'Long-leg sit-up', 'Legs-extended full sit-up'],
   difficulty: 'Intermediate', mechanics: 'Compound (trunk flexion and hip flexion with the legs straight)',
   cueText: { c1: 'Lie on your back, legs straight and together on the mat, arms long by the sides.', c2: 'Curl the head and shoulders up and keep rolling up, arms reaching forward over the legs.', c3: 'Sit tall with the hands over the knees, legs still on the mat.', c4: 'Roll back down one segment at a time.', c5: 'Rest the shoulders and head on the mat.' },

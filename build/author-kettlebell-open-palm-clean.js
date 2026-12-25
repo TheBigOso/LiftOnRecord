@@ -1,5 +1,5 @@
-// Kettlebell Open Palm Clean (GymVisual #22229; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a one-arm kettlebell clean drill. From standing with the bell in the right hand
+// Kettlebell Open Palm Clean:
+// a one-arm kettlebell clean drill. From standing with the bell in the right hand
 // in front of the thigh, hinge to the hang, drive the hips so the bell floats up close to the body, slip the hand around
 // the handle and receive the bell in the rack (bell on the back of the forearm, elbow on the ribs, soft knees), stand tall
 // and open the palm: the fingers relax and the bell rests on the forearm and the heel of the hand, then re-grip and drop

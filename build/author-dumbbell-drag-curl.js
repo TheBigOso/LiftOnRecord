@@ -1,4 +1,4 @@
-// Dumbbell Drag Curl (GymVisual #368712): standing, dumbbells in front of the thighs, palms forward. Both dumbbells slide
+// Dumbbell Drag Curl: standing, dumbbells in front of the thighs, palms forward. Both dumbbells slide
 // straight up the front of the body (handles a little off the skin) while the elbows travel back behind the trunk line,
 // to the lower chest; short squeeze, slow slide back down. Bilateral.
 const L = require('./lib');

@@ -1,5 +1,5 @@
-// Barbell Sumo Deadlift from Blocks (GymVisual #21701; page not readable here, movement from the name and standard
-// coaching): sumo deadlift with the plates resting on 10 cm pulling blocks. Wide stance (ankle centres 80 cm apart), toes
+// Barbell Sumo Deadlift from Blocks:
+// sumo deadlift with the plates resting on 10 cm pulling blocks. Wide stance (ankle centres 80 cm apart), toes
 // out 40 degrees, shins close to the bar; overhand grip with the hands inside the knees (34 cm between the handle centres),
 // arms straight. Start with the plates on the blocks, hips low and trunk fairly upright, back flat; push the knees out and
 // stand to a tall lockout, then lower the plates back onto the blocks. The bar is kept clear of the shins along its whole

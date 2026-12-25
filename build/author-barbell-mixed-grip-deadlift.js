@@ -1,4 +1,4 @@
-// Barbell Mixed grip Deadlift (GymVisual #17597; page not readable here, movement from the name and standard coaching):
+// Barbell Mixed grip Deadlift:
 // conventional deadlift from the floor with a mixed (over-under) grip: right hand overhand (palm toward the body), left hand
 // underhand (palm forward), 54 cm between the handle centres, both arms locked straight. Feet about hip width, toes out 8
 // degrees, planted. Plates on the floor at the start, flat back, bar up the shins and thighs to a tall lockout and back

@@ -7,14 +7,6 @@
    "Lunge mountain climber",
    "Plank to low lunge step"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14622",
-   "title": "Mountain Climber Lunge",
-   "url": "https://gymvisual.com/videos/14622-mountain-climber-lunge-male.html",
-   "listing": "Video (title and number from the catalog listing; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14622, Mountain Climber Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14622-mountain-climber-lunge-male.html"
-   },
    {
     "id": "schoenfeld2014",
     "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

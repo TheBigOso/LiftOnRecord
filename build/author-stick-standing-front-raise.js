@@ -1,4 +1,4 @@
-// Stick Standing Front Raise (GymVisual #20464; page not read, movement from the name): standing tall, feet hip width
+// Stick Standing Front Raise: standing tall, feet hip width
 // (planted), knees soft, a light stick (dowel) held in both hands in front of the thighs with an overhand grip, hands about
 // shoulder width. Straight arms (soft, fixed elbows) raise the stick forward to just above shoulder height, short pause,
 // slow lowering. Bilateral. The stick centre travels on a circle about the shoulder line in the mid-sagittal plane; both

@@ -19,7 +19,7 @@ The new version: Stats, then Home after pressing back. There is no picture of th
 ![](after-phone.jpg)
 
 ## Files
-`src/shell/phone-back.ts` (new), `src/shell/back-trail.ts`, `src/shell/back-trail.test.ts`, `src/shell/shell.tsx`, `src/profile/qr-sheet.tsx`, all in `gymbro/`.
+`src/shell/phone-back.ts` (new), `src/shell/back-trail.ts`, `src/shell/back-trail.test.ts`, `src/shell/shell.tsx`, `src/profile/qr-sheet.tsx`, all in `liftonrecord/`.
 
 ## How it was tested
 - The app was built before and after the change, and back was pressed 18 times across the pages on an Android 14 emulator (Pixel 7 size): 11 of 18 right before, 18 of 18 after. Stats, Profile and Workout history closed the app before. GitHub run 51272429127; the script is `.github/walk_back.py` on the test-only branch `claude/try-android-back`.

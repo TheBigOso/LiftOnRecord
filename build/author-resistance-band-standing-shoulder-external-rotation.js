@@ -1,7 +1,5 @@
-// Resistance Band Standing Shoulder External Rotation (GymVisual 20738; movement reference only, the page could not be
-// read, so the movement follows the name and standard rehab coaching; read as the two-arm version with the band held
-// between the hands, since the one-arm, anchored, elbow-at-the-side version is already in the library as
-// resistance-band-standing-external-rotation). Standing tall, feet hip width (planted leg contacts). Both upper arms by
+// Resistance Band Standing Shoulder External Rotation.
+// Standing tall, feet hip width (planted leg contacts). Both upper arms by
 // the sides (elbows a fist's width from the ribs, bent 90 degrees), forearms pointing forward, a band held between the
 // hands. The forearms swing out about the still upper arms like opening doors, stretching the band, to about 45 degrees
 // out, then return slowly. Bilateral (right arm solved, left mirrored). Arm geometry as in

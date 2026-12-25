@@ -1,4 +1,4 @@
-// Lying Legs Extension Abduction (GymVisual #21229; page not readable here, movement from the name and standard coaching):
+// Lying Legs Extension Abduction:
 // supine on a mat, palms planted beside the hips (arm contacts), knees drawn in over the hips (hips and knees bent about
 // 100 degrees). Extend both legs up to about vertical, open them out to the sides into a wide V, close them, and bend the
 // knees back in over the hips. Bilateral and symmetric; the pelvis stays on the mat. Lying base: b6-20 supineHands (as
@@ -8,7 +8,7 @@ const { L, V, r1, H } = F;
 const B = require('./families/b6-20');
 
 const meta = F.meta({
-  id: 'lying-legs-extension-abduction', name: 'Lying Legs Extension Abduction', url: 'https://gymvisual.com/videos/21229-lying-legs-extension-abduction-male.html',
+  id: 'lying-legs-extension-abduction', name: 'Lying Legs Extension Abduction', url: '',
   aliases: ['Supine tuck, extend and open', 'Lying leg extension to V abduction', 'Supine knee tuck to straddle'],
   bodyPart: 'Hips (abductors and adductors)', secondary: ['Hip flexors', 'Core', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Compound (hip and knee)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',

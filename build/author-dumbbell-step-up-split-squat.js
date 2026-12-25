@@ -1,4 +1,4 @@
-// Dumbbell Step up Split Squat (GymVisual #8040; page not readable here, movement from the name and standard coaching):
+// Dumbbell Step up Split Squat:
 // stand facing a 30 cm step box with a dumbbell hanging in each hand (neutral grip). Step the right foot onto the box and
 // drive up to stand on it (the left foot hovers beside it), then reach the left foot far back to the floor behind and land
 // on its ball: a long split stance with the front foot on the box. Lower the back knee toward the floor (split squat),
@@ -11,7 +11,7 @@ const { makeSingle, com, dorsiOf } = require('./families/single');
 const B = require('./families/b3-legs');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-step-up', id: 'dumbbell-step-up-split-squat', name: 'Dumbbell Step up Split Squat', url: 'https://gymvisual.com/animated-gifs/8040-dumbbell-step-up-split-squat.html',
+  base: 'dumbbell-step-up', id: 'dumbbell-step-up-split-squat', name: 'Dumbbell Step up Split Squat', url: '',
   aliases: ['Step-up to split squat', 'Dumbbell step-up into a split squat', 'Box step-up and split squat', 'Step-up reverse split squat'], equipment: ['Dumbbell (pair)', 'Step box (30 cm)'],
   bodyPart: 'Thighs (quadriceps, glutes)', difficulty: 'Intermediate',
   phases: [['setup', 'Stand facing the box', 0.8, 'natural', 'Stand tall facing a 30 cm step box, a dumbbell in each hand at the sides.', 0.1],
@@ -131,7 +131,7 @@ set('Lead knee flexion (foot on bench)', 'setup', `≈${Math.round(F.kneeOf(Ws, 
 set('Lead hip flexion (foot on bench)', 'setup', `≈${Math.round(poses.stand.ch.hip_r.flex)}°`); set('Lead hip flexion (foot on bench)', 'peak', `≈${Math.round(poses.plant.ch.hip_r.flex)}° (joint channel, as in the HUD)`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 0.65 s, drive 0.75 s, step back 0.95 s, 1.1 s down, 0.9 s up, back onto the box 0.95 s, step down 1.6 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'drive', 'farReach', 'split0', 'split3', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 console.log(`Dumbbell Step up Split Squat: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(info)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5 || db.dbBox < 0) { console.error('FAIL: dumbbell passes through the legs, the bench or the floor'); process.exitCode = 1; }

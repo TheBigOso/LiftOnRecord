@@ -1,4 +1,4 @@
-// Band Incline Bench Press (GymVisual, Band Incline Bench Press; movement reference only): back pad at 30 degrees, seat
+// Band Incline Bench Press: back pad at 30 degrees, seat
 // flat, glutes in the crease, upper back and head on the pad, feet planted (leg contacts). A rack stands behind the top of
 // the pad; a band is looped low around each upright and its handle held in each hand (one strand per hand, palms toward
 // the feet). The same press path as the incline dumbbell press (b3-chest pressPath: elbows about 55 degrees from the

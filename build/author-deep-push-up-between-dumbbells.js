@@ -1,4 +1,4 @@
-// Deep Push-up between Dumbbells (GymVisual #22911, page not readable here: movement from the name and standard coaching).
+// Deep Push-up between Dumbbells.
 // High plank with each hand gripping a hex dumbbell that rests on the floor under the shoulder (neutral grip, handles along
 // the body), feet a little wider than the hips on the balls of the feet, body in one line. The raised handles let the chest
 // sink below the level of the hands, between the dumbbells, for a longer stretch than a floor push-up; press back up. Feet
@@ -11,7 +11,7 @@ const B = require('./families/b3-back');
 const H = require('./families/b4-hinges');
 const DBH = require('./families/dumbbell');
 const SPEC = {
-  id: 'deep-push-up-between-dumbbells', name: 'Deep Push-up between Dumbbells', url: 'https://gymvisual.com/videos/22911-deep-push-up-between-dumbbells-male.html',
+  id: 'deep-push-up-between-dumbbells', name: 'Deep Push-up between Dumbbells', url: '',
   aliases: ['Dumbbell deficit push-up', 'Push-up on dumbbells', 'Deep dumbbell push-up'],
   bodyPart: 'Chest (pectoralis major)', secondary: ['Shoulders (anterior deltoid)', 'Upper arms (triceps)', 'Core'], equipment: ['Dumbbell (two, hex)'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

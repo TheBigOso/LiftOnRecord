@@ -1,4 +1,4 @@
-// Cable Single Arm Bear Fly (GymVisual 22136; movement reference only, page not readable): a bear hold beside a low pulley
+// Cable Single Arm Bear Fly: a bear hold beside a low pulley
 // on the right: on the left hand (planted under the shoulder) and the balls of both feet, knees bent about 90 degrees and
 // hovering a few cm off the floor, back flat and about level (b7-04 bearBase: arm and leg contacts). The right hand holds
 // a D-handle (cable attachment 'handle', palm facing in) on the cable from the low pulley out to the right. From the arm

@@ -1,4 +1,4 @@
-// Cobra Push-up (GymVisual #7639; page not readable here, movement from the name and standard coaching): a full push-up
+// Cobra Push-up: a full push-up
 // into a cobra. High plank on the balls of the feet (planted), hands planted a little wider than the shoulders. Bend the
 // elbows and lower the chest close to the floor, then let the hips sink toward the floor and press the arms straight as
 // the chest lifts and the back arches into a cobra (head up, shoulders down, toes still tucked); hold briefly, then press
@@ -15,7 +15,7 @@ const PU = require('./families/push');
 const M8 = require('./families/b8-58');
 const ID = 'cobra-push-up', E = (k, d) => +(process.env[k] ?? d);
 const meta = M8.fromMeta('kneeling-modified-hindu-push-up', {
-  id: ID, name: 'Cobra Push-up', url: 'https://gymvisual.com/videos/7639-cobra-push-up.html',
+  id: ID, name: 'Cobra Push-up', url: '',
   aliases: ['Push-up to cobra', 'Push-up with cobra extension', 'Plank push-up to cobra'],
   ex: { bodyPart: 'Chest', secondaryBodyParts: ['Hips', 'Triceps', 'Shoulders', 'Lower back'], mechanics: 'Compound (push-up plus spinal extension)', difficulty: 'Intermediate',
     breathing: { pattern: 'Breathe in as you lower, breathe out as you press up into the cobra; breathe in at the top and out as you press the hips back up.', cadence: 'About 1.2 s down, 1.2 s into the cobra, 1.1 s back' },

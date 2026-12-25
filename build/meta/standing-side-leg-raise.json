@@ -7,14 +7,6 @@
    "Standing lateral leg raise",
    "Side leg lift (standing)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9132",
-   "title": "Standing Side Leg Raise",
-   "url": "https://gymvisual.com/videos/9132-standing-side-leg-raise.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9132, Standing Side Leg Raise, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/9132-standing-side-leg-raise.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano, Blackburn, Marshall and Padua 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540; PMID 19574661)",

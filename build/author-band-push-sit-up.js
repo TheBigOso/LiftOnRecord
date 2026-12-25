@@ -1,5 +1,5 @@
-// Band Push Sit Up (GymVisual #2464; movement reference only, the page could not be read here, so the movement follows the
-// name and standard coaching): lying on a mat with the knees bent and the feet flat (planted), head toward a power rack. A
+// Band Push Sit Up:
+// lying on a mat with the knees bent and the feet flat (planted), head toward a power rack. A
 // band is tied round each rack upright behind the head at about 60 cm and one end is held in each hand at the front of the shoulders.
 // Curl up and sit all the way up while pushing both hands forward against the bands to straight arms in front of the chest
 // at the top; then roll back down with control, the hands returning to the shoulders. Body: the sit-up (author-sit-up.js,

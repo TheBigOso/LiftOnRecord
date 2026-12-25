@@ -1,5 +1,5 @@
-// Resistance Band Overhead Hit (GymVisual 23065; movement reference only, the page could not be read, so the movement is
-// read from the name as a banded overhand strike, like a smash or overhead throw). Staggered stance, left foot forward
+// Resistance Band Overhead Hit.
+// Staggered stance, left foot forward
 // (knees soft, planted leg contacts), back to a wide rack; one band looped high round the right upright, behind and out to
 // the right, the right hand holding the other end; the left hand on the hip. From the arm cocked overhead (upper arm up
 // beside the head, elbow bent about 100 degrees, hand behind the head) the arm drives forward and over, the elbow

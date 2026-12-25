@@ -1,4 +1,4 @@
-// Lever Standing Leg Raise (GymVisual #22786; movement reference only, the page could not be read): standing hip flexion on
+// Machine Standing Leg Raise: standing hip flexion on
 // a lever machine (prop kind 'lever_machine', one lever arm swinging beside the right leg about a pivot near knee height, a
 // roller pad resting on the front of the right shin above the ankle). Standing tall on the left leg (planted), hands on the
 // hips; the long right leg lifts forward and up against the roller to about 50 degrees of hip flexion, knee almost
@@ -9,7 +9,7 @@ const L = require('./lib');
 const F = require('./families/b8-06');
 const ID = 'lever-standing-leg-raise';
 F.meta({
-  id: ID, name: 'Lever Standing Leg Raise', base: 'cable-standing-hip-flexion', url: F.gv('videos', 22786, 'lever-standing-leg-raise'),
+  id: ID, name: 'Machine Standing Leg Raise', base: 'cable-standing-hip-flexion', url: F.gv('videos', 22786, 'lever-standing-leg-raise'),
   aliases: ['Standing hip flexion machine', 'Machine standing leg raise', 'Lever standing hip flexion'],
   equipment: ['Standing hip flexion lever machine (shin roller)'],
   cues: ['Stand tall on the left leg beside the machine, hands on the hips; the roller rests on the front of the right shin just above the ankle.', 'Breathe out and lift the long right leg forward and up against the roller, toes pointing ahead.', 'Pause with the trunk tall; do not lean back.', 'Breathe in and lower the leg slowly, letting the lever come down with it.', 'Stop with the foot just behind the body; repeat, then switch legs.'],

@@ -1,4 +1,4 @@
-// Lying Bent Leg Tuck (GymVisual #16722, page not readable; movement from the name and standard coaching): supine on a mat,
+// Lying Bent Leg Tuck: supine on a mat,
 // arms by the sides palms down (planted hands), low back pressed down, both legs straight and hovering a few cm off the
 // mat; bend both knees together and pull them in toward the chest, then extend both legs back out to the hover without
 // letting the heels touch. Base and leg setter as the lying alternate knee tuck (b6-19 supineHands, core-a setLegs); here
@@ -11,7 +11,7 @@ const K = require('./families/b7-28');
 const P = require('./families/b8-56');
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = P.meta({
-  id: 'lying-bent-leg-tuck', name: 'Lying Bent Leg Tuck', url: 'https://gymvisual.com/videos/16722-lying-bent-leg-tuck-female.html',
+  id: 'lying-bent-leg-tuck', name: 'Lying Bent Leg Tuck', url: '',
   aliases: ['Supine double knee tuck', 'Lying knees-to-chest tuck', 'Lying leg tuck (both legs)'],
   bodyPart: 'Waist (abdominals) and hip flexors', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (hip and knee flexion with a braced trunk)', laterality: 'Bilateral, symmetric', camera: 'threeQuarter',

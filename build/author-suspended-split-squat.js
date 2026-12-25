@@ -1,4 +1,4 @@
-// Suspended Split Squat (GymVisual #2291; page not readable here, movement from the name and standard coaching): a
+// Suspended Split Squat: a
 // Bulgarian split squat with the rear foot in a suspension foot cradle: the athlete faces away from a pull-up bar, the
 // top of the left foot (laces down) hangs in a cradle at about knee height behind, the right foot is planted about a leg
 // length ahead, hands on the hips. Bend the front knee and drop the pelvis; the rear knee sinks toward the floor and the

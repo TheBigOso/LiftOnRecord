@@ -1,4 +1,4 @@
-// Side Plank Single Knee Drive (GymVisual #18335; page not readable here, movement from the name and standard coaching):
+// Side Plank Single Knee Drive:
 // forearm side plank on the right side (the player mirrors), right elbow under the shoulder, legs straight and stacked.
 // From the hips resting on the mat, the hips lift into one straight line; holding that line, the top (left) knee drives
 // forward and up toward the chest (hip and knee flexion, the thigh about level with the hip), then the leg extends back to
@@ -8,7 +8,7 @@ const F = require('./families/b7-38');
 const { L, V, r1, clone } = F;
 const M = require('./families/b8-26');
 const meta = M.metaFrom('side-plank-leg-lift', {
-  id: 'side-plank-single-knee-drive', name: 'Side Plank Single Knee Drive', url: 'https://gymvisual.com/videos/18335-side-plank-single-knee-drive-male.html',
+  id: 'side-plank-single-knee-drive', name: 'Side Plank Single Knee Drive', url: '',
   guides: [{ id: 'kneePath', kind: 'path', joint: 'knee_l', from: 2, to: 2.9, label: 'Top knee drives in' }],
   breathing: { pattern: 'Exhale as the knee drives in, inhale as the leg extends; keep breathing, never hold the breath.', cadence: 'One breath per knee drive' },
   rx: { reps: '6-10 knee drives per side', tempo: '1 s in, 1 s out', progression: 'Pause 2 s with the knee in, then an ankle weight' },

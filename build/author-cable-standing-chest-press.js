@@ -1,4 +1,4 @@
-// Cable Standing Chest Press (GymVisual, Cable Standing Chest Press; movement reference only, the page could not be read):
+// Cable Standing Chest Press:
 // standing facing away from two cable towers, feet about hip width (planted leg contacts), knees soft, a slight forward
 // lean with the trunk braced. One D-handle in each hand, each on its own cable from its own pulley at about shoulder
 // height behind the athlete (tower_r behind on the right, tower_l behind on the left), pronated grip (palms down, handles

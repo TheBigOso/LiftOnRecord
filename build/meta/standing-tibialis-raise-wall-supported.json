@@ -8,14 +8,6 @@
    "Wall toe raise",
    "Bodyweight tibialis raise wall supported"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21503",
-   "title": "Standing Tibialis Raise Wall Supported (male)",
-   "url": "https://gymvisual.com/videos/21503-standing-tibialis-raise-wall-supported-male.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [
@@ -124,11 +116,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21503, Standing Tibialis Raise Wall Supported (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/21503-standing-tibialis-raise-wall-supported-male.html"
-   },
    {
     "id": "docherty2005",
     "title": "Docherty et al. 2005, Functional-performance deficits in volunteers with functional ankle instability (J Athl Train)",

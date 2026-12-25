@@ -1,5 +1,5 @@
-// Cable Overhead Tricep Extension Straight Bar (GymVisual animated GIF 10167; movement reference only, page not
-// readable): standing facing away from a high pulley, feet about hip width (planted leg contacts), knees soft, trunk
+// Cable Overhead Tricep Extension Straight Bar:
+// standing facing away from a high pulley, feet about hip width (planted leg contacts), knees soft, trunk
 // leaning forward about 25 degrees from the hips. A short straight bar (cable attachment 'bar', 60 cm, hands 30 cm apart,
 // overhand) is held behind the head; the upper arms point forward and up beside the head (about 40 degrees forward of
 // vertical) and stay still while only the elbows straighten, pushing the bar forward and up in line with the upper arms,
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-overhead-tricep-extension-straight-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Overhead Tricep Extension Straight Bar', url: 'https://gymvisual.com/animated-gifs/10167-cable-overhead-tricep-extension-straight-bar-male.html',
+  id: ID, name: 'Cable Overhead Tricep Extension Straight Bar', url: '',
   aliases: ['Straight-bar cable overhead triceps extension', 'High-pulley overhead extension with a bar', 'Cable French press (standing, straight bar)'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine', 'Straight bar attachment'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

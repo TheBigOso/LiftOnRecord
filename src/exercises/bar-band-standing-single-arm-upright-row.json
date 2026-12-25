@@ -11,14 +11,6 @@
       "Standing single-arm band upright row",
       "Band under the foot upright row (one arm)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11163",
-      "title": "Bar Band Standing Single Arm Upright Row",
-      "url": "https://gymvisual.com/animated-gifs/11163-bar-band-standing-single-arm-upright-row.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (side deltoid)",
     "secondaryBodyParts": [
@@ -144,11 +136,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Bar Band Standing Single Arm Upright Row, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/11163-bar-band-standing-single-arm-upright-row.html"
-      },
       {
         "id": "campos2020",
         "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

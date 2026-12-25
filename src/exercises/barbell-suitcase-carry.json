@@ -11,14 +11,6 @@
       "Barbell suitcase walk",
       "Single-arm barbell farmers carry"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22485",
-      "title": "Barbell Suitcase Carry",
-      "url": "https://gymvisual.com/videos/22485-barbell-suitcase-carry.html",
-      "listing": "Page could not be read (gymvisual.com blocked from this environment); movement taken from the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength and conditioning (loaded carry)",
     "bodyPart": "Full body (grip, trunk and hips)",
     "secondaryBodyParts": [
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22485, Barbell Suitcase Carry, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22485-barbell-suitcase-carry.html"
-      },
       {
         "id": "winwood2014",
         "title": "Winwood, Cronin, Brown & Keogh 2014, a biomechanical analysis of the farmers walk, and comparison with the deadlift and unloaded walk (Int J Sports Sci Coach 9(5):1127-1143)",

@@ -7,14 +7,6 @@
    "Standing wall press-up",
    "Wall press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10390",
-   "title": "Push-up (wall)",
-   "url": "https://gymvisual.com/videos/10390-push-up-wall.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 10390, Push-up (wall), video (movement reference)",
-    "url": "https://gymvisual.com/videos/10390-push-up-wall.html"
-   },
    {
     "id": "wurm2010",
     "title": "Wurm, VanderZanden, Spadavecchia, Durocher, Bickham, Petushek and Ebben, kinetic analysis of several variations of push-ups (ISBS 2010 conference proceedings; peak hand force 64% of body mass for a regular push-up, 70% and 74% with the feet on 30.5 cm and 61 cm boxes)",

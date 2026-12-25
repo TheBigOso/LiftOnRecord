@@ -1,4 +1,4 @@
-// Negative Dragon Flag (GymVisual #11349; page not readable here, movement from the name and standard coaching). Supine on
+// Negative Dragon Flag. Supine on
 // a flat bench, head toward the -X end, hands gripping the bench edges beside the head (planted hand contacts). Start at
 // the top: the body straight and nearly vertical, balanced on the upper back and shoulder blades (neck flexed so the head
 // rests lightly on the pad, never loaded). Lower the rigid body slowly (hips and knees straight, about 4 s) until it hovers

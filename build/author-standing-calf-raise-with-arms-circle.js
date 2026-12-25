@@ -1,5 +1,5 @@
-// Standing Calf Raise with Arms Circle (GymVisual #21232; page not readable here, movement from the name and standard
-// coaching): stand tall, feet hip width, arms straight out to the sides at shoulder height, palms down. The arms draw small
+// Standing Calf Raise with Arms Circle:
+// stand tall, feet hip width, arms straight out to the sides at shoulder height, palms down. The arms draw small
 // forward circles (about 12 degrees across, one per second) the whole time while the body rises onto the balls of the feet,
 // pauses and lowers slowly. Each foot pivots about a fixed point under the ball of the foot (b4-calvesglutes ballPivot);
 // the loop is sampled every 0.1 s. Bilateral, body weight.

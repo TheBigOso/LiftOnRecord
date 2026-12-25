@@ -1,4 +1,4 @@
-// Weighted Leg Extension Crunch (GymVisual #985, movement reference only): seated on a mat, leaning back on the hands
+// Weighted Leg Extension Crunch: seated on a mat, leaning back on the hands
 // (planted on the floor behind the hips), a dumbbell held upright between the feet. From the legs extended and hovering
 // (knees almost straight, legs about 25 degrees off the floor, trunk leaned back about 50 degrees), draw the knees in toward
 // the chest while the trunk comes up to meet them (the crunch), pause, then push the legs back out and lean back again.
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'weighted-leg-extension-crunch', name: 'Weighted Leg Extension Crunch', url: 'https://gymvisual.com/videos/985-weighted-leg-extension-crunch.html',
+  id: 'weighted-leg-extension-crunch', name: 'Weighted Leg Extension Crunch', url: '',
   aliases: ['Seated dumbbell knee tuck', 'Weighted seated in-and-out', 'Dumbbell tuck crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Obliques'], equipment: ['Dumbbell (between the feet)', 'Mat'],
   mechanics: 'Compound (hip and trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['core', ...G.both('hip_flexors')], synergist: [...G.both('obliques'), ...G.both('quads')], stabilizer: [...G.both('triceps'), ...G.both('post_deltoid')], lengthened: G.both('spinal_extensors') },

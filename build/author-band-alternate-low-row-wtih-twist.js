@@ -1,4 +1,4 @@
-// Band Alternate Low Row wtih Twist (GymVisual #8347, movement reference only; the page could not be read): standing
+// Band Alternate Low Row wtih Twist: standing
 // facing a rack, feet a little wider than the hips, knees bent about 20 degrees and the trunk leaning about 15 degrees
 // forward (planted leg contacts). A band is looped round each upright at about knee height; a band end in each hand, arms
 // long toward the uprights, palms in. The right elbow rows back past the ribs while the chest turns about 25 degrees to

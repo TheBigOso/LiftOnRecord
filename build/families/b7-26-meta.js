@@ -1,12 +1,12 @@
 // Meta generator for package b7-26. `node build/families/b7-26-meta.js` writes build/meta/<id>.json for every spec below.
-// GymVisual links are movement references only (pages were not readable here; movements from the names and standard
+// movement reference links are movement references only (pages were not readable here; movements from the names and standard
 // coaching practice). Literature ids are taken from sources already cited in build/meta.
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
 
 // source library: every source already cited in the repo, by id
 const LIB = {};
-for (const f of fs.readdirSync(META)) { try { for (const s of JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')).exercise.sources || []) if (s.id !== 'gymvisual' && !LIB[s.id]) LIB[s.id] = s; } catch (e) { /* skip */ } }
+for (const f of fs.readdirSync(META)) { try { for (const s of JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')).exercise.sources || []) if (s.id !== 'movement-reference' && !LIB[s.id]) LIB[s.id] = s; } catch (e) { /* skip */ } }
 
 const CAM = {
   stand: { default: 'threeQuarter', presets: { threeQuarter: { yaw: 50, pitch: 14, label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 0, pitch: 6, label: 'Side' }, back: { yaw: -120, pitch: 18, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } },
@@ -19,7 +19,7 @@ const SIDED = (b) => (b === 'core' ? ['core'] : [`${b}_r`, `${b}_l`]);
 const LEVEL = { target: 1, synergist: 0.6, stabilizer: 0.35 };
 
 function make(s) {
-  const num = s.url.match(/\/(\d+)-/)[1];
+  const num = (s.url.match(/\/(\d+)-/) || [])[1];
   const muscles = {}; const notes = {}; const act = {};
   for (const role of ['target', 'synergist', 'stabilizer']) {
     muscles[role] = [];
@@ -32,10 +32,10 @@ function make(s) {
   }
   const cues = s.phases.map((p, i) => ({ id: `c${i + 1}`, phase: p[0], text: p[5] }));
   const phases = s.phases.map((p, i) => ({ id: p[0], label: p[1], start: p[2], end: p[3], breath: p[4], cue: `c${i + 1}` }));
-  const sources = [{ id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url: s.url }, ...s.sources.map((id) => { if (!LIB[id]) throw new Error(`unknown source ${id}`); return LIB[id]; })];
+  const sources = [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url }, ...s.sources.map((id) => { if (!LIB[id]) throw new Error(`unknown source ${id}`); return LIB[id]; })];
   const exercise = {
     id: s.id, name: s.name, aliases: s.aliases,
-    reference: { source: 'GymVisual', productRef: num, title: s.name, url: s.url, listing: 'Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)', note: '' },
+    reference: { source: '', productRef: num, title: s.name, url: s.url, listing: 'Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)', note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty || 'Beginner',
     mechanics: s.mechanics, plane: s.plane, laterality: s.laterality || 'Bilateral, symmetric', authoredSide: s.side || 'bilateral',
     muscles, breathing: { pattern: s.breathing[0], cadence: s.breathing[1] }, prescription: s.prescription, cues,
@@ -73,7 +73,7 @@ const pushSrc = ['kim2016', 'marcolin2015', 'wurm2010'];
 /* ---------------- specs ---------------- */
 const SPECS = [
   {
-    id: 'bodyweight-standing-pec-dec', name: 'Bodyweight Standing Pec Dec', url: 'https://gymvisual.com/videos/22377-bodyweight-standing-pec-dec-male.html',
+    id: 'bodyweight-standing-pec-dec', name: 'Bodyweight Standing Pec Dec', url: '',
     aliases: ['Standing pec deck (no equipment)', 'Goalpost chest squeeze', 'Bodyweight butterfly'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Upper back'], equipment: bw, mechanics: 'Isolation (horizontal shoulder adduction with the elbows bent)', plane: 'Transverse',
     muscles: { target: ['pec'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['lat_deltoid', 'upper_traps', 'rhomboids_midtrap', 'core'] }, notes: flyNotes,
@@ -91,7 +91,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'standing-stacked-arms-lift', name: 'Standing Stacked Arms Lift', url: 'https://gymvisual.com/videos/19748-standing-stacked-arms-lift-male.html',
+    id: 'standing-stacked-arms-lift', name: 'Standing Stacked Arms Lift', url: '',
     aliases: ['Stacked forearm lift', 'Stacked arms raise', 'Standing forearm stack lift'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Upper back'], equipment: bw, mechanics: 'Isolation (shoulder flexion with the arms held across the chest)', plane: 'Sagittal',
     muscles: { target: ['pec', 'ant_deltoid'], synergist: ['serratus', 'lat_deltoid'], stabilizer: ['upper_traps', 'biceps', 'core'] },
@@ -110,7 +110,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'bodyweight-standing-straight-arm-chest-fly', name: 'Bodyweight Standing Straight Arm Chest Fly', url: 'https://gymvisual.com/videos/18088-bodyweight-standing-straight-arm-chest-fly-male.html',
+    id: 'bodyweight-standing-straight-arm-chest-fly', name: 'Bodyweight Standing Straight Arm Chest Fly', url: '',
     aliases: ['Standing straight-arm fly', 'Bodyweight chest fly', 'Air fly'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders'], equipment: bw, mechanics: 'Isolation (horizontal shoulder adduction, straight arms)', plane: 'Transverse',
     muscles: { target: ['pec'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['lat_deltoid', 'upper_traps', 'rhomboids_midtrap', 'core'] }, notes: flyNotes,
@@ -128,7 +128,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'bodyweight-standing-straight-arm-chest-high-fly', name: 'Bodyweight Standing Straight Arm Chest High Fly', url: 'https://gymvisual.com/videos/19368-bodyweight-standing-straight-arm-chest-high-fly-male.html',
+    id: 'bodyweight-standing-straight-arm-chest-high-fly', name: 'Bodyweight Standing Straight Arm Chest High Fly', url: '',
     aliases: ['Standing high fly (no equipment)', 'Incline air fly', 'Upper chest air fly'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders'], equipment: bw, mechanics: 'Isolation (horizontal adduction with the arms raised above shoulder height)', plane: 'Multiplanar',
     muscles: { target: ['pec', 'ant_deltoid'], synergist: ['serratus', 'lat_deltoid'], stabilizer: ['upper_traps', 'rhomboids_midtrap', 'core'] },
@@ -147,7 +147,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'bodyweight-standing-straight-arm-chest-low-fly', name: 'Bodyweight Standing Straight Arm Chest Low Fly', url: 'https://gymvisual.com/videos/19369-bodyweight-standing-straight-arm-chest-low-fly-male.html',
+    id: 'bodyweight-standing-straight-arm-chest-low-fly', name: 'Bodyweight Standing Straight Arm Chest Low Fly', url: '',
     aliases: ['Standing low fly (no equipment)', 'Decline air fly', 'Lower chest air fly'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders'], equipment: bw, mechanics: 'Isolation (horizontal adduction with the arms below shoulder height)', plane: 'Multiplanar',
     muscles: { target: ['pec'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['lat_deltoid', 'rhomboids_midtrap', 'core'] },
@@ -166,7 +166,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'standing-switching-vertical-stacked-hand', name: 'Standing Switching Vertical Stacked Hand', url: 'https://gymvisual.com/videos/21375-standing-switching-vertical-stacked-hand-male.html',
+    id: 'standing-switching-vertical-stacked-hand', name: 'Standing Switching Vertical Stacked Hand', url: '',
     aliases: ['Stacked hand press switch', 'Standing hand stack chest press', 'Alternating stacked hand squeeze'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Triceps'], equipment: bw, mechanics: 'Isometric (hands pressed together in front of the chest), alternating', plane: 'Transverse', laterality: 'Bilateral, alternating',
     muscles: { target: ['pec'], synergist: ['ant_deltoid', 'triceps'], stabilizer: ['serratus', 'forearm_flexors', 'core'] },
@@ -184,7 +184,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'standing-top-grab-front-grab', name: 'Standing Top Grab Front Grab', url: 'https://gymvisual.com/videos/19150-standing-top-grab-front-grab-male.html',
+    id: 'standing-top-grab-front-grab', name: 'Standing Top Grab Front Grab', url: '',
     aliases: ['Overhead and front reach grab', 'Top grab to front grab', 'Standing reach and grab'],
     bodyPart: 'Chest', secondary: ['Shoulders', 'Upper back'], equipment: bw, mechanics: 'Isolation (straight-arm shoulder flexion between shoulder height and overhead)', plane: 'Sagittal',
     muscles: { target: ['ant_deltoid', 'pec'], synergist: ['serratus', 'lat_deltoid', 'upper_traps'], stabilizer: ['forearm_flexors', 'core'] },
@@ -203,7 +203,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'standing-triple-arm-cross', name: 'Standing Triple Arm Cross', url: 'https://gymvisual.com/videos/21380-standing-triple-arm-cross-male.html',
+    id: 'standing-triple-arm-cross', name: 'Standing Triple Arm Cross', url: '',
     aliases: ['Triple arm scissor', 'Standing arm cross pulses', 'Straight-arm scissor cross'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders'], equipment: bw, mechanics: 'Isolation (horizontal adduction past the midline, straight arms)', plane: 'Transverse',
     muscles: { target: ['pec'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['lat_deltoid', 'rhomboids_midtrap', 'upper_traps', 'core'] },
@@ -221,7 +221,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'criss-cross-upper-chest-raise', name: 'Criss Cross Upper Chest Raise', url: 'https://gymvisual.com/videos/18296-criss-cross-upper-chest-raise-male.html',
+    id: 'criss-cross-upper-chest-raise', name: 'Criss Cross Upper Chest Raise', url: '',
     aliases: ['Criss-cross arm raise', 'Scissor arm raise', 'Upper chest criss cross'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders'], equipment: bw, mechanics: 'Isolation (scissor crosses while raising the straight arms)', plane: 'Multiplanar',
     muscles: { target: ['pec', 'ant_deltoid'], synergist: ['serratus', 'lat_deltoid'], stabilizer: ['upper_traps', 'core'] },
@@ -237,7 +237,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'elbow-closed-arms-pulse', name: 'Elbow Closed Arms Pulse', url: 'https://gymvisual.com/videos/18298-elbow-closed-arms-pulse-male.html',
+    id: 'elbow-closed-arms-pulse', name: 'Elbow Closed Arms Pulse', url: '',
     aliases: ['Elbows-together pulse', 'Closed elbow chest pulse', 'Forearm squeeze pulse'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Upper back'], equipment: bw, mechanics: 'Isolation (small shoulder-flexion pulses with the elbows squeezed together)', plane: 'Sagittal',
     muscles: { target: ['pec', 'ant_deltoid'], synergist: ['serratus'], stabilizer: ['lat_deltoid', 'upper_traps', 'biceps', 'core'] },
@@ -254,7 +254,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'half-chest-fly', name: 'Half Chest Fly', url: 'https://gymvisual.com/videos/15363-half-chest-fly-male.html',
+    id: 'half-chest-fly', name: 'Half Chest Fly', url: '',
     aliases: ['Partial chest fly', 'Half-range air fly', 'Standing half fly'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders'], equipment: bw, mechanics: 'Isolation (inner half of the horizontal adduction range, straight arms)', plane: 'Transverse',
     muscles: { target: ['pec'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['lat_deltoid', 'upper_traps', 'core'] },
@@ -273,7 +273,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'isometric-wrist-extension', name: 'Isometric Wrist Extension', url: 'https://gymvisual.com/videos/22055-isometric-wrist-extension-male.html',
+    id: 'isometric-wrist-extension', name: 'Isometric Wrist Extension', url: '',
     aliases: ['Static wrist extension hold', 'Self-resisted wrist extension', 'Isometric wrist extensor press'],
     bodyPart: 'Forearms', secondary: [], equipment: bw, mechanics: 'Isometric (wrist extension against the other hand)', plane: 'Sagittal', laterality: 'Unilateral (right authored; the player mirrors it)', side: 'right',
     muscles: { target: ['forearm_extensors'], synergist: ['forearm_flexors'], stabilizer: ['biceps', 'triceps', 'core'] },
@@ -290,7 +290,7 @@ const SPECS = [
     checks: STAND_CHECKS,
   },
   {
-    id: 'weighted-plate-floor-press', name: 'Weighted Plate Floor Press', url: 'https://gymvisual.com/videos/25619-weighted-plate-floor-press-male.html',
+    id: 'weighted-plate-floor-press', name: 'Weighted Plate Floor Press', url: '',
     aliases: ['Plate floor press', 'Lying plate press on the floor', 'Floor plate chest press'],
     bodyPart: 'Chest', secondary: ['Triceps', 'Front of the shoulders'], equipment: ['Weight plate', 'Mat'], mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal',
     muscles: { target: ['pec', 'triceps'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['forearm_flexors', 'core'] },
@@ -310,7 +310,7 @@ const SPECS = [
     checks: { stillJoints: [], plantedContacts: ['leg_r', 'leg_l'] },
   },
   {
-    id: 'wrist-full-push-up', name: 'Wrist Full Push-up', url: 'https://gymvisual.com/videos/20774-wrist-full-push-up-male.html',
+    id: 'wrist-full-push-up', name: 'Wrist Full Push-up', url: '',
     aliases: ['Reverse-hand push-up', 'Fingers-back push-up', 'Full wrist push-up'],
     bodyPart: 'Chest', secondary: ['Triceps', 'Forearms', 'Front of the shoulders'], equipment: bw, difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal',
     muscles: { target: ['pec', 'triceps'], synergist: ['ant_deltoid', 'forearm_flexors', 'biceps'], stabilizer: ['serratus', 'forearm_extensors', 'core', 'obliques', 'quads'] },
@@ -329,7 +329,7 @@ const SPECS = [
     camera: 'prone', props: [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [183, 0.6, 61] }], checks: PUSH_CHECKS,
   },
   {
-    id: 'bear-push-up', name: 'Bear Push-up', url: 'https://gymvisual.com/videos/18007-bear-push-up-male.html',
+    id: 'bear-push-up', name: 'Bear Push-up', url: '',
     aliases: ['Bear position push-up', 'Bent-knee pike push-up', 'Bear crawl push-up'],
     bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps', 'Core'], equipment: bw, difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal',
     muscles: { target: ['ant_deltoid', 'pec', 'triceps'], synergist: ['upper_traps', 'serratus', 'lat_deltoid'], stabilizer: ['core', 'quads', 'hip_flexors', 'calves'] },
@@ -348,7 +348,7 @@ const SPECS = [
     camera: 'prone', props: [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [183, 0.6, 61] }], checks: { ...PUSH_CHECKS, measure: { name: 'hipFlexion', min: 60, max: 140 } },
   },
   {
-    id: 'half-push-up-max-rep', name: 'Half Push-up Max Rep', url: 'https://gymvisual.com/videos/20284-half-push-up-max-rep-male.html',
+    id: 'half-push-up-max-rep', name: 'Half Push-up Max Rep', url: '',
     aliases: ['Half push-up', 'Partial push-up for reps', 'Top-half push-up'],
     bodyPart: 'Chest', secondary: ['Triceps', 'Front of the shoulders', 'Core'], equipment: bw, mechanics: 'Compound (shoulder and elbow), partial range', plane: 'Sagittal',
     muscles: { target: ['pec', 'triceps'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['core', 'obliques', 'glute_max', 'quads'] },
@@ -370,7 +370,7 @@ const SPECS = [
     camera: 'prone', props: [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [183, 0.6, 61] }], checks: PUSH_CHECKS,
   },
   {
-    id: 'forearms-to-wide-grip-wall-push-up', name: 'Forearms to Wide Grip Wall Push-up', url: 'https://gymvisual.com/videos/17067-forearms-to-wide-grip-wall-push-up-male.html',
+    id: 'forearms-to-wide-grip-wall-push-up', name: 'Forearms to Wide Grip Wall Push-up', url: '',
     aliases: ['Wall forearm plank to push-up', 'Wall up-down', 'Wall forearm to hand push-up'],
     bodyPart: 'Chest', secondary: ['Triceps', 'Front of the shoulders', 'Core'], equipment: ['Body weight', 'Wall'], mechanics: 'Compound (shoulder and elbow), alternating arms', plane: 'Sagittal', laterality: 'Bilateral, alternating lead arm',
     muscles: { target: ['pec', 'triceps'], synergist: ['ant_deltoid', 'serratus'], stabilizer: ['core', 'obliques', 'glute_max', 'calves'] },
@@ -394,6 +394,6 @@ const SPECS = [
 
 if (require.main === module) {
   const only = process.argv.slice(2);
-  for (const s of SPECS) { if (only.length && !only.includes(s.id)) continue; fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(make(s), null, 1) + '\n'); console.log('meta', s.id); }
+  for (const s of SPECS) { if (only.length && !only.includes(s.id)) continue; fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(make(s)), null, 1) + '\n'); console.log('meta', s.id); }
 }
 module.exports = { make, SPECS, LIB };

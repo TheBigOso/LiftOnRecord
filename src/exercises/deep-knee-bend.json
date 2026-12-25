@@ -10,14 +10,6 @@
       "Deep knee bend on the toes",
       "Heels-up deep squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19070",
-      "title": "Deep Knee Bend",
-      "url": "https://gymvisual.com/videos/19070-deep-knee-bend-male.html",
-      "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19070, Deep Knee Bend, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19070-deep-knee-bend-male.html"
-      },
       {
         "id": "straub2024",
         "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

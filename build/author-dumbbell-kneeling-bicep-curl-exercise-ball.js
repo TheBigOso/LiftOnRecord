@@ -1,5 +1,5 @@
-// Dumbbell Kneeling Bicep Curl Exercise Ball (GymVisual #3597; page not readable here, movement from the name and standard
-// coaching): kneeling tall on top of a 65 cm stability ball (gear pack stability_ball), knees and upper shins on the ball,
+// Dumbbell Kneeling Bicep Curl Exercise Ball:
+// kneeling tall on top of a 65 cm stability ball (gear pack stability_ball), knees and upper shins on the ball,
 // shins sloping down its back, feet pointed; hips extended, trunk upright. Both dumbbells curl together, palms forward,
 // elbows by the sides; short squeeze, slow lower. The body rests on the ball (root lowered until the knee and shin shapes
 // touch the ball's sphere: build/families/b8-45.js restOn); no floor contacts. Arm states as author-dumbbell-biceps-curl.js.

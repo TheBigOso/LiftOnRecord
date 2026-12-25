@@ -1,4 +1,4 @@
-// Dumbbell Deficit Deadlift (GymVisual #1169912): standing on a low, solid step (10 cm), feet hip width, a dumbbell in
+// Dumbbell Deficit Deadlift: standing on a low, solid step (10 cm), feet hip width, a dumbbell in
 // each hand hanging beside the step (neutral grip). From standing tall, push the hips back and bend the knees with a flat
 // back until the dumbbells pass below the top of the step and nearly reach the floor, then stand up, hips and shoulders
 // rising together. The step makes the range longer than a deadlift from the floor (Rogacion 2024). The body is balanced

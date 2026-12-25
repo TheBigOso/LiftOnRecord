@@ -1,5 +1,5 @@
-// Cable Seated Reverse Fly (GymVisual 21841, Cable Seated Reverse Fly (male); movement reference only, page not
-// readable): seated tall on a box between two pulleys set at shoulder height in front (a crossover), feet flat on the
+// Cable Seated Reverse Fly:
+// seated tall on a box between two pulleys set at shoulder height in front (a crossover), feet flat on the
 // floor (planted leg contacts). The right hand holds the cable from the left pulley and the left hand the cable from the
 // right pulley (D-handles, thumbs up), so the cables cross in front of the body. From the arms long in front at shoulder
 // height (hands 28 cm apart), the arms sweep out in a wide horizontal arc to a T in line with the shoulders, elbows

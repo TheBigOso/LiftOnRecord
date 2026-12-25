@@ -7,14 +7,6 @@
    "Supine elbow plank",
    "Reverse elbow bridge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11775",
-   "title": "Reverse Plank on Elbows",
-   "url": "https://gymvisual.com/videos/11775-reverse-plank-on-elbows.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core) and hips",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11775, Reverse Plank on Elbows, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11775-reverse-plank-on-elbows.html"
-   },
    {
     "id": "ekstrom2007",
     "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

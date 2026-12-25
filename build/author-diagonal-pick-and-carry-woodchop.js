@@ -1,6 +1,5 @@
-// Diagonal Pick and Carry (Woodchop) (GymVisual 20077, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching: a low-to-high woodchop that picks the load up from beside the foot and carries it
-// across the body). Feet a little wider than the hips (planted leg contacts), a medicine ball held between the palms at
+// Diagonal Pick and Carry (Woodchop).
+// Feet a little wider than the hips (planted leg contacts), a medicine ball held between the palms at
 // the chest. Squat and turn to the right, carrying the ball down to outside the right shin; drive up and turn to the left,
 // lifting the ball on a diagonal arc to above the left shoulder; lower it back down the same diagonal, then stand and bring
 // it back to the chest. Authored low on the right

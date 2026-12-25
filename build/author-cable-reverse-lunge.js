@@ -1,4 +1,4 @@
-// Cable Reverse Lunge (GymVisual 24320; movement reference only, page not readable): standing tall between two low
+// Cable Reverse Lunge: standing tall between two low
 // pulleys set in front and to the sides, a D-handle in each hand, arms long at the sides, palms facing in. The left foot
 // steps straight back and lands on its ball, the body lowers until the front (right) knee is about 90 degrees and the
 // back knee is just above the floor, then drives up through the front heel and steps back in. The right foot stays
@@ -13,7 +13,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-reverse-lunge';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Reverse Lunge', url: 'https://gymvisual.com/videos/24320-cable-reverse-lunge-male.html',
+  id: ID, name: 'Cable Reverse Lunge', url: '',
   aliases: ['Cable rear lunge', 'Reverse lunge holding two cable handles', 'Low-pulley reverse lunge'],
   bodyPart: 'Thighs (quadriceps, glutes)', secondary: ['Hips (adductors)', 'Hamstrings', 'Core'], equipment: ['Cable machine (two towers)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Compound (lower body)', plane: 'Sagittal', laterality: 'Unilateral (alternating legs)', uni: true,

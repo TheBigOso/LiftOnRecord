@@ -1,4 +1,4 @@
-// Bodyweight Standing Straight Arm Chest Fly (GymVisual 18088, movement reference only; page not readable at authoring time). Standing tall, feet planted.
+// Bodyweight Standing Straight Arm Chest Fly. Standing tall, feet planted.
 // Straight arms (elbows soft) out to the sides at shoulder height, palms forward. Sweep the arms forward and in on that line
 // until the hands meet in front of the chest, squeeze briefly, then open back out. Bilateral, symmetric. The closing shoulder plane
 // is solved so the hands just meet (family b7-26.js flyRep / meetPlane).

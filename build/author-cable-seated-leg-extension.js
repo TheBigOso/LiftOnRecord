@@ -1,4 +1,4 @@
-// Cable Seated Leg Extension (GymVisual #14653, movement reference only): seated tall on the end of a flat bench, hands on
+// Cable Seated Leg Extension: seated tall on the end of a flat bench, hands on
 // the bench behind the hips (planted), left foot flat on the floor (planted). An ankle strap on the right ankle runs back to
 // a low pulley under the bench. The right knee extends from about 90 degrees to nearly straight (thigh stays on the bench),
 // pause with the quads squeezed, and lowers slowly against the cable. Authored on the right.
@@ -11,7 +11,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'cable-seated-leg-extension', name: 'Cable Seated Leg Extension', url: 'https://gymvisual.com/videos/14653-cable-seated-leg-extension.html',
+  id: 'cable-seated-leg-extension', name: 'Cable Seated Leg Extension', url: '',
   aliases: ['Ankle-strap cable knee extension', 'Seated cable leg extension'], bodyPart: 'Thighs (quadriceps)', equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Flat bench'],
   mechanics: 'Isolation (knee extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['quads_r'], synergist: ['hip_flexors_r'], stabilizer: ['core'], lengthened: ['hamstrings_r'] },

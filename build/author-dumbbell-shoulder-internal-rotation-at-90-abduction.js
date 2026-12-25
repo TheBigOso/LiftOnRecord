@@ -1,5 +1,5 @@
-// Dumbbell Shoulder Internal Rotation at 90 Abduction (GymVisual #11795; page not readable here, movement from the name
-// and standard coaching): lying on the back on a mat, knees bent and feet flat (planted leg contacts). The right upper arm
+// Dumbbell Shoulder Internal Rotation at 90 Abduction:
+// lying on the back on a mat, knees bent and feet flat (planted leg contacts). The right upper arm
 // rests on the floor straight out to the side (90 degrees from the trunk) with the elbow bent 90 degrees, a light dumbbell
 // in the hand (neutral grip). The forearm starts rotated back toward the head (external rotation, dumbbell just off the
 // floor) and turns up about the upper arm (humeral internal rotation against gravity) until it points straight up and a

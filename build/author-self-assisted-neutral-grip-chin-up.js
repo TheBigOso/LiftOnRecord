@@ -1,5 +1,5 @@
-// Self Assisted Neutral Grip Chin-up (GymVisual #18772, movement reference only; page not readable here, movement from the
-// name and standard coaching): parallel (neutral-grip) handles hooked over a pull-up bar set at about head height. Hold
+// Self Assisted Neutral Grip Chin-up:
+// parallel (neutral-grip) handles hooked over a pull-up bar set at about head height. Hold
 // the handles, palms facing, and bend the knees until the arms are straight overhead, feet flat on the floor a little in
 // front. Pull up with the arms, pushing through the legs only as much as needed, until the chin is over the handles; lower
 // under control to straight arms. Hands planted on the handles, feet planted flat. Built by build/families/b8-24-bar.js (author-ring-self-assisted-pull-up.js body keys with
@@ -9,7 +9,7 @@ const { L, V, r1, both } = K;
 const B = require('./families/b8-24-bar');
 const ID = 'self-assisted-neutral-grip-chin-up', ENV = (k, d) => +(process.env[k] ?? d);
 const meta = K.meta({
-  id: ID, name: 'Self Assisted Neutral Grip Chin-up', url: 'https://gymvisual.com/videos/18772-self-assisted-neutral-grip-chin-up-male.html',
+  id: ID, name: 'Self Assisted Neutral Grip Chin-up', url: '',
   aliases: ['Leg-assisted neutral-grip chin-up', 'Feet-down hammer-grip chin-up', 'Self-assisted parallel-grip pull-up'], bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Thighs (quadriceps)'], equipment: ['Pull-up bar', 'Parallel grip handles'],
   mechanics: 'Compound (vertical pull with leg assistance)', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: both('lats', 'biceps'), synergist: both('rhomboids_midtrap', 'post_deltoid', 'forearm_flexors', 'quads', 'glute_max'), stabilizer: ['core', ...both('infraspinatus', 'calves')] },

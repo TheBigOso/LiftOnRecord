@@ -11,14 +11,6 @@
       "Tall-kneeling rope pull-through",
       "Kneeling cable hip thrust (pull-through)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16179",
-      "title": "Cable Kneeling Pull Through",
-      "url": "https://gymvisual.com/videos/16179-cable-kneeling-pull-through.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16179, Cable Kneeling Pull Through, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16179-cable-kneeling-pull-through.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

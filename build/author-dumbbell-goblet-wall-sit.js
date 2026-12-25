@@ -1,4 +1,4 @@
-// Dumbbell Goblet Wall Sit (GymVisual #18142, movement reference only): back flat on a wall, feet about shoulder width and
+// Dumbbell Goblet Wall Sit: back flat on a wall, feet about shoulder width and
 // one thigh length out, one dumbbell held upright against the chest (goblet hold). Slide down to about 90 degrees of knee
 // flexion (thighs level, shins vertical), hold 5 s, slide up. Feet planted. Bilateral. Built on
 // author-bodyweight-wall-squat.js with the goblet hold of author-dumbbell-goblet-squat.js.
@@ -9,7 +9,7 @@ const B = require('./families/b3-legs');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-goblet-wall-sit', name: 'Dumbbell Goblet Wall Sit', url: 'https://gymvisual.com/videos/18142-dumbbell-goblet-wall-sit-male.html',
+  id: 'dumbbell-goblet-wall-sit', name: 'Dumbbell Goblet Wall Sit', url: '',
   aliases: ['Goblet wall sit', 'Weighted wall sit', 'Dumbbell wall squat hold'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Dumbbell (one)', 'Wall'], difficulty: 'Beginner',
   mechanics: 'Isometric (knee and hip)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

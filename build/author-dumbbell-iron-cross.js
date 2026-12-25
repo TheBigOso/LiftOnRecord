@@ -1,5 +1,5 @@
-// Dumbbell Iron Cross (GymVisual 5042; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): feet about hip width (planted leg contacts), a dumbbell in each hand held together in
+// Dumbbell Iron Cross:
+// feet about hip width (planted leg contacts), a dumbbell in each hand held together in
 // front at shoulder height on long arms (neutral grip, thumbs up, elbows soft). From a quarter squat, drive up to
 // standing while both arms sweep out in a horizontal arc to a T at shoulder height (the "iron cross"), hold, then bring
 // the dumbbells back together in front as you sink back into the quarter squat. The arms stay at shoulder height the

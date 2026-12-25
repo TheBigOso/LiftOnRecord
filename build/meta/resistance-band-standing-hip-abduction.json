@@ -6,14 +6,6 @@
    "Mini band standing hip abduction",
    "Banded standing side leg raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14470",
-   "title": "Resistance Band Standing Hip Abduction",
-   "url": "https://gymvisual.com/videos/14470-resistance-band-standing-hip-abduction.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14470, Resistance Band Standing Hip Abduction, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14470-resistance-band-standing-hip-abduction.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

@@ -1,4 +1,4 @@
-// Band Standing Single Arm Chest Fly (GymVisual 19561; movement reference only, page not readable): standing in a
+// Band Standing Single Arm Chest Fly: standing in a
 // staggered stance (right foot forward, knees soft, planted leg contacts) with the back to a rack, left hand on the hip.
 // One band is looped round the right rack upright behind the lifter at about shoulder height. From the right arm out to
 // the side at shoulder height (a little behind the body line, elbow bent about 20 degrees, palm forward) the arm hugs

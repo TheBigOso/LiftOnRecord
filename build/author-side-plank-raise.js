@@ -1,4 +1,4 @@
-// Side Plank Raise (GymVisual #18442; page not readable here, movement from the name and standard coaching): forearm side
+// Side Plank Raise: forearm side
 // plank on the right elbow (authored on the right; the player mirrors), feet stacked, top hand resting on the hip. The
 // straight top (left) leg lifts toward the ceiling in hip abduction and lowers back onto the bottom foot, three times,
 // while the hips stay up and still. Side plank frame from author-side-plank.js (family b7-35 sidePlank); the left foot

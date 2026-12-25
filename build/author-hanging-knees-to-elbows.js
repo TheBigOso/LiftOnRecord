@@ -1,4 +1,4 @@
-// Hanging Knees to Elbows (GymVisual 13961, movement reference only; page not readable at authoring time): dead hang from
+// Hanging Knees to Elbows: dead hang from
 // a free-standing pull-up bar (EQ.pullupBar), overhand grip a little wider than the shoulders. Set the shoulder blades,
 // then drive the bent knees up while the pelvis curls (posterior tilt, the whole spine rounding) and the straight arms
 // press the bar toward the hips (shoulder extension), so the trunk tips back and the knees travel up to meet the elbows;

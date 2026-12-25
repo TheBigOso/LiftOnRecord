@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-seated-calf-press",
-  "name": "Lever Seated Calf Press",
+  "name": "Machine Seated Calf Press",
   "aliases": [
    "Seated calf press machine",
    "Lever calf press",
    "Plate-loaded seated calf press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7442",
-   "title": "Lever Seated Calf Press",
-   "url": "https://gymvisual.com/videos/7442-lever-seated-calf-press.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Lower legs (calves)",
   "secondaryBodyParts": [],
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Seated Calf Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7442-lever-seated-calf-press.html"
-   },
    {
     "id": "kinoshita2023",
     "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

@@ -6,14 +6,6 @@
    "Heels-up wall slide squat",
    "Wall slide squat on the toes"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20143",
-   "title": "Heels Squat Slide Wall",
-   "url": "https://gymvisual.com/videos/20143-heels-squat-slide-wall-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -138,11 +130,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20143, Heels Squat Slide Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20143-heels-squat-slide-wall-male.html"
-   },
    {
     "id": "goldring2014",
     "title": "Goldring, Wiles and Coleman 2014, isometric wall squat: intensity set by knee angle, heart rate and blood pressure responses (J Sports Sci 32:129-136)",

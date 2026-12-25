@@ -1,5 +1,5 @@
-// Kettlebell Back Squat (GymVisual #23280; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a back squat with one kettlebell resting on the upper back behind the neck,
+// Kettlebell Back Squat:
+// a back squat with one kettlebell resting on the upper back behind the neck,
 // handle up, held by the horns with both hands (palms forward, elbows pointing down and out). Feet a little wider than
 // the hips, toes turned out; sit down between the heels, chest up, until the hip crease is below the knees, drive up.
 // Bilateral. Built from the barbell full squat author (squat path, planted feet) with the barbell replaced by a free
@@ -11,7 +11,7 @@ const D = require('./families/b7-09');
 const EQ = require('./families/equip');
 
 const meta = D.mkMeta('barbell-full-squat', {
-  id: 'kettlebell-back-squat', name: 'Kettlebell Back Squat', url: 'https://gymvisual.com/videos/23280-kettlebell-back-squat-male.html',
+  id: 'kettlebell-back-squat', name: 'Kettlebell Back Squat', url: '',
   aliases: ['Kettlebell behind-the-neck squat', 'Kettlebell squat, bell on the upper back', 'KB back squat'],
   exercise: { equipment: ['Kettlebell'], difficulty: 'Intermediate',
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'spinal_extensors_r', 'spinal_extensors_l', 'calves_r', 'calves_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_r', 'glute_med_l', 'upper_traps_r', 'upper_traps_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'lat_deltoid_r', 'lat_deltoid_l', 'forearm_flexors_r', 'forearm_flexors_l'] } },

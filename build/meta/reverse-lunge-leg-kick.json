@@ -6,14 +6,6 @@
    "Reverse lunge to front kick",
    "Rear lunge kick"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14104",
-   "title": "Reverse Lunge (leg kick)",
-   "url": "https://gymvisual.com/videos/14104-reverse-lunge-leg-kick-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14104, Reverse Lunge (leg kick), video (movement reference)",
-    "url": "https://gymvisual.com/videos/14104-reverse-lunge-leg-kick-male.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

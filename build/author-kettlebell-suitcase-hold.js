@@ -1,5 +1,5 @@
-// Kettlebell Suitcase Hold (GymVisual #18014; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): an isometric carry hold without walking. Standing tall, feet hip width, one
+// Kettlebell Suitcase Hold:
+// an isometric carry hold without walking. Standing tall, feet hip width, one
 // kettlebell held by the handle in the right hand at the side (neutral grip, arm long, b7-10 hangRight), the left arm
 // hanging free. The trunk stays vertical and square against the one-sided pull (left obliques and quadratus lumborum,
 // right grip and upper trapezius working), shoulders level, for the whole hold; the only motion is breathing (small rib

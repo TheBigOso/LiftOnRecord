@@ -1,5 +1,5 @@
-// Dumbbell Split Stance Bent Over Row (GymVisual #17972; page not readable here, movement from the name and standard
-// coaching): staggered stance, right foot forward flat, left foot about a stride back on the ball of the foot, both knees
+// Dumbbell Split Stance Bent Over Row:
+// staggered stance, right foot forward flat, left foot about a stride back on the ball of the foot, both knees
 // soft; hinge forward from the hips with a flat back (trunk about 35-40 degrees above the floor), a dumbbell in each hand,
 // palms in. Row both dumbbells to the lower ribs, elbows close, shoulder blades squeezing; pause; lower slowly. The hinge
 // and both feet stay still. Authored right foot forward (the player mirrors). Engine as the bent-over row (b3-back).
@@ -15,7 +15,7 @@ const m = X.meta(Object.assign(X.ROW_SPEC({
   safety: { cautions: ['Low back pain: use a chest-supported row instead.'], modify: ['Rest the free forearm on the front thigh and row one arm at a time.'], regressions: ['One-arm row with a hand on a bench.', 'Lighter dumbbells.'], progressions: ['Pause 2 s at the top.', 'Heavier load.'] },
   secondary: ['Upper arms (biceps)', 'Shoulders (rear deltoid)', 'Hips (glutes, hamstrings)'],
   still: ['ankle_r', 'ankle_l', 'pelvis'],
-}), { id: 'dumbbell-split-stance-bent-over-row', name: 'Dumbbell Split Stance Bent Over Row', url: 'https://gymvisual.com/videos/17972-dumbbell-split-stance-bent-over-row-male.html',
+}), { id: 'dumbbell-split-stance-bent-over-row', name: 'Dumbbell Split Stance Bent Over Row', url: '',
   aliases: ['Staggered-stance dumbbell row', 'Split-stance two-arm dumbbell row', 'Kickstand bent-over row'] }));
 const ROW = { top: { du: -22, dz: 8, wx: 8, wz: 2, tilt: 15 }, sc: [{ protract: 6, elevate: -2 }, { protract: -14, elevate: -2 }], hang: [+(process.env.HX ?? 2), +(process.env.HZ ?? 10)] };
 const FX = +(process.env.FX ?? 18), BX = +(process.env.BX ?? -72);

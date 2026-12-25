@@ -1,5 +1,5 @@
-// Band Bicycle Crunch (GymVisual 9443, movement reference only; the page could not be read, so the band set-up could not be
-// confirmed and nothing in the name implies a loop round the feet: the band is anchored). Supine on the mat, head toward a
+// Band Bicycle Crunch.
+// Supine on the mat, head toward a
 // rack whose two uprights stand beyond the head; a band is tied low on each upright and held in the hand on that side,
 // fists by the ears, elbows wide (two one-hand bands, so the strands run back and out past the head, clear of it). Head and
 // shoulder blades curled up, then pedal: right shoulder toward the left knee as the right leg straightens, then the left

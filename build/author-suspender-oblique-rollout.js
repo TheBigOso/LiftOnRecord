@@ -1,4 +1,4 @@
-// Suspender Oblique Rollout (GymVisual #16262; page not read, movement from the name): suspension straps hang from a pull-up
+// Suspender Oblique Rollout: suspension straps hang from a pull-up
 // bar behind the athlete, a handle in each hand. Facing away from the anchor, handles in front at about chest height, arms
 // straight, the athlete leans forward on the balls of the feet with the body straight. Keeping the arms straight, the
 // handles sweep forward and up diagonally, to the right of the head, as the body falls forward in one line; hold; press the

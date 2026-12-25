@@ -1,5 +1,5 @@
-// Atomic Sit-up (GymVisual 19595, movement reference only; the page could not be read, so the movement follows the name
-// and standard coaching: the tuck sit-up). Supine, legs long, arms straight overhead on the mat. Sit up and pull both knees
+// Atomic Sit-up.
+// Supine, legs long, arms straight overhead on the mat. Sit up and pull both knees
 // in to the chest at the same time, balancing on the buttocks, the arms coming over to either side of the shins; then
 // lower the trunk and push the legs back out long together, arms back overhead. Body shapes from the V-up author (b7-39
 // body: trunk angle from the floor, thigh angle and knee flexion per key). Bilateral.

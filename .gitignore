@@ -18,3 +18,10 @@ yt-thumbs/
 # Bundles and scripts passed between the cloud session and Ryan's PC. Delivery only,
 # never part of the project.
 /_handoff/
+
+# Settings files with keys. The app folder has its own rule; these cover a file left behind in the old
+# gymbro/ folder after it was renamed to liftonrecord/ (GYM-324), and the build folders beside it.
+.env
+.env*.local
+/gymbro/dist/
+/gymbro/.expo/

@@ -1,5 +1,5 @@
-// Side Plank Rotation, Padded Stool Supported (GymVisual #13055; page not readable here, movement from the name and
-// standard coaching): an incline forearm side plank with the right forearm on a padded stool (elbow under the shoulder,
+// Side Plank Rotation, Padded Stool Supported:
+// an incline forearm side plank with the right forearm on a padded stool (elbow under the shoulder,
 // forearm pointing forward) and the feet stacked on the floor, right side down (the player mirrors). From the side plank
 // with the top hand on the hip, the chest turns toward the floor while the top arm threads under the body, then turns
 // back open as the arm sweeps up to point at the ceiling; twice; the hand returns to the hip. The raised support makes it

@@ -1,5 +1,5 @@
-// Dumbbell Standing Bent Arm Lateral Raise (GymVisual #14650, page not readable here: movement from the name and standard
-// coaching). Standing tall, feet about hip width (planted leg contacts), knees soft. Elbows bent about 90 degrees at the
+// Dumbbell Standing Bent Arm Lateral Raise.
+// Standing tall, feet about hip width (planted leg contacts), knees soft. Elbows bent about 90 degrees at the
 // sides, forearms pointing forward, palms facing each other. The elbows lead the arms up and out to the sides (about 20
 // degrees in front of the frontal plane) to shoulder height, forearms staying forward and level, palms turning down: 1.6 s
 // up, 0.4 s pause, 2 s down. The short lever (bent elbow) lets a heavier dumbbell be used than in the straight-arm raise.
@@ -12,7 +12,7 @@ const S = require('./families/b4-shoulders2');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-standing-bent-arm-lateral-raise', name: 'Dumbbell Standing Bent Arm Lateral Raise', url: 'https://gymvisual.com/videos/14650-dumbbell-standing-bent-arm-lateral-raise-male.html',
+  id: 'dumbbell-standing-bent-arm-lateral-raise', name: 'Dumbbell Standing Bent Arm Lateral Raise', url: '',
   aliases: ['Bent-arm lateral raise', 'Bent-elbow dumbbell side raise', 'L lateral raise'],
   bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper back (trapezius)'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder)', plane: 'Frontal', laterality: 'Bilateral', side: 'bilateral',

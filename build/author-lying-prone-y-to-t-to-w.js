@@ -1,4 +1,4 @@
-// Lying Prone Y to T to W (GymVisual #19506; page not readable here, movement from the name and standard coaching):
+// Lying Prone Y to T to W:
 // prone on a mat, forehead just off the mat, legs long. The straight arms lift off the mat overhead in a Y (about 45
 // degrees out from the head line, thumbs up) and hold, sweep out to a T at shoulder level (thumbs up) and hold, then the
 // elbows bend and pull down toward the sides into a W (forearms angled up past the head) and hold, and the arms lower

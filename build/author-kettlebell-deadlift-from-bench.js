@@ -1,5 +1,5 @@
-// Kettlebell Deadlift from Bench (GymVisual #25806; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): an elevated kettlebell deadlift. The kettlebell stands on a low bench
+// Kettlebell Deadlift from Bench:
+// an elevated kettlebell deadlift. The kettlebell stands on a low bench
 // (step) placed between the feet, so the handle starts higher than from the floor and the hinge is shorter. Feet a little
 // wider than the hips, toes slightly out. Hinge with soft-to-bent knees and a flat back, grip the handle with both hands
 // (overhand, arms straight), drive through the feet to stand tall with the bell hanging in front of the hips, then hinge
@@ -13,7 +13,7 @@ const B = require('./families/b8-39');
 const { D, T, EQ } = B;
 
 const meta = D.mkMeta('kettlebell-suitcase-deadlift', {
-  id: 'kettlebell-deadlift-from-bench', name: 'Kettlebell Deadlift from Bench', url: 'https://gymvisual.com/videos/25806-kettlebell-deadlift-from-bench.html',
+  id: 'kettlebell-deadlift-from-bench', name: 'Kettlebell Deadlift from Bench', url: '',
   aliases: ['Elevated kettlebell deadlift', 'Kettlebell deadlift from a step', 'Raised kettlebell deadlift'],
   exercise: { equipment: ['Kettlebell', 'Low bench or step'], laterality: 'Bilateral', authoredSide: 'bilateral', secondaryBodyParts: ['Thighs (quadriceps)', 'Lower back', 'Forearms (grip)'],
     muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], synergist: ['quads_r', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l', 'adductors_r', 'adductors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'forearm_flexors_l', 'lats_r', 'lats_l', 'upper_traps_r', 'upper_traps_l'] } },

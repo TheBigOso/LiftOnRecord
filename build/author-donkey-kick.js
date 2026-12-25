@@ -1,4 +1,4 @@
-// Donkey Kick (GymVisual #303412, bent leg kickback kneeling): all fours on a mat (hands under the shoulders, knees under
+// Donkey Kick: all fours on a mat (hands under the shoulders, knees under
 // the hips, shins and insteps on the mat; the bird dog's base). The right knee stays bent about 90 degrees while the hip
 // extends: the sole presses up toward the ceiling until the thigh is level with the floor, short squeeze, controlled
 // return until the knee is just over the mat. Pelvis and trunk stay still. authoredSide 'right'.

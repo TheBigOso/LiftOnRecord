@@ -1,4 +1,4 @@
-// Cable Low Seated Row (GymVisual 5016, Cable Low Seated Row; movement reference only, page not readable): seated on a box
+// Cable Low Seated Row: seated on a box
 // facing a low pulley, feet braced on a box foot plate (soles on its near face, knees bent about 25 degrees, planted leg
 // contacts). A close-grip V-handle (drawn as a 20 cm cable 'bar' attachment held with a neutral, palms-facing grip, 16 cm
 // between the grip points) runs to the pulley just above the plate. From a full reach (arms long, shoulder blades forward,

@@ -1,4 +1,4 @@
-// Single Leg Dumbbell Calf Raise (GymVisual #371312): stand on the right foot with a dumbbell hanging in the right hand
+// Single Leg Dumbbell Calf Raise: stand on the right foot with a dumbbell hanging in the right hand
 // (neutral grip), left fingertips resting on a wall in front for balance (planted hand contact), left knee bent with the
 // foot lifted behind. The right foot rolls up onto the ball of the foot (about 1 s), pauses at the top (0.8 s) and lowers
 // slowly (1.8 s). The right foot pivots about a fixed point under the ball of the foot (as in the standing calf raise):

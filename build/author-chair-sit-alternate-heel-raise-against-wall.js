@@ -1,5 +1,5 @@
-// Chair Sit Alternate Heel Raise against Wall (GymVisual #20146; page not readable here, movement from the name and
-// standard coaching): a wall sit ("chair sit"): back flat on the wall, thighs about horizontal, shins vertical, feet hip
+// Chair Sit Alternate Heel Raise against Wall:
+// a wall sit ("chair sit"): back flat on the wall, thighs about horizontal, shins vertical, feet hip
 // width, arms hanging by the sides. Holding the sit, the right heel rises onto the ball of the foot and lowers, then the
 // left; the pelvis stays still on the wall (root fixed, stillJoints pelvis). Each foot pivots about the ball of the foot
 // (b7-19-squat.js). Wall face set 0.3 cm behind the rearmost point of the back (rig shapes, rig v2). Alternating.
@@ -12,7 +12,7 @@ const S = require('./families/b7-19-squat');
 const ID = 'chair-sit-alternate-heel-raise-against-wall';
 const meta = Y.meta({
   id: ID, name: 'Chair Sit Alternate Heel Raise against Wall', aliases: ['Wall sit alternating heel raise', 'Wall sit calf raise', 'Isometric wall squat with heel raises'],
-  ref: ['20146', 'https://gymvisual.com/videos/20146-chair-sit-alternate-heel-raise-against-wall-male.html', 'Chair Sit Alternate Heel Raise against Wall', false],
+  ref: ['', '', 'Chair Sit Alternate Heel Raise against Wall', false],
   bodyPart: 'Calves', secondary: ['Quadriceps', 'Glutes'], equipment: ['Wall'], difficulty: 'Intermediate', mechanics: 'Isolation (ankle plantarflexion) in an isometric squat', plane: 'Sagittal',
   laterality: 'Bilateral, alternating', side: 'bilateral',
   muscles: { target: ['calves*', 'quads*'], synergist: ['glute_max*'], stabilizer: ['core', 'adductors*', 'hamstrings*'], lengthened: [] },

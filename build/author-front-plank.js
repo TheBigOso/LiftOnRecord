@@ -1,4 +1,4 @@
-// Front Plank (GymVisual #046312): forearm plank on a mat. Start on forearms and knees (toes tucked), lift the knees
+// Front Plank: forearm plank on a mat. Start on forearms and knees (toes tucked), lift the knees
 // into one straight line from shoulders to ankles, hold 9 s with a slight breathing settle, lower the knees.
 // Forearms: wrist IK targets with palms flat; the elbow point sits on the mat directly under the shoulder and the
 // shoulders stay exactly one upper-arm length from it in every key, so a downward pole keeps the elbow planted.
@@ -93,7 +93,7 @@ set('Hip flexion', 'setup', deg(mk.hip)); set('Hip flexion', 'peak', deg(mp.hip)
 set('Knee flexion', 'setup', `${deg(mk.knee)}, knees on the mat`); set('Knee flexion', 'peak', deg(mp.knee));
 set('Trunk angle', 'setup', deg(mk.trunk)); set('Trunk angle', 'peak', deg(mp.trunk));
 set('Tempo', 'setup', '1 s kneeling'); set('Tempo', 'peak', '1 s lift, 9 s hold with breathing settles, 1 s lower, 1 s rest');
-ex.exercise.reference.note = P.NOTE;
+
 console.log(`Front Plank: wrote ${L.write(ex)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} line=${m.line.toFixed(1)} trunk=${m.trunk.toFixed(1)} elbow=${m.elbow.toFixed(1)} knee=${m.knee.toFixed(1)} hip=${m.hip} forearm=${m.forearm.toFixed(2)} hand=${m.hand.toFixed(2)} shank=${m.shank.toFixed(2)} min=${m.min.y.toFixed(2)}(${m.min.id})`); }
 const fixed = ['r', 'l'].map((s) => ({ joint: `elbow_${s}`, p: E[s] }));

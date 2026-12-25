@@ -1,4 +1,4 @@
-// Sled Hack Squat (GymVisual; movement reference only, the page could not be read): squat on a plate-loaded hack squat
+// Sled Hack Squat: squat on a plate-loaded hack squat
 // sled (prop kind 'sled', type hack_squat, src/gear/g3lower-sled.js). The back rests on the carriage pad, reclined 30 degrees,
 // with the shoulders under the shoulder pads and the hands on the carriage handles; the feet stand hip width on the fixed
 // platform (tilted 10 degrees toes up), toes out 12 degrees. The carriage can only slide along the rails, so the trunk keeps its

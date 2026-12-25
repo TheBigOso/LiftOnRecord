@@ -1,4 +1,4 @@
-// Gorilla Chin (GymVisual #1966; page not readable here, movement from the name and standard coaching): underhand grip
+// Gorilla Chin: underhand grip
 // about shoulder width on a free-standing pull-up bar. From a dead hang with straight legs, pull up and at the same time
 // draw both knees up toward the chest (hips to about 110 degrees, knees tucked), chin over the bar with the knees high at
 // the top; lower the body and the legs together back to a straight-leg hang. Bilateral. Hands planted (b6-15 hang via
@@ -8,7 +8,7 @@ const { B, PULL } = F;
 
 const ID = 'gorilla-chin';
 const meta = F.meta({
-  id: ID, name: 'Gorilla Chin', url: 'https://gymvisual.com/animated-gifs/1966-gorilla-chin.html',
+  id: ID, name: 'Gorilla Chin', url: '',
   aliases: ['Gorilla chin-up', 'Chin-up with knee tuck', 'Knee-tuck chin-up'], bodyPart: 'Abdominals, back (lats) and arms (biceps)', secondary: ['Back (lats)', 'Arms (biceps, forearms)', 'Hip flexors'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension, elbow flexion, hip and trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: [...F.both('lats', 'biceps', 'hip_flexors'), 'core'], synergist: F.both('rhomboids_midtrap', 'post_deltoid', 'pec', 'forearm_flexors', 'obliques'), stabilizer: F.both('triceps', 'infraspinatus', 'serratus'), lengthened: [] },

@@ -7,14 +7,6 @@
    "Kneeling KB halo",
    "Kettlebell halo, half kneeling"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19223",
-   "title": "Kettlebell Half Kneeling Halo",
-   "url": "https://gymvisual.com/videos/19223-kettlebell-half-kneeling-halo-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids, rotator cuff)",
   "secondaryBodyParts": [
@@ -174,11 +166,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19223, Kettlebell Half Kneeling Halo, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19223-kettlebell-half-kneeling-halo-male.html"
-   },
    {
     "id": "harvard2025",
     "title": "Solan 2025, Coming full circle (the halo exercise), Harvard Health Publishing, reviewed by H. E. LeWine MD",

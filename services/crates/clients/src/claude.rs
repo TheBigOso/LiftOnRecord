@@ -256,7 +256,7 @@ impl ClaudeClient {
     }
 }
 
-const TICKET_DRAFT_SYSTEM: &str = "You write tickets for the gymbro gym app from the developer's plain words. \
+const TICKET_DRAFT_SYSTEM: &str = "You write tickets for the Lift On Record gym app from the developer's plain words. \
 Answer with one JSON object only, no other text: {\"title\": short plain title, \"kind\": \"Bug\" or \"Change\" or \"New idea\", \
 \"what_ryan_said\": the request in the developer's own words, \"how_to_build\": plain steps, \"how_it_is_tested\": plain checks}. \
 Use plain words, no section symbol, no em or en dashes.";

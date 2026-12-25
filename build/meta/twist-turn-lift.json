@@ -7,14 +7,6 @@
    "Standing cross-body knee crunch",
    "Standing twist knee raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18166",
-   "title": "Twist Turn Lift (male)",
-   "url": "https://gymvisual.com/videos/18166-twist-turn-lift-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18166, Twist Turn Lift, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/18166-twist-turn-lift-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

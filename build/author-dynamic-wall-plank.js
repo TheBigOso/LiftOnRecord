@@ -1,5 +1,5 @@
-// Dynamic Wall Plank (GymVisual 24105, movement reference only; the page could not be read, so the movement is read from the
-// name as the plank up-down with the feet raised on a wall). Forearm plank with the balls of the feet on a wall at about
+// Dynamic Wall Plank.
+// Forearm plank with the balls of the feet on a wall at about
 // knee height; plant the right hand under the shoulder and press up, then the left: high plank. Lower to the right forearm,
 // then the left; the second rep leads with the left arm. Same solver as author-elbow-up-and-down-dynamic-plank.js (arm
 // contacts switch target only through a weight-0 key; forearm-side shoulders one upper arm from their elbow points), with

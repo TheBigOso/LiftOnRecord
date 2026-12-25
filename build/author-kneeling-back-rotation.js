@@ -70,6 +70,6 @@ const pk = poses.peak.ch, kin = ex.exercise.kinematics, d = (v) => `≈${Math.ro
 kin[0].peak = d(pk.spine_t12.rot + pk.spine_t6.rot); kin[1].peak = d(pk.spine_l5.rot); kin[2].peak = d(pk.spine_l5.rot + pk.spine_t12.rot + pk.spine_t6.rot);
 kin[3].peak = `${d(pk.neck_c7.rot + pk.head_c1.rot)} plus ${Math.round(-(pk.neck_c7.flex + pk.head_c1.flex))}° extension`;
 kin[4].setup = `≈${-pitch}° flexion (thighs vertical)`;
-ex.exercise.reference.note = 'Used only to identify the movement. This rig, model and animation are original.';
+
 console.log(`A: pitch ${pitch}  wrote ${L.write(ex)}`); report.forEach((r) => console.log('  ' + r));
 console.log('  check', JSON.stringify(L.timelineCheck(ex, SL0)));

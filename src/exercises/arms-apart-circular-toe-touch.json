@@ -11,14 +11,6 @@
       "Legs-up circular toe touch",
       "T-arm toe touch crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14671",
-      "title": "Arms Apart Circular Toe Touch",
-      "url": "https://gymvisual.com/videos/14671-arms-apart-circular-toe-touch-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (upper rectus abdominis)",
     "secondaryBodyParts": [
@@ -137,11 +129,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14671, Arms Apart Circular Toe Touch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14671-arms-apart-circular-toe-touch-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

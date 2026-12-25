@@ -1,4 +1,4 @@
-// Weighted Plate Deadlift Rear Lunge with Overhead Press (GymVisual #22494; page not read, movement from the name): one
+// Weighted Plate Deadlift Rear Lunge with Overhead Press: one
 // complex with a 38 cm weight plate held by the rim at 3 and 9 o'clock. Standing, plate at the thighs: a Romanian deadlift
 // (hips back, soft knees, flat back, the plate hanging down the front of the legs to the shins) and back up; the plate comes
 // up to the chest; a reverse lunge with the right foot stepping back onto its ball and in again (the left foot stays

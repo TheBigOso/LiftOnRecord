@@ -1,5 +1,5 @@
-// Barbell Romanian Deadlift to Row (GymVisual #17979; page not readable here, movement from the name and standard
-// coaching): a Romanian deadlift with a bent-over row at the bottom. Feet hip width (ankle centres 22 cm apart), toes out
+// Barbell Romanian Deadlift to Row:
+// a Romanian deadlift with a bent-over row at the bottom. Feet hip width (ankle centres 22 cm apart), toes out
 // 6 degrees, overhand grip just outside the legs (50 cm between the handle centres). From standing tall, soft knees (about
 // 20 degrees at the bottom), the hips push back with a flat back and the bar slides down the thighs to just below the
 // knees; holding that hinge, the bar is rowed to the upper belly with the elbows driving back and the shoulder blades

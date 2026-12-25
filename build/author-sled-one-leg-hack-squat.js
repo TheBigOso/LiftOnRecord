@@ -1,4 +1,4 @@
-// Sled One Leg Hack Squat (GymVisual #14589; movement reference only, the page could not be read): single-leg squat on a
+// Sled One Leg Hack Squat: single-leg squat on a
 // plate-loaded hack squat sled (prop kind 'sled', type hack_squat). Back on the carriage pad reclined 30 degrees, shoulders
 // under the pads, hands on the carriage handles; only the right foot stands on the platform, near the middle and a little
 // high, toes out a little. The left leg is held up off the platform with the knee bent, riding just above the working thigh.

@@ -11,14 +11,6 @@
       "Two-board bench press",
       "Board press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10136",
-      "title": "Barbell Bench Press with 2 board (male)",
-      "url": "https://gymvisual.com/animated-gifs/10136-barbell-bench-press-with-2-board.html",
-      "listing": "Animated GIF (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10136, Barbell Bench Press with 2 board, animated gif (movement reference only)",
-        "url": "https://gymvisual.com/animated-gifs/10136-barbell-bench-press-with-2-board.html"
-      },
       {
         "id": "saeterbakken2021",
         "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

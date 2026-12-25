@@ -1,4 +1,4 @@
-// Barbell Standing Single Leg Calf Raise (GymVisual #22219): standing on the right foot on the floor with a barbell on the
+// Barbell Standing Single Leg Calf Raise: standing on the right foot on the floor with a barbell on the
 // upper back (the barbell full squat's high-bar position: bar on the upper traps just below C7, hands overhand about 80 cm
 // apart, elbows down and a little back, shoulder blades squeezed), the left knee bent with the foot lifted behind. The right
 // foot rolls up onto the ball of the foot (about 1 s), pauses (0.8 s) and lowers slowly (1.8 s). The foot pivots about a

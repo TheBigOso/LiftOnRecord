@@ -1,5 +1,5 @@
-// Landmine Kneeling 180s (GymVisual #24228 "Landmine Kneeling 180s (male)"; page not readable here, movement from the name
-// and standard coaching): tall kneeling on both knees on a pad (thighs about vertical, toes tucked), facing a landmine
+// Landmine Kneeling 180s:
+// tall kneeling on both knees on a pad (thighs about vertical, toes tucked), facing a landmine
 // pivot on the floor; both hands hold the end of the bar's sleeve at arm's length in front of the chest (right hand at the
 // end, left hand just behind it, one plate on the sleeve). The bar end sweeps in an arc down to the outside of the right
 // hip and back up through the middle, then down to the left hip and back; the arms stay long and the chest turns with the

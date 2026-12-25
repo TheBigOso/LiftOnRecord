@@ -11,14 +11,6 @@
       "Seated overhead barbell extension",
       "Barbell overhead triceps extension (seated)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2939",
-      "title": "Barbell Seated Overhead Triceps Extension",
-      "url": "https://gymvisual.com/videos/2939-barbell-seated-overhead-triceps-extension.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Triceps",
     "secondaryBodyParts": [],
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Seated Overhead Triceps Extension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/2939-barbell-seated-overhead-triceps-extension.html"
-      },
       {
         "id": "overhead2022",
         "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position (Eur J Sport Sci 2022, DOI 10.1080/17461391.2022.2100279; PubMed 35819335; 21 adults, 12 weeks, cable)",

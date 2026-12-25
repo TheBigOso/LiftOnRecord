@@ -1,5 +1,5 @@
-// Bodyweight Single Leg Step Down with Support (GymVisual #25790, page not readable; movement from the name and standard
-// coaching): standing on a 16 cm box near its front edge, the right hand resting on a support beside the body (a tall box
+// Bodyweight Single Leg Step Down with Support:
+// standing on a 16 cm box near its front edge, the right hand resting on a support beside the body (a tall box
 // as a rail, planted hand contact, palm down), left arm hanging. Shift onto the right foot, then bend the right knee slowly
 // (about 2 s) while the left foot reaches forward over the edge and down until its heel lightly taps the floor in front of
 // the box; straighten the right leg and bring the left foot back onto the box. Built as author-dumbbell-step-down.js
@@ -12,7 +12,7 @@ const H = require('./families/hips');
 const B = require('./families/b3-legs');
 const K = require('./families/b4-squats2');
 const meta = require('./families/b8-25').spec({
-  id: 'bodyweight-single-leg-step-down-with-support', name: 'Bodyweight Single Leg Step Down with Support', url: 'https://gymvisual.com/videos/25790-bodyweight-single-leg-step-down-with-support-male.html', bodyPart: 'Thighs',
+  id: 'bodyweight-single-leg-step-down-with-support', name: 'Bodyweight Single Leg Step Down with Support', url: '', bodyPart: 'Thighs',
   aliases: ['Supported forward step-down', 'Hand-supported heel-tap step-down', 'Assisted eccentric step-down'], secondary: ['Hips', 'Glutes'], equipment: ['Body weight', 'Step box', 'Support (rail or tall box)'],
   mechanics: 'Compound (single-leg knee and hip flexion under control)', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['glute_med_r', 'hamstrings_r', 'adductors_r'], stabilizer: ['calves_r', 'core', 'obliques*'] },
@@ -33,7 +33,6 @@ const meta = require('./families/b8-25').spec({
   safety: { cautions: ['Knee pain at the front of the knee: use a lower box.'], modify: ['Hold the support with both hands.'], regressions: ['Lower box.', 'Supported split squat.'], progressions: ['No support.', 'Higher box.', 'Dumbbell step-down.'] },
   planted: ['leg_r', 'arm_r'], measure: 'kneeFlexion', camera: 'threeQuarter',
 });
-
 
 const F = makeSingle({ toe: 6, half: 9 });
 const BOX_H = +(process.env.BH ?? 16), EDGE = +(process.env.EDGE ?? 17);  // box top; its front edge 17 cm in front of the right ankle (toes just at the edge)
@@ -105,7 +104,7 @@ for (const k of Object.keys(poses)) { let p = poses[k]; p.ik = Object.assign({},
   p = H.fitArm(p, 'r', armC, HAND_R, [{ shoulder_r: { plane: 20, elev: 40, axial: 0 }, elbow_r: { flex: 30 }, wrist_r: { pron: 0, flex: -60, dev: 0 } }]); delete p.__cost; poses[k] = p; }
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [box, support], contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = K.NOTE;
+
 // the free foot must stay out of the box: lowest point of the left foot shape over the box footprint vs the box top
 let footBox = 1e9, footBoxAt = null;
 const rep = K.scan(ex, { holds: [], planted: ['leg_r', 'arm_r'], box: { center: box.center, size: box.size }, probe: (W, pz, t) => {

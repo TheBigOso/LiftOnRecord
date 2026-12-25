@@ -1,4 +1,4 @@
-// Dumbbell Incline One Arm Press (GymVisual #13789; page not readable here, movement from the name): the incline dumbbell
+// Dumbbell Incline One Arm Press: the incline dumbbell
 // press (back pad 30 degrees, glutes in the crease, feet planted) with one dumbbell in the right hand, palm toward the feet.
 // The forearm stays vertical under the dumbbell while the upper arm swings from about 55 degrees out from the trunk, just
 // below the back plane, to vertical over the shoulder. The free left hand rests on the stomach (constant channels). Authored

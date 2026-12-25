@@ -6,14 +6,6 @@
    "Forward lunge with rotation",
    "Lunge with torso twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16346",
-   "title": "Lunge Twist",
-   "url": "https://gymvisual.com/videos/16346-lunge-twist-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16346, Lunge Twist, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16346-lunge-twist-male.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

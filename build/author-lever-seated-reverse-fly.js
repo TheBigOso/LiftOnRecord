@@ -1,4 +1,4 @@
-// Lever Seated Reverse Fly (GymVisual; movement reference only, the page could not be read): seated facing a reverse-fly
+// Machine Seated Reverse Fly: seated facing a reverse-fly
 // machine (prop kind 'lever_machine', type pec_deck re-fitted: chest pad in front, two lever arms with vertical handles
 // hanging from overhead axles, frame in front), chest on the pad, feet flat. Arms level with the shoulders, elbows softly
 // bent, palms facing each other on the handles in front; each axle is lined up over its shoulder joint. The arms sweep out
@@ -19,4 +19,4 @@ set('Shoulder elevation', 'setup', `${d(R.poses.top.ch.shoulder_r.elev)}`); set(
 set('Lever', 'setup', `Axles over the shoulders (${M.P.pivot[0]}, ±${M.P.pivot[2]} cm); chest pad in front`); set('Lever', 'peak', `Arms turn ${Math.abs(R.A1)}°; handles within ${G3.offArcOf(rep)} cm of the hands`);
 set('Tempo', 'setup', 'Pause 0.5 s with the arms in front'); set('Tempo', 'peak', '1.3 s out, 0.5 s squeeze, 2 s back');
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Seated Reverse Fly', R));
+console.log(G3.summary('Machine Seated Reverse Fly', R));

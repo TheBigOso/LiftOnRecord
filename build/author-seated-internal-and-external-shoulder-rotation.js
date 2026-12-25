@@ -1,5 +1,5 @@
-// Seated Internal and External Shoulder Rotation (GymVisual #20122; page not readable here, movement from the name and
-// standard coaching): sitting tall on the end of a flat bench, feet flat, elbows bent 90 degrees and tucked at the
+// Seated Internal and External Shoulder Rotation:
+// sitting tall on the end of a flat bench, feet flat, elbows bent 90 degrees and tucked at the
 // sides, forearms forward, thumbs up. Keeping the elbows at the sides, the forearms swing out (external rotation, the
 // shoulder blades squeezing back) and then in across the front of the belly (internal rotation), like a gate opening
 // and closing; two slow cycles. Bilateral, body weight (an active-range rotator-cuff drill). Feet planted; arm keys in

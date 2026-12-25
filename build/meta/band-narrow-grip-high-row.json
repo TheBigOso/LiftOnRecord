@@ -7,14 +7,6 @@
    "Standing band high row (neutral grip)",
    "Band narrow-grip row to the chest"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12877",
-   "title": "Band Narrow Grip High Row",
-   "url": "https://gymvisual.com/videos/12877-band-narrow-grip-high-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats, middle trapezius, rhomboids)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Narrow Grip High Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/12877-band-narrow-grip-high-row.html"
-   },
    {
     "id": "lehman2004",
     "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

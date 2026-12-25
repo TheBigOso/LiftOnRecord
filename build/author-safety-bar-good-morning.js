@@ -1,4 +1,4 @@
-// Safety Bar Good Morning (GymVisual #14746; page not readable here, movement from the name and standard coaching): feet
+// Safety Bar Good Morning: feet
 // about hip width, knees soft, a safety squat bar across the upper back (padded yoke on the upper traps, sleeves cambered
 // down and forward, two handles over the shoulders held in front of the chest with the elbows down). Push the hips back
 // and tip the trunk forward with a flat back until it is close to level (hip flexion about 80-90 degrees, knees about 20

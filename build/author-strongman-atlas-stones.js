@@ -1,5 +1,5 @@
-// StrongMan Atlas Stones (GymVisual #25705, movement reference only; page not readable, movement from the name and standard
-// coaching): an atlas stone load onto a platform. The round stone sits on the floor between wide feet. Squat down over it
+// StrongMan Atlas Stones:
+// an atlas stone load onto a platform. The round stone sits on the floor between wide feet. Squat down over it
 // with a rounded upper back and the palms pressed on its sides, lift it off the floor and "lap" it on the thighs, re-grip,
 // then drive the hips forward to stand tall with the stone hugged high on the chest, and push it forward onto the platform
 // in front at about chest height. It is then lowered back down to the floor the same way to start the next rep. Bilateral.
@@ -15,7 +15,7 @@ const GA = require('./families/gear-g3attach');
 const M = require('./families/b8-54');
 const ID = 'strongman-atlas-stones';
 const meta = M.meta({
-  id: ID, name: 'StrongMan Atlas Stones', url: 'https://gymvisual.com/videos/25705-strongman-atlas-stones.html',
+  id: ID, name: 'StrongMan Atlas Stones', url: '',
   aliases: ['Atlas stone load', 'Stone to platform', 'Atlas stone lift'], bodyPart: 'Weightlifting', secondary: ['Hips', 'Back', 'Thighs', 'Upper Arms'], equipment: ['Atlas stone', 'Loading platform'],
   difficulty: 'Advanced', mechanics: 'Compound (floor-to-platform lift: squat, hip extension and hug)', camera: 'threeQuarter', cameraOver: { threeQuarter: { yaw: -25, pitch: 14, label: '3/4' } },
   muscles: { target: ['glute_max*', 'spinal_extensors*', 'hamstrings*'], synergist: ['quads*', 'biceps*', 'lats*', 'upper_traps*', 'rhomboids_midtrap*', 'pec*'], stabilizer: ['core', 'obliques*', 'forearm_flexors*', 'calves*', 'adductors*'] },

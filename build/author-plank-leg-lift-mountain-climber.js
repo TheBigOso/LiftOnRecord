@@ -1,5 +1,5 @@
-// Plank Leg Lift Mountain Climber (GymVisual #21524; page not readable here, movement from the name and standard
-// coaching). High plank on a mat: hands under the shoulders (planted), body in one line on the balls of the feet. Lift
+// Plank Leg Lift Mountain Climber.
+// High plank on a mat: hands under the shoulders (planted), body in one line on the balls of the feet. Lift
 // the straight right leg behind to about hip height, then sweep it forward and drive the knee toward the chest, and set
 // the foot back on its mat point; then the left leg. The pelvis and trunk stay still (root fixed), so the hands and the
 // supporting foot stay planted; the moving leg's contact goes to weight 0 and its channels at the planted keys are the

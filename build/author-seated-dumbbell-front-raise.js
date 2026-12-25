@@ -1,4 +1,4 @@
-// Seated Dumbbell Front Raise (GymVisual #039212): seated tall on the end of a flat bench (no back support), thighs on the
+// Seated Dumbbell Front Raise: seated tall on the end of a flat bench (no back support), thighs on the
 // seat, feet flat (planted leg contacts). Dumbbells hang beside the bench, palms in, elbows soft. Both arms rise forward:
 // they leave the sides a little outside the thighs and come in to shoulder width over the knees as they rise, palms turning
 // down, to shoulder height: 1.8 s up, 0.4 s pause, 2 s down (Coratella 2020 used 2-0.5-2). Bilateral, handle grip.

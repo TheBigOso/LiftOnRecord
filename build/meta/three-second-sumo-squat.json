@@ -7,14 +7,6 @@
       "Slow-eccentric wide-stance squat",
       "3-second sumo squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "735012",
-      "title": "3 Sec Sumo Squat (female)",
-      "url": "https://gymvisual.com/videos/17803-3-sec-sumo-squat-female.html",
-      "listing": "Video (8 s); data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": ""
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, adductors)",
     "secondaryBodyParts": [
@@ -152,7 +144,6 @@
         "peak": "Unchanged",
         "norm": "About 1.5x shoulder width (reference). Studies' wide stances: 140% of shoulder width (McCaw 1999), 1.7x acromion width (Larsen 2021), 150-200% of trochanter distance (Paoli 2009)",
         "sources": [
-          "gymvisual",
           "mccaw1999",
           "larsen2021",
           "paoli2009"
@@ -164,7 +155,6 @@
         "peak": "Unchanged",
         "norm": "30-45 degrees (reference); 0, 21 and 42 degrees tested, wide stance at 0 degrees flagged as extreme (Lorenzetti 2018; Sinclair 2022)",
         "sources": [
-          "gymvisual",
           "lorenzetti2018",
           "sinclair2022sensors"
         ]
@@ -224,7 +214,6 @@
         "peak": "",
         "norm": "3 s lowering (reference); short pause; stand in about 1 s (tempo demos)",
         "sources": [
-          "gymvisual",
           "yt_terrazas",
           "yt_melanie",
           "korakakis2023"
@@ -232,11 +221,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #735012, 3 Sec Sumo Squat (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/17803-3-sec-sumo-squat-female.html"
-      },
       {
         "id": "paoli2009",
         "title": "Paoli, Marcolin and Petrone 2009, effect of stance width on EMG of eight thigh muscles during the back squat (J Strength Cond Res)",

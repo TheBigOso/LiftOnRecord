@@ -1,5 +1,5 @@
-// Kneeling Push-up to Hovering Table Top (GymVisual #20160; page not readable here, movement from the name and standard
-// coaching): on hands and knees in a table top (hands under the shoulders, knees under the hips, toes tucked under).
+// Kneeling Push-up to Hovering Table Top:
+// on hands and knees in a table top (hands under the shoulders, knees under the hips, toes tucked under).
 // Bend the elbows and lower the chest toward the floor (kneeling push-up from the table top), press back up, then press
 // the toes and hands into the floor and lift the knees a few centimetres to hover (bear plank), hold, and set the knees
 // back down. Hands planted (arm contacts, palms flat), feet planted on the balls of the feet with the heels up (leg
@@ -16,7 +16,7 @@ const F = require('./families/b7-17');
 const ID = 'kneeling-push-up-to-hovering-table-top', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Kneeling Push-up to Hovering Table Top', url: 'https://gymvisual.com/videos/20160-kneeling-push-up-to-hovering-table-top-male.html', refTitle: 'Kneeling Push-up to Hovering Table Top',
+  id: ID, name: 'Kneeling Push-up to Hovering Table Top', url: '', refTitle: 'Kneeling Push-up to Hovering Table Top',
   aliases: ['Table-top push-up to bear hover', 'Quadruped push-up with knee hover', 'Box push-up to bear plank'], bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Compound (push-up plus isometric core hold)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['pec*', 'triceps*', 'core'], synergist: ['ant_deltoid*', 'serratus*', 'quads*', 'hip_flexors*'], stabilizer: ['obliques*', 'spinal_extensors*', 'glute_max*', 'forearm_flexors*'] },

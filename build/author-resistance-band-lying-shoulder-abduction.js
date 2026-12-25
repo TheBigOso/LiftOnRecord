@@ -1,5 +1,5 @@
-// Resistance Band Lying Shoulder Abduction (GymVisual 20473; movement reference only, page not readable; read from the
-// name as a supine band pull-apart): lying on the back on a mat, knees bent and feet flat, a resistance band held in both
+// Resistance Band Lying Shoulder Abduction:
+// lying on the back on a mat, knees bent and feet flat, a resistance band held in both
 // hands with the arms straight up over the chest, hands a little narrower than the shoulders. Keeping the elbows soft and
 // fixed, both arms open out to the sides along an arc until the band comes down to just above the chest,
 // stretching the band (horizontal abduction), then return slowly. Bilateral (right arm on arc targets, left mirrored).
@@ -10,7 +10,7 @@ const B5 = require('./families/b5-bandcore');
 
 const ID = 'resistance-band-lying-shoulder-abduction';
 const meta = K.writeMeta({
-  id: ID, name: 'Resistance Band Lying Shoulder Abduction', url: 'https://gymvisual.com/videos/20473-resistance-band-lying-shoulder-abduction-female.html',
+  id: ID, name: 'Resistance Band Lying Shoulder Abduction', url: '',
   aliases: ['Supine band pull-apart', 'Lying resistance band pull-apart', 'Floor band reverse fly'],
   bodyPart: 'Back (rhomboids, middle trapezius)', secondary: ['Shoulders (posterior deltoid)'], equipment: ['Resistance band', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', noCable: true,

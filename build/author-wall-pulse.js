@@ -1,4 +1,4 @@
-// Wall Pulse (GymVisual #11895; movement reference only, the page could not be read): the wall push-up (author-push-up-wall.js,
+// Wall Pulse: the wall push-up (author-push-up-wall.js,
 // copied) held in its middle range and pulsed: stand facing a wall, hands on it at about shoulder height, body straight
 // and leaning from the ankles; from half-bent elbows make short pulses in toward the wall and back out, never locking the
 // elbows (three pulses per loop). Hands and feet planted. Bilateral.

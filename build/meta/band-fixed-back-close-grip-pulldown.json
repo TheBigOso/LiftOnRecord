@@ -7,14 +7,6 @@
    "Band close grip pulldown (back supported)",
    "Bench-supported band pulldown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "6579",
-   "title": "Band Fixed Back Close Grip Pulldown",
-   "url": "https://gymvisual.com/animated-gifs/6579-band-fixed-back-close-grip-pulldown.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #6579, Band Fixed Back Close Grip Pulldown, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/6579-band-fixed-back-close-grip-pulldown.html"
-   },
    {
     "id": "lusk2010",
     "title": "Lusk, Hale and Russell 2010, grip width and forearm orientation effects on muscle activity during the lat pull-down (J Strength Cond Res 24(7):1895-1900)",

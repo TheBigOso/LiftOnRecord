@@ -1,4 +1,4 @@
-// Donkey Calf Raise (GymVisual #028412): hips hinged with the back nearly level, hands on a 45 cm bench in front (planted,
+// Donkey Calf Raise: hips hinged with the back nearly level, hands on a 45 cm bench in front (planted,
 // palms down, arms long), feet hip width under the hips, knees straight but soft. Both feet roll up onto the balls of the
 // feet (about 1 s), pause (0.8 s) and lower slowly (1.8 s). Each foot pivots about a fixed point under the ball of the foot
 // (as in the standing calf raise). As the hips rise, the trunk pitches a little further forward so the shoulders keep the

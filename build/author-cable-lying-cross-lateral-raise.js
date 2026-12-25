@@ -1,4 +1,4 @@
-// Cable Lying Cross Lateral Raise (GymVisual 21699; movement reference only, page not readable): lying face up on a flat
+// Cable Lying Cross Lateral Raise: lying face up on a flat
 // bench, head, upper back and hips on the pad, feet flat (planted leg contacts). Two cable towers stand beyond the feet;
 // the cables cross: the right hand holds a D-handle from the left tower and the left hand one from the right tower, the
 // pulleys about 1 m high so the crossed cables pass above the knees and pull the hands toward the feet and the midline.

@@ -1,5 +1,5 @@
-// Kettlebell Pirate Ships (GymVisual #2041; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): wide stance, knees soft, one kettlebell held by the horns in both hands with the arms
+// Kettlebell Pirate Ships:
+// wide stance, knees soft, one kettlebell held by the horns in both hands with the arms
 // straight out in front at chest height, the bell hanging below the handle. Rotate the trunk to one side, carrying the bell
 // in a wide arc with long arms (the hips turn a little over the planted feet, the ribcage turns most), pass back through the
 // middle and rotate to the other side, like a ship rocking. Feet planted. Bilateral (both sides in each loop). Body from
@@ -13,7 +13,7 @@ const B = require('./families/b8-39');
 const { D, T } = B;
 
 const meta = D.mkMeta('kettlebell-strong-russian-twist', {
-  id: 'kettlebell-pirate-ships', name: 'Kettlebell Pirate Ships', url: 'https://gymvisual.com/animated-gifs/2041-kettlebell-pirate-ships.html',
+  id: 'kettlebell-pirate-ships', name: 'Kettlebell Pirate Ships', url: '',
   aliases: ['Kettlebell pirate ship rotations', 'Standing kettlebell arc rotation', 'Kettlebell standing rainbow twist'],
   exercise: { type: 'Strength (standing trunk rotation with straight arms)', bodyPart: 'Waist (obliques)', secondaryBodyParts: ['Shoulders (front deltoid, isometric)', 'Core', 'Hips'], mechanics: 'Compound (trunk rotation with the arms held straight)', plane: 'Transverse', equipment: ['Kettlebell'],
     muscles: { target: ['obliques_r', 'obliques_l', 'core'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_med_r', 'glute_med_l'], stabilizer: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'serratus_r', 'serratus_l', 'forearm_flexors_r', 'forearm_flexors_l', 'upper_traps_r', 'upper_traps_l'] } },

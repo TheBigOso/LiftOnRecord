@@ -1,4 +1,4 @@
-// Cocoons (GymVisual 5037, movement reference only; page not readable at authoring time). Supine on a mat, arms straight
+// Cocoons. Supine on a mat, arms straight
 // overhead, legs long. Brace into a low hollow (arms, shoulders and heels just off the mat), then curl up into a tuck:
 // knees drawn to the chest while the trunk curls and the arms sweep over to wrap around the shins, balanced on the hips;
 // open back out to the hollow and lower to the mat. Bilateral. Body solve as author-v-up.js (trunk angle by root pitch,

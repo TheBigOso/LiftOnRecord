@@ -1,5 +1,5 @@
-// Glute Bridge Two Legs on Bench (GymVisual #11678; page not readable here, movement from the name and standard
-// coaching): lying on the back on the floor, both heels on top of a flat bench (feet elevated, about 40 cm, toes pulled up a little), knees
+// Glute Bridge Two Legs on Bench:
+// lying on the back on the floor, both heels on top of a flat bench (feet elevated, about 40 cm, toes pulled up a little), knees
 // bent, arms on the floor by the sides (planted). Drive through the heels and lift the pelvis until shoulders, hips and
 // knees line up, squeeze, lower slowly. The b6-14 makeBridge solve (author-glute-bridge.js) with the ankles on the bench
 // top (feet x chosen for a 90 degree knee at the top). Bilateral.
@@ -12,7 +12,7 @@ const Bf = require('./families/b4-floorpush');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'glute-bridge-two-legs-on-bench', name: 'Glute Bridge Two Legs on Bench', url: 'https://gymvisual.com/videos/11678-glute-bridge-two-legs-on-bench-male.html',
+  id: 'glute-bridge-two-legs-on-bench', name: 'Glute Bridge Two Legs on Bench', url: '',
   aliases: ['Feet-elevated glute bridge', 'Bench glute bridge (feet up)', 'Elevated bridge'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Flat bench', 'Mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['glute_max_r', 'glute_max_l'], synergist: ['hamstrings_r', 'hamstrings_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_med_r', 'glute_med_l', 'adductors_r', 'adductors_l'], lengthened: ['hip_flexors_r', 'hip_flexors_l'] },

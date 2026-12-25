@@ -1,5 +1,5 @@
-// Bicycle Crunch Floor Touch (GymVisual 23095, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching). Supine, fingertips behind the head, elbows wide, head and shoulder blades curled off the
+// Bicycle Crunch Floor Touch.
+// Supine, fingertips behind the head, elbows wide, head and shoulder blades curled off the
 // mat. Pedal: the right elbow turns toward the left knee as the right leg straightens and lowers until the heel lightly
 // touches the floor, then switch; two full alternations per loop; pelvis still. Body, legs and hand cradle from
 // author-air-bike.js (core-b); the straight leg's hip flexion is solved so the heel just touches the mat.

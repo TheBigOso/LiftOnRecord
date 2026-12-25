@@ -7,14 +7,6 @@
    "Tempo squat with explosive rise",
    "Slow-down fast-up air squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15868",
-   "title": "Bodyweight Slow To Explosive Squats",
-   "url": "https://gymvisual.com/videos/15868-bodyweight-slow-to-explosive-squats-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15868, Bodyweight Slow To Explosive Squats, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15868-bodyweight-slow-to-explosive-squats-male.html"
-   },
    {
     "id": "zawadka2020",
     "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

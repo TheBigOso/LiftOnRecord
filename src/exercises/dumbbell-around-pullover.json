@@ -11,14 +11,6 @@
       "Around-the-world pullover",
       "Bench around the world with dumbbells"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1354",
-      "title": "Dumbbell Around Pullover",
-      "url": "https://gymvisual.com/videos/1354-dumbbell-around-pullover.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1354, Dumbbell Around Pullover, video (movement reference)",
-        "url": "https://gymvisual.com/videos/1354-dumbbell-around-pullover.html"
-      },
       {
         "id": "soucie2011",
         "title": "Soucie, Wang, Forsyth, Funk, Denney, Roach, Boone and the Hemophilia Treatment Center Network 2011, range of motion measurements: reference values and a database for comparison studies (Haemophilia 17(3):500-507); values from the CDC Joint Range of Motion Study page",

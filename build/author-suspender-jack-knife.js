@@ -1,4 +1,4 @@
-// Suspender Jack knife (GymVisual #16166; page not readable here, movement from the name and standard coaching): feet in
+// Suspender Jack knife: feet in
 // suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js 'cradle'), hands planted under the
 // shoulders: a high plank with the feet about 50 cm off the floor. Pull both knees in under the chest as the feet ride
 // forward in the straps and the hips rise a little, squeeze, then push the legs back to the straight plank. Each key

@@ -11,14 +11,6 @@
       "Band standing glute kickback (bent over)",
       "Hinged band hip extension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9344",
-      "title": "Band Bent over Hip Extension",
-      "url": "https://gymvisual.com/videos/9344-band-bent-over-hip-extension-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching: hinged forward with the hands braced, a band from the hands to the working foot)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Bent over Hip Extension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9344-band-bent-over-hip-extension-male.html"
-      },
       {
         "id": "macadam2019",
         "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

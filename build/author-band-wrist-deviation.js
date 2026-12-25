@@ -1,5 +1,5 @@
-// Band Wrist Deviation (GymVisual 25809; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): standing tall, feet hip width, a band anchored under the ball of the right foot and held
+// Band Wrist Deviation:
+// standing tall, feet hip width, a band anchored under the ball of the right foot and held
 // in the right fist at the side, arm straight and still, thumb pointing forward (palm facing in). Only the wrist moves:
 // from ulnar deviation (the hand tipped back and down toward the little finger by the band) the hand cocks forward and up
 // toward the thumb (radial deviation) against the band, short hold, then lowers slowly. The left arm hangs relaxed.
@@ -15,7 +15,7 @@ const W5 = require('./families/b6-05');
 const B8 = require('./families/b8-36');
 const ID = 'band-wrist-deviation';
 const meta = B8.meta({
-  id: ID, name: 'Band Wrist Deviation', url: 'https://gymvisual.com/videos/25809-band-wrist-deviation.html',
+  id: ID, name: 'Band Wrist Deviation', url: '',
   aliases: ['Band radial deviation', 'Standing band wrist cock-up', 'Resistance band radial wrist raise'],
   bodyPart: 'Forearms', secondary: [], equipment: ['Resistance band'], difficulty: 'Beginner',
   mechanics: 'Isolation (wrist radial deviation)', plane: 'Sagittal', laterality: 'Unilateral (right hand; mirrored for the left)', side: 'right',

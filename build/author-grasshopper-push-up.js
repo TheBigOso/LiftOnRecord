@@ -1,4 +1,4 @@
-// Grasshopper Push up (GymVisual #1967; page not readable here, movement from the name and standard coaching): push-up
+// Grasshopper Push up: push-up
 // from a high plank (hands a little wider than the shoulders, on the balls of the feet). After each push-up, at the top
 // one knee is drawn forward under the body and across toward the opposite elbow (hip flexion with adduction, the hips
 // piking up a little), then returned; the next push-up is followed by the other knee. Both sides in one loop. Palms
@@ -14,7 +14,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'grasshopper-push-up';
 const meta = F.meta({
-  id: ID, name: 'Grasshopper Push up', url: 'https://gymvisual.com/animated-gifs/1967-grasshopper-push-up.html',
+  id: ID, name: 'Grasshopper Push up', url: '',
   aliases: ['Grasshopper push-up', 'Cross-body knee push-up', 'Push-up with knee to opposite elbow'], bodyPart: 'Waist (obliques, abs) and chest', secondary: ['Chest', 'Arms (triceps)', 'Hip flexors', 'Shoulders'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate', mechanics: 'Compound (push-up plus hip flexion and trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter', props: [C.MAT],
   muscles: { target: ['core', ...F.both('obliques', 'pec')], synergist: F.both('triceps', 'ant_deltoid', 'hip_flexors'), stabilizer: F.both('serratus', 'glute_max', 'quads', 'adductors'), lengthened: [] },
@@ -73,9 +73,10 @@ function drive(s, f) {
 const poses = Object.assign({}, R1.poses);
 for (const s of ['r', 'l']) { poses[`${s}Peel`] = drive(s, 0.05); poses[`${s}D0`] = drive(s, 0.18); poses[`${s}D1`] = drive(s, 0.35); poses[`${s}D15`] = drive(s, 0.52); poses[`${s}D2`] = drive(s, 0.7); poses[`${s}D3`] = drive(s, 0.85); poses[`${s}Top`] = drive(s, 1); poses[`${s}Near`] = drive(s, 0.03); }
 const keyframes = [];
-const addRep = (t0) => { for (const k of R1.keyframes) if (!(t0 > 0 && k.t === 0)) keyframes.push({ t: +(t0 + k.t).toFixed(3), pose: k.pose }); };
+// the second rep starts straight away (no hold at the top), so its keys follow the phases above
+const addRep = (t0) => { const hold = t0 > 0 ? 0.5 : 0; for (const k of R1.keyframes) if (!(t0 > 0 && k.t <= hold)) keyframes.push({ t: +(t0 + k.t - hold).toFixed(3), pose: k.pose }); };
 const addDrive = (s, t0) => { [[`${s}Peel`, 0.1], [`${s}D0`, 0.25], [`${s}D1`, 0.4], [`${s}D15`, 0.55], [`${s}D2`, 0.7], [`${s}D3`, 0.85], [`${s}Top`, 1.0], [`${s}Top`, 1.2], [`${s}D3`, 1.32], [`${s}D2`, 1.43], [`${s}D15`, 1.53], [`${s}D1`, 1.63], [`${s}D0`, 1.74], [`${s}Near`, 1.85], ['top', 1.9]].forEach(([p, dt]) => keyframes.push({ t: +(t0 + dt).toFixed(3), pose: p })); };
-addRep(0); addDrive('r', 2.9); addRep(4.8); addDrive('l', 7.7);
+addRep(0); addDrive('r', 2.9); addRep(4.8); addDrive('l', 7.2);
 keyframes.push({ t: 9.1, pose: 'top' });
 // dedupe equal times (keep the last)
 const kfs = []; for (const k of keyframes) { if (kfs.length && Math.abs(kfs[kfs.length - 1].t - k.t) < 1e-6) kfs[kfs.length - 1] = k; else kfs.push(k); }

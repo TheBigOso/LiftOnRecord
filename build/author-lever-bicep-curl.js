@@ -1,4 +1,4 @@
-// Lever Bicep Curl (GymVisual animated GIF; movement reference only, the page could not be read): seated arm-curl machine
+// Machine Bicep Curl: seated arm-curl machine
 // (prop kind 'lever_machine', type chest_press re-fitted: no back pad, a sloped arm pad in front of the chest, one lever per
 // side with a handle). The backs of the upper arms rest on the pad sloping about 40 degrees down and forward; each lever
 // pivot is put on the elbow joint, so the handle swings about the elbow with the forearm. Palms up. From the arms nearly
@@ -44,4 +44,4 @@ for (const k in R.ex.poses) {
 console.log(`  lever arm clear of the arm ${JSON.stringify(armClear)}`);
 if (armClear.d < 0.3) { console.error('FAIL: lever arm through the forearm'); process.exitCode = 1; }
 G3.kinPress(R, { grip: 'Palms up on the handles', top: 'with the arms nearly straight', bottom: 'at the top of the curl', rows: { 'Upper arm': [`On the pad, sloping ${SLOPE}° down and forward`, `Elbow within ${r1(V.len(V.sub(Wb.elbow_r.p, E)))} cm of the pivot`] }, tempo: ['Pause 0.5 s with the arms long', '1.3 s up, 0.4 s squeeze, 2 s down'] });
-console.log(G3.summary('Lever Bicep Curl', R));
+console.log(G3.summary('Machine Bicep Curl', R));

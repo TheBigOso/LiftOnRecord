@@ -1,4 +1,4 @@
-// EZ-Bar Russian Twist Sit-up (GymVisual #12441; page not readable here, movement from the name and standard coaching):
+// EZ-Bar Russian Twist Sit-up:
 // supine, knees bent about 90 degrees, feet anchored (planted contacts), an EZ curl bar held overhand on its outer cambers
 // (44 cm between the grip points) on straight arms over the chest. Sit up, turn the chest and the bar to the right at the
 // top, turn back to the middle and roll down; the next rep turns to the left. Body keys as

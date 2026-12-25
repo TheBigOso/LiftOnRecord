@@ -1,4 +1,4 @@
-// Standing Elbow Clap (GymVisual #13824, page not readable; movement from the name and standard coaching): standing tall,
+// Standing Elbow Clap: standing tall,
 // feet hip width (planted leg contacts), arms in a goalpost: upper arms out to the sides at shoulder height, elbows bent 90
 // degrees, forearms vertical, palms forward. Keeping the elbows at shoulder height and bent, the arms sweep forward until the
 // forearms and palms clap together in front of the face (horizontal adduction, a bodyweight pec-deck), then open back to the
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'standing-elbow-clap';
 const meta = S.spec({
-  id: ID, name: 'Standing Elbow Clap', url: 'https://gymvisual.com/videos/13824-standing-elbow-clap-male.html',
+  id: ID, name: 'Standing Elbow Clap', url: '',
   aliases: ['Goalpost elbow clap', 'Bodyweight pec deck', 'Standing forearm clap'], secondary: ['Shoulders'], plane: 'Transverse',
   mechanics: 'Isolation (horizontal shoulder adduction with bent elbows)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*'], stabilizer: ['serratus*', 'lat_deltoid*', 'core'] },

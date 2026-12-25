@@ -1,5 +1,5 @@
-// Dumbbell Pullover to Press Bridge (GymVisual #22492; page not readable here, movement from the name and standard
-// coaching): supine on a mat, knees bent, feet flat (planted leg contacts), a dumbbell in each hand pressed up over the
+// Dumbbell Pullover to Press Bridge:
+// supine on a mat, knees bent, feet flat (planted leg contacts), a dumbbell in each hand pressed up over the
 // chest, palms toward the feet. Keeping the arms long, lower both dumbbells back overhead in a pullover until the arms
 // are about 20 degrees above the floor, pull them back over the chest, lower them to the chest (upper arms on the floor),
 // then drive the hips up into a glute bridge and press the dumbbells up at the top; lower the hips with the arms held up.
@@ -15,7 +15,7 @@ const BK = require('./families/b7-14');
 const X = require('./families/b8-19');
 const UB = (W) => Math.min(H.bottomOf(W, 'chest'), H.bottomOf(W, 'traps_r'), H.bottomOf(W, 'traps_l'));
 const m = X.meta({
-  id: 'dumbbell-pullover-to-press-bridge', name: 'Dumbbell Pullover to Press Bridge', url: 'https://gymvisual.com/videos/22492-dumbbell-pullover-to-press-bridge.html',
+  id: 'dumbbell-pullover-to-press-bridge', name: 'Dumbbell Pullover to Press Bridge', url: '',
   aliases: ['Floor pullover to bridge press', 'Dumbbell pullover and glute bridge press', 'Pullover-press bridge combo'],
   bodyPart: 'Hips (glutes)', secondary: ['Back (lats)', 'Chest', 'Upper arms (triceps)', 'Hamstrings'], equipment: ['Dumbbell (two)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (pullover, hip bridge and press)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

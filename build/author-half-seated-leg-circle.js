@@ -1,4 +1,4 @@
-// Half Seated Leg Circle (GymVisual #16123; page not readable here, movement from the name and standard coaching): seated on
+// Half Seated Leg Circle: seated on
 // a mat leaning back about 45 degrees on the hands (planted behind the hips; the leaned-back seat of
 // author-weighted-leg-extension-crunch.js), left knee bent with the foot flat (planted), right leg straight. The right leg
 // lifts straight to about 25 degrees off the mat and draws one slow circle with the foot (across the midline, up, out,

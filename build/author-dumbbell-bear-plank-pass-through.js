@@ -1,4 +1,4 @@
-// Dumbbell Bear Plank Pass Through (GymVisual #25653; page not readable here, movement from the name and standard coaching):
+// Dumbbell Bear Plank Pass Through:
 // bear plank (left hand flat under the shoulder, balls of the feet planted hip width, hips over the knees, knees hovering a
 // few centimetres off the floor, back flat; b7-29 bearBase). The right hand grips a dumbbell resting on the floor behind
 // and outside its own hand position and pulls it under the body toward the left side (low, just off the floor, its centre
@@ -12,7 +12,7 @@ const CU = require('./families/b3-curls');
 const B = require('./families/b8-45');
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = F.meta({
-  id: 'dumbbell-bear-plank-pass-through', name: 'Dumbbell Bear Plank Pass Through', url: 'https://gymvisual.com/videos/25653-dumbbell-bear-plank-pass-through.html',
+  id: 'dumbbell-bear-plank-pass-through', name: 'Dumbbell Bear Plank Pass Through', url: '',
   aliases: ['Bear plank dumbbell drag', 'Bear hover pull-through', 'Dumbbell bear pull-through'],
   bodyPart: 'Waist (core, obliques)', secondary: ['Shoulders', 'Thighs (quadriceps, holding the hover)'], equipment: ['Dumbbell (hex)', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (anti-rotation hold with a one-arm drag)', plane: 'Transverse', laterality: 'Unilateral (one arm drags, the player mirrors)', side: 'right',

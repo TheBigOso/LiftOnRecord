@@ -1,5 +1,5 @@
-// Plank Row (GymVisual #20137; page not readable here, movement from the name and standard coaching, read as the
-// bodyweight plank row): high plank, palms flat under the shoulders, feet wider than the hips on the balls of the feet,
+// Plank Row:
+// high plank, palms flat under the shoulders, feet wider than the hips on the balls of the feet,
 // body in one line. The right hand lifts off the floor and rows to the lower ribs (elbow close, shoulder blade back) with
 // no weight, returns to the floor; then the left. The plank (root, legs, trunk) is held still; the support palm stays
 // planted, the rowing hand's contact is released (weight 0) while it is off the floor. Plank solve from push.js; row path

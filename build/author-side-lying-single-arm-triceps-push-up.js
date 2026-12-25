@@ -1,5 +1,5 @@
-// Side Lying Single Arm Triceps Push-up (GymVisual #17110, movement reference only; page not readable here, movement from
-// the name and standard coaching): lie on the left side, legs straight and stacked, the bottom (left) arm reaching
+// Side Lying Single Arm Triceps Push-up:
+// lie on the left side, legs straight and stacked, the bottom (left) arm reaching
 // forward and up past the head, the top (right) hand flat on the floor in front of the chest, fingers toward the head, elbow
 // bent and pointing up. Press the hand into the floor and straighten the right elbow to lift the upper body off the floor
 // (the trunk side-bends up; the hips stay down), pause, lower under control. Authored right arm (the player mirrors).
@@ -11,7 +11,7 @@ const { L, R, V, Q, rig, r1, clone, both } = K;
 const P = require('./families/prone');
 const ID = 'side-lying-single-arm-triceps-push-up';
 const meta = K.meta({
-  id: ID, name: 'Side Lying Single Arm Triceps Push-up', url: 'https://gymvisual.com/videos/17110-side-lying-single-arm-triceps-push-up-male.html',
+  id: ID, name: 'Side Lying Single Arm Triceps Push-up', url: '',
   aliases: ['Side-lying triceps press-up', 'One-arm side triceps push-up', 'Lying side triceps extension push-up'], bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Waist (obliques)'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Isolation (elbow extension against body weight)', plane: 'Frontal', side: 'right', laterality: 'Unilateral (right arm; switch sides)', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -60, pitch: 25, label: '3/4' }, front: { yaw: -90, pitch: 15, label: 'Front' } },
   muscles: { target: ['triceps_r'], synergist: ['pec_r', 'ant_deltoid_r'], stabilizer: ['obliques_r', 'obliques_l', 'serratus_r', 'forearm_flexors_r'] },

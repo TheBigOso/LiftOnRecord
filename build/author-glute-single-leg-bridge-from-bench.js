@@ -1,5 +1,5 @@
-// Glute Single Leg Bridge from Bench (GymVisual #18779; page not readable here, movement from the name and standard
-// coaching): lying on the back on the floor, the right heel on top of a flat bench (about 40 cm, toes pulled up a
+// Glute Single Leg Bridge from Bench:
+// lying on the back on the floor, the right heel on top of a flat bench (about 40 cm, toes pulled up a
 // little), the left leg held straight up in line with the right thigh, arms on the floor by the sides (planted). Drive
 // through the right heel and lift the pelvis until shoulders, hips and knee line up, squeeze, lower slowly. The b6-14
 // makeBridge solve with the right ankle on the bench top and the left leg FK (lift option). Interpreted as the
@@ -14,7 +14,7 @@ const Bf = require('./families/b4-floorpush');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'glute-single-leg-bridge-from-bench', name: 'Glute Single Leg Bridge from Bench', url: 'https://gymvisual.com/videos/18779-glute-single-leg-bridge-from-bench-male.html',
+  id: 'glute-single-leg-bridge-from-bench', name: 'Glute Single Leg Bridge from Bench', url: '',
   aliases: ['Single-leg feet-elevated glute bridge', 'One-leg bench bridge (foot up)'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Flat bench', 'Mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_med_r', 'hip_flexors_l', 'quads_l'], lengthened: ['hip_flexors_r'] },

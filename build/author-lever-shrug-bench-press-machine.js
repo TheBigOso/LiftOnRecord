@@ -1,4 +1,4 @@
-// Lever Shrug (Bench Press Machine) (GymVisual 22795; movement reference only, the page could not be read): a standing
+// Machine Shrug (Bench Press Machine): a standing
 // shrug using the lever of a plate-loaded press machine as the load: standing between the lever's handles, arms long by
 // the sides with a neutral grip on fore-aft handles beside the hips (prop kind 'lever_machine', type calf_raise re-fitted
 // as the press machine's single lever with handles, pivot behind the athlete at about hand height). The body motion is the
@@ -7,8 +7,8 @@
 // Bilateral. Family gear-g3lower.js leverFromBase; meta from the trap bar shrug (b7-01 metaFrom).
 const B7 = require('./families/b7-01');
 B7.metaFrom({
-  id: 'lever-shrug-bench-press-machine', name: 'Lever Shrug (Bench Press Machine)', base: 'trap-bar-standing-shrug',
-  url: 'https://gymvisual.com/videos/22795-lever-shrug-bench-press-machine.html',
+  id: 'lever-shrug-bench-press-machine', name: 'Machine Shrug (Bench Press Machine)', base: 'trap-bar-standing-shrug',
+  url: '',
   aliases: ['Standing shrug on a press machine', 'Lever machine shrug (neutral handles)', 'Plate-loaded lever shrug'],
   cues: ['Stand between the lever handles, feet hip width; hold the handles beside the hips with a neutral grip, arms long, chest tall.',
     'Breathe out and lift the shoulders straight up toward the ears; the lever rises with the hands.',

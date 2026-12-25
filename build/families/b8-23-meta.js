@@ -1,7 +1,7 @@
 // Batch 8, package b8-23: metadata for the b8-23 modules (build/meta/<id>.json). `node build/families/b8-23-meta.js [id ...]`
 // (re)writes the meta files; the author scripts fill the measured kinematics rows, props and measure windows. The meta
 // builder (make) is imported from build/families/b7-31-meta.js; literature is cited only from sources already used in the
-// repo. GymVisual links are movement references only (the pages could not be read here).
+// repo. movement reference links are movement references only (the pages could not be read here).
 const fs = require('fs'), path = require('path');
 const { make } = require('./b7-31-meta');
 const META = path.join(__dirname, '../meta');
@@ -18,7 +18,7 @@ const add = (s) => SPECS.push(s);
 
 /* ---------------- plate raises, holds and drivers ---------------- */
 add({
-  id: 'weighted-plate-standing-high-front-raise', name: 'Weighted Plate Standing High Front Raise', url: 'https://gymvisual.com/animated-gifs/12363-weighted-plate-standing-high-front-raise.html',
+  id: 'weighted-plate-standing-high-front-raise', name: 'Weighted Plate Standing High Front Raise', url: '',
   aliases: ['Plate front raise to overhead', 'Plate high front raise', 'Full-range plate front raise'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Serratus anterior', 'Upper trapezius', 'Upper chest', 'Forearms (grip)'], equipment: [PLATE],
   mechanics: 'Isolation (shoulder flexion, full range)', plane: 'Sagittal',
@@ -43,7 +43,7 @@ add({
 });
 
 add({
-  id: 'weighted-front-raise-hold', name: 'Weighted Front Raise Hold', url: 'https://gymvisual.com/videos/18169-weighted-front-raise-hold.html',
+  id: 'weighted-front-raise-hold', name: 'Weighted Front Raise Hold', url: '',
   aliases: ['Plate front raise hold', 'Isometric plate front hold', 'Front plate hold'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest', 'Serratus anterior', 'Upper trapezius', 'Core'], equipment: [PLATE],
   mechanics: 'Isolation (isometric shoulder flexion hold)', plane: 'Sagittal',
@@ -67,7 +67,7 @@ add({
   pathLabel: 'Plate up to shoulder height and held', pathPhase: 'raise', camera: CAM(55, 10), checks: STAND,
 });
 add({
-  id: 'weighted-seated-plate-driver', name: 'Weighted Seated Plate Driver', url: 'https://gymvisual.com/videos/16517-weighted-seated-plate-driver-male.html',
+  id: 'weighted-seated-plate-driver', name: 'Weighted Seated Plate Driver', url: '',
   aliases: ['Seated plate steering wheel', 'Seated plate driver', 'Seated plate wheel turn'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Rotator cuff', 'Forearms', 'Core (anti-rotation)'], equipment: [PLATE, 'Flat bench'],
   mechanics: 'Isolation (isometric shoulder flexion with plate rotation)', plane: 'Multiplanar',
@@ -91,7 +91,7 @@ add({
   pathLabel: 'Plate turns right, then left', pathPhase: 'turnL', camera: CAM(55, 10), checks: { measure: { name: 'hipFlexion', min: 60, max: 110 } },
 });
 add({
-  id: 'weighted-standing-curl', name: 'Weighted Standing Curl', url: 'https://gymvisual.com/videos/5090-weighted-standing-curl.html',
+  id: 'weighted-standing-curl', name: 'Weighted Standing Curl', url: '',
   aliases: ['Plate curl', 'Standing plate curl', 'Two-hand plate biceps curl'],
   bodyPart: 'Upper Arms (biceps)', secondary: ['Forearms', 'Anterior deltoid'], equipment: [PLATE],
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',
@@ -115,7 +115,7 @@ add({
   pathLabel: 'Plate curls up to the chest', pathPhase: 'raise', camera: CAM(50, 10), checks: { measure: { name: 'trunkFlexion', min: 0, max: 10 } },
 });
 add({
-  id: 'plate-pinch', name: 'Plate Pinch', url: 'https://gymvisual.com/videos/12469-plate-pinch.html',
+  id: 'plate-pinch', name: 'Plate Pinch', url: '',
   aliases: ['Plate pinch hold', 'Pinch grip plate hold', 'Standing plate pinch'],
   bodyPart: 'Forearms (grip)', secondary: ['Upper trapezius', 'Core'], equipment: [PLATE],
   mechanics: 'Isolation (isometric pinch grip)', plane: 'Sagittal',
@@ -137,7 +137,7 @@ add({
   pathLabel: 'Hands hold still at the sides', pathPhase: 'hold', camera: CAM(40, 10), checks: { measure: { name: 'trunkFlexion', min: 0, max: 10 } },
 });
 add({
-  id: 'weighted-plate-standing-lateral-pulse-raise', name: 'Weighted Plate Standing Lateral Pulse Raise', url: 'https://gymvisual.com/videos/25629-weighted-plate-standing-lateral-pulse-raise-male.html',
+  id: 'weighted-plate-standing-lateral-pulse-raise', name: 'Weighted Plate Standing Lateral Pulse Raise', url: '',
   aliases: ['Plate lateral raise pulses', 'Plate pinch lateral pulse', 'Lateral raise pulses with plates'],
   bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper trapezius', 'Supraspinatus', 'Forearms (grip)'], equipment: [PLATE],
   mechanics: 'Isolation (shoulder abduction, partial-range pulses)', plane: 'Frontal',
@@ -161,7 +161,7 @@ add({
   pathLabel: 'Arms out to shoulder height, then pulses', pathPhase: 'raise', camera: CAM(70, 10), checks: STAND,
 });
 add({
-  id: 'weighted-plate-seated-neutral-grip-wrist-curl', name: 'Weighted Plate Seated Neutral grip Wrist Curl', url: 'https://gymvisual.com/videos/22915-weighted-plate-seated-neutral-grip-wrist-curl-male.html',
+  id: 'weighted-plate-seated-neutral-grip-wrist-curl', name: 'Weighted Plate Seated Neutral grip Wrist Curl', url: '',
   aliases: ['Seated plate hammer wrist curl', 'Plate radial deviation curl', 'Seated neutral-grip plate wrist curl'],
   bodyPart: 'Forearms', secondary: [], equipment: [PLATE, 'Flat bench'],
   mechanics: 'Isolation (wrist radial deviation)', plane: 'Sagittal',
@@ -187,7 +187,7 @@ add({
 
 /* ---------------- floor core with a plate ---------------- */
 add({
-  id: 'weighted-seated-tuck-crunch-on-floor', name: 'Weighted Seated Tuck Crunch on Floor', url: 'https://gymvisual.com/videos/14532-weighted-seated-tuck-crunch-on-floor.html',
+  id: 'weighted-seated-tuck-crunch-on-floor', name: 'Weighted Seated Tuck Crunch on Floor', url: '',
   aliases: ['Weighted seated knee tuck', 'Plate seated tuck crunch', 'Weighted in-and-out (hands free)'],
   bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Obliques'], equipment: [PLATE, 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip and trunk flexion)', plane: 'Sagittal',
@@ -212,7 +212,7 @@ add({
   guides: [],
 });
 add({
-  id: 'weighted-straight-leg-toe-touch-crunch', name: 'Weighted Straight Leg Toe Touch Crunch', url: 'https://gymvisual.com/animated-gifs/10152-weighted-straight-leg-toe-touch-crunch-male.html',
+  id: 'weighted-straight-leg-toe-touch-crunch', name: 'Weighted Straight Leg Toe Touch Crunch', url: '',
   aliases: ['Weighted toe touch crunch', 'Plate toe reach', 'Weighted vertical-leg crunch'],
   bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques', 'Anterior deltoid'], equipment: [PLATE, 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk flexion)', plane: 'Sagittal',
@@ -236,7 +236,7 @@ add({
   pathLabel: 'Plate reaches up toward the toes', pathPhase: 'curl', camera: CAM(15, 12, 'side'), checks: { plantedContacts: [], measure: { name: 'trunkFlexion', min: 60, max: 90 } },
 });
 add({
-  id: 'weighted-lying-twist', name: 'Weighted Lying Twist', url: 'https://gymvisual.com/videos/1010-weighted-lying-twist.html',
+  id: 'weighted-lying-twist', name: 'Weighted Lying Twist', url: '',
   aliases: ['Weighted lying knee drop twist', 'Plate windshield wiper (bent knee)', 'Supine weighted rotation'],
   bodyPart: 'Waist (obliques)', secondary: ['Rectus abdominis', 'Hip flexors', 'Anterior deltoid'], equipment: [PLATE, 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk rotation)', plane: 'Transverse',
@@ -263,7 +263,7 @@ add({
 /* ---------------- medicine ball and stability ball ---------------- */
 const MB = 'Medicine ball';
 add({
-  id: 'medicine-ball-single-leg-balance-throw', name: 'Medicine Ball Single Leg Balance Throw', url: 'https://gymvisual.com/videos/21984-medicine-ball-single-leg-balance-throw-male.html',
+  id: 'medicine-ball-single-leg-balance-throw', name: 'Medicine Ball Single Leg Balance Throw', url: '',
   aliases: ['Single-leg medicine ball chest pass', 'One-leg med ball wall throw', 'Single-leg balance chest throw'],
   bodyPart: 'Waist (core stability)', secondary: ['Chest', 'Shoulders', 'Hips (glute medius)', 'Calves'], equipment: [MB], difficulty: 'Intermediate',
   mechanics: 'Compound (horizontal push with single-leg balance)', plane: 'Sagittal', uni: true, laterality: 'Unilateral (stance on one leg)',
@@ -287,7 +287,7 @@ add({
   pathLabel: 'Ball pushed out from the chest', pathPhase: 'throw', camera: CAM(35, 10), checks: { plantedContacts: ['leg_l'], measure: { name: 'kneeFlexion', min: 0, max: 20 } },
 });
 add({
-  id: 'medicine-ball-kneeling-throw', name: 'Medicine Ball Kneeling Throw', url: 'https://gymvisual.com/videos/21969-medicine-ball-kneeling-throw-male.html',
+  id: 'medicine-ball-kneeling-throw', name: 'Medicine Ball Kneeling Throw', url: '',
   aliases: ['Tall-kneeling overhead medicine ball throw', 'Kneeling soccer throw', 'Kneeling overhead med ball pass'],
   bodyPart: 'Waist (rectus abdominis)', secondary: ['Shoulders', 'Upper back (lats)', 'Triceps', 'Hips'], equipment: [MB, 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (overhead throw from tall kneeling)', plane: 'Sagittal',
@@ -311,7 +311,7 @@ add({
   pathLabel: 'Ball from behind the head forward to release', pathPhase: 'throw', camera: CAM(10, 8, 'side'), checks: { measure: { name: 'trunkFlexion', min: 0, max: 30 } },
 });
 add({
-  id: 'medicine-ball-woodchop-bulgarian-split-squat', name: 'Medicine Ball Woodchop Bulgarian Split Squat', url: 'https://gymvisual.com/videos/21991-medicine-ball-woodchop-bulgarian-split-squat-male.html',
+  id: 'medicine-ball-woodchop-bulgarian-split-squat', name: 'Medicine Ball Woodchop Bulgarian Split Squat', url: '',
   aliases: ['Bulgarian split squat with medicine ball chop', 'Rear-foot-elevated split squat woodchop', 'Med ball chop split squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Waist (obliques)', 'Shoulders'], equipment: [MB, 'Flat bench'], difficulty: 'Advanced',
   mechanics: 'Compound (single-leg squat with a diagonal chop)', plane: 'Multiplanar', uni: true, laterality: 'Unilateral (right leg in front)',
@@ -335,7 +335,7 @@ add({
   pathLabel: 'Ball chops down across the body', pathPhase: 'lower', camera: CAM(40, 12), checks: { plantedContacts: ['leg_r', 'bench_l'], measure: { name: 'kneeFlexion', min: 60, max: 110 } },
 });
 add({
-  id: 'squat-with-ball-behind-back', name: 'Squat with Ball behind Back', url: 'https://gymvisual.com/videos/21731-squat-with-ball-behind-back-male.html',
+  id: 'squat-with-ball-behind-back', name: 'Squat with Ball behind Back', url: '',
   aliases: ['Stability ball wall squat', 'Swiss ball wall squat', 'Ball wall squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Adductors', 'Core'], equipment: ['Stability ball', 'Wall'],
   mechanics: 'Compound (squat with back support)', plane: 'Sagittal',
@@ -361,7 +361,7 @@ add({
 
 /* ---------------- planks ---------------- */
 add({
-  id: 'plank-prone-plate-switch', name: 'Plank Prone Plate Switch', url: 'https://gymvisual.com/videos/16522-plank-prone-plate-switch-male.html',
+  id: 'plank-prone-plate-switch', name: 'Plank Prone Plate Switch', url: '',
   aliases: ['Plank plate drag', 'High plank plate pull-through', 'Plank plate transfer'],
   bodyPart: 'Waist (core, anti-rotation)', secondary: ['Shoulders', 'Chest', 'Obliques'], equipment: [PLATE], difficulty: 'Intermediate',
   mechanics: 'Compound (anti-rotation plank with a one-arm reach)', plane: 'Transverse', uni: true, laterality: 'Unilateral (right hand moves the plate)',
@@ -386,7 +386,7 @@ add({
 });
 
 add({
-  id: 'side-plank-lift-on-a-padded-stool', name: 'Side Plank Lift on a Padded Stool', url: 'https://gymvisual.com/videos/19377-side-plank-lift-on-a-padded-stool-male.html',
+  id: 'side-plank-lift-on-a-padded-stool', name: 'Side Plank Lift on a Padded Stool', url: '',
   aliases: ['Elevated side plank hip lift', 'Incline side plank hip raise', 'Side plank dip on a stool'],
   bodyPart: 'Waist (obliques)', secondary: ['Hips (glute medius)', 'Shoulders'], equipment: ['Padded stool'],
   mechanics: 'Isolation (lateral trunk flexion, hip lift)', plane: 'Frontal', uni: true, laterality: 'Unilateral (right side down)',
@@ -414,7 +414,7 @@ add({
 const RINGS = ['Gymnastic rings (one strap per ring)', 'Pull-up bar or ring frame (anchor)'];
 const RING_CAUTIONS = ['Check the anchor, straps and buckles before each set.', 'Wrist or elbow pain: shorten the hold or use a regression (clinical opinion).'];
 add({
-  id: 'ring-tuck-planche', name: 'Ring Tuck Planche', url: 'https://gymvisual.com/videos/17990-ring-tuck-planche-male.html',
+  id: 'ring-tuck-planche', name: 'Ring Tuck Planche', url: '',
   aliases: ['Tuck planche on rings', 'Ring tuck planche hold', 'Gymnastic ring tuck planche'],
   bodyPart: 'Waist (core) and shoulders', secondary: ['Front shoulders', 'Chest', 'Serratus anterior', 'Biceps'], equipment: RINGS, difficulty: 'Advanced',
   mechanics: 'Isometric (straight-arm shoulder flexion with the knees tucked)', plane: 'Sagittal',
@@ -438,7 +438,7 @@ add({
   pathLabel: 'Lean forward into the tuck planche', pathPhase: 'brace', camera: CAM(60, 10), checks: { plantedContacts: ['arm_r', 'arm_l'], measure: { name: 'rootTravel', min: 0, max: 20 } },
 });
 add({
-  id: 'suspender-oblique-rollout', name: 'Suspender Oblique Rollout', url: 'https://gymvisual.com/videos/16262-suspender-oblique-rollout-female.html',
+  id: 'suspender-oblique-rollout', name: 'Suspender Oblique Rollout', url: '',
   aliases: ['Suspension trainer oblique fallout', 'TRX oblique rollout', 'Diagonal suspension fallout'],
   bodyPart: 'Waist (obliques)', secondary: ['Rectus abdominis', 'Lats', 'Shoulders'], equipment: ['Suspension trainer straps', 'Pull-up bar (anchor)'], difficulty: 'Intermediate',
   mechanics: 'Compound (straight-arm anti-extension with a diagonal reach)', plane: 'Multiplanar',
@@ -464,7 +464,7 @@ add({
 
 /* ---------------- incline Svend press ---------------- */
 add({
-  id: 'incline-svend-press', name: 'Incline Svend Press', url: 'https://gymvisual.com/videos/11798-incline-svend-press.html',
+  id: 'incline-svend-press', name: 'Incline Svend Press', url: '',
   aliases: ['Incline squeeze press', 'Incline bench Svend press', 'Incline plate-squeeze press (dumbbell)'],
   bodyPart: 'Chest (upper pectorals)', secondary: ['Anterior deltoid', 'Triceps'], equipment: ['Dumbbell', 'Adjustable bench (incline)'],
   mechanics: 'Compound (isometric palm squeeze with a press)', plane: 'Sagittal',
@@ -490,7 +490,7 @@ add({
 
 /* ---------------- standing plate complexes ---------------- */
 add({
-  id: 'weighted-plate-side-twist-from-squat', name: 'Weighted Plate Side Twist from Squat', url: 'https://gymvisual.com/videos/19239-weighted-plate-side-twist-from-squat-male.html',
+  id: 'weighted-plate-side-twist-from-squat', name: 'Weighted Plate Side Twist from Squat', url: '',
   aliases: ['Plate squat to rotation', 'Squat to plate twist', 'Plate squat with alternating rotation'],
   bodyPart: 'Thighs and waist', secondary: ['Hips (glutes)', 'Obliques', 'Shoulders'], equipment: [PLATE], difficulty: 'Intermediate',
   mechanics: 'Compound (squat with trunk rotation)', plane: 'Multiplanar',
@@ -516,7 +516,7 @@ add({
 });
 
 add({
-  id: 'weighted-plate-deadlift-rear-lunge-with-overhead-press', name: 'Weighted Plate Deadlift Rear Lunge with Overhead Press', url: 'https://gymvisual.com/videos/22494-weighted-plate-deadlift-rear-lunge-with-overhead-press.html',
+  id: 'weighted-plate-deadlift-rear-lunge-with-overhead-press', name: 'Weighted Plate Deadlift Rear Lunge with Overhead Press', url: '',
   aliases: ['Plate RDL to reverse lunge to press', 'Plate deadlift, lunge and press complex', 'Plate Romanian deadlift reverse lunge overhead press'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Thighs (quadriceps)', 'Shoulders', 'Core'], equipment: [PLATE], difficulty: 'Intermediate',
   mechanics: 'Compound (hip hinge, single-leg squat and vertical press complex)', plane: 'Sagittal', uni: true, laterality: 'Unilateral (right leg steps back)',
@@ -545,7 +545,7 @@ add({
 function write(id) {
   const s = SPECS.find((x) => x.id === id); if (!s) throw new Error(`no spec ${id}`);
   const m = make(s);
-  fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
   return m;
 }
 if (require.main === module) {

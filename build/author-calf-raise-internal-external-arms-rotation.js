@@ -1,5 +1,5 @@
-// Calf Raise Internal External Arms Rotation (GymVisual #21226; page not readable here, movement from the name and standard
-// coaching): stand tall, feet hip width, both upper arms out to the sides at shoulder height with the elbows bent 90 degrees
+// Calf Raise Internal External Arms Rotation:
+// stand tall, feet hip width, both upper arms out to the sides at shoulder height with the elbows bent 90 degrees
 // (goalpost). Rise onto the balls of the feet while the forearms turn up (shoulder external rotation), pause, then lower the
 // heels slowly while the forearms turn forward and down (internal rotation). Each foot pivots about a fixed point under
 // the ball of the foot (b4-calvesglutes ballPivot); the loop is sampled every 0.1 s. Bilateral, body weight.

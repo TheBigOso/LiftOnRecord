@@ -7,14 +7,6 @@
    "Overhand dumbbell skull crusher",
    "Palms-forward dumbbell lying extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9134",
-   "title": "Dumbbell Pronate grip Triceps Extension",
-   "url": "https://gymvisual.com/videos/9134-dumbbell-pronate-grip-triceps-extension.html",
-   "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9134, Dumbbell Pronate grip Triceps Extension, video (movement reference only; page not read)",
-    "url": "https://gymvisual.com/videos/9134-dumbbell-pronate-grip-triceps-extension.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse)",

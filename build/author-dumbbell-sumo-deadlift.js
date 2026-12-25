@@ -1,4 +1,4 @@
-// Dumbbell Sumo Deadlift (GymVisual #819212): feet wide (about 1.4x the shoulders), toes turned out 30 degrees, one
+// Dumbbell Sumo Deadlift: feet wide (about 1.4x the shoulders), toes turned out 30 degrees, one
 // dumbbell hanging upright between the legs, both hands cupping its top plate (palms facing each other, carried by the
 // right hand with grip 'end'; the left hand mirrors on the other side of the plate). Sit the hips back and down with the
 // knees pushing out over the toes and a flat, fairly upright back, until the bottom plate touches the floor lightly between

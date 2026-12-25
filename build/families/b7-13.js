@@ -1,6 +1,6 @@
 // Batch 7, package b7-13 (mostly dumbbell): shared helpers for the package's authors.
 //  - meta(spec): writes build/meta/<id>.json through the g3-meta generator (reference block, activation curves, camera,
-//    checks), with the package defaults (GymVisual page not readable here; dumbbell safety lines).
+//    checks), with the package defaults.
 //  - setMeasure(ex, name, pad): the verify measure at its sampled peak, with a small band.
 //  - phaseT(meta): { id: phase } lookup; easeTimes for eased key spacing.
 // Literature is cited only from sources already used in the repo (copied by id by g3-meta).
@@ -11,7 +11,7 @@ const DB_SAFETY = [
   'Stop if sharp pain, numbness or tingling occurs.',
   'The dumbbell load is user-chosen: pick a weight you can control for every rep with good form.',
 ];
-const urlRef = (url) => url.match(/\/(\d+)-/)[1];
+const urlRef = (url) => (url.match(/\/(\d+)-/) || [])[1];
 function meta(spec) {
   const s = Object.assign({}, spec);
   s.ref = [urlRef(spec.url), spec.url, spec.name, false];

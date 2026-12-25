@@ -7,14 +7,6 @@
    "Bent-over reverse fly with rotation",
    "Pronated-to-neutral rear delt fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1887",
-   "title": "Dumbbell Rotation Reverse Fly",
-   "url": "https://gymvisual.com/animated-gifs/1887-dumbbell-rotation-reverse-fly.html",
-   "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored as the bent-over reverse fly starting with the palms facing back (handles in line) and rotating the forearms through the sweep so the palms face the floor, thumbs toward the head, at the top)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1887, Dumbbell Rotation Reverse Fly, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/1887-dumbbell-rotation-reverse-fly.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

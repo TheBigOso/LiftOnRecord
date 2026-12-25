@@ -11,14 +11,6 @@
       "Ankle-strap donkey kick, diagonal",
       "Cable donkey kick out to the side"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18106",
-      "title": "Cable Donkey Diagonal Kickback",
-      "url": "https://gymvisual.com/videos/18106-cable-donkey-diagonal-kickback-male.html",
-      "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (gluteus maximus and medius)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18106, Cable Donkey Diagonal Kickback, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18106-cable-donkey-diagonal-kickback-male.html"
-      },
       {
         "id": "macadam2019",
         "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

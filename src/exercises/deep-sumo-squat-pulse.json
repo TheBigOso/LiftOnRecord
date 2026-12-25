@@ -11,14 +11,6 @@
       "Plie squat pulse",
       "Wide squat pulse"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23988",
-      "title": "Deep Sumo Squat Pulse (male)",
-      "url": "https://gymvisual.com/videos/23988-deep-sumo-squat-pulse-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, adductors)",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23988, Deep Sumo Squat Pulse (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/23988-deep-sumo-squat-pulse-male.html"
-      },
       {
         "id": "larsen2021",
         "title": "Larsen et al. 2021, stance width and bar placement in back squats: kinematics, kinetics and EMG (Front Sports Act Living)",

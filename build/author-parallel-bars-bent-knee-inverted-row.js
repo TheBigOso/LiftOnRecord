@@ -1,5 +1,5 @@
-// Parallel Bars Bent Knee Inverted Row (GymVisual #18137; page not readable here, movement from the name and standard
-// coaching): lying on the back between low parallel bars (gear pack dip_station with long, low bars), one hand on each
+// Parallel Bars Bent Knee Inverted Row:
+// lying on the back between low parallel bars (gear pack dip_station with long, low bars), one hand on each
 // bar with a neutral grip (palms facing in), knees bent about 75 degrees with the feet flat on the floor and the body
 // straight from the knees to the head. Pull the chest up between the bars, squeeze the shoulder blades, and lower to long
 // arms. The hands stay fixed on the bars while the knee-to-head line turns about the planted feet (gear-g3-bars.js

@@ -1,5 +1,5 @@
-// Resistance Band Lying Bent Knee Raise (GymVisual #16931; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): the lying knee raise against a band. Supine on a mat, arms by the
+// Resistance Band Lying Bent Knee Raise:
+// the lying knee raise against a band. Supine on a mat, arms by the
 // sides palms down (planted hands), legs long with the heels hovering just off the mat. A band is looped low round a rack
 // upright beyond the feet and round both ankles, so it pulls the legs away. Bend the knees and draw them in toward the
 // chest against the band (hips about 115 degrees), pause, then push the legs back out long, slowly, to the hover. The
@@ -11,7 +11,7 @@ const D = require('./families/b7-09');
 const EQ = require('./families/equip');
 
 const meta = D.mkMeta('lying-knee-raise', {
-  id: 'resistance-band-lying-bent-knee-raise', name: 'Resistance Band Lying Bent Knee Raise', url: 'https://gymvisual.com/videos/16931-resistance-band-lying-bent-knee-raise-male.html',
+  id: 'resistance-band-lying-bent-knee-raise', name: 'Resistance Band Lying Bent Knee Raise', url: '',
   aliases: ['Band lying knee tuck', 'Banded lying knee raise', 'Resistance band knee-in, lying'],
   exercise: { equipment: ['Resistance band', 'Rack or sturdy low anchor', 'Exercise mat (optional)'] },
   labels: ['Hover, band taut', 'Knees to the chest', 'Pause', 'Extend the legs slowly', 'Hover'],

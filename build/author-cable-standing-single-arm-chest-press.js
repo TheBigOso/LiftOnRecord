@@ -1,5 +1,5 @@
-// Cable Standing Single Arm Chest Press (GymVisual 21519; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): standing facing away from a cable tower, feet about hip width
+// Cable Standing Single Arm Chest Press:
+// standing facing away from a cable tower, feet about hip width
 // (planted leg contacts), knees soft, a slight forward lean with the trunk braced square. The right hand holds a D-handle
 // on the cable from a pulley at about shoulder height behind and to the right, palm down; the left hand rests on the hip.
 // From the arm extended in front of the chest the handle comes back beside the chest (elbow back and out), pause, then

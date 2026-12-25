@@ -1,4 +1,4 @@
-// Bodyweight Calf Raise and Front Squat (GymVisual #22900, movement reference only): feet hip width, arms straight out in
+// Bodyweight Calf Raise and Front Squat: feet hip width, arms straight out in
 // front at shoulder height (the bodyweight "front squat" arm position). Squat down until the thighs are about parallel,
 // stand back up, then rise onto the balls of the feet in a calf raise, pause, and lower the heels. The feet stay planted
 // (they roll about the balls of the feet in the raise). Bilateral.
@@ -8,7 +8,7 @@ const { r1 } = L;
 const { makeSingle, com, dorsiOf } = require('./families/single');
 
 const meta = M.meta({
-  id: 'bodyweight-calf-raise-and-front-squat', name: 'Bodyweight Calf Raise and Front Squat', url: 'https://gymvisual.com/videos/22900-bodyweight-calf-raise-and-front-squat-male.html',
+  id: 'bodyweight-calf-raise-and-front-squat', name: 'Bodyweight Calf Raise and Front Squat', url: '',
   aliases: ['Squat to calf raise', 'Front squat with heel raise'], bodyPart: 'Thighs (quadriceps)', secondary: ['Calves', 'Hips (glutes)'], equipment: ['Body weight'],
   side: 'bilateral',
   muscles: { target: ['quads_r', 'quads_l', 'calves_r', 'calves_l'], synergist: ['glute_max_r', 'glute_max_l', 'adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

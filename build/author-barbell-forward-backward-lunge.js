@@ -1,5 +1,5 @@
-// Barbell Forward Backward Lunge (GymVisual #19609 "Barbell Forward Backward Lunge (male)"; page not readable here,
-// movement from the name and standard coaching): high-bar barbell on the upper traps (b5-bbsquat backBar: fixed in the
+// Barbell Forward Backward Lunge:
+// high-bar barbell on the upper traps (b5-bbsquat backBar: fixed in the
 // spine_t6 frame, 80 cm overhand grip, elbows down). The right leg does both halves: a forward lunge (long step forward,
 // land heel first while the left heel rolls up onto its ball, lower until the front knee is about 90 degrees and the back
 // knee is just above the floor, push off the front foot back to standing), then without a pause a reverse lunge (step the
@@ -64,7 +64,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.6, pose: 'stand' },
   { t: 7.0, pose: 'bunload' }, { t: 7.25, pose: 'swingIn' }, { t: 7.5, pose: 'preLand' }, { t: 7.65, pose: 'land' }, { t: 8.5, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [BB.barbellProp()], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = S5.NOTE;
+
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP });
 const rest = BB.sweep(ex, {}, 150).barBody, lim = S5.limits(ex);

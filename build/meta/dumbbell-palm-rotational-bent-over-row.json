@@ -7,14 +7,6 @@
    "Pronated-to-neutral dumbbell row",
    "Twisting dumbbell bent-over row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8759",
-   "title": "Dumbbell Palm Rotational Bent Over Row",
-   "url": "https://gymvisual.com/videos/8759-dumbbell-palm-rotational-bent-over-row.html",
-   "listing": "Page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching practice",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual Dumbbell Palm Rotational Bent Over Row, video page (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/8759-dumbbell-palm-rotational-bent-over-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

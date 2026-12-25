@@ -1,7 +1,7 @@
 // Batch 8 package b8-52: small shared helpers for the b8-52 authors. Reuses b7-22 (meta builder, chair kit) and other
 // families without changing them.
 //  - stool(S, opt): a padded stool drawn as one box prop under a seated pose (b7-22-chair seat, no backrest).
-//  - GV(n, slug): GymVisual link.
+//  - GV(n, slug): movement reference link.
 const L = require('../lib');
 const { r1, clone } = L;
 const C = require('./b7-22-chair');
@@ -12,17 +12,17 @@ function stool(S, { depth = 36, width = 36, color = '#4a4f57' } = {}) {
   const front = seat.center[0] + seat.size[0] / 2;
   return [{ id: 'stool', kind: 'box', center: [r1(front - depth / 2), 0, seat.center[2]], size: [depth, S.seatH, width], color }];
 }
-const GV = (n, slug, kind = 'videos') => `https://gymvisual.com/${kind}/${n}-${slug}.html`;
+const GV = (n, slug, kind = 'videos') => '';
 
-// b7-23 meta() with this package's GymVisual reference (b7-23 looks its references up in a fixed table)
+// b7-23 meta() with this package's movement reference reference (b7-23 looks its references up in a fixed table)
 function proneMeta(spec, num, title, kind = 'videos') {
   const fs = require('fs'), path = require('path'), G3M = require('./g3-meta');
   const url = GV(num, spec.id, kind);
   const s = Object.assign({ difficulty: 'Beginner', equipment: ['Body weight'], camera: 'threeQuarter' }, spec, { ref: [String(num), url, title, false] });
   const m = G3M.write(s);
-  m.exercise.reference.listing = 'Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)';
+
   if (spec.props) m.props = spec.props;
-  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

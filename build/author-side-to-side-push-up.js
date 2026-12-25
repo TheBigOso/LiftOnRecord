@@ -1,4 +1,4 @@
-// Side to Side Push-up (GymVisual #13233, page not readable; movement from the name and standard coaching): a wide-hand
+// Side to Side Push-up: a wide-hand
 // push-up on the balls of the feet in which the body travels toward one hand as it lowers (that arm bends deeply, the other
 // arm stays longer and more extended), presses back to the centre, then lowers toward the other hand. Push-up keys from
 // b4-floorpush makePushG (palms and feet planted); every lowering key is moved sideways by an eased shift and refitted to
@@ -14,7 +14,7 @@ const ID = 'side-to-side-push-up';
 const T = { hold: 0.3, down: 1.5, pause: 0.2, up: 1.1, D: 3.2 };
 const ph = [T.hold, T.hold + T.down + T.pause, T.D, T.D + T.hold + T.down + T.pause, 2 * T.D].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Side to Side Push-up', url: 'https://gymvisual.com/videos/13233-side-to-side-push-up-female.html',
+  id: ID, name: 'Side to Side Push-up', url: '',
   aliases: ['Side-to-side push-up', 'Lateral shift push-up', 'Traveling-chest push-up'], laterality: 'Bilateral, alternating sides', plane: 'Multiplanar',
   breathing: ['Breathe in as you lower toward one hand, out as you press back to the centre.', 'About 3.2 s per rep, alternating sides'],
   rx: ['3', '6-10 (alternating sides)', '1.5-0.2-1.1-0', '2 times a week', 'Bigger shift and a slower lowering, then archer push-ups'],

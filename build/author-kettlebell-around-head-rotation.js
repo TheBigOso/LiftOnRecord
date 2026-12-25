@@ -1,4 +1,4 @@
-// Kettlebell Around Head Rotation (GymVisual 6828, movement reference only; page not readable at authoring time): the
+// Kettlebell Around Head Rotation: the
 // kettlebell halo. Standing tall, feet hip width (planted leg contacts). One kettlebell is held upside down ("bottom up")
 // by the handle in both hands, hands side by side (two-hand attach, wrist_r with wrist_l), palms toward the face, in
 // front of the chin. It circles the head close to but clear of it: past the right ear (bell pointing back, the left arm

@@ -1,4 +1,4 @@
-// Standing Stacked Arms Lift (GymVisual 19748, movement reference only; page not readable at authoring time). Standing
+// Standing Stacked Arms Lift. Standing
 // tall, feet planted. Arms raised to shoulder height in front, elbows bent about 90 degrees, forearms level and stacked
 // one on the other in front of the chest (right on top). Squeeze the forearms together and lift the whole stack up to
 // about eye height, hold, and lower back to shoulder height. Bilateral. The right arm sits 8 degrees higher than the

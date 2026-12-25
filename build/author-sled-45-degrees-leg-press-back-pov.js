@@ -1,5 +1,5 @@
-// Sled 45 degrees Leg Press (Back POV) (GymVisual 2967; movement reference only, the page could not be read; "Back POV"
-// is only the camera angle of the reference video): the standard bilateral 45-degree sled leg press (prop kind 'sled',
+// Sled 45 degrees Leg Press (Back POV):
+// the standard bilateral 45-degree sled leg press (prop kind 'sled',
 // type leg_press, sled mode). Seated with the hips on the seat and the back on the 55-degree pad, hands on the side
 // handles; feet hip width in the middle of the plate, toes out a little. The carriage slides down its 45-degree rails until
 // the knees are bent about 95 degrees and is pressed back to nearly straight legs. Bilateral. Family gear-g3lower.js
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'sled-45-degrees-leg-press-back-pov', name: 'Sled 45 degrees Leg Press (Back POV)', base: 'sled-glute-dominant-leg-press',
-  url: 'https://gymvisual.com/videos/2967-sled-45-degrees-leg-press-back-pov.html',
+  url: '',
   aliases: ['45-degree leg press', 'Sled leg press', 'Incline sled leg press', 'Plate-loaded 45-degree leg press'],
   cues: ['Sit with the hips and back flat on the pads and hold the side handles. Feet hip width in the middle of the plate, toes out a little; press the sled out to nearly straight legs and release the stops.',
     'Breathe in and let the sled come down under control, knees tracking over the toes.',

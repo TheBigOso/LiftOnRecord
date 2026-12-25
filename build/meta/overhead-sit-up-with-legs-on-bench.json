@@ -7,14 +7,6 @@
    "Bench-supported sit-up with arms overhead",
    "Calves-on-bench reach sit-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17894",
-   "title": "Overhead Sit-up with Legs on Bench (male)",
-   "url": "https://gymvisual.com/videos/17894-overhead-sit-up-with-legs-on-bench-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17894, Overhead Sit-up with Legs on Bench (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/17894-overhead-sit-up-with-legs-on-bench-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

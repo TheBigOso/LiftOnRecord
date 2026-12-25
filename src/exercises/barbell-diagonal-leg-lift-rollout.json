@@ -11,14 +11,6 @@
       "Kneeling rollout leg raise",
       "Rollout with leg lift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "title": "Barbell Diagonal Leg Lift Rollout",
-      "url": "https://gymvisual.com/videos/22663-barbell-diagonal-leg-lift-rollout.html",
-      "productRef": "22663",
-      "listing": "Video (title and number from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips",
     "secondaryBodyParts": [
@@ -229,11 +221,6 @@
       "forearm_flexors_l": "Hold the bar."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22663, Barbell Diagonal Leg Lift Rollout, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22663-barbell-diagonal-leg-lift-rollout.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

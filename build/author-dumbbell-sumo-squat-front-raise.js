@@ -1,4 +1,4 @@
-// Dumbbell Sumo Squat Front Raise (GymVisual #17648, movement reference only): wide stance (ankle centres 60 cm, toes out
+// Dumbbell Sumo Squat Front Raise: wide stance (ankle centres 60 cm, toes out
 // 30 degrees), a light dumbbell in each hand hanging in front of the hips with a neutral grip (palms facing each other).
 // Sumo squat to about parallel with the arms hanging straight down, stand, then raise both dumbbells straight forward to
 // shoulder height (thumbs up, elbows soft) and lower them. Both feet planted. Bilateral.
@@ -11,7 +11,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-sumo-squat-front-raise', name: 'Dumbbell Sumo Squat Front Raise', url: 'https://gymvisual.com/videos/17648-dumbbell-sumo-squat-front-raise-male.html',
+  id: 'dumbbell-sumo-squat-front-raise', name: 'Dumbbell Sumo Squat Front Raise', url: '',
   aliases: ['Sumo squat to front raise', 'Plie squat front raise', 'Wide squat with front raise'],
   bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (glutes)', 'Shoulders (front deltoid)', 'Core'], equipment: ['Dumbbell (two)'], difficulty: 'Beginner',
   mechanics: 'Compound (squat) plus isolation (front raise)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

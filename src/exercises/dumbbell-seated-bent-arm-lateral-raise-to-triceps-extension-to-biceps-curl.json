@@ -10,14 +10,6 @@
       "Seated three-way arm complex",
       "Seated lateral raise, overhead extension and curl combo"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22982",
-      "title": "Dumbbell Seated Bent Arm Lateral Raise to Triceps Extension to Biceps Curl",
-      "url": "https://gymvisual.com/videos/22982-dumbbell-seated-bent-arm-lateral-raise-to-triceps-extension-to-biceps-curl.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22982, Dumbbell Seated Bent Arm Lateral Raise to Triceps Extension to Biceps Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22982-dumbbell-seated-bent-arm-lateral-raise-to-triceps-extension-to-biceps-curl.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

@@ -1,4 +1,4 @@
-// Band Standing Single Arm Twist Row (GymVisual #12876, movement reference only; the page could not be read): staggered
+// Band Standing Single Arm Twist Row: staggered
 // stance facing a rack, left foot forward, knees soft (planted leg contacts), left hand on the hip. The band is looped round
 // the rack upright in line with the right shoulder at lower-chest height. The right arm starts long toward the upright with
 // the chest turned about 15 degrees to the left (right shoulder reaching); the elbow drives back close to the side while the

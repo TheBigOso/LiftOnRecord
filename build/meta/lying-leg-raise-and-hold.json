@@ -7,14 +7,6 @@
    "Straight-leg raise isometric",
    "Supine 45-degree leg hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5109",
-   "title": "Lying Leg Raise and Hold",
-   "url": "https://gymvisual.com/videos/5109-lying-leg-raise-and-hold.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5109, Lying Leg Raise and Hold, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/5109-lying-leg-raise-and-hold.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

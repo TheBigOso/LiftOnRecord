@@ -8,14 +8,6 @@
    "Dumbbell seal row, wide grip",
    "Chest-supported wide-grip dumbbell row (high bench)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12201",
-   "title": "Dumbbell Lying Wide Grip Row on Rack",
-   "url": "https://gymvisual.com/animated-gifs/12201-dumbbell-lying-wide-grip-row-on-rack.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper back",
   "secondaryBodyParts": [
@@ -188,11 +180,6 @@
    "spinal_extensors_l": "Hold the trunk long; the bench takes the load off the lower back."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12201, Dumbbell Lying Wide Grip Row on Rack, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12201-dumbbell-lying-wide-grip-row-on-rack.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

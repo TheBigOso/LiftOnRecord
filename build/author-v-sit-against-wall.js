@@ -1,5 +1,5 @@
-// V Sit against Wall (GymVisual #17914, movement reference only; page not readable here, movement from the name and
-// standard coaching): sit on the mat with the upper back leaning on a wall (trunk about 62 degrees from the floor), hands on
+// V Sit against Wall:
+// sit on the mat with the upper back leaning on a wall (trunk about 62 degrees from the floor), hands on
 // the mat beside the hips, legs straight. Lift both straight legs together to about 40 degrees from the floor into a V,
 // hold it with steady breathing, then lower the heels back to the mat. The wall supports the trunk so
 // the hip flexors and abdominals hold the legs. Bilateral. Seated base from author-ab-tuck.js (core-b lie pitched to the
@@ -10,7 +10,7 @@ const C = require('./families/core-b');
 const CA = require('./families/core-a');
 const ID = 'v-sit-against-wall';
 const meta = K.meta({
-  id: ID, name: 'V Sit against Wall', url: 'https://gymvisual.com/videos/17914-v-sit-against-wall-male.html',
+  id: ID, name: 'V Sit against Wall', url: '',
   aliases: ['Wall-supported V-sit', 'Back-to-wall V hold', 'Seated straight-leg raise hold against a wall'], bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Wall', 'Exercise mat'],
   mechanics: 'Isolation (isometric hip flexion with a supported trunk)', side: 'bilateral', cam: 'side', camPresets: { side: { yaw: -10, pitch: 8, label: 'Side' }, threeQuarter: { yaw: 40, pitch: 16, label: '3/4' } },
   muscles: { target: ['core', ...both('hip_flexors')], synergist: both('quads', 'obliques'), stabilizer: both('adductors', 'triceps') },

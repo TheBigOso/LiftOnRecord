@@ -1,11 +1,11 @@
-// Dumbbell Seated W Press (GymVisual #20733; page not readable here, movement from the name and standard coaching):
+// Dumbbell Seated W Press:
 // seated on the adjustable bench (back pad 85 degrees, back on the pad, feet planted). Start in a W: elbows bent and
 // tucked down and out below shoulder height, forearms vertical, dumbbells beside the ears, palms forward. Press both
 // dumbbells up and slightly in to nearly straight arms overhead, pause, lower back to the W. Bilateral. Family b8-47.js
 // wPress (same seated bench and arm solve as the seated Arnold press).
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-arnold-press', id: 'dumbbell-seated-w-press', name: 'Dumbbell Seated W Press', url: 'https://gymvisual.com/videos/20733-dumbbell-seated-w-press.html',
+  base: 'dumbbell-arnold-press', id: 'dumbbell-seated-w-press', name: 'Dumbbell Seated W Press', url: '',
   aliases: ['Seated W press', 'Seated dumbbell W-press', 'W to Y press, seated', 'Seated low-elbow dumbbell press'],
   equipment: ['Dumbbell', 'Adjustable bench'], mechanics: 'Compound (overhead press from a low-elbow W)', plane: 'Frontal', difficulty: 'Beginner',
   breathing: { pattern: 'Breathe out as you press, breathe in as you lower back to the W.', cadence: 'About 1.6 s up, 0.4 s at the top, 2.2 s down' },

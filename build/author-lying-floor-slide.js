@@ -1,4 +1,4 @@
-// Lying Floor Slide (GymVisual #18019; page not readable here, movement from the name and standard coaching): the
+// Lying Floor Slide: the
 // floor version of the wall slide ("floor angel"). Supine on a mat, knees bent, feet flat, lower back gently pressed
 // down. The arms rest on the mat in a W (elbows bent about 90 degrees, upper arms about 60 degrees out from the sides,
 // backs of the hands down). Keeping the elbows and backs of the hands in contact with the mat, the arms slide up into a

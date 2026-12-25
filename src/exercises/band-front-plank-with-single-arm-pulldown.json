@@ -11,14 +11,6 @@
       "Straight-arm plank single-arm band pull",
       "Push-up position band pulldown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8955",
-      "title": "Band Front Plank with Single Arm Pulldown",
-      "url": "https://gymvisual.com/animated-gifs/8955-band-front-plank-with-single-arm-pulldown.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats); waist (core)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Front Plank with Single Arm Pulldown, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/8955-band-front-plank-with-single-arm-pulldown.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

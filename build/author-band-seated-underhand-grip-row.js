@@ -1,5 +1,5 @@
-// Band Seated Underhand Grip Row (GymVisual #12402, movement reference only; page not readable, so the movement follows
-// the name and standard coaching). Long sit on a mat: legs straight in front (knees soft), heels down, trunk tall and
+// Band Seated Underhand Grip Row.
+// Long sit on a mat: legs straight in front (knees soft), heels down, trunk tall and
 // straight (planted leg contacts). A band is looped round the ball of each foot, one band end per hand, palms up
 // (underhand). From the arms reaching forward toward the feet the elbows drive back close to the sides until the hands
 // reach the waist and the shoulder blades squeeze together; then the arms reach forward again under control. The back
@@ -15,7 +15,7 @@ const X = require('./families/b7-07');
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('band-straight-back-seated-row', {
-  id: 'band-seated-underhand-grip-row', name: 'Band Seated Underhand Grip Row', url: 'https://gymvisual.com/animated-gifs/12402-band-seated-underhand-grip-row.html',
+  id: 'band-seated-underhand-grip-row', name: 'Band Seated Underhand Grip Row', url: '',
   aliases: ['Seated band reverse-grip row', 'Long-sit band supinated row', 'Underhand band row, seated on the floor'],
   cues: [
     'Sit tall on a mat, legs straight, knees soft. A band looped round each foot; hold a band end in each hand, arms reaching forward, palms up, back straight.',

@@ -1,5 +1,5 @@
-// Standing Single Knee Drive Chair Supported (GymVisual #25743; page not readable here, movement from the name and
-// standard coaching): standing tall beside a sturdy chair, left hand resting on top of its backrest, right hand on the
+// Standing Single Knee Drive Chair Supported:
+// standing tall beside a sturdy chair, left hand resting on top of its backrest, right hand on the
 // hip. Drive the right knee up to about hip height (thigh level, knee bent about 90 degrees), pause, lower the foot back
 // to the floor, and repeat on the same leg. The trunk stays tall. Authored on the right (the player mirrors).
 const L = require('./lib');
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'standing-single-knee-drive-chair-supported';
 const meta = G.meta({
-  id: ID, name: 'Standing Single Knee Drive Chair Supported', url: 'https://gymvisual.com/videos/25743-standing-single-knee-drive-chair-supported-male.html',
+  id: ID, name: 'Standing Single Knee Drive Chair Supported', url: '',
   aliases: ['Chair-supported knee raise', 'Standing knee drive holding a chair', 'Supported single-leg knee lift'], bodyPart: 'Thighs (hip flexors)', secondary: ['Glutes (stance leg)', 'Core'], equipment: ['Chair (support)'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r', 'core'], stabilizer: ['glute_med_l', 'glute_max_l', 'calves_l', 'quads_l'], lengthened: ['glute_max_r', 'hamstrings_r'] },

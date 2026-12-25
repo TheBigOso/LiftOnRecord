@@ -1,4 +1,4 @@
-// Butt up (GymVisual #21335; page not readable here, movement from the name and standard coaching): from a forearm plank
+// Butt up: from a forearm plank
 // (elbows under the shoulders, forearms on the mat, feet hip width on the balls), squeeze the abdominals and pike the hips
 // straight up toward the ceiling, legs and arms staying where they are, until the body forms an inverted V; hold
 // briefly and lower back to a straight plank. Forearms and feet planted (b6-18 forearmPlank contacts, constant targets);
@@ -9,7 +9,7 @@ const { L, V, H, r1, clone, keys, deg } = B;
 const S = require('./families/b6-18');
 
 const meta = B.bm({
-  id: 'butt-up', name: 'Butt up', url: 'https://gymvisual.com/videos/21335-butt-up.html',
+  id: 'butt-up', name: 'Butt up', url: '',
   aliases: ['Butt-ups', 'Forearm plank pike', 'Plank hip raise to pike'], bodyPart: 'Waist (abdominals)', secondary: ['Shoulders', 'Hip flexors'],
   difficulty: 'Beginner', mechanics: 'Compound (hip flexion with spinal stabilisation) from a forearm plank', camera: 'side', sources: ['mcgill2012'], props: [B.MAT(0, 200, 70)],
   muscles: { target: ['core'], synergist: ['hip_flexors*', 'obliques*', 'ant_deltoid*'], stabilizer: ['serratus*', 'quads*', 'triceps*', 'pec*'] },

@@ -1,4 +1,4 @@
-// Band Assisted Dip (GymVisual reference: page not readable here, movement from the name and standard coaching):
+// Band Assisted Dip:
 // a band stretched from bar to bar runs under the shins (knees bent 90 degrees, thighs nearly vertical); upright dip to upper arms parallel. The band is drawn as strands from each bar to the shin below each knee and across between the knees.
 // Built by g3-benches.dips (generalized from author-triceps-dip.js: hands planted on the parallel bars, each key solves
 // the root for a shoulder height and trunk lean). Bilateral.

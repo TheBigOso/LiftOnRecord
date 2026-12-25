@@ -1,4 +1,4 @@
-// Side Bridge with Arm Leg Swing (GymVisual #8493; page not readable here, movement from the name and standard coaching):
+// Side Bridge with Arm Leg Swing:
 // forearm side bridge on the right elbow, feet stacked; the top (left) arm reaches up and the top leg lifts a little,
 // then arm and leg swing forward together and back behind the body line, twice, and return to the middle; the hips stay
 // high and still. Side plank solve (root, supporting forearm and feet contacts) copied from author-side-plank-raise.js; the

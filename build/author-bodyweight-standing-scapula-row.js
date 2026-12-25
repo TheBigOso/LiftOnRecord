@@ -1,4 +1,4 @@
-// Bodyweight Standing Scapula Row (GymVisual #15376; page not readable here, movement from the name and standard coaching):
+// Bodyweight Standing Scapula Row:
 // stand tall, feet hip width (both feet planted), arms straight out in front at shoulder height, palms facing each other,
 // as if holding a rowing handle. With the elbows straight, the shoulder blades glide forward (protraction, the hands reach
 // a little further), then pull back and together (retraction, the hands come back a few cm), hold, and release. Only the
@@ -29,6 +29,6 @@ set('Shoulder blade retraction and protraction', 'setup', 'Neutral'); set('Shoul
 set('Arms', 'setup', 'Straight, forward at shoulder height, palms facing'); set('Arms', 'peak', 'Unchanged at the elbows; ride with the shoulder blades');
 set('Trunk', 'setup', 'Tall'); set('Trunk', 'peak', 'Still, apart from a slight upper-back extension in the squeeze');
 set('Tempo', 'setup', 'Arms forward 0.8 s'); set('Tempo', 'peak', '1 s reach, 1.2 s squeeze, 1 s hold, 2.4 s release');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Bodyweight Standing Scapula Row: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 B.guard('bodyweight-standing-scapula-row', Object.assign({ ex }, rep), [rep.slide > 0.05 && `feet slide ${rep.slide}`]);

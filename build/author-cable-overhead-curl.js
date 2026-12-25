@@ -1,4 +1,4 @@
-// Cable Overhead Curl (GymVisual 7451; movement reference only, page not readable): standing in the middle of a cable
+// Cable Overhead Curl: standing in the middle of a cable
 // crossover, feet hip width (planted leg contacts), a D-handle from each high pulley in each hand. The arms are raised
 // out to the sides to about shoulder height and held there (upper arms still, turned so the elbows bend upward), palms
 // facing up and in. The elbows bend from nearly straight to about 120 degrees, bringing the handles toward the ears (the
