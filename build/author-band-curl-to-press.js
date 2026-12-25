@@ -1,4 +1,4 @@
-// Band Curl to Press (GymVisual #23340, movement reference only; page not readable): standing tall on the band, feet hip
+// Band Curl to Press: standing tall on the band, feet hip
 // width (planted leg contacts), one band per hand under the ball of each foot. Arms long, palms forward; curl both hands to
 // the shoulders with the elbows by the sides, then turn the palms forward as the elbows come up a little in front, and
 // press both hands overhead to nearly straight arms; reverse the path back down (lower from the press to the shoulders,
@@ -16,7 +16,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'band-curl-to-press', name: 'Band Curl to Press', url: 'https://gymvisual.com/videos/23340-band-curl-to-press-male.html',
+  id: 'band-curl-to-press', name: 'Band Curl to Press', url: '',
   aliases: ['Band biceps curl to shoulder press', 'Resistance band curl and press', 'Band curl press combo'], bodyPart: 'Shoulders and upper arms', secondary: ['Biceps', 'Triceps', 'Upper back'],
   equipment: ['Resistance band (two, or one long band under both feet)'], mechanics: 'Compound (elbow, then shoulder and elbow)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: both('biceps', 'ant_deltoid', 'lat_deltoid'), synergist: both('triceps', 'forearm_flexors', 'upper_traps', 'serratus'), stabilizer: [...both('obliques', 'forearm_extensors'), 'core'] },

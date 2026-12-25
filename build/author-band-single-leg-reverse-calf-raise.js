@@ -1,5 +1,5 @@
-// Band single leg reverse calf raise (GymVisual 2472, animated GIF; movement reference only, the page could not be read,
-// so the movement follows the name and standard coaching): a banded seated tibialis raise. Sitting tall on a bench (back
+// Band single leg reverse calf raise:
+// a banded seated tibialis raise. Sitting tall on a bench (back
 // against the upright pad), feet flat, shins about vertical, hands resting on the thighs. A band is looped over the top of
 // the right forefoot and anchored low to a rack upright in front of the foot. Keeping the heel on the floor, the right
 // foot pulls the toes up toward the shin against the band (about 25 degrees), pauses, and lowers the toes slowly back to
@@ -18,7 +18,7 @@ const EQ = require('./families/equip');
 const B8 = require('./families/b8-36');
 const ID = 'band-single-leg-reverse-calf-raise';
 const meta = B8.meta({
-  id: ID, name: 'Band single leg reverse calf raise', url: 'https://gymvisual.com/animated-gifs/2472-band-single-leg-reverse-calf-raise.html',
+  id: ID, name: 'Band single leg reverse calf raise', url: '',
   aliases: ['Band tibialis raise (single leg)', 'Seated band dorsiflexion', 'Seated banded toe raise'],
   bodyPart: 'Calves', secondary: ['Shins (tibialis anterior)'], equipment: ['Resistance band', 'Rack (band anchor)', 'Bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (ankle dorsiflexion; tibialis anterior)', plane: 'Sagittal', laterality: 'Unilateral (right foot; mirrored for the left)', side: 'right',

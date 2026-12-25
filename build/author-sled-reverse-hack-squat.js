@@ -1,4 +1,4 @@
-// Sled Reverse Hack Squat (GymVisual #5128; movement reference only, the page could not be read): squat facing a
+// Sled Reverse Hack Squat: squat facing a
 // plate-loaded hack squat sled (prop kind 'sled', type hack_squat, turned round with rotY 180 so the carriage pad is on the
 // chest): chest and belly on the pad, shoulders under the shoulder pads, hands on the carriage handles in front, trunk
 // leaning forward about 35 degrees, feet hip width on the flat platform. The carriage only slides on its rails, so the trunk

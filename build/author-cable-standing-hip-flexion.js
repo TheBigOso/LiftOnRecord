@@ -1,4 +1,4 @@
-// Cable Standing Hip Flexion (GymVisual #19019, movement reference only): an ankle strap on the right ankle clipped to a
+// Cable Standing Hip Flexion: an ankle strap on the right ankle clipped to a
 // low pulley behind the athlete. Standing tall on the left leg (planted contact) facing away from the tower, hands on the
 // hips, the right leg starts a little behind the body; it swings forward and up, knee almost straight, to about 50 degrees
 // of hip flexion, pauses and returns slowly against the cable. The trunk stays tall (no leaning back). Authored on the right.
@@ -11,7 +11,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'cable-standing-hip-flexion', name: 'Cable Standing Hip Flexion', url: 'https://gymvisual.com/videos/19019-cable-standing-hip-flexion-male.html',
+  id: 'cable-standing-hip-flexion', name: 'Cable Standing Hip Flexion', url: '',
   aliases: ['Cable straight-leg raise', 'Standing cable leg raise forward', 'Ankle-strap hip flexion'], bodyPart: 'Hips (hip flexors)', secondary: ['Thighs', 'Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r'], stabilizer: ['glute_med_l', 'glute_max_l', 'core', 'calves_l'], lengthened: ['hamstrings_r', 'glute_max_r'] },

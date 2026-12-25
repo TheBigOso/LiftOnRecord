@@ -1,4 +1,4 @@
-// Dumbbell Standing Arnold Press (GymVisual #11219, page not readable here: movement from the name and standard coaching).
+// Dumbbell Standing Arnold Press.
 // Standing tall, feet about hip width (planted leg contacts), knees soft, ribs down. Start with the dumbbells in front of
 // the shoulders at chin height, palms facing you, elbows in front and close together. Press up while the elbows open out
 // to the sides and the palms turn through facing each other to facing forward (about 1.8 s), finish with nearly straight
@@ -40,7 +40,7 @@ module.exports = { base, P, err };
 if (require.main !== module) return;
 
 const meta = M.meta({
-  id: 'dumbbell-standing-arnold-press', name: 'Dumbbell Standing Arnold Press', url: 'https://gymvisual.com/videos/11219-dumbbell-standing-arnold-press-male.html',
+  id: 'dumbbell-standing-arnold-press', name: 'Dumbbell Standing Arnold Press', url: '',
   aliases: ['Standing Arnold press', 'Standing rotational dumbbell press'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Upper arms (triceps)', 'Upper back (trapezius)', 'Core'], equipment: ['Dumbbell'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow, with forearm rotation)', plane: 'Multiplanar', laterality: 'Bilateral', side: 'bilateral',

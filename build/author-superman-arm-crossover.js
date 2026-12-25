@@ -1,4 +1,4 @@
-// Superman Arm Crossover (GymVisual #21188; page not readable here, movement from the name and standard coaching): prone
+// Superman Arm Crossover: prone
 // on a mat, arms overhead. Lift into the superman (chest, arms and legs off the mat), then sweep the straight arms in and
 // cross them overhead, right over left, open a little, cross left over right, twice each, open and lower. Bilateral.
 // Prone base and superman lift from author-around-the-world-superman.js (superman family); the arms cross at the

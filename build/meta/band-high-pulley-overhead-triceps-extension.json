@@ -7,14 +7,6 @@
    "Standing band overhead extension facing away",
    "Band French press (high anchor)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14742",
-   "title": "Band High Pulley Overhead Triceps Extension",
-   "url": "https://gymvisual.com/videos/14742-band-high-pulley-overhead-triceps-extension.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Triceps",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band High Pulley Overhead Triceps Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14742-band-high-pulley-overhead-triceps-extension.html"
-   },
    {
     "id": "overhead2022",
     "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position (Eur J Sport Sci 2022, DOI 10.1080/17461391.2022.2100279; PubMed 35819335; 21 adults, 12 weeks, cable)",

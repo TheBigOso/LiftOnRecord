@@ -1,4 +1,4 @@
-// Dumbbell Power Clean (GymVisual #488912): dumbbells on the floor beside the feet (neutral grip), feet hip width. From a
+// Dumbbell Power Clean: dumbbells on the floor beside the feet (neutral grip), feet hip width. From a
 // flat-back squat-hinge start, push the floor away so the dumbbells pass the knees with the trunk angle held (first pull),
 // then extend hips, knees and ankles explosively (heels rise, shrug), pull the elbows high and out, turn them forward and
 // catch the dumbbells on the shoulders in a quarter squat. Stand tall, then lower the dumbbells to the sides and back to

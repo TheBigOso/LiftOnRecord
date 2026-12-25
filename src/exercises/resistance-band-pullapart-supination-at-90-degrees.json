@@ -11,14 +11,6 @@
       "Supinated band pull-apart",
       "Palms-up band pull-apart"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "6743",
-      "title": "Resistance Band Pullapart (Supination at 90 Degrees)",
-      "url": "https://gymvisual.com/animated-gifs/6743-resistance-band-pullapart-supination-at-90-degrees.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (mid trapezius, rhomboids)",
     "secondaryBodyParts": [
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Pullapart (Supination at 90 Degrees), animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/6743-resistance-band-pullapart-supination-at-90-degrees.html"
-      },
       {
         "id": "reinold2004",
         "title": "Reinold, Wilk, Fleisig, Zheng, Barrentine, Chmielewski, Cody, Jameson and Andrews 2004, electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises (J Orthop Sports Phys Ther 34(7):385-394)",

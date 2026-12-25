@@ -1,5 +1,5 @@
-// Standing Switching Vertical Stacked Hand (GymVisual 21375, movement reference only; page not readable at authoring
-// time). Standing tall, feet planted. Elbows bent and held up and out, hands stacked one directly above the other in
+// Standing Switching Vertical Stacked Hand.
+// Standing tall, feet planted. Elbows bent and held up and out, hands stacked one directly above the other in
 // front of the sternum: the right palm presses down on the back of the left hand while the left hand pushes up. Press
 // hard, release, separate the hands a few cm and switch so the left hand is on top, press again, and switch back.
 // Bilateral, alternating. Each hand is solved onto its stack position (family b7-26.js armToHand); palms down,

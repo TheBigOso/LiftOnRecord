@@ -1,4 +1,4 @@
-// Dumbbell Kneeling Low Fly (GymVisual #22916; page not readable here, movement from the name and standard coaching):
+// Dumbbell Kneeling Low Fly:
 // tall kneeling on a mat (both knees down under the hips, toes tucked), a dumbbell in each hand held low and a little out
 // to the sides with the palms forward and the elbows soft. Both arms sweep forward, up and in (a low-to-high fly) until the
 // dumbbells nearly meet in front of the upper chest, palms up, then open back down along the same arc: 1.8 s up, 0.4 s

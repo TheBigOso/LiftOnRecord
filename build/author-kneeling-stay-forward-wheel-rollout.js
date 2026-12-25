@@ -1,5 +1,5 @@
-// Kneeling Stay Forward Wheel Rollout (GymVisual #18465; page not readable here, movement from the name and standard
-// coaching). Kneeling on a thin mat, knees about hip width, toes tucked; an ab wheel on the floor in front, hands on its
+// Kneeling Stay Forward Wheel Rollout.
+// Kneeling on a thin mat, knees about hip width, toes tucked; an ab wheel on the floor in front, hands on its
 // handles under the shoulders, arms straight. Brace and roll the wheel forward (thighs tilt forward about the planted
 // knees, hips open, trunk lowers, arms reach overhead), STAY in the long position for about 1.4 s, then pull back. The
 // wheel stays on the floor (axle at the wheel radius), knees and feet planted. Copied from

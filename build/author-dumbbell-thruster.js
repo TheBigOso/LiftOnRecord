@@ -1,4 +1,4 @@
-// Dumbbell Thruster (GymVisual #296812): a front squat with a dumbbell racked on each shoulder (neutral grip), then one
+// Dumbbell Thruster: a front squat with a dumbbell racked on each shoulder (neutral grip), then one
 // continuous drive up in which the leg drive pops the dumbbells off the shoulders and the arms press them straight up to
 // lockout overhead (palms in); the dumbbells come back to the shoulders before the next squat. Feet planted (constant IK
 // targets). Bilateral. The squat is the front squat's solve (build/families/squat.js); the press keys reuse its legs.
@@ -33,7 +33,7 @@ ex.keyframes = [{ t: 0, pose: 'stand' }, { t: 0.6, pose: 'stand' }, { t: 0.95, p
   { t: 2.12, pose: 'bottomSettle' }, { t: 2.2, pose: 'bottom' }, { t: 2.5, pose: 'rise50' }, { t: 2.75, pose: 'rise20' }, { t: 2.92, pose: 'p1' }, { t: 3.1, pose: 'p2' }, { t: 3.3, pose: 'lock' },
   { t: 3.7, pose: 'lockHold' }, { t: 4.1, pose: 'p2' }, { t: 4.45, pose: 'p1' }, { t: 4.8, pose: 'stand' }, { t: 6.0, pose: 'stand' }];
 ex.props = S.DUMBBELLS.map((d) => clone(d));
-ex.exercise.reference.note = K.NOTE;
+
 // the rear plates rest on the front of the shoulders in the rack (measured on the skinned mesh), so the holding arm's own
 // deltoid and upper arm are left out of the rig-shape clearance while the dumbbells are racked (squat part of the loop)
 const RACKED = (t) => t < 2.95 || t > 4.4;

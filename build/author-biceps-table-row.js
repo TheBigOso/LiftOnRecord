@@ -1,4 +1,4 @@
-// Biceps Table Row (GymVisual #20226; movement reference only, the page could not be read): lying on the back under a
+// Biceps Table Row: lying on the back under a
 // sturdy table, hands holding the table's near edge with an underhand (palms toward the head) grip about shoulder width,
 // heels on the floor and the body straight; pull the chest up to the edge with the elbows close to the body, lower to
 // long arms. The hands stay fixed on the edge while the body turns about the heels (gear-g3-bars.js leanRow, style

@@ -1,4 +1,4 @@
-// Band Clamshell (GymVisual #487012, Hip Clam Shell, with the usual mini band around the thighs just above the knees):
+// Band Clamshell:
 // lying on the left side on a mat, head on the outstretched left arm, right hand on the floor in front of the chest
 // (planted contact), hips flexed about 45 degrees and knees about 90 degrees with the knees and feet stacked. Keeping the
 // feet together and the pelvis stacked, the top (right) knee opens against the band about 40 degrees around the hip-ankle

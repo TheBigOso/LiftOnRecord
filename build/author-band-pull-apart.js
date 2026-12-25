@@ -1,4 +1,4 @@
-// Band Pull-Apart (GymVisual, Band Pull Apart; movement reference only): standing tall, feet about hip width (planted leg
+// Band Pull-Apart: standing tall, feet about hip width (planted leg
 // contacts), knees soft. A band is held in both hands (two-hand band, no anchor: drawn between the hands), palms down,
 // arms straight in front at shoulder height, hands about shoulder width. The straight arms sweep out to the sides
 // (horizontal abduction) until the band meets the chest, the shoulder blades squeezing together, then return. The hand

@@ -1,4 +1,4 @@
-// Dumbbell Seated One Leg Calf Raise (GymVisual #1901; page not readable here, movement from the name): seated on the end of
+// Dumbbell Seated One Leg Calf Raise: seated on the end of
 // a flat 45 cm bench, trunk tall with a slight forward lean, feet flat a little wider than the hips, shins about vertical. One
 // dumbbell lies across the lower right thigh just behind the knee, held overhand by the right hand; the left hand rests on the
 // left thigh. The right foot rolls up onto the ball of the foot (about 1 s), pauses and lowers slowly (1.8 s); the right knee

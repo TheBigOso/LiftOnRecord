@@ -1,4 +1,4 @@
-// Close-Grip Dumbbell Press (GymVisual #029612): lying on a flat bench, glutes on the seat, upper back and head on the pad,
+// Close-Grip Dumbbell Press: lying on a flat bench, glutes on the seat, upper back and head on the pad,
 // feet planted (leg contacts). Neutral grip with the two dumbbells pressed together along their length (handles along the
 // trunk, plates touching). They lower together to the middle of the chest with the elbows tucked close to the ribs and
 // press back up over the chest. Bilateral; the left arm mirrors the right (dumbbell centres at z = ±HALF). Family

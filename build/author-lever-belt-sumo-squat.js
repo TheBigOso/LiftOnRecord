@@ -1,4 +1,4 @@
-// Lever Belt Sumo Squat (GymVisual; movement reference only, the page could not be read): the authored dumbbell-sumo-squat
+// Lever Belt Sumo Squat: the authored dumbbell-sumo-squat
 // movement on a plate-loaded belt squat machine (prop kind 'lever_machine', custom geometry on the calf_raise preset): the load
 // hangs from a hip belt (held item kind 'sled', item 'belt', mounted between the hip joints) whose front ring sits on the end of
 // a lever pivoting in front of and below the athlete; the arm runs back along the midline. The base loop is resampled

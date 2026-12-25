@@ -1,4 +1,4 @@
-// Biceps Leg Concentration Curl (GymVisual #8633, page not readable; movement from the name and standard coaching): a
+// Biceps Leg Concentration Curl: a
 // self-resisted biceps curl. Sit near the front of a bench, lean forward as for a concentration curl, and cup the right hand
 // (palm up) under the right thigh just above the knee; the left hand rests on the left knee. Curl the right thigh up toward
 // the chest by bending the elbow while the leg pushes down against the hand (the leg is the resistance), squeeze, and lower
@@ -15,7 +15,7 @@ const EQ = require('./families/equip');
 const P = require('./families/b8-56');
 const ID = 'biceps-leg-concentration-curl', ENV = (k, d) => +(process.env[k] ?? d);
 const meta = P.meta({
-  id: ID, name: 'Biceps Leg Concentration Curl', url: 'https://gymvisual.com/videos/8633-biceps-leg-concentration-curl.html',
+  id: ID, name: 'Biceps Leg Concentration Curl', url: '',
   aliases: ['Self-resisted leg curl for biceps', 'Thigh curl (biceps)', 'No-equipment concentration curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Hips (hip flexors)'], equipment: ['Body weight', 'Bench or chair'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion against self-resistance)', laterality: 'Unilateral', side: 'right', camera: 'threeQuarter',

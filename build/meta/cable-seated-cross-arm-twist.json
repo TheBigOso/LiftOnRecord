@@ -7,14 +7,6 @@
    "Seated cable rotation",
    "Cable seated Russian twist (arms long)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10109",
-   "title": "Cable Seated Cross Arm Twist",
-   "url": "https://gymvisual.com/animated-gifs/10109-cable-seated-cross-arm-twist.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10109, Cable Seated Cross Arm Twist, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10109-cable-seated-cross-arm-twist.html"
-   },
    {
     "id": "torso2015",
     "title": "Torso-twist exercise with elastic resistance vs a training machine: core muscle EMG (Scientifica 2015:403068; PubMed 26557405)",

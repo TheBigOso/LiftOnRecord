@@ -7,14 +7,6 @@
    "One-leg stability ball hip lift",
    "Foot-on-ball single-leg glute bridge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25887",
-   "title": "Elevated Single Leg Glute Bridge on a Stability Ball",
-   "url": "https://gymvisual.com/videos/25887-elevated-single-leg-glute-bridge-on-a-stability-ball.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus maximus)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25887, Elevated Single Leg Glute Bridge on a Stability Ball, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25887-elevated-single-leg-glute-bridge-on-a-stability-ball.html"
-   },
    {
     "id": "lehecka2017",
     "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

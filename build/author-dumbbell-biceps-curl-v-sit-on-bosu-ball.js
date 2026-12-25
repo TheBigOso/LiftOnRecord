@@ -1,5 +1,5 @@
-// Dumbbell Biceps Curl V Sit on Bosu Ball (GymVisual #3593; page not readable here, movement from the name and standard
-// coaching): sitting on top of a bosu dome (gear pack bosu, dome up), trunk leaning back about 40 degrees with a long spine,
+// Dumbbell Biceps Curl V Sit on Bosu Ball:
+// sitting on top of a bosu dome (gear pack bosu, dome up), trunk leaning back about 40 degrees with a long spine,
 // both feet lifted, knees bent (V-sit balance, no floor contact). Both dumbbells curl together toward the shoulders, palms
 // up, the upper arms a little in front of the trunk so the dumbbells clear the dome; short squeeze, slow lower; the V-sit
 // stays still. The buttocks rest on the dome (build/families/b8-45.js restOn on the dome's sphere). Bilateral.

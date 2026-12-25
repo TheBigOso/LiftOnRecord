@@ -1,5 +1,5 @@
-// Barbell Elevated Heel Squat (GymVisual #20944 "Barbell Elevated Heel Squat"; page not readable here, movement from the
-// name and standard coaching): high-bar back squat with both heels on a low block (the balls of the feet on the floor, feet
+// Barbell Elevated Heel Squat:
+// high-bar back squat with both heels on a low block (the balls of the feet on the floor, feet
 // pitched about 15 degrees heel-up). Bar on the upper traps just below C7 (b5-bbsquat backBar), 80 cm overhand grip, elbows
 // down; feet about hip width (ankle centres 26 cm apart), toes out 10 degrees, both feet planted. The raised heels let the
 // knees travel far forward over the toes with the trunk upright, so the squat goes deep (knees about 125 degrees) with less
@@ -28,7 +28,7 @@ ex.props = [BB.barbellProp(), block, EQ.rack({ x: RACK_X, hookY: HOOK_Y, height:
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 120).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = Wt.ankle_r.p[0] + 6;
 set('Heel block', 'setup', `${block.size[1]} cm block under the heels, feet ${HEEL}° heel-up with the balls of the feet on the floor`); set('Heel block', 'peak', `Unchanged; peak ankle dorsiflexion ${d(r.dorsi)} relative to the foot`);
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');

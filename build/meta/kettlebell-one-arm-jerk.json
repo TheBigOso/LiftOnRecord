@@ -7,14 +7,6 @@
    "One-arm kettlebell jerk",
    "Kettlebell jerk (one arm)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7249",
-   "title": "Kettlebell One Arm Jerk",
-   "url": "https://gymvisual.com/videos/7249-kettlebell-one-arm-jerk.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Power (overhead jerk)",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -170,11 +162,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7249, Kettlebell One Arm Jerk, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7249-kettlebell-one-arm-jerk.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

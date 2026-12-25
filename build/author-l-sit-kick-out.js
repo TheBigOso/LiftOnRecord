@@ -1,4 +1,4 @@
-// L-Sit Kick Out (GymVisual #18530; page not readable here, movement from the name and standard coaching): floor L-sit
+// L-Sit Kick Out: floor L-sit
 // support on a mat (copied from author-l-sit.js: hands flat beside the hips, planted contacts; elbows locked, shoulders
 // pulled down so the hips lift a few centimetres). Press up into a tuck (knees to the chest, feet off the mat), shoot both
 // legs out straight into the L, tuck again, kick out again, then sit down. The tuck knee angle is the deepest that keeps
@@ -67,7 +67,7 @@ set('Knee', 'setup', 'Straight'); set('Knee', 'peak', `${B.deg(poses.tuck.ch.kne
 set('Elbow', 'setup', `${B.deg(P.elbowAngle(L.fk(poses.sit, contacts), 'r'))} (hands beside the hips)`); set('Elbow', 'peak', `${B.deg(P.elbowAngle(Wt, 'r'))} (locked)`);
 set('Clearance', 'setup', 'Buttocks and legs on the mat'); set('Clearance', 'peak', `Hips ${r1(CA.minOf(Wt, BUT))} cm off the mat; feet ${r1(CA.minOf(Wk, LEGLOW))} cm up in the tuck, legs ${r1(CA.minOf(Wt, LEGLOW))} cm in the L`);
 set('Tempo', 'setup', 'Sit 1 s'); set('Tempo', 'peak', '0.7 s press to the tuck, 0.7 s kick out, 0.8 s tuck, 0.7 s kick out, 0.9 s down');
-ex.exercise.reference.note = B.NOTE;
+
 const tl = L.R.buildTimeline(ex); let liftMin = 1e9; for (let t = 1.7; t <= 3.9; t += 0.01) { const W = L.R.evalPose(L.rig, tl.pose(t), contacts); liftMin = Math.min(liftMin, CA.minOf(W, BUT), CA.minOf(W, LEGLOW)); }
 K.done(ex, ID, { slide: rep.slide, floor: rep.floor }, [[rep.limits.length === 0, `limits ${rep.limits.slice(0, 3)}`], [liftMin > 0.5, `touches the mat during the kicks ${r1(liftMin)}`]]);
 console.log(`L-Sit Kick Out: wrote ${L.write(ex)} peak ${pk.toFixed(1)} tuck knee ${poses.tuck.ch.knee_r.flex} liftMin ${r1(liftMin)}\n  ${JSON.stringify(rep)}`);

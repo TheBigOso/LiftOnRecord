@@ -1,5 +1,5 @@
-// Resistance Band Seated Hip Flexion (GymVisual #22189, movement reference only; page not readable, so the movement
-// follows the name and standard coaching): seated tall on the end of a flat bench, hands on the bench behind the hips
+// Resistance Band Seated Hip Flexion:
+// seated tall on the end of a flat bench, hands on the bench behind the hips
 // (planted), feet flat about hip width, a mini band looped round both ankles. The left foot stays planted and anchors the
 // band; the right knee lifts straight up toward the chest (knee bent about 90 degrees) until the thigh is about 25-30
 // degrees above the bench, pause, then lowers slowly until the foot hovers just off the floor. Trunk tall, no leaning
@@ -13,7 +13,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'resistance-band-seated-hip-flexion', name: 'Resistance Band Seated Hip Flexion', url: 'https://gymvisual.com/videos/22189-resistance-band-seated-hip-flexion-female.html',
+  id: 'resistance-band-seated-hip-flexion', name: 'Resistance Band Seated Hip Flexion', url: '',
   aliases: ['Seated banded knee lift', 'Seated mini band hip flexion', 'Seated band march'], bodyPart: 'Hips (hip flexors)', secondary: ['Core'],
   equipment: ['Resistance band (mini loop around the ankles)', 'Flat bench'], mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r'], stabilizer: ['core', 'quads_l', 'hamstrings_l'] },

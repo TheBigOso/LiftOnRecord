@@ -1,4 +1,4 @@
-// Decline Push-Up against Wall (GymVisual #7642; page not readable here, movement from the name and standard coaching):
+// Decline Push-Up against Wall:
 // hands on the floor a little wider than the shoulders, feet walked up a wall behind you so the balls of the feet press
 // into the wall about 60 cm up (soles facing the wall, heels up), body in one straight line sloping down toward the head.
 // Lower as one piece with the elbows tucked about 30-45 degrees until the chest is a hand's width above the floor, then

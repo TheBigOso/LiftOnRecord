@@ -1,4 +1,4 @@
-// Lever Leg Extension (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on a
+// Lever Leg Extension (plate loaded): seated on a
 // plate-loaded leg extension (prop kind 'lever_machine', type leg_extension, load 'plates': the plates hang on a horn on
 // the lever instead of a stack), back on the pad, hands on the side handles. Same fit as the selectorized demo: the lever
 // pivot is put on the knee joint axis, so the roller on the front of the lower shins swings with the shins and never

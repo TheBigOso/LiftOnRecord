@@ -1,4 +1,4 @@
-// Decline Diamond Pike Push-up (GymVisual #11964; page not readable here, movement from the name and standard coaching):
+// Decline Diamond Pike Push-up:
 // balls of the feet on a 45 cm bench, hips high so the body forms an inverted V over the hands, hands together on the
 // floor in a diamond (thumbs and index fingers touching, fingers turned in about 40 degrees). Bend the elbows back and
 // lower the top of the head toward the floor a little in front of the hands, then press back up. Bilateral. Built from
@@ -12,7 +12,7 @@ const X = require('./families/b6-14');
 const HB = require('./families/b8-59');
 
 const meta = HB.meta({
-  id: 'decline-diamond-pike-push-up', name: 'Decline Diamond Pike Push-up', url: 'https://gymvisual.com/videos/11964-decline-diamond-pike-push-up.html',
+  id: 'decline-diamond-pike-push-up', name: 'Decline Diamond Pike Push-up', url: '',
   aliases: ['Feet-elevated diamond pike push-up', 'Elevated pike push-up, diamond hands', 'Decline close-hand pike press'],
   bodyPart: 'Shoulders', secondary: ['Triceps', 'Upper chest', 'Core'], equipment: ['Body weight', 'Flat bench'], difficulty: 'Advanced',
   mechanics: 'Compound (shoulder and elbow, vertical press pattern)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

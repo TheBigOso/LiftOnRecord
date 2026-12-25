@@ -12,14 +12,6 @@
       "Feet-together deficit squat",
       "Elevated narrow-stance squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "7578",
-      "title": "Narrow Squat from Deficit",
-      "url": "https://gymvisual.com/videos/7578-narrow-squat-from-deficit.html",
-      "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #7578, Narrow Squat from Deficit, video (movement reference)",
-        "url": "https://gymvisual.com/videos/7578-narrow-squat-from-deficit.html"
-      },
       {
         "id": "zawadka2020",
         "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

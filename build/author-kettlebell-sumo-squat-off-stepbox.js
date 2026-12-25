@@ -1,5 +1,5 @@
-// Kettlebell Sumo Squat off Stepbox (GymVisual #11522; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing with one foot on each of two step boxes, wide stance, toes
+// Kettlebell Sumo Squat off Stepbox:
+// standing with one foot on each of two step boxes, wide stance, toes
 // turned out, one kettlebell held by the handle in both hands, arms long, the bell hanging in the gap between the boxes.
 // Sit straight down, knees out over the toes, chest up, so the bell sinks between the boxes toward the level of the feet (the boxes allow a
 // deeper squat without the bell touching the floor), then drive up. Bilateral. Built from the dumbbell bar-grip sumo squat
@@ -10,7 +10,7 @@ const { r1 } = L;
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('dumbbell-bar-grip-sumo-squat', {
-  id: 'kettlebell-sumo-squat-off-stepbox', name: 'Kettlebell Sumo Squat off Stepbox', url: 'https://gymvisual.com/videos/11522-kettlebell-sumo-squat-off-stepbox-male.html',
+  id: 'kettlebell-sumo-squat-off-stepbox', name: 'Kettlebell Sumo Squat off Stepbox', url: '',
   aliases: ['Kettlebell deficit sumo squat', 'Kettlebell sumo squat on boxes', 'Elevated kettlebell sumo squat'],
   exercise: { equipment: ['Kettlebell', 'Two step boxes'] },
   labels: ['On the boxes, bell hanging', 'Lower', 'Bottom: bell between the boxes', 'Drive up', 'Stand, reset'],

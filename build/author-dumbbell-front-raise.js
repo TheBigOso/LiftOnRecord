@@ -1,4 +1,4 @@
-// Dumbbell Front Raise (GymVisual #031012): standing tall, feet about hip width (planted leg contacts), knees soft,
+// Dumbbell Front Raise: standing tall, feet about hip width (planted leg contacts), knees soft,
 // dumbbells in front of the thighs with palms facing the thighs. Both arms rise together straight forward, palms down,
 // elbows soft, to shoulder height: 1.8 s up, 0.4 s pause, 2 s down (Coratella 2020 used 2-0.5-2). Bilateral, a dumbbell in
 // each hand (handle grip).

@@ -1,5 +1,5 @@
-// Barbell Half Kneeling Shoulders Press (GymVisual #21313 "Barbell Half Kneeling Shoulders Press"; page not readable here,
-// movement from the name and standard coaching): half-kneeling (right knee down on a pad under the hip with the toes tucked,
+// Barbell Half Kneeling Shoulders Press:
+// half-kneeling (right knee down on a pad under the hip with the toes tucked,
 // left foot flat in front, both knees about 90 degrees; the b4-shoulders3 halfKneel base), trunk tall, glutes squeezed.
 // Overhand grip just outside the shoulders (58 cm between the handle centres). The bar starts at the front of the shoulders
 // (forearms about vertical under it, elbows a little forward and out), is pressed past the face (head back a little, bar

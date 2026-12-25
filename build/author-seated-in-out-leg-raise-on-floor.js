@@ -1,5 +1,5 @@
-// Seated In-Out Leg Raise on Floor (GymVisual #9281; page not readable here, movement from the name and standard
-// coaching): seated knee tucks. Sitting on a mat leaning back about 32 degrees on the hands (planted behind and outside
+// Seated In-Out Leg Raise on Floor:
+// seated knee tucks. Sitting on a mat leaning back about 32 degrees on the hands (planted behind and outside
 // the hips), lift both straight legs so the heels hover, then draw both knees in toward the chest and push the legs long
 // again without touching down; two reps per loop, then set the heels down. Base: b7-29 sitBack (as
 // author-seated-alternate-knee-tuck.js); the legs hand over to FK on a key whose channels match their planted IK.
@@ -8,7 +8,7 @@ const { L, V, r1, clone, H } = F;
 const CB = require('./families/core-b');
 
 const meta = F.meta({
-  id: 'seated-in-out-leg-raise-on-floor', name: 'Seated In-Out Leg Raise on Floor', url: 'https://gymvisual.com/videos/9281-seated-in-out-leg-raise-on-floor.html',
+  id: 'seated-in-out-leg-raise-on-floor', name: 'Seated In-Out Leg Raise on Floor', url: '',
   aliases: ['Seated knee tucks', 'Seated in and outs', 'Seated knee-ins'],
   bodyPart: 'Waist (lower abdominals)', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip and knee flexion with the feet held off the floor)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

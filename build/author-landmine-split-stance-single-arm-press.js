@@ -1,5 +1,5 @@
-// Landmine Split Stance Single Arm Press (GymVisual #25792; page not readable here, movement from the name and standard
-// coaching). A copy of author-landmine-press.js with a long split stance: left foot well forward, right foot back (both
+// Landmine Split Stance Single Arm Press.
+// A copy of author-landmine-press.js with a long split stance: left foot well forward, right foot back (both
 // feet planted, flat), knees bent and the hips dropped into a half split squat that is held through the set. Original
 // description: standing in a staggered stance (left foot forward, both feet planted), facing a landmine pivot on the floor, left hand on the
 // hip. The right hand holds the end of the bar's sleeve in front of the right shoulder (neutral grip, the sleeve running

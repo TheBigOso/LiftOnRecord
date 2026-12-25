@@ -6,14 +6,6 @@
    "Deficit Bulgarian split squat",
    "Dumbbell rear-foot-elevated split squat from a step"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18133",
-   "title": "Dumbell Bulgarian Split Squat from Deficit",
-   "url": "https://gymvisual.com/videos/18133-dumbell-bulgarian-split-squat-from-deficit-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -172,11 +164,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18133, Dumbell Bulgarian Split Squat from Deficit, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18133-dumbell-bulgarian-split-squat-from-deficit-male.html"
-   },
    {
     "id": "helme2022",
     "title": "Helme, Emmonds & Low 2022, is the rear foot elevated split squat unilateral? An investigation into the kinetic and kinematic demands (J Strength Cond Res 36(7):1781-1787)",

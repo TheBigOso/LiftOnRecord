@@ -12,14 +12,6 @@
       "Frog glute bridge on a bench",
       "Butterfly hip thrust"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "646412",
-      "title": "Bodyweight Frog Hip Thrust (male)",
-      "url": "https://gymvisual.com/videos/16205-bodyweight-frog-hip-thrust-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #646412, Bodyweight Frog Hip Thrust (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/16205-bodyweight-frog-hip-thrust-male.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

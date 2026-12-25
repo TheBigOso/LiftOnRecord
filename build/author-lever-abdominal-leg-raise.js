@@ -1,5 +1,5 @@
-// Lever Abdominal Leg Raise (GymVisual 16306; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching, read as a lying leg raise on a selectorized lever machine): lying on the back on a long
+// Lever Abdominal Leg Raise:
+// lying on the back on a long
 // bench pad, arms along the body on the pad, knees soft. The lower shins sit under a roller on a lever arm that pivots
 // on the hip axis beside the bench (prop kind 'lever_machine', leg_extension preset re-fitted). Lift the legs against the
 // roller from the pad to about vertical, finishing with a small pelvic curl, then lower under control without arching

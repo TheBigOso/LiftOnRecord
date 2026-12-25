@@ -11,14 +11,6 @@
       "Plank hip dips",
       "Elbow plank hip rotation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22731",
-      "title": "Torso Twist in Plank on Elbows",
-      "url": "https://gymvisual.com/videos/22731-torso-twist-in-plank-on-elbows-position-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22731, Torso Twist in Plank on Elbows, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22731-torso-twist-in-plank-on-elbows-position-male.html"
-      },
       {
         "id": "schoenfeld2014",
         "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

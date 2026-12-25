@@ -1,4 +1,4 @@
-// Deep Frog Squat (GymVisual #20560; page not readable here, movement from the name and standard coaching): a wide stance
+// Deep Frog Squat: a wide stance
 // (ankle centres 60 cm apart) with the toes turned out about 32 degrees, palms pressed together in front of the sternum
 // (prayer hands; the arm solve puts the wrists a few cm either side of the midline in the upper-trunk frame, elbows down
 // and out). Sit straight down between the heels into a deep squat (knee about 120 degrees) with a fairly upright trunk, the

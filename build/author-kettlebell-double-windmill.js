@@ -1,5 +1,5 @@
-// Kettlebell Double Windmill (GymVisual #2028; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a windmill with two kettlebells, authored on the right. Feet wider than the
+// Kettlebell Double Windmill:
+// a windmill with two kettlebells, authored on the right. Feet wider than the
 // hips, both turned about 40 degrees to the left (planted); one kettlebell pressed overhead in the right hand (grip 'rack',
 // bell on the back of the forearm, arm locked vertical), the other hanging in the left hand (handle grip) in front of the
 // left thigh. Push the right hip out and back, hinge and side-bend to the left so the low bell travels straight down
@@ -102,7 +102,6 @@ delete poses.u2; delete poses.u1;
 const props = [BB.kbR('r'), BB.D.kb('l')];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = BB.T.NOTE;
 
 { const pk = Math.max(poses.bottomHold.ch.hip_r.flex, poses.bottomHold.ch.hip_l.flex); ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk - 8), max: Math.ceil(pk + 4) }; }
 const armVert = (W) => V.angle(V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);

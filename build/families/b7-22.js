@@ -20,7 +20,7 @@ function srcById(id) {
     for (const f of fs.readdirSync(dir)) {
       if (!f.endsWith('.json')) continue;
       let m; try { m = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
-      for (const s of (m.exercise && m.exercise.sources) || []) if (s.id !== 'gymvisual' && !SRCS[s.id]) SRCS[s.id] = { id: s.id, title: s.title, url: s.url };
+      for (const s of (m.exercise && m.exercise.sources) || []) if (s.id !== 'movement-reference' && !SRCS[s.id]) SRCS[s.id] = { id: s.id, title: s.title, url: s.url };
     }
   }
   if (!SRCS[id]) throw new Error(`unknown source ${id}`);
@@ -33,7 +33,7 @@ function meta(spec) {
   const ids = [...new Set([...(spec.cite || []), ...spec.kin.flatMap((k) => k[2] || [])])];
   for (const id of ids) m.exercise.sources.push(srcById(id));
   spec.kin.forEach((k, i) => { m.exercise.kinematics[i].sources = k[2] || []; });
-  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 const both = G.both;

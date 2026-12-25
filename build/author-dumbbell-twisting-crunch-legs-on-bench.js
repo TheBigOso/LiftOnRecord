@@ -1,5 +1,5 @@
-// Dumbbell Twisting Crunch Legs on Bench (GymVisual #22699; page not readable here, movement from the name and standard
-// coaching): supine on a mat with the calves resting across the end of a flat bench (hips and knees about 90 degrees; ankle
+// Dumbbell Twisting Crunch Legs on Bench:
+// supine on a mat with the calves resting across the end of a flat bench (hips and knees about 90 degrees; ankle
 // contacts, legs still), one dumbbell held by its ends in both hands over the chest (attach.with). Curl the head and
 // shoulder blades up and rotate the upper trunk so the right shoulder travels toward the left knee, the dumbbell going with
 // the chest; squeeze, lower to the centre, then the other side. The pelvis and low back stay down; the rotation comes from

@@ -7,14 +7,6 @@
    "Standing forearm and shoulder rotation",
    "T-arm palm flips"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11810",
-   "title": "Palm up - Palm down Rotation (male)",
-   "url": "https://gymvisual.com/videos/11810-palm-up-palm-down-rotation-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Mobility / activation",
   "bodyPart": "Shoulders and forearms",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11810, Palm up - Palm down Rotation (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/11810-palm-up-palm-down-rotation-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli and Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

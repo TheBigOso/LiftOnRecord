@@ -1,4 +1,4 @@
-// Sitting Swimmer on a Chair (GymVisual #19031; page not readable here, movement from the name and standard coaching):
+// Sitting Swimmer on a Chair:
 // sitting tall near the front of a chair, feet flat (planted). Raise both straight arms in front, then flutter them up and
 // down in opposition, like a swimmer's kick done with the arms: one arm reaches toward overhead while the other drops
 // toward shoulder height and below, in a steady rhythm; lower the arms at the end. Bilateral, alternating.
@@ -6,7 +6,7 @@ const L = require('./lib');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'sitting-swimmer-on-a-chair', name: 'Sitting Swimmer on a Chair', url: 'https://gymvisual.com/videos/19031-sitting-swimmer-on-a-chair-male.html',
+  id: 'sitting-swimmer-on-a-chair', name: 'Sitting Swimmer on a Chair', url: '',
   aliases: ['Seated swimmer', 'Seated arm flutters', 'Chair swimmers'], bodyPart: 'Shoulders (front deltoids)', secondary: ['Upper back', 'Core'], equipment: ['Chair'],
   mechanics: 'Isolation (shoulder flexion), alternating', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l'], synergist: ['lat_deltoid_r', 'lat_deltoid_l', 'serratus_r', 'serratus_l', 'upper_traps_r', 'upper_traps_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'triceps_r', 'triceps_l'] },

@@ -1,5 +1,5 @@
-// Rear Shift Lunge from Deficit (GymVisual animated GIF #14028; page not readable here, movement from the name and
-// standard coaching). Bodyweight, hands on the hips: stand on a 10 cm step, shift the left foot back off the step and land
+// Rear Shift Lunge from Deficit.
+// Bodyweight, hands on the hips: stand on a 10 cm step, shift the left foot back off the step and land
 // on its ball on the floor, lower until the back knee is just above the floor (the raised front foot deepens the front hip
 // and knee), drive up through the front heel and step back up. The right foot stays planted on the step. Authored right leg
 // working (the player mirrors). Built on author-dumbbell-reverse-lunge-from-deficit.js (lunge family) with the hands on the
@@ -10,7 +10,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'rear-shift-lunge-from-deficit', name: 'Rear Shift Lunge from Deficit', url: 'https://gymvisual.com/animated-gifs/14028-rear-shift-lunge-from-deficit.html',
+  id: 'rear-shift-lunge-from-deficit', name: 'Rear Shift Lunge from Deficit', url: '',
   aliases: ['Bodyweight deficit reverse lunge', 'Deficit rear lunge', 'Reverse lunge off a step (bodyweight)'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hamstrings'], equipment: ['Body weight', 'Step or low box (10 cm)'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral (alternate legs)', side: 'right',

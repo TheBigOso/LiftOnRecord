@@ -1,4 +1,4 @@
-// Lever Lateral Raise with Chest Support (GymVisual; movement reference only, the page could not be read): seated on a
+// Lever Lateral Raise with Chest Support: seated on a
 // lateral raise machine (prop kind 'lever_machine' with params.axis 'x', src/gear/g3-machines-frontal.js: each lever turns
 // about a fore-aft axle lined up with its shoulder joint), sitting tall with the chest against a pad in front of the
 // sternum, feet flat. Each hand holds a fore-aft handle on its lever, elbows softly bent: the arms rise in the frontal

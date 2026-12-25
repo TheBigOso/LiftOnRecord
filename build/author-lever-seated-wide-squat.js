@@ -1,5 +1,5 @@
-// Lever Seated Wide Squat (GymVisual 22816; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): the seated squat machine of author-lever-seated-squat.js (hack-squat sled drawn with a
+// Lever Seated Wide Squat:
+// the seated squat machine of author-lever-seated-squat.js (hack-squat sled drawn with a
 // strongly reclined back pad) with a wide stance, toes turned out about 25 degrees, so the adductors and glutes share
 // more of the work. From the legs nearly straight the carriage slides down until the knees bend to about 100 degrees, the
 // knees tracking out over the toes, then drive back up. Bilateral. Families gear-g3lower.js (hackAuthor), b8-32.js.

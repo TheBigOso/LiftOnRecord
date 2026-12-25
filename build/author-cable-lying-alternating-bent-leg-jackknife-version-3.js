@@ -1,5 +1,5 @@
-// Cable Lying Alternating Bent Leg Jackknife (VERSION 3) (GymVisual #24406; movement reference only, the page could not be
-// read): lying face up on a mat with the feet toward a cable tower, an ankle strap on each ankle, both clipped to one low
+// Cable Lying Alternating Bent Leg Jackknife (VERSION 3):
+// lying face up on a mat with the feet toward a cable tower, an ankle strap on each ankle, both clipped to one low
 // pulley past the feet; arms by the sides, palms down (planted hands). Both legs start long, hovering just off the mat
 // against the cables. The right knee bends and draws in toward the chest while the head and shoulder blades curl up off the
 // mat (a small jackknife: knee and chest come toward each other), then the right leg pushes back out long as the upper

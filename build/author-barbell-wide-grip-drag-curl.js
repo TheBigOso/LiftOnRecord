@@ -1,4 +1,4 @@
-// Barbell Wide-grip Drag Curl (GymVisual #5425; page not readable here, movement from the name and standard coaching):
+// Barbell Wide-grip Drag Curl:
 // standing tall, feet about hip width (planted leg contacts), underhand grip wider than the shoulders (60 cm between the
 // handle points), bar resting just off the front of the thighs. Instead of swinging forward in an arc, the bar is dragged
 // up close to the front of the body while the elbows travel back behind the trunk (about 28 degrees of shoulder extension

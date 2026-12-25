@@ -1,5 +1,5 @@
-// Arms Apart Circular Toe Touch (GymVisual 14671, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Supine with the straight legs up over the hips and the arms out to the sides on
+// Arms Apart Circular Toe Touch.
+// Supine with the straight legs up over the hips and the arms out to the sides on
 // the mat. Curl the head and shoulders off the mat while the arms sweep up in a wide arc to reach toward the toes, then
 // lower and open the arms back out along the same arc. Pelvis and legs still. Body from the b7-39 supine helpers.
 const L = require('./lib');

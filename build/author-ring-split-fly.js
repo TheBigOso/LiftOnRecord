@@ -1,4 +1,4 @@
-// Ring Split Fly (GymVisual #15627; page not readable here, movement from the name and standard coaching): read here as
+// Ring Split Fly: read here as
 // a ring reverse fly: the arms "split" apart to the sides. Rings hang from close anchors on a pull-up bar; the athlete
 // leans back with the body straight from heels to head, heels planted, arms long in front at chest height, palms facing.
 // With soft, nearly straight elbows, open the arms out to the sides into a T; the body rises about the heels; squeeze the
@@ -13,7 +13,7 @@ const ID = 'ring-split-fly', ENV = (k, d) => +(process.env[k] ?? d);
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Ring Split Fly', url: 'https://gymvisual.com/videos/15627-ring-split-fly-male.html', refTitle: 'Ring Split Fly',
+  id: ID, name: 'Ring Split Fly', url: '', refTitle: 'Ring Split Fly',
   aliases: ['Ring reverse fly', 'Ring T fly', 'Suspension rear delt fly'], bodyPart: 'Shoulders (rear deltoids)', secondary: ['Upper back', 'Core'], mechanics: 'Isolation (horizontal abduction, straight arms)', plane: 'Transverse',
   labels: ['Arms long in front', 'Split the arms apart', 'Hold the T', 'Bring the arms together', 'Arms long'], phaseIds: ['setup', 'open', 'top', 'close', 'reset'],
   muscles: { target: ['post_deltoid*', 'rhomboids_midtrap*'], synergist: ['infraspinatus*', 'lat_deltoid*', 'upper_traps*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'triceps*'] },

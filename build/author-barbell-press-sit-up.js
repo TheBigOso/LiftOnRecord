@@ -1,5 +1,5 @@
-// Barbell Press Sit Up (GymVisual #1565; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): lying on a mat, knees bent, feet flat, a light barbell resting across the upper chest
+// Barbell Press Sit Up:
+// lying on a mat, knees bent, feet flat, a light barbell resting across the upper chest
 // in an overhand grip a little wider than the shoulders. Curl up and keep sitting up while pressing the bar overhead,
 // finishing with the trunk about 80 degrees up and the arms straight over the shoulders; then bring the bar back to the
 // chest while rolling down. Bilateral. Built from the Otis-up author (sit-up trunk keys and blends, planted feet) with the
@@ -12,7 +12,7 @@ const BB = require('./families/barbell');
 const EQ = require('./families/equip');
 
 const meta = G.mkMeta('otis-up', {
-  id: 'barbell-press-sit-up', name: 'Barbell Press Sit Up', url: 'https://gymvisual.com/animated-gifs/1565-barbell-press-sit-up.html',
+  id: 'barbell-press-sit-up', name: 'Barbell Press Sit Up', url: '',
   aliases: ['Barbell sit-up to press', 'Sit-up with barbell press', 'Barbell Otis-up'],
   exercise: { equipment: ['Barbell (light)', 'Exercise mat (optional)'], difficulty: 'Intermediate' },
   labels: ['Lie, bar on the chest', 'Sit up and press the bar'],

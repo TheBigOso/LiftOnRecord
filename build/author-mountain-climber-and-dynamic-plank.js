@@ -1,5 +1,5 @@
-// Mountain Climber and Dynamic Plank (GymVisual #17064, movement reference only; page not readable here, movement from the
-// name and standard coaching): a plank up-down combined with mountain climbers. From a forearm plank, plant the right hand
+// Mountain Climber and Dynamic Plank:
+// a plank up-down combined with mountain climbers. From a forearm plank, plant the right hand
 // and press up, then the left, to a high plank; drive the right knee in toward the chest and back, then the left (one
 // climber each side); lower to the right forearm, then the left. The second round leads with the left arm. Feet planted
 // except for the driving leg (contact weight 0, FK channels). Built from author-elbow-up-and-down-dynamic-plank.js (the
@@ -15,7 +15,7 @@ const K = require('./families/b8-24');
 const bothM = K.both;
 const ID = 'mountain-climber-and-dynamic-plank';
 const meta = K.meta({
-  id: ID, name: 'Mountain Climber and Dynamic Plank', url: 'https://gymvisual.com/videos/17064-mountain-climber-and-dynamic-plank-female.html',
+  id: ID, name: 'Mountain Climber and Dynamic Plank', url: '',
   aliases: ['Plank up-down with mountain climbers', 'Commando plank to mountain climber', 'Up-down plank climber combo'], bodyPart: 'Waist (abdominals)', secondary: ['Shoulders', 'Upper arms (triceps)', 'Hips (hip flexors)'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Compound (plank up-down plus alternating knee drives)', side: 'bilateral', laterality: 'Bilateral, alternating lead', difficulty: 'Intermediate', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 40, pitch: 20, label: '3/4' } },
   muscles: { target: ['core', ...bothM('obliques')], synergist: bothM('triceps', 'ant_deltoid', 'hip_flexors'), stabilizer: bothM('serratus', 'pec', 'glute_max', 'quads') },

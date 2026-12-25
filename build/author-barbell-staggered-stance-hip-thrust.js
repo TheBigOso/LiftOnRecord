@@ -1,5 +1,5 @@
-// Barbell Staggered Stance Hip Thrust (GymVisual #18318, movement reference only; page not readable here, movement from the
-// name and standard coaching): the barbell hip thrust with the feet staggered: the right (working) foot flat under the knee,
+// Barbell Staggered Stance Hip Thrust:
+// the barbell hip thrust with the feet staggered: the right (working) foot flat under the knee,
 // the left foot set about 20 cm further forward so that leg is straighter and assists less (about a 70/30 split). Shoulder
 // blades on the edge of a 42 cm bench, a loaded barbell across the hip crease held by both hands just outside the hips.
 // The trunk pivots on the bench edge: hips drop, then drive up mainly through the right heel until the trunk is level;
@@ -13,7 +13,7 @@ const G = require('./families/gear-g3attach');
 const EQ = require('./families/equip');
 const BB = require('./families/barbell');
 const meta = G.meta({
-  id: 'barbell-staggered-stance-hip-thrust', name: 'Barbell Staggered Stance Hip Thrust', url: 'https://gymvisual.com/videos/18318-barbell-staggered-stance-hip-thrust.html',
+  id: 'barbell-staggered-stance-hip-thrust', name: 'Barbell Staggered Stance Hip Thrust', url: '',
   aliases: ['Staggered-stance barbell hip thrust', 'Split-stance hip thrust', 'Kickstand barbell hip thrust (feet flat)'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Quadriceps', 'Adductors'], equipment: ['Barbell', 'Flat bench'],
   mechanics: 'Compound (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: G.both('glute_max'), synergist: [...G.both('glute_med'), ...G.both('hamstrings'), ...G.both('quads')], stabilizer: ['core', ...G.both('spinal_extensors'), ...G.both('adductors'), ...G.both('forearm_flexors')], lengthened: G.both('hip_flexors') },

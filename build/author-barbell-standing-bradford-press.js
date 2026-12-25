@@ -1,5 +1,5 @@
-// Barbell Standing Bradford Press (GymVisual #25317; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width and planted, knees soft. Overhand grip wider than the shoulders (64 cm
+// Barbell Standing Bradford Press:
+// standing tall, feet about hip width and planted, knees soft. Overhand grip wider than the shoulders (64 cm
 // between the handle centres). The bar starts at the front of the shoulders, is pressed just high enough to clear the head
 // (elbows stay bent), lowered behind the neck toward the upper traps, then pressed back over the head to the front, never
 // locking out. b8-41.js bradford (half-ellipse bar path solved for head clearance; both hands on the bar via

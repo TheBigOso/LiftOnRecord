@@ -1,4 +1,4 @@
-// Cable Standing Fly (GymVisual, Cable Standing Fly; movement reference only, the page could not be read): standing
+// Cable Standing Fly: standing
 // between two cable towers, feet about hip width (planted leg contacts), knees soft, trunk leaning slightly forward. One
 // D-handle in each hand, each on its own cable from its own pulley a little above shoulder height (tower_r on the right,
 // tower_l on the left, both slightly behind the shoulders). Neutral grip (handle vertical, palms facing each other in front).

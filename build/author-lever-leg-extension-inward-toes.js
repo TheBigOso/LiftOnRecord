@@ -1,4 +1,4 @@
-// Lever Leg Extension (Inward Toes) (GymVisual; movement reference only, the page could not be read): the seated lever leg
+// Lever Leg Extension (Inward Toes): the seated lever leg
 // extension (prop kind 'lever_machine', type leg_extension, pivot on the knee axis, roller on the front of the lower shins,
 // hands on the side handles) with the toes turned in. The rig has no tibial rotation, so the toes turn in through hip
 // internal rotation that grows as the knees straighten (4 degrees with the knees bent, 14 degrees near straight), which

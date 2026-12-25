@@ -1,4 +1,4 @@
-// Dead Bug (GymVisual #027612). Bilateral: supine, low back flat, arms straight up over the shoulders, hips and knees at
+// Dead Bug. Bilateral: supine, low back flat, arms straight up over the shoulders, hips and knees at
 // 90 degrees (tabletop). The right arm reaches overhead while the left leg straightens toward the floor, both stopping just
 // above the mat; return; then the left arm and right leg. No planted contacts: the pelvis and trunk stay still on the mat.
 const L = require('./lib');

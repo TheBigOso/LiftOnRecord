@@ -1,4 +1,4 @@
-// Lever Bicep Curl (GymVisual animated GIF; movement reference only, the page could not be read): seated arm-curl machine
+// Lever Bicep Curl: seated arm-curl machine
 // (prop kind 'lever_machine', type chest_press re-fitted: no back pad, a sloped arm pad in front of the chest, one lever per
 // side with a handle). The backs of the upper arms rest on the pad sloping about 40 degrees down and forward; each lever
 // pivot is put on the elbow joint, so the handle swings about the elbow with the forearm. Palms up. From the arms nearly

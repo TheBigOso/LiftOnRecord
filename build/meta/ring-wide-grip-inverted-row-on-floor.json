@@ -7,14 +7,6 @@
    "Low ring wide row",
    "Ring inverted row, wide grip"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15634",
-   "title": "Ring Wide Grip Inverted Row on floor",
-   "url": "https://gymvisual.com/videos/15634-ring-wide-grip-inverted-row-on-floor-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (upper back, lats)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15634, Ring Wide Grip Inverted Row on floor, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15634-ring-wide-grip-inverted-row-on-floor-male.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

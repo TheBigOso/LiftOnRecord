@@ -1,4 +1,4 @@
-// Standing Wheel Rollout (GymVisual #9778; page not readable here, movement from the name and standard coaching). Standing
+// Standing Wheel Rollout. Standing
 // on the balls of the feet (heels raised, feet hip width, planted), folded at the hips with soft knees, hands on the ab
 // wheel's handles on the floor in front of the feet. Brace and roll the wheel forward: the legs tilt forward about the
 // planted feet and straighten, the hips open and the trunk lowers while the straight arms reach overhead, until the body
@@ -16,7 +16,7 @@ const K = require('./families/b4-shoulders3');
 const X = require('./families/b5-bbhinge');
 const FP = require('./families/b4-floorpush');
 const meta = require('./families/b8-28-meta').derive('wheel-rollout-with-wall-support', {
-  id: 'standing-wheel-rollout', name: 'Standing Wheel Rollout', url: 'https://gymvisual.com/videos/9778-standing-wheel-rollout.html',
+  id: 'standing-wheel-rollout', name: 'Standing Wheel Rollout', url: '',
   aliases: ['Standing ab wheel rollout', 'Ab wheel rollout from the feet', 'Standing ab roller'],
   ex: { bodyPart: 'Waist (abdominals, anti-extension)', equipment: ['Ab wheel'], difficulty: 'Advanced', secondaryBodyParts: ['Back (latissimus dorsi)', 'Hips (hip flexors)', 'Shoulders'],
     prescription: { sets: '2-4', reps: '3-8', tempo: 'About 2 s out, short hold, about 2 s back', frequency: '2 times a week', progression: 'Roll further out; pause at the far point' } },

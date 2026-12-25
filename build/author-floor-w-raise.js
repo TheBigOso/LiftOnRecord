@@ -1,4 +1,4 @@
-// Floor W Raise (GymVisual #25130; page not readable here, movement from the name and standard coaching): prone on a
+// Floor W Raise: prone on a
 // mat, forehead just off the mat. Elbows bent about 100 degrees with the upper arms about 55 degrees out from the sides
 // and the forearms angled up past the head, so the arms make a W; thumbs up. The shoulder blades squeeze back and down
 // and the elbows and hands lift off the mat together (prone W / external rotation with retraction), hold 2 s, lower.

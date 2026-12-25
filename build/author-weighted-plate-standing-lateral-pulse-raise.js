@@ -1,4 +1,4 @@
-// Weighted Plate Standing Lateral Pulse Raise (GymVisual #25629; page not read, movement from the name): standing tall,
+// Weighted Plate Standing Lateral Pulse Raise: standing tall,
 // feet hip width (planted), knees soft, a small weight plate (25 cm) pinched by the rim in each hand, arms at the sides,
 // elbows soft. The arms rise out to the sides in the scapular plane to about shoulder height, make four short pulses (down
 // about 15 degrees and back up), then lower slowly. Bilateral. Arm keys as author-dumbbell-lateral-raise.js (b3-shoulders

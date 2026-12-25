@@ -11,14 +11,6 @@
       "DB goblet squat",
       "Front-loaded dumbbell squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "176012",
-      "title": "Dumbbell Goblet Squat",
-      "url": "https://gymvisual.com/videos/9294-dumbbell-goblet-squat.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #176012, Dumbbell Goblet Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9294-dumbbell-goblet-squat.html"
-      },
       {
         "id": "collins2021",
         "title": "Collins, Klawitter, Waldera, Mahoney & Christensen 2021, differences in muscle activity and kinetics between the goblet squat and landmine squat in men and women (J Strength Cond Res 35(10):2661-2668)",

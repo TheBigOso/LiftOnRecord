@@ -11,14 +11,6 @@
       "Deficit split squat",
       "Dumbbell front-foot-elevated split squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "778412",
-      "title": "Dumbbell Split Squat Front Foot Elevated",
-      "url": "https://gymvisual.com/videos/18480-dumbbell-split-squat-front-foot-elevanted.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, step, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #778412, Dumbbell Split Squat Front Foot Elevated, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18480-dumbbell-split-squat-front-foot-elevanted.html"
-      },
       {
         "id": "song2023",
         "title": "Song et al. 2023, effects of step lengths on lower-extremity biomechanics during the split squat (Front Bioeng Biotechnol 11:1277493)",

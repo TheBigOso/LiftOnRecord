@@ -1,4 +1,4 @@
-// Dumbbell Forward Lunge Triceps Extension (GymVisual #3744; page not read, movement from the name): standing tall with one
+// Dumbbell Forward Lunge Triceps Extension: standing tall with one
 // dumbbell held overhead in both hands, palms up under the top plate (grip 'end', as the standing overhead triceps
 // extension). Step forward into the lunge of author-dumbbell-lunge.js (right foot lands heel first, back heel up, front knee
 // about 90 degrees, back knee just above the floor) with the arms straight overhead; in the bottom position bend the elbows
@@ -95,7 +95,7 @@ set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kn
 set('Elbow flexion', 'setup', `≈${Math.round(T.elbowOf(Ws, 'r'))}° overhead`); set('Elbow flexion', 'peak', `≈${Math.round(T.elbowOf(We, 'r'))}° at the bottom of the extension; dumbbell ${pr.head} cm behind the head at the closest`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wbt))}°`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, extension 1.2 s down and 1.0 s up, 2.0 s back to standing');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 let kneeMax = 0; for (const n in poses) kneeMax = Math.max(kneeMax, F.kneeOf(F.fk(poses[n]), 'r'), F.kneeOf(F.fk(poses[n]), 'l'));
 ex.checks.measure = Object.assign({}, ex.checks.measure);
 console.log(`Dumbbell Forward Lunge Triceps Extension: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(pr)}`);

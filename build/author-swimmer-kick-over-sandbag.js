@@ -1,4 +1,4 @@
-// Swimmer Kick over Sandbag (GymVisual #22548; page not readable here, movement from the name and standard coaching): lying
+// Swimmer Kick over Sandbag: lying
 // face down with the hips on a sandbag (src/gear/b7-29-sandbag.js, drawn on a stability_ball prop with params.shape
 // 'sandbag_b729'), forearms on the floor under the shoulders (hands planted), trunk level. The straight legs flutter up and
 // down in small alternating kicks from the hips (about 10 degrees above and below the line), toes pointed, like a swimmer's
@@ -10,7 +10,7 @@ const G = require('./families/gear-g3attach');
 
 const BH = 17, BL = 55, BD = 28;   // sandbag height, length (across the body) and depth (along the body), cm
 const meta = F.meta({
-  id: 'swimmer-kick-over-sandbag', name: 'Swimmer Kick over Sandbag', url: 'https://gymvisual.com/videos/22548-swimmer-kick-over-sandbag-male.html',
+  id: 'swimmer-kick-over-sandbag', name: 'Swimmer Kick over Sandbag', url: '',
   aliases: ['Prone flutter kicks over a sandbag', 'Sandbag-supported swimmer kicks', 'Prone hip extension flutter'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Lower back (erector spinae)'], equipment: ['Sandbag', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (alternating hip extension)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

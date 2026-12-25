@@ -12,14 +12,6 @@
       "W to Y press, seated",
       "Seated low-elbow dumbbell press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20733",
-      "title": "Dumbbell Seated W Press",
-      "url": "https://gymvisual.com/videos/20733-dumbbell-seated-w-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20733, Dumbbell Seated W Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20733-dumbbell-seated-w-press.html"
-      },
       {
         "id": "campos2020",
         "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

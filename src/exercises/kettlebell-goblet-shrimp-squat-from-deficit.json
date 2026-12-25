@@ -11,14 +11,6 @@
       "Kettlebell goblet shrimp squat on a step",
       "Elevated goblet shrimp squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25817",
-      "title": "Kettlebell Goblet Shrimp Squat from Deficit",
-      "url": "https://gymvisual.com/videos/25817-kettlebell-goblet-shrimp-squat-from-deficit.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25817, Kettlebell Goblet Shrimp Squat from Deficit, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25817-kettlebell-goblet-shrimp-squat-from-deficit.html"
-      },
       {
         "id": "muyor2020",
         "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

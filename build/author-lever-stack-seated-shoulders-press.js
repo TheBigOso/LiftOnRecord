@@ -1,4 +1,4 @@
-// Lever Stack Seated Shoulders Press (GymVisual #23994; movement reference only, the page could not be read): seated on a
+// Lever Stack Seated Shoulders Press: seated on a
 // selectorized shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral arms with a weight stack behind
 // the seat), back on the 8 degree pad, feet flat. Palms forward on horizontal handles: from beside the head at about chin
 // height the handles ride the lever arc up to the arms long overhead, then come back down. Bilateral, right arm solved on

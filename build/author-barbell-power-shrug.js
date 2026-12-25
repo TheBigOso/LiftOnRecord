@@ -1,5 +1,5 @@
-// Barbell Power Shrug (GymVisual #14151, movement reference only; page not readable here, movement from the name and
-// standard coaching): an explosive shrug from the hang. Standing with the bar at the thighs (overhand, 58 cm between the
+// Barbell Power Shrug:
+// an explosive shrug from the hang. Standing with the bar at the thighs (overhand, 58 cm between the
 // handle centres), feet hip width and planted; hinge and bend the knees until the bar is just above the knees (back flat,
 // shoulders over the bar), then drive the hips and knees through hard, rising onto the balls of the feet as the shoulders
 // shrug straight up (arms straight, no elbow bend), then settle back to the standing hang and lower under control. b6-02.js oly() kit
@@ -15,7 +15,7 @@ const W6 = require('./families/b6-02');
 const M8 = require('./families/b8-15');
 const ID = 'barbell-power-shrug';
 const meta = M8.derive({
-  id: ID, base: 'dumbbell-shrug', name: 'Barbell Power Shrug', url: 'https://gymvisual.com/animated-gifs/14151-barbell-power-shrug.html',
+  id: ID, base: 'dumbbell-shrug', name: 'Barbell Power Shrug', url: '',
   aliases: ['Power shrug', 'Hang power shrug', 'Explosive barbell shrug', 'Clean shrug'],
   phaseLabels: ['Stand at the hang', 'Dip to above the knees', 'Drive and shrug', 'Settle and reset', null],
   equipment: ['Barbell'], bodyPart: 'Back (upper trapezius)', secondaryBodyParts: ['Hips and thighs (hip and knee extension)', 'Calves', 'Lower back'], difficulty: 'Intermediate', mechanics: 'Compound (hip, knee and ankle extension with shoulder girdle elevation)', retime: [0.8, 1.8, 2.25, 3.6, 4.4],

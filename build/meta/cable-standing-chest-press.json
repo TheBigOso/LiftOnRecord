@@ -7,14 +7,6 @@
    "Standing cable press",
    "Cable chest press (standing)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "4353",
-   "title": "Cable Standing Chest Press",
-   "url": "https://gymvisual.com/videos/4353-cable-standing-chest-press.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read and the movement was taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Cable Standing Chest Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/4353-cable-standing-chest-press.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken and Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

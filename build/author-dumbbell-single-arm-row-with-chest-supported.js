@@ -1,12 +1,12 @@
-// Dumbbell Single Arm Row with Chest Supported (GymVisual #21318, page not readable here: movement from the name and
-// standard coaching). Adjustable bench at 40 degrees; straddle the seat, chest on the pad with the chin just over the top,
+// Dumbbell Single Arm Row with Chest Supported.
+// Adjustable bench at 40 degrees; straddle the seat, chest on the pad with the chin just over the top,
 // balls of the feet planted behind. The right arm hangs straight outside the pad holding one dumbbell (neutral grip) and
 // rows it to the lower ribs, elbow up and back close to the body, shoulder blade squeezing; pause; lower slowly. The free
 // left arm hangs still beside the pad. The chest stays on the pad. Authored right. Copied from the chest-supported
 // dumbbell row author with one dumbbell.
 const B8 = require('./families/b8-44');
 const meta = B8.meta({
-  id: 'dumbbell-single-arm-row-with-chest-supported', name: 'Dumbbell Single Arm Row with Chest Supported', url: 'https://gymvisual.com/videos/21318-dumbbell-single-arm-row-with-chest-supported.html',
+  id: 'dumbbell-single-arm-row-with-chest-supported', name: 'Dumbbell Single Arm Row with Chest Supported', url: '',
   aliases: ['Single-arm chest-supported dumbbell row', 'One-arm incline bench row', 'One-arm prone incline dumbbell row'],
   bodyPart: 'Back (lats, middle trapezius, rhomboids)', secondary: ['Rear deltoid', 'Biceps'], equipment: ['Dumbbell', 'Adjustable bench (40 degrees)'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension and scapular retraction)', plane: 'Sagittal',
@@ -83,7 +83,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [bench.prop, B.heldProp('r', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['pelvis', 'ankle_r', 'ankle_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen'] });
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);

@@ -1,4 +1,4 @@
-// Barbell Jerk Dip Squat (GymVisual #3388; page not readable here, movement from the name and standard coaching): the jerk
+// Barbell Jerk Dip Squat: the jerk
 // dip-and-drive drill. Bar in the front rack across the front delts (b5-extra frontRack fixed to the upper trunk; a full
 // grip a little wider than the shoulders, 56 cm between the hands, elbows forward), feet about hip width (ankle centres 30
 // cm apart), toes out 10 degrees, planted. A short, controlled dip straight down (knees about 58 degrees, the hips about 10 cm lower, trunk vertical,
@@ -30,7 +30,7 @@ ex.props = [RACK.prop()];
 let arms = { d: 1e9 };
 const sw = X.barSweep(ex, { grip: RACK.grip, skip: /^(hand|thumb|forearm)_|^deltoid_/, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W) => { const c = P5.shapesClear(W, ['upperarm_r', 'forearm_r'], ['thigh_r', 'quad_r', 'thigh_l', 'quad_l']); if (c.d < arms.d) arms = { d: +c.d.toFixed(2), a: c.a, b: c.b }; } });
 const rest = X.barSweep(ex, { grip: RACK.grip, n: 150 }).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');
 set('Knee flexion', 'setup', d(F.kneeOf(Wt, 'r'))); set('Knee flexion', 'peak', `${d(r.knee[1])}; hip joints ${r1(Wb.knee_r.p[1] - Wb.hip_r.p[1])} cm below the knee joints; ankle dorsiflexion ${d(r.dorsi)}`);

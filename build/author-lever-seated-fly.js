@@ -1,4 +1,4 @@
-// Lever Seated Fly (GymVisual; movement reference only, the page could not be read): seated fly machine with vertical
+// Lever Seated Fly: seated fly machine with vertical
 // handles (prop kind 'lever_machine', type pec_deck re-fitted with handles: two lever arms hanging from overhead axles),
 // back on the pad, feet flat. Arms level with the shoulders, elbows softly bent (15 degrees), palms forward on the vertical
 // handles; each axle is lined up over its shoulder joint, so the handles turn with the hands as the shoulders adduct

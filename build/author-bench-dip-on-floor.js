@@ -1,4 +1,4 @@
-// Bench Dip on Floor (GymVisual #005118; page not readable here, movement from the name and standard coaching): bench
+// Bench Dip on Floor: bench
 // dip with the feet on the floor and the legs straight (heels down, toes up; the knees-bent version is bench-dip):
 // palms on the edge of a flat 42 cm bench behind the hips, fingers forward (planted); lower until the upper arms are about
 // parallel to the floor, press up. Built by g3-benches.handsBehindDip (author-bench-dip.js scheme). Bilateral.

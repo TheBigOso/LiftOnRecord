@@ -1,4 +1,4 @@
-// Leg Extension Star Crunch (GymVisual #17422; page not readable here, movement from the name and standard coaching): the
+// Leg Extension Star Crunch: the
 // seated in-and-out with a star-shaped extension. Sitting on a mat leaning back on the hands (planted behind the hips),
 // knees pulled in to the chest with the feet hovering. Push both legs out long and wide into a V (a star with the arms
 // propping behind) just off the floor as the trunk leans back, then draw the knees back together and in while the trunk
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const G = require('./families/gear-g3attach');
 const M = require('./families/b8-26');
 const meta = G.meta({
-  id: 'leg-extension-star-crunch', name: 'Leg Extension Star Crunch', url: 'https://gymvisual.com/videos/17422-leg-extension-star-crunch-male.html',
+  id: 'leg-extension-star-crunch', name: 'Leg Extension Star Crunch', url: '',
   aliases: ['Seated star in-and-out', 'Wide leg extension crunch', 'Seated V-leg tuck crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Hip abductors and adductors', 'Obliques'], equipment: ['Mat'],
   mechanics: 'Compound (hip and trunk flexion with hip abduction)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['core', ...G.both('hip_flexors')], synergist: [...G.both('obliques'), ...G.both('quads'), ...G.both('glute_med'), ...G.both('adductors')], stabilizer: [...G.both('triceps'), ...G.both('post_deltoid')], lengthened: G.both('spinal_extensors') },
@@ -55,7 +55,7 @@ set('Knee flexion', 'setup', `≈${Math.round(H.kneeOf(Wr, 'r'))}°`); set('Knee
 set('Trunk', 'setup', `≈${Math.round(G.trunkLean(Wr))}° from vertical, spine curled`); set('Trunk', 'peak', `Leaned back ≈${Math.round(G.trunkLean(Wt))}°`);
 set('Tempo', 'setup', 'Tuck 0.8 s'); set('Tempo', 'peak', '1.4 s out, 0.4 s star, 1.4 s in');
 require('./families/b6-14').fitMeasure(ex, 'hipFlexion', 4);
-ex.exercise.reference.note = H.NOTE;
+
 console.log(`Leg Extension Star Crunch: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} footLow ${footLow.toFixed(1)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted hands slide'); process.exitCode = 1; }
 if (rep.floor < -0.5 || footLow < 1) { console.error('FAIL: legs touch the floor'); process.exitCode = 1; }

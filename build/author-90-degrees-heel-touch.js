@@ -1,4 +1,4 @@
-// 90 degrees Heel Touch (GymVisual 9306, movement reference only; page not readable at authoring time). Read here as the
+// 90 degrees Heel Touch. Read here as the
 // double-leg tabletop heel tap: supine on a mat, arms by the sides palms down (planted hands), hips and knees bent 90
 // degrees with the shins level. Keeping the knees at 90 degrees, both legs lower from the hips until the heels lightly
 // touch the mat, then the thighs return to vertical. Pelvis and upper back stay down. Bilateral.

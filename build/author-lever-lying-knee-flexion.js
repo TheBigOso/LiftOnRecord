@@ -1,4 +1,4 @@
-// Lever Lying Knee Flexion (GymVisual; movement reference only, the page could not be read): the lying leg curl. Face down
+// Lever Lying Knee Flexion: the lying leg curl. Face down
 // on a lying leg curl machine (prop kind 'lever_machine', type leg_curl_lying: a prone bench, a single lever on the knee
 // axis with a heel roller across both legs), knees just off the end of the pad, hands on the front handles beside the pad.
 // The lever pivot is put on the knee joint axis and the roller behind both lower calves, so it swings with the shins and

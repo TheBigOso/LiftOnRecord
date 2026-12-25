@@ -11,14 +11,6 @@
       "Lying wide-elbow dumbbell row",
       "Bench-supported rear delt row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5289",
-      "title": "Dumbbell Lying Rear Delt Row",
-      "url": "https://gymvisual.com/videos/5289-dumbbell-lying-rear-delt-row.html",
-      "listing": "Page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (rear deltoid)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual Dumbbell Lying Rear Delt Row, video page (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/5289-dumbbell-lying-rear-delt-row.html"
-      },
       {
         "id": "franke2015",
         "title": "de Azevedo Franke, Botton, Rodrigues, Pinto and Lima 2015, analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises (J Sports Med Phys Fitness 55(7-8):714-721)",

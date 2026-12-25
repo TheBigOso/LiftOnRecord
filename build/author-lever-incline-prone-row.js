@@ -1,4 +1,4 @@
-// Lever Incline Prone Row (GymVisual; movement reference only, the page could not be read): chest-supported incline row
+// Lever Incline Prone Row: chest-supported incline row
 // machine: face down on a 40 degree incline pad (body set-up of author-lever-lying-t-bar-row.js), overhand grip on the
 // horizontal handles of a plate-loaded iso-lateral lever (one arm per side, pivot ahead of the pad), a little wider than
 // the shoulders (handles 8 cm outside each shoulder joint). From the arms hanging straight the handles are rowed up along
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-incline-prone-row', name: 'Lever Incline Prone Row', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/23231-lever-incline-prone-row-male.html',
+  url: '',
   aliases: ['Chest-supported machine row, overhand grip', 'Incline lever row', 'Iso-lateral incline row, palms down'],
   set: {
     'exercise.equipment': ['Chest-supported incline row machine (incline chest pad, iso-lateral lever arms, horizontal handles)', 'Weight plates'],

@@ -1,4 +1,4 @@
-// Dumbbell Incline Shrug (GymVisual #1369; page not read, movement from the name): chest-supported on an adjustable bench
+// Dumbbell Incline Shrug: chest-supported on an adjustable bench
 // at 40 degrees, straddling the seat with the balls of the feet planted on the floor behind (same base as the
 // chest-supported row, b4-curls2 chestOnPad). The arms hang straight outside the pad with the dumbbells (neutral grip,
 // palms in). Only the shoulder girdle moves: the shoulder blades lift straight up along the trunk toward the ears
@@ -28,7 +28,7 @@ const keyframes = [{ t: 0, pose: 's0' }, { t: 0.7, pose: 's0' }, ...up.map((t, i
 const props = [bench.prop, B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['pelvis', 'ankle_r', 'ankle_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen'] });
 const W0 = L.fk(poses.s0, contacts), W1 = L.fk(poses.s3, contacts);

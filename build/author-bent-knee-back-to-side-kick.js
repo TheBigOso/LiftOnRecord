@@ -1,4 +1,4 @@
-// Bent Knee Back to Side Kick (GymVisual 10856, movement reference only; page not readable at authoring time). All fours
+// Bent Knee Back to Side Kick. All fours
 // on a mat (hands under the shoulders, knees under the hips; the bird dog base). With the right knee bent about 90
 // degrees the hip extends until the thigh is level (back kick, as the donkey kick), short squeeze; the knee returns under
 // the hip without touching down, then the bent leg lifts out to the side by hip abduction with the shin level (side kick,

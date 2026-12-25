@@ -1,4 +1,4 @@
-// Bear Plank Kickback (GymVisual #16120; page not readable here, movement from the name and standard coaching): bear plank
+// Bear Plank Kickback: bear plank
 // on a mat: hands under the shoulders, knees under the hips hovering about 4 cm off the mat, balls of the feet down with
 // the toes tucked, back flat (solved like prone.js allFours, with the knees lifted and the feet on their toes). The right
 // leg extends back and up until it is in line with the trunk (knee nearly straight), short squeeze, then returns to the

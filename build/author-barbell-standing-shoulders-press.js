@@ -1,5 +1,5 @@
-// Barbell Standing Shoulders Press (GymVisual #12798; page not readable here, movement from the name and standard
-// coaching): strict standing overhead press. Feet hip width, toes out 8 degrees, planted, knees straight the whole rep;
+// Barbell Standing Shoulders Press:
+// strict standing overhead press. Feet hip width, toes out 8 degrees, planted, knees straight the whole rep;
 // overhand grip just outside the shoulders (58 cm between the handle centres). The bar starts on the front of the shoulders
 // (forearms about vertical), is pressed straight up past the face (head back a little), finishes on locked arms over the
 // shoulders with a shrug, and is lowered back to the shoulders. b6-02.js oly() kit (both arms solved onto the bar at every

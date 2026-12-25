@@ -7,14 +7,6 @@
    "Lever single-leg squat (full depth)",
    "Yoke-loaded pistol squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22789",
-   "title": "Lever Pistol Squat",
-   "url": "https://gymvisual.com/videos/22789-lever-pistol-squat.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -170,11 +162,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22789, Lever Pistol Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22789-lever-pistol-squat.html"
-   },
    {
     "id": "muyor2020",
     "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

@@ -1,4 +1,4 @@
-// Resistance Band Standing Straight Arms Pulldown (GymVisual 23805; movement reference only, page not readable): standing
+// Resistance Band Standing Straight Arms Pulldown: standing
 // facing a pull-up bar, feet about hip width (planted leg contacts), knees soft and the hips back so the trunk leans about
 // 25 degrees forward with a flat back. A band is looped over the bar and held in both hands (two-hand band with one
 // anchor: a strand to each hand), overhand, about 40 cm between the hands. With the elbows fixed at a soft 12 degrees, the

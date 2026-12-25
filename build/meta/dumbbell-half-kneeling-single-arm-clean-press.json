@@ -7,14 +7,6 @@
    "Half-kneeling curl and press (one arm)",
    "Tall half-kneeling clean to press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22155",
-   "title": "Dumbbell Half Kneeling Single Arm Clean Press",
-   "url": "https://gymvisual.com/videos/22155-dumbbell-half-kneeling-single-arm-clean-press-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as a strict clean from the hang beside the down knee to the shoulder, then a press overhead, all without leaving the half-kneeling stance)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior and middle deltoid)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22155, Dumbbell Half Kneeling Single Arm Clean Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22155-dumbbell-half-kneeling-single-arm-clean-press-male.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

@@ -7,14 +7,6 @@
    "No-hands shrug (lever)",
    "Gripless machine shrug"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1371",
-   "title": "Lever Gripless Shrug",
-   "url": "https://gymvisual.com/videos/1371-lever-gripless-shrug.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper back (trapezius)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1371, Lever Gripless Shrug, video (movement reference)",
-    "url": "https://gymvisual.com/videos/1371-lever-gripless-shrug.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

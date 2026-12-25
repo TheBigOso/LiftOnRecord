@@ -1,4 +1,4 @@
-// Band Front Plank with Single Arm Pulldown (GymVisual #8955, movement reference only; the page could not be read): high plank on straight arms (left hand and both feet planted)
+// Band Front Plank with Single Arm Pulldown: high plank on straight arms (left hand and both feet planted)
 // facing a rack, the band looped low round the upright in front, a little to the right. The right hand holds the band, arm
 // reaching forward toward the upright; the straight arm pulls down and back in an arc (forward, out to the side above the
 // floor, back beside the hip) and reaches forward again, the body holding still on three points. Body: the authored plank

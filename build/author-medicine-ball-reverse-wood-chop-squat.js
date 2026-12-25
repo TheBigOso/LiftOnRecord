@@ -1,5 +1,5 @@
-// Medicine Ball Reverse Wood Chop Squat (GymVisual #3666, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): feet a little wider than shoulder width (planted). Squat down while
+// Medicine Ball Reverse Wood Chop Squat:
+// feet a little wider than shoulder width (planted). Squat down while
 // turning to the left so the medicine ball, held in both hands with the arms long, reaches low outside the left knee;
 // then drive up out of the squat while the ball sweeps diagonally up across the body to high above the right shoulder,
 // the trunk turning to the right (the reverse, low-to-high chop). Return the same way. Authored low-left to high-right;
@@ -9,7 +9,7 @@ const F = require('./families/b8-50');
 const { G } = F;
 const ID = 'medicine-ball-reverse-wood-chop-squat';
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Reverse Wood Chop Squat', url: 'https://gymvisual.com/animated-gifs/3666-medicine-ball-reverse-wood-chop-squat.html',
+  id: ID, name: 'Medicine Ball Reverse Wood Chop Squat', url: '',
   aliases: ['Low-to-high medicine ball chop with squat', 'Squat to diagonal lift', 'Medicine ball squat chop up'], bodyPart: 'Waist (obliques)', secondary: ['Quadriceps', 'Glutes', 'Shoulders'], equipment: ['Medicine ball'],
   mechanics: 'Compound (squat and rotation)', plane: 'Multiplanar', side: 'right', cam: 'front',
   muscles: { target: G.both('obliques'), synergist: [...G.both('quads'), ...G.both('glute_max'), ...G.both('ant_deltoid'), ...G.both('lat_deltoid')], stabilizer: ['core', ...G.both('spinal_extensors'), ...G.both('upper_traps')], lengthened: [] },

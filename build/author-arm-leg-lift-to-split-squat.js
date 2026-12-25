@@ -1,5 +1,5 @@
-// Arm Leg Lift to Split Squat (GymVisual #17511, movement reference only; page not readable, movement from the name and
-// standard coaching): a standing "bird dog" into a split squat. Standing on the right foot, the right arm reaches forward
+// Arm Leg Lift to Split Squat:
+// a standing "bird dog" into a split squat. Standing on the right foot, the right arm reaches forward
 // and up while the straight-ish left leg lifts back behind the body (trunk tipping slightly forward); hold briefly, then
 // lower the arm and set the left foot down far behind onto its ball and drop into a split squat (front knee about 90
 // degrees, back knee just above the floor); drive back up, swing the left leg back up into the arm-and-leg lift, and
@@ -13,7 +13,7 @@ const H = require('./families/hips');
 const M = require('./families/b8-54');
 const ID = 'arm-leg-lift-to-split-squat';
 const meta = M.meta({
-  id: ID, name: 'Arm Leg Lift to Split Squat', url: 'https://gymvisual.com/videos/17511-arm-leg-lift-to-split-squat-female.html',
+  id: ID, name: 'Arm Leg Lift to Split Squat', url: '',
   aliases: ['Standing bird dog to split squat', 'Arm and leg raise to reverse lunge', 'Balance reach to split squat'], bodyPart: 'Thighs', secondary: ['Hips', 'Shoulders', 'Waist'], side: 'right',
   difficulty: 'Intermediate', mechanics: 'Compound (single-leg balance with hip extension, then a split squat)', laterality: 'Unilateral (right leg in front; switch sides)', camera: 'threeQuarter',
   muscles: { target: ['quads_r', 'glute_max*'], synergist: ['hamstrings*', 'adductors_r', 'calves_r', 'ant_deltoid_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors*', 'obliques*', 'upper_traps_r'] },

@@ -1,5 +1,5 @@
-// Frog Crunch (GymVisual #18835; page not readable here, movement from the name and standard coaching, read as the frog
-// tuck crunch, the in-and-out partner of the existing butterfly-style frog-crunch module): supine on a mat, fingertips
+// Frog Crunch:
+// supine on a mat, fingertips
 // behind the head, elbows wide, shoulders curled just off the mat, legs long and hovering a hand's width above the mat
 // with the heels together. Pull the knees in toward the chest with the knees opening out (hips flexed, abducted and
 // turned out, heels together: the frog) while the upper trunk curls up to meet them, then press the legs back out long

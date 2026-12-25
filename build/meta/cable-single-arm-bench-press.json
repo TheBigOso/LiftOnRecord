@@ -7,14 +7,6 @@
    "Single-arm lying cable press",
    "Unilateral cable bench press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18697",
-   "title": "Cable Single Arm Bench Press",
-   "url": "https://gymvisual.com/videos/18697-cable-single-arm-bench-press.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18697, Cable Single Arm Bench Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18697-cable-single-arm-bench-press.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

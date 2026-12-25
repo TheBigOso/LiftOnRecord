@@ -1,4 +1,4 @@
-// Incline Hip Raise (GymVisual #20302; page not readable here, movement from the name and standard coaching): the bent-knee
+// Incline Hip Raise: the bent-knee
 // incline reverse crunch. Lying head-up on a 25-degree incline (gear pack decline_bench), hands gripping the roller behind
 // the head (planted), knees bent about 90 degrees with the feet just off the board. Draw the knees up over the hips, then
 // curl the hips off the board, knees toward the chest; lower the hips, then the legs, slowly. Built by

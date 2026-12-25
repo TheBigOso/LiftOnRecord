@@ -658,3 +658,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-23 (merging what he tried in Expo Go)
 - After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).
+
+## 2026-12-25 (chat, then a tap: the exercises are his own work)
+- Ryan: "The examples I gave you were from a website and you attached the website to the examples. Since we created them from a motion and put them in 3d these are mine and not something we barrowee because we build them one by one from scratch". Asked whether to take the GymVisual name and links out of the exercise library, he tapped "Yes, take them out". They come out of the exercise records, their source files and the scripts that build them. The list in `visual-catalog/` is not part of this. Later the same day, on the call: "we have a spreadsheet and we want to make sure that the links to the models are saved. They're just just for reference for the names." The names and links are kept in a spreadsheet in the project files, outside this public repo. (GYM-365)

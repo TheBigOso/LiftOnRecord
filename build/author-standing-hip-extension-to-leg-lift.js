@@ -1,5 +1,5 @@
-// Standing Hip Extension to Leg Lift (GymVisual #20579; page not readable here, movement from the name and standard
-// coaching): stand tall on the left leg (planted), hands on the hips. The straight right leg sweeps back into hip extension
+// Standing Hip Extension to Leg Lift:
+// stand tall on the left leg (planted), hands on the hips. The straight right leg sweeps back into hip extension
 // (about 18 degrees, trunk tipping forward only a little), pauses, then swings through and lifts forward to about 55
 // degrees of hip flexion with the knee straight, pauses, and returns under the hip with the toes just off the floor.
 // Authored on the right leg. Standing pose: gear-g3attach standLeg (left leg planted, hands on the hips).
@@ -8,7 +8,7 @@ const { L, r1, H } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'standing-hip-extension-to-leg-lift', name: 'Standing Hip Extension to Leg Lift', url: 'https://gymvisual.com/videos/20579-standing-hip-extension-to-leg-lift-male.html',
+  id: 'standing-hip-extension-to-leg-lift', name: 'Standing Hip Extension to Leg Lift', url: '',
   aliases: ['Standing leg swing back and front raise', 'Kickback to front leg lift', 'Standing hip extension and flexion'],
   bodyPart: 'Hips (glutes and hip flexors)', secondary: ['Thighs (quadriceps, hamstrings)', 'Core', 'Balance'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip extension and flexion)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

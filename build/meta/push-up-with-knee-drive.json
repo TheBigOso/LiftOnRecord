@@ -8,14 +8,6 @@
    "Push-up and mountain climber",
    "Plank push-up knee-in"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12376",
-   "title": "Push-up with Knee Drive",
-   "url": "https://gymvisual.com/animated-gifs/12376-push-up-with-knee-drive.html",
-   "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals) and chest",
   "secondaryBodyParts": [
@@ -182,11 +174,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12376, Push-up with Knee Drive, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12376-push-up-with-knee-drive.html"
-   },
    {
     "id": "kim2016",
     "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

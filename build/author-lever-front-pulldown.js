@@ -1,4 +1,4 @@
-// Lever Front Pulldown (GymVisual; movement reference only, the page could not be read): seated in a plate-loaded
+// Lever Front Pulldown: seated in a plate-loaded
 // iso-lateral pulldown (prop kind 'lever_machine', type pulldown: arms hanging from a pivot high behind the athlete), thighs
 // under the roller pad, feet flat. Palms forward on horizontal handles a little wider than the shoulders: from the arms
 // long overhead the handles ride the lever arc down and slightly back to beside the upper chest, then rise again.

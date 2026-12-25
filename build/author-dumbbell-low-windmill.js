@@ -1,5 +1,5 @@
-// Dumbbell Low Windmill (GymVisual 14327; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): the windmill with the weight in the LOW hand. Authored on the right: feet wider than
+// Dumbbell Low Windmill:
+// the windmill with the weight in the LOW hand. Authored on the right: feet wider than
 // the hips, both feet turned about 40 degrees to the right (planted); the dumbbell hangs in the right hand and the empty
 // left arm is locked straight up. Push the left hip out and back, hinge and side-bend to the right so the dumbbell slides
 // down the inside of the right leg toward the shin while the left arm stays vertical and the eyes stay on the top hand;
@@ -75,7 +75,6 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.6, pos
 const props = [B3.heldProp('r', 'handle')];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 { const pk = Math.max(poses.bottomHold.ch.hip_r.flex, poses.bottomHold.ch.hip_l.flex); ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk - 8), max: Math.ceil(pk + 4) }; }
 const armVert = (W) => V.angle(V.sub(W.wrist_l.p, W.shoulder_l.p), [0, 1, 0]);

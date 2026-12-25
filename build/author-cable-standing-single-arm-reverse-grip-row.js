@@ -1,4 +1,4 @@
-// Cable Standing Single Arm Reverse grip Row (GymVisual #23237, movement reference only; the page could not be read):
+// Cable Standing Single Arm Reverse grip Row:
 // standing facing a cable tower with the pulley at about waist height, feet hip width (planted leg contacts), knees bent
 // about 20 degrees, chest tall with a slight forward lean, braced and still. The right hand holds a D-handle with an
 // underhand grip (palm up). From the arm long toward the pulley (shoulder blade forward), the elbow drives straight back
@@ -16,7 +16,7 @@ const P = require('./families/b8-07');
 
 const ID = 'cable-standing-single-arm-reverse-grip-row';
 const meta = M.meta({
-  id: ID, name: 'Cable Standing Single Arm Reverse grip Row', url: 'https://gymvisual.com/videos/23237-cable-standing-single-arm-reverse-grip-row-male.html',
+  id: ID, name: 'Cable Standing Single Arm Reverse grip Row', url: '',
   aliases: ['One-arm underhand cable row', 'Standing single-arm supinated cable row', 'Single-arm reverse-grip cable row'], bodyPart: 'Back (latissimus dorsi)', secondary: ['Middle back (rhomboids, middle trapezius)', 'Biceps', 'Rear deltoid'], equipment: ['Cable machine (pulley at waist height)', 'D-handle'],
   mechanics: 'Compound (shoulder extension, elbow flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['lats_r'], synergist: ['rhomboids_midtrap_r', 'biceps_r', 'post_deltoid_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'quads_r', 'quads_l'], lengthened: ['lats_r'] },

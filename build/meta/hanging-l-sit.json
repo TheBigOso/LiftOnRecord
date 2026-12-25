@@ -7,14 +7,6 @@
    "L-hang",
    "Hanging L hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25633",
-   "title": "Hanging L Sit",
-   "url": "https://gymvisual.com/videos/25633-hanging-l-sit.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abs, hip flexors)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25633, Hanging L Sit, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25633-hanging-l-sit.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

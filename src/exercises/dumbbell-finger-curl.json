@@ -11,14 +11,6 @@
       "Dumbbell finger roll",
       "Finger roll"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "143712",
-      "title": "Dumbbell Finger Curls",
-      "url": "https://gymvisual.com/videos/19710-dumbbell-finger-curls.html",
-      "listing": "Video; data sheet: body part Forearms, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [],
@@ -134,11 +126,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #143712, Dumbbell Finger Curls, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19710-dumbbell-finger-curls.html"
-      },
       {
         "id": "odriscoll1992",
         "title": "O'Driscoll, Horii, Ness, Cahalan, Richards and An 1992, the relationship between wrist position, grasp size, and grip strength (J Hand Surg Am 17(1):169-177)",

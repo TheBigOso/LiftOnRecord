@@ -1,4 +1,4 @@
-// Cable Kneeling Rear Delt Row (with rope) (GymVisual #14308, movement reference only; the page could not be read): tall
+// Cable Kneeling Rear Delt Row (with rope): tall
 // kneeling on a mat facing a cable column (both knees down under the hips, toes tucked; planted leg contacts), trunk tall.
 // A rope runs from a pulley set at about shoulder height; the hands hold the rope ends with a neutral grip, thumbs up,
 // about 40 cm apart (kept constant: the hands stay on the rope ends). From the arms long toward the pulley (shoulder
@@ -18,7 +18,7 @@ const P = require('./families/b5-cablepush');
 const M = require('./families/b7-05');
 const ID = 'cable-kneeling-rear-delt-row-with-rope';
 const meta = M.meta({
-  id: ID, name: 'Cable Kneeling Rear Delt Row (with rope)', url: 'https://gymvisual.com/videos/14308-cable-kneeling-rear-delt-row-with-rope-male.html',
+  id: ID, name: 'Cable Kneeling Rear Delt Row (with rope)', url: '',
   aliases: ['Kneeling rope rear delt row', 'Tall-kneeling cable high row to the neck', 'Kneeling wide-elbow rope row'], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Biceps'], equipment: ['Cable machine (pulley at shoulder height)', 'Rope attachment', 'Mat'],
   mechanics: 'Compound (horizontal abduction, elbow flexion)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l'], synergist: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'infraspinatus_r', 'infraspinatus_l', 'biceps_r', 'biceps_l', 'lat_deltoid_r', 'lat_deltoid_l'], stabilizer: ['core', 'glute_max_r', 'glute_max_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

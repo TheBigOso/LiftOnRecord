@@ -15,7 +15,7 @@ const SPECS = {};
 /* ---------------- one-arm push press ---------------- */
 SPECS['kettlebell-one-arm-push-press'] = () => ({
   meta: {
-    id: 'kettlebell-one-arm-push-press', name: 'Kettlebell One Arm Push Press', url: 'https://gymvisual.com/videos/22213-kettlebell-one-arm-push-press.html',
+    id: 'kettlebell-one-arm-push-press', name: 'Kettlebell One Arm Push Press', url: '',
     aliases: ['Single-arm kettlebell push press', 'One-arm KB push press', 'Kettlebell push press (one arm)'],
     type: 'Power (lower-body-driven press)', bodyPart: 'Shoulders (front and side deltoids)', secondary: ['Upper arms (triceps)', 'Thighs (quadriceps)', 'Core'], equipment: KB1,
     difficulty: 'Intermediate', mechanics: 'Compound (dip and leg drive, then a press to lockout)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',
@@ -68,7 +68,7 @@ const kbHandle = [{ side: 'r', grip: 'handle', skip: SKR }];
 /* ---------------- one-arm clean ---------------- */
 SPECS['kettlebell-one-arm-clean'] = () => ({
   meta: base({
-    id: 'kettlebell-one-arm-clean', name: 'Kettlebell One Arm Clean', url: 'https://gymvisual.com/videos/22692-kettlebell-one-arm-clean.html',
+    id: 'kettlebell-one-arm-clean', name: 'Kettlebell One Arm Clean', url: '',
     aliases: ['Single-arm kettlebell clean', 'KB clean (one arm)', 'Kettlebell hang clean to rack'],
     type: 'Power (ballistic hip hinge to the rack)', bodyPart: 'Weightlifting (hips, back and shoulders)', secondary: ['Hips (glutes and hamstrings)', 'Shoulders', 'Forearms (grip)', 'Core'], equipment: KB1,
     mechanics: 'Compound (explosive hip extension, the bell pulled close and racked)',
@@ -94,7 +94,7 @@ SPECS['kettlebell-one-arm-clean'] = () => ({
 /* ---------------- one-arm clean and jerk ---------------- */
 SPECS['kettlebell-one-arm-clean-and-jerk'] = () => ({
   meta: base({
-    id: 'kettlebell-one-arm-clean-and-jerk', name: 'Kettlebell One Arm Clean and Jerk', url: 'https://gymvisual.com/videos/11492-kettlebell-one-arm-clean-and-jerk.html',
+    id: 'kettlebell-one-arm-clean-and-jerk', name: 'Kettlebell One Arm Clean and Jerk', url: '',
     aliases: ['Single-arm kettlebell clean and jerk', 'Kettlebell long cycle (one arm)', 'One-arm KB clean and jerk'],
     type: 'Power (Olympic-style kettlebell lift)', bodyPart: 'Weightlifting (whole body)', secondary: ['Hips (glutes and hamstrings)', 'Thighs (quadriceps)', 'Shoulders', 'Upper arms (triceps)', 'Core'], equipment: KB1, difficulty: 'Advanced',
     mechanics: 'Compound (clean to the rack, then dip, drive and re-dip under a locked arm)',
@@ -140,7 +140,7 @@ const pm = (extra = {}) => { const m = clone(PRESS_MUS); m.stabilizer = m.stabil
 
 SPECS['kettlebell-standing-bottoms-up-one-arm-shoulder-press'] = () => ({
   meta: base({
-    id: 'kettlebell-standing-bottoms-up-one-arm-shoulder-press', name: 'Kettlebell Standing Bottoms-up One Arm Shoulder Press', url: 'https://gymvisual.com/videos/14310-kettlebell-standing-bottoms-up-one-arm-shoulder-press.html',
+    id: 'kettlebell-standing-bottoms-up-one-arm-shoulder-press', name: 'Kettlebell Standing Bottoms-up One Arm Shoulder Press', url: '',
     aliases: ['Standing bottoms-up kettlebell press', 'Bottoms-up KB press (standing)', 'Upside-down kettlebell shoulder press'],
     bodyPart: 'Shoulders (front and side deltoids)', secondary: ['Forearms (grip)', 'Upper arms (triceps)', 'Core'], equipment: KB1, mechanics: 'Compound (one-arm vertical press with the bell balanced upside down)',
     muscles: pm({ stabilizer: ['core', 'obliques*', 'forearm_flexors_r', 'infraspinatus_r', 'glute_max*'] }),
@@ -161,7 +161,7 @@ SPECS['kettlebell-standing-bottoms-up-one-arm-shoulder-press'] = () => ({
 const OH_FWD = { w: K.S([2, 48.6, 4]), elbow: K.S([2, 24.2, 6]), thumb: [0, 0, -1], elbowW: 1 };
 SPECS['kettlebell-one-arm-military-press-to-side'] = () => ({
   meta: base({
-    id: 'kettlebell-one-arm-military-press-to-side', name: 'Kettlebell One Arm Military Press To Side', url: 'https://gymvisual.com/videos/7168-kettlebell-one-arm-military-press-to-side.html',
+    id: 'kettlebell-one-arm-military-press-to-side', name: 'Kettlebell One Arm Military Press To Side', url: '',
     aliases: ['Kettlebell side military press', 'One-arm kettlebell press from the side of the shoulder', 'Kettlebell frontal-plane press'],
     bodyPart: 'Shoulders (side deltoid)', secondary: ['Upper arms (triceps)', 'Upper back (trapezius)', 'Core'], equipment: KB1, plane: 'Frontal', mechanics: 'Compound (one-arm press with the elbow out to the side)',
     muscles: pm({ target: ['lat_deltoid_r', 'ant_deltoid_r'], synergist: ['triceps_r', 'upper_traps_r', 'serratus_r'] }),
@@ -182,7 +182,7 @@ const ANG_MID = { w: K.S([26, 12, 8]), elbow: K.S([12, -10, 15]), thumb: [-1, 0,
 const ANG_TOP = { w: K.S([33, 35, 4]), elbow: K.S([16.5, 17.5, 6]), thumb: [-1, 0, 0], elbowW: 1 };
 SPECS['kettlebell-angled-press'] = () => ({
   meta: base({
-    id: 'kettlebell-angled-press', name: 'Kettlebell Angled Press', url: 'https://gymvisual.com/videos/6811-kettlebell-angled-press.html',
+    id: 'kettlebell-angled-press', name: 'Kettlebell Angled Press', url: '',
     aliases: ['Kettlebell incline-path press', 'One-arm kettlebell 45-degree press', 'Standing kettlebell angled shoulder press'],
     bodyPart: 'Shoulders (front deltoid)', secondary: ['Chest (upper pectoral)', 'Upper back (serratus)', 'Upper arms (triceps)', 'Core'], equipment: KB1, mechanics: 'Compound (one-arm press up and forward at about 45 degrees)',
     muscles: { target: ['ant_deltoid_r', 'pec_r'], synergist: ['triceps_r', 'serratus_r', 'lat_deltoid_r'], stabilizer: ['core', 'obliques*', 'forearm_flexors_r', 'spinal_extensors*'] },
@@ -201,7 +201,7 @@ SPECS['kettlebell-angled-press'] = () => ({
 
 SPECS['kettlebell-two-arm-military-press'] = () => ({
   meta: base({
-    id: 'kettlebell-two-arm-military-press', name: 'Kettlebell Two Arm Military Press', url: 'https://gymvisual.com/videos/13777-kettlebell-two-arm-military-press.html',
+    id: 'kettlebell-two-arm-military-press', name: 'Kettlebell Two Arm Military Press', url: '',
     aliases: ['Double kettlebell military press', 'Double KB strict press', 'Two-kettlebell overhead press'], laterality: 'Bilateral, symmetric', side: 'bilateral',
     bodyPart: 'Shoulders (front and side deltoids)', secondary: ['Upper arms (triceps)', 'Upper back (trapezius)', 'Core'], equipment: KB2, mechanics: 'Compound (two-arm strict vertical press)',
     muscles: { target: ['ant_deltoid*', 'lat_deltoid*'], synergist: ['triceps*', 'upper_traps*', 'serratus*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'forearm_flexors*'] },
@@ -220,7 +220,7 @@ SPECS['kettlebell-two-arm-military-press'] = () => ({
 
 SPECS['kettlebell-alternating-press'] = () => ({
   meta: base({
-    id: 'kettlebell-alternating-press', name: 'Kettlebell Alternating Press', url: 'https://gymvisual.com/videos/13772-kettlebell-alternating-press.html',
+    id: 'kettlebell-alternating-press', name: 'Kettlebell Alternating Press', url: '',
     aliases: ['Double kettlebell alternating press', 'Standing alternating KB press', 'Kettlebell seesaw press (standing)'], laterality: 'Bilateral, alternating', side: 'bilateral',
     bodyPart: 'Shoulders (front and side deltoids)', secondary: ['Upper arms (triceps)', 'Core (obliques)'], equipment: KB2, mechanics: 'Compound (one arm presses while the other holds the rack)',
     muscles: { target: ['ant_deltoid*', 'lat_deltoid*'], synergist: ['triceps*', 'upper_traps*', 'serratus*'], stabilizer: ['core', 'obliques*', 'spinal_extensors*', 'forearm_flexors*'] },
@@ -243,7 +243,7 @@ SPECS['kettlebell-alternating-press'] = () => ({
 /* ---------------- double alternating hang clean ---------------- */
 SPECS['kettlebell-double-alternating-hang-clean'] = () => ({
   meta: base({
-    id: 'kettlebell-double-alternating-hang-clean', name: 'Kettlebell Double Alternating Hang Clean', url: 'https://gymvisual.com/videos/14423-kettlebell-double-alternating-hang-clean.html',
+    id: 'kettlebell-double-alternating-hang-clean', name: 'Kettlebell Double Alternating Hang Clean', url: '',
     aliases: ['Alternating double kettlebell hang clean', 'Two-kettlebell alternating clean', 'KB alternating hang clean'], laterality: 'Bilateral, alternating', side: 'bilateral',
     type: 'Power (ballistic hip hinge to the rack)', bodyPart: 'Shoulders (and hips)', secondary: ['Hips (glutes and hamstrings)', 'Upper back (trapezius)', 'Forearms (grip)', 'Core'], equipment: KB2,
     mechanics: 'Compound (one bell cleaned from the hang while the other hangs, then the other side)',
@@ -280,7 +280,7 @@ TA.catch = TA.rack; TA.absorb = TA.rack; TA.rise = TA.rack;
 const FREE2 = { free: true, hold: 'pass', hang: true };
 SPECS['kettlebell-two-arm-clean'] = () => ({
   meta: base({
-    id: 'kettlebell-two-arm-clean', name: 'Kettlebell Two Arm Clean', url: 'https://gymvisual.com/videos/16015-kettlebell-two-arm-clean.html',
+    id: 'kettlebell-two-arm-clean', name: 'Kettlebell Two Arm Clean', url: '',
     aliases: ['Two-hand kettlebell clean', 'Kettlebell clean to chest (two hands)', 'Two-handed KB hang clean'], laterality: 'Bilateral, symmetric', side: 'bilateral',
     type: 'Power (ballistic hip hinge to the chest)', bodyPart: 'Shoulders (and hips)', secondary: ['Hips (glutes and hamstrings)', 'Upper back (trapezius)', 'Forearms (grip)', 'Core'], equipment: KB1, difficulty: 'Beginner',
     mechanics: 'Compound (explosive hip extension, the bell pulled close and caught at the chest with both hands)',
@@ -323,7 +323,7 @@ const swingKeys = () => [key('stand', 0, WB.wstand, SW.stand), { same: 'stand', 
   key('fall1', 1.85, WB.wrise, SW.rise, 1), key('hike2', 2.2, WB.wback, SW.hike, 1)];
 SPECS['kettlebell-snatch-and-swing'] = () => ({
   meta: base({
-    id: 'kettlebell-snatch-and-swing', name: 'Kettlebell Snatch and Swing', url: 'https://gymvisual.com/videos/17966-kettlebell-snatch-and-swing-male.html',
+    id: 'kettlebell-snatch-and-swing', name: 'Kettlebell Snatch and Swing', url: '',
     aliases: ['Kettlebell swing to snatch', 'One-arm swing and snatch combo', 'KB swing-snatch'],
     type: 'Power (ballistic hip hinge)', bodyPart: 'Hips (glutes and hamstrings)', secondary: ['Shoulders', 'Upper back (trapezius)', 'Forearms (grip)', 'Core'], equipment: KB1, difficulty: 'Advanced',
     mechanics: 'Compound (one-arm swing, then a swing that continues overhead into a snatch)',
@@ -359,7 +359,7 @@ SPECS['kettlebell-snatch-and-swing'] = () => ({
 /* ---------------- swing, clean, front squat, press ---------------- */
 SPECS['kettlebell-swing-clean-grip-front-squat-overhead-press'] = () => ({
   meta: base({
-    id: 'kettlebell-swing-clean-grip-front-squat-overhead-press', name: 'Kettlebell Swing Clean grip Front Squat Overhead Press', url: 'https://gymvisual.com/videos/18426-kettlebell-swing-clean-grip-front-squat-overhead-press-female.html',
+    id: 'kettlebell-swing-clean-grip-front-squat-overhead-press', name: 'Kettlebell Swing Clean grip Front Squat Overhead Press', url: '',
     aliases: ['Kettlebell swing, clean, squat and press complex', 'One-arm kettlebell complex (swing-clean-squat-press)', 'KB swing to rack squat and press'],
     type: 'Power and strength complex', bodyPart: 'Hips (glutes and hamstrings)', secondary: ['Thighs (quadriceps)', 'Shoulders', 'Core'], equipment: KB1, difficulty: 'Advanced',
     mechanics: 'Compound complex (one-arm swing, clean to the rack, front squat with the bell racked, strict press)',
@@ -399,7 +399,7 @@ SPECS['kettlebell-swing-clean-grip-front-squat-overhead-press'] = () => ({
 const lat = (x, sc, knee = 4) => ({ feet: flat, knee, pitch: 1, spine: { l5: 0, t12: 0, t6: 0, lat: x }, sc });
 SPECS['kettlebell-single-arm-side-press'] = () => ({
   meta: base({
-    id: 'kettlebell-single-arm-side-press', name: 'Kettlebell Single Arm Side Press', url: 'https://gymvisual.com/videos/21558-kettlebell-single-arm-side-press-male.html',
+    id: 'kettlebell-single-arm-side-press', name: 'Kettlebell Single Arm Side Press', url: '',
     aliases: ['Kettlebell side press', 'One-arm kettlebell lean-away press', 'KB side press'], plane: 'Frontal',
     bodyPart: 'Waist (obliques)', secondary: ['Shoulders', 'Upper arms (triceps)', 'Upper back (lats)'], equipment: KB1, mechanics: 'Compound (one-arm press while the trunk bends away from the bell)',
     muscles: { target: ['obliques*', 'lat_deltoid_r', 'ant_deltoid_r'], synergist: ['triceps_r', 'lats_r', 'serratus_r', 'upper_traps_r'], stabilizer: ['core', 'glute_med*', 'spinal_extensors*', 'forearm_flexors_r'] },
@@ -439,7 +439,7 @@ SPECS['kettlebell-bottoms-up-single-arm-overhead-carry'] = () => {
   const c = carry(A.bupTop, { sc: { protract: 0, elevate: 18 } });
   return {
     meta: base({
-      id: 'kettlebell-bottoms-up-single-arm-overhead-carry', name: 'Kettlebell Bottoms-up Single Arm Overhead Carry', url: 'https://gymvisual.com/videos/21316-kettlebell-bottoms-up-single-arm-overhead-carry.html',
+      id: 'kettlebell-bottoms-up-single-arm-overhead-carry', name: 'Kettlebell Bottoms-up Single Arm Overhead Carry', url: '',
       aliases: ['Bottoms-up kettlebell waiter walk', 'Bottoms-up overhead KB carry', 'Upside-down kettlebell overhead walk'], type: 'Strength (loaded carry)',
       bodyPart: 'Weightlifting (shoulder stability and core)', secondary: ['Shoulders (rotator cuff)', 'Forearms (grip)', 'Core (obliques)'], equipment: KB1, difficulty: 'Advanced', mechanics: 'Isometric arm hold while walking',
       muscles: { target: ['lat_deltoid_r', 'infraspinatus_r', 'forearm_flexors_r'], synergist: ['ant_deltoid_r', 'upper_traps_r', 'serratus_r', 'triceps_r'], stabilizer: ['core', 'obliques*', 'glute_med*', 'spinal_extensors*'] },
@@ -463,7 +463,7 @@ SPECS['kettlebell-unilateral-clean-grip-farmers-carry'] = () => {
   const c = carry(A.rack, { sc: { protract: 4, elevate: 6 } });
   return {
     meta: base({
-      id: 'kettlebell-unilateral-clean-grip-farmers-carry', name: 'Kettlebell Unilateral Clean Grip Farmers Carry', url: 'https://gymvisual.com/videos/24114-kettlebell-unilateral-clean-grip-farmers-carry-male.html',
+      id: 'kettlebell-unilateral-clean-grip-farmers-carry', name: 'Kettlebell Unilateral Clean Grip Farmers Carry', url: '',
       aliases: ['Single kettlebell rack carry', 'One-arm front rack carry', 'Kettlebell rack walk'], type: 'Strength (loaded carry)',
       bodyPart: 'Weightlifting (core and trunk stability)', secondary: ['Shoulders', 'Upper back', 'Core (obliques)'], equipment: KB1, difficulty: 'Beginner', mechanics: 'Isometric rack hold while walking',
       muscles: { target: ['obliques*', 'core'], synergist: ['ant_deltoid_r', 'biceps_r', 'upper_traps_r', 'lats_r'], stabilizer: ['glute_med*', 'spinal_extensors*', 'forearm_flexors_r', 'quads*'] },
@@ -495,7 +495,7 @@ const sqPhases = (cues) => [['setup', 'Stand', 0, 0.8, 'natural', 0.2, cues[0]],
   ['rise', 'Stand up', 3.2, 4.4, 'exhale', 0.75, cues[3]], ['reset', 'Reset', 4.4, 6.0, 'natural', 0.2, cues[4]]];
 SPECS['kettlebell-single-arm-squat-bilateral'] = () => ({
   meta: base({
-    id: 'kettlebell-single-arm-squat-bilateral', name: 'Kettlebell Single Arm Squat (Bilateral)', url: 'https://gymvisual.com/videos/21551-kettlebell-single-arm-squat-bilateral-male.html',
+    id: 'kettlebell-single-arm-squat-bilateral', name: 'Kettlebell Single Arm Squat (Bilateral)', url: '',
     aliases: ['Single kettlebell front rack squat', 'One-arm racked kettlebell squat', 'Offset kettlebell rack squat'],
     bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core (obliques)'], equipment: KB1, mechanics: 'Compound (two-leg squat with one bell racked)',
     muscles: { target: ['quads*', 'glute_max*'], synergist: ['adductors*', 'hamstrings*', 'calves*'], stabilizer: ['core', 'obliques*', 'spinal_extensors*', 'ant_deltoid_r', 'biceps_r'] },
@@ -519,7 +519,7 @@ SPECS['kettlebell-single-arm-squat-bilateral'] = () => ({
 
 SPECS['kettlebell-one-arm-overhead-squat'] = () => ({
   meta: base({
-    id: 'kettlebell-one-arm-overhead-squat', name: 'Kettlebell One Arm Overhead Squat', url: 'https://gymvisual.com/videos/11629-kettlebell-one-arm-overhead-squat.html',
+    id: 'kettlebell-one-arm-overhead-squat', name: 'Kettlebell One Arm Overhead Squat', url: '',
     aliases: ['Single-arm kettlebell overhead squat', 'One-arm KB overhead squat', 'Kettlebell waiter squat'], difficulty: 'Advanced',
     bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders (stability)', 'Core'], equipment: KB1, mechanics: 'Compound (two-leg squat with one bell locked out overhead)',
     muscles: { target: ['quads*', 'glute_max*'], synergist: ['adductors*', 'hamstrings*', 'lat_deltoid_r', 'upper_traps_r'], stabilizer: ['core', 'obliques*', 'spinal_extensors*', 'triceps_r', 'infraspinatus_r', 'serratus_r'] },
@@ -551,7 +551,7 @@ SPECS['kettlebell-one-arm-overhead-squat'] = () => ({
 /* ---------------- variants captured from existing authors (build/families/b7-09.js capture / mkMeta / rebase) ---------------- */
 const fs = require('fs'), path = require('path');
 const srcMeta = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, `../meta/${id}.json`), 'utf8'));
-const rewrite = (m) => { fs.writeFileSync(path.join(__dirname, `../meta/${m.exercise.id}.json`), JSON.stringify(m, null, 1)); return m; };
+const rewrite = (m) => { fs.writeFileSync(path.join(__dirname, `../meta/${m.exercise.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); return m; };
 const bothSides = (m, classes = ['target', 'synergist', 'stabilizer']) => {
   const e = m.exercise;
   for (const c of classes) for (const id of [...(e.muscles[c] || [])]) if (/_r$/.test(id)) { const l = id.replace(/_r$/, '_l'); if (!Object.values(e.muscles).flat().includes(l)) e.muscles[c].push(l); }
@@ -562,7 +562,7 @@ const bothSides = (m, classes = ['target', 'synergist', 'stabilizer']) => {
 
 SPECS['kettlebell-seated-two-arm-military-press'] = () => ({
   mk: () => bothSides(K.D.mkMeta('kettlebell-seated-press', {
-    id: 'kettlebell-seated-two-arm-military-press', name: 'Kettlebell Seated Two Arm Military Press', url: 'https://gymvisual.com/videos/13797-kettlebell-seated-two-arm-military-press.html',
+    id: 'kettlebell-seated-two-arm-military-press', name: 'Kettlebell Seated Two Arm Military Press', url: '',
     aliases: ['Seated double kettlebell press', 'Seated double KB military press', 'Seated two-kettlebell overhead press'],
     exercise: { equipment: ['Kettlebells (2)', 'Flat bench'], laterality: 'Bilateral, symmetric', authoredSide: 'bilateral', mechanics: 'Compound (two-arm seated vertical press)' },
     labels: ['Seated, both bells racked', 'Press both', 'Lockout', 'Lower both', 'Reset'],
@@ -584,7 +584,7 @@ SPECS['kettlebell-seated-two-arm-military-press'] = () => ({
 
 SPECS['kettlebell-one-arm-row'] = () => ({
   mk: () => K.D.mkMeta('one-arm-dumbbell-row', {
-    id: 'kettlebell-one-arm-row', name: 'Kettlebell One Arm Row', url: 'https://gymvisual.com/videos/7250-kettlebell-one-arm-row.html',
+    id: 'kettlebell-one-arm-row', name: 'Kettlebell One Arm Row', url: '',
     aliases: ['Single-arm kettlebell row', 'One-arm bench-supported KB row', 'Kettlebell bent-over row (one arm)'],
     exercise: { equipment: ['Kettlebell', 'Flat bench'] },
     labels: ['Knee and hand on the bench', 'Row', 'Squeeze', 'Lower slowly', 'Arm straight'],
@@ -612,7 +612,7 @@ function altMeta(srcId, ov) {
 }
 SPECS['kettlebell-alternating-row'] = () => ({
   mk: () => altMeta('dumbbell-bent-over-row', {
-    id: 'kettlebell-alternating-row', name: 'Kettlebell Alternating Row', url: 'https://gymvisual.com/videos/13774-kettlebell-alternating-row.html',
+    id: 'kettlebell-alternating-row', name: 'Kettlebell Alternating Row', url: '',
     aliases: ['Alternating bent-over kettlebell row', 'Double kettlebell alternating row', 'KB alternating bent-over row'],
     exercise: { equipment: ['Kettlebells (2)'], laterality: 'Bilateral, alternating', authoredSide: 'bilateral' },
     labels: ['Hinge, bells hanging', 'Row', 'Squeeze', 'Lower slowly', 'Arms straight'],
@@ -633,7 +633,7 @@ SPECS['kettlebell-alternating-row'] = () => ({
 
 SPECS['kettlebell-incline-alternate-curl'] = () => ({
   mk: () => altMeta('dumbbell-incline-curl', {
-    id: 'kettlebell-incline-alternate-curl', name: 'Kettlebell Incline Alternate Curl', url: 'https://gymvisual.com/videos/16941-kettlebell-incline-alternate-curl.html',
+    id: 'kettlebell-incline-alternate-curl', name: 'Kettlebell Incline Alternate Curl', url: '',
     aliases: ['Incline alternating kettlebell curl', 'Seated incline KB curl, alternating', 'Kettlebell incline bench curl (alternate arms)'],
     exercise: { equipment: ['Kettlebells (2)', 'Adjustable bench (incline)'], laterality: 'Bilateral, alternating', authoredSide: 'bilateral' },
     labels: ['Arms hanging behind the trunk', 'Curl', 'Squeeze', 'Lower slowly', 'Pause in the stretch'],

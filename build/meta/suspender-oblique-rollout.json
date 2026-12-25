@@ -7,14 +7,6 @@
    "TRX oblique rollout",
    "Diagonal suspension fallout"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16262",
-   "title": "Suspender Oblique Rollout",
-   "url": "https://gymvisual.com/videos/16262-suspender-oblique-rollout-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored facing away from a suspension anchor, a handle in each hand, leaning forward on the balls of the feet with the body straight; keeping the arms straight, the handles sweep forward and up diagonally to the right of the head as the body falls forward in one line, then press down to return (the player mirrors the other side))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16262, Suspender Oblique Rollout, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16262-suspender-oblique-rollout-female.html"
-   },
    {
     "id": "mcgill2010",
     "title": "McGill, McDermott and Fenwick 2009, comparison of different strongman events: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(4):1148-1161)",

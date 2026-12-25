@@ -1,4 +1,4 @@
-// Band Standing Single Arm Wide Row (GymVisual #25323, movement reference only; the page could not be read): staggered
+// Band Standing Single Arm Wide Row: staggered
 // stance facing a rack, left foot forward, knees soft (planted leg contacts), left hand on the hip. The band is looped round
 // the upright in line with the right shoulder at shoulder height. From the arm straight forward (palm down) the elbow pulls
 // out and back at shoulder height (upper arm about 85 degrees from the trunk) until it is level with the trunk, the forearm

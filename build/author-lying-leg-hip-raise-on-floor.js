@@ -1,5 +1,5 @@
-// Lying Leg Hip Raise on Floor (GymVisual #7579; page not readable here, movement from the name: the floor version of
-// the lying leg-hip raise). Bilateral: supine on a mat, arms by the sides palms down (planted hands), legs straight and
+// Lying Leg Hip Raise on Floor.
+// Bilateral: supine on a mat, arms by the sides palms down (planted hands), legs straight and
 // together, heels hovering just off the mat. Raise the straight legs to vertical, then keep going by curling the pelvis
 // up off the mat so the feet drive toward the ceiling and slightly back over the chest; pause, roll the pelvis down
 // slowly, then lower the straight legs back to the hover. The upper back, shoulders and head stay on the mat (the pelvis

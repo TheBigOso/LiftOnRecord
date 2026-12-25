@@ -8,14 +8,6 @@
    "Dumbbell pronation, side lying",
    "Lying pronator lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1848",
-   "title": "Dumbbell Lying Pronation",
-   "url": "https://gymvisual.com/animated-gifs/1848-dumbbell-lying-pronation.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (pronators)",
   "secondaryBodyParts": [
@@ -140,11 +132,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1848, Dumbbell Lying Pronation, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/1848-dumbbell-lying-pronation.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

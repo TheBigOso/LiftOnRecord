@@ -1,4 +1,4 @@
-// Cable Forward Raise (GymVisual 5009; movement reference only, page not readable): standing tall facing away from a low
+// Cable Forward Raise: standing tall facing away from a low
 // pulley set behind and out to the right, feet hip width (planted leg contacts), knees soft, left hand on the hip. The
 // right hand holds a D-handle in front of the right thigh, palm back; with the elbow soft and fixed the arm rises
 // straight forward to shoulder height (palm down) and lowers along the same arc. Authored right (the player mirrors it).

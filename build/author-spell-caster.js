@@ -1,4 +1,4 @@
-// Spell Caster (GymVisual #8756; page not readable here, movement from the name and standard coaching): stand with the
+// Spell Caster: stand with the
 // feet wide, a dumbbell in each hand (palms in). Start with both dumbbells beside the left hip, trunk turned to the
 // left; keeping the arms long, swing both dumbbells up and across the body to the right side at about shoulder height,
 // turning the trunk and hips to the right (thumbs end up, the dumbbells side by side); pause; sweep them back down to the
@@ -12,7 +12,7 @@ const DBH = require('./families/dumbbell');
 const BL = require('./families/b3-legs');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'spell-caster', name: 'Spell Caster', url: 'https://gymvisual.com/videos/8756-spell-caster.html',
+  id: 'spell-caster', name: 'Spell Caster', url: '',
   aliases: ['Dumbbell spell caster', 'Dumbbell hip-to-shoulder rotational swing', 'Two-dumbbell cross-body sweep'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: ['Shoulders (front deltoid)', 'Hips (glutes)', 'Upper back'], equipment: ['Dumbbell (two, light)'], difficulty: 'Intermediate',
   mechanics: 'Compound (rotation with straight arms)', plane: 'Multiplanar', laterality: 'One side per set (the player mirrors)', side: 'right',

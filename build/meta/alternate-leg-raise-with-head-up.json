@@ -7,14 +7,6 @@
    "Crunch-hold alternating leg raise",
    "Head-up scissor leg raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9282",
-   "title": "Alternate Leg Raise with Head-up",
-   "url": "https://gymvisual.com/videos/9282-alternate-leg-raise-with-head-up.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors) and waist",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 9282, Alternate Leg Raise with Head-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9282-alternate-leg-raise-with-head-up.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,4 +1,4 @@
-// Hanging Half Windmill (GymVisual #16201; page not readable here, movement from the name and standard coaching): dead
+// Hanging Half Windmill: dead
 // hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. Raise the straight legs to
 // about level, then sweep them as one piece in a half arc to the right (pelvis turning and the right side shortening),
 // back through the centre and to the left, under control; lower to a still hang. A half-range windshield wiper done at
@@ -10,7 +10,7 @@ const C = require('./families/b8-62');
 
 const ID = 'hanging-half-windmill';
 const meta = F.meta({
-  id: ID, name: 'Hanging Half Windmill', url: 'https://gymvisual.com/videos/16201-hanging-half-windmill.html',
+  id: ID, name: 'Hanging Half Windmill', url: '',
   aliases: ['Hanging half windshield wiper', 'Hanging leg sweep', 'Hanging side-to-side leg swing'], bodyPart: 'Waist (obliques, abs)', secondary: ['Hip flexors', 'Forearms (grip)', 'Lats and shoulders (hang)'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (trunk rotation and side bend with the hips held flexed in a hang)', plane: 'Transverse', side: 'bilateral', cam: 'front',
   muscles: { target: F.both('obliques'), synergist: ['core', ...F.both('hip_flexors')], stabilizer: F.both('lats', 'forearm_flexors', 'rhomboids_midtrap', 'serratus', 'quads', 'adductors'), lengthened: [] },

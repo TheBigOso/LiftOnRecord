@@ -2,7 +2,7 @@
 // exercise below (or only the ids given), each derived from the closest authored model's meta (b8-04.js derive) with the
 // names, reference, muscles and coaching text replaced; the authors fill the kinematics setup / peak values.
 const { derive, both } = require('./b8-04');
-const U = (s) => `https://gymvisual.com/${s}.html`;
+const U = (s) => '';
 const act = (muscles, pts) => { const o = {}; for (const m of muscles) o[m] = pts.map((p) => p.slice()); return o; };
 const cue = (id, phase, text) => ({ id, phase, text });
 const mis = (id, mistake, fix) => ({ id, mistake, fix });

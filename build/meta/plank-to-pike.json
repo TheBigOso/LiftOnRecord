@@ -7,14 +7,6 @@
    "Plank pike-up",
    "Plank to downward dog (strength)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11030",
-   "title": "Plank to Pike",
-   "url": "https://gymvisual.com/videos/11030-plank-to-pike.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -154,13 +146,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11030, Plank to Pike, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11030-plank-to-pike.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or giving-way occurs.",

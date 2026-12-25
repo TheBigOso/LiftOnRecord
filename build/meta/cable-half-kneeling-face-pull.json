@@ -7,14 +7,6 @@
    "Kneeling face pull",
    "Half-kneeling high cable face pull"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18427",
-   "title": "Cable Half Kneeling Face Pull",
-   "url": "https://gymvisual.com/videos/18427-cable-half-kneeling-face-pull.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the movement was taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid, rotator cuff)",
   "secondaryBodyParts": [
@@ -175,11 +167,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Cable Half Kneeling Face Pull, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18427-cable-half-kneeling-face-pull.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

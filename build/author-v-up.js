@@ -1,4 +1,4 @@
-// V-up (GymVisual #362212, V-up male). Bilateral: lying flat on a mat, legs straight and together, arms straight overhead
+// V-up. Bilateral: lying flat on a mat, legs straight and together, arms straight overhead
 // on the mat. Lift the arms, trunk and legs together, folding at the hips to balance on the buttocks with the hands
 // reaching toward the shins; lower both ends under control back to the long lying position.
 const L = require('./lib');

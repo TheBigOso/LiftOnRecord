@@ -7,14 +7,6 @@
    "Standing cable rear delt fly",
    "Cable crossover rear delt fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5008",
-   "title": "Cable Cross over Revers Fly",
-   "url": "https://gymvisual.com/videos/5008-cable-cross-over-revers-fly.html",
-   "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (standing between crossover towers, cables crossed in front at shoulder height, arms sweep out to a T).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5008, Cable Cross over Revers Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5008-cable-cross-over-revers-fly.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

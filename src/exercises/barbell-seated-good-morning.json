@@ -11,14 +11,6 @@
       "Barbell seated good morning",
       "Seated barbell hip hinge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "title": "Barbell Seated Good morning",
-      "url": "https://gymvisual.com/videos/5002-barbell-seated-good-morning.html",
-      "productRef": "5002",
-      "listing": "Video (title from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement is taken from the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Lower back (spinal erectors)",
     "secondaryBodyParts": [
@@ -198,11 +190,6 @@
       "lats_l": "Pull the bar down into the back."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Seated Good morning, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5002-barbell-seated-good-morning.html"
-      },
       {
         "id": "vigotsky2015",
         "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)",

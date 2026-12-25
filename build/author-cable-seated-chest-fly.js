@@ -1,4 +1,4 @@
-// Cable Seated Chest Fly (GymVisual #18682, movement reference only; the page could not be read): seated upright on an
+// Cable Seated Chest Fly: seated upright on an
 // adjustable bench (back pad at about 85 degrees, back on the pad, feet flat; planted leg contacts) placed midway between
 // two cable towers with the pulleys at about shoulder height. A D-handle in each hand. From the arms open wide, a little
 // behind the shoulder line (stretch across the chest), the arms hug forward on a wide horizontal arc with a soft fixed
@@ -15,7 +15,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-seated-chest-fly';
 const meta = M.meta({
-  id: ID, name: 'Cable Seated Chest Fly', url: 'https://gymvisual.com/videos/18682-cable-seated-chest-fly.html',
+  id: ID, name: 'Cable Seated Chest Fly', url: '',
   aliases: ['Seated cable fly', 'Seated cable pec fly (bench between towers)', 'Back-supported cable chest fly'], bodyPart: 'Chest (pectoralis major)', secondary: ['Front of the shoulders', 'Biceps (isometric)'], equipment: ['Cable crossover (pulleys at shoulder height)', 'D-handle x2', 'Adjustable bench (upright)'],
   mechanics: 'Isolation (shoulder horizontal adduction)', plane: 'Transverse', side: 'bilateral', cam: 'top',
   muscles: { target: ['pec_r', 'pec_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'serratus_r', 'serratus_l'], stabilizer: ['biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l', 'core'], lengthened: ['pec_r', 'pec_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

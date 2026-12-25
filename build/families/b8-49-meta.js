@@ -1,6 +1,6 @@
 // Meta specs for package b8-49 (suspension straps, rings, balls). write(id) builds build/meta/<id>.json with the
 // g3-meta generator (reference block, activation curves, camera, checks) and returns it; the authors fill in the
-// measured kinematics rows. Sources are reused by id from metas already in the repo. GymVisual is a movement reference
+// measured kinematics rows. Sources are reused by id from metas already in the repo. movement reference is a movement reference
 // only: no page could be read from this environment, so every movement follows the exercise name and standard coaching.
 const GM = require('./g3-meta');
 
@@ -13,7 +13,7 @@ const NOTES = {
   calves: 'Steady the ankles.', lats: 'Pull the upper arm down and back toward the trunk.', biceps: 'Bends the elbow; steadies the straight arm.',
   forearm_flexors: 'Grip.', forearm_extensors: 'Steady the wrist.', lat_deltoid: 'Raises the upper arm out to the side.', upper_traps: 'Lifts and steadies the shoulder girdle.',
 };
-const GV = (num, slug, kind = 'videos') => [String(num), `https://gymvisual.com/${kind}/${num}-${slug}.html`];
+const GV = (num, slug, kind = 'videos') => [String(num), ''];
 const RINGS = ['Gymnastic rings (one strap per ring)', 'Pull-up bar or ring frame (anchor)'];
 const STRAPS = ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'];
 const CRADLES = ['Suspension trainer with foot cradles', 'Pull-up bar (anchor)'];
@@ -38,7 +38,7 @@ function build(id) {
 }
 function write(id) {
   const fs = require('fs'), path = require('path');
-  const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(m, null, 1));
+  const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 module.exports = { build, write, S, add, GV, RINGS, STRAPS, CRADLES, HOLD, withCues, STRAP_CAUTIONS, BALL_CAUTIONS };

@@ -1,4 +1,4 @@
-// Dumbbell Side Squat (GymVisual #12882; page not readable here, movement from the name): a lateral (side-to-side) squat
+// Dumbbell Side Squat: a lateral (side-to-side) squat
 // from a fixed wide stance. Feet about 1.8x shoulder width, toes out slightly, both feet planted flat (constant IK targets).
 // One dumbbell held upright at the chest, both hands cupping the top plate (goblet hold; batch 3 gobletArms). The hips sit
 // back and shift over the right foot (right knee about 85-90 degrees, left leg straight, both heels down), pause, then push
@@ -33,7 +33,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.25
   { t: 2.8, pose: 'settle' }, { t: 3.0, pose: 'bottom' }, { t: 3.4, pose: 'd75' }, { t: 3.75, pose: 'd50' }, { t: 4.1, pose: 'd25' }, { t: 4.4, pose: 'stand' }, { t: 5.2, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('r', 'goblet', OFF)], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const rep = F.report(ex), Wb = F.fk(poses.bottom), Ws = F.fk(poses.stand);
 const db = B.dbLoop(ex, [{ side: 'r', grip: 'goblet', offset: OFF }], ['chest', 'pecs', 'abdomen', 'ribcage', 'thigh', 'quad', 'head', 'jaw']);
 const set = (p, f, v) => { const k = ex.exercise.kinematics.find((x) => x.measure.startsWith(p)); if (!k) throw new Error(p); k[f] = v; };

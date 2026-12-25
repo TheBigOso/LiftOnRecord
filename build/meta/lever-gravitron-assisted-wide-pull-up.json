@@ -7,14 +7,6 @@
    "Machine assisted wide-grip pull-up",
    "Counterweight assisted wide pull-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25210",
-   "title": "Lever Gravitron Assisted Wide Pull-up",
-   "url": "https://gymvisual.com/videos/25210-lever-gravitron-assisted-wide-pull-up-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25210, Lever Gravitron Assisted Wide Pull-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25210-lever-gravitron-assisted-wide-pull-up-male.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

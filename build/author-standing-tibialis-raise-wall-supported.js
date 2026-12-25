@@ -1,5 +1,5 @@
-// Standing Tibialis Raise Wall Supported (GymVisual #21503; page not readable here, movement from the name and standard
-// coaching): the hips and upper back lean on a wall, trunk upright, feet hip width about 30 cm out in front of the hips,
+// Standing Tibialis Raise Wall Supported:
+// the hips and upper back lean on a wall, trunk upright, feet hip width about 30 cm out in front of the hips,
 // legs nearly straight. The toes and balls of both feet pull up toward the shins (ankle dorsiflexion) while the heels stay
 // planted, hold, and lower slowly. Each foot turns about a point under the heel, with the lowest point of the foot shape
 // kept on the floor (b7-24 heelPivot); the pelvis does not move. Arms hang at the sides. Bilateral, body weight.

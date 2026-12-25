@@ -1,4 +1,4 @@
-// Suspender Hip Hinge (GymVisual #2613; page not readable here, movement from the name and standard coaching): facing a
+// Suspender Hip Hinge: facing a
 // pull-up bar with suspension straps, feet hip width (planted), arms long in front holding the handles with the straps
 // taut. Push the hips back with soft knees and a flat back so the chest tips forward while the straps take a little of
 // the weight, pause, then drive the hips forward to stand tall. Each key sets the hinge angle and the knee bend and finds

@@ -1,4 +1,4 @@
-// Side Plank March (GymVisual #18188; page not readable here, movement from the name and standard coaching): forearm side
+// Side Plank March: forearm side
 // plank on the right side (the player mirrors), right elbow under the shoulder, legs straight and stacked. From the hips
 // resting on the mat the hips lift into one straight line; holding that line, the top (left) knee drives forward toward the
 // chest (hip and knee flexion, a march) and back to the stack, twice, then the hips lower. Contacts: right forearm (wrist IK
@@ -7,7 +7,7 @@
 const F = require('./families/b7-38');
 const { L, V, r1, clone } = F;
 const meta = require('./families/b8-28-meta').derive('side-plank-leg-lift', {
-  id: 'side-plank-march', name: 'Side Plank March', url: 'https://gymvisual.com/videos/18188-side-plank-march-male.html',
+  id: 'side-plank-march', name: 'Side Plank March', url: '',
   aliases: ['Side plank knee drive', 'Side plank with knee tuck', 'Forearm side plank march'],
   ex: { mechanics: 'Isometric trunk hold (side plank) with dynamic hip flexion of the top leg', plane: 'Frontal', secondaryBodyParts: ['Hips (hip flexors, gluteus medius)', 'Shoulder (supporting side)'],
     breathing: { pattern: 'Exhale as the knee drives in, inhale as the leg returns; keep breathing.', cadence: 'One breath per knee drive' },

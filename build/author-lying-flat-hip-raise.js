@@ -1,5 +1,5 @@
-// Lying Flat Hip Raise (GymVisual #18101; page not readable here, movement from the name, read as the abdominal hip raise
-// done lying flat on the floor with the legs held vertical). Bilateral: supine on a mat, arms by the sides palms down
+// Lying Flat Hip Raise.
+// Bilateral: supine on a mat, arms by the sides palms down
 // (planted hands), straight legs held up at vertical. Curl the pelvis up off the mat so the feet press straight up toward
 // the ceiling, pause, and roll the pelvis back down slowly; the legs stay up between reps. The upper back, shoulders and
 // head stay on the mat (pelvis curl about a locked T6, as in author-reverse-crunch.js). Short-range partner of

@@ -1,4 +1,4 @@
-// Resistance Band Triceps Pushdown (GymVisual, Resistance Band Triceps Pushdown; movement reference only): standing
+// Resistance Band Triceps Pushdown: standing
 // facing a pull-up bar, feet about hip width (planted leg contacts), knees soft, a slight forward lean. A band is looped
 // over the bar and held in both hands (two-hand band with one anchor: a strand to each hand), overhand grip about 36 cm
 // between the hands. The upper arms stay pinned at the sides (the

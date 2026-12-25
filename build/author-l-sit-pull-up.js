@@ -1,4 +1,4 @@
-// L Sit Pull-up (GymVisual #17144; page not readable here, movement from the name and standard coaching): overhand
+// L Sit Pull-up: overhand
 // (pronated) grip a little wider than the shoulders on a free-standing pull-up bar (the underhand version is
 // author-l-sit-chin-up.js, copied here with the grip changed). Raise the straight legs to horizontal (hips at about 90 degrees,
 // toes pointed) and hold that L shape through the whole rep: pull until the chin clears the bar, lower to straight arms,
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'l-sit-pull-up';
 const meta = F.meta({
-  id: ID, name: 'L Sit Pull-up', url: 'https://gymvisual.com/videos/17144-l-sit-pull-up-male.html',
+  id: ID, name: 'L Sit Pull-up', url: '',
   aliases: ['L-sit pull-up', 'L pull-up', 'Pull-up with legs raised'], bodyPart: 'Back (lats) and abdominals', secondary: ['Abdominals and hip flexors', 'Arms (biceps, forearms)', 'Mid-back'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension, elbow flexion, isometric hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...F.both('lats', 'hip_flexors'), 'core'], synergist: F.both('biceps', 'rhomboids_midtrap', 'post_deltoid', 'pec', 'forearm_flexors', 'quads'), stabilizer: F.both('obliques', 'triceps', 'infraspinatus', 'serratus'), lengthened: F.both('hamstrings') },

@@ -8,13 +8,6 @@
    "Full back squat",
    "Barbell squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "title": "Barbell Full Squat (with rack)",
-   "url": "https://gymvisual.com/videos/6122-barbell-full-squat-with-rack.html",
-   "listing": "Video (title from the listing URL; the page text could not be fetched from this environment)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -188,11 +181,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Full Squat (with rack), video (movement reference)",
-    "url": "https://gymvisual.com/videos/6122-barbell-full-squat-with-rack.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

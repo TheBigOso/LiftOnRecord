@@ -1,5 +1,5 @@
-// Single Leg Deadlift with Knee Lift (GymVisual #11685; page not readable here, movement from the name and standard
-// coaching). Bodyweight, hands on the hips: balanced on the left leg (stance knee soft), hinge forward with a flat back
+// Single Leg Deadlift with Knee Lift.
+// Bodyweight, hands on the hips: balanced on the left leg (stance knee soft), hinge forward with a flat back
 // while the free right leg reaches back in line with the trunk until the trunk is near horizontal; drive the stance hip
 // forward to stand tall and keep going straight into a knee lift, the right knee driven up to hip height; pause, then
 // reach the leg back into the next hinge. The left foot stays planted all loop. Authored right leg free (left leg works;
@@ -10,7 +10,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'single-leg-deadlift-with-knee-lift', name: 'Single Leg Deadlift with Knee Lift', url: 'https://gymvisual.com/videos/11685-single-leg-deadlift-with-knee-lift.html',
+  id: 'single-leg-deadlift-with-knee-lift', name: 'Single Leg Deadlift with Knee Lift', url: '',
   aliases: ['Single-leg RDL to knee drive', 'Single-leg hinge with high knee', 'Bodyweight single-leg deadlift knee-up'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Thighs (hamstrings)', 'Hip flexors', 'Core (balance)'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (single-leg hip hinge plus hip flexion)', plane: 'Sagittal', laterality: 'Unilateral (one leg at a time)', side: 'right',

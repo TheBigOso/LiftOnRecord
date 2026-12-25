@@ -1,4 +1,4 @@
-// Sternum Pull-up (Gironda) (GymVisual #22211; page not readable here, movement from the name and standard coaching):
+// Sternum Pull-up (Gironda):
 // overhand grip a little wider than the shoulders on a free-standing pull-up bar. From a dead hang, set the shoulder
 // blades, then pull while leaning the whole body back and arching the upper back, so the lower chest (sternum), not the
 // chin, comes to the bar: at the top the trunk is about 35-40 degrees back from vertical, elbows fully bent and driven
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'sternum-pull-up-gironda';
 const meta = F.meta({
-  id: ID, name: 'Sternum Pull-up (Gironda)', url: 'https://gymvisual.com/videos/22211-sternum-pull-up-gironda.html',
+  id: ID, name: 'Sternum Pull-up (Gironda)', url: '',
   aliases: ['Gironda sternum chin', 'Chest-to-bar lean-back pull-up', 'Sternum chin-up'], bodyPart: 'Back (lats and mid-back)', secondary: ['Arms (biceps, forearms)', 'Shoulders (rear deltoids)', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension and adduction, scapular retraction, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: F.both('lats', 'rhomboids_midtrap'), synergist: F.both('biceps', 'post_deltoid', 'pec', 'forearm_flexors'), stabilizer: ['core', ...F.both('obliques', 'spinal_extensors', 'infraspinatus', 'serratus')], lengthened: [] },

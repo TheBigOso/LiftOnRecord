@@ -11,14 +11,6 @@
       "One-arm DB power clean",
       "Dumbbell one-hand clean from the floor"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11830",
-      "title": "Dumbbell Single Power Clean",
-      "url": "https://gymvisual.com/videos/11830-dumbbell-single-power-clean.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored with one dumbbell in the right hand starting on the floor beside the right foot, the free arm relaxed at the side; caught on the right shoulder in a quarter squat)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power (Olympic lift variation)",
     "bodyPart": "Full body (hips and thighs)",
     "secondaryBodyParts": [
@@ -179,11 +171,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11830, Dumbbell Single Power Clean, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11830-dumbbell-single-power-clean.html"
-      },
       {
         "id": "nsca_clean",
         "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

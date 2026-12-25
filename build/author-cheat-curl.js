@@ -1,4 +1,4 @@
-// Cheat Curl (GymVisual #14655; page not readable here, movement from the name and standard coaching): a standing barbell
+// Cheat Curl: a standing barbell
 // curl with a deliberate hip drive. Feet hip width, planted; underhand grip (palms forward/up) about shoulder width (44 cm
 // between the handle points). From the bar on the thighs the lifter hinges a little forward (hips back, knees soft) with
 // the arms long, then drives the hips forward and the trunk back past upright while the elbows bend, so the swing carries

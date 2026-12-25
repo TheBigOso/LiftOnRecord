@@ -11,14 +11,6 @@
       "Loaded bench dip, feet on a bench",
       "Two-bench dip with a dumbbell"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10910",
-      "title": "Dumbbell Bench Dip with Legs Elevated (male)",
-      "url": "https://gymvisual.com/animated-gifs/10910-dumbbell-bench-dip-with-legs-elevated.html",
-      "listing": "Animated GIF (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10910, Dumbbell Bench Dip with Legs Elevated, animated gif (movement reference only)",
-        "url": "https://gymvisual.com/animated-gifs/10910-dumbbell-bench-dip-with-legs-elevated.html"
-      },
       {
         "id": "mckenzie2022",
         "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

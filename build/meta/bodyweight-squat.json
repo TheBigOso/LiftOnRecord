@@ -7,14 +7,6 @@
    "Squat",
    "Free squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "119712",
-   "title": "Bodyweight Squat (male)",
-   "url": "https://gymvisual.com/videos/5104-bodyweight-squat-male.html",
-   "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -114,7 +106,6 @@
     "peak": "Unchanged",
     "norm": "About shoulder width (Zawadka 2020 protocol)",
     "sources": [
-     "gymvisual",
      "zawadka2020"
     ]
    },
@@ -161,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #119712, Bodyweight Squat (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/5104-bodyweight-squat-male.html"
-   },
    {
     "id": "zawadka2020",
     "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

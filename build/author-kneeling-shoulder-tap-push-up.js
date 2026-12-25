@@ -1,4 +1,4 @@
-// Kneeling Shoulder Tap Push-up (GymVisual #16294, page not readable; movement from the name and standard coaching): a knee
+// Kneeling Shoulder Tap Push-up: a knee
 // push-up (knees on the mat, shins flat, body straight from the knees to the head, hands a little wider than the shoulders),
 // and at the top of each rep one hand lifts and taps the opposite shoulder while the body shifts a little onto the other
 // hand; right tap after the first rep, left tap after the second. Push-up keys from b6-14 makeKneePush (palms planted, knees
@@ -14,7 +14,7 @@ const ID = 'kneeling-shoulder-tap-push-up';
 const T = { hold: 0.3, down: 1.3, pause: 0.1, up: 1.0, D: 2.75 }, A = 1.4, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Kneeling Shoulder Tap Push-up', url: 'https://gymvisual.com/videos/16294-kneeling-shoulder-tap-push-up-male.html', knees: true,
+  id: ID, name: 'Kneeling Shoulder Tap Push-up', url: '', knees: true,
   aliases: ['Knee push-up with shoulder taps', 'Modified push-up shoulder tap', 'Kneeling push-up to shoulder tap'], laterality: 'Bilateral, alternating taps',
   breathing: ['Breathe in as you lower, out as you press; breathe steadily through the tap.', 'About 2.7 s per push-up plus 1.4 s per tap'],
   rx: ['3', '6-10 (each with a tap)', '1.5-0-1-tap', '2-3 times a week', 'Full push-up with shoulder taps'],

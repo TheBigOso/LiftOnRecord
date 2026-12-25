@@ -7,14 +7,6 @@
    "One-hand ball slam",
    "Unilateral med ball slam"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2134",
-   "title": "One Arm Slam (with medicine ball)",
-   "url": "https://gymvisual.com/animated-gifs/2134-one-arm-slam-with-medicine-ball.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core) and shoulders",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2134, One Arm Slam (with medicine ball), video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2134-one-arm-slam-with-medicine-ball.html"
-   },
    {
     "id": "oliva2020",
     "title": "Oliva-Lozano and Muyor 2020, core muscle activity during physical fitness exercises: a systematic review (Int J Environ Res Public Health 17(12):4306)",

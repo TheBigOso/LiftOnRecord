@@ -1,4 +1,4 @@
-// Dumbbell Biceps Curl Squat (GymVisual #23233, movement reference only): a dumbbell hanging in each hand at the sides
+// Dumbbell Biceps Curl Squat: a dumbbell hanging in each hand at the sides
 // (neutral grip), feet about hip width. Squat to about parallel with the dumbbells hanging straight down beside the legs,
 // stand, then curl both dumbbells together, turning the palms up on the way, and lower them back to the sides. One squat
 // plus one curl per rep. Both feet planted. Bilateral. Squat from build/families/squat.js with b3-legs armsHang (as in
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-biceps-curl-squat', name: 'Dumbbell Biceps Curl Squat', url: 'https://gymvisual.com/videos/23233-dumbbell-biceps-curl-squat-male.html',
+  id: 'dumbbell-biceps-curl-squat', name: 'Dumbbell Biceps Curl Squat', url: '',
   aliases: ['Squat to biceps curl', 'Dumbbell squat curl', 'Squat and curl'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Upper arms (biceps)', 'Core'], equipment: ['Dumbbell (two)'], difficulty: 'Beginner',
   mechanics: 'Compound (squat) plus isolation (curl)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

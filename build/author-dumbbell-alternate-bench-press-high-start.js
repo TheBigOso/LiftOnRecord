@@ -1,5 +1,5 @@
-// Dumbbell Alternate Bench Press (high start) (GymVisual #13958; page not readable here, movement from the name and
-// standard coaching): lying on a flat bench, glutes on the seat, upper back and head on the pad, feet planted (leg
+// Dumbbell Alternate Bench Press (high start):
+// lying on a flat bench, glutes on the seat, upper back and head on the pad, feet planted (leg
 // contacts). Both dumbbells start pressed straight up over the shoulders (palms toward the feet). The right dumbbell lowers
 // (forearm vertical, elbow about 45 degrees from the trunk) to beside the chest, pauses and presses back up while the left
 // arm holds straight overhead; then the left does the same. One rep per arm per loop. b6-04.js benchPress press path

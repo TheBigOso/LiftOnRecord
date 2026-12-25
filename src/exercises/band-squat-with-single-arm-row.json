@@ -11,14 +11,6 @@
       "Squat and single-arm band row",
       "Band squat row (one arm)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8948",
-      "title": "Band Squat with Single Arm Row",
-      "url": "https://gymvisual.com/animated-gifs/8948-band-squat-with-single-arm-row.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats, mid back); thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Squat with Single Arm Row, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/8948-band-squat-with-single-arm-row.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

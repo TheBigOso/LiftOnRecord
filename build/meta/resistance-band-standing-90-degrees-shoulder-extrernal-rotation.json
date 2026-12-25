@@ -7,14 +7,6 @@
    "Standing band external rotation at 90 degrees abduction",
    "Band throwers external rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19262",
-   "title": "Resistance Band Standing 90 degrees Shoulder Extrernal Rotation",
-   "url": "https://gymvisual.com/videos/19262-resistance-band-standing-90-degrees-shoulder-extrernal-rotation-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Standing 90 degrees Shoulder Extrernal Rotation, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19262-resistance-band-standing-90-degrees-shoulder-extrernal-rotation-male.html"
-   },
    {
     "id": "reinold2004",
     "title": "Reinold, Wilk, Fleisig, Zheng, Barrentine, Chmielewski, Cody, Jameson and Andrews 2004, electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises (J Orthop Sports Phys Ther 34(7):385-394)",

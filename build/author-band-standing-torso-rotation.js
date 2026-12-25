@@ -1,5 +1,5 @@
-// Band Standing Torso Rotation (GymVisual #24793; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching). Standing side-on to a rack upright with the band tied at chest height
+// Band Standing Torso Rotation.
+// Standing side-on to a rack upright with the band tied at chest height
 // on the athlete's right (authored right; the player mirrors). Feet about shoulder width, knees soft (planted leg
 // contacts). Both hands hold the handle close in front of the sternum, elbows bent and held there, so the hands stay
 // fixed to the chest: the rotation comes from the trunk only (shorter lever than the arms-long band twist). Start turned
@@ -9,7 +9,7 @@ const L = require('./lib');
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('band-twist-up-down', {
-  id: 'band-standing-torso-rotation', name: 'Band Standing Torso Rotation', url: 'https://gymvisual.com/videos/24793-band-standing-torso-rotation-male.html',
+  id: 'band-standing-torso-rotation', name: 'Band Standing Torso Rotation', url: '',
   aliases: ['Band torso rotation', 'Standing band trunk rotation, hands at the chest', 'Band short-lever rotation'],
   exercise: { bodyPart: 'Waist (obliques)', plane: 'Transverse', difficulty: 'Beginner' },
   labels: ['Hands at the chest, turned to the anchor', 'Rotate away', 'Pause', 'Rotate back slowly', 'Reset'],

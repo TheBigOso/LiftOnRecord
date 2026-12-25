@@ -1,5 +1,5 @@
-// Barbell Reverse Grip Bench Press on Floor (GymVisual #16705; page not readable here, movement from the name and standard
-// coaching): lying on the floor, knees bent and feet flat (planted leg contacts), underhand (supinated) grip 52 cm between
+// Barbell Reverse Grip Bench Press on Floor:
+// lying on the floor, knees bent and feet flat (planted leg contacts), underhand (supinated) grip 52 cm between
 // the handle centres, palms toward the face, thumbs out. From straight arms over the chest the bar lowers with the elbows
 // tucked about 30 degrees from the trunk until the backs of the upper arms rest on the floor (the bottom depth is solved so
 // the arm shapes just touch the floor), pauses, then presses back up over the shoulders. Bilateral. Families b4-floorpush.js

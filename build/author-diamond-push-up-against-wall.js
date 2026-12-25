@@ -1,4 +1,4 @@
-// Diamond Push-up against wall (GymVisual #17111; page not readable here, movement from the name and standard coaching):
+// Diamond Push-up against wall:
 // stand facing a wall, feet hip width and well back, hands together on the wall at lower-chest height with the thumbs and
 // index fingers forming a diamond (fingers turned in), arms straight, body in one line leaning about 15 degrees from
 // vertical. Lean in as one piece (pivoting at the ankles, heels down), elbows bending out and down, until the chest is a

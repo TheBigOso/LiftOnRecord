@@ -1,4 +1,4 @@
-// Dumbbell Seated Tuck Twisting Crunch on Floor (GymVisual #12336; page not read, movement from the name): seated on the mat,
+// Dumbbell Seated Tuck Twisting Crunch on Floor: seated on the mat,
 // leaning back with a long spine, legs extended and the heels a little off the floor, one dumbbell held by its ends in both
 // hands in front of the chest. Tuck: the knees pull in toward the chest while the trunk comes up to meet them and turns the
 // dumbbell toward the right hip; extend: turn back, push the legs out and lean back; then the same to the left. The seat

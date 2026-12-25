@@ -1,4 +1,4 @@
-// Narrow Squat from Deficit (GymVisual #7578; page not readable here, movement from the name and standard coaching):
+// Narrow Squat from Deficit:
 // bodyweight close-stance squat standing on a 15 cm step. Feet together (ankle centres 16 cm apart), toes nearly straight,
 // arms reaching forward for balance; squat down as deep as the ankles allow, the hips dropping toward the level of the
 // step, then stand. The step raises the athlete so a deep squat clears the floor. Built by b6-03
@@ -12,7 +12,7 @@ const T3 = require('./families/b3-triceps');
 const { derive } = require('./families/b8-60');
 const BOX = 15;
 const meta = derive('dumbbell-narrow-squat', {
-  id: 'narrow-squat-from-deficit', name: 'Narrow Squat from Deficit', url: 'https://gymvisual.com/videos/7578-narrow-squat-from-deficit.html',
+  id: 'narrow-squat-from-deficit', name: 'Narrow Squat from Deficit', url: '',
   aliases: ['Deficit narrow squat', 'Close-stance squat on a step', 'Feet-together deficit squat', 'Elevated narrow-stance squat'],
   equipment: ['Step or plyo box (about 15 cm)', 'Body weight'], difficulty: 'Intermediate',
   cues: [['setup', 'Stand on a low step with the feet close together, toes forward, arms reaching forward.'], ['lower', 'Sit straight down, knees travelling forward over the toes, chest tall.'], ['bottom', 'Go as deep as you can with the heels down; the hips sink toward the step.'], ['rise', 'Drive through the whole foot to stand tall.'], ['reset', 'Balance and repeat.']],
@@ -32,7 +32,7 @@ for (const p of new Set(Object.values(ex.poses))) { p.root.pos[1] = r1(p.root.po
 const W0 = L.fk(ex.poses.stand, contacts);
 const step = { id: 'step', kind: 'box', center: [r1((W0.ankle_r.p[0] + W0.toe_r.p[0]) / 2 - 2), 0, 0], size: [40, BOX, 50] };
 ex.props = [step];
-ex.exercise.reference.note = F.NOTE;
+
 const rep = K.scan(ex, { planted: ['leg_r', 'leg_l'] });
 let over = { d: 1e9 }, hipLow = 1e9;
 { const tl = L.R.buildTimeline(ex); for (let i = 0; i <= 300; i++) { const t = (i / 300) * ex.timeline.duration, W = L.R.evalPose(L.rig, tl.pose(t), contacts); const ob = T3.bodyOverBox(W, step, /^(foot_[rl]|toe_[rl])$/); if (ob.d < over.d) over = { d: r1(ob.d), id: ob.id, t: r1(t) }; hipLow = Math.min(hipLow, (W.hip_r.p[1] + W.hip_l.p[1]) / 2); } }

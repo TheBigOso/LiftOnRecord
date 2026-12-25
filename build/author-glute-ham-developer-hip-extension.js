@@ -1,12 +1,12 @@
-// Glute Ham Developer Hip Extension (GymVisual #14644; page not readable here, movement from the name and standard
-// coaching): horizontal back extension on a glute-ham developer. Soles on the foot plate under the rollers (planted),
+// Glute Ham Developer Hip Extension:
+// horizontal back extension on a glute-ham developer. Soles on the foot plate under the rollers (planted),
 // hips on the front of the round pad, legs horizontal, arms crossed on the chest. Hinge at the hips to lower the trunk
 // toward the floor with a long spine, then extend the hips to bring the body back level with the legs. Built by b8-60
 // hyperX (a copy of g3-benches.hyper45 taking hyperextension_bench params: angle 90, variant 'ghd'). Bilateral.
 const { derive } = require('./families/b8-60');
 const { hyperX } = require('./families/b8-60-hyper');
 const meta = derive('45-degrees-hyperextension-arms-in-front-of-chest', {
-  id: 'glute-ham-developer-hip-extension', name: 'Glute Ham Developer Hip Extension', url: 'https://gymvisual.com/videos/14644-glute-ham-developer-hip-extension.html',
+  id: 'glute-ham-developer-hip-extension', name: 'Glute Ham Developer Hip Extension', url: '',
   aliases: ['GHD hip extension', 'GHD back extension', 'Horizontal back extension on a GHD', '90-degree hip extension'],
   bodyPart: 'Hips (glutes)', secondaryBodyParts: ['Hamstrings', 'Lower back'],
   equipment: ['Glute-ham developer (GHD)'],

@@ -1,4 +1,4 @@
-// Lever Sitting JM Press (GymVisual #21613; movement reference only, the page could not be read): seated on a selectorized
+// Lever Sitting JM Press: seated on a selectorized
 // press machine (prop kind 'lever_machine', type chest_press, iso-lateral arms hanging from a pivot above), back on the 10
 // degree pad, feet flat. Palms down on handles set narrow (hands inside the shoulders), elbows tucked and pointing forward
 // and down: from the arms extended in front at chest height the elbows bend and drift down so the handles come back along

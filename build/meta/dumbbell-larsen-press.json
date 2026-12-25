@@ -7,14 +7,6 @@
    "Feet-up dumbbell press (legs extended)",
    "No-leg-drive dumbbell press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "627212",
-   "title": "Dumbbell Larsen Press (male)",
-   "url": "https://gymvisual.com/videos/15749-dumbbell-larsen-press-male.html",
-   "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #627212, Dumbbell Larsen Press (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/15749-dumbbell-larsen-press-male.html"
-   },
    {
     "id": "muyor2019",
     "title": "Muyor, Rodríguez-Ridao, Martín-Fuentes and Antequera-Vique 2019, evaluation and comparison of electromyographic activity in bench press with feet on the ground and active hip flexion (PLoS ONE 14(6):e0218209; PMC6568408)",

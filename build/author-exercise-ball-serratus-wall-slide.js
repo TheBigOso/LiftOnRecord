@@ -1,4 +1,4 @@
-// Exercise Ball Serratus Wall Slide (GymVisual #20212, movement reference only): standing tall facing a wall, feet planted
+// Exercise Ball Serratus Wall Slide: standing tall facing a wall, feet planted
 // hip width, a 55 cm exercise ball pinned against the wall by both forearms (little-finger side on the ball, palms facing
 // each other, elbows bent about 90 degrees). Pressing the forearms into the ball, roll it up the wall: the arms rise from
 // about 50 to 130 degrees of elevation and the shoulder blades wrap forward around the ribs (protraction); pause, then roll
@@ -13,7 +13,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'exercise-ball-serratus-wall-slide', name: 'Exercise Ball Serratus Wall Slide', url: 'https://gymvisual.com/videos/20212-exercise-ball-serratus-wall-slide.html',
+  id: 'exercise-ball-serratus-wall-slide', name: 'Exercise Ball Serratus Wall Slide', url: '',
   aliases: ['Stability ball wall roll-up', 'Ball serratus slide', 'Forearm wall slide on a ball'], bodyPart: 'Shoulders (serratus anterior)', secondary: ['Upper back'], equipment: ['Stability ball', 'Wall'],
   mechanics: 'Isolation (shoulder flexion with scapular protraction)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('serratus'), synergist: [...G.both('ant_deltoid'), ...G.both('upper_traps')], stabilizer: ['core', ...G.both('rhomboids_midtrap')], lengthened: G.both('lats') },

@@ -1,4 +1,4 @@
-// Lying Split Abductor (GymVisual #21223; page not readable here, movement from the name and standard coaching): supine on
+// Lying Split Abductor: supine on
 // a mat, palms planted beside the hips (arm contacts), both straight legs raised to about vertical with the toes turned out
 // (hips externally rotated about 25 degrees). The legs slide apart into a wide split (about 42 degrees per leg), pause
 // briefly, and squeeze back together; two reps per loop. Differs from Lying Abduction by the turned-out legs and the wider
@@ -8,7 +8,7 @@ const { L, V, r1, H } = F;
 const B = require('./families/b6-20');
 
 const meta = F.meta({
-  id: 'lying-split-abductor', name: 'Lying Split Abductor', url: 'https://gymvisual.com/videos/21223-lying-split-abductor-male.html',
+  id: 'lying-split-abductor', name: 'Lying Split Abductor', url: '',
   aliases: ['Supine turned-out leg split', 'Lying straddle split, toes out', 'Legs-up wide split'],
   bodyPart: 'Hips (abductors and adductors)', secondary: ['Hip flexors', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction and adduction)', plane: 'Frontal', laterality: 'Bilateral, symmetric', side: 'bilateral',

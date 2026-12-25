@@ -1,4 +1,4 @@
-// Quarter Sit-up (GymVisual #14669; page not readable here, movement from the name and standard coaching): a partial
+// Quarter Sit-up: a partial
 // sit-up with the hands sliding up the thighs. Supine on a mat, knees bent about 90 degrees, feet flat (planted), hands
 // resting on the thighs. Curl the head and shoulders up and roll the trunk about a quarter of the way up while the hands
 // slide toward the knees; pause; lower slowly. The buttocks and feet stay down. Built on the b7-37 sit-up frame (spine

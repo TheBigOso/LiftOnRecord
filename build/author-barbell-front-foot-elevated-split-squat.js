@@ -1,4 +1,4 @@
-// Barbell Front Foot Elevated Split Squat (GymVisual "Barbell Split Squat Front Foot Elevated"): high-bar barbell on the
+// Barbell Front Foot Elevated Split Squat: high-bar barbell on the
 // upper traps (fixed in the spine_t6 frame, 80 cm overhand grip, elbows down); the whole right foot flat on a 15 cm step,
 // the left foot back on its ball on the floor. The pelvis drops until the back knee is just above the floor (below the
 // level of the front foot), then rises. Both feet planted the whole loop (constant IK targets). Authored right leg in front
@@ -28,7 +28,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.3, pos
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
 ex.props = [{ id: 'step', kind: 'box', center: [FRONT + 6, 0, 9], size: [36, STEP_H, 30] }, BB.barbellProp()];
-ex.exercise.reference.note = S5.NOTE;
+
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 150).barBody, lim = S5.limits(ex);

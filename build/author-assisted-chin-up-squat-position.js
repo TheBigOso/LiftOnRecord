@@ -1,5 +1,5 @@
-// Assisted Chin-up (squat position) (GymVisual #11330, movement reference only; page not readable here, movement from the
-// name and standard coaching): a low pull-up bar at about chest height. Squat down under it, feet flat a little in front,
+// Assisted Chin-up (squat position):
+// a low pull-up bar at about chest height. Squat down under it, feet flat a little in front,
 // arms straight overhead with an underhand grip about shoulder width. Pull with the arms while the legs push just enough
 // to help, until the chin is over the bar, then lower under control back to the squat with straight arms. Hands planted on
 // the bar, feet planted flat. Built by build/families/b8-24-bar.js (author-ring-self-assisted-pull-up.js body keys with
@@ -9,8 +9,8 @@ const { L, V, r1, both } = K;
 const B = require('./families/b8-24-bar');
 const ID = 'assisted-chin-up-squat-position', ENV = (k, d) => +(process.env[k] ?? d);
 const meta = K.meta({
-  id: ID, name: 'Assisted Chin-up (squat position)', url: 'https://gymvisual.com/animated-gifs/11330-assisted-chin-up-squat-position.html', refTitle: 'Assisted Chin-up (squat position)',
-  listing: 'Animated GIF page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).',
+  id: ID, name: 'Assisted Chin-up (squat position)', url: '', refTitle: 'Assisted Chin-up (squat position)',
+  listing: 'Animated GIF page, movement reference only (the page could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).',
   aliases: ['Squat-assisted chin-up', 'Low bar chin-up with leg assist', 'Feet-down chin-up'], bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Thighs (quadriceps)'], equipment: ['Pull-up bar (low)'],
   mechanics: 'Compound (vertical pull with leg assistance)', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: both('lats', 'biceps'), synergist: both('rhomboids_midtrap', 'post_deltoid', 'forearm_flexors', 'quads', 'glute_max'), stabilizer: ['core', ...both('infraspinatus', 'calves')] },

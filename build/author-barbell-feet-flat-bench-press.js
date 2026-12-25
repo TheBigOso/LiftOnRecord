@@ -1,4 +1,4 @@
-// Barbell Feet Flat Bench Press (GymVisual #16503; page not readable here, movement from the name and standard coaching):
+// Barbell Feet Flat Bench Press:
 // flat barbell bench press with the whole foot flat on the floor and no heel lift: the feet sit further forward than in
 // the regular bench press set-up (knees bent about 70 degrees, feet 60 cm apart), glutes on the seat, upper back and head
 // on the pad, shoulder blades set. Overhand grip, 78 cm between the handle centres; the bar lowers to the lower chest with

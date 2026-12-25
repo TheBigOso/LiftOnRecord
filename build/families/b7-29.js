@@ -1,6 +1,6 @@
 // Batch 7, package b7-29 (mostly body-weight hip work): shared helpers for the package's authors.
-//  - meta(spec): build/meta/<id>.json through the g3-meta generator (GymVisual page not readable here; movement from the
-//    name and standard coaching). Literature only by id from sources already in the repo.
+//  - meta(spec): build/meta/<id>.json through the g3-meta generator.
+// Literature only by id from sources already in the repo.
 //  - finish(ex, rep, opt): verify measure at its sampled peak, the shared guard (floor, slide, still joints, limits), write.
 //  - side lying (left side down, head toward +X, front toward +Z, right side up): sideBase({ hf, kf }) solves the body
 //    resting on the mat (as author-hip-abduction.js / author-band-clamshell.js) with the right hand planted in front of
@@ -15,7 +15,7 @@ const CA = require('./core-a');
 const F4 = require('./b4-calvesglutes');
 const X = require('./b6-14');
 
-const urlRef = (url) => url.match(/\/(\d+)-/)[1];
+const urlRef = (url) => (url.match(/\/(\d+)-/) || [])[1];
 const STOP = 'Stop if sharp pain, numbness, tingling or cramping occurs.';
 function meta(spec) {
   const s = Object.assign({}, spec);
@@ -23,7 +23,7 @@ function meta(spec) {
   s.safety = Object.assign({ cautions: [], modify: [], regressions: [], progressions: [] }, spec.safety || {});
   s.safety.cautions = [STOP, ...s.safety.cautions];
   const m = G.write(s);
-  if (spec.props) { m.props = spec.props; require('fs').writeFileSync(require('path').join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(m, null, 1)); }
+  if (spec.props) { m.props = spec.props; require('fs').writeFileSync(require('path').join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); }
   return m;
 }
 const MAT = (x = 0, len = 190, w = 70) => ({ id: 'mat', kind: 'mat', center: [x, 0, 0], size: [len, 0.6, w] });
@@ -32,7 +32,7 @@ function finish(ex, rep, { measure = 'hipFlexion', pad = 2, extra = [] } = {}) {
   X.wrapPoses(ex.poses);
   for (const p of Object.values(ex.poses)) { delete p.__cost; delete p.__err; delete p.__x; }
   const v = GB.setMeasure(ex, measure, pad);
-  ex.exercise.reference.note = H.NOTE;
+
   const f = L.write(ex);
   CA.guard(ex.exercise.id, rep, extra);
   const lv = X.legLimitScan ? X.legLimitScan(ex) : [];

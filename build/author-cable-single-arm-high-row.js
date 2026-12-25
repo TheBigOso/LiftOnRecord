@@ -1,4 +1,4 @@
-// Cable Single Arm High Row (GymVisual #16320, movement reference only; the page could not be read): seated tall on a
+// Cable Single Arm High Row: seated tall on a
 // box facing a cable tower with the pulley set above head height, feet flat on the floor (planted leg contacts). The
 // right hand holds a D-handle with an overhand grip. From the arm long, reaching up toward the pulley with the shoulder
 // blade forward and up, the elbow pulls back and down, high and out to the side, until the hand is beside the upper
@@ -15,7 +15,7 @@ const P = require('./families/b8-07');
 
 const ID = 'cable-single-arm-high-row';
 const meta = M.meta({
-  id: ID, name: 'Cable Single Arm High Row', url: 'https://gymvisual.com/videos/16320-cable-single-arm-high-row.html',
+  id: ID, name: 'Cable Single Arm High Row', url: '',
   aliases: ['One-arm seated high cable row', 'Single-arm high-pulley row', 'Unilateral cable high row'], bodyPart: 'Back (upper back and rear deltoid)', secondary: ['Latissimus dorsi', 'Biceps', 'Core (anti-rotation)'], equipment: ['Cable machine (high pulley)', 'D-handle', 'Box or bench (seat)'],
   mechanics: 'Compound (shoulder extension and horizontal abduction, elbow flexion)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['rhomboids_midtrap_r', 'post_deltoid_r'], synergist: ['lats_r', 'biceps_r', 'infraspinatus_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['rhomboids_midtrap_r', 'lats_r'] },

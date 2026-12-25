@@ -1,4 +1,4 @@
-// Counterbalanced Skater Squat (GymVisual #10382, movement reference only): balance on the right foot with the left knee
+// Counterbalanced Skater Squat: balance on the right foot with the left knee
 // bent so the left foot is held up behind; reach both arms straight forward as a counterweight while the hips sit back
 // and down until the left knee is just above the floor (behind the right heel), then stand tall. The trunk leans forward
 // and the centre of mass stays over the middle of the right foot. Authored on the right leg (the player mirrors).
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeSingle, com, dorsiOf } = require('./families/single');
 
 const meta = M.meta({
-  id: 'counterbalanced-skater-squat', name: 'Counterbalanced Skater Squat', url: 'https://gymvisual.com/videos/10382-counterbalanced-skater-squat-male.html',
+  id: 'counterbalanced-skater-squat', name: 'Counterbalanced Skater Squat', url: '',
   aliases: ['Skater squat with arm reach', 'Single-leg skater squat'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)'], equipment: ['Body weight'], difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l', 'hamstrings_l'] },
   notes: { quads_r: 'Single-leg knee extensors lower and raise the whole body.', glute_max_r: 'Hip extensor; the forward trunk lean of the skater squat shifts more work to the hip (clinical opinion).', adductors_r: 'Adductor magnus assists hip extension.', hamstrings_r: 'Co-contract around the knee and assist the hip.', calves_r: 'Steady the shin over the foot.', glute_med_r: 'Keeps the pelvis level and the knee over the toes on one leg (Muyor 2020).', core: 'Keeps the trunk steady as it leans forward.', spinal_extensors: 'Hold the back flat in the forward lean.', ant_deltoid: 'Hold the arms out in front as a counterweight.', hamstrings_l: 'Hold the free knee bent with the foot up behind.' },

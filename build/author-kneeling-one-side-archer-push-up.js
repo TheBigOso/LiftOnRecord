@@ -1,5 +1,5 @@
-// Kneeling One Side Archer Push-up (GymVisual #17296; page not readable here, movement from the
-// name and standard coaching): hands placed much wider than the shoulders; the body lowers over the right hand (right
+// Kneeling One Side Archer Push-up:
+// hands placed much wider than the shoulders; the body lowers over the right hand (right
 // elbow bends) while shifting toward it, so the left arm straightens out to the side as a guide; press back to the
 // middle. Right side only (one side), the player mirrors. Body path copied from the kneeling push-up (author-kneeling-push-up.js) with the
 // hands moved out (b8-53 archerPush); hands and knees stay IK-planted.

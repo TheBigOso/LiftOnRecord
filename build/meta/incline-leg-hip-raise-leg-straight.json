@@ -6,14 +6,6 @@
    "Incline straight-leg raise with hip lift",
    "Incline bench leg and hip raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "005063",
-   "title": "Incline Leg Hip Raise (leg straight)",
-   "url": "https://gymvisual.com/videos/5063-incline-leg-hip-raise-leg-straight.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -135,11 +127,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #005063, Incline Leg Hip Raise (leg straight), video (movement reference)",
-    "url": "https://gymvisual.com/videos/5063-incline-leg-hip-raise-leg-straight.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

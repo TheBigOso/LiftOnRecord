@@ -7,14 +7,6 @@
    "Reverse-grip single-arm French press",
    "Seated one-arm underhand overhead triceps extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3750",
-   "title": "Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension",
-   "url": "https://gymvisual.com/animated-gifs/3750-dumbbell-seated-reverse-grip-one-arm-overhead-tricep-extension.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3750, Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3750-dumbbell-seated-reverse-grip-one-arm-overhead-tricep-extension.html"
-   },
    {
     "id": "overhead2022",
     "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position (Eur J Sport Sci 2022, DOI 10.1080/17461391.2022.2100279; PubMed 35819335; 21 adults, 12 weeks, cable)",

@@ -1,4 +1,4 @@
-// Lever Kneeling Twist (GymVisual; movement reference only, the page could not be read): kneeling tall on a pad facing a
+// Lever Kneeling Twist: kneeling tall on a pad facing a
 // rotary torso lever (prop kind 'lever_machine', type hip_abduction re-fitted: one arm on a vertical axle hung from an
 // overhead frame, lined up with the spine, a riser down to a pair of vertical handles in front of the chest). Hips square
 // and still, arms held in front of the chest; the upper trunk turns about 40 degrees to the right (lumbar, lower and upper

@@ -1,4 +1,4 @@
-// Lever Chest Press (GymVisual, Lever Chest Press; movement reference only, the page was not opened): seated on a
+// Lever Chest Press: seated on a
 // selectorized chest press (prop kind 'lever_machine', type chest_press, iso-lateral: one lever arm per side), back on
 // the 10 degree pad, feet flat (planted leg contacts). The arms hang from a pivot above the athlete, so the horizontal
 // handles ride on an arc: from beside the chest they travel forward and a little up to the arms extended. Palms down

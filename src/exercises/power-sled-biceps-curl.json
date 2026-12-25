@@ -11,14 +11,6 @@
       "Standing sled curl with straps",
       "Power sled curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "6715",
-      "title": "Power Sled Biceps Curl",
-      "url": "https://gymvisual.com/animated-gifs/6715-power-sled-biceps-curl.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (biceps)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #6715, Power Sled Biceps Curl, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/6715-power-sled-biceps-curl.html"
-      },
       {
         "id": "oliveira2009",
         "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

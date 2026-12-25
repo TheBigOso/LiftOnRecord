@@ -1,4 +1,4 @@
-// Cable 90 degrees Internal Rotation Catch (GymVisual 23110; movement reference only, page not readable): standing tall
+// Cable 90 degrees Internal Rotation Catch: standing tall
 // with the back to a cable tower, feet about hip width (planted leg contacts), knees soft, left hand on the hip. The right
 // arm is held out to the side at shoulder height (upper arm about 10 degrees forward of the frontal plane, elbow bent 90
 // degrees) holding a D-handle on the cable from a pulley behind at about head height, which pulls the forearm back into

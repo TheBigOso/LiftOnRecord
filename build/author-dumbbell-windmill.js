@@ -1,4 +1,4 @@
-// Dumbbell Windmill (GymVisual #490113, Dumbbell Standing Windmill). Authored on the right: feet wider than the hips with
+// Dumbbell Windmill. Authored on the right: feet wider than the hips with
 // both feet turned about 40 degrees to the left (planted), the dumbbell pressed overhead in the right hand with the arm
 // locked vertical. Push the right hip out and back, hinge and side-bend to the left so the left hand slides down the
 // inside of the left leg toward the shin while the right arm stays vertical and the eyes follow the dumbbell; the chest
@@ -68,7 +68,6 @@ delete poses.u2; delete poses.u1;
 const props = [B3.heldProp('r', 'handle')];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 { const pk = Math.max(poses.bottomHold.ch.hip_r.flex, poses.bottomHold.ch.hip_l.flex); ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk - 8), max: Math.ceil(pk + 4) }; }
 const armVert = (W) => V.angle(V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);

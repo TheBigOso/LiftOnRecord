@@ -1,5 +1,5 @@
-// Barbell Sumo Deadlift from Deficit (GymVisual #16199; page not readable here, movement from the name and standard
-// coaching): sumo deadlift standing on a solid 2.5 cm platform (a low deficit, about one plate thick) (110 cm wide, so it fits between the plates, which start on
+// Barbell Sumo Deadlift from Deficit:
+// sumo deadlift standing on a solid 2.5 cm platform (a low deficit, about one plate thick) (110 cm wide, so it fits between the plates, which start on
 // the floor). Wide stance (ankle centres 80 cm apart), toes out 40 degrees, knees pushed out over the toes, shins close to
 // the bar; overhand grip with the hands inside the knees (34 cm between the handle centres), arms straight. Start with the
 // plates on the floor, hips low and trunk fairly upright, back flat; push the knees out and stand to a tall lockout, then

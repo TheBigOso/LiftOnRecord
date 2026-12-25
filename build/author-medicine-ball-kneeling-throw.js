@@ -1,5 +1,5 @@
-// Medicine Ball Kneeling Throw (GymVisual #21969; page not read, movement from the name; authored as the tall-kneeling
-// overhead "soccer" throw): tall kneeling on a mat with the toes tucked (both knees and feet planted), a 24 cm medicine ball
+// Medicine Ball Kneeling Throw:
+// tall kneeling on a mat with the toes tucked (both knees and feet planted), a 24 cm medicine ball
 // held in both hands at the chest. Take the ball up and back behind the head with a slight arch through the trunk, then
 // crunch the trunk forward and whip the ball over the head to a release in front at about head height (the release point
 // is drawn; the ball stays between the hands), follow through, and bring it back to the chest. Bilateral. Tall-kneeling

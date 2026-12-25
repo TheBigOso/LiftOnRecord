@@ -1,5 +1,5 @@
-// Lateral Step-up with Knee Drive (GymVisual #11877; page not readable here, movement from the name and standard
-// coaching): stand beside a 30 cm box with the right foot on it, hands on hips; step up sideways onto the box leg, then at
+// Lateral Step-up with Knee Drive:
+// stand beside a 30 cm box with the right foot on it, hands on hips; step up sideways onto the box leg, then at
 // the top drive the left knee up to about hip height in front, return it beside the box and lower the left foot back to
 // the floor. Built from author-lateral-step-up.js (single-leg family, same box and balance) with knee-drive keys at the
 // top (the free leg's contact stays at weight 0). Authored on the right leg (the player mirrors).
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeSingle, com, dorsiOf } = require('./families/single');
 const { derive } = require('./families/b8-60');
 const meta = derive('lateral-step-up', {
-  id: 'lateral-step-up-with-knee-drive', name: 'Lateral Step-up with Knee Drive', url: 'https://gymvisual.com/videos/11877-lateral-step-up-with-knee-drive.html',
+  id: 'lateral-step-up-with-knee-drive', name: 'Lateral Step-up with Knee Drive', url: '',
   aliases: ['Lateral step-up to knee raise', 'Side step-up with high knee', 'Lateral box step-up and knee drive', 'Side step-up knee-up'],
   cues: [['setup', 'Stand beside the box, right foot flat on it, hands on the hips.'], ['rise', 'Drive through the box foot and stand up tall on it.'], ['drive', 'At the top, drive the left knee up to hip height in front of you.'], ['top', 'Balance tall for a moment on the box leg.'], ['lower', 'Lower the left foot back down beside the box under control.'], ['reset', 'Tap the left heel down and repeat; switch sides.']],
   mistakes: [['Pushing off the floor foot', 'Let the box leg do the work; the floor foot only taps.'], ['Box knee caving in', 'Keep the knee over the middle toes.'], ['Leaning back when the knee drives', 'Stay tall and brace; drive the knee straight up.'], ['Dropping down fast', 'Lower over about 2 s.']],
@@ -81,6 +81,6 @@ set('Box-leg knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}°`); set('Box-
 set('Pelvis', 'setup', `${r1(Ws.pelvis.p[2])} cm right of the midline, ${r1(Ws.pelvis.p[1])} cm high`); set('Pelvis', 'peak', `${r1(Wt.pelvis.p[2])} cm right of the midline (over the box foot), ${r1(Wt.pelvis.p[1])} cm high`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wt))}°`);
 set('Tempo', 'setup', 'Hold 0.8 s'); set('Tempo', 'peak', `1.2 s up, 0.5 s knee drive (left hip ${Math.round(poses.drive.ch.hip_l.flex)}°, knee ${Math.round(poses.drive.ch.knee_l.flex)}°), 0.5 s back to tall, 1.75 s down, heel tap and reset`);
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Lateral Step-up with Knee Drive: start ${JSON.stringify(start.root)} off ${JSON.stringify(off.root)} dorsiOff ${r1(dorsiOf(F.fk(poses.off), 'r'))} top ${JSON.stringify(poses.top.root.pos)} K0 ${K0} dorsiStart ${r1(dorsiOf(Ws, 'r'))} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

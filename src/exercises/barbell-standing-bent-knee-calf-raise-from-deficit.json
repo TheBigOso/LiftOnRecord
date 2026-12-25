@@ -10,14 +10,6 @@
       "Bent-knee barbell calf raise off a step",
       "Barbell bent-knee deficit calf raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20759",
-      "title": "Barbell Standing Bent Knee Calf Raise from Deficit",
-      "url": "https://gymvisual.com/videos/20759-barbell-standing-bent-knee-calf-raise-from-deficit-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20759, Barbell Standing Bent Knee Calf Raise from Deficit, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20759-barbell-standing-bent-knee-calf-raise-from-deficit-male.html"
-      },
       {
         "id": "heberlosier2012",
         "title": "Hébert-Losier, Schneiders, García, Sullivan & Simoneau 2012, influence of knee flexion angle and age on triceps surae muscle fatigue during heel raises (J Strength Cond Res 26(11))",

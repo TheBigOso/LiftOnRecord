@@ -1,5 +1,5 @@
-// Hamstring Bridge Leg Kick, version 2 (GymVisual #23822; page not readable here, movement from the name and standard
-// coaching): the hamstring bridge set-up (author-hamstring-bridge.js: heels planted well past the knees, toes pulled up,
+// Hamstring Bridge Leg Kick, version 2:
+// the hamstring bridge set-up (author-hamstring-bridge.js: heels planted well past the knees, toes pulled up,
 // knees about 45 degrees at the top). Lift into the bridge on both heels, then, holding the pelvis high and level, kick
 // the right leg straight up toward the ceiling, lower it back to its heel, and lower the hips. The kicking leg hands
 // over to FK on an identical-looking key (b7-17 legKey). Authored on the right (kicking) leg; the player mirrors it.
@@ -10,7 +10,7 @@ const X = require('./families/b6-14');
 const F = require('./families/b7-17');
 
 const meta = F.meta({
-  id: 'hamstring-bridge-leg-kick-version-2', name: 'Hamstring Bridge Leg Kick (VERSION 2)', url: 'https://gymvisual.com/videos/23822-hamstring-bridge-leg-kick-version-2-male.html', refTitle: 'Hamstring Bridge Leg Kick (VERSION 2)',
+  id: 'hamstring-bridge-leg-kick-version-2', name: 'Hamstring Bridge Leg Kick (VERSION 2)', url: '', refTitle: 'Hamstring Bridge Leg Kick (VERSION 2)',
   aliases: ['Hamstring bridge with leg kick', 'Heel bridge kick-up', 'Long-lever bridge leg kick'], bodyPart: 'Hips (hamstrings, glutes)', secondary: ['Core', 'Hip flexors'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Compound (hip extension hold with a leg kick)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['hamstrings*', 'glute_max*'], synergist: ['adductors*', 'hip_flexors_r', 'quads_r'], stabilizer: ['glute_med*', 'core', 'obliques*', 'spinal_extensors*', 'calves_l'] },

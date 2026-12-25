@@ -1,5 +1,5 @@
-// Lever Torso Rotation (GymVisual 22060; movement reference only, the page could not be read, so the movement follows the
-// name and standard coaching): seated on a rotary torso machine (prop kind 'lever_machine', type hip_abduction re-fitted as
+// Lever Torso Rotation:
+// seated on a rotary torso machine (prop kind 'lever_machine', type hip_abduction re-fitted as
 // in author-lever-kneeling-twist.js: one arm on a vertical axle hung from an overhead frame, lined up with the spine, a
 // riser down to a pair of vertical handles in front of the chest; a seat pad). Feet flat, hips square and still on the
 // seat, arms held in front of the chest on the handles; the upper trunk turns about 40 degrees to the right (lumbar,

@@ -1,4 +1,4 @@
-// Cable Seated Crunch (GymVisual, Cable Seated Crunch; movement reference only): sitting tall on the end of a flat bench
+// Cable Seated Crunch: sitting tall on the end of a flat bench
 // facing a high pulley, feet flat a little wider than the hips (planted leg contacts), thighs on the seat. A rope (cable
 // attachment 'rope', two hands) is held beside the head, hands at the temples. The pelvis stays on the seat; the spine
 // curls forward and down (lumbar and thoracic flexion, the head following) so the ribs move toward the pelvis and the

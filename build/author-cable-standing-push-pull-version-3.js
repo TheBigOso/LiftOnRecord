@@ -1,4 +1,4 @@
-// Cable Standing Push Pull (VERSION 3) (GymVisual 24402; movement reference only, the page could not be read): standing
+// Cable Standing Push Pull (VERSION 3): standing
 // between two cable towers, feet about hip width (planted leg contacts), knees soft, a slight forward lean with the trunk
 // braced. The right hand holds a D-handle on a cable from a pulley behind and out to the right at about shoulder height
 // (a one-arm standing chest press); the left hand holds a D-handle on a cable from a pulley in front at about chest height
@@ -20,7 +20,7 @@ const M = K.M;
 const ID = 'cable-standing-push-pull-version-3';
 const meta = M.meta({
   id: ID, name: 'Cable Standing Push Pull (VERSION 3)', aliases: ['Cable push-pull', 'Standing cable press and row', 'Two-tower cable push pull'],
-  ref: K.ref('https://gymvisual.com/videos/24402-cable-standing-push-pull-version-3.html', 'Cable Standing Push Pull (VERSION 3)'),
+  ref: K.ref('', 'Cable Standing Push Pull (VERSION 3)'),
   bodyPart: 'Back and chest', secondary: ['Shoulders', 'Upper arms', 'Core (anti-rotation)'], difficulty: 'Intermediate',
   mechanics: 'Compound (one-arm press with one-arm row)', plane: 'Multiplanar', laterality: 'Unilateral (opposite arms)', side: 'right',
   equipment: ['Cable machine (two towers)', 'Two D-handles'],

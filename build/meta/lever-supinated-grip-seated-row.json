@@ -7,14 +7,6 @@
    "Selectorized seated row, palms up",
    "Lever underhand low row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "26003",
-   "title": "Lever Supinated Grip Seated Row",
-   "url": "https://gymvisual.com/videos/26003-lever-supinated-grip-seated-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #26003, Lever Supinated Grip Seated Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/26003-lever-supinated-grip-seated-row.html"
-   },
    {
     "id": "lehman2004",
     "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

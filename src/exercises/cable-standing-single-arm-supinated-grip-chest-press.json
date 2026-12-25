@@ -11,14 +11,6 @@
       "Single-arm reverse-grip cable press",
       "Cable one-arm supinated chest press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25313",
-      "title": "Cable Standing Single Arm Supinated Grip Chest Press",
-      "url": "https://gymvisual.com/videos/25313-cable-standing-single-arm-supinated-grip-chest-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25313, Cable Standing Single Arm Supinated Grip Chest Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25313-cable-standing-single-arm-supinated-grip-chest-press.html"
-      },
       {
         "id": "saeterbakken2012",
         "title": "Saeterbakken and Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

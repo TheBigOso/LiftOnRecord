@@ -7,14 +7,6 @@
    "Marching wall sit",
    "Wall sit with alternating knee lifts"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21331",
-   "title": "March Sit (wall)",
-   "url": "https://gymvisual.com/videos/21331-march-sit-wall.html",
-   "listing": "Video (movement reference only. The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21331, March Sit (wall), video (movement reference only)",
-    "url": "https://gymvisual.com/videos/21331-march-sit-wall.html"
-   },
    {
     "id": "goldring2014",
     "title": "Goldring, Wiles and Coleman 2014, isometric wall squat: intensity set by knee angle, heart rate and blood pressure responses (J Sports Sci 32:129-136)",

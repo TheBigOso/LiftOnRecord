@@ -1,4 +1,4 @@
-// Dumbbell 3 Point Bench Press (GymVisual #18766, page not readable here: movement from the name and standard coaching).
+// Dumbbell 3 Point Bench Press.
 // Read as a reduced-contact bench press: three points of support (head and upper back, glutes, the left foot) instead of the
 // usual four or five. Lying on a flat bench, glutes on the seat and the upper back and head on the pad; the left foot is
 // planted (leg contact), the right leg is lifted with the hip and knee bent about 90 degrees. A dumbbell in each hand
@@ -45,7 +45,7 @@ function spec(two) {
   const name = two ? 'Dumbbell 2 Point Bench Press' : 'Dumbbell 3 Point Bench Press';
   return {
     id: two ? 'dumbbell-2-point-bench-press' : 'dumbbell-3-point-bench-press', name,
-    url: two ? 'https://gymvisual.com/videos/18767-dumbbell-2-point-bench-press-male.html' : 'https://gymvisual.com/videos/18766-dumbbell-3-point-bench-press-male.html',
+    url: two ? '' : '',
     aliases: two ? ['Feet-up dumbbell bench press', 'Dumbbell bench press, legs raised'] : ['Single-leg dumbbell bench press', 'Dumbbell bench press, one foot up'],
     bodyPart: 'Chest (pectoralis major)', secondary: ['Shoulders (anterior deltoid)', 'Upper arms (triceps)', 'Core'], equipment: ['Dumbbell', 'Flat bench'],
     difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse', laterality: 'Bilateral', side: two ? 'bilateral' : 'right',

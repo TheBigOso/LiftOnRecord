@@ -1,4 +1,4 @@
-// Lever Seated Leg Raise Crunch (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on
+// Lever Seated Leg Raise Crunch (plate loaded): seated on
 // a plate-loaded leg raise crunch machine (prop kind 'lever_machine', type leg_extension re-fitted: one lever with a
 // roller across the tops of both thighs just behind the knees, pivot beside and behind the seat, seat and back pad),
 // hands on the seat's side handles, knees bent about 90 degrees, feet just off the floor. The knees drive up toward the

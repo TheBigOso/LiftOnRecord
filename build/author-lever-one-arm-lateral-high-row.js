@@ -1,4 +1,4 @@
-// Lever One Arm Lateral High Row (GymVisual; movement reference only, the page could not be read): seated in a
+// Lever One Arm Lateral High Row: seated in a
 // plate-loaded iso-lateral high row (prop kind 'lever_machine', type pulldown re-fitted: lever arm on a pivot high behind
 // the athlete, handle out in front and above the head), thighs under the roller pad, feet flat. Only the right lever is
 // worked: palm facing in on the handle, from the arm reaching forward and up the handle is rowed down and back along the
@@ -9,7 +9,7 @@ const { V, r1 } = L;
 const F = require('./families/b8-02');
 F.onePull({
   id: 'lever-one-arm-lateral-high-row', name: 'Lever One Arm Lateral High Row',
-  url: 'https://gymvisual.com/videos/16479-lever-one-arm-lateral-high-row.html',
+  url: '',
   aliases: ['Iso-lateral high row, one arm', 'Plate-loaded one-arm high row', 'Single-arm machine high row'],
   equipment: ['Plate-loaded high row machine (iso-lateral lever arms, thigh roller)', 'Weight plates'],
 

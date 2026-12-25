@@ -1,4 +1,4 @@
-// Wide Chin-up (GymVisual #19017; page not readable here, movement from the name and standard coaching): underhand
+// Wide Chin-up: underhand
 // (supinated) grip clearly wider than the shoulders (grip points 66 cm apart) on a free-standing pull-up bar. From a dead
 // hang set the shoulder blades, pull until the chin clears the bar with the elbows travelling down and out, hold briefly,
 // lower to a full hang. Legs hang with a slight knee bend. Bilateral. Hands planted on the bar (b6-15 hang via
@@ -11,7 +11,7 @@ const { B } = F;
 
 const ID = 'wide-chin-up';
 const meta = F.meta({
-  id: ID, name: 'Wide Chin-up', url: 'https://gymvisual.com/videos/19017-wide-chin-up-male.html',
+  id: ID, name: 'Wide Chin-up', url: '',
   aliases: ['Wide-grip chin-up', 'Wide underhand pull-up', 'Wide supinated pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, brachialis, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder adduction and extension, scapular depression, elbow flexion)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: { target: F.both('lats', 'biceps'), synergist: F.both('rhomboids_midtrap', 'post_deltoid', 'pec', 'forearm_flexors'), stabilizer: ['core', ...F.both('obliques', 'triceps', 'infraspinatus', 'serratus')], lengthened: [] },

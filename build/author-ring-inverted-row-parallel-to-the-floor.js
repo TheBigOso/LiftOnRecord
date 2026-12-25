@@ -1,5 +1,5 @@
-// Ring Inverted Row parallel to the floor (GymVisual #18317; page not readable here, movement from the name and standard
-// coaching): gymnastic rings hung from a pull-up bar at shoulder width; the heels rest on a box so that the body is level
+// Ring Inverted Row parallel to the floor:
+// gymnastic rings hung from a pull-up bar at shoulder width; the heels rest on a box so that the body is level
 // with the floor at the top of the row. Body straight from heels to head, overhand grip (palms toward the feet), arms
 // long with the head a little below the feet. Pull the chest up to the rings until the body is parallel to the floor,
 // squeeze the shoulder blades, lower under control. The body turns about the heels on the box; each ring rides its
@@ -13,7 +13,7 @@ const ID = 'ring-inverted-row-parallel-to-the-floor', ENV = (k, d) => +(process.
 const BOX = ENV('BOX', 50);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Ring Inverted Row parallel to the floor', url: 'https://gymvisual.com/videos/18317-ring-inverted-row-parallel-to-the-floor-male.html', refTitle: 'Ring Inverted Row parallel to the floor',
+  id: ID, name: 'Ring Inverted Row parallel to the floor', url: '', refTitle: 'Ring Inverted Row parallel to the floor',
   aliases: ['Feet-elevated ring row', 'Horizontal ring row', 'Ring row, body parallel'], bodyPart: 'Back (lats, upper back)', equipment: ['Gymnastic rings', 'Pull-up bar (anchor)', 'Plyo box or bench (feet)'], difficulty: 'Advanced',
   cues: ['Heels on the box, rings at shoulder width, overhand grip; arms long, body straight, head a little below the feet.', 'Breathe out and pull the chest to the rings until the body is level with the floor.', 'Squeeze the shoulder blades together; keep the hips up.', 'Breathe in and lower slowly to long arms.', 'Keep the glutes and abs tight; repeat.'],
   mistakes: [['Hips sagging', 'Squeeze the glutes; the body moves as one piece.'], ['Chin reaching for the rings', 'Pull the chest, not the head, to the rings.'], ['Shrugging', 'Shoulder blades back and down.'], ['Half reps', 'Arms fully long at the bottom.']],

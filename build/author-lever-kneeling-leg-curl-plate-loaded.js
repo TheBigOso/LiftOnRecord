@@ -1,4 +1,4 @@
-// Lever Kneeling Leg Curl (plate loaded) (GymVisual; movement reference only, the page could not be read): kneeling leg
+// Lever Kneeling Leg Curl (plate loaded): kneeling leg
 // curl machine (prop kind 'lever_machine', type leg_curl_seated re-fitted: raised knee pad, forearm pads, thigh pad, one
 // lever with a heel roller and plates on its horn; only the right lever is drawn, params.only 'r'). The left knee and shin
 // rest on the knee pad, the forearms on the arm pads with the trunk inclined forward, and the front of the right thigh

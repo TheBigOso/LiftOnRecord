@@ -11,14 +11,6 @@
       "Lever standing calf raise (press machine)",
       "Plate-loaded lever calf raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22794",
-      "title": "Lever Calf Raise (Bench Press Machine)",
-      "url": "https://gymvisual.com/videos/22794-lever-calf-raise-bench-press-machine.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22794, Lever Calf Raise (Bench Press Machine), video (movement reference)",
-        "url": "https://gymvisual.com/videos/22794-lever-calf-raise-bench-press-machine.html"
-      },
       {
         "id": "heberlosier2012",
         "title": "Hébert-Losier, Schneiders, García, Sullivan & Simoneau 2012, influence of knee flexion angle and age on triceps surae muscle fatigue during heel raises (J Strength Cond Res 26(11))",

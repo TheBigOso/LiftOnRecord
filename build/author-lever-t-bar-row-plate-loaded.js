@@ -1,4 +1,4 @@
-// Lever T-bar Row (plate loaded) (GymVisual 5075; movement reference only, the page could not be read): the standing
+// Lever T-bar Row (plate loaded): the standing
 // plate-loaded T-bar row: standing on the machine's low platform astride the beam, feet hip width and planted, knees
 // bent about 25 degrees, hip hinge with a flat back until the trunk is about 40 degrees above level. Hands on the neutral
 // (palms facing) handles of the T at the front end of the beam. The machine (prop kind 'lever_machine', style
@@ -12,7 +12,7 @@
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-t-bar-row-plate-loaded', name: 'Lever T-bar Row (plate loaded)', base: 'lever-lying-t-bar-row',
-  url: 'https://gymvisual.com/videos/5075-lever-t-bar-row-plate-loaded.html',
+  url: '',
   aliases: ['Standing T-bar row machine', 'Plate-loaded T-bar row', 'T-bar row, neutral handles'],
   cues: ['Stand on the platform over the lever, feet hip width; bend the knees, hinge at the hips with a flat back until the trunk is about 40 degrees above level and take the neutral handles, arms hanging straight.',
     'Breathe out and row the handles up toward the lower chest, elbows driving back close to the body.',

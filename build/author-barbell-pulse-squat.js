@@ -1,5 +1,5 @@
-// Barbell Pulse Squat (GymVisual #21895 "Barbell Pulse Squat (male)"; page not readable here, movement from the name and
-// standard coaching): high-bar back squat down to about thighs parallel, then three small pulses (rise about a quarter of
+// Barbell Pulse Squat:
+// high-bar back squat down to about thighs parallel, then three small pulses (rise about a quarter of
 // the way, sink back to the bottom) without standing, then drive all the way up. Bar on the upper traps just below C7 (fixed
 // in the spine_t6 frame, b5-bbsquat backBar), 80 cm overhand grip, elbows down; ankle centres 42 cm apart, toes out 25
 // degrees, both feet planted. 1.6 s down, 3 x 0.67 s pulses, 1.2 s up.
@@ -32,7 +32,7 @@ ex.props = [BB.barbellProp(), EQ.rack({ x: RACK_X, hookY: HOOK_Y, height: 200, w
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 120).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');
 set('Knee flexion', 'setup', d(F.kneeOf(Wt, 'r'))); set('Knee flexion', 'peak', `${d(r.knee[1])} at the bottom, ${d(F.kneeOf(Wp, 'r'))} at the top of each pulse (hips ${r1(Wp.pelvis.p[1] - Wb.pelvis.p[1])} cm higher)`);

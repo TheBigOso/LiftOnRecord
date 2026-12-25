@@ -7,14 +7,6 @@
    "One-leg med ball wall throw",
    "Single-leg balance chest throw"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21984",
-   "title": "Medicine Ball Single Leg Balance Throw",
-   "url": "https://gymvisual.com/videos/21984-medicine-ball-single-leg-balance-throw-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored standing on the left leg with the right knee lifted, a medicine ball held at the chest; the ball is pushed out explosively in a chest pass to arm's length (the release point; the ball stays between the hands) and brought back, keeping the balance on one leg)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core stability)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21984, Medicine Ball Single Leg Balance Throw, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21984-medicine-ball-single-leg-balance-throw-male.html"
-   },
    {
     "id": "behm2010",
     "title": "Behm, Drinkwater, Willardson and Cowley 2010, the use of instability to train the core musculature (Appl Physiol Nutr Metab 35(1):91-108)",

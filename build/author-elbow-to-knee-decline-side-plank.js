@@ -1,5 +1,5 @@
-// Elbow To Knee Decline Side Plank (GymVisual 18508, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Forearm side plank on the right forearm with the feet stacked up on a flat bench
+// Elbow To Knee Decline Side Plank.
+// Forearm side plank on the right forearm with the feet stacked up on a flat bench
 // (decline: feet higher than the shoulders), left fingertips behind the head. Holding the hips up, draw the top (left)
 // knee forward and up while the trunk curls and turns toward it so the left elbow meets the left knee; return and repeat.
 // The right forearm and right foot (on the bench) stay planted. Same solver as author-elbow-to-knee-side-plank-crunch.js

@@ -12,14 +12,6 @@
       "Bent-knee single-leg dragon flag lowering",
       "Single-leg floor dragon flag negative"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20639",
-      "title": "Lying Floor Single Leg Negative Dragon Flag",
-      "url": "https://gymvisual.com/videos/20639-lying-floor-single-leg-negative-dragon-flag.html",
-      "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -151,11 +143,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20639, Lying Floor Single Leg Negative Dragon Flag, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20639-lying-floor-single-leg-negative-dragon-flag.html"
-      },
       {
         "id": "schoenfeld2014",
         "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

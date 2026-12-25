@@ -1,4 +1,4 @@
-// Alternate Heel Touch Side Kick Squat (GymVisual 7630, movement reference only; bodyweight): stand with the feet about
+// Alternate Heel Touch Side Kick Squat: stand with the feet about
 // hip width, hands together in front of the chest. Squat down and reach the right hand down the outside of the right leg
 // to touch the right heel (trunk leaning forward and side-bending to the right, the left arm reaching forward for balance),
 // stand up, shift onto the left leg and kick the straight right leg out to the side (hip abduction, foot flexed, trunk

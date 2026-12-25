@@ -51,16 +51,16 @@ function pushRun(ID, spec, o) {
 }
 module.exports.PUSH = PUSH; module.exports.MAT = MAT; module.exports.pushRun = pushRun; module.exports.X = X;
 
-// b7-23 meta() (g3-meta build) for an id outside its REF table: spec.url gives the GymVisual number and link
+// b7-23 meta() (g3-meta build) for an id outside its REF table: spec.url gives the movement reference number and link
 function metaG3(spec) {
   const G3M = require('./g3-meta'), fs = require('fs');
   const num = (spec.url.match(/\/(\d+)-/) || [])[1];
   const s = Object.assign({ difficulty: 'Beginner', equipment: ['Body weight'], camera: 'threeQuarter' }, spec, { ref: [String(num), spec.url, spec.name, false] });
   delete s.url;
   const m = G3M.write(s);
-  m.exercise.reference.listing = 'Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)';
+
   if (spec.props) m.props = spec.props;
-  fs.writeFileSync(require('path').join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(require('path').join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 module.exports.metaG3 = metaG3;
@@ -141,7 +141,6 @@ function hyperXAngle(meta, opt = {}) {
   return ex;
 }
 module.exports.hyperXAngle = hyperXAngle;
-
 
 // leg channels fitted to an ankle target and a world foot orientation, inside the joint limits, near the seed channels
 function fitLegLim(p, s, target, hq) {

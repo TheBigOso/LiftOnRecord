@@ -1,5 +1,5 @@
-// Barbell Lying Close Grip Underhand Row on Rack (GymVisual #16190; page not readable here, movement from the name and
-// standard coaching): lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the
+// Barbell Lying Close Grip Underhand Row on Rack:
+// lying face down on a high flat bench (88 cm pad) set inside a power rack, chest and thighs on the
 // pad, chin past the end, legs straight; underhand grip (palms toward the head, right thumb out) a little inside shoulder
 // width (34 cm between the handle centres). Each rep starts with the bar resting on the rack's safety pins under straight
 // arms, rows it up with the elbows close to the sides driving back toward the hips until it touches the underside of the

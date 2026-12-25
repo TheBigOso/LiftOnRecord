@@ -11,14 +11,6 @@
       "PVC pipe shoulder press",
       "Stick military press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20469",
-      "title": "Stick Standing Shoulder Press",
-      "url": "https://gymvisual.com/videos/20469-stick-standing-shoulder-press-male.html",
-      "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior and lateral deltoid)",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20469, Stick Standing Shoulder Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/20469-stick-standing-shoulder-press-male.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

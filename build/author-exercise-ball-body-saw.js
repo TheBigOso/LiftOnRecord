@@ -1,4 +1,4 @@
-// Exercise Ball Body Saw (GymVisual #14471, movement reference only): a forearm plank with the shins on top of a 55 cm
+// Exercise Ball Body Saw: a forearm plank with the shins on top of a 55 cm
 // exercise ball, elbows on the mat under the shoulders (planted forearms), body in one straight line. Keeping the line,
 // the body saws back (the shoulders slide behind the elbows, about 12 cm, the arms reaching further overhead) and forward
 // again; the ball rolls a few cm under the shins. Bilateral.
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'exercise-ball-body-saw', name: 'Exercise Ball Body Saw', url: 'https://gymvisual.com/videos/14471-exercise-ball-body-saw.html',
+  id: 'exercise-ball-body-saw', name: 'Exercise Ball Body Saw', url: '',
   aliases: ['Stability ball body saw', 'Swiss ball forearm plank saw'], bodyPart: 'Waist (core)', secondary: ['Shoulders'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Compound (anti-extension core)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['core'], synergist: [...G.both('obliques'), ...G.both('lats'), ...G.both('serratus')], stabilizer: [...G.both('ant_deltoid'), ...G.both('glute_max'), ...G.both('quads'), ...G.both('hip_flexors')], lengthened: [] },

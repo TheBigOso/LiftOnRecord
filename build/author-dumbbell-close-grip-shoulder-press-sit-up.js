@@ -1,12 +1,12 @@
-// Dumbbell Close Grip Shoulder Press Sit-up (GymVisual #12329, animated GIF, movement reference only; the page could not
-// be read): lying on the back, knees bent, feet flat and anchored, two dumbbells held together in front of the chest and
+// Dumbbell Close Grip Shoulder Press Sit-up:
+// lying on the back, knees bent, feet flat and anchored, two dumbbells held together in front of the chest and
 // chin (neutral grip, plates touching, elbows forward). Sit all the way up, straighten to sitting tall, press both
 // dumbbells overhead together, lower them back to the chin, and roll back down to lying. Bilateral.
 // Body keys: the library sit-up (src/exercises/sit-up.json); arm keys: the close-grip press (b8-20.js closePressKeys),
 // carried by the trunk (b8-20.js situpPress).
 const B = require('./families/b8-20');
 B.situpPress({
-  id: 'dumbbell-close-grip-shoulder-press-sit-up', name: 'Dumbbell Close Grip Shoulder Press Sit-up', url: 'https://gymvisual.com/animated-gifs/12329-dumbbell-close-grip-shoulder-press-sit-up.html',
+  id: 'dumbbell-close-grip-shoulder-press-sit-up', name: 'Dumbbell Close Grip Shoulder Press Sit-up', url: '',
   aliases: ['Sit-up to close-grip press', 'Dumbbell sit-up press', 'Sit-up and overhead press (dumbbells together)'],
   bodyPart: 'Waist (abdominals)', secondary: ['Shoulders (front deltoids)', 'Upper arms (triceps)', 'Hip flexors'], equipment: ['Dumbbell (two)', 'Exercise mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (trunk flexion plus overhead press)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

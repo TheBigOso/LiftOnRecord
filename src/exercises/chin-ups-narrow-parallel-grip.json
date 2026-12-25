@@ -11,14 +11,6 @@
       "Narrow parallel-grip pull-up",
       "V-handle chin-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "4368",
-      "title": "Chin-ups (narrow parallel grip)",
-      "url": "https://gymvisual.com/videos/4368-chin-ups-narrow-parallel-grip.html",
-      "listing": "Video (title from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -173,11 +165,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #4368, Chin-ups (narrow parallel grip), video (movement reference)",
-        "url": "https://gymvisual.com/videos/4368-chin-ups-narrow-parallel-grip.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

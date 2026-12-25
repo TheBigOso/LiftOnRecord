@@ -1,4 +1,4 @@
-// Rotational Push-up Knee Tap (GymVisual #17958, page not readable; movement from the name and standard coaching): a full
+// Rotational Push-up Knee Tap: a full
 // push-up on the floor, and at the top the hips rotate as the right knee drives across under the body to tap toward the
 // left elbow (a cross-body knee drive), then the foot returns to its spot; the next rep ends with the left knee to the
 // right elbow. The hips rise and roll a little toward the moving leg. Push-up keys from push.js makePush (all four contacts
@@ -11,7 +11,7 @@ const F8 = require('./families/b8-63');
 const ID = 'rotational-push-up-knee-tap';
 const T = { hold: 0.4, down: 1.4, pause: 0.15, up: 1.0, D: 2.95 }, A = 1.7, ph = F8.twoRepPh(T, A);
 const meta = F8.pushSpec({
-  id: ID, name: 'Rotational Push-up Knee Tap', url: 'https://gymvisual.com/videos/17958-rotational-push-up-knee-tap.html', camera: 'threeQuarter', bodyPart: 'Chest', secondary: ['Waist (obliques)', 'Upper Arms', 'Hips (hip flexors)'],
+  id: ID, name: 'Rotational Push-up Knee Tap', url: '', camera: 'threeQuarter', bodyPart: 'Chest', secondary: ['Waist (obliques)', 'Upper Arms', 'Hips (hip flexors)'],
   aliases: ['Push-up with cross-body knee tap', 'Push-up to cross knee drive', 'Twisting push-up knee to elbow'], laterality: 'Bilateral, alternating', plane: 'Multiplanar',
   muscles: { target: ['pec*', 'triceps*', 'obliques*'], synergist: ['ant_deltoid*', 'core', 'hip_flexors*', 'serratus*'], stabilizer: ['glute_max*', 'glute_med*', 'quads*', 'rhomboids_midtrap*', 'adductors*'] },
   notes: { obliques: 'Rotate the pelvis as the knee drives across and bring it back to square.', hip_flexors: 'Drive the knee forward and across.', adductors: 'Carry the knee across the midline.', pec: 'Main mover of the push-up.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the shoulder blades on the ribs.', core: 'Holds the plank on three points.', glute_max: 'Keeps the hips from sagging.', glute_med: 'Holds the pelvis over the support leg.', quads: 'Keep the support leg straight.', rhomboids_midtrap: 'Control the shoulder blades as the body lowers.' },

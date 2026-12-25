@@ -7,14 +7,6 @@
    "Assisted chair stand",
    "Chair rise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25391",
-   "title": "Hands Assisted Sit To Stand on a Chair",
-   "url": "https://gymvisual.com/videos/25391-hands-assisted-sit-to-stand-on-a-chair-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -140,13 +132,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25391, Hands Assisted Sit To Stand on a Chair, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25391-hands-assisted-sit-to-stand-on-a-chair-male.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

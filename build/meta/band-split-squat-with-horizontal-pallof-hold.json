@@ -8,14 +8,6 @@
    "Split squat with Pallof hold",
    "Split-stance Pallof hold squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8953",
-   "title": "Band Split Squat with Horizontal Pallof Hold",
-   "url": "https://gymvisual.com/animated-gifs/8953-band-split-squat-with-horizontal-pallof-hold.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8953, Band Split Squat with Horizontal Pallof Hold, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/8953-band-split-squat-with-horizontal-pallof-hold.html"
-   },
    {
     "id": "song2023",
     "title": "Song et al. 2023, effects of step lengths on lower-extremity biomechanics during the split squat (Front Bioeng Biotechnol 11:1277493)",

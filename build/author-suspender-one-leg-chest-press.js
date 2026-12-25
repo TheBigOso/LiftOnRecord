@@ -1,4 +1,4 @@
-// Suspender One Leg Chest Press (GymVisual #16264; page not readable here, movement from the name and standard coaching):
+// Suspender One Leg Chest Press:
 // the athlete faces away from a suspension anchor on a pull-up bar, a handle in each hand (overhand), and leans forward on
 // the ball of the right foot with the left leg lifted straight behind, body straight from the head to the lifted heel.
 // From long arms in front of the chest, lower the chest between the hands (elbows about 45 degrees from the body) and
@@ -12,7 +12,7 @@ const F = require('./families/b7-17');
 const ID = 'suspender-one-leg-chest-press', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender One Leg Chest Press', url: 'https://gymvisual.com/videos/16264-suspender-one-leg-chest-press-female.html', refTitle: 'Suspender One Leg Chest Press',
+  id: ID, name: 'Suspender One Leg Chest Press', url: '', refTitle: 'Suspender One Leg Chest Press',
   aliases: ['Single-leg suspension chest press', 'TRX chest press with leg lift', 'One-leg suspension push-up'], bodyPart: 'Chest', secondary: ['Triceps', 'Front shoulders', 'Core', 'Glutes'],
   equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'], mechanics: 'Compound (shoulder and elbow)', side: 'right', laterality: 'Bilateral arms, single-leg support', difficulty: 'Advanced',
   muscles: { target: ['pec_r', 'pec_l'], synergist: ['triceps*', 'ant_deltoid*'], stabilizer: ['core', 'obliques*', 'serratus*', 'glute_max_l', 'glute_med_r', 'hamstrings_l', 'quads_r', 'forearm_flexors*'] },

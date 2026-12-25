@@ -1,4 +1,4 @@
-// Lever Parallel Chest Press (GymVisual; movement reference only, the page could not be read): seated on a selectorized
+// Lever Parallel Chest Press: seated on a selectorized
 // chest press (prop kind 'lever_machine', type chest_press, back pad 10 degrees) with vertical parallel handles, palms
 // facing each other (neutral grip), feet flat. From beside the chest, elbows close to the sides, the handles ride the lever
 // arc forward and a little up to the arms nearly straight, then return. Bilateral, right arm solved on the arc and

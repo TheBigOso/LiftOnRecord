@@ -1,4 +1,4 @@
-// Lever Seated Calf Press (GymVisual; movement reference only, the page could not be read): calf press on the seated lever
+// Lever Seated Calf Press: calf press on the seated lever
 // leg press (seat 46 cm, back pad 20 degrees back from vertical; prop kind 'sled', type leg_press in lever mode). Legs nearly
 // straight (knees held at about 12 degrees), balls of the feet on the bottom edge of the footplate, hands on the side
 // handles. The knees stay still: the ankles alone swing the plate, from a calf stretch (feet 15 degrees past flat on the

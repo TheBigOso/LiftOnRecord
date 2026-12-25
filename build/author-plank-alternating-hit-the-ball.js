@@ -1,5 +1,5 @@
-// Plank Alternating Hit the Ball (GymVisual #23066, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): a high plank on the hands (a little wider than the shoulders) and the balls of
+// Plank Alternating Hit the Ball:
+// a high plank on the hands (a little wider than the shoulders) and the balls of
 // the feet, body in one line, a medicine ball on the floor in front of the hands, centred. Without letting the hips
 // twist or sag, lift the right hand, tap the top of the ball and put the hand back down; the next rep uses the left hand.
 // The left hand and both feet stay planted; the right hand is planted except during the tap. Authored with the right hand
@@ -12,7 +12,7 @@ const { V, r1, clone } = L;
 const GA = require('./families/gear-attach');
 const ID = 'plank-alternating-hit-the-ball';
 const meta = G.meta({
-  id: ID, name: 'Plank Alternating Hit the Ball', url: 'https://gymvisual.com/videos/23066-plank-alternating-hit-the-ball-male.html', refTitle: 'Plank Alternating Hit the Ball',
+  id: ID, name: 'Plank Alternating Hit the Ball', url: '', refTitle: 'Plank Alternating Hit the Ball',
   aliases: ['High plank ball tap', 'Plank medicine ball touch', 'Plank alternating ball tap'], bodyPart: 'Waist', secondary: ['Shoulders', 'Chest'], equipment: ['Medicine ball'],
   mechanics: 'Compound (anti-rotation core)', plane: 'Transverse', side: 'right', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['core', ...G.both('obliques')], synergist: [...G.both('serratus'), ...G.both('ant_deltoid'), ...G.both('pecs')], stabilizer: [...G.both('glute_max'), ...G.both('glute_med'), ...G.both('quads'), ...G.both('triceps')], lengthened: [] },

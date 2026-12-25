@@ -1,4 +1,4 @@
-// Torque Tank Push (GymVisual #19698; movement reference only, the page could not be read): pushing a Torque Tank, a
+// Torque Tank Push: pushing a Torque Tank, a
 // self-propelled push sled with tall handles, across the floor. Compared with the low-handle power sled push the hands sit
 // higher (about chest height, 118 cm) and the body leans less (root pitched 28 degrees), arms long, short driving steps
 // on the balls of the feet. Drawn with the power sled gear (prop kind 'sled', type power_sled, style push; its poles rise

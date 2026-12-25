@@ -1,4 +1,4 @@
-// Cable Wide Grip Behind Neck Pulldown (GymVisual #3097; movement reference only, the page could not be read): seated on
+// Cable Wide Grip Behind Neck Pulldown: seated on
 // a box under a high pulley, feet flat (planted leg contacts), trunk upright to slightly forward, a long lat bar held
 // overhand with a wide grip (about 86 cm between the hands). From the arms long overhead, the head tips forward and the
 // bar comes down behind the head to the base of the neck, the elbows sweeping down and out to the sides in line with the
@@ -13,7 +13,7 @@ const B = require('./families/b5-cablepull');
 
 const ID = 'cable-wide-grip-behind-neck-pulldown';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Wide Grip Behind Neck Pulldown', url: 'https://gymvisual.com/animated-gifs/3097-cable-wide-grip-behind-neck-pulldown.html',
+  id: ID, name: 'Cable Wide Grip Behind Neck Pulldown', url: '',
   aliases: ['Behind-the-neck lat pulldown', 'Wide-grip rear pulldown', 'Lat pulldown behind the head'],
   bodyPart: 'Back (lats)', secondary: ['Upper back', 'Biceps', 'Rear shoulders'], equipment: ['Cable machine (high pulley)', 'Lat bar', 'Box or seat'],
   difficulty: 'Advanced', mechanics: 'Compound', plane: 'Frontal',

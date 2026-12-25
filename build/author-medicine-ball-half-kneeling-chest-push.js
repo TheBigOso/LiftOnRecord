@@ -1,5 +1,5 @@
-// Medicine Ball Half Kneeling Chest Push (GymVisual #10150, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): half-kneeling on a mat, the right knee down with the toes tucked and
+// Medicine Ball Half Kneeling Chest Push:
+// half-kneeling on a mat, the right knee down with the toes tucked and
 // the left foot flat in front (both planted), trunk tall, a medicine ball held at the chest with the hands on its sides
 // and the elbows down. Brace and push the ball straight forward from the chest to arm's length (a chest pass; the
 // release point is drawn and the ball stays between the hands), then bring it back to the chest. Authored with the right
@@ -11,7 +11,7 @@ const { clone, r1 } = L;
 const K3 = require('./families/b4-shoulders3');
 const ID = 'medicine-ball-half-kneeling-chest-push';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Half Kneeling Chest Push', url: 'https://gymvisual.com/animated-gifs/10150-medicine-ball-half-kneeling-chest-push-male.html', refTitle: 'Medicine Ball Half Kneeling Chest Push',
+  id: ID, name: 'Medicine Ball Half Kneeling Chest Push', url: '', refTitle: 'Medicine Ball Half Kneeling Chest Push',
   aliases: ['Half-kneeling medicine ball chest pass', 'Half kneeling med ball chest throw', 'Kneeling chest pass'], bodyPart: 'Chest', secondary: ['Shoulders', 'Upper arms', 'Waist'], equipment: ['Medicine ball', 'Mat'],
   mechanics: 'Compound (push)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: [...G.both('pecs')], synergist: [...G.both('triceps'), ...G.both('ant_deltoid'), ...G.both('serratus')], stabilizer: ['core', ...G.both('glute_max'), ...G.both('obliques')], lengthened: [] },

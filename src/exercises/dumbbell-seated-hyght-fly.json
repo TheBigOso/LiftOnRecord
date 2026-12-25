@@ -11,14 +11,6 @@
       "Seated palms-up V raise",
       "Upright supinated V fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22985",
-      "title": "Dumbbell Seated Hyght Fly",
-      "url": "https://gymvisual.com/videos/22985-dumbbell-seated-hyght-fly.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored seated on an adjustable bench with the back pad near upright (80 degrees): palms up, arms from out to the sides at shoulder level up and in to a V overhead, in front of the face)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (front and middle deltoid)",
     "secondaryBodyParts": [
@@ -178,11 +170,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22985, Dumbbell Seated Hyght Fly, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22985-dumbbell-seated-hyght-fly.html"
-      },
       {
         "id": "wtguide",
         "title": "weighttraining.guide, Hyght dumbbell fly: exercise instructions (45-degree incline, palms facing up, dumbbells meeting in a V over the nose)",

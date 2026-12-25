@@ -12,14 +12,6 @@
       "Lying T raise (floor)",
       "Prone horizontal abduction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13818",
-      "title": "Floor T Raise",
-      "url": "https://gymvisual.com/videos/13818-floor-t-raise-male.html",
-      "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper back (middle trapezius, rhomboids) and rear shoulders",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 13818, Floor T Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13818-floor-t-raise-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

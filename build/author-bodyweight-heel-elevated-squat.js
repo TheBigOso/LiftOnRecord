@@ -1,4 +1,4 @@
-// Bodyweight Heel Elevated Squat (GymVisual #18158; page not readable here, movement from the name and standard coaching):
+// Bodyweight Heel Elevated Squat:
 // both heels on a low block (feet pitched about 15 degrees heel-up, the balls of the feet on the floor), feet about hip
 // width, toes out 10 degrees, hands clasped in front of the chest. The raised heels let the knees travel well forward over
 // the toes with an upright trunk, so the squat goes deep (knees about 120 degrees). 2 s down, short pause, 1.2 s up. Both
@@ -10,7 +10,7 @@ const F = require('./families/b6-01');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'bodyweight-heel-elevated-squat', name: 'Bodyweight Heel Elevated Squat', url: 'https://gymvisual.com/videos/18158-bodyweight-heel-elevated-squat-male.html',
+  id: 'bodyweight-heel-elevated-squat', name: 'Bodyweight Heel Elevated Squat', url: '',
   aliases: ['Heels-elevated air squat', 'Elevated heel squat (bodyweight)', 'Quad-focused squat on a wedge'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight', 'Heel block or plate'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

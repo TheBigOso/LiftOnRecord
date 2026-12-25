@@ -1,5 +1,5 @@
-// Band High Pulley Overhead Triceps Extension (GymVisual, Band High Pulley Overhead Triceps Extension; movement reference
-// only, page not readable): standing in a staggered stance facing away from a rack (right foot forward, knees soft, planted
+// Band High Pulley Overhead Triceps Extension:
+// standing in a staggered stance facing away from a rack (right foot forward, knees soft, planted
 // leg contacts), leaning forward about 15 degrees. The band is looped round the rack upright behind the lifter, above head
 // height (the band's "high pulley"), and both hands hold it behind the head (two strands from the anchor), palms facing.
 // The upper arms point forward and up beside the head (about 35 degrees forward of vertical, sagittal, so the hands stay

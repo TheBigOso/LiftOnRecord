@@ -1,4 +1,4 @@
-// Cable Reverse Grip Pulldown (GymVisual "Cable Reverse Grip Pulldown"; movement reference only): seated on the end of a
+// Cable Reverse Grip Pulldown: seated on the end of a
 // flat bench under a high pulley, feet flat (planted leg contacts). A lat bar (cable attachment 'bar', 120 cm) hangs from
 // the pulley; underhand (supinated) grip about shoulder width, 44 cm between the grip points. From the arms long overhead
 // (shoulder blades lifted, palms facing back toward the lifter) the shoulder blades draw down and the elbows drive down and

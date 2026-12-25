@@ -7,14 +7,6 @@
    "Tuck V hold",
    "Beginner boat hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19940",
-   "title": "V Hold (beginner level) (male)",
-   "url": "https://gymvisual.com/videos/19940-v-hold-beginner-level-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (rectus abdominis)",
   "secondaryBodyParts": [
@@ -130,11 +122,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19940, V Hold (beginner level), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/19940-v-hold-beginner-level-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

@@ -1,5 +1,5 @@
-// Lever Vertical Leg Press (GymVisual 19267; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): lying on the back on a nearly flat back pad (80 degrees back from vertical) under a
+// Lever Vertical Leg Press:
+// lying on the back on a nearly flat back pad (80 degrees back from vertical) under a
 // plate-loaded lever machine whose footplate travels nearly straight up (82 degrees to the floor) on a long lever arm.
 // Hands on the side handles. Both feet hip width on the plate press from knees at about 90 degrees to nearly straight
 // overhead, and the plate is lowered back under control; the plate follows the balls of the feet on its arc. Bilateral.

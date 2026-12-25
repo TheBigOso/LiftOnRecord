@@ -1,4 +1,4 @@
-// Dumbbell Bent-Over Y Raise (GymVisual #19371; page not read, movement from the name): bent-over standing form like the
+// Dumbbell Bent-Over Y Raise: bent-over standing form like the
 // rear delt fly. Feet hip width (planted), knees soft, hip hinge with a flat back (trunk about 17 degrees above
 // horizontal). The dumbbells hang under the shoulders, palms facing in; the straight arms (soft elbows) rise forward and
 // out into a Y in line with the trunk, about 45 degrees out from the head, with the thumbs turning up toward the ceiling

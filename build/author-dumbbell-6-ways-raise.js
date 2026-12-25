@@ -1,5 +1,5 @@
-// Dumbbell 6 Ways Raise (GymVisual #12383; page not readable here, movement from the name and the classic six-way
-// shoulder raise): standing tall, feet hip width (planted), knees soft, dumbbells at the sides, palms in. (1) Lateral
+// Dumbbell 6 Ways Raise:
+// standing tall, feet hip width (planted), knees soft, dumbbells at the sides, palms in. (1) Lateral
 // raise to a T at shoulder height, (2) bring the straight arms together in front at shoulder height, (3) raise them
 // overhead, (4) lower them back to the front at shoulder height, (5) open them out to the T, (6) lower to the sides.
 // Bilateral (right arm solved, left mirrored). Family b8-47.js raiseSeq (b7-14 chain / seqFrames / finish).
@@ -8,7 +8,7 @@ const X = require('./families/b8-47');
 const B = require('./families/b7-14');
 const ID = 'dumbbell-6-ways-raise';
 const meta = X.derive({
-  base: 'dumbbell-front-raise-shoulders-press-combo', id: ID, name: 'Dumbbell 6 Ways Raise', url: 'https://gymvisual.com/animated-gifs/12383-dumbbell-6-ways-raise.html',
+  base: 'dumbbell-front-raise-shoulders-press-combo', id: ID, name: 'Dumbbell 6 Ways Raise', url: '',
   aliases: ['Six-way raise', 'Dumbbell 6-way shoulder raise', '6-way lateral raise', 'Six-way deltoid raise'],
   bodyPart: 'Shoulders (all three deltoid heads)', secondaryBodyParts: ['Upper trapezius', 'Serratus anterior', 'Upper chest'], mechanics: 'Isolation (shoulder abduction, horizontal adduction, flexion overhead and back)', plane: 'Multiplanar', difficulty: 'Intermediate',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], synergist: ['post_deltoid_r', 'post_deltoid_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l', 'pec_r', 'pec_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'spinal_extensors_r', 'spinal_extensors_l', 'obliques_r', 'obliques_l', 'core'] },

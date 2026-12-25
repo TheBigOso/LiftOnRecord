@@ -1,4 +1,4 @@
-// Incline Svend Press (GymVisual #11798; page not read, movement from the name): lying back on an adjustable bench inclined
+// Incline Svend Press: lying back on an adjustable bench inclined
 // 35 degrees, feet flat on the floor (planted), one dumbbell held horizontally across the body and squeezed between flat
 // palms over the upper chest (two-hand item: attach.with; fingers pointing up and away, elbows out). Squeezing hard, the
 // dumbbell presses straight out from the chest (perpendicular to the trunk) until the arms are almost straight, pauses, and

@@ -1,4 +1,4 @@
-// Barbell Wide Bench Press (GymVisual #2883; page not readable here, movement from the name and standard coaching): flat
+// Barbell Wide Bench Press: flat
 // barbell bench press with a wide overhand grip (92 cm between the handle centres, about twice the rig's shoulder-joint
 // width) so the forearms stay about vertical over the elbows at the bottom. Feet planted, glutes on the seat, shoulder
 // blades set. The bar lowers to the mid chest (12 cm toward the feet from the shoulder joints) with the elbows about 70

@@ -7,14 +7,6 @@
    "Wall-sit clamshell (floor)",
    "Seated knee opening against a wall"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20151",
-   "title": "Clamshell Sit agains Wall (male)",
-   "url": "https://gymvisual.com/videos/20151-clamshell-sit-agains-wall-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips (glute medius, hip rotators)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20151, Clamshell Sit agains Wall (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/20151-clamshell-sit-agains-wall-male.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

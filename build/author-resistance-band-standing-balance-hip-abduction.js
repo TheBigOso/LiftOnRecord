@@ -1,4 +1,4 @@
-// Resistance Band Standing Balance Hip Abduction (GymVisual #18901, movement reference only): a mini band just above both
+// Resistance Band Standing Balance Hip Abduction: a mini band just above both
 // knees. Balance on the left leg in a quarter squat (stance knee about 25 degrees, hips back, chest a little forward), hands
 // on the hips. The slightly bent right leg, foot just off the floor, presses out to the side against the band to about 30
 // degrees of hip abduction, pauses and returns under control while the stance leg holds the squat. Authored on the right.
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-standing-balance-hip-abduction', name: 'Resistance Band Standing Balance Hip Abduction', url: 'https://gymvisual.com/videos/18901-resistance-band-standing-balance-hip-abduction-male.html',
+  id: 'resistance-band-standing-balance-hip-abduction', name: 'Resistance Band Standing Balance Hip Abduction', url: '',
   aliases: ['Single-leg balance banded abduction', 'Mini band quarter-squat hip abduction'], bodyPart: 'Hips (gluteus medius)', secondary: ['Thighs', 'Core'], equipment: ['Resistance band (mini loop above the knees)'],
   mechanics: 'Isolation (hip abduction) with single-leg balance', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Intermediate',
   muscles: { target: ['glute_med_r', 'glute_med_l'], synergist: ['glute_max_r', 'glute_max_l'], stabilizer: ['quads_l', 'core', 'obliques_l', 'calves_l'], lengthened: ['adductors_r'] },

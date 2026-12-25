@@ -1,4 +1,4 @@
-// Cable Standing High Cross Triceps Extension (GymVisual #15553; movement reference only, the page could not be read):
+// Cable Standing High Cross Triceps Extension:
 // standing tall midway between two high pulleys, feet hip width (planted leg contacts), knees soft. Each hand holds the
 // D-handle from the opposite tower, so the cables cross in front of the face. The upper arms are raised to about shoulder
 // height, pointing out and forward (about 40 degrees forward of the frontal plane), and stay still; from the hands close
@@ -14,7 +14,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-standing-high-cross-triceps-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing High Cross Triceps Extension', url: 'https://gymvisual.com/videos/15553-cable-standing-high-cross-triceps-extension.html',
+  id: ID, name: 'Cable Standing High Cross Triceps Extension', url: '',
   aliases: ['High cable crossover triceps extension', 'Cross-cable triceps extension (high pulleys)', 'Standing crossed-cable elbow extension'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders'], equipment: ['Cable machine (two high pulleys)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Transverse',

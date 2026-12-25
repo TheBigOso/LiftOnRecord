@@ -1,4 +1,4 @@
-// Bodyweight Standing Straight Arm Chest Low Fly (GymVisual 19369, movement reference only; page not readable at authoring time). Standing tall, feet planted.
+// Bodyweight Standing Straight Arm Chest Low Fly. Standing tall, feet planted.
 // Straight arms (elbows soft) out to the sides at about 38° below shoulder height, palms forward. Sweep the arms forward and in on that line
 // until the hands meet in front of the lower belly, squeeze briefly, then open back out. Bilateral, symmetric. The closing shoulder plane
 // is solved so the hands just meet (family b7-26.js flyRep / meetPlane).

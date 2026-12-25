@@ -11,14 +11,6 @@
       "Glute-ham developer twisting back extension",
       "Horizontal twisting hyperextension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11781",
-      "title": "Glute Ham Twist",
-      "url": "https://gymvisual.com/videos/11781-glute-ham-twist.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques, lower back)",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11781, Glute Ham Twist, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11781-glute-ham-twist.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

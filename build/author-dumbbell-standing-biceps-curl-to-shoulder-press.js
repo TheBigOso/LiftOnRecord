@@ -1,5 +1,5 @@
-// Dumbbell Standing Biceps Curl to Shoulder Press (GymVisual #10999; animated GIF page not readable here, movement from the
-// name and standard coaching): standing tall, a dumbbell in each hand at the sides, palms forward. Curl both dumbbells to
+// Dumbbell Standing Biceps Curl to Shoulder Press:
+// standing tall, a dumbbell in each hand at the sides, palms forward. Curl both dumbbells to
 // the shoulders, lift the elbows out and turn the palms forward, press overhead, lower to the shoulders, turn back and
 // lower the curl. Bilateral. Curl arm states as the standing curl (b3-curls standing), press path from b4-shoulders2
 // pressKeys (as the shoulder press authors); sequence from b8-19 curlPressSeq.
@@ -9,7 +9,7 @@ const K = require('./families/b4-squats2');
 const S2 = require('./families/b4-shoulders2');
 const X = require('./families/b8-19');
 const m = X.meta(Object.assign(X.CURL_PRESS_SPEC({ seated: false }), {
-  id: 'dumbbell-standing-biceps-curl-to-shoulder-press', name: 'Dumbbell Standing Biceps Curl to Shoulder Press', url: 'https://gymvisual.com/animated-gifs/10999-dumbbell-standing-biceps-curl-to-shoulder-press-male.html',
+  id: 'dumbbell-standing-biceps-curl-to-shoulder-press', name: 'Dumbbell Standing Biceps Curl to Shoulder Press', url: '',
   aliases: ['Dumbbell curl and press', 'Standing curl to overhead press', 'Dumbbell curl press combo'],
 }));
 const BOT = { plane: 25, elev: 13, flex: 8, pron: 6 }, TOP = { plane: 85, elev: 16, flex: 135, pron: 0 };

@@ -1,4 +1,4 @@
-// Lying Leg Figure Eight (GymVisual #12397; page not readable here, movement from the name and standard coaching): supine
+// Lying Leg Figure Eight: supine
 // on a mat, palms planted by the hips (arm contacts). Both straight legs lift together and the feet trace a sideways
 // figure eight: across to the right and up, down through the centre, across to the left and up, back through the centre
 // (one eight), then the same eight the other way round; the legs lower to the mat. The legs stay together (one hip
@@ -9,7 +9,7 @@ const { L, r1 } = F;
 const { derive } = require('./families/b8-60');
 
 const meta = derive('lying-around-the-world', {
-  id: 'lying-leg-figure-eight', name: 'Lying Leg Figure Eight', url: 'https://gymvisual.com/animated-gifs/12397-lying-leg-figure-eight.html',
+  id: 'lying-leg-figure-eight', name: 'Lying Leg Figure Eight', url: '',
   aliases: ['Supine leg figure eights', 'Lying figure-8 leg raise', 'Double leg figure eight', 'Leg infinity circles'],
   bodyPart: 'Waist (abdominals)',
   rx: { reps: '3-5 figure eights each direction', tempo: 'About 3.5 s per figure eight', progression: 'Bigger eights, lower bottom point, slower tracing' },

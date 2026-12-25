@@ -11,14 +11,6 @@
       "Seated band hip ER",
       "Banded seated hip rotation, out"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14268",
-      "title": "Band Seated Hip External Rotation",
-      "url": "https://gymvisual.com/videos/14268-band-seated-hip-external-rotation.html",
-      "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (deep rotators, glutes)",
     "secondaryBodyParts": [
@@ -141,11 +133,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14268, Band Seated Hip External Rotation, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14268-band-seated-hip-external-rotation.html"
-      },
       {
         "id": "macadam2015",
         "title": "Macadam, Cronin & Contreras 2015, gluteal muscle activity in dynamic hip abduction and hip external rotation exercise: a systematic review (Int J Sports Phys Ther 10(5):573-591; PMC4595911)",

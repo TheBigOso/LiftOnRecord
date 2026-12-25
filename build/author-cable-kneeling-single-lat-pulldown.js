@@ -1,4 +1,4 @@
-// Cable Kneeling Single Lat Pulldown (GymVisual 14026; movement reference only, page not readable): tall kneeling on a
+// Cable Kneeling Single Lat Pulldown: tall kneeling on a
 // mat facing a cable tower (both knees down, toes tucked: planted leg contacts), a D-handle on the high pulley above and
 // in front. The right arm reaches up toward the pulley; the elbow then drives down and back to the side of the ribs,
 // palm turning from forward to facing in, shoulder blade pulled down, and returns up under control. The left hand rests
@@ -9,7 +9,7 @@ const B = require('./families/b5-cablepull');
 
 const ID = 'cable-kneeling-single-lat-pulldown';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Kneeling Single Lat Pulldown', url: 'https://gymvisual.com/animated-gifs/14026-cable-kneeling-single-lat-pulldown.html',
+  id: ID, name: 'Cable Kneeling Single Lat Pulldown', url: '',
   aliases: ['Kneeling one-arm cable pulldown', 'Tall-kneeling single-arm lat pulldown', 'Kneeling unilateral high-pulley pulldown'],
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Back (lower trapezius)'], equipment: ['Cable machine (high pulley)', 'D-handle', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Compound (shoulder adduction and extension, elbow flexion)', plane: 'Frontal', uni: true,

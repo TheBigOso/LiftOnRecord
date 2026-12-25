@@ -1,4 +1,4 @@
-// Lever Belt Deadlift (straight bar) (GymVisual; movement reference only, the page could not be read): the authored
+// Lever Belt Deadlift (straight bar): the authored
 // conventional barbell deadlift (pull from mid-shin to standing, flat back, then lower) done on a plate-loaded belt squat
 // machine with a short straight bar hooked to the lever end (prop kind 'lever_machine', calf_raise preset re-fitted, end
 // kind 'handles' with a cross bar between the grips). The lever pivots low in front of the athlete; the base loop is

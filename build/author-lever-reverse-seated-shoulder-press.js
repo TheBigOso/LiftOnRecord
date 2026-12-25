@@ -1,4 +1,4 @@
-// Lever Reverse Seated Shoulder Press (GymVisual #19835; movement reference only, the page could not be read): seated the
+// Lever Reverse Seated Shoulder Press: seated the
 // other way round on a selectorized shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral arms, weight
 // stack): chest against the pad, knees either side of its post, trunk upright, feet flat. Palms forward on the horizontal
 // handles: from beside the head at chin height the handles ride the lever arc up (and slightly forward, the pivot low in

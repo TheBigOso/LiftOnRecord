@@ -11,14 +11,6 @@
       "Narrow-stance dumbbell squat",
       "Feet-together dumbbell squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19810",
-      "title": "Dumbbell Narrow Squat",
-      "url": "https://gymvisual.com/videos/19810-dumbbell-narrow-squat-male.html",
-      "listing": "Page could not be read (gymvisual.com blocked from this environment); movement taken from the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19810, Dumbbell Narrow Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19810-dumbbell-narrow-squat-male.html"
-      },
       {
         "id": "zawadka2020",
         "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

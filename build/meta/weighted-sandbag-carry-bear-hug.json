@@ -6,14 +6,6 @@
    "Sandbag bear hug carry",
    "Bear hug walk"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22867",
-   "title": "Weighted Sandbag Carry (Bear Hug)",
-   "url": "https://gymvisual.com/videos/22867-weighted-sandbag-carry-bear-hug-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -140,11 +132,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22867, Weighted Sandbag Carry (Bear Hug), video (movement reference)",
-    "url": "https://gymvisual.com/videos/22867-weighted-sandbag-carry-bear-hug-male.html"
-   },
    {
     "id": "ijes2024",
     "title": "The quantification of muscle activation during the loaded carry movement pattern, 2024 (Int J Exerc Sci 17(1):480-490; PubMed 38665162)",

@@ -1,5 +1,5 @@
-// Kettlebell Single Arm Sit-Up (GymVisual #10537; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): lying on the back on a mat, knees bent about 90 degrees, feet flat and anchored.
+// Kettlebell Single Arm Sit-Up:
+// lying on the back on a mat, knees bent about 90 degrees, feet flat and anchored.
 // One kettlebell pressed up over the right shoulder (grip 'rack': the bell on the back of the forearm, elbow locked), the
 // left arm reaching toward the knees. Curl the head and shoulder blades up and sit all the way up while the loaded arm stays
 // vertical, the bell pointing at the ceiling the whole time (it ends straight overhead), pause, and roll back down. Feet
@@ -11,7 +11,7 @@ const { V, r1, clone } = L;
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('flexion-leg-sit-up-straight-arm', {
-  id: 'kettlebell-single-arm-sit-up', name: 'Kettlebell Single Arm Sit-Up', url: 'https://gymvisual.com/animated-gifs/10537-kettlebell-single-arm-sit-up-female.html',
+  id: 'kettlebell-single-arm-sit-up', name: 'Kettlebell Single Arm Sit-Up', url: '',
   aliases: ['Kettlebell one-arm sit-up', 'Single-arm kettlebell overhead sit-up', 'Kettlebell press-up sit-up (one arm)'],
   exercise: { equipment: ['Kettlebell', 'Mat'], laterality: 'Unilateral load (right arm authored; switch sides)', authoredSide: 'right', bodyPart: 'Waist and hips (abdominals, hip flexors)', secondaryBodyParts: ['Shoulders (stability, isometric)', 'Upper arms (triceps, isometric)'] },
   addMuscles: { stabilizer: ['ant_deltoid_r', 'triceps_r', 'serratus_r', 'infraspinatus_r'] },

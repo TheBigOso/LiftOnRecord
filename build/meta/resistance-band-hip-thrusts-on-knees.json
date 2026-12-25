@@ -7,14 +7,6 @@
    "Banded kneeling hip extension",
    "Kneeling glute thrust with band"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21161",
-   "title": "Resistance Band Hip Thrusts on Knees",
-   "url": "https://gymvisual.com/videos/21161-resistance-band-hip-thrusts-on-knees-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching). The band, usually across the front of the hips, is drawn as two strands from the rack uprights behind to the hands, which hold it at the sides of the hips.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Hip Thrusts on Knees, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21161-resistance-band-hip-thrusts-on-knees-male.html"
-   },
    {
     "id": "neto2020",
     "title": "Krause Neto, Soares, Vieira et al. 2020, gluteus maximus activation during common strength and hypertrophy exercises: a systematic review (J Sports Sci Med 19(1):195-203)",

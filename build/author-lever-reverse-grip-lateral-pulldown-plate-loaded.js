@@ -1,4 +1,4 @@
-// Lever Reverse grip Lateral Pulldown (plate loaded) (GymVisual; movement reference only, the page could not be read):
+// Lever Reverse grip Lateral Pulldown (plate loaded):
 // seated in a plate-loaded iso-lateral pulldown (prop kind 'lever_machine', type pulldown: arms hanging from a pivot high
 // behind the athlete), thighs under the roller pad, feet flat. Palms facing back (underhand) on horizontal handles about
 // shoulder-width apart: from the arms long overhead the handles ride the lever arc down to in front of the upper chest,
@@ -11,7 +11,7 @@ const G3 = require('./families/gear-g3m');
 const B = require('./families/b8-05');
 const m = B.meta({
   id: 'lever-reverse-grip-lateral-pulldown-plate-loaded', name: 'Lever Reverse grip Lateral Pulldown (plate loaded)', base: 'lever-front-pulldown',
-  url: 'https://gymvisual.com/videos/5662-lever-reverse-grip-lateral-pulldown-plate-loaded.html',
+  url: '',
   aliases: ['Plate-loaded underhand pulldown', 'Iso-lateral reverse-grip lat pulldown', 'Machine supinated pulldown'],
   equipment: ['Plate-loaded pulldown machine (iso-lateral lever arms, thigh roller pad, horizontal handles)', 'Weight plates'],
   cues: ['Sit with the thighs under the roller and the feet flat; reach up and take both handles palms facing you, about shoulder-width apart.', 'Breathe out and pull the handles down in front of the upper chest, elbows driving down close to the sides.', 'Squeeze the lats with the chest up and the shoulders down.', 'Breathe in and let the handles rise along their arc until the arms are long overhead.', 'Let the shoulder blades rise a little at the top without losing the seat, then pull again.'],

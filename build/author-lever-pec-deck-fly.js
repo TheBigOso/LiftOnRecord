@@ -1,4 +1,4 @@
-// Lever Pec Deck Fly (GymVisual; movement reference only, the page could not be read): seated on a pec deck (prop kind
+// Lever Pec Deck Fly: seated on a pec deck (prop kind
 // 'lever_machine', type pec_deck: two lever arms hanging from overhead axles, a forearm pad on each), back on the pad,
 // feet flat. Upper arms level with the shoulders, elbows bent 90 degrees, forearms upright against the pads; each axle is
 // lined up over its shoulder joint, so the pads turn with the forearms as the shoulders adduct horizontally. From the arms

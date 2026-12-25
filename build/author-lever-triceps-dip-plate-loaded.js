@@ -1,4 +1,4 @@
-// Lever Triceps Dip (plate loaded) (GymVisual; movement reference only, the page could not be read): seated dip machine
+// Lever Triceps Dip (plate loaded): seated dip machine
 // (prop kind 'lever_machine', type chest_press preset re-fitted: iso-lateral arms pivoting low in front, handles running
 // fore and aft, plates on the horns), back on the pad, feet flat. Neutral grip; from the arms straight beside the hips the
 // handles rise on the lever arc until the elbows bend to about 90 degrees (pointing back), then the athlete presses them

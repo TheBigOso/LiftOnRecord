@@ -1,4 +1,4 @@
-// Dumbbell Bar Grip Sumo Squat (GymVisual "Dumbbell Bar Grip Sumo Squat", movement reference only): wide stance (ankle
+// Dumbbell Bar Grip Sumo Squat: wide stance (ankle
 // centres 60 cm, about 1.6x shoulder width), toes out 30 degrees; one dumbbell held across the body by its handle in both
 // hands (overhand, hands side by side, palms toward the body), arms long so it hangs between the legs. 2 s down to thighs
 // about parallel with the knees pushed out over the toes and the trunk fairly upright, short pause, 1.2 s up. The dumbbell
@@ -27,7 +27,7 @@ const { ex, report: r, contacts, poses } = F.squatAuthor({
   depths: DEPTHS, keyframes: KEYS,
 }, meta);
 ex.props = [{ id: 'db', kind: 'dumbbell', size: [F.DB2.length, F.DB2.diameter, F.DB2.diameter], attach: { joint: 'wrist_r', with: 'wrist_l', grip: 'handle' } }];
-ex.exercise.reference.note = F.NOTE;
+
 // whole loop: dumbbell clearance to the body (hands and forearms hold it), lowest point, hands on the handle
 const tl = L.R.buildTimeline(ex);
 const db = { clear: { d: 1e9 }, minY: 1e9, gap: [1e9, 0] };

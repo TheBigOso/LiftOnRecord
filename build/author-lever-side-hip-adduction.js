@@ -1,4 +1,4 @@
-// Lever Side Hip Adduction (GymVisual; movement reference only, the page could not be read): standing hip (multi-hip)
+// Lever Side Hip Adduction: standing hip (multi-hip)
 // machine. Standing tall on the left leg (planted contact), hands on the hips, the right hip lined up with the machine's
 // fore-aft axle. A lever arm hangs from the axle with a pad on the inside of the right thigh above the knee (prop kind
 // 'lever_machine', lever.js axis 'z' with the prop turned 90 degrees (rotY) so its lever swings in the athlete's frontal
@@ -15,7 +15,7 @@ const G = require('./families/gear-g3attach');
 const G3 = require('./families/gear-g3m');
 
 const meta = G.meta({
-  id: 'lever-side-hip-adduction', name: 'Lever Side Hip Adduction', url: 'https://gymvisual.com/videos/22785-lever-side-hip-adduction.html',
+  id: 'lever-side-hip-adduction', name: 'Lever Side Hip Adduction', url: '',
   aliases: ['Standing machine hip adduction', 'Multi-hip machine adduction', 'Standing lever inner thigh sweep'], bodyPart: 'Hips (adductors)', secondary: ['Core'], equipment: ['Standing hip machine (lever arm with a thigh pad, pivot in line with the hip)'],
   mechanics: 'Isolation (hip adduction)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['adductors_r'], synergist: ['hip_flexors_r'], stabilizer: ['glute_med_l', 'core', 'obliques_r', 'calves_l'], lengthened: ['glute_med_r'] },

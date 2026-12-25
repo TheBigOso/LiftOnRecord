@@ -8,14 +8,6 @@
    "Shrimp squat to box",
    "Partial shrimp squat to target"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25815",
-   "title": "Shrimp Squat to Deficit",
-   "url": "https://gymvisual.com/videos/25815-shrimp-squat-to-deficit.html",
-   "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25815, Shrimp Squat to Deficit, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25815-shrimp-squat-to-deficit.html"
-   },
    {
     "id": "muyor2020",
     "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

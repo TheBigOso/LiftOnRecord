@@ -1,4 +1,4 @@
-// Sitting Opposite Tap (GymVisual #15366; page not readable here, movement from the name and standard coaching): seated on
+// Sitting Opposite Tap: seated on
 // the mat, knees bent about 118 degrees with the feet flat (planted), trunk leaned back about 28 degrees with a long spine,
 // arms reaching forward over the knees. The trunk turns left and curls forward as the right hand reaches across to tap the
 // top of the left foot (the left arm swings back beside the hip), returns to centre, then the mirror image. The

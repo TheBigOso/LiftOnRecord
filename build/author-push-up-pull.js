@@ -1,4 +1,4 @@
-// Push-up Pull (GymVisual #16360, page not readable; movement from the name and standard coaching): a full push-up (high
+// Push-up Pull: a full push-up (high
 // plank on the balls of the feet, hands a little wider than the shoulders, body in one line); at the top of each rep one
 // hand pulls up off the floor in a rowing motion, elbow driving up and back until the hand is beside the lower ribs, then
 // plants again (a bodyweight renegade row); right after the first rep, left after the second. Feet set wider for balance.
@@ -15,7 +15,7 @@ const ID = 'push-up-pull';
 const T = { hold: 0.3, down: 1.4, pause: 0.1, up: 1.0, D: 2.85 }, A = 1.4, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Push-up Pull', url: 'https://gymvisual.com/videos/16360-push-up-pull-male.html',
+  id: ID, name: 'Push-up Pull', url: '',
   aliases: ['Push-up to row', 'Bodyweight renegade row push-up', 'Push-up with alternating pull'], laterality: 'Bilateral, alternating pulls',
   muscles: { target: ['pec*', 'triceps*', 'ant_deltoid*'], synergist: ['serratus*', 'lats*', 'rhomboids_midtrap*', 'post_deltoid*'], stabilizer: ['core', 'obliques*', 'glute_max*', 'quads*'] },
   notes: { pec: 'Main mover in the push-up.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the shoulder blades on the ribs, hardest on the one-hand support.', lats: 'Pull the elbow up and back in the row.', rhomboids_midtrap: 'Squeeze the shoulder blade back in the row.', post_deltoid: 'Draws the elbow back.', core: 'Keeps the body in one line.', obliques: 'Stop the trunk twisting when one hand is up.', glute_max: 'Keeps the hips from sagging.', quads: 'Keep the legs straight.' },

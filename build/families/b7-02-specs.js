@@ -1,5 +1,5 @@
 // Batch 7, package b7-02: the meta specs (see b7-02-meta.js). One entry per exercise.
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}-male.html`;
+const GV = (n, slug) => '';
 const BELT_SAFETY = ['Fit the belt low on the hips and check the hook and chain before loading the lever.', 'Stop if sharp pain, numbness, tingling or giving-way occurs.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.', 'Low-back pain: shorten the range and keep the spine neutral; seek advice if pain persists.'];
 
 module.exports = [

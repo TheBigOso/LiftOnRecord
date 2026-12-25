@@ -1,4 +1,4 @@
-// Lever Stack Seated Low Row (GymVisual #23995; movement reference only, the page could not be read): seated, chest
+// Lever Stack Seated Low Row: seated, chest
 // against the pad of a selectorized low row (prop kind 'lever_machine', type seated_row, iso-lateral arms on a pivot above,
 // weight stack in front), feet flat. Palms facing in on vertical handles set low: from the arms long in front and below
 // the chest, the handles are rowed back and slightly up to beside the waist, elbows close to the body, then return.

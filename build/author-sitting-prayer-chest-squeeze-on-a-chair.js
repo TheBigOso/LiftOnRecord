@@ -1,5 +1,5 @@
-// Sitting Prayer Chest Squeeze on a Chair (GymVisual #19034; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair (seat box with a backrest), feet flat (planted leg contacts). Palms
+// Sitting Prayer Chest Squeeze on a Chair:
+// sitting tall near the front of a chair (seat box with a backrest), feet flat (planted leg contacts). Palms
 // pressed together in front of the chest, fingers up and elbows out; keep squeezing the palms hard while pushing them
 // straight forward at chest height until the arms are almost straight (the fingers turn forward), hold the squeeze, then
 // draw them back and squeeze at the chest. Bilateral. Arms are FK (no contacts): the right arm is solved for the wrist
@@ -64,7 +64,7 @@ const set = H.setKin(ex);
 set('Arm position', 'setup', `Palms together at the chest, ${r1(Wc.wrist_r.p[0] - Wc.shoulder_r.p[0])} cm in front of the shoulders at ${r1(CH_Y)} cm height (hand surfaces ${zMin.toFixed(1)} to ${zMax.toFixed(1)} cm from the midline)`); set('Arm position', 'peak', `Pushed out to ${r1(Wo.wrist_r.p[0] - Wo.shoulder_r.p[0])} cm in front of the shoulders, palms still together`);
 set('Elbow flexion', 'setup', `≈${Math.round(mc.elbowR)}° at the chest`); set('Elbow flexion', 'peak', `≈${Math.round(mo.elbowR)}° with the arms out`);
 set('Tempo', 'setup', `${ph[0]} s squeeze at the chest`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s out, ${r1(ph[2] - ph[1])} s squeeze, ${r1(ph[3] - ph[2])} s back, ${r1(D - ph[3])} s squeeze at the chest`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion', 2);
 const sw = H.loopReport(ex, { planted: ['leg_r', 'leg_l'] });
 let seatGap = 1e9; { const tl2 = R.buildTimeline(ex); for (let i = 0; i <= 60; i++) { const W = R.evalPose(rig, tl2.pose((i / 60) * D), contacts); seatGap = Math.min(seatGap, H.bottomOf(W, 'buttock_r') - SEAT.seatH); } }

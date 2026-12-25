@@ -1,5 +1,5 @@
-// Triceps Dip on High Parallel Bars (GymVisual #18958; page not readable here, movement from the name and standard
-// coaching): supported on high parallel bars (gymnastics-style, bars 150 cm high and 52 cm apart) with straight arms,
+// Triceps Dip on High Parallel Bars:
+// supported on high parallel bars (gymnastics-style, bars 150 cm high and 52 cm apart) with straight arms,
 // trunk upright and the legs hanging straight down (the bars are high enough that the feet never come near the floor).
 // Elbows bend straight back as the body lowers until the upper arms are about parallel to the floor, then press back to
 // straight arms. Unlike the dip-station triceps dip (knees bent, feet behind) the legs stay long under the body.
@@ -9,7 +9,7 @@ const { DIP } = require('./families/b7-22-dips');
 const B = require('./families/g3-benches');
 
 const meta = F.meta({
-  id: 'triceps-dip-on-high-parallel-bars', name: 'Triceps Dip on High Parallel Bars', url: 'https://gymvisual.com/videos/18958-triceps-dip-on-high-parallel-bars-male.html',
+  id: 'triceps-dip-on-high-parallel-bars', name: 'Triceps Dip on High Parallel Bars', url: '',
   aliases: ['High parallel bar dip', 'Straight-leg bar dip', 'Gymnastics parallel bar dip'], bodyPart: 'Upper arms (triceps)', secondary: ['Chest (lower pecs)', 'Front shoulders', 'Core'],
   equipment: ['High parallel bars', 'Body weight'], difficulty: 'Intermediate', mechanics: 'Compound (elbow extension, shoulder flexion from extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: DIP.muscles, notes: DIP.notes, breathing: DIP.breathing,

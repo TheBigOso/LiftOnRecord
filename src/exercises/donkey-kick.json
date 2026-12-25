@@ -11,14 +11,6 @@
       "Bent-leg kickback",
       "Kneeling glute kickback"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "303412",
-      "title": "Bent Leg Kickback (kneeling) (male)",
-      "url": "https://gymvisual.com/videos/12533-bent-leg-kickback-kneeling-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #303412, Bent Leg Kickback (kneeling) (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/12533-bent-leg-kickback-kneeling-male.html"
-      },
       {
         "id": "selkowitz2013",
         "title": "Selkowitz, Beneck & Powers 2013, which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Fine-wire EMG of 11 exercises (J Orthop Sports Phys Ther 43(2):54-64)",

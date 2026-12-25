@@ -1,5 +1,5 @@
-// Trap Bar Deadlift (GymVisual #2293 / #960, "Trap Bar Deadlift"; page not readable here, movement from the name and
-// standard coaching): standing inside a hex (trap) bar, feet about hip width (planted), neutral grip on the side handles
+// Trap Bar Deadlift:
+// standing inside a hex (trap) bar, feet about hip width (planted), neutral grip on the side handles
 // (62 cm between the handle centres, thumbs forward, palms facing the body). The rep starts with the plates resting on the
 // floor: hips back and down, knees bent more than in a straight-bar deadlift, chest up, flat back, arms straight. Drive
 // through the floor to stand tall, then hinge and bend the knees to set the plates back down. The load sits beside the

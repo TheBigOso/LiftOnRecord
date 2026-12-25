@@ -1,4 +1,4 @@
-// L Sit Chin-up (GymVisual #17143; page not readable here, movement from the name and standard coaching): underhand grip
+// L Sit Chin-up: underhand grip
 // about shoulder width on a free-standing pull-up bar. Raise the straight legs to horizontal (hips at about 90 degrees,
 // toes pointed) and hold that L shape through the whole rep: pull until the chin clears the bar, lower to straight arms,
 // keep the legs up. Bilateral. Hands planted (b6-15 hang via families/b7-22 hangSet; chin-up keys with the legs held in
@@ -10,7 +10,7 @@ const { B, PULL } = F;
 
 const ID = 'l-sit-chin-up';
 const meta = F.meta({
-  id: ID, name: 'L Sit Chin-up', url: 'https://gymvisual.com/videos/17143-l-sit-chin-up-male.html',
+  id: ID, name: 'L Sit Chin-up', url: '',
   aliases: ['L-sit chin-up', 'L chin-up', 'Chin-up with legs raised'], bodyPart: 'Back (lats), arms (biceps) and abdominals', secondary: ['Abdominals and hip flexors', 'Arms (biceps, forearms)', 'Mid-back'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension, elbow flexion, isometric hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...F.both('lats', 'biceps', 'hip_flexors'), 'core'], synergist: F.both('rhomboids_midtrap', 'post_deltoid', 'pec', 'forearm_flexors', 'quads'), stabilizer: F.both('obliques', 'triceps', 'infraspinatus', 'serratus'), lengthened: F.both('hamstrings') },

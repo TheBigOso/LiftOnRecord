@@ -1,5 +1,5 @@
-// EZ Barbell Decline Close grip Face Press (GymVisual #1949; page not readable here, movement from the name and standard
-// coaching): lying on a 20-degree decline bench (gear pack decline_bench), head at the low end, knees bent with the feet
+// EZ Barbell Decline Close grip Face Press:
+// lying on a 20-degree decline bench (gear pack decline_bench), head at the low end, knees bent with the feet
 // hooked under the ankle roller (b8-14.js declineBase, the set-up of author-smith-decline-bench-press.js without the Smith
 // machine). Overhand close grip on the inner cambers of an EZ curl bar (30 cm between the grip points, the camber turning
 // the hands a little toward neutral), arms straight over the shoulders. A press toward the face: as the elbows bend, the

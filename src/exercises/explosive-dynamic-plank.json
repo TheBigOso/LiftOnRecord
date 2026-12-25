@@ -11,14 +11,6 @@
       "Explosive plank to push-up position",
       "Jumping plank up-down"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18588",
-      "title": "Explosive Dynamic Plank",
-      "url": "https://gymvisual.com/videos/18588-explosive-dynamic-plank-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -181,11 +173,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Explosive Dynamic Plank, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18588-explosive-dynamic-plank-male.html"
-      },
       {
         "id": "schoenfeld2014",
         "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

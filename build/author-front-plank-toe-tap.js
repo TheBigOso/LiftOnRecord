@@ -1,4 +1,4 @@
-// Front Plank Toe Tap (GymVisual #8966; page not readable here, movement from the name and standard coaching): forearm
+// Front Plank Toe Tap: forearm
 // plank on a mat (elbows under the shoulders, body in one line, on the balls of the feet). The right foot lifts, steps out
 // to the side and taps the mat about a foot-length wide, then returns beside the left; then the left foot. The pelvis
 // and trunk stay still and square (root fixed), so the forearms and the supporting foot stay planted. Both sides in one

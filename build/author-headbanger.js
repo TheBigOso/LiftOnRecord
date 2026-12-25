@@ -1,4 +1,4 @@
-// Headbanger (GymVisual #23444; page not readable here, movement from the name and standard coaching): the headbanger
+// Headbanger: the headbanger
 // pull-up. Overhand grip a little wider than the shoulders on a pull-up bar. Pull up to the top (chin over the bar), then,
 // staying at the same height, push the body back away from the bar by opening the elbows partway (the head moves back
 // and forth like a nod toward the bar) and pull it back in to the bar; two push-outs, then lower to the dead hang.

@@ -11,14 +11,6 @@
       "Single-arm cable rotational backhand",
       "Standing cable tennis backhand"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17155",
-      "title": "Cable Standing Backhand",
-      "url": "https://gymvisual.com/videos/17155-cable-standing-backhand-male.html",
-      "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17155, Cable Standing Backhand, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17155-cable-standing-backhand-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

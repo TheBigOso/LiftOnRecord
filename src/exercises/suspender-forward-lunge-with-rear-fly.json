@@ -11,14 +11,6 @@
       "TRX lunge to rear delt fly",
       "Suspension split lunge with T fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14482",
-      "title": "Suspender Forward Lunge with Rear Fly",
-      "url": "https://gymvisual.com/videos/14482-suspender-forward-lunge-with-rear-fly-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (rear deltoids)",
     "secondaryBodyParts": [
@@ -179,11 +171,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14482, Suspender Forward Lunge with Rear Fly, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14482-suspender-forward-lunge-with-rear-fly-male.html"
-      },
       {
         "id": "farrokhi2008",
         "title": "Farrokhi et al. 2008, trunk position influences lead-leg kinematics, kinetics and muscle activity in the forward lunge (J Orthop Sports Phys Ther 38:403-409)",

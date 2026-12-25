@@ -1,5 +1,5 @@
-// Dumbbell Seated Single Arm Front Raise (GymVisual #15771, page not readable here: movement from the name and standard
-// coaching). Seated tall on the end of a flat bench (no back support), thighs on the seat, feet flat (planted leg
+// Dumbbell Seated Single Arm Front Raise.
+// Seated tall on the end of a flat bench (no back support), thighs on the seat, feet flat (planted leg
 // contacts), left hand resting on the left thigh. The right dumbbell hangs beside the bench, palm in, elbow soft; the arm
 // rises forward, coming in to in front of the right shoulder as it rises with the palm turning down, to shoulder height:
 // 1.8 s up, 0.4 s pause, 2 s down. Same seat and arm path as the seated front raise (author-seated-dumbbell-front-raise.js)
@@ -12,7 +12,7 @@ const S = require('./families/b4-shoulders2');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-seated-single-arm-front-raise', name: 'Dumbbell Seated Single Arm Front Raise', url: 'https://gymvisual.com/videos/15771-dumbbell-seated-single-arm-front-raise-male.html',
+  id: 'dumbbell-seated-single-arm-front-raise', name: 'Dumbbell Seated Single Arm Front Raise', url: '',
   aliases: ['Seated one-arm dumbbell front raise', 'Seated single-arm forward raise'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Chest (upper)', 'Core'], equipment: ['Dumbbell', 'Flat bench'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

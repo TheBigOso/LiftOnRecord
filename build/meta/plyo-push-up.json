@@ -7,14 +7,6 @@
    "Explosive push-up",
    "Pop-up push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "130612",
-   "title": "Plyo Push-up",
-   "url": "https://gymvisual.com/videos/16037-plyo-push-up.html",
-   "listing": "Video; data sheet: body part Chest, equipment Body weight, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Plyometrics",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -181,11 +173,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #130612, Plyo Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16037-plyo-push-up.html"
-   },
    {
     "id": "koch2012",
     "title": "Koch, Riemann and Davies 2012, ground reaction force patterns in plyometric push-ups (J Strength Cond Res 26(8):2220-2227)",

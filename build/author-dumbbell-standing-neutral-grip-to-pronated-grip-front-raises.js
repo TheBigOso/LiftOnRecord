@@ -1,5 +1,5 @@
-// Dumbbell Standing Neutral Grip to Pronated Grip Front Raises (GymVisual #21887; page not readable here, movement from
-// the name and standard coaching): standing tall, knees soft, dumbbells in front of the thighs with the palms facing each
+// Dumbbell Standing Neutral Grip to Pronated Grip Front Raises:
+// standing tall, knees soft, dumbbells in front of the thighs with the palms facing each
 // other. Both arms rise straight forward and the forearms turn as they rise, so the palms face down (overhand) at
 // shoulder height; the reverse on the way down. 1.8 s up, 0.4 s pause, 2 s down. Bilateral. Family b8-21-arms.js raise.
 const { V, r1 } = require('./lib');

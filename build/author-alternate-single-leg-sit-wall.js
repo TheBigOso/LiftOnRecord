@@ -1,4 +1,4 @@
-// Alternate Single Leg Sit Wall (GymVisual #18187; movement reference only, the page could not be read): wall sit at
+// Alternate Single Leg Sit Wall: wall sit at
 // about 90 degrees of knee flexion; in the hold the right leg straightens out in front at hip height (thigh unchanged,
 // knee nearly straight, the foot leaves the floor), returns, then the left leg does the same; slide up. Both sides are
 // authored (alternating). Family b7-34.js wallSit; the lifted leg drops its foot contact (IK weight 0) and is set by

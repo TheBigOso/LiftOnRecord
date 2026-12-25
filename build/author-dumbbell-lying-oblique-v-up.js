@@ -1,4 +1,4 @@
-// Dumbbell Lying Oblique V-up (GymVisual #16921, movement reference only): lying on the left side on a mat, legs straight
+// Dumbbell Lying Oblique V-up: lying on the left side on a mat, legs straight
 // and stacked, the right (top) hand holding a dumbbell with the arm long beside the trunk, the left arm reaching forward on
 // the mat. Side-bend to lift the trunk and both legs together (the legs rise from the hips while the trunk side-bends up
 // toward them), the dumbbell sliding toward the hip; pause, lower both ends under control. Authored lying on the left side
@@ -10,7 +10,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-lying-oblique-v-up', name: 'Dumbbell Lying Oblique V-up', url: 'https://gymvisual.com/videos/16921-dumbbell-lying-oblique-v-up-male.html',
+  id: 'dumbbell-lying-oblique-v-up', name: 'Dumbbell Lying Oblique V-up', url: '',
   aliases: ['Weighted side V-up', 'Side-lying dumbbell V-up', 'Dumbbell lateral V-up'],
   bodyPart: 'Waist (obliques)', secondary: ['Hips (abductors)', 'Core'], equipment: ['Dumbbell (one)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk lateral flexion with a leg lift)', plane: 'Frontal', laterality: 'Unilateral (switch sides)', side: 'right',

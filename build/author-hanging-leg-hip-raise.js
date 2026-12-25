@@ -1,4 +1,4 @@
-// Hanging Leg Hip Raise (GymVisual 5137, movement reference only; page not readable at authoring time): dead hang from a
+// Hanging Leg Hip Raise: dead hang from a
 // free-standing pull-up bar (EQ.pullupBar), overhand grip a little wider than the shoulders, shoulder blades set down.
 // Keeping the legs nearly straight and together, raise them in front by flexing the hips until they pass horizontal,
 // then curl the pelvis up (posterior tilt, low back rounding) so the hips rise too; hold, lower under control without

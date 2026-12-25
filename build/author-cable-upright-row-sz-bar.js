@@ -1,4 +1,4 @@
-// Cable Upright Row (SZ Bar) (GymVisual #24131; movement reference only, the page could not be read): standing tall facing
+// Cable Upright Row (SZ Bar): standing tall facing
 // a low pulley, feet about hip width (planted leg contacts), knees soft, an SZ (EZ) bar on the cable held overhand on the
 // inner angled grips (hands about 24 cm apart), arms long with the bar in front of the thighs. Leading with the elbows,
 // the bar travels up close to the body to the lower chest while the elbows rise out to the sides to about shoulder
@@ -13,7 +13,7 @@ const B = require('./families/b5-cablepull');
 
 const ID = 'cable-upright-row-sz-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Upright Row (SZ Bar)', url: 'https://gymvisual.com/videos/24131-cable-upright-row-sz-bar.html',
+  id: ID, name: 'Cable Upright Row (SZ Bar)', url: '',
   aliases: ['Standing cable upright row with EZ bar', 'Low-pulley SZ-bar upright row', 'Cable EZ-bar upright row'],
   bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper trapezius', 'Biceps'], equipment: ['Cable machine (low pulley)', 'SZ (EZ) cable bar'],
   difficulty: 'Intermediate', mechanics: 'Compound', plane: 'Multiplanar',

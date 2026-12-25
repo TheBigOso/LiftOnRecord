@@ -1,4 +1,4 @@
-// Lever Seated Full Crunch (GymVisual 10006; movement reference only, the page could not be read): seated on an ab crunch
+// Lever Seated Full Crunch: seated on an ab crunch
 // machine (prop kind 'lever_machine' re-fitted as a crunch lever: one lever with a pad on the upper chest and a handle
 // each side beside the shoulders), feet on the floor hooked under a fixed foot roller (planted leg contacts), hands on the
 // handles. From sitting tall, the whole spine curls forward and down (lumbar and thoracic flexion, chin tucked) so the
@@ -13,7 +13,7 @@ const ID = 'lever-seated-full-crunch';
 const { CRUNCH } = K;
 const meta = M.meta(CRUNCH({
   id: ID, name: 'Lever Seated Full Crunch', aliases: ['Seated ab crunch machine', 'Machine crunch (chest pad)', 'Lever ab crunch'],
-  ref: ['10006', 'https://gymvisual.com/animated-gifs/10006-lever-seated-full-crunch.html', 'Lever Seated Full Crunch', false],
+  ref: ['', '', 'Lever Seated Full Crunch', false],
   phases: M.PULL([
     'Sit tall on the machine, feet hooked under the roller, chest against the pad, hands on the handles.',
     'Breathe out and curl the trunk forward and down, ribs toward the pelvis, chin tucked; the lever follows the chest.',

@@ -1,5 +1,5 @@
-// Dumbbell Bicep Curl Lunge with Bowling Motion (GymVisual #3588; page not readable here, movement from the name and
-// standard coaching): a dumbbell in each hand. Step the right foot back and across behind the left (curtsy lunge, as a
+// Dumbbell Bicep Curl Lunge with Bowling Motion:
+// a dumbbell in each hand. Step the right foot back and across behind the left (curtsy lunge, as a
 // bowler's slide) while the right arm swings the dumbbell back, then forward and low past the front knee like a bowling
 // release as both knees bend (front knee about 90 degrees); drive back up, step the right foot in beside the left, and curl
 // both dumbbells (palms forward, elbows by the sides), squeeze and lower. Lunge bodies as author-dumbbell-curtsy-lunge.js
@@ -17,7 +17,7 @@ const E = (k, d) => +(process.env[k] ?? d);
 const ID = 'dumbbell-bicep-curl-lunge-with-bowling-motion';
 const meta = Y.meta({
   id: ID, name: 'Dumbbell Bicep Curl Lunge with Bowling Motion', aliases: ['Bowler lunge to curl', 'Curtsy lunge with bowling swing and curl', 'Dumbbell bowler squat curl'],
-  ref: ['3588', 'https://gymvisual.com/animated-gifs/3588-dumbbell-bicep-curl-lunge-with-bowling-motion.html', 'Dumbbell Bicep Curl Lunge with Bowling Motion', false],
+  ref: ['', '', 'Dumbbell Bicep Curl Lunge with Bowling Motion', false],
   bodyPart: 'Upper arms (biceps) and thighs', secondary: ['Thighs (quadriceps)', 'Hips (glutes)', 'Shoulders'], equipment: ['Dumbbell'], difficulty: 'Intermediate', mechanics: 'Compound (hip and knee) plus isolation (elbow)', plane: 'Multiplanar',
   muscles: { target: ['quads_l', 'glute_max_l', 'biceps*'], synergist: ['glute_med_l', 'adductors*', 'hamstrings_l', 'ant_deltoid_r', 'forearm_extensors*'], stabilizer: ['core', 'obliques*', 'calves_l', 'forearm_flexors*', 'post_deltoid_r'], lengthened: [] },
   notes: { quads_l: 'The front leg lowers and lifts the body.', glute_max_l: 'Front-leg hip drive out of the lunge.', glute_med_l: 'Keeps the front knee in line as the back leg crosses behind.', biceps: 'Curl both dumbbells once standing.', ant_deltoid_r: 'Swings the dumbbell forward in the bowling motion.' },

@@ -1,5 +1,5 @@
-// 90 degrees Heel Touch against Wall (GymVisual 17906, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Supine with the hips and knees bent 90 degrees and the soles flat on a wall (shins
+// 90 degrees Heel Touch against Wall.
+// Supine with the hips and knees bent 90 degrees and the soles flat on a wall (shins
 // level), arms long by the sides. Curl the head and shoulders up so the hands float above the mat, side-bend to the right
 // and slide the right hand toward the right heel, pass through the middle and reach the left hand toward the left heel;
 // come back to the middle and lower. Pelvis and legs still (the feet rest on the wall). Arm reach and side bend as

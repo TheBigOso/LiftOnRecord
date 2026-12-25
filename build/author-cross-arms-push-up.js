@@ -1,5 +1,5 @@
-// Cross Arms Push up (GymVisual #22572, movement reference only; page not readable, movement from the name and standard
-// coaching): a push-up with the arms crossed under the chest. High plank on the balls of the feet, body in one line; the
+// Cross Arms Push up:
+// a push-up with the arms crossed under the chest. High plank on the balls of the feet, body in one line; the
 // right hand is planted just left of the midline and the left hand just right of it, the right hand a hand-length ahead
 // of the left so the forearms cross in an X without touching. Lower the chest toward the hands with the elbows going out
 // and back, then press up. The narrow, crossed base loads the triceps. Push-up legs and body line from b7-16 pushAny
@@ -14,7 +14,7 @@ const M = require('./families/b8-54');
 const G6 = require('./families/b6-20');
 const ID = 'cross-arms-push-up';
 const meta = M.pushMeta({
-  id: ID, name: 'Cross Arms Push up', url: 'https://gymvisual.com/videos/22572-cross-arms-push-up.html',
+  id: ID, name: 'Cross Arms Push up', url: '',
   aliases: ['Crossed-hands push-up', 'X-arm push-up', 'Crossed-wrist close push-up'], bodyPart: 'Upper Arms', secondary: ['Chest', 'Shoulders', 'Waist'], difficulty: 'Advanced',
   laterality: 'Bilateral (hands crossed, right hand in front)', camera: 'threeQuarter',
   muscles: { target: ['triceps*', 'pec*'], synergist: ['ant_deltoid*', 'serratus*'], stabilizer: ['core', 'obliques*', 'rhomboids_midtrap*', 'glute_max*', 'quads*'] },

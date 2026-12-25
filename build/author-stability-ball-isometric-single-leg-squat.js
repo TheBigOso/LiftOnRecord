@@ -1,5 +1,5 @@
-// Stability Ball Isometric Single Leg Squat (GymVisual #21985, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing on the left leg with a stability ball pinned between the
+// Stability Ball Isometric Single Leg Squat:
+// standing on the left leg with a stability ball pinned between the
 // low back and a wall behind, the right foot lifted just in front, arms reaching forward for balance. Roll down the wall
 // into a single-leg squat (stance knee to about 65-75 degrees, the ball rolling up the back), hold the position
 // isometrically, then press back up. Authored on the left stance leg with the right leg free (authoredSide right: the
@@ -10,7 +10,7 @@ const { L, V, r1, clone, H33, B7, G, H } = F8;
 const GA = require('./families/gear-attach');
 const ID = 'stability-ball-isometric-single-leg-squat';
 const m = F8.meta({
-  id: ID, name: 'Stability Ball Isometric Single Leg Squat', url: 'https://gymvisual.com/videos/21985-stability-ball-isometric-single-leg-squat-male.html',
+  id: ID, name: 'Stability Ball Isometric Single Leg Squat', url: '',
   aliases: ['Single-leg ball wall squat hold', 'Stability ball wall sit on one leg', 'Isometric single-leg wall ball squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Stability ball', 'Wall'], difficulty: 'Intermediate',
   mechanics: 'Compound (isometric knee and hip flexion)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

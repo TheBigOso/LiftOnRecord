@@ -1,5 +1,5 @@
-// Kettlebell Lunge Pass Through (GymVisual #11495; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing tall with one kettlebell in the right hand at the side. Step
+// Kettlebell Lunge Pass Through:
+// standing tall with one kettlebell in the right hand at the side. Step
 // the left foot back into a reverse lunge (right leg in front); at the bottom lean the trunk forward a little and pass the
 // bell under the front (right) thigh from the right hand, on the outside, to the left hand reaching in from the inside;
 // the left hand carries it out to its side and you drive up through the front heel and step back in, now holding the

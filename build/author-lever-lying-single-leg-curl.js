@@ -1,4 +1,4 @@
-// Lever Lying Single Leg Curl (GymVisual; movement reference only, the page could not be read): face down on a lying leg
+// Lever Lying Single Leg Curl: face down on a lying leg
 // curl machine (prop kind 'lever_machine', type leg_curl_lying: a prone bench, a lever on the knee axis with a heel
 // roller), knees just off the end of the pad, hands on the front handles beside the pad. The lever pivot is put on the
 // right knee joint axis and the roller (short, right leg only) behind the right lower calf, so it swings with the shin and

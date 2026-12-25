@@ -8,14 +8,6 @@
    "Prone incline row",
    "Seal-style incline row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "032712",
-   "title": "Dumbbell Incline Row",
-   "url": "https://gymvisual.com/videos/972-dumbbell-incline-row.html",
-   "listing": "Video; data sheet: body part Back, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #032712, Dumbbell Incline Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/972-dumbbell-incline-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

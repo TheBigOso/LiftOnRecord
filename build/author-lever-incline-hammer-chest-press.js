@@ -1,4 +1,4 @@
-// Lever Incline Hammer Chest Press (GymVisual; movement reference only, the page could not be read): seated on a
+// Lever Incline Hammer Chest Press: seated on a
 // plate-loaded incline press (prop kind 'lever_machine', type chest_press, load 'plates', back pad reclined 35 degrees,
 // vertical neutral handles), feet flat. From beside the upper chest the handles ride the lever arc up and forward to the
 // arms extended. Bilateral, right arm solved on the arc and mirrored. Family build/families/gear-g3m.js (arcPress).

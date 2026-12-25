@@ -1,5 +1,5 @@
-// Ring Single Arm Rear Delt Row (GymVisual #15640; page not readable here, movement from the name and standard
-// coaching): one gymnastic ring hangs from a pull-up bar in front of the right shoulder. The athlete leans back with the
+// Ring Single Arm Rear Delt Row:
+// one gymnastic ring hangs from a pull-up bar in front of the right shoulder. The athlete leans back with the
 // body straight from heels to head, heels planted, the right hand on the ring with an overhand grip (palm toward the
 // feet), the left hand on the hip. Pull the ring to the chest with the elbow wide, about level with the shoulder (upper
 // arm well out from the trunk), squeeze the shoulder blade back, lower to a long arm. The body turns about the heels;
@@ -12,7 +12,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-single-arm-rear-delt-row', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Ring Single Arm Rear Delt Row', url: 'https://gymvisual.com/videos/15640-ring-single-arm-rear-delt-row-male.html', refTitle: 'Ring Single Arm Rear Delt Row',
+  id: ID, name: 'Ring Single Arm Rear Delt Row', url: '', refTitle: 'Ring Single Arm Rear Delt Row',
   aliases: ['One-arm ring rear delt row', 'Single-arm ring high row', 'One-arm suspension face row'], bodyPart: 'Shoulders (rear deltoid)', secondary: ['Upper back', 'Core'], side: 'right', plane: 'Transverse', laterality: 'Unilateral',
   muscles: { target: ['post_deltoid_r', 'rhomboids_midtrap_r'], synergist: ['infraspinatus_r', 'lats_r', 'biceps_r', 'forearm_flexors_r'], stabilizer: ['core', 'obliques*', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'upper_traps_r'] },
   notes: { post_deltoid_r: 'Pulls the upper arm back and out (Schoenfeld 2013).', rhomboids_midtrap_r: 'Draws the shoulder blade back at the finish (Oyama 2010).', infraspinatus_r: 'Turns the upper arm out and steadies the shoulder.', lats_r: 'Helps pull the arm back.', biceps_r: 'Bends the elbow.', forearm_flexors_r: 'Grip.', core: 'Braces the trunk.', obliques: 'Stop the body twisting toward the free side.', spinal_extensors: 'Hold the spine long.', glute_max: 'Keep the hips extended.', hamstrings: 'Help hold the hips up.', upper_traps_r: 'Steadies the shoulder girdle; should not shrug.' },

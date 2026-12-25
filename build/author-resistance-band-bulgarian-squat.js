@@ -1,5 +1,5 @@
-// Resistance Band Bulgarian Squat (GymVisual 17527; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): rear-foot-elevated split squat. The top of the left foot (laces) rests on the
+// Resistance Band Bulgarian Squat:
+// rear-foot-elevated split squat. The top of the left foot (laces) rests on the
 // near end of a flat 45 cm bench behind, the right foot is planted about a leg length ahead standing on the middle of a
 // band; a band end in each hand, arms hanging at the sides (both strands run from under the ball of the front foot). The
 // pelvis drops until the front thigh is about parallel, then rises against the band. Both feet stay planted. Body and
@@ -9,7 +9,7 @@ const B5 = require('./families/b5-bandpush');
 const G = require('./families/b6-10');
 const ID = 'resistance-band-bulgarian-squat';
 const meta = B8.meta({
-  id: ID, name: 'Resistance Band Bulgarian Squat', url: 'https://gymvisual.com/videos/17527-resistance-band-bulgarian-squat-female.html',
+  id: ID, name: 'Resistance Band Bulgarian Squat', url: '',
   aliases: ['Band Bulgarian split squat', 'Banded rear-foot-elevated split squat', 'Resistance band RFESS'],
   bodyPart: 'Thighs', secondary: ['Hips (glutes)', 'Adductors'], equipment: ['Resistance band', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Compound (knee and hip extension, split stance)', plane: 'Sagittal', laterality: 'Unilateral (right leg forward; mirrored for the left)', side: 'right',

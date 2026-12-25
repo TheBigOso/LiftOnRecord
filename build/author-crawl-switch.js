@@ -1,5 +1,5 @@
-// Crawl Switch (GymVisual 18176, movement reference only; the page could not be read, so the movement is read from the
-// name as the static bear-crawl switch). Bear position: hands under the shoulders, on the balls of the feet, knees bent
+// Crawl Switch.
+// Bear position: hands under the shoulders, on the balls of the feet, knees bent
 // under the hips and hovering just off the floor, back nearly level. Lift the right hand and the left foot a few cm, place
 // them back softly, then the left hand and the right foot. Hips stay still. Hands and feet planted (IK, weight 1) while down;
 // the lifting pair is released (weight 0) with its channels fitted to an IK solve at the lifted point (as

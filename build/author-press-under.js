@@ -1,4 +1,4 @@
-// Press Under (GymVisual #11740; page not readable here, movement from the name and standard coaching): the snatch
+// Press Under: the snatch
 // press-under drill (Sots press-under / snatch balance press). The bar starts on the upper back behind the neck with a wide
 // snatch grip (90 cm between the handle centres), feet a little wider than the hips, toes out 20 degrees, planted. The lifter
 // pushes up against the bar and presses himself down under it: the hips sink straight down into a full overhead squat while

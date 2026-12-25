@@ -1,4 +1,4 @@
-// Cable Rope Incline Tricep Extension (GymVisual 3737, animated GIF; movement reference only, page not readable): back
+// Cable Rope Incline Tricep Extension: back
 // pad at 30 degrees with its top end toward a low pulley, seat flat, glutes in the crease, upper back and head on the
 // pad, feet planted (leg contacts). A rope (cable attachment 'rope', two hands, palms facing each other) in both hands.
 // The upper arms point straight up (3 degrees back toward the pulley) and stay still (constant shoulder channels) while only the

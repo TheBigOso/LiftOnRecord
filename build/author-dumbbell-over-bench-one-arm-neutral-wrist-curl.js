@@ -1,4 +1,4 @@
-// Dumbbell Over Bench One Arm Neutral Wrist Curl (GymVisual #18527, page not readable here): kneeling on both knees (toes
+// Dumbbell Over Bench One Arm Neutral Wrist Curl: kneeling on both knees (toes
 // tucked, planted leg contacts) facing the side of a flat bench set crosswise, trunk leaning forward from the hips, upper
 // arms hanging about vertical, forearms lying straight across the pad with the thumbs up (neutral grip; the right hand
 // holds an upright light dumbbell, the left forearm rests beside it with no dumbbell) and the wrists past the far edge.

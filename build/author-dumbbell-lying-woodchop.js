@@ -1,4 +1,4 @@
-// Dumbbell Lying Woodchop (GymVisual #14495; page not read, movement from the name). Authored on the right: lying on the
+// Dumbbell Lying Woodchop. Authored on the right: lying on the
 // back on a mat, knees bent about 90 degrees with the feet flat (planted), one dumbbell held by its ends in both hands
 // (attach.with) on straight arms above the head, off to the left, just above the floor. The trunk curls up (head,
 // shoulders and shoulder blades off the floor) and turns to the right while the long arms sweep the dumbbell in an arc

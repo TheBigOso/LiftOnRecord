@@ -7,14 +7,6 @@
    "Supine med ball press and catch",
    "Lying medicine ball chest throw"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23111",
-   "title": "Medicine Ball Lying Floor Close Press Catch",
-   "url": "https://gymvisual.com/videos/23111-medicine-ball-lying-floor-close-press-catch-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23111, Medicine Ball Lying Floor Close Press Catch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23111-medicine-ball-lying-floor-close-press-catch-male.html"
-   },
    {
     "id": "stockbrugger2006",
     "title": "Stockbrugger and Haennel 2001, validity and reliability of a medicine ball explosive power test (J Strength Cond Res 15(4):431-438)",

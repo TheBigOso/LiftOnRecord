@@ -1,4 +1,4 @@
-// Lever Lying Chest Press (plate loaded) (GymVisual; movement reference only, the page could not be read): lying on a
+// Lever Lying Chest Press (plate loaded): lying on a
 // flat bench (same lying base as the barbell bench press: head, upper back and buttocks on the pad, feet planted) under a
 // plate-loaded iso-lateral press (prop kind 'lever_machine', type chest_press with no seat or back pad, plates on the
 // horns). The levers pivot behind the head, so the handles ride an arc from beside the middle of the chest up and a little

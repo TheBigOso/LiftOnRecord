@@ -1,4 +1,4 @@
-// Lever Standing Lateral Raise (GymVisual; movement reference only, the page could not be read): standing facing a
+// Lever Standing Lateral Raise: standing facing a
 // lateral raise machine with the chest on its pad, feet planted (prop kind 'lever_machine' with params.axis 'x',
 // src/gear/g3-machines-frontal.js: each lever turns about a fore-aft axle lined up with its shoulder joint; the lever arm
 // runs behind the athlete's arm and carries a pad on the outside of the upper arm above the elbow). Elbows bent 90

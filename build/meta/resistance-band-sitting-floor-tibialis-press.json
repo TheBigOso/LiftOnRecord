@@ -7,14 +7,6 @@
    "Long-sit banded tibialis raise",
    "Band ankle dorsiflexion on the floor"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22620",
-   "title": "Resistance Band Sitting Floor Tibialis Press",
-   "url": "https://gymvisual.com/videos/22620-resistance-band-sitting-floor-tibialis-press.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves (shin, tibialis anterior)",
   "secondaryBodyParts": [],
@@ -128,11 +120,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22620, Resistance Band Sitting Floor Tibialis Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22620-resistance-band-sitting-floor-tibialis-press.html"
-   },
    {
     "id": "andersen2010",
     "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

@@ -63,7 +63,7 @@ function run(meta, contacts, ks, props, opt = {}) {
   if (pk != null) {
     m.min = Math.max(0, Math.floor(pk - pad)); m.max = Math.ceil(pk + pad);
     const fs = require('fs'), path = require('path'), f = path.join(__dirname, `../meta/${meta.exercise.id}.json`), mj = JSON.parse(fs.readFileSync(f, 'utf8'));
-    mj.checks.measure = { ...m }; fs.writeFileSync(f, JSON.stringify(mj, null, 1));
+    mj.checks.measure = { ...m }; fs.writeFileSync(f, JSON.stringify(require('../clean-meta')(mj), null, 1));
   }
   const rep = K.check(meta.exercise.id, ex, opt);
   return { ex, rep };

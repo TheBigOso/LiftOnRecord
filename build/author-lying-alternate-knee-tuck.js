@@ -1,4 +1,4 @@
-// Lying Alternate Knee Tuck (GymVisual #18952; page not readable here, movement from the name and standard coaching): supine
+// Lying Alternate Knee Tuck: supine
 // on a mat, arms by the sides palms down (planted hands), low back pressed down, both legs straight and hovering a few cm
 // off the mat. The right knee bends and pulls in toward the chest while the left leg keeps hovering, then the right leg
 // extends back out to hover; then the left. Base from b6-19 supineHands / core-a setLeg (the straight-leg setter). The left

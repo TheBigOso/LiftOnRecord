@@ -1,4 +1,4 @@
-// Dumbbell Lying on Floor Hammer Press (GymVisual #9372; page not readable here, movement from the name): lying on the mat,
+// Dumbbell Lying on Floor Hammer Press: lying on the mat,
 // knees bent and feet flat (planted leg contacts), a dumbbell in each hand with a neutral grip (palms facing, handles along
 // the body). Elbows tucked about 30 degrees from the trunk with the forearms vertical; the dumbbells lower until the backs of
 // the upper arms rest on the floor (depth solved on the arm shapes), pause, and press straight up. Bilateral; the left arm

@@ -1,5 +1,5 @@
-// Barbell Stiff Leg Good Morning (GymVisual #22765; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a standing good morning with the barbell across the upper back (high
+// Barbell Stiff Leg Good Morning:
+// a standing good morning with the barbell across the upper back (high
 // bar) and the knees kept almost straight: feet about hip width, push the hips back and tip the trunk forward with a flat
 // back until it is close to level, then drive the hips forward to stand tall. Bilateral. Built from the safety bar good
 // morning author (b3-back hinge balanced over mid-foot, planted feet) run with nearly straight knees, the safety bar
@@ -8,7 +8,7 @@ const L = require('./lib');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('safety-bar-good-morning', {
-  id: 'barbell-stiff-leg-good-morning', name: 'Barbell Stiff Leg Good Morning', url: 'https://gymvisual.com/videos/22765-barbell-stiff-leg-good-morning.html',
+  id: 'barbell-stiff-leg-good-morning', name: 'Barbell Stiff Leg Good Morning', url: '',
   aliases: ['Barbell good morning (straight legs)', 'Stiff-legged good morning', 'Standing barbell good morning', 'Straight-leg good morning'],
   exercise: { equipment: ['Barbell', 'Squat rack (to unrack the bar)'], difficulty: 'Intermediate', bodyPart: 'Hips',
     muscles: { target: ['hamstrings_r', 'hamstrings_l', 'glute_max_r', 'glute_max_l', 'spinal_extensors_r', 'spinal_extensors_l'], synergist: ['adductors_r', 'adductors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'upper_traps_r', 'upper_traps_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'lats_r', 'lats_l', 'quads_r', 'quads_l'], lengthened: ['hamstrings_r', 'hamstrings_l'] } },

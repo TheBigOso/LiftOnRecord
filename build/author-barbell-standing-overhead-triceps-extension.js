@@ -1,5 +1,5 @@
-// Barbell Standing Overhead Triceps Extension (GymVisual #22371; page not readable here, movement from the name and
-// standard coaching): standing tall, feet about hip width and planted, glutes and trunk braced (b3-curls.js standing base).
+// Barbell Standing Overhead Triceps Extension:
+// standing tall, feet about hip width and planted, glutes and trunk braced (b3-curls.js standing base).
 // The bar is held overhead with straight arms, overhand, 30 cm between the handle centres (a little narrower than the
 // shoulders). The upper arms stay still beside the head, pointing up and a little forward and in; only the elbows bend,
 // lowering the bar behind the head until it is about 3 cm from the head / neck shapes (bottom bend solved by bisection),

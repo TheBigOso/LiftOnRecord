@@ -7,14 +7,6 @@
    "Bench hip thrust with dumbbell",
    "Weighted hip thrust"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "474212",
-   "title": "Dumbbell Hip Thrust",
-   "url": "https://gymvisual.com/videos/14493-dumbbell-hip-thrust.html",
-   "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #474212, Dumbbell Hip Thrust, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14493-dumbbell-hip-thrust.html"
-   },
    {
     "id": "contreras2015",
     "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

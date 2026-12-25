@@ -1,4 +1,4 @@
-// Cable Decline Fly (GymVisual, Cable Decline Fly; movement reference only, the page could not be read): lying head-down on
+// Cable Decline Fly: lying head-down on
 // a bench set at a 15 degree decline between two low pulleys (tower_r on the right, tower_l on the left, each pulley near
 // the floor beside the bench at chest level), the upper back and head on the pad / low seat, buttocks near the high end,
 // feet planted on the floor (leg contacts). One D-handle in each hand, each on its own cable from its own pulley; neutral

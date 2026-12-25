@@ -11,14 +11,6 @@
       "Underhand incline dumbbell press (30 degrees)",
       "Supinated low-incline dumbbell press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22793",
-      "title": "Dumbbell Incline Reverse Grip 30 Degrees Bench Press",
-      "url": "https://gymvisual.com/videos/22793-dumbbell-incline-reverse-grip-30-degrees-bench-press.html",
-      "listing": "Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22793, Dumbbell Incline Reverse Grip 30 Degrees Bench Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22793-dumbbell-incline-reverse-grip-30-degrees-bench-press.html"
-      },
       {
         "id": "saeterbakken2011",
         "title": "Saeterbakken, van den Tillaar and Fimland 2011, a comparison of muscle activity and 1-RM strength of three chest-press exercises with different stability requirements (J Sports Sci 29(5):533-538; PubMed 21225489)",

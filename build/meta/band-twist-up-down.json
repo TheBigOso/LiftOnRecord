@@ -3,14 +3,6 @@
   "id": "band-twist-up-down",
   "name": "Band Twist (Up-Down)",
   "aliases": ["Band wood chop (high to low)", "Band high-to-low chop", "Band downward twist"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9028",
-   "title": "Band twist (up-down)",
-   "url": "https://gymvisual.com/videos/9028-band-twist-up-down.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement follows the exercise name and standard coaching: a high-to-low chop)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": ["Abdominals", "Shoulders", "Hips"],
@@ -60,7 +52,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Controlled pull, slower return (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Band twist (up-down), video (movement reference)", "url": "https://gymvisual.com/videos/9028-band-twist-up-down.html"},
    {"id": "torso2015", "title": "Torso-twist exercise with elastic resistance vs a training machine: core muscle EMG (Scientifica 2015:403068; PubMed 26557405)", "url": "https://pubmed.ncbi.nlm.nih.gov/26557405/"},
    {"id": "oliva2020", "title": "Oliva-Lozano and Muyor 2020, core muscle activity during physical fitness exercises: a systematic review (Int J Environ Res Public Health 17(12):4306)", "url": "https://www.mdpi.com/1660-4601/17/12/4306"},
    {"id": "marshall2010", "title": "Marshall and McGill 2010, the role of axial torque in disc herniation (Clin Biomech 25:6-9), porcine model", "url": "https://pubmed.ncbi.nlm.nih.gov/19815318/"}

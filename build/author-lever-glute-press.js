@@ -1,4 +1,4 @@
-// Lever Glute Press (GymVisual; movement reference only, the page could not be read): kneeling on all fours on a glute
+// Lever Glute Press: kneeling on all fours on a glute
 // press machine (prop kind 'lever_machine', one lever arm behind the athlete carrying a foot pad, weight stack), the left
 // shin on the padded knee platform, hands on the padded hand deck under the shoulders and the chest just over a sloped
 // chest pad. The right sole presses the pad: from the knee tucked under the hip the leg drives back and up until it is long

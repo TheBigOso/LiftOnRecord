@@ -1,4 +1,4 @@
-// Lever Linear Row (GymVisual #24317; movement reference only, the page could not be read): seated, chest against the pad
+// Lever Linear Row: seated, chest against the pad
 // of a plate-loaded linear row machine (prop kind 'lever_machine', type seated_row, iso-lateral arms hanging from a pivot
 // far above, so the handles travel on an almost straight, level line), feet flat. Palms facing in on vertical handles: from
 // the arms long in front at chest height, the handles are rowed straight back to beside the lower ribs, elbows close to the

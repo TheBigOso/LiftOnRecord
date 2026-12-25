@@ -7,14 +7,6 @@
    "Reverse-grip SZ-bar triceps pressdown",
    "Supinated cable pushdown (EZ bar)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5129",
-   "title": "Cable Reverse Grip Triceps Pushdown (SZ bar)",
-   "url": "https://gymvisual.com/videos/5129-cable-reverse-grip-triceps-pushdown-sz-bar.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5129, Cable Reverse Grip Triceps Pushdown (SZ bar), video (movement reference)",
-    "url": "https://gymvisual.com/videos/5129-cable-reverse-grip-triceps-pushdown-sz-bar.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

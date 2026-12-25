@@ -1,4 +1,4 @@
-// Cable Bent Over Overhand Grip Rear Delt Fly (GymVisual 24122; movement reference only, page not readable): standing
+// Cable Bent Over Overhand Grip Rear Delt Fly: standing
 // between two cable towers in a hip hinge with a flat back (trunk about 25 degrees above horizontal), knees bent about
 // 20 degrees, feet hip width (planted leg contacts). The cables cross under the chest from two low pulleys: the right
 // hand holds the D-handle from the left pulley and the left hand the one from the right, overhand (palms facing back).
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-bent-over-overhand-grip-rear-delt-fly';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Bent Over Overhand Grip Rear Delt Fly', url: 'https://gymvisual.com/videos/24122-cable-bent-over-overhand-grip-rear-delt-fly-male.html',
+  id: ID, name: 'Cable Bent Over Overhand Grip Rear Delt Fly', url: '',
   aliases: ['Bent-over cable crossover reverse fly', 'Cable rear delt fly, overhand grip', 'Bent-over crossed-cable rear lateral raise'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Lower back (isometric)'], equipment: ['Cable machine (two towers)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Transverse',

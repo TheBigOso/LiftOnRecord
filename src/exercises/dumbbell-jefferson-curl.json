@@ -11,14 +11,6 @@
       "Weighted spinal roll-down",
       "Jefferson deadlift (curl)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "732912",
-      "title": "Dumbbell Jefferson Curl (male)",
-      "url": "https://gymvisual.com/videos/17783-dumbbell-jefferson-curl-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Mobility / strength",
     "bodyPart": "Back (spinal flexion mobility) and hamstrings",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #732912, Dumbbell Jefferson Curl (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/17783-dumbbell-jefferson-curl-male.html"
-      },
       {
         "id": "yona2026",
         "title": "Yona, Kalifa, Gildar, Margi, Har-Nir & Fischer 2026, surface EMG characterization of the Jefferson curl at a submaximal load matched to the Romanian deadlift (Int J Sports Phys Ther 21(11):1100-1116)",

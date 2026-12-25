@@ -1,6 +1,6 @@
 // b8-21 meta generator: node build/families/b8-21-meta.js [id ...] (all when no ids)
 const { mk } = require('./b8-21');
-const GV = 'https://gymvisual.com/';
+const GV = '';
 const want = new Set(process.argv.slice(2));
 const E = [];
 const add = (model, o) => E.push([model, o]);

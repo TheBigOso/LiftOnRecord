@@ -1,4 +1,4 @@
-// Sled Forward Angled Calf Raise (GymVisual; movement reference only, the page could not be read): standing calf raise on
+// Sled Forward Angled Calf Raise: standing calf raise on
 // a plate-loaded angled hack sled (prop kind 'sled', type hack_squat, src/gear/g3lower-sled.js), facing forward (away from
 // the sled): the back rests on the carriage pad, reclined 30 degrees, shoulders under the shoulder pads and the hands on
 // the carriage handles; the balls of the feet stand hip width on the fixed platform (tilted 10 degrees toes up), knees
@@ -18,7 +18,7 @@ const B7 = require('./families/b7-01');
 const ID = 'sled-forward-angled-calf-raise';
 const meta = B7.metaFrom({
   id: ID, name: 'Sled Forward Angled Calf Raise', base: 'barbell-standing-leg-calf-raise',
-  url: 'https://gymvisual.com/videos/22777-sled-forward-angled-calf-raise.html',
+  url: '',
   aliases: ['Hack squat machine calf raise', 'Angled sled standing calf raise', 'Hack sled calf raise'],
   set: {
     'exercise.equipment': ['Plate-loaded hack squat (angled sled) machine'],

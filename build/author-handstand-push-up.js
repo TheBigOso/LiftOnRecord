@@ -1,4 +1,4 @@
-// Handstand Push-up (GymVisual #11591, page not readable; movement from the name): wall-supported. Handstand with the back to
+// Handstand Push-up: wall-supported. Handstand with the back to
 // the wall, hands just wider than the shoulders about a hand length from it (fingers pointing away), arms locked, legs
 // straight and together with the heels resting on the wall. Lower under control until the crown of the head is just above
 // the mat, a little in front of the hands (head and hands form a triangle), then press back to locked arms. Bilateral.
@@ -75,7 +75,7 @@ set('Shoulder flexion', 'setup', `Arm ${Math.round(V.angle(V.sub(Wt.elbow_r.p, W
 set('Head path', 'setup', `Crown ${r1(headLow(Wt))} cm above the floor`); set('Head path', 'peak', `${r1(headLow(Wb))} cm above the floor, ${r1(-headX(Wb))} cm in front of the wrists`);
 set('Body line', 'setup', `Trunk ${Math.round(trunkFromVert(Wt))}° from vertical; heels on the wall`); set('Body line', 'peak', `${Math.round(trunkFromVert(Wb))}° at the bottom; heels slide down the wall ${r1(Wt.ankle_r.p[1] - Wb.ankle_r.p[1])} cm`);
 set('Tempo', 'setup', `${ph[0]} s at the top`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s down, ${r1(ph[2] - ph[1])} s pause, ${r1(ph[3] - ph[2])} s up, ${r1(Dur - ph[3])} s lock-out`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Handstand Push-up: wrote ${L.write(ex)} WALL ${WALL}\n  top elbow ${mt.elbowR.toFixed(0)} head ${headLow(Wt).toFixed(1)} trunk ${trunkFromVert(Wt).toFixed(1)}; bottom elbow ${mb.elbowR.toFixed(0)} head ${headLow(Wb).toFixed(1)} headX ${headX(Wb).toFixed(1)} trunk ${trunkFromVert(Wb).toFixed(1)}\n  costs ${JSON.stringify(costs)}\n  sweep ${JSON.stringify(sw)} wallPen ${wallPen.toFixed(2)} heelGap ${wallGap.toFixed(2)} elbowMax ${elbowMax.toFixed(0)} peak ${pk.toFixed(1)}`);
 console.log('  top ch', JSON.stringify({ sh: poses.top.ch.shoulder_r, el: poses.top.ch.elbow_r, wr: poses.top.ch.wrist_r }), 'bottom', JSON.stringify({ sh: poses.bottom.ch.shoulder_r, el: poses.bottom.ch.elbow_r, wr: poses.bottom.ch.wrist_r }));

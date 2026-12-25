@@ -1,5 +1,5 @@
-// Smith Good Morning Off Pins (GymVisual #3382; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): a good morning in a Smith machine started from a dead stop with the bar resting
+// Smith Good Morning Off Pins:
+// a good morning in a Smith machine started from a dead stop with the bar resting
 // on the safety pins at the bottom. Feet about hip width and planted, knees soft, the bar across the upper traps (hands 80
 // cm apart, overhand, elbows down). From the bottom (trunk close to level, flat back, bar on the pins) the hips drive
 // forward to stand tall, then the hips push back and the trunk tips forward again until the bar settles back on the pins
@@ -28,7 +28,7 @@ const timeline = Object.assign({}, src.timeline, { duration: D, phases: [
   { id: 'lower', label: 'Hinge back to the pins', start: 2.8, end: 4.8, breath: 'hold', cue: 'c4' },
   { id: 'reset', label: 'Dead stop on the pins', start: 4.8, end: D, breath: 'natural', cue: 'c5' }] });
 const meta = F.meta('safety-bar-good-morning', {
-  id: 'smith-good-morning-off-pins', name: 'Smith Good Morning Off Pins', url: 'https://gymvisual.com/animated-gifs/3382-smith-good-morning-off-pins.html',
+  id: 'smith-good-morning-off-pins', name: 'Smith Good Morning Off Pins', url: '',
   aliases: ['Smith machine good morning from pins', 'Dead-stop Smith good morning', 'Pin good morning in the Smith machine'],
   exercise: { equipment: ['Smith machine (safety pins)'] },
   cues: [
@@ -46,7 +46,7 @@ const meta = F.meta('safety-bar-good-morning', {
   timeline, activation,
 });
 meta.exercise.kinematics.push({ measure: 'Bar path', setup: '', peak: '', norm: 'Fixed by the guide rails; each rep starts from the bar resting on the pins (dead stop)', sources: [] });
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/smith-good-morning-off-pins.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/smith-good-morning-off-pins.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 // base: the safety-bar good morning, started at the bottom, with straight-bar arms
 const ssb = F.read('safety-bar-good-morning'), tl = R.buildTimeline(ssb), fs = require('./meta/barbell-full-squat.json');
 const fsq = F.read('barbell-full-squat'), arms = fsq.poses[fsq.keyframes[0].pose].ch;

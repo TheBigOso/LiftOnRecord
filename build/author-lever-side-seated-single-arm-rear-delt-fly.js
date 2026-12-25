@@ -1,4 +1,4 @@
-// Lever Side Seated Single Arm Rear Delt Fly (GymVisual; movement reference only, the page could not be read): seated
+// Lever Side Seated Single Arm Rear Delt Fly: seated
 // side-on to a rear-delt / pec deck machine (prop kind 'lever_machine', type pec_deck re-fitted: one lever arm with a
 // vertical handle hanging from an overhead axle lined up over the right shoulder, the frame and stack on the athlete's
 // left), feet flat, left hand resting on the left thigh. The right arm reaches across the chest at shoulder height, elbow

@@ -11,14 +11,6 @@
       "Low ring pull-up with leg assist",
       "Ring squat pull-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16295",
-      "title": "Ring Self Assisted Pull-up",
-      "url": "https://gymvisual.com/videos/16295-ring-self-assisted-pull-up-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16295, Ring Self Assisted Pull-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16295-ring-self-assisted-pull-up-male.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

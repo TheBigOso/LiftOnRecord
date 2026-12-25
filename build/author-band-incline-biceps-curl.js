@@ -1,4 +1,4 @@
-// Band Incline Biceps Curl (GymVisual, Band Incline Biceps Curl; movement reference only): seated on an adjustable bench
+// Band Incline Biceps Curl: seated on an adjustable bench
 // with the back pad at 55 degrees, buttocks and upper back on the pad, head neutral, feet flat (planted leg contacts).
 // A power rack stands behind the bench, its uprights either side of it; one band per hand is looped low round the upright
 // on that side, so each strand runs forward, up and in past the side of the back pad to the hand. (A band under the feet would pull the hanging hands forward and

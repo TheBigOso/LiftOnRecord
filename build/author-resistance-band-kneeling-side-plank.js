@@ -1,5 +1,5 @@
-// Resistance Band Kneeling Side Plank (GymVisual #4750; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a mini band looped around both thighs just above the knees. Kneeling
+// Resistance Band Kneeling Side Plank:
+// a mini band looped around both thighs just above the knees. Kneeling
 // side plank on the right forearm (elbow under the shoulder), hips and knees bent, feet stacked behind. Lift the hips into a
 // straight shoulder-hip-knee line, then, holding the plank, open the top knee against the band (feet together), hold,
 // close it with control and lower the hips. Built on the side plank clamshell author (author-side-plank-clamshell.js,

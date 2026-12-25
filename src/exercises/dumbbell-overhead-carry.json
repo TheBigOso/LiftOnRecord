@@ -12,14 +12,6 @@
       "Waiter's carry",
       "Dumbbell overhead walk"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "354812",
-      "title": "Dumbbell Single Arm Overhead Carry",
-      "url": "https://gymvisual.com/videos/13953-dumbbell-single-arm-overhead-carry.html",
-      "listing": "Video; data sheet: body part Weightlifting, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength and stability (loaded carry)",
     "bodyPart": "Shoulders and core",
     "secondaryBodyParts": [
@@ -140,11 +132,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #354812, Dumbbell Single Arm Overhead Carry, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13953-dumbbell-single-arm-overhead-carry.html"
-      },
       {
         "id": "taylor2020",
         "title": "Taylor & Reed 2020, increase hip and trunk stability with loaded carries for injury prevention, rehabilitation, and performance (NSCA Coach 7(3))",

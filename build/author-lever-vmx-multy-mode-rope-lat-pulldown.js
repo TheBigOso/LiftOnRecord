@@ -1,5 +1,5 @@
-// Lever VMX Multy Mode Rope Lat Pulldown (GymVisual 11555, animated GIF; movement reference only, the page could not be
-// read, so the movement follows the name and standard coaching): seated under the high pulley of a multi-mode lever /
+// Lever VMX Multy Mode Rope Lat Pulldown:
+// seated under the high pulley of a multi-mode lever /
 // cable station (drawn as a high-pulley tower over a box seat; the machine's thigh pads and lever housing are not
 // modelled), feet flat (planted leg contacts). A triceps rope (cable attachment 'rope', two hands, the rope ends held with
 // a neutral grip, thumbs back, about 16 cm apart) is pulled from the arms long overhead down in front of the face to the

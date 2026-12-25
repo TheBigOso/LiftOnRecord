@@ -1,4 +1,4 @@
-// Lever Seated Leg Curl (GymVisual; movement reference only, the page could not be read): seated leg curl machine (prop
+// Lever Seated Leg Curl: seated leg curl machine (prop
 // kind 'lever_machine', type leg_curl_seated), back on the pad, hands on the side handles, a hold-down roller on top of the
 // thighs just above the knees. The lever pivot is put on the knee joint axis, so the roller behind the lower calves swings
 // about the knees with the shins and never slides. From the legs nearly straight both knees bend to about 95 degrees,

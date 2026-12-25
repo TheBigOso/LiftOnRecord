@@ -7,14 +7,6 @@
       "One-leg heel raise",
       "Single-leg standing heel raise (floor)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9005",
-      "title": "One Leg Floor Calf Raise",
-      "url": "https://gymvisual.com/videos/9005-one-leg-floor-calf-raise.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [],
@@ -141,11 +133,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9005, One Leg Floor Calf Raise, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/9005-one-leg-floor-calf-raise.html"
-      },
       {
         "id": "heberlosier2017",
         "title": "Hébert-Losier, Wessman, Alricsson & Svantesson 2017, updated reliability and normative values for the standing heel-rise test in healthy adults (Physiotherapy; doi 10.1016/j.physio.2017.03.002; PubMed 28886865)",

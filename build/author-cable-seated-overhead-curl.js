@@ -1,4 +1,4 @@
-// Cable Seated Overhead Curl (GymVisual 14789; movement reference only, page not readable): seated on a box facing a high
+// Cable Seated Overhead Curl: seated on a box facing a high
 // pulley (lat-pulldown style), feet flat (planted leg contacts), trunk upright. A straight bar (cable 'bar', 50 cm) held
 // underhand about 40 cm wide with the upper arms raised up and forward (about 140 degrees from the sides of the trunk)
 // and held still. The elbows bend from nearly straight to about 115 degrees, bringing the bar toward the forehead, then

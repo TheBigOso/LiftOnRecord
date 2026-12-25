@@ -1,4 +1,4 @@
-// Chest Fly Plyo Squat (GymVisual #15181; page not readable here, movement from the name and standard coaching): a body-
+// Chest Fly Plyo Squat: a body-
 // weight squat jump with a chest-fly arm action. Standing with the arms straight out in front at chest height, palms
 // together; squat to about 90-100 degrees of knee flexion while the arms open wide to the sides (fly open, elbows soft);
 // drive up hard and leave the floor, sweeping the arms back together in front of the chest in the air (fly close); land
@@ -12,7 +12,7 @@ const H = require('./families/hips');
 const G = require('./families/b6-03');
 const B8 = require('./families/b8-57');
 const meta = B8.bm({
-  id: 'chest-fly-plyo-squat', name: 'Chest Fly Plyo Squat', url: 'https://gymvisual.com/videos/15181-chest-fly-plyo-squat-female.html',
+  id: 'chest-fly-plyo-squat', name: 'Chest Fly Plyo Squat', url: '',
   aliases: ['Squat jump with chest fly', 'Fly jump squat', 'Plyometric squat with arm fly'], bodyPart: 'Hips (glutes) and thighs', secondary: ['Thighs (quadriceps)', 'Calves', 'Chest and shoulders (arm swing)'],
   equipment: ['Body weight'], difficulty: 'Intermediate', mechanics: 'Compound, plyometric (triple extension) with horizontal arm adduction', camera: 'threeQuarter', props: [],
   muscles: { target: ['glute_max*', 'quads*'], synergist: ['calves*', 'hamstrings*', 'adductors*', 'pec*', 'ant_deltoid*'], stabilizer: ['core', 'spinal_extensors*', 'glute_med*', 'rhomboids_midtrap*'] },
@@ -78,7 +78,7 @@ const keys = [
 const { poses, keyframes, err } = P.chain(F, keys);
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 ex.props = [];
-ex.exercise.reference.note = G.NOTE;
+
 const rep = P.B.sweep(ex, {});
 const lr = F.report(ex), jump = P.jumps(ex), lim = G.limits(ex);
 // foot clearance in the air and flight time (both feet off the floor by more than 1 cm)

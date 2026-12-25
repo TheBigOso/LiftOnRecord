@@ -11,14 +11,6 @@
       "Diagonal single-arm clean",
       "Single-arm cross clean"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22135",
-      "title": "Dumbbell Standing Cross Clean",
-      "url": "https://gymvisual.com/videos/22135-dumbbell-standing-cross-clean-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as a single-arm clean on a diagonal: from a dip with the dumbbell in front of the opposite (left) thigh, drive up and pull it across the body into the rack at the right shoulder)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior and middle deltoid, trapezius)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22135, Dumbbell Standing Cross Clean, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22135-dumbbell-standing-cross-clean-male.html"
-      },
       {
         "id": "nsca_clean",
         "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

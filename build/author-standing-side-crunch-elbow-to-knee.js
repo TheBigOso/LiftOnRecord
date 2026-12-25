@@ -1,5 +1,5 @@
-// Standing Side Crunch Elbow to Knee (GymVisual #13823; page not readable here, movement from the name and standard
-// coaching): standing tall, feet hip width, fingertips lightly behind the head with the elbows wide. The right knee lifts up
+// Standing Side Crunch Elbow to Knee:
+// standing tall, feet hip width, fingertips lightly behind the head with the elbows wide. The right knee lifts up
 // and out to the side (hip flexion, abduction and external rotation) while the trunk side-bends toward it (with a little
 // flexion and turn) so the right elbow comes down toward the knee; the foot goes back down and the same happens on the left.
 // The pelvis shifts over the standing foot; the lifted leg's contact is released (weight 0, channels set) and the standing

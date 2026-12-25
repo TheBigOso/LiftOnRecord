@@ -11,14 +11,6 @@
       "T2B",
       "Hanging toes-to-bar raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11267",
-      "title": "Hanging Toes to Bar",
-      "url": "https://gymvisual.com/videos/11267-hanging-toes-to-bar.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Hanging Toes to Bar, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11267-hanging-toes-to-bar.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

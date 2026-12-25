@@ -7,14 +7,6 @@
    "Swiss ball pass",
    "Ball exchange V-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14452",
-   "title": "V-up Down (with Stability ball)",
-   "url": "https://gymvisual.com/videos/14452-v-up-down-with-stability-ball.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (rectus abdominis)",
   "secondaryBodyParts": [
@@ -166,11 +158,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14452, V-up Down (with Stability ball), video (movement reference)",
-    "url": "https://gymvisual.com/videos/14452-v-up-down-with-stability-ball.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

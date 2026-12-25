@@ -1,5 +1,5 @@
-// Hands Out Sumo Squat on a Chair (GymVisual #25397; page not readable here, movement from the name and standard
-// coaching): standing in front of a chair, feet very wide and toes turned well out (sumo stance), arms straight out in
+// Hands Out Sumo Squat on a Chair:
+// standing in front of a chair, feet very wide and toes turned well out (sumo stance), arms straight out in
 // front at shoulder height. Sit the hips down and back until the buttocks touch the front of the chair seat lightly,
 // knees pushing out over the toes, then stand. Both feet planted. Bilateral. Squat solver: squat.js (F.author); the seat
 // top is placed at the lowest point of the buttocks at the bottom.
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'hands-out-sumo-squat-on-a-chair', name: 'Hands Out Sumo Squat on a Chair', url: 'https://gymvisual.com/videos/25397-hands-out-sumo-squat-on-a-chair-male.html',
+  id: 'hands-out-sumo-squat-on-a-chair', name: 'Hands Out Sumo Squat on a Chair', url: '',
   aliases: ['Sumo chair squat', 'Wide-stance sit-to-chair squat', 'Sumo squat to chair, arms forward'], bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (gluteus maximus)'], equipment: ['Chair'],
   mechanics: 'Compound (hip and knee extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['quads_r', 'quads_l', 'adductors_r', 'adductors_l'], synergist: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'glute_med_r', 'glute_med_l', 'calves_r', 'calves_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

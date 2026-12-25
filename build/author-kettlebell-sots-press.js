@@ -1,5 +1,5 @@
-// Kettlebell Sots Press (GymVisual #8871; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): one kettlebell racked on the right forearm, feet about shoulder width with the toes out.
+// Kettlebell Sots Press:
+// one kettlebell racked on the right forearm, feet about shoulder width with the toes out.
 // Squat all the way down with the trunk as upright as possible and stay in the bottom; from the bottom of the squat press
 // the bell straight up to lockout over the shoulder (the left arm reaches forward for balance), lower it back to the rack
 // while staying low, then stand up. A press that demands thoracic extension, overhead mobility and a strong squat bottom.
@@ -12,7 +12,7 @@ const B = require('./families/b8-39');
 const { D, T } = B;
 
 const meta = D.mkMeta('kettlebell-clean-and-push-press', {
-  id: 'kettlebell-sots-press', name: 'Kettlebell Sots Press', url: 'https://gymvisual.com/animated-gifs/8871-kettlebell-sots-press.html',
+  id: 'kettlebell-sots-press', name: 'Kettlebell Sots Press', url: '',
   aliases: ['Sots press with a kettlebell', 'Kettlebell bottom-of-squat press', 'One-arm kettlebell sots press'],
   exercise: { type: 'Strength (overhead press from a deep squat)', bodyPart: 'Shoulders (with hips and thighs)', secondaryBodyParts: ['Thighs (quadriceps)', 'Hips (glutes)', 'Upper back (thoracic extensors)', 'Core'],
     mechanics: 'Compound (deep squat hold with a one-arm overhead press)', difficulty: 'Advanced',

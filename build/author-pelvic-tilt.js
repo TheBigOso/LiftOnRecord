@@ -1,4 +1,4 @@
-// Pelvic Tilt (GymVisual #11667; page not readable here, movement from the name and standard coaching): supine on a mat,
+// Pelvic Tilt: supine on a mat,
 // knees bent about 90 degrees with the feet flat (planted leg contacts), palms planted by the hips (arm contacts). The
 // pelvis rolls back (posterior tilt) so the low back flattens into the mat while the buttocks stay down; hold, then
 // release to neutral. The upper back and head stay put; the legs follow the pelvis from the planted feet. Bilateral.

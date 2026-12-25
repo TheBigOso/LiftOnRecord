@@ -1,4 +1,4 @@
-// One Leg Donkey Calf Raise (GymVisual #16169; page not readable here, movement from the name and standard coaching):
+// One Leg Donkey Calf Raise:
 // the donkey calf raise of author-donkey-calf-raise.js on one leg: hips hinged with the back nearly level, hands on a
 // 45 cm bench in front (planted), the right foot under the right hip with the knee straight but soft, the left foot off
 // the floor with the knee bent and the left foot tucked behind the right ankle. The right foot rolls up onto the ball
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const F = require('./families/b4-calvesglutes');
 const B8 = require('./families/b8-57');
 const meta = B8.bm({
-  id: 'one-leg-donkey-calf-raise', name: 'One Leg Donkey Calf Raise', url: 'https://gymvisual.com/videos/16169-one-leg-donkey-calf-raise.html',
+  id: 'one-leg-donkey-calf-raise', name: 'One Leg Donkey Calf Raise', url: '',
   aliases: ['Single-leg donkey calf raise', 'One-leg bent-over calf raise', 'Single-leg hip-hinged heel raise'], bodyPart: 'Calves', secondary: ['Core', 'Hips (glute medius)'],
   equipment: ['Body weight', 'Bench (hand support)'], difficulty: 'Intermediate', mechanics: 'Isolation (ankle plantarflexion), single leg', laterality: 'Unilateral', side: 'right', camera: 'threeQuarter',
   muscles: { target: ['calves_r'], synergist: [], stabilizer: ['glute_med_r', 'quads_r', 'core', 'hamstrings_r', 'triceps*'], lengthened: ['hamstrings_r'] },

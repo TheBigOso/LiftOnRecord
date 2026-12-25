@@ -1,4 +1,4 @@
-// Power Sled Rear Lunge (GymVisual #6717; movement reference only, the page could not be read): facing a power sled (prop
+// Power Sled Rear Lunge: facing a power sled (prop
 // kind 'sled', type power_sled, style drag: strap handles to the sled's front ring) and dragging it backward with reverse
 // lunges. Holding the handle in both hands in front at a constant height (the arms long when standing, reaching forward at
 // the bottom), the right foot steps back into a lunge (back heel up, back knee lowering toward the floor), the body rises

@@ -1,4 +1,4 @@
-// Lever Seated Upper Back Row (GymVisual 24427; movement reference only, the page could not be read): seated on a
+// Lever Seated Upper Back Row: seated on a
 // plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: arms hanging from a pivot
 // high above, chest pad), feet flat, chest against the pad. Both hands take the horizontal handles overhand (palms down),
 // wider than the shoulders, at shoulder height. From the arms reaching forward the handles are rowed back along the lever
@@ -15,7 +15,7 @@ const Bp = require('./families/b5-cablepull');
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = B7.metaFrom({
   id: 'lever-seated-upper-back-row', name: 'Lever Seated Upper Back Row', base: 'lever-seated-single-arm-row',
-  url: 'https://gymvisual.com/videos/24427-lever-seated-upper-back-row-male.html',
+  url: '',
   aliases: ['Machine high row, elbows wide', 'Plate-loaded upper back row', 'Seated wide-grip lever row'],
   cues: ['Sit with the chest against the pad and the feet flat; reach forward and take both handles overhand, wider than the shoulders, at shoulder height.',
     'Breathe out and row the handles back with the elbows high and wide, about level with the shoulders.',

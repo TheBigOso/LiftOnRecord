@@ -14,14 +14,6 @@
    "Concentration curl",
    "Seated concentration curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "029712",
-   "title": "Dumbbell Concentration Curl",
-   "url": "https://gymvisual.com/videos/880-dumbbell-concentration-curl.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Bench, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "equipment": [
    "Dumbbell",
    "Flat bench"
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #029712, Dumbbell Concentration Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/880-dumbbell-concentration-curl.html"
-   },
    {
     "id": "ace2014",
     "title": "Young, Porcari, Camic, Kovacs and Foster 2014, ACE-sponsored EMG study of eight biceps exercises, University of Wisconsin-La Crosse (ACE ProSource, August 2014)",

@@ -7,14 +7,6 @@
    "Typewriter-style archer pull-up",
    "Side-to-side wide pull-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11668",
-   "title": "Archer Pull-up",
-   "url": "https://gymvisual.com/videos/11668-archer-pull-up.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats) and arms",
   "secondaryBodyParts": [
@@ -191,11 +183,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 11668, Archer Pull-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11668-archer-pull-up.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

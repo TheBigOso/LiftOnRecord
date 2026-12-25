@@ -7,14 +7,6 @@
    "Offset stability ball push-up",
    "Staggered ball push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2150",
-   "title": "Push up (one arm on stability ball)",
-   "url": "https://gymvisual.com/animated-gifs/2150-push-up-one-arm-on-stability-ball.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2150, Push up (one arm on stability ball), video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2150-push-up-one-arm-on-stability-ball.html"
-   },
    {
     "id": "freeman2006",
     "title": "Freeman, Karpowicz, Gray and McGill 2006, quantifying muscle patterns and spine load during various forms of the push-up (Med Sci Sports Exerc 38(3):570-577)",

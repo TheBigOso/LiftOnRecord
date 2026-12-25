@@ -1,4 +1,4 @@
-// Side Lying T Thigh Raise (GymVisual #15203; page not readable here, movement from the name and standard coaching):
+// Side Lying T Thigh Raise:
 // lying on the left side on a mat, head on the outstretched left arm, right hand planted in front of the chest, both hips
 // flexed to about 90 degrees so the thighs point straight forward from the trunk (the "T"), knees bent about 90 degrees and
 // stacked. The whole top leg (thigh and shin together, staying level) lifts toward the ceiling about 35 degrees by hip
@@ -7,7 +7,7 @@ const F = require('./families/b7-29');
 const { L, V, r1, clone, H } = F;
 
 const meta = F.meta({
-  id: 'side-lying-t-thigh-raise', name: 'Side Lying T Thigh Raise', url: 'https://gymvisual.com/videos/15203-side-lying-t-thigh-raise-male.html',
+  id: 'side-lying-t-thigh-raise', name: 'Side Lying T Thigh Raise', url: '',
   aliases: ['Side-lying hip abduction at 90 degrees of flexion', 'Side-lying bent-knee thigh lift', 'T-position side-lying leg raise'],
   bodyPart: 'Hips (gluteus medius and minimus)', secondary: ['Glutes (upper gluteus maximus)', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction in flexion)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',

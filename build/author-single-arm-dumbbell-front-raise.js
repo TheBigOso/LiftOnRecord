@@ -1,4 +1,4 @@
-// Single-Arm Dumbbell Front Raise (GymVisual #391312): standing tall, feet about hip width (planted leg contacts), knees soft,
+// Single-Arm Dumbbell Front Raise: standing tall, feet about hip width (planted leg contacts), knees soft,
 // left hand on the hip. The dumbbell starts in front of the right thigh, palm facing the thigh; the arm rises straight
 // forward, palm down, elbow soft, to shoulder height: 1.8 s up, 0.4 s pause, 2 s down (Coratella 2020 used 2-0.5-2).
 // Authored right (the player mirrors), one dumbbell (handle grip).

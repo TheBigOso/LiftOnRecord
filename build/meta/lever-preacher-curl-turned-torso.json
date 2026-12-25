@@ -7,14 +7,6 @@
    "Turned-torso machine preacher curl",
    "Single-arm preacher curl machine"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18438",
-   "title": "Lever Preacher Curl (Turned Torso)",
-   "url": "https://gymvisual.com/videos/18438-lever-preacher-curl-turned-torso.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Biceps",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18438, Lever Preacher Curl (Turned Torso), video (movement reference)",
-    "url": "https://gymvisual.com/videos/18438-lever-preacher-curl-turned-torso.html"
-   },
    {
     "id": "kassiano2025",
     "title": "Kassiano et al. 2025, distinct muscle growth and strength adaptations after preacher and incline biceps curls (Int J Sports Med, randomized trial in 63 young women)",

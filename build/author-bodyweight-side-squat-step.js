@@ -1,4 +1,4 @@
-// Bodyweight Side Squat Step (GymVisual #19542; page not readable here, movement from the name and standard coaching):
+// Bodyweight Side Squat Step:
 // standing with the feet close, hands together in front of the chest. Step the right foot out to the side into a wide
 // stance, sit into a squat (hips back, both knees bent about 90 degrees, arms reaching forward), stand up, then step the
 // right foot back in. The left foot stays planted; the right foot is a leg contact that releases (weight 0) while it
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'bodyweight-side-squat-step', name: 'Bodyweight Side Squat Step', url: 'https://gymvisual.com/videos/19542-bodyweight-side-squat-step-male.html',
+  id: 'bodyweight-side-squat-step', name: 'Bodyweight Side Squat Step', url: '',
   aliases: ['Side step squat', 'Lateral step squat', 'Step-out squat'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (gluteus maximus, gluteus medius)', 'Thighs (adductors)'], equipment: ['Body weight'],
   mechanics: 'Compound (lateral step, hip and knee extension)', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['glute_med_r', 'glute_med_l', 'adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'calves_r', 'calves_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

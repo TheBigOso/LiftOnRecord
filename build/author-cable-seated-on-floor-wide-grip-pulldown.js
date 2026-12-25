@@ -1,4 +1,4 @@
-// Cable Seated on Floor Wide grip Pulldown (GymVisual 25847; movement reference only, the page could not be read):
+// Cable Seated on Floor Wide grip Pulldown:
 // sitting tall on the floor on a mat under a high pulley, legs long in front with the knees soft and the heels on the mat
 // (planted leg contacts). A lat bar (cable attachment 'bar', 120 cm) held overhand wide, about 72 cm between the grip
 // points. From the arms long overhead (shoulder blades lifted), the shoulder blades draw down and the elbows drive down
@@ -19,7 +19,7 @@ const ID = 'cable-seated-on-floor-wide-grip-pulldown';
 const meta = M.meta(M.LAT_BASE({
   id: ID, name: 'Cable Seated on Floor Wide grip Pulldown',
   aliases: ['Floor-seated wide-grip lat pulldown', 'Seated floor cable pulldown', 'Long-sit wide lat pulldown'],
-  ref: K.ref('https://gymvisual.com/videos/25847-cable-seated-on-floor-wide-grip-pulldown.html', 'Cable Seated on Floor Wide grip Pulldown'),
+  ref: K.ref('', 'Cable Seated on Floor Wide grip Pulldown'),
   equipment: ['Cable machine (high pulley)', 'Lat bar', 'Mat'], difficulty: 'Intermediate',
   muscles: { target: ['lats*'], synergist: ['biceps*', 'rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'upper_traps*', 'spinal_extensors*', 'hamstrings*'], lengthened: ['lats*'] },
   notes: { lats: 'Prime mover: pulls the upper arms down and out to the sides.', biceps: 'Bend the elbows.', rhomboids_midtrap: 'Draw the shoulder blades down and together.', post_deltoid: 'Helps pull the arms down and back.', forearm_flexors: 'Grip the bar.', upper_traps: 'Steady the shoulder girdle; should not shrug.', spinal_extensors: 'Hold the trunk tall without a backrest or seat.', core: 'Braces the trunk; with no thigh pad the trunk must stay still on its own.', hamstrings: 'Long-sitting stretches them; tight hamstrings round the low back (bend the knees more).' },

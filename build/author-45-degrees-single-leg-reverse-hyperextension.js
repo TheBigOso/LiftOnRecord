@@ -1,5 +1,5 @@
-// 45 degrees Single Leg Reverse Hyperextension (GymVisual #17148; page not readable here, movement from the name and
-// standard coaching): prone, head down, on the back pad of an adjustable bench set to a 45-degree incline, hips just past
+// 45 degrees Single Leg Reverse Hyperextension:
+// prone, head down, on the back pad of an adjustable bench set to a 45-degree incline, hips just past
 // the raised top end so the legs hang; hands hold the pad edges beside the head. Raise the right leg from hanging until it
 // is in line with the trunk (hip extension, knee straightening), pause, lower; the left leg keeps hanging. Built by b8-60
 // inclineReverseHyperX (a copy of b7-27.inclineReverseHyper with the incline and single-leg options). Authored on the
@@ -7,7 +7,7 @@
 const { derive } = require('./families/b8-60');
 const { inclineReverseHyperX } = require('./families/b8-60-rhyper');
 const meta = derive('incline-reverse-hyperextension', {
-  id: '45-degrees-single-leg-reverse-hyperextension', name: '45 degrees Single Leg Reverse Hyperextension', url: 'https://gymvisual.com/videos/17148-45-degrees-single-leg-reverse-hyperextension.html',
+  id: '45-degrees-single-leg-reverse-hyperextension', name: '45 degrees Single Leg Reverse Hyperextension', url: '',
   aliases: ['Single-leg 45-degree reverse hyper', 'One-leg incline reverse hyperextension', 'Single-leg reverse hyper on a 45-degree bench', 'Incline single-leg hip extension'],
   laterality: 'Unilateral', authoredSide: 'right',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'spinal_extensors_r', 'spinal_extensors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'lats_r', 'lats_l', 'forearm_flexors_r', 'forearm_flexors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'] },

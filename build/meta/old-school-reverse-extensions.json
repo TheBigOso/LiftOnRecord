@@ -7,14 +7,6 @@
    "Prone straight-leg raise off a box",
    "Old school reverse hypers"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11401",
-   "title": "Old School Reverse Extensions",
-   "url": "https://gymvisual.com/videos/11401-old-school-reverse-extensions.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes, hamstrings) and lower back",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 11401, Old School Reverse Extensions, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11401-old-school-reverse-extensions.html"
-   },
    {
     "id": "kim2014",
     "title": "Kim et al. 2014, selective activation of lumbar paraspinal muscles during exercises in the prone position (J Phys Ther Sci 26(8):1223-1224)",

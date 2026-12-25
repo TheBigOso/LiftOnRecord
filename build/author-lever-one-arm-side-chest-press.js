@@ -1,5 +1,5 @@
-// Lever One Arm Side Chest Press (GymVisual; movement reference only, the page could not be read; public descriptions of
-// the movement were used for the set-up): seated on a selectorized chest press (prop kind 'lever_machine', type
+// Lever One Arm Side Chest Press:
+// seated on a selectorized chest press (prop kind 'lever_machine', type
 // chest_press, weight stack, back on the 10 degree pad), feet flat, working one arm with a neutral grip (palm facing in on
 // a vertical handle) set in front of the right chest, inside the shoulder line. The right handle rides the lever arc from
 // beside the chest forward to the arm extended (in front of the right chest, a little inside the shoulder); the left hand
@@ -13,7 +13,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-one-arm-side-chest-press', name: 'Lever One Arm Side Chest Press', base: 'lever-single-arm-chest-press-plate-loaded',
-  url: 'https://gymvisual.com/videos/24259-lever-one-arm-side-chest-press-male.html',
+  url: '',
   aliases: ['One-arm machine chest press, neutral grip', 'Single-arm side chest press (weight stack)', 'Unilateral neutral-grip chest press machine'],
   set: {
     'exercise.equipment': ['Selectorized chest press (weight stack, iso-lateral lever arms, vertical handles)'],

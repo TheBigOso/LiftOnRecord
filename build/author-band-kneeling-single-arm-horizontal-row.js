@@ -1,5 +1,5 @@
-// Band Kneeling Single Arm Horizontal Row (GymVisual, Band Kneeling Single Arm Horizontal Row; movement reference only, page
-// not readable): tall kneeling facing a rack, both knees on the floor about hip width, toes tucked, hips over the knees
+// Band Kneeling Single Arm Horizontal Row:
+// tall kneeling facing a rack, both knees on the floor about hip width, toes tucked, hips over the knees
 // (planted leg contacts, b5-cablepush tallKneel). The band is looped round the rack upright in line with the right
 // shoulder, a little below shoulder height; the right hand holds it, arm reaching straight toward the upright, palm facing
 // in; the left hand rests on the hip. The elbow drives straight back close to the side until the hand reaches the lower

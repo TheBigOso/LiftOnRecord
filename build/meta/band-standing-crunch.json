@@ -3,14 +3,6 @@
   "id": "band-standing-crunch",
   "name": "Band Standing Crunch",
   "aliases": ["Standing band crunch", "Band standing ab crunch", "Banded standing crunch"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8757",
-   "title": "Band standing crunch",
-   "url": "https://gymvisual.com/videos/8757-band-standing-crunch.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement follows the exercise name and standard coaching: facing a high band anchor, hands by the forehead)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": ["Obliques"],
@@ -61,7 +53,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Controlled, with a slower return (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Band standing crunch, video (movement reference)", "url": "https://gymvisual.com/videos/8757-band-standing-crunch.html"},
    {"id": "escamilla2016", "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922527"},
    {"id": "oliva2020", "title": "Oliva-Lozano and Muyor 2020, core muscle activity during physical fitness exercises: a systematic review (Int J Environ Res Public Health 17(12):4306)", "url": "https://www.mdpi.com/1660-4601/17/12/4306"},
    {"id": "mcgill1998", "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)", "url": "https://pubmed.ncbi.nlm.nih.gov/9672547/"}

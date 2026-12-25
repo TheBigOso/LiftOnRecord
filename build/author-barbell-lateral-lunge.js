@@ -1,4 +1,4 @@
-// Barbell Lateral Lunge (GymVisual "Barbell Lateral Lunge"): high-bar barbell on the upper traps (fixed in the spine_t6
+// Barbell Lateral Lunge: high-bar barbell on the upper traps (fixed in the spine_t6
 // frame, 80 cm overhand grip, elbows down); stand tall with the feet hip width, take a wide step out to the right, sit the
 // hips back over the right foot (right knee about 85 degrees, left leg straight, both heels down, chest up under the bar),
 // then push back to the middle and step the feet together. Authored stepping right (the player mirrors for the left).
@@ -56,7 +56,7 @@ set('Stepping knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}°`); set('Ste
 set('Straight leg', 'setup', `≈${Math.round(F.kneeOf(Ws, 'l'))}°`); set('Straight leg', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Tempo', 'peak', 'Step out 0.6 s, 1.2 s down, 0.3 s pause, 0.85 s up, step in 0.65 s');
-ex.exercise.reference.note = S5.NOTE;
+
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_l', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 150).barBody, lim = S5.limits(ex);

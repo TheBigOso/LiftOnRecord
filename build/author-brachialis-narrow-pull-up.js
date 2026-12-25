@@ -1,4 +1,4 @@
-// Brachialis Narrow Pull-up (GymVisual #23301, page not readable; movement from the name and standard coaching): an overhand
+// Brachialis Narrow Pull-up: an overhand
 // (pronated) pull-up with the hands close together (grip points about 18 cm apart). The pronated grip puts the biceps at a
 // mechanical disadvantage, so the brachialis and brachioradialis do more of the elbow work. From a dead hang set the shoulder
 // blades down, pull with the elbows travelling forward and down in front of the trunk until the chin clears the bar, hold
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const B = require('./families/b6-15');
 const P = require('./families/b8-56');
 
-const ID = 'brachialis-narrow-pull-up', URL = 'https://gymvisual.com/videos/23301-brachialis-narrow-pull-up-female.html';
+const ID = 'brachialis-narrow-pull-up', URL = '';
 const meta = P.mkMeta('close-grip-chin-up', {
   id: ID, name: 'Brachialis Narrow Pull-up', url: URL,
   aliases: ['Narrow overhand pull-up', 'Close-grip pull-up (pronated)', 'Close pronated-grip pull-up'],
@@ -25,14 +25,14 @@ const meta = P.mkMeta('close-grip-chin-up', {
 });
 // this pull-up is overhand: correct the grip norm inherited from the chin-up meta
 for (const k of meta.exercise.kinematics) if (k.measure === 'Grip width') k.norm = 'Overhand, hands closer than shoulder width (common coaching standard)';
-require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const GZ = 9, TILT = -6;
 const Hh = B.hang({ barH: 212, grip: { r: [0, GZ], l: [0, -GZ] }, rot: B.GRIPS.over(TILT), pole: { r: [1, -0.3, 0.45], l: [1, -0.3, -0.45] }, plane: [50, 75, 30] });
 const KEY = B.pullKeys({ topFlex: 140, topPitch: 6, hangFlex: 11 });
 const poses = {}; for (const [n, k] of Object.entries(KEY)) poses[n] = Hh.solveKey(k);
 const keyframes = [['hang', 0], ['hang', 0.8], ['scap', 1.1], ['m1', 1.5], ['m2', 1.8], ['m3', 2.0], ['top', 2.2], ['top', 2.6], ['m3', 2.95], ['m2', 3.3], ['m1', 3.75], ['scap', 4.3], ['hang', 4.6], ['hang', 5.2]].map(([pose, t]) => ({ t, pose }));
 const ex = H.module_(meta, Hh.contacts, poses, keyframes);
-ex.exercise.reference.note = H.NOTE;
+
 ex.props = [Hh.PB.prop];
 Hh.pin(ex);
 const rep = B.hangCheck(ex, Hh);

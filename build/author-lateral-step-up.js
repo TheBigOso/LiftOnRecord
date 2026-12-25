@@ -1,4 +1,4 @@
-// Lateral Step-up (GymVisual #515412): stand side-on to a 30 cm box with the right foot flat on top and the left foot on
+// Lateral Step-up: stand side-on to a 30 cm box with the right foot flat on top and the left foot on
 // the floor, hands on hips. Push down through the right heel until the right leg is straight and the body stands over
 // the box foot, the left foot hovering beside the box; lower slowly until the left heel taps the floor, and repeat.
 // The right foot stays planted on the box the whole loop. Authored on the right leg (the player mirrors).
@@ -61,6 +61,6 @@ set('Box-leg knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}°`); set('Box-
 set('Pelvis', 'setup', `${r1(Ws.pelvis.p[2])} cm right of the midline, ${r1(Ws.pelvis.p[1])} cm high`); set('Pelvis', 'peak', `${r1(Wt.pelvis.p[2])} cm right of the midline (over the box foot), ${r1(Wt.pelvis.p[1])} cm high`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wt))}°`);
 set('Tempo', 'setup', 'Hold 0.8 s'); set('Tempo', 'peak', '1.2 s up, 0.5 s hold, 2.0 s down, heel tap and 1.0 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Lateral Step-up: start ${JSON.stringify(start.root)} off ${JSON.stringify(off.root)} dorsiOff ${r1(dorsiOf(F.fk(poses.off), 'r'))} top ${JSON.stringify(poses.top.root.pos)} K0 ${K0} dorsiStart ${r1(dorsiOf(Ws, 'r'))} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

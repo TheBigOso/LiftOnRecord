@@ -1,6 +1,7 @@
 // Shared authoring helpers: rig loading, FK, constrained solves, checks.
 const fs = require('fs');
 const path = require('path');
+const cleanMeta = require('./clean-meta');
 require('../src/engine.js');
 const R = globalThis.RepRig;
 const { V, Q } = R;
@@ -116,7 +117,7 @@ function timelineCheck(ex, SL0) {
 }
 function write(ex) {
   const f = path.join(__dirname, `../src/exercises/${ex.exercise.id}.json`);
-  fs.writeFileSync(f, JSON.stringify(ex, null, 2));
+  fs.writeFileSync(f, JSON.stringify(cleanMeta(ex), null, 2));
   return f;
 }
 module.exports = { R, V, Q, rig, rigDef, UA, FA, reach, flexFor, r1, clone, wrap, handRotL, handRotR, fk, solveSpine, plantRight, armToTarget, gaze, shapeMinY, timelineCheck, write };

@@ -1,4 +1,4 @@
-// Power Sled Rear Batwing (GymVisual #6718; movement reference only, the page could not be read): facing a loaded power
+// Power Sled Rear Batwing: facing a loaded power
 // sled (prop kind 'sled', type power_sled, style drag: a handle bar with straps to the sled's front ring) and walking
 // backward to drag it, the arms held in the "batwing" position: hands pulled in to the front of the lower chest, elbows
 // bent and drawn back and out like the top of a row, shoulder blades squeezed, held there for the whole walk while the
@@ -13,7 +13,7 @@ const H = require('./families/hips');
 
 const ID = 'power-sled-rear-batwing';
 K.writeMeta({
-  id: ID, name: 'Power Sled Rear Batwing', url: 'https://gymvisual.com/animated-gifs/6718-power-sled-rear-batwing.html', noCable: true,
+  id: ID, name: 'Power Sled Rear Batwing', url: '', noCable: true,
   aliases: ['Backward sled drag with row hold', 'Sled batwing drag', 'Reverse sled walk, arms in a row hold'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Upper back', 'Calves', 'Glutes'], equipment: ['Power sled', 'Strap handle'],
   difficulty: 'Intermediate', mechanics: 'Compound', plane: 'Sagittal', camera: 'threeQuarter',

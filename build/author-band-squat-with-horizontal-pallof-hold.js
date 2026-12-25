@@ -1,5 +1,5 @@
-// Band Squat with Horizontal Pallof Hold (GymVisual #8952; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): standing side-on to a rack upright with a band tied round it at
+// Band Squat with Horizontal Pallof Hold:
+// standing side-on to a rack upright with a band tied round it at
 // about chest height on the athlete's right. Feet about shoulder width, toes out. Both hands hold the band handle together
 // and press it straight out in front of the breastbone (Pallof hold, arms long), then squat to about parallel and stand
 // back up while the hands stay in front of the breastbone and the trunk stays square against the band's turning pull.

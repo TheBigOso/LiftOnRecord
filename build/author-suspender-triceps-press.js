@@ -1,4 +1,4 @@
-// Suspender Triceps Press (GymVisual #19266; page not readable here, movement from the name and standard coaching): the
+// Suspender Triceps Press: the
 // athlete faces away from a suspension anchor on a pull-up bar, a handle in each hand (overhand), arms long and raised in
 // front at about forehead height, leaning forward on the balls of the feet with the body straight. Keeping the upper arms
 // still, bend the elbows so the head moves toward the hands until the hands are just above the forehead, then straighten

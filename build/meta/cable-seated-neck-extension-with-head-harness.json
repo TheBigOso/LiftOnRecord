@@ -7,14 +7,6 @@
    "Head harness neck extension on a cable",
    "Cable neck harness extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5429",
-   "title": "Cable Seated Neck Extension (with head harness)",
-   "url": "https://gymvisual.com/videos/5429-cable-seated-neck-extension-with-head-harness.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Neck",
   "secondaryBodyParts": [],
@@ -128,13 +120,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5429, Cable Seated Neck Extension (with head harness), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/5429-cable-seated-neck-extension-with-head-harness.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Neck exercises with load need a very light start and slow, controlled reps.",

@@ -1,4 +1,4 @@
-// Lever Pistol Squat (GymVisual #22789; movement reference only, the page could not be read): pistol (one-leg) squat on a
+// Lever Pistol Squat: pistol (one-leg) squat on a
 // plate-loaded lever squat machine (prop kind 'lever_machine', calf_raise preset re-fitted: a shoulder yoke on the end of a
 // lever that pivots behind the athlete, handles at the front of the yoke). Standing on the right foot, yoke pads on the
 // shoulders and hands on the handles, the left leg reaching straight out in front; sit down on one leg to a deep knee

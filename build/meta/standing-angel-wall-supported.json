@@ -7,14 +7,6 @@
    "Wall slide W to Y",
    "Back-to-wall snow angel"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19347",
-   "title": "Standing Angel Wall Supported",
-   "url": "https://gymvisual.com/videos/19347-standing-angel-wall-supported-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored standing with the back, head and arms against a wall, heels a little away from it; the forearms and backs of the hands slide from a W (elbows bent below shoulder height) up to a Y overhead and back down)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (scapular upward rotators)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19347, Standing Angel Wall Supported, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19347-standing-angel-wall-supported-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

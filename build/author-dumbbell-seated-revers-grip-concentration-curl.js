@@ -1,5 +1,5 @@
-// Dumbbell Seated Reverse-Grip Concentration Curl (GymVisual #11589, movement reference only; the page could not be
-// read; the catalog title spells it "Revers"): the seated concentration curl with an overhand (palm-down) grip. Seated on
+// Dumbbell Seated Reverse-Grip Concentration Curl:
+// the seated concentration curl with an overhand (palm-down) grip. Seated on
 // the end of a flat bench, trunk leaning forward, the back of the right upper arm braced against the inside of the right
 // thigh, the left hand on the left thigh. The right forearm curls the dumbbell up with the knuckles leading and the
 // wrist straight, short squeeze, slow lower. authoredSide 'right' (the player mirrors for the left arm).
@@ -10,7 +10,7 @@ const { clone, r1 } = L;
 const b = base('dumbbell-concentration-curl');
 
 const m = H.meta({
-  id: 'dumbbell-seated-revers-grip-concentration-curl', name: 'Dumbbell Seated Reverse Grip Concentration Curl', url: 'https://gymvisual.com/videos/11589-dumbbell-seated-revers-grip-concentration-curl.html',
+  id: 'dumbbell-seated-revers-grip-concentration-curl', name: 'Dumbbell Seated Reverse Grip Concentration Curl', url: '',
   aliases: ['Dumbbell Seated Revers grip Concentration Curl (catalog spelling)', 'Reverse concentration curl', 'Overhand concentration curl', 'Pronated concentration curl'],
   bodyPart: 'Forearms (brachioradialis, wrist extensors)', secondary: ['Upper arms (biceps, brachialis)'], equipment: ['Dumbbell (one)', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', laterality: 'Unilateral (switch arms)', side: 'right',

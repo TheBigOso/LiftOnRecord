@@ -1,4 +1,4 @@
-// Smith Close Grip Bench Press (GymVisual; movement reference only, the page could not be read): the close-grip bench press
+// Smith Close Grip Bench Press: the close-grip bench press
 // (b5-bbpress.js lyingPress: flat bench base, 36 cm between the bar grips, elbows tucked about 22 degrees, bottom on the
 // lower chest 16 cm toward the feet from the shoulder joints) with the bar path made vertical for the Smith machine: the
 // rails run through the touch point, so the bar goes straight down to the lower chest and straight back up (no curve back

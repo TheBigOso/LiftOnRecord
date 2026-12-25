@@ -10,14 +10,6 @@
       "DB upright row",
       "Standing dumbbell upright row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "043712",
-      "title": "Dumbbell Upright Row",
-      "url": "https://gymvisual.com/videos/5058-dumbbell-upright-row.html",
-      "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (lateral deltoid) and upper trapezius",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #043712, Dumbbell Upright Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5058-dumbbell-upright-row.html"
-      },
       {
         "id": "gripwidth2013",
         "title": "Effect of grip width on electromyographic activity during the upright row (J Strength Cond Res 2013;27(1):181-187, PubMed 22362088)",

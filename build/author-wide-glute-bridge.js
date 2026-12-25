@@ -1,4 +1,4 @@
-// Wide Glute Bridge (GymVisual #25369; page not readable here, movement from the name and standard coaching): supine on a
+// Wide Glute Bridge: supine on a
 // mat, knees bent with the feet flat and wide (about 1.5 times hip width, toes turned out about 20 degrees, planted leg
 // contacts), knees pointing out over the toes, hands on the floor beside the hips (planted). Drive through the heels and
 // lift the pelvis until knees, hips and shoulders line up, squeeze, lower slowly. Bilateral. Bridge solve: b6-14
@@ -8,7 +8,7 @@ const { L, r1, H, X } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'wide-glute-bridge', name: 'Wide Glute Bridge', url: 'https://gymvisual.com/videos/25369-wide-glute-bridge-male.html',
+  id: 'wide-glute-bridge', name: 'Wide Glute Bridge', url: '',
   aliases: ['Wide-stance glute bridge', 'Sumo glute bridge', 'Wide hip bridge'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings, adductors)', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

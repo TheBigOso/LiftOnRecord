@@ -1,4 +1,4 @@
-// Resistance Band Standing Balance Glute Kickback (GymVisual #18906 version 2, movement reference only): a mini band just
+// Resistance Band Standing Balance Glute Kickback: a mini band just
 // above both knees. Balance on the left leg in a quarter squat with the hips back and the chest forward (about 25 degrees),
 // hands on the hips. The right leg, knee bent and foot just off the floor under the hip, drives back against the band:
 // the hip extends until the thigh is about 15 degrees behind vertical while the knee opens a little, pause with the glute
@@ -11,7 +11,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-standing-balance-glute-kickback', name: 'Resistance Band Standing Balance Glute Kickback', url: 'https://gymvisual.com/videos/18906-resistance-band-standing-balance-glute-kickback-version-2-male.html',
+  id: 'resistance-band-standing-balance-glute-kickback', name: 'Resistance Band Standing Balance Glute Kickback', url: '',
   refTitle: 'Resistance Band Standing Balance Glute Kickback (version 2)',
   aliases: ['Mini band single-leg balance kickback', 'Banded standing glute kickback'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Thighs', 'Core'], equipment: ['Resistance band (mini loop above the knees)'],
   mechanics: 'Isolation (hip extension) with single-leg balance', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',

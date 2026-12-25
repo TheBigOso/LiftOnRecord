@@ -1,5 +1,5 @@
-// Reverse Lunge High Knee Forward Lunge (GymVisual #17889; page not readable here, movement from the name and standard
-// coaching): hands on hips; the right foot steps back into a reverse lunge, drives up into a high knee (thigh at hip
+// Reverse Lunge High Knee Forward Lunge:
+// hands on hips; the right foot steps back into a reverse lunge, drives up into a high knee (thigh at hip
 // height, balanced on the left leg, short pause), then reaches straight out from the knee into a long forward lunge on the
 // same right leg (heel first, the left heel rolling onto its ball) and pushes back to standing. The left foot never leaves
 // the floor. Built on lunge.js through build/families/b7-33.js lungeSpecs (reverse lunge, high knee and forward lunge
@@ -10,7 +10,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'reverse-lunge-high-knee-forward-lunge', name: 'Reverse Lunge High Knee Forward Lunge', url: 'https://gymvisual.com/videos/17889-reverse-lunge-high-knee-forward-lunge-male.html',
+  id: 'reverse-lunge-high-knee-forward-lunge', name: 'Reverse Lunge High Knee Forward Lunge', url: '',
   aliases: ['Reverse lunge knee drive forward lunge', 'Lunge combo with knee drive', 'Back lunge, knee up, front lunge'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hip flexors', 'Core'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

@@ -1,5 +1,5 @@
-// Lever Pronated Grip Seated Scapula Retraction Shrug (plate loaded) (GymVisual; movement reference only, the page could
-// not be read): seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted),
+// Lever Pronated Grip Seated Scapula Retraction Shrug (plate loaded):
+// seated on a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted),
 // chest on the pad, feet flat, palms down on horizontal handles with the arms long. The elbows stay straight: only the
 // shoulder blades move, from reaching forward (protracted) to squeezed together (retracted), drawing the handles back a few
 // cm along the lever arc, then they slide forward again. Bilateral. Family build/families/b8-05.js (scapRow).
@@ -8,7 +8,7 @@ const G3 = require('./families/gear-g3m');
 const { r1 } = require('./lib');
 const m = B.meta({
   id: 'lever-pronated-grip-seated-scapula-retraction-shrug-plate-loaded', name: 'Lever Pronated Grip Seated Scapula Retraction Shrug (plate loaded)', base: 'cable-seated-wide-grip-row',
-  url: 'https://gymvisual.com/videos/13287-lever-pronated-grip-seated-scapula-retraction-shrug-plate-loaded.html',
+  url: '',
   aliases: ['Machine scapular retraction', 'Seated row machine scap squeeze', 'Plate-loaded scapula row, overhand'],
   equipment: ['Plate-loaded seated row machine (iso-lateral lever arms, chest pad, horizontal handles)', 'Weight plates'],
   measure: { name: 'hipFlexion', min: 70, max: 100 },

@@ -1,4 +1,4 @@
-// Dumbbell Step over Box (GymVisual #21175, movement reference only): stand beside a 30 cm box (box to the right) with a
+// Dumbbell Step over Box: stand beside a 30 cm box (box to the right) with a
 // dumbbell held upright at the chest (goblet hold). Step the right foot up onto the box, drive up and bring the left foot up
 // beside it, step the right foot down on the far side and follow with the left; then go back over leading with the left
 // foot. Frontal-plane travel over the box and back (one rep each way). Bilateral loop: the return is the mirror of the
@@ -11,7 +11,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-step-over-box', name: 'Dumbbell Step over Box', url: 'https://gymvisual.com/videos/21175-dumbbell-step-over-box-male.html',
+  id: 'dumbbell-step-over-box', name: 'Dumbbell Step over Box', url: '',
   aliases: ['Dumbbell lateral box step-over', 'Step-over with dumbbells', 'Lateral step over'],
   bodyPart: 'Thighs (quadriceps, glutes)', secondary: ['Hips (glute medius)', 'Calves', 'Core'], equipment: ['Dumbbell (one)', 'Box (30 cm)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Frontal', laterality: 'Alternating lead leg', side: 'bilateral',

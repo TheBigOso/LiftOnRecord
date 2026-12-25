@@ -1,5 +1,5 @@
-// Sitting Swimming Knee Raise on a Chair (GymVisual #19038; page not readable here, movement from the name and standard
-// coaching): sitting tall on the front half of a chair. The arms swing like a front-crawl stroke while the opposite knee
+// Sitting Swimming Knee Raise on a Chair:
+// sitting tall on the front half of a chair. The arms swing like a front-crawl stroke while the opposite knee
 // lifts: the right arm reaches forward and up overhead as the left knee rises, the left arm sweeping down and back; then
 // the left arm reaches up as the right knee rises. Both sides in one loop.
 const L = require('./lib');
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'sitting-swimming-knee-raise-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Sitting Swimming Knee Raise on a Chair', url: 'https://gymvisual.com/videos/19038-sitting-swimming-knee-raise-on-a-chair-male.html',
+  id: ID, name: 'Sitting Swimming Knee Raise on a Chair', url: '',
   aliases: ['Seated swimmer knee lift', 'Chair crawl-stroke knee raise', 'Seated opposite arm and knee raise'], bodyPart: 'Waist (abdominals and hip flexors)', secondary: ['Shoulders'], equipment: ['Chair'],
   mechanics: 'Compound (hip flexion, shoulder flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   camPresets: { threeQuarter: { yaw: 40, pitch: 14, label: '3/4' } },

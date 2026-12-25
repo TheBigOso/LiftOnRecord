@@ -11,14 +11,6 @@
       "Band seated high row (elbows out)",
       "Seated band rear-delt row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22093",
-      "title": "Resistance Band Seated Wide Row",
-      "url": "https://gymvisual.com/videos/22093-resistance-band-seated-wide-row-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Seated Wide Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22093-resistance-band-seated-wide-row-male.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

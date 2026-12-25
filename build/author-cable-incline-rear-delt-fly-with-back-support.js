@@ -1,4 +1,4 @@
-// Cable Incline Rear Delt Fly with Back Support (GymVisual #18173, movement reference only; the page could not be read):
+// Cable Incline Rear Delt Fly with Back Support:
 // seated on an adjustable bench with the back pad at about 45 degrees, back and head supported, feet flat (planted leg
 // contacts), facing two cable towers with the pulleys set high in front. Each hand holds the cable from the opposite
 // pulley (D-handles, thumbs up), so the cables cross in front of the chest. From the arms long in front, square to the
@@ -16,7 +16,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-incline-rear-delt-fly-with-back-support';
 const meta = M.meta({
-  id: ID, name: 'Cable Incline Rear Delt Fly with Back Support', url: 'https://gymvisual.com/videos/18173-cable-incline-rear-delt-fly-with-back-support-male.html',
+  id: ID, name: 'Cable Incline Rear Delt Fly with Back Support', url: '',
   aliases: ['Back-supported incline cable reverse fly', 'Cable rear delt fly on an incline bench', 'Seated incline crossover reverse fly'], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff'], equipment: ['Cable machine (two high pulleys)', 'D-handle x2', 'Adjustable bench (45 degrees)'],
   mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l'], synergist: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'infraspinatus_r', 'infraspinatus_l', 'lat_deltoid_r', 'lat_deltoid_l'], stabilizer: ['core', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['pec_r', 'pec_l'] },

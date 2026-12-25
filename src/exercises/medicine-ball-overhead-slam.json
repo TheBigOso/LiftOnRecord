@@ -11,14 +11,6 @@
       "Overhead ball slam",
       "Medicine ball slam"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11444",
-      "title": "Medicine Ball Overhead Slam",
-      "url": "https://gymvisual.com/videos/11444-medicine-ball-overhead-slam.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Full body (core and shoulders)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11444, Medicine Ball Overhead Slam, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11444-medicine-ball-overhead-slam.html"
-      },
       {
         "id": "oliva2020",
         "title": "Oliva-Lozano and Muyor 2020, core muscle activity during physical fitness exercises: a systematic review (Int J Environ Res Public Health 17(12):4306)",

@@ -1,4 +1,4 @@
-// Lying Alternate Frog Kick (GymVisual 15158, movement reference only; page not readable at authoring time). Supine on a
+// Lying Alternate Frog Kick. Supine on a
 // mat, arms by the sides palms down (planted hands). Both straight legs lift to hover a little off the mat; the right
 // knee draws in toward the chest, turned out with the heel toward the midline (frog leg), and kicks back out long; then
 // the left leg does the same while the other leg keeps hovering. The legs lower to finish. Pelvis, upper back and head

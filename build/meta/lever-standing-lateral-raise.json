@@ -7,14 +7,6 @@
    "Machine side raise (standing)",
    "Lever side delt raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19889",
-   "title": "Lever Standing Lateral Raise",
-   "url": "https://gymvisual.com/videos/19889-lever-standing-lateral-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19889, Lever Standing Lateral Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19889-lever-standing-lateral-raise-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

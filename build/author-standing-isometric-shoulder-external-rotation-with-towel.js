@@ -1,5 +1,5 @@
-// Standing Isometric Shoulder External Rotation with Towel (GymVisual #25413; page not readable here, movement from the
-// name and standard coaching): standing tall, elbows bent 90 degrees and tucked at the sides, forearms forward, palms
+// Standing Isometric Shoulder External Rotation with Towel:
+// standing tall, elbows bent 90 degrees and tucked at the sides, forearms forward, palms
 // facing in, hands holding the two ends of a taut towel. The hands press outward against the towel (external rotation
 // effort) and hold about 5 s; the towel barely gives, so the forearms turn out only a few degrees; relax and repeat.
 // Bilateral, isometric. The towel is drawn as a towel-coloured strap held in both hands (band prop, two hands, no

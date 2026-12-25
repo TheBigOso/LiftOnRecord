@@ -7,14 +7,6 @@
       "Dumbbell squat holding a support",
       "One-hand supported dumbbell squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14594",
-      "title": "Dumbbell Supported Squat",
-      "url": "https://gymvisual.com/videos/14594-dumbbell-supported-squat.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -171,11 +163,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14594, Dumbbell Supported Squat, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/14594-dumbbell-supported-squat.html"
-      },
       {
         "id": "collins2021",
         "title": "Collins, Klawitter, Waldera, Mahoney & Christensen 2021, differences in muscle activity and kinetics between the goblet squat and landmine squat in men and women (J Strength Cond Res 35(10):2661-2668)",

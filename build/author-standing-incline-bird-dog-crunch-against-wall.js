@@ -1,5 +1,5 @@
-// Standing Incline Bird Dog Crunch against Wall (GymVisual #20011, movement reference only; page not readable here,
-// movement from the name and standard coaching). Standing incline plank: hands on a wall at about chest height, arms
+// Standing Incline Bird Dog Crunch against Wall.
+// Standing incline plank: hands on a wall at about chest height, arms
 // straight, feet back so the body leans in one line. Reach the right arm forward and up in line with the body while the
 // straight left leg extends back (a bird dog in the incline), then crunch: draw the right elbow and the left knee together
 // under the chest, rounding the back a little; extend again, then return the hand to the wall and the foot to the floor.
@@ -9,7 +9,7 @@ const K = require('./families/b8-24');
 const { L, V, r1, clone, both } = K;
 const ID = 'standing-incline-bird-dog-crunch-against-wall';
 const meta = K.meta({
-  id: ID, name: 'Standing Incline Bird Dog Crunch against Wall', url: 'https://gymvisual.com/videos/20011-standing-incline-bird-dog-crunch-against-wall-male.html',
+  id: ID, name: 'Standing Incline Bird Dog Crunch against Wall', url: '',
   aliases: ['Wall bird dog crunch', 'Standing bird dog elbow-to-knee at the wall', 'Incline bird dog crunch'], bodyPart: 'Waist (abdominals)', secondary: ['Hips (glutes, hip flexors)', 'Back (spinal extensors)', 'Shoulders'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (contralateral reach and crunch on an incline)', plane: 'Sagittal', side: 'right', laterality: 'Unilateral (right arm and left leg; switch sides)', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -40, pitch: 12, label: '3/4' } },
   muscles: { target: ['core', ...both('obliques')], synergist: ['glute_max_l', 'hip_flexors_l', 'ant_deltoid_r', ...both('spinal_extensors')], stabilizer: ['serratus_l', 'triceps_l', 'glute_med_r', 'calves_r', 'quads_r'] },

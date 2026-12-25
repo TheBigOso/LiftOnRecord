@@ -11,14 +11,6 @@
       "Legs-up cross crunch",
       "Air cross crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11425",
-      "title": "Air Twisting Crunch (male)",
-      "url": "https://gymvisual.com/videos/11425-air-twisting-crunch-male.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, obliques)",
     "secondaryBodyParts": [
@@ -140,11 +132,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11425, Air Twisting Crunch (male), video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/11425-air-twisting-crunch-male.html"
-      },
       {
         "id": "ace2001",
         "title": "ACE-sponsored study, Francis and Davis (San Diego State University Biomechanics Lab) 2001, best and worst abdominal exercises, 30 adults, EMG relative to a crunch (ACE FitnessMatters, May/June 2001)",

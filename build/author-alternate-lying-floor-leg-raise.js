@@ -1,4 +1,4 @@
-// Alternate Lying Floor Leg Raise (GymVisual 976, movement reference only; the page could not be read at authoring time).
+// Alternate Lying Floor Leg Raise.
 // Supine on a mat, arms by the sides palms down (planted hands), both legs straight and resting on the mat. One straight
 // leg rises to about vertical while the other stays resting on the mat, pause, lower under control; then the other leg.
 // The pelvis, upper back and head stay on the mat. Both sides are in the loop (bilateral, alternating).

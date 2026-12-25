@@ -1,11 +1,11 @@
-// Dumbbell Seated One Arm Kickback (GymVisual #1899, page not readable here: movement from the name and standard
-// coaching). Sitting on the end of a flat 45 cm bench, feet flat, leaning well forward from the hips with a long back.
+// Dumbbell Seated One Arm Kickback.
+// Sitting on the end of a flat 45 cm bench, feet flat, leaning well forward from the hips with a long back.
 // The right upper arm is held back along the side of the trunk, elbow bent about 90 degrees with the dumbbell hanging
 // below it, palm facing in; only the elbow moves: straighten back, squeeze, lower slowly. The left hand rests on the left
 // thigh near the knee for support. Authored right. Copied from the seated (two-arm) kickback author.
 const B8 = require('./families/b8-44');
 const meta = B8.meta({
-  id: 'dumbbell-seated-one-arm-kickback', name: 'Dumbbell Seated One Arm Kickback', url: 'https://gymvisual.com/animated-gifs/1899-dumbbell-seated-one-arm-kickback.html',
+  id: 'dumbbell-seated-one-arm-kickback', name: 'Dumbbell Seated One Arm Kickback', url: '',
   aliases: ['Seated single-arm triceps kickback', 'One-arm bench-seated kickback', 'Seated bent-over one-arm kickback'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Rear deltoid (holds the arm back)'], equipment: ['Dumbbell', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow extension)', plane: 'Sagittal',

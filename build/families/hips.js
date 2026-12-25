@@ -121,11 +121,11 @@ function wallHandTargets(S, { flex = 40, drop = 6, inset = 2 } = {}) {
 }
 const frontOf = (W, id) => { const g = R.shapeWorld(W, shapeOf(id)); return g.kind === 'capsule' ? Math.max(g.a[0] + g.r[0], g.b[0] + g.r[1]) : g.c[0] + Math.hypot(g.axes[0][0], g.axes[1][0], g.axes[2][0]); };
 const wallFaceX = (pose, contacts) => { const W = L.fk(pose, contacts); return r1(Math.max(frontOf(W, 'hand_r'), frontOf(W, 'hand_l'))); };
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 function module_(meta, contacts, poses, keyframes, extra = {}) {
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: clone(meta.props), contacts,
     timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks), ...extra };
-  ex.exercise.reference.note = NOTE;
+
   return ex;
 }
 const setKin = (ex) => (prefix, field, v) => { const k = ex.exercise.kinematics.find((x) => x.measure.startsWith(prefix)); if (!k) throw new Error(`no kinematics row ${prefix}`); k[field] = v; };

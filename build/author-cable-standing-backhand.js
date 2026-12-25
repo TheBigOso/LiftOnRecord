@@ -1,4 +1,4 @@
-// Cable Standing Backhand (GymVisual #17155, movement reference only; the page could not be read): standing side-on to a
+// Cable Standing Backhand: standing side-on to a
 // cable tower on the LEFT with the pulley at about hip height, feet a little wider than the hips, knees soft (lunge
 // family planted feet). The right hand holds a D-handle. Start turned toward the pulley (pelvis and ribs turned left) with
 // the right hand in front of the left hip, arm across the body; then the pelvis and ribs turn right together while the
@@ -19,7 +19,7 @@ const { makeFamily } = require('./families/lunge');
 
 const ID = 'cable-standing-backhand';
 const meta = M.meta({
-  id: ID, name: 'Cable Standing Backhand', url: 'https://gymvisual.com/videos/17155-cable-standing-backhand-male.html',
+  id: ID, name: 'Cable Standing Backhand', url: '',
   aliases: ['Cable backhand swing', 'Single-arm cable rotational backhand', 'Standing cable tennis backhand'], bodyPart: 'Waist (obliques)', secondary: ['Rear deltoid', 'Upper back', 'Hips (rotation)'], equipment: ['Cable machine (pulley at hip height)', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (trunk rotation, shoulder horizontal abduction)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['obliques_r', 'obliques_l'], synergist: ['post_deltoid_r', 'rhomboids_midtrap_r', 'lat_deltoid_r', 'infraspinatus_r', 'glute_max_r', 'glute_med_r'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'triceps_r', 'forearm_extensors_r', 'quads_r', 'quads_l'], lengthened: ['obliques_r', 'obliques_l'] },

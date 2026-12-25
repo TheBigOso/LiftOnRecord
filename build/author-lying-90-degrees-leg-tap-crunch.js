@@ -1,4 +1,4 @@
-// Lying 90 Degrees Leg Tap Crunch (GymVisual #16585; page not readable here, movement from the name and standard coaching):
+// Lying 90 Degrees Leg Tap Crunch:
 // supine on a mat with the legs held in tabletop (hips and knees bent about 90 degrees, shins level), arms long by the
 // sides with the hands just off the mat. Curl the head, shoulders and shoulder blades off the mat and reach both hands up
 // to tap the outer front of the shins just below the knees; lower slowly, shoulder blades first, head last. The legs hold the
@@ -13,7 +13,7 @@ const F = require('./families/b7-22');
 
 const ID = 'lying-90-degrees-leg-tap-crunch';
 const meta = F.meta({
-  id: ID, name: 'Lying 90 Degrees Leg Tap Crunch', url: 'https://gymvisual.com/videos/16585-lying-90-degrees-leg-tap-crunch-female.html',
+  id: ID, name: 'Lying 90 Degrees Leg Tap Crunch', url: '',
   aliases: ['Tabletop crunch with shin tap', '90-90 crunch leg tap', 'Legs-up crunch reach to shins'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques', 'Hip flexors'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Beginner', mechanics: 'Isolation (trunk flexion with an isometric tabletop hold)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['core'], synergist: F.both('obliques', 'hip_flexors'), stabilizer: F.both('quads', 'ant_deltoid'), lengthened: [] },
@@ -36,7 +36,7 @@ const meta = F.meta({
   checks: { stillJoints: ['pelvis', 'hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l'] },
 });
 meta.props = [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [180, 0.6, 62] }];
-require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 
 const lie0 = M.lie({ kneeFlex: 90, headRest: 'floor' });
 const lie = clone(lie0); delete lie.ik;

@@ -10,14 +10,6 @@
       "Smith machine low-bar squat",
       "Smith low-bar back squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "4245",
-      "title": "Smith Low Bar Squat",
-      "url": "https://gymvisual.com/videos/4245-smith-low-bar-squat.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -192,11 +184,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Smith Low Bar Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/4245-smith-low-bar-squat.html"
-      },
       {
         "id": "larsen2021",
         "title": "Larsen et al. 2021, stance width and bar placement in back squats: kinematics, kinetics and EMG (Front Sports Act Living)",

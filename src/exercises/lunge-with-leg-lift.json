@@ -11,14 +11,6 @@
       "Lunge and glute lift",
       "Reverse lunge with leg raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8490",
-      "title": "Lunge with Leg Lift",
-      "url": "https://gymvisual.com/animated-gifs/8490-lunge-with-leg-lift.html",
-      "listing": "Animated GIF (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #8490, Lunge with Leg Lift, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/8490-lunge-with-leg-lift.html"
-      },
       {
         "id": "lunge2015",
         "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

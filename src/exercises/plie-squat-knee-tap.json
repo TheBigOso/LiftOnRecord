@@ -11,14 +11,6 @@
       "Sumo squat knee tap",
       "Wide squat hand-to-knee tap"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22667",
-      "title": "Plie Squat Knee Tap",
-      "url": "https://gymvisual.com/videos/22667-plie-squat-knee-tap-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, adductors)",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22667, Plie Squat Knee Tap, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22667-plie-squat-knee-tap-male.html"
-      },
       {
         "id": "larsen2021",
         "title": "Larsen et al. 2021, stance width and bar placement in back squats: kinematics, kinetics and EMG (Front Sports Act Living)",

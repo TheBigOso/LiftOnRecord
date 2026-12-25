@@ -1,5 +1,5 @@
-// Band standing leg extension (GymVisual #2401, movement reference only; page not readable, so the movement follows the
-// name and standard coaching): standing tall on the left leg (planted contact), hands on the hips, back to a rack. A band
+// Band standing leg extension:
+// standing tall on the left leg (planted contact), hands on the hips, back to a rack. A band
 // looped low round the rack upright behind is cuffed round the right shin just above the ankle. The right thigh is held
 // up in front at about 55 degrees of hip flexion; from the knee bent about 95 degrees the knee straightens against the
 // band until the leg is nearly straight, short squeeze, then bends back slowly. Only the shin moves. Authored on the
@@ -13,7 +13,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'band-standing-leg-extension', name: 'Band standing leg extension', url: 'https://gymvisual.com/animated-gifs/2401-band-standing-leg-extension.html',
+  id: 'band-standing-leg-extension', name: 'Band standing leg extension', url: '',
   aliases: ['Standing banded knee extension', 'Standing band quad extension', 'Single-leg band leg extension, standing'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (hip flexors)'],
   equipment: ['Resistance band', 'Rack upright (low band anchor behind)'], mechanics: 'Isolation (knee extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['quads_r'], synergist: ['hip_flexors_r'], stabilizer: ['glute_med_l', 'quads_l', 'calves_l', 'core'], lengthened: ['hamstrings_r'] },

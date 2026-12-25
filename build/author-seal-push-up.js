@@ -1,4 +1,4 @@
-// Seal Push-up (GymVisual #14456, page not readable; movement from the name and standard coaching): the prone press-up
+// Seal Push-up: the prone press-up
 // ("seal"): lie face down with the hands planted a little ahead of the shoulders, elbows bent and tucked; press the hands into the floor
 // and straighten the arms to lift the head and chest while the pelvis and legs stay on the mat, so the spine extends like
 // a seal raising its head; hold briefly, then lower with control. Bilateral, body weight. The body is the b6-16 prone lie
@@ -15,7 +15,7 @@ const CA = require('./families/core-a');
 
 const ID = 'seal-push-up';
 const m = M.meta({
-  id: ID, name: 'Seal Push-up', url: 'https://gymvisual.com/videos/14456-seal-push-up.html',
+  id: ID, name: 'Seal Push-up', url: '',
   aliases: ['Prone press-up', 'Seal press-up', 'Prone back-extension push-up', 'Cobra push-up'], bodyPart: 'Back', secondary: ['Upper Arms', 'Chest'],
   equipment: ['Body weight', 'Exercise mat (optional)'], difficulty: 'Beginner', mechanics: 'Compound (closed-chain arm press with spinal extension)', plane: 'Sagittal', camera: 'side', planted: ['arm_r', 'arm_l'],
   muscles: { target: ['spinal_extensors*', 'triceps*'], synergist: ['pec*', 'ant_deltoid*', 'serratus*'], stabilizer: ['glute_max*', 'lower_traps*', 'core'], lengthened: ['abs'] },

@@ -1,4 +1,4 @@
-// Barbell Reverse Curl (GymVisual #4999, Barbell Reverse Curl; page not readable here, movement from the name): standing
+// Barbell Reverse Curl: standing
 // tall, feet about hip width (planted leg contacts), overhand grip (palms down, right thumb toward the midline) about
 // shoulder width (42 cm between the handle points), the bar resting just off the front of the thighs. Both arms curl the
 // bar up about pinned elbows (a small forward drift at the top), knuckles leading and wrists straight, short squeeze, slow

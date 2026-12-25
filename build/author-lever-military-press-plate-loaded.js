@@ -1,4 +1,4 @@
-// Lever Military Press (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on a
+// Lever Military Press (plate loaded): seated on a
 // plate-loaded shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral arms, plates on the horns), back
 // on the 8 degree pad, feet flat. Palms forward on horizontal handles: from beside the head at about chin height the
 // handles ride the lever arc up to the arms long overhead; the pivot sits low behind the seat. Bilateral, right arm solved

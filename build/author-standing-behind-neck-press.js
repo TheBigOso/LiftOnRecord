@@ -1,5 +1,5 @@
-// Standing Behind Neck Press (GymVisual #1401; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing tall with a barbell held overhead on locked arms, grip wider than the
+// Standing Behind Neck Press:
+// standing tall with a barbell held overhead on locked arms, grip wider than the
 // shoulders. Lower the bar behind the head under control to about the base of the skull / top of the traps, elbows under
 // the bar and pointing out to the sides, then press it straight back up to lockout over the shoulders. Bilateral. Built on
 // the b3-shoulders standing base with both hands solved onto the bar along a straight path behind the head
@@ -10,7 +10,7 @@ const G = require('./families/b8-42');
 const H = require('./families/hips');
 
 const meta = G.mkMeta('smith-behind-neck-press', {
-  id: 'standing-behind-neck-press', name: 'Standing Behind Neck Press', url: 'https://gymvisual.com/videos/1401-standing-behind-neck-press.html',
+  id: 'standing-behind-neck-press', name: 'Standing Behind Neck Press', url: '',
   aliases: ['Standing barbell behind-the-neck press', 'Barbell press behind the neck (standing)', 'Behind-the-head barbell press'],
   exercise: { equipment: ['Barbell', 'Squat rack (to unrack the bar)'], difficulty: 'Advanced', mechanics: 'Compound (press)',
     muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l'], synergist: ['triceps_r', 'triceps_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l'], stabilizer: ['post_deltoid_r', 'post_deltoid_l', 'infraspinatus_r', 'infraspinatus_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_max_r', 'glute_max_l'] } },

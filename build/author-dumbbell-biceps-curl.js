@@ -1,4 +1,4 @@
-// Dumbbell Biceps Curl (GymVisual #248312): standing, a dumbbell in each hand, palms forward (supinated). Both arms curl
+// Dumbbell Biceps Curl: standing, a dumbbell in each hand, palms forward (supinated). Both arms curl
 // together with the elbows by the sides to about 135 degrees, short squeeze, slow 2.4 s lower to straight arms. Bilateral.
 const L = require('./lib');
 const C = require('./families/b3-curls');

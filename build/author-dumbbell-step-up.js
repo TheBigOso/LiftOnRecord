@@ -1,4 +1,4 @@
-// Dumbbell Step-up (GymVisual #043112): stand facing the long side of a flat 45 cm bench with a dumbbell hanging in each hand
+// Dumbbell Step-up: stand facing the long side of a flat 45 cm bench with a dumbbell hanging in each hand
 // (neutral grip, arms hanging straight down). Lift the right foot onto the bench, drive through it to stand up (the left
 // heel peels up and the left foot follows), stand tall, then step the left foot down behind (the right leg lowers the body,
 // the left lands on the ball of the foot and rolls the heel down) and bring the right foot down beside it. The right leg
@@ -102,7 +102,7 @@ set('Lead hip flexion (foot on bench)', 'setup', `≈${Math.round(poses.stand.ch
 set('Lead knee while', 'setup', '–'); set('Lead knee while', 'peak', `≈${Math.round(F.kneeOf(Wr, 'r'))}° when the left toes touch down`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 0.65 s, drive 1.0 s, stand 0.75 s, step down 1.55 s, right foot down 0.75 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'pushA', 'drive', 'reach', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 console.log(`Dumbbell Step-up: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(info)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5 || db.dbBox < 0) { console.error('FAIL: dumbbell passes through the legs, the bench or the floor'); process.exitCode = 1; }

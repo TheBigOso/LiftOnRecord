@@ -1,5 +1,5 @@
-// Lever Ab Coaster Crunch (GymVisual 18105; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): on an ab coaster style machine the athlete kneels on a carriage seat, leaning forward
+// Lever Ab Coaster Crunch:
+// on an ab coaster style machine the athlete kneels on a carriage seat, leaning forward
 // with the forearms on arm pads and the hands on the handles, so the upper trunk stays still. Curling the pelvis under
 // and drawing the knees up toward the chest drives the carriage up its curved track; then the knees lower back under
 // control. Here the curved track is a carriage pad on a lever arm swinging about a pivot fitted to the knees' path (prop

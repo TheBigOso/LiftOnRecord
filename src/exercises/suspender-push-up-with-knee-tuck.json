@@ -11,14 +11,6 @@
       "TRX push-up with knee tuck",
       "Feet-in-straps push-up and tuck"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25239",
-      "title": "Suspender Push-up with Knee Tuck",
-      "url": "https://gymvisual.com/videos/25239-suspender-push-up-with-knee-tuck-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Core (abdominals, hip flexors)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25239, Suspender Push-up with Knee Tuck, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25239-suspender-push-up-with-knee-tuck-male.html"
-      },
       {
         "id": "calatayud2015",
         "title": "Calatayud, Borreani, Colado, Martin, Tella and Andersen 2015, bench press and push-up at comparable levels of muscle activity results in similar strength gains (J Strength Cond Res 29(1):246-253; elastic-band push-ups)",

@@ -1,4 +1,4 @@
-// Lever Leg Extension (GymVisual, Lever Leg Extension; movement reference only, the page was not opened): seated on a
+// Lever Leg Extension: seated on a
 // selectorized leg extension machine (prop kind 'lever_machine', type leg_extension), back on the pad, hands on the side
 // handles. The machine's lever pivot is put on the knee joint axis, so the roller pad on the front of the lower shins
 // swings about the knee with the shins and never slides. From the knees at about 90 degrees both legs straighten to

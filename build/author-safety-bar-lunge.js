@@ -1,4 +1,4 @@
-// Safety Bar Lunge (GymVisual #25631; page not readable here, movement from the name and standard coaching): stand tall
+// Safety Bar Lunge: stand tall
 // with a safety squat bar on the upper back (padded yoke on the upper traps, cambered sleeves, the two handles over the
 // shoulders held in front of the chest with the elbows down). Take a long step forward with the right foot and land heel
 // first while the left heel rolls up onto the ball of the foot; lower with the trunk upright until the front knee is about
@@ -51,7 +51,6 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.0,
   { t: 3.8, pose: 'unload' }, { t: 3.85, pose: 'dn48' }, { t: 3.9, pose: 'dn32' }, { t: 3.95, pose: 'dn16' }, { t: 4.0, pose: 'rollDown' }, { t: 4.15, pose: 'swingBack' }, { t: 4.35, pose: 'preLand' }, { t: 4.5, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [S7.ssbProp(SB.OFF)], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 // whole-loop checks: the bar clear of the body (pad resting on the traps), hands on the handles, plates off the floor
 const EQ = require('./families/equip');

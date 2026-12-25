@@ -1,4 +1,4 @@
-// Superman W to Y (GymVisual #11778, page not readable; movement from the name and standard coaching): prone on a mat.
+// Superman W to Y: prone on a mat.
 // Lift into a superman (upper back extends so the chest comes off the mat, both straight legs lift a little, neck long,
 // eyes down) with the arms in a W (elbows bent and drawn down toward the ribs, hands beside the head, thumbs up); then
 // reach the arms forward and out into a Y (straight arms about 45 degrees from the head line), pull back into the W, and
@@ -13,7 +13,7 @@ const X = require('./families/b6-14');
 
 const ID = 'superman-w-to-y';
 const m = M.meta({
-  id: ID, name: 'Superman W to Y', url: 'https://gymvisual.com/videos/11778-superman-w-to-y.html',
+  id: ID, name: 'Superman W to Y', url: '',
   aliases: ['Prone W to Y', 'Superman W-Y raise', 'Prone superman with W to Y arms'], bodyPart: 'Hips', secondary: ['Back', 'Shoulders'],
   equipment: ['Body weight', 'Exercise mat (optional)'], difficulty: 'Intermediate', mechanics: 'Compound (back extension hold with shoulder flexion and scapular work)', plane: 'Sagittal', camera: 'threeQuarter', planted: [],
   muscles: { target: ['spinal_extensors*', 'glute_max*', 'rhomboids_midtrap*', 'lower_traps*'], synergist: ['hamstrings*', 'post_deltoid*', 'infraspinatus*', 'lat_deltoid*'], stabilizer: ['core', 'upper_traps*'] },

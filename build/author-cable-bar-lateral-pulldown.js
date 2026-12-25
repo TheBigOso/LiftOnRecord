@@ -1,4 +1,4 @@
-// Cable Bar Lateral Pulldown (GymVisual 2892, Cable Bar Lateral Pulldown; movement reference only, page not readable):
+// Cable Bar Lateral Pulldown:
 // seated on a box under a high pulley, feet flat on the floor (planted leg contacts). A lat bar (cable attachment 'bar',
 // 120 cm, overhand grip with 78 cm between the grip points, about 1.5 times shoulder width) hangs from the pulley. From
 // the arms long overhead (shoulders lifted) the shoulder blades draw down and the bar comes down in front of the face to

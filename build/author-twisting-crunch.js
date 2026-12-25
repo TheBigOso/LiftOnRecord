@@ -1,4 +1,4 @@
-// Twisting Crunch (GymVisual #462012). Bilateral, alternating: supine on a mat, knees bent about 90 degrees with the feet
+// Twisting Crunch. Bilateral, alternating: supine on a mat, knees bent about 90 degrees with the feet
 // flat (planted), fingertips behind the head with the elbows wide. Curl up and rotate the upper trunk so the right
 // shoulder travels toward the left knee, squeeze, lower; repeat to the other side. The low back and pelvis stay down;
 // the rotation comes from the thoracic spine. Lying base calibrated to the athlete mesh.

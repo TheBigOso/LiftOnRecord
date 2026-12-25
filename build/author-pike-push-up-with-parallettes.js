@@ -1,4 +1,4 @@
-// Pike Push-up with parallettes (GymVisual #18434; page not read, movement from the name and standard coaching): balls of
+// Pike Push-up with parallettes: balls of
 // the feet on the floor, heels up, the hands on two low parallettes about shoulder width (palms on the bars, planted),
 // hips piked high with straight legs. The elbows bend back toward the feet and the head lowers between the parallettes
 // toward hand level (the parallettes give a little extra depth), then the arms press back to straight. Bilateral.
@@ -9,7 +9,7 @@ const { R, V, r1, clone } = L;
 const B = require('./families/b4-floorpush');
 const H = require('./families/hips');
 const meta = require('./families/b8-28-meta').derive('elevanted-pike-push-up-from-deficit-with-parallettes', {
-  id: 'pike-push-up-with-parallettes', name: 'Pike Push-up with parallettes', url: 'https://gymvisual.com/videos/18434-pike-push-up-with-parallettes-male.html',
+  id: 'pike-push-up-with-parallettes', name: 'Pike Push-up with parallettes', url: '',
   aliases: ['Parallette pike push-up', 'Pike press on parallettes', 'Deficit pike push-up (parallettes)'],
   ex: { equipment: ['Body weight', 'Parallettes'], difficulty: 'Intermediate' },
   phases: [['Top', 0.6, 'natural', 'Hands on the parallettes about shoulder width, feet on the floor on the balls of the feet, hips piked high, arms straight, head between the arms.'],

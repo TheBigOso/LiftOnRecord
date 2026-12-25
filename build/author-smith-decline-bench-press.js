@@ -1,4 +1,4 @@
-// Smith Decline Bench Press (GymVisual; movement reference only, the page could not be read): bench press on a 20-degree
+// Smith Decline Bench Press: bench press on a 20-degree
 // decline bench (gear pack decline_bench) in a Smith machine. Lying with the head at the low end, knees bent about 90
 // degrees with the feet hooked under the ankle roller near the high end (planted contacts), shoulder blades drawn back.
 // The lying base is authored flat (b4-core2.js lie, core-a.js plantFeet) and moved onto the board with

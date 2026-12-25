@@ -1,4 +1,4 @@
-// Cable Lying Pallof Press (GymVisual 10254; movement reference only, the page could not be read): lying on the back on a
+// Cable Lying Pallof Press: lying on the back on a
 // mat, knees bent and feet flat (planted leg contacts), side-on to a cable tower on the athlete's right with the pulley
 // set a little above the floor (level with the hands at arm's length). Both hands hold one D-handle against the lower
 // breastbone, elbows bent. The arms press the handle straight up over the chest until the elbows are nearly straight,
@@ -18,7 +18,7 @@ const M = K.M;
 const ID = 'cable-lying-pallof-press';
 const meta = M.meta({
   id: ID, name: 'Cable Lying Pallof Press', aliases: ['Supine cable Pallof press', 'Lying anti-rotation press', 'Floor Pallof press'],
-  ref: ['10254', 'https://gymvisual.com/animated-gifs/10254-cable-lying-pallof-press.html', 'Cable Lying Pallof Press', false],
+  ref: ['', '', 'Cable Lying Pallof Press', false],
   bodyPart: 'Waist (obliques, deep abdominals)', secondary: ['Shoulders (front deltoid)', 'Chest'], difficulty: 'Beginner',
   mechanics: 'Isometric core (anti-rotation) with a press', plane: 'Transverse', laterality: 'Unilateral load', side: 'right',
   equipment: ['Cable machine (low pulley)', 'D-handle', 'Mat'],

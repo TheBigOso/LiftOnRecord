@@ -1,5 +1,5 @@
-// Band Overhead Single Arm Triceps Extension (GymVisual, Band Overhead Single Arm Triceps Extension; movement reference
-// only): standing tall, feet about hip width, knees soft (planted leg contacts), left hand on the hip, back to a rack. The
+// Band Overhead Single Arm Triceps Extension:
+// standing tall, feet about hip width, knees soft (planted leg contacts), left hand on the hip, back to a rack. The
 // band is looped low around the rack upright behind the right shoulder and runs up behind the body to a handle in the
 // right hand overhead, palm facing in. The upper arm stays still beside the head, elbow pointing up (constant upper-arm direction;
 // the humeral rotation follows the forearm so the hand stays at one width); the elbow bends, letting the band draw the

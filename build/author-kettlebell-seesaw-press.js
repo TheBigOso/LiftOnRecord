@@ -1,5 +1,5 @@
-// Kettlebell Seesaw Press (GymVisual #6536; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing tall, feet about hip width, a kettlebell racked at each shoulder (grip
+// Kettlebell Seesaw Press:
+// standing tall, feet about hip width, a kettlebell racked at each shoulder (grip
 // 'rack', elbows tucked). The right bell is pressed to lockout; then, like a seesaw, the right bell comes down as the left
 // goes up, so the two pass each other at the face; the left bell is lowered back to the rack to finish the loop. No leg
 // drive, trunk tall and square. Both feet planted. Alternating arms (one rep each side per loop). The rack and press arm

@@ -7,14 +7,6 @@
    "Iso-lateral reverse-grip pulldown, one arm",
    "Plate-loaded supinated single-arm pulldown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24557",
-   "title": "Lever Single Arm Reverse grip Lateral Pulldown (plate loaded)",
-   "url": "https://gymvisual.com/videos/24557-lever-single-arm-reverse-grip-lateral-pulldown-plate-loaded.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24557, Lever Single Arm Reverse grip Lateral Pulldown (plate loaded), video (movement reference)",
-    "url": "https://gymvisual.com/videos/24557-lever-single-arm-reverse-grip-lateral-pulldown-plate-loaded.html"
-   },
    {
     "id": "lehman2004",
     "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

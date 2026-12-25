@@ -7,14 +7,6 @@
    "Kettlebell sumo squat on boxes",
    "Elevated kettlebell sumo squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11522",
-   "title": "Kettlebell Sumo Squat off Stepbox",
-   "url": "https://gymvisual.com/videos/11522-kettlebell-sumo-squat-off-stepbox-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, adductors)",
   "secondaryBodyParts": [
@@ -183,11 +175,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11522, Kettlebell Sumo Squat off Stepbox, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11522-kettlebell-sumo-squat-off-stepbox-male.html"
-   },
    {
     "id": "mccaw1999",
     "title": "McCaw & Melrose 1999, stance width and bar load effects on leg muscle activity during the parallel squat (Med Sci Sports Exerc 31:428-436)",

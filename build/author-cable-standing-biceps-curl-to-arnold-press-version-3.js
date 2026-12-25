@@ -1,4 +1,4 @@
-// Cable Standing Biceps Curl to Arnold Press (VERSION 3) (GymVisual 24416; movement reference only, page not readable):
+// Cable Standing Biceps Curl to Arnold Press (VERSION 3):
 // standing tall facing a low pulley about a metre in front and a little to the right, feet hip width (planted leg contacts),
 // knees soft, left hand on the hip. The right hand holds a D-handle, arm hanging, palm forward. One continuous rep: the
 // elbow stays by the side while the hand curls up to the front of the shoulder (palm facing you), then the forearm turns
@@ -10,7 +10,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-standing-biceps-curl-to-arnold-press-version-3';
 const meta = P.meta({
-  id: ID, name: 'Cable Standing Biceps Curl to Arnold Press (VERSION 3)', url: 'https://gymvisual.com/videos/24416-cable-standing-biceps-curl-to-arnold-press-version-3.html',
+  id: ID, name: 'Cable Standing Biceps Curl to Arnold Press (VERSION 3)', url: '',
   aliases: ['Single-arm cable curl to Arnold press', 'One-arm cable curl and rotating press', 'Cable curl into Arnold press'],
   bodyPart: 'Shoulders (front and side deltoid)', secondary: ['Upper arms (biceps, triceps)', 'Core'], equipment: ['Cable machine (low pulley)', 'D-handle'],
   mechanics: 'Compound (curl + press)', plane: 'Sagittal', uni: true,

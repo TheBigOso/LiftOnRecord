@@ -1,7 +1,7 @@
 // Batch 8, package b8-40: meta specs (read by b8-40-meta.js). One entry per exercise: [base meta id, overrides].
 // cueList: one cue per phase of the base timeline (in order); mistakeList: [mistake, fix] pairs.
 const S = {};
-const GV = 'https://gymvisual.com/';
+const GV = '';
 
 /* ---------------- lying barbell presses ---------------- */
 const boardSpec = (n, num, cm) => ['barbell-pin-bench-press-conventional-grip', {

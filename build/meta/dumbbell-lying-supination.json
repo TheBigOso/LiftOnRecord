@@ -8,14 +8,6 @@
    "Dumbbell supination, side lying",
    "Lying supinator lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1850",
-   "title": "Dumbbell Lying Supination",
-   "url": "https://gymvisual.com/animated-gifs/1850-dumbbell-lying-supination.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (supinators)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1850, Dumbbell Lying Supination, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/1850-dumbbell-lying-supination.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

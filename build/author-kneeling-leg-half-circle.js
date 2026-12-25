@@ -1,4 +1,4 @@
-// Kneeling Leg Half Circle (GymVisual #469312): all fours on a mat (the bird dog's base). The right leg straightens behind
+// Kneeling Leg Half Circle: all fours on a mat (the bird dog's base). The right leg straightens behind
 // with the toes pointed just above the mat, then the straight leg traces a half circle up and out: it rises to about level
 // behind the hip and comes down out to the side (about 40 degrees out), toes ending just off the mat; the same arc back,
 // then the knee returns under the hip. Pelvis and trunk stay still. authoredSide 'right'.

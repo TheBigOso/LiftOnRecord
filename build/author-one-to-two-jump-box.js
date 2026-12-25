@@ -1,4 +1,4 @@
-// 1 to 2 Jump Box (GymVisual #420913): single-leg takeoff (right) from a staggered stance, both legs come up
+// 1 to 2 Jump Box: single-leg takeoff (right) from a staggered stance, both legs come up
 // together in flight, soft two-foot landing on top of a 45 cm plyo box, stand tall, step down backward, reset.
 const L = require('./lib');
 const { R, V, Q, rig, r1, clone, obj, solvePose, POSES, ANKLE_H, legContact } = L;

@@ -1,4 +1,4 @@
-// Bodyweight Rear Lunge (GymVisual #158112): stand tall, hands on hips; step the left foot straight back and land on its
+// Bodyweight Rear Lunge: stand tall, hands on hips; step the left foot straight back and land on its
 // ball, lower until the right (front) knee is about 90 degrees and the back knee is just above the floor, drive up through
 // the front heel and step back in. The right foot stays planted the whole loop. Authored right leg working (left steps).
 const L = require('./lib');
@@ -38,6 +38,6 @@ set('Front knee', 'setup', `≈${Math.round(F.kneeOf(F.fk(poses.stand), 'r'))}°
 set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°, ${r1(Wb.knee_l.p[1])} cm above the floor (knee joint centre)`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(F.fk(poses.stand)))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step back 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step in 0.85 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Bodyweight Rear Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

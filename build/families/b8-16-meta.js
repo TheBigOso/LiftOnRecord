@@ -1,12 +1,12 @@
 // Package b8-16: metadata for the b8-16 modules (build/meta/<id>.json). Run `node build/families/b8-16-meta.js [id ...]`
 // to (re)write the meta files; the author scripts fill the measured kinematics rows, the props and the check measure.
 // Built on build/families/g3-meta.js (compact spec -> full meta; literature copied by id from the meta files already in the
-// repo). GymVisual pages are a movement reference only: they could not be read from this environment, so each movement
+// repo). movement reference pages are a movement reference only: they could not be read from this environment, so each movement
 // follows the exercise name and standard coaching.
 const G = require('./g3-meta');
 
 const GV = (url, title) => [(url.match(/\/(\d+)-/) || [])[1], url, title, false];
-const V_ = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}.html`;
+const V_ = (n, slug) => '';
 const STOP = 'Stop if sharp pain, numbness, tingling or giving-way occurs.';
 
 /* ---------------- shared blocks ---------------- */
@@ -53,7 +53,7 @@ const SPECS = {
   },
   'barbell-squat-to-shoulder-press': {
     name: 'Barbell Squat to Shoulder Press', aliases: ['Barbell thruster', 'Front squat to press'],
-    ref: GV('https://gymvisual.com/animated-gifs/3406-barbell-squat-to-shoulder-press.html', 'Barbell Squat to Shoulder Press'), bodyPart: 'Thighs', secondary: ['Shoulders', 'Hips', 'Triceps'], equipment: ['Barbell'],
+    ref: GV('', 'Barbell Squat to Shoulder Press'), bodyPart: 'Thighs', secondary: ['Shoulders', 'Hips', 'Triceps'], equipment: ['Barbell'],
     mechanics: 'Compound (hip, knee, ankle, shoulder, elbow)', muscles: THR_M, notes: THR_NOTES, camera: 'threeQuarter', difficulty: 'Intermediate',
     breathing: ['Breathe in and brace at the top, hold down through the squat and the drive, breathe out as the bar locks out.', 'About 1.4 s down, drive and press about 0.9 s'],
     rx: ['3-5', '6-10', 'Controlled squat, one continuous drive into the press', '1-2 times a week', 'Add reps, then load, while the bar path stays vertical.'],
@@ -278,12 +278,12 @@ const FIX = {
     for (const k of Object.keys(e.muscleNotes || {})) e.muscleNotes[k] = e.muscleNotes[k].replace(/the plate/g, 'the bar end').replace(/plate/g, 'bar');
     if (e.prescription) { e.prescription.load = 'User-chosen plate on the landmine; leave 2-3 reps in reserve.'; e.prescription.progression = 'Add a plate, then a barbell overhead lunge.'; }
   },
-  'barbell-seated-shrug': (m) => { m.exercise.sources = m.exercise.sources.filter((x) => x.id === 'gymvisual'); m.guides = [{ id: 'shrug', kind: 'path', joint: 'wrist_r', from: 0.6, to: 2.4, label: 'Straight up, arms long' }]; },
+  'barbell-seated-shrug': (m) => { m.exercise.sources = m.exercise.sources.filter((x) => x.id === 'movement-reference'); m.guides = [{ id: 'shrug', kind: 'path', joint: 'wrist_r', from: 0.6, to: 2.4, label: 'Straight up, arms long' }]; },
 };
 function writeDerived(id) {
   const [base, over] = DERIVED[id]; let m = require('./b7-12').derive(base, id, over);
-  if (FIX[id]) { FIX[id](m); require('fs').writeFileSync(require('path').join(__dirname, `../meta/${id}.json`), JSON.stringify(m, null, 1)); }
-  if (SUBS[id]) { let t = JSON.stringify(m); for (const [a, b] of SUBS[id]) t = t.split(a).join(b); m = JSON.parse(t); require('fs').writeFileSync(require('path').join(__dirname, `../meta/${id}.json`), JSON.stringify(m, null, 1)); }
+  if (FIX[id]) { FIX[id](m); require('fs').writeFileSync(require('path').join(__dirname, `../meta/${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); }
+  if (SUBS[id]) { let t = JSON.stringify(m); for (const [a, b] of SUBS[id]) t = t.split(a).join(b); m = JSON.parse(t); require('fs').writeFileSync(require('path').join(__dirname, `../meta/${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); }
   return m;
 }
 function write(id) {
@@ -292,7 +292,7 @@ function write(id) {
   const m = G.write(Object.assign({ id }, s));
   if (/Weightlifting/.test(s.bodyPart)) Object.assign(m.exercise.prescription, OLY_LOAD);
   if (s.rxExtra) Object.assign(m.exercise.prescription, s.rxExtra);
-  require('fs').writeFileSync(require('path').join(__dirname, `../meta/${id}.json`), JSON.stringify(m, null, 1));
+  require('fs').writeFileSync(require('path').join(__dirname, `../meta/${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 module.exports = { SPECS, DERIVED, write };

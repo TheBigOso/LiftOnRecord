@@ -1,5 +1,5 @@
-// Weighted Stability Ball Crunch (Full range) (GymVisual #8351, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching): lying back on a 65 cm stability ball with the low back on top of
+// Weighted Stability Ball Crunch (Full range):
+// lying back on a 65 cm stability ball with the low back on top of
 // it, feet flat on the floor about hip width (planted), knees about 90 degrees, a weight plate hugged to the chest with
 // both hands at its rim. Full range: the trunk first extends back over the ball (stretching the abdominals), then curls up
 // until the shoulder blades are well off the ball, and lowers back over it. The pelvis stays on the ball. Bilateral.
@@ -8,7 +8,7 @@ const F = require('./families/b8-50');
 const { L, G, B7 } = F;
 const ID = 'weighted-stability-ball-crunch-full-range';
 const meta = F.meta({
-  id: ID, name: 'Weighted Stability Ball Crunch (Full range)', url: 'https://gymvisual.com/animated-gifs/8351-weighted-stability-ball-crunch-full-range.html',
+  id: ID, name: 'Weighted Stability Ball Crunch (Full range)', url: '',
   aliases: ['Weighted Swiss ball crunch', 'Plate crunch on a stability ball', 'Loaded full range ball crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques', 'Hip stabilizers'], equipment: ['Stability ball', 'Weight plate'],
   mechanics: 'Isolation (trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['core'], synergist: G.both('obliques'), stabilizer: [...G.both('glute_max'), ...G.both('quads'), ...G.both('hamstrings')], lengthened: G.both('spinal_extensors') },

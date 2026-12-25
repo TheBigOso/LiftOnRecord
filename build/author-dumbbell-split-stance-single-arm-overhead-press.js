@@ -1,5 +1,5 @@
-// Dumbbell Split Stance Single Arm Overhead Press (GymVisual #17976; page not readable here, movement from the name and
-// standard coaching): split stance, left foot forward and right foot back (about 56 cm apart heel to heel, both knees soft,
+// Dumbbell Split Stance Single Arm Overhead Press:
+// split stance, left foot forward and right foot back (about 56 cm apart heel to heel, both knees soft,
 // both feet flat; planted leg contacts, b5-bandpush staggered), trunk tall, left hand on the hip. One dumbbell at the right
 // shoulder, palm forward, elbow under the wrist and a little in front (scapular plane); press up and slightly in to a nearly
 // straight arm, short pause, lower in about 2 s. Authored right (the player mirrors). Press path from b4-shoulders2.js.

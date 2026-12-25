@@ -1,5 +1,5 @@
-// Lever Ab Swing (GymVisual 16463; movement reference only, the page could not be read, so the movement follows the name
-// and standard coaching, read as an ab swing machine): seated on a seat that hangs from a swinging lever arm, forearms on
+// Lever Ab Swing:
+// seated on a seat that hangs from a swinging lever arm, forearms on
 // arm pads and the hands on the handles, so the upper trunk stays still. Curling the pelvis under and drawing the knees
 // toward the chest swings the seat forward and up on its arc; then the seat swings back down under control. The seat is
 // a lever_machine pad on an arm swinging about a pivot fitted to the path of the hips; the upper trunk is held fixed in

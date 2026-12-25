@@ -1,4 +1,4 @@
-// V-up Double Crunch (GymVisual #9283; page not readable here, movement from the name and standard coaching): lying long
+// V-up Double Crunch: lying long
 // on a mat, legs straight, arms straight overhead on the mat. Rep 1, the V-up: lift the straight arms, trunk and straight
 // legs together, folding at the hips to balance on the buttocks with the hands reaching to the shins, and lower to the long
 // lying position. Rep 2, the double crunch: curl the trunk up while the knees bend in toward the chest so the trunk and
@@ -11,7 +11,7 @@ const C = require('./families/core-a');
 const H = require('./families/b8-59');
 
 const meta = H.meta({
-  id: 'v-up-double-crunch', name: 'V-up Double Crunch', url: 'https://gymvisual.com/videos/9283-v-up-double-crunch.html',
+  id: 'v-up-double-crunch', name: 'V-up Double Crunch', url: '',
   aliases: ['V-up and tuck crunch combo', 'V-up to double crunch', 'Alternating V-up and knee-tuck crunch'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Mat'], difficulty: 'Advanced',
   mechanics: 'Trunk and hip flexion: straight-leg V-up alternating with a bent-knee double crunch', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

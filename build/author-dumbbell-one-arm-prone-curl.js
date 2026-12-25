@@ -1,8 +1,8 @@
-// Dumbbell One Arm Prone Curl (GymVisual #3602, page not readable here: movement from the name and standard coaching).
+// Dumbbell One Arm Prone Curl.
 // Authored chest-down on a 45-degree incline bench, the right arm hangs straight down, palm forward (supinated); the forearm curls about the elbow while the upper arm stays vertical. The free arm hangs still. Authored on the right; the player mirrors. Built with the b8-44 one-arm chest-on-pad curl builder.
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-one-arm-prone-curl', name: 'Dumbbell One Arm Prone Curl', url: 'https://gymvisual.com/animated-gifs/3602-dumbbell-one-arm-prone-curl.html',
+  id: 'dumbbell-one-arm-prone-curl', name: 'Dumbbell One Arm Prone Curl', url: '',
   aliases: ["One-arm prone incline curl","Single-arm chest-supported curl","One-arm prone dumbbell curl"],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell', 'Adjustable bench (45 degrees)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',

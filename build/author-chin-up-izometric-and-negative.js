@@ -1,12 +1,12 @@
-// Chin-up (izometric and negative) (GymVisual #11251, movement reference only; page not readable here, movement from the
-// name and standard coaching): a chin-up progression. Start at the top of a chin-up (step or jump up from a box or the
+// Chin-up (izometric and negative):
+// a chin-up progression. Start at the top of a chin-up (step or jump up from a box or the
 // floor), underhand grip about shoulder width, chin over the bar: hold the top isometrically for about 3 s, then lower
 // as slowly as possible (about 4 s) to a dead hang; get back to the top (step or jump) and repeat. Built from
 // author-chin-up.js (same bar, grip, hand frames, body keys and solves); only the timeline differs.
 const K = require('./families/b8-24');
 const { both } = K;
 const meta = K.meta({
-  id: 'chin-up-izometric-and-negative', name: 'Chin-up (izometric and negative)', url: 'https://gymvisual.com/videos/11251-chin-up-izometric-and-negative.html', refTitle: 'Chin-up (izometric and negative)',
+  id: 'chin-up-izometric-and-negative', name: 'Chin-up (izometric and negative)', url: '', refTitle: 'Chin-up (izometric and negative)',
   aliases: ['Chin-up hold and negative', 'Isometric chin-up hold with eccentric lowering', 'Flexed-arm hang to negative chin-up'], bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Back (mid traps, rhomboids)', 'Forearms'], equipment: ['Pull-up bar'],
   mechanics: 'Compound (isometric hold and eccentric vertical pull)', side: 'bilateral', difficulty: 'Intermediate', cam: 'threeQuarter',
   muscles: { target: both('lats', 'biceps'), synergist: both('rhomboids_midtrap', 'post_deltoid', 'forearm_flexors'), stabilizer: ['core', ...both('infraspinatus')] },
@@ -134,7 +134,7 @@ set('Grip width', 'setup', `Underhand, grip points ${2 * GZ} cm apart (shoulder 
 set('Chin height', 'setup', `Chin ${Math.round(-(H.bottomOf(Wh, 'jaw') - BAR_H))} cm below the bar in the dead hang`); set('Chin height', 'peak', `Chin ${chin.toFixed(1)} cm above the bar at the top; body rises ${Math.round(travel)} cm`);
 set('Shoulder blades', 'setup', `Elevated (${KEY.hang.sc.elevate}) in the hang`); set('Shoulder blades', 'peak', `Depressed and retracted (elevate ${KEY.top.sc.elevate}, protract ${KEY.top.sc.protract}) at the top`);
 set('Tempo', 'setup', 'Top hold 3 s'); set('Tempo', 'peak', 'About 4 s lowering, 0.6 s hang, 1 s back to the top');
-K.fillKin(ex); ex.exercise.reference.note = K.H.NOTE; const pk0 = require('./families/b6-14').fitMeasure(ex, 'rootTravel', 3);
+K.fillKin(ex); const pk0 = require('./families/b6-14').fitMeasure(ex, 'rootTravel', 3);
 console.log(`Chin-up (izometric and negative): wrote ${L.write(ex)}\n  X ${JSON.stringify(X)} rootY ${JSON.stringify(Object.fromEntries(Object.entries(poses).map(([n, p]) => [n, p.root.pos[1]])))}\n  ${JSON.stringify(rep)}\n  chin over bar ${chin.toFixed(1)} cm, pelvis travel ${travel.toFixed(1)} cm, feet ${L.shapeMinY(Wh).y.toFixed(1)} cm off the floor in the hang\n  limits ${viol.length ? viol.join(', ') : 'ok'}`);
 if (rep.slide > 0.05) { console.error('FAIL: hands slide on the bar'); process.exitCode = 1; }
 if (rep.floor < 0) { console.error('FAIL: feet touch the floor'); process.exitCode = 1; }

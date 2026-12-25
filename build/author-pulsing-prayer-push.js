@@ -1,4 +1,4 @@
-// Pulsing Prayer Push (GymVisual #21377, page not readable; movement from the name and standard coaching): standing tall,
+// Pulsing Prayer Push: standing tall,
 // feet hip width (planted leg contacts), palms pressed together in front of the chest, fingers up, elbows out. The hands
 // push forward to about 80% of arm length, then pulse out and back in short quick pushes (four pulses) without easing the
 // squeeze, and return to the chest. Bilateral and symmetric: right arm solved, left copied (family b7-25.js prayerKeys).
@@ -8,7 +8,7 @@ const S = require('./families/b7-25');
 
 const ID = 'pulsing-prayer-push';
 const meta = S.spec({
-  id: ID, name: 'Pulsing Prayer Push', url: 'https://gymvisual.com/videos/21377-pulsing-prayer-push-male.html',
+  id: ID, name: 'Pulsing Prayer Push', url: '',
   aliases: ['Prayer push pulses', 'Pulsing palm press', 'Standing palm squeeze pulses'], secondary: ['Shoulders', 'Upper Arms'],
   mechanics: 'Compound (palm squeeze with short shoulder flexion and elbow extension pulses)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*'], stabilizer: ['serratus*', 'core', 'forearm_flexors*'] },

@@ -1,4 +1,4 @@
-// Sled 45 degree Narrow Stance Leg Press (GymVisual #3439; movement reference only, the page could not be read): 45-degree
+// Sled 45 degree Narrow Stance Leg Press: 45-degree
 // plate-loaded sled leg press (prop kind 'sled', type leg_press, sled mode) with the feet close together (ankle centres
 // about 14 cm apart), toes straight ahead, in the middle of the plate. Seated with the back on the 55-degree pad, hands on
 // the side handles; the sled comes down its rails until the knees are bent about 100 degrees, then is pressed back up.

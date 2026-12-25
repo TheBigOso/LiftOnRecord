@@ -7,14 +7,6 @@
    "Plate-loaded seated wrist curl",
    "Lever palms-up wrist curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24247",
-   "title": "Lever Wrist Curl",
-   "url": "https://gymvisual.com/videos/24247-lever-wrist-curl-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Wrist Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24247-lever-wrist-curl-male.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

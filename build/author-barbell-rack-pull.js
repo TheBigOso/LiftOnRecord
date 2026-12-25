@@ -1,5 +1,5 @@
-// Barbell Rack Pull (GymVisual #11583, "Barbell Rack Pull"; page not readable here, movement from the name and standard
-// coaching): a deadlift from safety pins set just below the knees inside a power rack. Feet hip width under the bar, toes
+// Barbell Rack Pull:
+// a deadlift from safety pins set just below the knees inside a power rack. Feet hip width under the bar, toes
 // out 8 degrees, both feet planted; overhand grip just outside the thighs (54 cm between the handle centres), arms
 // straight. Each rep starts with the bar resting on the pins (knees a little bent, hips back, flat back, shoulders over
 // the bar), pulls up the thighs to a tall lockout, lowers the same way and sets the bar back on the pins. Built like

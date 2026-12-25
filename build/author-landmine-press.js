@@ -1,4 +1,4 @@
-// Landmine Press (GymVisual #11804; page not readable here, movement from the name and standard coaching): standing in a
+// Landmine Press: standing in a
 // staggered stance (left foot a little forward, both feet planted), facing a landmine pivot on the floor, left hand on the
 // hip. The right hand holds the end of the bar's sleeve in front of the right shoulder (neutral grip, the sleeve running
 // from the thumb side down to the pivot, one plate on it) and presses it up and forward along the bar's arc until the arm

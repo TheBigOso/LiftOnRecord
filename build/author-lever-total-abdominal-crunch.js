@@ -1,4 +1,4 @@
-// Lever Total Abdominal Crunch (GymVisual; movement reference only, the page could not be read): seated ab crunch machine.
+// Lever Total Abdominal Crunch: seated ab crunch machine.
 // Seated upright on the machine seat (gear-lever seated: feet flat on the floor, knees about 90 degrees) under a lever
 // crunch arm (prop kind 'lever_machine', type chest_press re-fitted as in author-lever-lying-crunch.js: one lever, a pad on
 // the upper chest with a handle each side). The trunk curls forward and down (lumbar and thoracic flexion, chin tucked,
@@ -16,7 +16,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'lever-total-abdominal-crunch', name: 'Lever Total Abdominal Crunch', base: 'lever-lying-crunch',
-  url: 'https://gymvisual.com/videos/5143-lever-total-abdominal-crunch.html',
+  url: '',
   aliases: ['Seated ab crunch machine', 'Machine abdominal crunch', 'Seated lever crunch'],
   set: {
     'exercise.equipment': ['Seated abdominal crunch machine (seat, chest pad and handles on a lever)'],

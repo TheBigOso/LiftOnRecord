@@ -1,4 +1,4 @@
-// Lever Seated Crunch (hands pad) (GymVisual; movement reference only, the page could not be read): seated ab crunch machine (prop kind
+// Lever Seated Crunch (hands pad): seated ab crunch machine (prop kind
 // 'lever_machine', type chest_press re-fitted: one lever, seat and back pad, weight stack behind). Sitting with the back
 // on the pad and the feet flat (planted), with a cross bar behind the head with a fore-aft handle each side of the head; the hands hold those handles by the ears, elbows forward. The trunk curls forward (lumbar and thoracic flexion, chin tucked)
 // while the pelvis stays on the seat, then uncurls under control; the lever pivot sits on the circle through the followed

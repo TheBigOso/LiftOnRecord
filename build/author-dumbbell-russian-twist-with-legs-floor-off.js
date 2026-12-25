@@ -1,4 +1,4 @@
-// Dumbbell Russian Twist with Legs off the Floor (GymVisual #14496; page not read, movement from the name). Bilateral:
+// Dumbbell Russian Twist with Legs off the Floor. Bilateral:
 // seated on the mat, trunk leaned back about 45 degrees with a long spine (same seated lean as the bodyweight Russian
 // twist author), knees bent and both feet held off the floor (legs by FK, no contacts). One dumbbell held by its ends
 // in both hands (attach.with, palms facing the plates) in front of the chest. The trunk turns side to side through the

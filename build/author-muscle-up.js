@@ -1,4 +1,4 @@
-// Muscle-up (GymVisual #11598; page not readable here, movement from the name and standard coaching): a strict bar
+// Muscle-up: a strict bar
 // muscle-up. From a dead hang with an overhand grip a little wider than the shoulders, set the shoulder blades and pull
 // hard, leaning back a little, until the bar reaches the lower chest; turn the wrists over the bar and drive the chest
 // over it (the transition) into the bottom of a straight-bar dip, then press to straight-arm support above the bar; lower
@@ -6,7 +6,7 @@
 // orientation roll round the bar through the transition (grip points stay on the bar); keys from b8-28 muscleUp.
 const W8 = require('./families/b8-28');
 const meta = require('./families/b8-28-meta').fresh(require('./families/b8-28-meta').muSpec({
-  id: 'muscle-up', name: 'Muscle-up', url: 'https://gymvisual.com/videos/11598-muscle-up.html',
+  id: 'muscle-up', name: 'Muscle-up', url: '',
   aliases: ['Bar muscle-up', 'Strict muscle-up', 'Pull-up to dip over the bar'],
   breathing: { pattern: 'Breathe in at the hang, breathe out through the pull and the press; breathe in on the way down.', cadence: 'About one breath per rep' },
   rx: { sets: '3-5', reps: '1-5', tempo: 'Explosive pull, quick transition, controlled press and lowering', frequency: '2 times a week', progression: 'More reps, then slow or weighted muscle-ups' },

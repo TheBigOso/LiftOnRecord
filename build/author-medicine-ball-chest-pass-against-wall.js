@@ -1,5 +1,5 @@
-// Medicine Ball Chest Pass against Wall (GymVisual #11866, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing about 1.5 m from a solid wall in an athletic stance (feet
+// Medicine Ball Chest Pass against Wall:
+// standing about 1.5 m from a solid wall in an athletic stance (feet
 // shoulder width, knees soft, planted), a medicine ball held at the chest with the hands on its sides, elbows down. Dip
 // slightly, then push the ball explosively straight forward from the chest toward the wall, extending the arms fully and
 // shifting the weight forward a little (the release point is drawn; the ball stays between the hands), then bring the
@@ -10,7 +10,7 @@ const { L, H, G } = B7;
 const { r1 } = L;
 const ID = 'medicine-ball-chest-pass-against-wall';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Chest Pass against Wall', url: 'https://gymvisual.com/videos/11866-medicine-ball-chest-pass-against-wall.html', refTitle: 'Medicine Ball Chest Pass against Wall',
+  id: ID, name: 'Medicine Ball Chest Pass against Wall', url: '', refTitle: 'Medicine Ball Chest Pass against Wall',
   aliases: ['Med ball wall chest pass', 'Standing chest throw to wall', 'Medicine ball chest push pass'], bodyPart: 'Chest', secondary: ['Triceps', 'Shoulders', 'Core'], equipment: ['Medicine ball', 'Solid wall'],
   mechanics: 'Compound (power push)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: [...G.both('pecs')], synergist: [...G.both('triceps'), ...G.both('ant_deltoid'), ...G.both('serratus')], stabilizer: ['core', ...G.both('quads'), ...G.both('glute_max'), ...G.both('calves')], lengthened: [] },

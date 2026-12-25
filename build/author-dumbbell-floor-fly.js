@@ -1,4 +1,4 @@
-// Dumbbell Floor Fly (GymVisual #414912): lying on the mat, knees bent and feet flat (planted leg contacts), a dumbbell in
+// Dumbbell Floor Fly: lying on the mat, knees bent and feet flat (planted leg contacts), a dumbbell in
 // each hand with a neutral grip. The arms open in a wide arc with the elbows held at a soft fixed bend (about 22 degrees,
 // elbow angle about 158 as in Solstad 2020) until the backs of the upper arms rest on the floor, pause, then sweep back up
 // and squeeze. Bilateral. The bottom of the arc is solved so the arm shapes just touch the floor. Families b4-floorpush.js

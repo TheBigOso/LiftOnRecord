@@ -1,5 +1,5 @@
-// Corn Cob (Side to Side) Pull-up (GymVisual #17156; page not readable here, movement from the name and standard
-// coaching): overhand grip wider than the shoulders (grip points 70 cm apart) on a free-standing pull-up bar. Pull up to
+// Corn Cob (Side to Side) Pull-up:
+// overhand grip wider than the shoulders (grip points 70 cm apart) on a free-standing pull-up bar. Pull up to
 // the bar, then, keeping the chin at bar height, slide the body along the bar toward the right hand (right elbow bends
 // more, left arm opens), across to the left hand, back to the middle (like eating corn on the cob), and lower to a full
 // hang. Both sides in one loop. Hands planted (b6-15 hang via families/b7-22 hangSet; the side keys use the archer
@@ -12,7 +12,7 @@ const { B, PULL } = F;
 
 const ID = 'corn-cob-side-to-side-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Corn Cob (Side to Side) Pull-up', url: 'https://gymvisual.com/videos/17156-corn-cob-side-to-side-pull-up-male.html',
+  id: ID, name: 'Corn Cob (Side to Side) Pull-up', url: '',
   aliases: ['Side-to-side pull-up', 'Typewriter pull-up', 'Corn cob pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder adduction and extension, elbow flexion, side-to-side traverse at the top)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: PULL.muscles, notes: PULL.notes, breathing: { pattern: 'Breathe out on the pull, short breaths during the traverse, breathe in on the way down.', cadence: 'About 1 s up, 1 s per side, 2 s down' },

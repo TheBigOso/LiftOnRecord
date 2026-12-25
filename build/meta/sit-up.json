@@ -7,14 +7,6 @@
    "Bent-knee sit-up",
    "Anchored sit-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "073612",
-   "title": "Sit-Up",
-   "url": "https://gymvisual.com/videos/983-sit-up.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #073612, Sit-Up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/983-sit-up.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

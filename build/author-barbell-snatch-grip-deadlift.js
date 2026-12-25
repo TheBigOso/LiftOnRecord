@@ -1,4 +1,4 @@
-// Barbell Snatch grip Deadlift (GymVisual #17599; page not readable here, movement from the name and standard coaching):
+// Barbell Snatch grip Deadlift:
 // deadlift from the floor with a wide snatch grip (80 cm between the handle centres, about twice the shoulder-joint width),
 // overhand, arms straight. Feet a little wider than hip width (ankle centres 44 cm apart), toes out 28 degrees with the
 // knees over the toes, planted. The wide grip lowers the bar relative

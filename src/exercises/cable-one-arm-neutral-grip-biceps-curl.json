@@ -11,14 +11,6 @@
       "Single-arm neutral-grip cable curl",
       "Cable hammer curl, one arm"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16361",
-      "title": "Cable One Arm Neutral Grip Biceps Curl",
-      "url": "https://gymvisual.com/videos/16361-cable-one-arm-neutral-grip-biceps-curl.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16361, Cable One Arm Neutral Grip Biceps Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16361-cable-one-arm-neutral-grip-biceps-curl.html"
-      },
       {
         "id": "coratella2023",
         "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

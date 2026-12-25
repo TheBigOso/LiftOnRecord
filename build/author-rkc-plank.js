@@ -1,4 +1,4 @@
-// RKC Plank (GymVisual #15696; page not readable here, movement from the name and standard coaching): the "hard-style"
+// RKC Plank: the "hard-style"
 // forearm plank. Forearms on the mat with the elbows well in front of the shoulders (under the eyes), forearms parallel,
 // toes tucked. Lift into the plank, then create full-body tension: pull the elbows toward the toes and the toes toward the
 // elbows, squeeze the glutes and quads hard and tuck the pelvis under (posterior tilt), holding short, intense efforts
@@ -11,7 +11,7 @@ const P = require('./families/prone');
 const B = require('./families/b8-64');
 const ID = 'rkc-plank';
 const meta = B.derive('front-plank', ID, {
-  url: 'https://gymvisual.com/videos/15696-rkc-plank-female.html', name: 'RKC Plank',
+  url: '', name: 'RKC Plank',
   aliases: ['Hard-style plank', 'RKC hardstyle plank', 'Long-lever tension plank'], difficulty: 'Intermediate',
   mechanics: 'Isometric (anti-extension with maximal full-body tension and a posterior pelvic tilt)',
   muscles: { target: ['core', 'obliques*'], synergist: ['glute_max*', 'quads*', 'serratus*', 'ant_deltoid*', 'lats*'], stabilizer: ['pec*', 'hip_flexors*', 'triceps*'] },
@@ -95,7 +95,7 @@ set('Hip flexion', 'setup', deg(mp.hip)); set('Hip flexion', 'peak', `${deg(mp.h
 set('Knee flexion', 'setup', deg(mp.knee)); set('Knee flexion', 'peak', `${deg(mt.knee)} (knees locked)`);
 set('Trunk angle', 'setup', deg(mp.trunk)); set('Trunk angle', 'peak', deg(mt.trunk));
 set('Tempo', 'setup', '1 s plank'); set('Tempo', 'peak', '1 s to full tension, 9 s maximal hold with short breaths, 1 s release');
-ex.exercise.reference.note = P.NOTE;
+
 B.setMeasure(ex, 'trunkFlexion', 3);
 console.log(`RKC Plank: wrote ${L.write(ex)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} line=${m.line.toFixed(1)} trunk=${m.trunk.toFixed(1)} elbow=${m.elbow.toFixed(1)} knee=${m.knee.toFixed(1)} hip=${m.hip} forearm=${m.forearm.toFixed(2)} hand=${m.hand.toFixed(2)} shank=${m.shank.toFixed(2)} min=${m.min.y.toFixed(2)}(${m.min.id})`); }

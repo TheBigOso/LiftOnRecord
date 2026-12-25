@@ -11,14 +11,6 @@
       "Frog-leg crunch",
       "Lying frog crunch (feet together)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "897612",
-      "title": "Lying Frog Crunch Feet Together (male)",
-      "url": "https://gymvisual.com/videos/20163-lying-frog-crunch-feet-together-male.html",
-      "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #897612, Lying Frog Crunch Feet Together (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/20163-lying-frog-crunch-feet-together-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

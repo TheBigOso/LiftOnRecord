@@ -1,4 +1,4 @@
-// Kettlebell Goblet Lateral Step-up (GymVisual #18775; page not readable here, movement from the name and standard coaching):
+// Kettlebell Goblet Lateral Step-up:
 // stand side-on to a 30 cm box with the right foot flat on top and the left foot on the floor, holding a kettlebell by the
 // horns against the chest (build/families/b7-10.js goblet). Copied from author-lateral-step-up.js (single.js). Push down through the right heel until the right leg is straight and the body stands over
 // the box foot, the left foot hovering beside the box; lower slowly until the left heel taps the floor, and repeat.

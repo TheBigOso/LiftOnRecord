@@ -11,14 +11,6 @@
       "Seated single-leg heel raise",
       "Seated calf raise with hand pressure"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25132",
-      "title": "Seated Single Leg Calf Raise on a Chair",
-      "url": "https://gymvisual.com/videos/25132-seated-single-leg-calf-raise-on-a-chair-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [],
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25132, Seated Single Leg Calf Raise on a Chair, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25132-seated-single-leg-calf-raise-on-a-chair-male.html"
-      },
       {
         "id": "zellers2019",
         "title": "Zellers et al. 2019, seated and standing heel raises and triceps surae activation after Achilles tendon rupture (Transl Sports Med 3(1):3-8; PMC7236791)",

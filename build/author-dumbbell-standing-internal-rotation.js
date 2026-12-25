@@ -1,5 +1,5 @@
-// Dumbbell Standing Internal Rotation (GymVisual #25319, page not readable here: movement from the name and standard
-// coaching). Standing tall, feet hip width (planted leg contacts), knees soft. The right upper arm stays by the side with the
+// Dumbbell Standing Internal Rotation.
+// Standing tall, feet hip width (planted leg contacts), knees soft. The right upper arm stays by the side with the
 // elbow bent 90 degrees and fixed, forearm level, thumb up. The forearm swings about the upper arm from pointing forward and
 // out (external rotation) in toward the stomach (internal rotation) and back, the elbow staying at the side: 1.6 s in,
 // 0.4 s pause, 2 s out. The left arm hangs relaxed. Authored right (the player mirrors), one dumbbell (handle grip).
@@ -13,7 +13,7 @@ const S = require('./families/b4-shoulders2');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-standing-internal-rotation', name: 'Dumbbell Standing Internal Rotation', url: 'https://gymvisual.com/videos/25319-dumbbell-standing-internal-rotation-male.html',
+  id: 'dumbbell-standing-internal-rotation', name: 'Dumbbell Standing Internal Rotation', url: '',
   aliases: ['Standing dumbbell shoulder internal rotation', 'Elbow-at-side internal rotation'],
   bodyPart: 'Shoulders (rotator cuff: subscapularis)', secondary: ['Chest', 'Upper arms (biceps, holding the elbow bend)'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder rotation)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',

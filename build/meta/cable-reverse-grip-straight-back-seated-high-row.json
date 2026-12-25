@@ -7,14 +7,6 @@
    "Reverse-grip high-pulley row",
    "Seated supinated high row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5022",
-   "title": "Cable Reverse grip Straight Back Seated High Row",
-   "url": "https://gymvisual.com/videos/5022-cable-reverse-grip-straight-back-seated-high-row.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (latissimus dorsi)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5022, Cable Reverse grip Straight Back Seated High Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5022-cable-reverse-grip-straight-back-seated-high-row.html"
-   },
    {
     "id": "lusk2010",
     "title": "Lusk, Hale and Russell 2010, grip width and forearm orientation effects on muscle activity during the lat pull-down (J Strength Cond Res 24(7):1895-1900)",

@@ -1,4 +1,4 @@
-// Wall Plank (GymVisual #17831; page not readable here, movement from the name and standard coaching): a standing,
+// Wall Plank: a standing,
 // inclined forearm plank against a wall. Feet hip width and back from the wall (planted, heels down), body in one straight
 // line leaning about 28 degrees from vertical, forearms on the wall with the elbows just below shoulder height (upper arms
 // about square to the trunk) and the forearms pointing up the wall, parallel. Held with breathing settles (a little brace:

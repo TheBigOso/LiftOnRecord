@@ -1,11 +1,11 @@
-// Dumbbell W Press (GymVisual #1939; page not readable here, movement from the name and standard coaching): standing
+// Dumbbell W Press: standing
 // tall, feet hip width (planted), knees soft, glutes and core braced. Start in a W: elbows bent and
 // tucked down and out below shoulder height, forearms vertical, dumbbells beside the ears, palms forward. Press both
 // dumbbells up and slightly in to nearly straight arms overhead, pause, lower back to the W. Bilateral. Family b8-47.js
 // wPress (b3-shoulders standing base; arm solve as the seated Arnold press).
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-arnold-press', id: 'dumbbell-w-press', name: 'Dumbbell W Press', url: 'https://gymvisual.com/animated-gifs/1939-dumbbell-w-press.html',
+  base: 'dumbbell-arnold-press', id: 'dumbbell-w-press', name: 'Dumbbell W Press', url: '',
   aliases: ['Standing W press', 'Dumbbell W-press', 'W to overhead press', 'Standing low-elbow dumbbell press'],
   equipment: ['Dumbbell'], mechanics: 'Compound (overhead press from a low-elbow W)', plane: 'Frontal', difficulty: 'Beginner',
   breathing: { pattern: 'Breathe out as you press, breathe in as you lower back to the W.', cadence: 'About 1.6 s up, 0.4 s at the top, 2.2 s down' },
@@ -21,5 +21,5 @@ const meta = X.derive({
   replace: [[/Arnold press/g, 'W press'], [/[Tt]urn(ing)? the palms[^.]*\./g, '']],
 });
 Object.assign(meta.exercise.muscleNotes, { glute_max_r: 'Squeezes to stop the low back arching.', glute_max_l: 'Squeezes to stop the low back arching.' });
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/dumbbell-w-press.json'), JSON.stringify(meta, null, 1) + '\n');
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/dumbbell-w-press.json'), JSON.stringify(require('./clean-meta')(meta), null, 1) + '\n');
 X.wPress(meta, { seated: false, label: 'Dumbbell W Press' });

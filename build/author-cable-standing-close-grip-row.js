@@ -1,4 +1,4 @@
-// Cable Standing Close Grip Row (GymVisual 11900; movement reference only, page not readable): standing facing a pulley
+// Cable Standing Close Grip Row: standing facing a pulley
 // set at about waist height, feet hip width (planted leg contacts), knees bent about 20 degrees, chest tall with a slight
 // forward lean, braced and still. A close-grip V-handle (drawn as a 20 cm cable 'bar', grip points 16 cm apart, neutral
 // grip, palms facing) is rowed from the arms long (shoulder blades forward) to the upper stomach, elbows brushing the

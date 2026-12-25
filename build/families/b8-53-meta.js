@@ -1,6 +1,6 @@
 // Meta specs for package b8-53, built with g3-meta (shared generator; sources copied by id from metas already in the
 // repo). Run `node build/families/b8-53-meta.js [id ...]` to (re)write build/meta/<id>.json.
-// GymVisual pages are a movement reference only and could not be read from this environment, so each movement follows
+// movement reference pages are a movement reference only and could not be read from this environment, so each movement follows
 // the exercise name and standard coaching.
 const G = require('./g3-meta');
 
@@ -13,7 +13,7 @@ const ref = (n, url, title) => [n, url, title];
 const seq = (list, t0 = 0) => { let t = t0; return list.map(([id, label, d, br, e, cue]) => { const p = [id, label, +t.toFixed(2), +(t + d).toFixed(2), br, e, cue]; t += d; return p; }); };
 
 S['lying-bent-knee-alternating-glute-raise'] = {
-  ref: ref('20840', 'https://gymvisual.com/videos/20840-lying-bent-knee-alternating-glute-raise-female.html', 'Lying Bent Knee Alternating Glute Raise (female)'),
+  ref: ref('20840', '', 'Lying Bent Knee Alternating Glute Raise (female)'),
   name: 'Lying Bent Knee Alternating Glute Raise', aliases: ['Prone bent-knee hip extension (alternating)', 'Prone bent-knee glute lift', 'Lying alternating bent-knee leg raise'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Lower back'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (prone hip extension with the knee bent)', plane: 'Sagittal', laterality: 'Alternating (right then left)', side: 'bilateral',
@@ -36,7 +36,7 @@ S['lying-bent-knee-alternating-glute-raise'] = {
 };
 
 S['glute-bridge-alternating-straight-leg-open'] = {
-  ref: ref('21384', 'https://gymvisual.com/videos/21384-glute-bridge-alternating-straight-leg-open-female.html', 'Glute Bridge Alternating Straight Leg Open (female)'),
+  ref: ref('21384', '', 'Glute Bridge Alternating Straight Leg Open (female)'),
   name: 'Glute Bridge Alternating Straight Leg Open', aliases: ['Bridge with alternating leg extension and abduction', 'Single-leg bridge leg open', 'Glute bridge leg extend and open'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Waist (core)'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isometric bridge on one leg with the free leg extending and opening out to the side', plane: 'Multiplanar', laterality: 'Alternating (right then left)', side: 'bilateral',
@@ -60,7 +60,7 @@ S['glute-bridge-alternating-straight-leg-open'] = {
 };
 
 S['glute-bridge-alternating-tip-toe'] = {
-  ref: ref('20835', 'https://gymvisual.com/videos/20835-glute-bridge-alternating-tip-toe-female.html', 'Glute Bridge Alternating Tip Toe (female)'),
+  ref: ref('20835', '', 'Glute Bridge Alternating Tip Toe (female)'),
   name: 'Glute Bridge Alternating Tip Toe', aliases: ['Glute bridge alternating heel raise', 'Bridge heel lifts', 'Bridge tip-toe march'],
   bodyPart: 'Hips (glutes)', secondary: ['Calves', 'Thighs (hamstrings)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isometric bridge with alternating heel raises', plane: 'Sagittal', laterality: 'Alternating (right then left)', side: 'bilateral',
@@ -82,7 +82,7 @@ S['glute-bridge-alternating-tip-toe'] = {
 };
 
 S['kneeling-alternating-leg-lift-crossover'] = {
-  ref: ref('21382', 'https://gymvisual.com/videos/21382-kneeling-alternating-leg-lift-crossover-female.html', 'Kneeling Alternating Leg Lift Crossover (female)'),
+  ref: ref('21382', '', 'Kneeling Alternating Leg Lift Crossover (female)'),
   name: 'Kneeling Alternating Leg Lift Crossover', aliases: ['Quadruped leg lift crossover', 'All-fours straight-leg lift and cross', 'Kneeling kickback crossover'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (adductors)', 'Waist (core)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (hip extension, then adduction of the straight leg behind the support leg)', plane: 'Multiplanar', laterality: 'Alternating (right then left)', side: 'bilateral',
@@ -104,7 +104,7 @@ S['kneeling-alternating-leg-lift-crossover'] = {
 };
 
 S['squat-alternating-lunge'] = {
-  ref: ref('20839', 'https://gymvisual.com/videos/20839-squat-alternating-lunge-female.html', 'Squat Alternating Lunge (female)'),
+  ref: ref('20839', '', 'Squat Alternating Lunge (female)'),
   name: 'Squat Alternating Lunge', aliases: ['Squat to alternating lunge', 'Squat and lunge combo', 'Narrow squat with alternating forward lunge'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (quadriceps)', 'Thighs (hamstrings)', 'Calves'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (bilateral squat, then a forward lunge, alternating legs)', plane: 'Sagittal', laterality: 'Alternating (squat, right lunge, squat, left lunge)', side: 'bilateral',
@@ -131,7 +131,7 @@ S['squat-alternating-lunge'] = {
 
 const FOREARM_SAFETY = { cautions: [STOP, 'Elbow or wrist tendon pain: use a shorter lever (hold the bar closer to the weighted end).'], modify: ['Lighter end weight or a shorter bar.', 'Rest the forearm on a bench or thigh.'], regressions: ['Empty handle or a hammer held near the head.'], progressions: ['Hold the bar farther from the weight.', 'Slower lowering.'] };
 S['standing-wrist-radial-deviation-with-an-asymmetrically-weighted-bar'] = {
-  ref: ref('25473', 'https://gymvisual.com/videos/25473-standing-wrist-radial-deviation-with-an-asymmetrically-weighted-bar.html', 'Standing Wrist Radial Deviation with an Asymmetrically Weighted Bar'),
+  ref: ref('25473', '', 'Standing Wrist Radial Deviation with an Asymmetrically Weighted Bar'),
   name: 'Standing Wrist Radial Deviation with an Asymmetrically Weighted Bar', aliases: ['Standing radial deviation with a loaded bar', 'Leverage bar radial deviation', 'Hammer wrist lift (radial)'],
   bodyPart: 'Forearms', secondary: [], equipment: ['Asymmetrically weighted bar (bar loaded at one end)'], difficulty: 'Beginner',
   mechanics: 'Isolation (wrist radial deviation)', plane: 'Sagittal', laterality: 'Unilateral (authored on the right; the player mirrors)', side: 'right',
@@ -151,7 +151,7 @@ S['standing-wrist-radial-deviation-with-an-asymmetrically-weighted-bar'] = {
   sources: ['ryu1991', 'szymanski2004'], safety: FOREARM_SAFETY, camera: 'side', planted: ['leg_r', 'leg_l'], still: ['elbow_r'], measure: 'rootTravel',
 };
 S['standing-forearm-pronation-with-an-asymmetrically-weighted-bar'] = {
-  ref: ref('25472', 'https://gymvisual.com/videos/25472-standing-forearm-pronation-with-an-asymmetrically-weighted-bar.html', 'Standing Forearm Pronation with an Asymmetrically Weighted Bar'),
+  ref: ref('25472', '', 'Standing Forearm Pronation with an Asymmetrically Weighted Bar'),
   name: 'Standing Forearm Pronation with an Asymmetrically Weighted Bar', aliases: ['Standing pronation with a loaded bar', 'Leverage bar pronation', 'Hammer pronation (standing)'],
   bodyPart: 'Forearms', secondary: [], equipment: ['Asymmetrically weighted bar (bar loaded at one end)'], difficulty: 'Beginner',
   mechanics: 'Isolation (forearm pronation)', plane: 'Transverse', laterality: 'Unilateral (authored on the right; the player mirrors)', side: 'right',
@@ -172,7 +172,7 @@ S['standing-forearm-pronation-with-an-asymmetrically-weighted-bar'] = {
 };
 
 S['single-leg-bodyweight-deadlift-with-arm-and-leg-extended'] = {
-  ref: ref('12526', 'https://gymvisual.com/videos/12526-single-leg-bodyweight-deadlift-with-arm-and-leg-extended-female.html', 'Single Leg Bodyweight Deadlift with Arm and Leg Extended (female)'),
+  ref: ref('12526', '', 'Single Leg Bodyweight Deadlift with Arm and Leg Extended (female)'),
   name: 'Single Leg Bodyweight Deadlift with Arm and Leg Extended', aliases: ['Bodyweight single-leg RDL with reach', 'Single-leg deadlift arms forward', 'Airplane single-leg hinge'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Lower back', 'Shoulders'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Single-leg hip hinge with the arms reaching forward and the free leg extending back', plane: 'Sagittal', laterality: 'Unilateral (authored on the right stance leg; the player mirrors)', side: 'right',
@@ -191,7 +191,7 @@ S['single-leg-bodyweight-deadlift-with-arm-and-leg-extended'] = {
 };
 
 S['bodyweight-rear-delt-and-back-raise'] = {
-  ref: ref('20989', 'https://gymvisual.com/videos/20989-bodyweight-rear-delt-and-back-raise-female.html', 'Bodyweight Rear Delt and Back Raise (female)'),
+  ref: ref('20989', '', 'Bodyweight Rear Delt and Back Raise (female)'),
   name: 'Bodyweight Rear Delt and Back Raise', aliases: ['Prone T raise with back extension', 'Prone rear delt and chest lift', 'Floor T superman'],
   bodyPart: 'Back', secondary: ['Shoulders (rear delts)', 'Lower back'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Prone back extension with horizontal abduction of the straight arms (T position)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',
@@ -210,7 +210,7 @@ S['bodyweight-rear-delt-and-back-raise'] = {
 };
 
 S['standing-balance-stepback-and-glute-kickback'] = {
-  ref: ref('18931', 'https://gymvisual.com/videos/18931-standing-balance-stepback-and-glute-kickback-female.html', 'Standing Balance Stepback and Glute Kickback (female)'),
+  ref: ref('18931', '', 'Standing Balance Stepback and Glute Kickback (female)'),
   name: 'Standing Balance Stepback and Glute Kickback', aliases: ['Step-back to glute kickback', 'Single-leg balance kickback with toe tap', 'Standing rear tap and kickback'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Calves'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Single-leg balance with a rear toe tap and a straight-leg glute kickback', plane: 'Sagittal', laterality: 'Unilateral (authored with the right leg working; the player mirrors)', side: 'right',
@@ -231,7 +231,7 @@ S['standing-balance-stepback-and-glute-kickback'] = {
 };
 
 S['lying-bent-knee-raise-and-extend'] = {
-  ref: ref('17836', 'https://gymvisual.com/videos/17836-lying-bent-knee-raise-and-extend-female.html', 'Lying Bent Knee Raise and Extend (female)'),
+  ref: ref('17836', '', 'Lying Bent Knee Raise and Extend (female)'),
   name: 'Lying Bent Knee Raise and Extend', aliases: ['Supine knee raise to leg extension', 'Lying tuck and extend', 'Tabletop leg extension'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Supine hip and knee flexion to tabletop, then leg extension against the abdominal brace', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',
@@ -251,7 +251,7 @@ S['lying-bent-knee-raise-and-extend'] = {
 };
 
 S['seated-turn-and-crunch'] = {
-  ref: ref('18569', 'https://gymvisual.com/videos/18569-seated-turn-and-crunch-female.html', 'Seated Turn and Crunch (female)'),
+  ref: ref('18569', '', 'Seated Turn and Crunch (female)'),
   name: 'Seated Turn and Crunch', aliases: ['Seated twist and tuck', 'Seated rotating knee tuck', 'Seated twist crunch'],
   bodyPart: 'Waist (obliques and abdominals)', secondary: ['Hips (hip flexors)'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Seated knee tuck (crunch) with trunk rotation to alternating sides', plane: 'Multiplanar', laterality: 'Alternating (right then left)', side: 'bilateral',
@@ -271,7 +271,7 @@ S['seated-turn-and-crunch'] = {
 };
 
 S['decline-sit-up-and-russian-twist'] = {
-  ref: ref('11332', 'https://gymvisual.com/animated-gifs/11332-decline-sit-up-and-russian-twist.html', 'Decline Sit-up and Russian Twist'),
+  ref: ref('11332', '', 'Decline Sit-up and Russian Twist'),
   name: 'Decline Sit-up and Russian Twist', aliases: ['Decline sit-up with twist at the top', 'Decline bench sit-up and twist', 'Decline sit-up rotation'],
   bodyPart: 'Waist (abdominals and obliques)', secondary: ['Hips (hip flexors)'], equipment: ['Decline bench'], difficulty: 'Intermediate',
   mechanics: 'Decline sit-up with a Russian twist (trunk rotation to each side) at the top', plane: 'Multiplanar', laterality: 'Bilateral (twists to both sides)', side: 'bilateral',
@@ -292,7 +292,7 @@ S['decline-sit-up-and-russian-twist'] = {
 };
 
 S['glute-ham-developer-sit-up-and-russian-twist'] = {
-  ref: ref('23154', 'https://gymvisual.com/videos/23154-glute-ham-developer-sit-up-and-russian-twist.html', 'Glute Ham Developer Sit-up and Russian Twist'),
+  ref: ref('23154', '', 'Glute Ham Developer Sit-up and Russian Twist'),
   name: 'Glute Ham Developer Sit-up and Russian Twist', aliases: ['GHD sit-up with twist', 'GHD sit-up and Russian twist', 'Glute-ham bench sit-up twist'],
   bodyPart: 'Waist (abdominals and obliques)', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Glute ham developer (GHD)'], difficulty: 'Advanced',
   mechanics: 'GHD sit-up (trunk lowers back past horizontal, then sits up) with a Russian twist at the top', plane: 'Multiplanar', laterality: 'Bilateral (twists to both sides)', side: 'bilateral',
@@ -313,7 +313,7 @@ S['glute-ham-developer-sit-up-and-russian-twist'] = {
 };
 
 S['squat-to-leg-extension-and-torso-twist'] = {
-  ref: ref('18848', 'https://gymvisual.com/videos/18848-squat-to-leg-extension-and-torso-twist-female.html', 'Squat to Leg Extension and Torso Twist (female)'),
+  ref: ref('18848', '', 'Squat to Leg Extension and Torso Twist (female)'),
   name: 'Squat to Leg Extension and Torso Twist', aliases: ['Squat to front kick with twist', 'Squat to knee extension and rotation', 'Squat kick twist'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Waist (obliques)'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Bodyweight squat, then a standing front leg extension with trunk rotation toward the leg, alternating sides', plane: 'Multiplanar', laterality: 'Alternating (right then left)', side: 'bilateral',
@@ -338,7 +338,7 @@ S['squat-to-leg-extension-and-torso-twist'] = {
 
 const ARCHER = { cautions: [STOP, 'Shoulder or elbow pain on the working side: shorten the range or widen the hands less.', 'Wrist pain: use push-up handles or fists.'], modify: ['Smaller lateral shift.', 'Hands on a bench (incline).'], regressions: [], progressions: [] };
 S['kneeling-one-side-archer-push-up'] = {
-  ref: ref('17296', 'https://gymvisual.com/videos/17296-kneeling-one-side-archer-push-up.html', 'Kneeling One Side Archer Push-up'),
+  ref: ref('17296', '', 'Kneeling One Side Archer Push-up'),
   name: 'Kneeling One Side Archer Push-up', aliases: ['Kneeling archer push-up (one side)', 'Kneeling side-to-side push-up, right only', 'Knee archer push-up'],
   bodyPart: 'Chest', secondary: ['Upper arms (triceps)', 'Shoulders'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound push (kneeling push-up with the body lowering over the right hand while the left arm straightens out to the side)', plane: 'Transverse', laterality: 'Unilateral (authored on the right; the player mirrors)', side: 'right',
@@ -357,7 +357,7 @@ S['kneeling-one-side-archer-push-up'] = {
   camera: 'threeQuarter', planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], still: [], measure: 'trunkFlexion',
 };
 S['one-side-archer-push-up'] = {
-  ref: ref('9378', 'https://gymvisual.com/videos/9378-one-side-archer-push-up.html', 'One Side Archer Push-up'),
+  ref: ref('9378', '', 'One Side Archer Push-up'),
   name: 'One Side Archer Push-up', aliases: ['Archer push-up (one side)', 'Side-shift push-up, right only', 'Typewriter push-up half'],
   bodyPart: 'Chest', secondary: ['Upper arms (triceps)', 'Shoulders'], equipment: ['Body weight', 'Mat'], difficulty: 'Advanced',
   mechanics: 'Compound push (push-up on the toes lowering over the right hand while the left arm straightens out to the side)', plane: 'Transverse', laterality: 'Unilateral (authored on the right; the player mirrors)', side: 'right',
@@ -377,7 +377,7 @@ S['one-side-archer-push-up'] = {
 };
 
 S['single-arm-hanging-toes-to-bar'] = {
-  ref: ref('24227', 'https://gymvisual.com/videos/24227-single-arm-hanging-toes-to-bar.html', 'Single Arm Hanging Toes to Bar'),
+  ref: ref('24227', '', 'Single Arm Hanging Toes to Bar'),
   name: 'Single Arm Hanging Toes to Bar', aliases: ['One-arm toes to bar', 'Single-arm hanging leg raise to the bar', 'One-hand toes-to-bar'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)', 'Forearms (grip)', 'Back (lats)'], equipment: ['Pull-up bar'], difficulty: 'Advanced',
   mechanics: 'Hanging leg raise from one hand, legs straight, toes up toward the bar', plane: 'Sagittal', laterality: 'Unilateral grip (authored hanging from the right hand; the player mirrors)', side: 'right',
@@ -397,7 +397,7 @@ S['single-arm-hanging-toes-to-bar'] = {
 };
 
 S['bodyweight-standing-close-grip-one-arm-row'] = {
-  ref: ref('17612', 'https://gymvisual.com/videos/17612-bodyweight-standing-close-grip-one-arm-row.html', 'Bodyweight Standing Close grip One Arm Row'),
+  ref: ref('17612', '', 'Bodyweight Standing Close grip One Arm Row'),
   name: 'Bodyweight Standing Close grip One Arm Row', aliases: ['Doorframe one-arm row', 'Standing one-arm bodyweight row on a post', 'Single-arm door row'],
   bodyPart: 'Back', secondary: ['Upper arms (biceps)', 'Shoulders (rear delts)'], equipment: ['Body weight', 'Sturdy upright post or door frame'], difficulty: 'Beginner',
   mechanics: 'Compound pull (one-arm row of the leaning body toward a fixed upright)', plane: 'Transverse', laterality: 'Unilateral (authored on the right; the player mirrors)', side: 'right',
@@ -418,7 +418,7 @@ S['bodyweight-standing-close-grip-one-arm-row'] = {
 };
 
 S['side-bridge-with-arm-leg-swing'] = {
-  ref: ref('8493', 'https://gymvisual.com/animated-gifs/8493-side-bridge-with-arm-leg-swing.html', 'Side Bridge with Arm Leg Swing'),
+  ref: ref('8493', '', 'Side Bridge with Arm Leg Swing'),
   name: 'Side Bridge with Arm Leg Swing', aliases: ['Side plank with arm and leg swing', 'Dynamic side bridge', 'Side plank swing'],
   bodyPart: 'Waist (obliques)', secondary: ['Shoulders', 'Thighs', 'Hips (gluteus medius)'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isometric lateral bridge while the top arm and top leg swing forward and back together', plane: 'Multiplanar', laterality: 'Unilateral (authored on the right forearm; the player mirrors)', side: 'right',
@@ -438,7 +438,7 @@ S['side-bridge-with-arm-leg-swing'] = {
 };
 
 S['bridge-straight-arm'] = {
-  ref: ref('4397', 'https://gymvisual.com/animated-gifs/4397-bridge-straight-arm.html', 'Bridge (straight arm)'),
+  ref: ref('4397', '', 'Bridge (straight arm)'),
   name: 'Bridge (straight arm)', aliases: ['Straight-arm reverse bridge', 'Reverse plank lift', 'Straight-arm hip bridge from sitting'],
   bodyPart: 'Waist (core)', secondary: ['Hips (glutes)', 'Thighs (hamstrings)', 'Shoulders', 'Upper arms (triceps)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Hip extension from long sitting to a straight-arm reverse plank, held, then lowered', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',
@@ -457,7 +457,7 @@ S['bridge-straight-arm'] = {
 };
 
 S['superman-arm-crossover'] = {
-  ref: ref('21188', 'https://gymvisual.com/videos/21188-superman-arm-crossover-female.html', 'Superman Arm Crossover (female)'),
+  ref: ref('21188', '', 'Superman Arm Crossover (female)'),
   name: 'Superman Arm Crossover', aliases: ['Superman with arm crossovers', 'Superman scissor arms', 'Prone superman arm cross'],
   bodyPart: 'Hips (glutes) and lower back', secondary: ['Back', 'Shoulders'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isometric superman (spine and hip extension) with the straight arms crossing overhead, alternating which arm is on top', plane: 'Multiplanar', laterality: 'Bilateral (alternating crossovers)', side: 'bilateral',

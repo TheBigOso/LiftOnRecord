@@ -1,4 +1,4 @@
-// Dumbbell Hang Clean (GymVisual #444912): stand tall, feet hip width, a dumbbell in each hand at the sides (neutral grip).
+// Dumbbell Hang Clean: stand tall, feet hip width, a dumbbell in each hand at the sides (neutral grip).
 // Hinge to the hang (dumbbells just above the knees, hips back, flat back), then extend hips, knees and ankles explosively
 // (heels rise onto the balls of the feet, shoulders shrug), pull the elbows up and out with the dumbbells close to the
 // body, turn the elbows forward under the dumbbells and catch them on the shoulders in a quarter squat. Stand tall with

@@ -11,14 +11,6 @@
       "Smith seated behind-neck press",
       "Smith behind-the-head press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11603",
-      "title": "Smith Behind Neck Press",
-      "url": "https://gymvisual.com/videos/11603-smith-behind-neck-press.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Smith Behind Neck Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11603-smith-behind-neck-press.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",
