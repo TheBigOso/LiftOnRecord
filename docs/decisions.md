@@ -667,3 +667,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Voice, looking through the 3D demo at names that start with "Lever": "Let's change them to machine." So "Lever Seated Fly" is now "Machine Seated Fly", in 154 names. This is his one exception to "never rename library exercises". Ids stay the same, and the original names stay in his reference spreadsheet. (GYM-367)
 - Voice, asked whether to fix the other eight exercises with the timing fault found on the sled hack squat: "Yeah, there's yes." (GYM-366)
 - Voice, on when the new 3D models go into the phone app: "Once they're fixed, we're probably gonna have to fix some more. When you do the 200 or the 2000. So let's just group them up." So they go in together, later. Then a tap: build the next 200 first and let him look.
+
+## 2026-12-25 (chat: the rename finished, and the fonts)
+- Ryan: "ok can we change the name from gymbro to liftonrecord", then "Yeah, go ahead and do that." The app folder is now `liftonrecord/` (PR 1054). Asked whether to prepare the leftover wording in the server messages, the AI coach's instructions and the mockups as a pull request, he said "Yes" (PR 1099). The mockups' logo, "gym" with "bro" in an orange box, became the plain white Lift On Record the app shows. (GYM-324)
+- Asked whether to merge PR 1099 and whether to change the notes from Space Grotesk and Inter to the Barlow font the app and mockups already use, he said "Yeah sounds good". Headings are Barlow Condensed and body text is Barlow. (GYM-22)
