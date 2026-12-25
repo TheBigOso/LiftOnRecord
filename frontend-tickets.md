@@ -5721,3 +5721,28 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-365.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-365.2 Function review: go through each function review line and record the result.
+
+## GYM-367 Exercise names say Machine, not Lever
+**Layer:** 0 (Foundation)
+**Skills:** `skill:gym-domain`, `skill:qa`
+**Storyboard step:** Pick exercises, the Exercise page, and everywhere an exercise name shows
+**Build**
+- Asked for by Ryan on 2026-12-25 (voice), looking at names like "Lever Seated Hip Abduction": "Let's change them to machine."
+- 154 exercises whose name starts with "Lever" now start with "Machine". The rest of each name stays.
+- Ids and file names keep `lever-`, so saved workouts and model files still match.
+- Names where "lever" is the exercise itself stay: Front Lever, Back Lever and Long Lever (9 exercises).
+- Change the names in the author scripts and `build/meta`, run those authors, and update the app's lists (`gymbro/src/data`) and the catalog seed. The original names stay in Ryan's reference spreadsheet, outside this repo.
+**Testing** (names only)
+- No exercise name starts with "Lever", and no new name matches another exercise.
+- Compare every changed record with the one before: only the name may differ.
+- The app's list, the top 50 and top 250 lists and the catalog seed match the library.
+**Function review** (each is checked before release, per GYM-80)
+- Pick exercises: searching "machine chest press" finds the renamed ones.
+- A workout saved before the change still opens the same exercises.
+**Acceptance**
+- [ ] Do all machine exercises read "Machine ..."?
+- [ ] Do saved workouts still open?
+- [ ] Nothing in this ticket ships to production until GYM-367.1 has passed.
+**Skill tasks**
+- [ ] GYM-367.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-367.2 Function review: go through each function review line and record the result.

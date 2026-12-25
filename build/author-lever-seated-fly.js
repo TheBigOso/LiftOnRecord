@@ -1,4 +1,4 @@
-// Lever Seated Fly: seated fly machine with vertical
+// Machine Seated Fly: seated fly machine with vertical
 // handles (prop kind 'lever_machine', type pec_deck re-fitted with handles: two lever arms hanging from overhead axles),
 // back on the pad, feet flat. Arms level with the shoulders, elbows softly bent (15 degrees), palms forward on the vertical
 // handles; each axle is lined up over its shoulder joint, so the handles turn with the hands as the shoulders adduct
@@ -19,4 +19,4 @@ set('Shoulder elevation', 'setup', `${d(R.poses.top.ch.shoulder_r.elev)}`); set(
 set('Lever', 'setup', `Axles over the shoulders (${M.P.pivot[0]}, ±${M.P.pivot[2]} cm)`); set('Lever', 'peak', `Arms turn ${Math.abs(R.A1)}°; handles within ${G3.offArcOf(rep)} cm of the hands`);
 set('Tempo', 'setup', 'Pause 0.5 s open'); set('Tempo', 'peak', '1.3 s in, 0.5 s squeeze, 2 s out');
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Seated Fly', R));
+console.log(G3.summary('Machine Seated Fly', R));

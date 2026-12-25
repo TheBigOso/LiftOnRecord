@@ -1,4 +1,4 @@
-// Lever Reverse Shoulder Press (plate loaded):
+// Machine Reverse Shoulder Press (plate loaded):
 // seated the other way round on a plate-loaded shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral
 // arms, plates on the horns): chest against the pad, knees either side of its post, trunk upright, feet flat. Palms forward
 // on the horizontal handles: from beside the head at chin height the handles ride the lever arc up (and slightly forward,
@@ -6,7 +6,7 @@
 // Family build/families/b8-06.js reversePress (gear-g3m.js arcPress).
 const F = require('./families/b8-06');
 const meta = F.meta({
-  id: 'lever-reverse-shoulder-press-plate-loaded', name: 'Lever Reverse Shoulder Press (plate loaded)', base: 'lever-military-press-plate-loaded', url: F.gv('animated-gifs', 10206, 'lever-reverse-shoulder-press-plate-loaded'),
+  id: 'lever-reverse-shoulder-press-plate-loaded', name: 'Machine Reverse Shoulder Press (plate loaded)', base: 'lever-military-press-plate-loaded', url: F.gv('animated-gifs', 10206, 'lever-reverse-shoulder-press-plate-loaded'),
   aliases: ['Reverse-seated plate-loaded shoulder press', 'Machine shoulder press facing the pad', 'Chest-supported machine overhead press'],
   equipment: ['Plate-loaded shoulder press (iso-lateral lever arms), seated facing the pad', 'Weight plates'],
   cues: ['Sit facing the pad with the chest against it and the knees either side, feet flat; palms forward on the handles beside the head, then press to the start overhead.',

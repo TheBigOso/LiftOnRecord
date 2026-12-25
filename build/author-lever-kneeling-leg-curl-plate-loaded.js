@@ -1,4 +1,4 @@
-// Lever Kneeling Leg Curl (plate loaded): kneeling leg
+// Machine Kneeling Leg Curl (plate loaded): kneeling leg
 // curl machine (prop kind 'lever_machine', type leg_curl_seated re-fitted: raised knee pad, forearm pads, thigh pad, one
 // lever with a heel roller and plates on its horn; only the right lever is drawn, params.only 'r'). The left knee and shin
 // rest on the knee pad, the forearms on the arm pads with the trunk inclined forward, and the front of the right thigh
@@ -67,4 +67,4 @@ set('Roller', 'setup', `Behind the right calf, ${Math.round(ROLLER_T * 100)}% of
 set('Hip', 'setup', `Right hip ${d(base.ch.hip_r.flex)} (relative to the trunk), thigh on its pad; trunk ${-PITCH}° forward on the forearms`); set('Hip', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the leg extended'); set('Tempo', 'peak', '1.2 s up, 0.6 s squeeze, 2.3 s down');
 G3.fillDash(ex);
-console.log(`Lever Kneeling Leg Curl (plate loaded): wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} off ${calfOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Kneeling Leg Curl (plate loaded): wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} off ${calfOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

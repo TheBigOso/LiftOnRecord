@@ -1,4 +1,4 @@
-// Lever Stack Seated Single Arm Shoulders Press:
+// Machine Stack Seated Single Arm Shoulders Press:
 // seated on a selectorized iso-lateral shoulder press (prop kind 'lever_machine', type shoulder_press with a weight stack
 // behind the seat), back on the 8 degree pad, feet flat. Only the right lever is worked: palm forward on its horizontal
 // handle, from beside the head at about chin height the handle rides the lever arc up to the arm long overhead and back;
@@ -10,7 +10,7 @@ const { V, r1, clone } = L;
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-stack-seated-single-arm-shoulders-press', name: 'Lever Stack Seated Single Arm Shoulders Press', base: 'lever-military-press-plate-loaded',
+  id: 'lever-stack-seated-single-arm-shoulders-press', name: 'Machine Stack Seated Single Arm Shoulders Press', base: 'lever-military-press-plate-loaded',
   url: '',
   aliases: ['Selectorized shoulder press, one arm', 'Machine single-arm shoulder press (stack)', 'Iso-lateral seated shoulder press, one arm'],
   uni: true, addStab: ['obliques_r', 'obliques_l'], keepLeft: ['obliques_l'],
@@ -47,4 +47,4 @@ const R = G3.arcPress(meta, {
   uni: (p) => { const q = clone(p); for (const j of ['shoulder', 'elbow', 'wrist']) q.ch[`${j}_l`] = clone(rest.ch[`${j}_l`]); return q; },
 });
 G3.kinPress(R, { grip: 'Right palm forward on the handle; left hand on the left thigh', top: 'overhead', bottom: 'at the shoulder', rows: { 'Shoulder elevation': [`${G3.deg(R.poses.top.ch.shoulder_r.elev)} overhead`, `${G3.deg(R.poses.bottom.ch.shoulder_r.elev)} at the shoulder`] }, tempo: ['Pause 0.5 s overhead', '2 s down, 0.3 s pause, 1.3 s press'] });
-console.log(G3.summary('Lever Stack Seated Single Arm Shoulders Press', R));
+console.log(G3.summary('Machine Stack Seated Single Arm Shoulders Press', R));

@@ -1,4 +1,4 @@
-// Lever Side Seated Single Arm Rear Delt Fly: seated
+// Machine Side Seated Single Arm Rear Delt Fly: seated
 // side-on to a rear-delt / pec deck machine (prop kind 'lever_machine', type pec_deck re-fitted: one lever arm with a
 // vertical handle hanging from an overhead axle lined up over the right shoulder, the frame and stack on the athlete's
 // left), feet flat, left hand resting on the left thigh. The right arm reaches across the chest at shoulder height, elbow
@@ -18,4 +18,4 @@ set('Shoulder elevation', 'setup', `${d(R.poses.top.ch.shoulder_r.elev)} (arm at
 set('Lever', 'setup', `One axle over the right shoulder (${M.P.pivot[0]}, ${M.P.pivot[2]} cm); machine on the athlete's left`); set('Lever', 'peak', `Arm turns ${Math.abs(R.A1)}°; handle within ${rep.arms.arm_r.offArc} cm of the hand`);
 set('Tempo', 'setup', 'Pause 0.5 s across the body'); set('Tempo', 'peak', '1.3 s out, 0.5 s squeeze, 2 s back');
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Side Seated Single Arm Rear Delt Fly', { ...R, worstGrip: 0 }));
+console.log(G3.summary('Machine Side Seated Single Arm Rear Delt Fly', { ...R, worstGrip: 0 }));

@@ -1,4 +1,4 @@
-// Lever Seated Bent Over Rear Delt Fly: seated on a
+// Machine Seated Bent Over Rear Delt Fly: seated on a
 // box with the feet flat and apart (planted leg contacts), trunk bent well forward with a flat back (about 55 degrees from
 // upright). A frontal-plane lever machine (prop kind 'lever_machine', params.axis 'x', src/gear/g3-machines-frontal.js):
 // each lever turns about a fore-aft axle through its shoulder joint and carries a pad on the outside of the upper arm. From
@@ -19,7 +19,7 @@ const B7 = require('./families/b7-01');
 const E = (k, d) => +(process.env[k] ?? d);
 const ID = 'lever-seated-bent-over-rear-delt-fly';
 const meta = B7.metaFrom({
-  id: ID, name: 'Lever Seated Bent Over Rear Delt Fly', base: 'lever-seated-reverse-fly',
+  id: ID, name: 'Machine Seated Bent Over Rear Delt Fly', base: 'lever-seated-reverse-fly',
   url: '',
   aliases: ['Seated bent-over machine rear delt raise', 'Bent-over rear delt machine', 'Machine bent-over reverse fly (seated)'],
   cues: ['Sit on the seat with the feet flat and apart, hinge forward with a flat back; arms hanging below the shoulders with the backs of the upper arms against the machine pads, elbows soft.',

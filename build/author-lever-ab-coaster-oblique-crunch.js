@@ -1,4 +1,4 @@
-// Lever Ab Coaster Oblique Crunch:
+// Machine Ab Coaster Oblique Crunch:
 // the ab coaster crunch of author-lever-ab-coaster-crunch.js (kneeling on the
 // carriage, forearms on the arm pads and hands on the handles, upper trunk still; curling the pelvis under drives the
 // carriage up its curved track) with the hips turned so the knees travel up and across toward the right side: as the
@@ -12,7 +12,7 @@ const { R, V, Q, rig, r1, clone } = L;
 const F = require('./families/b8-29');
 const YAW = +(process.env.YAW ?? 30);
 const meta = F.meta('lever-ab-coaster-crunch', {
-  id: 'lever-ab-coaster-oblique-crunch', name: 'Lever Ab Coaster Oblique Crunch', url: '',
+  id: 'lever-ab-coaster-oblique-crunch', name: 'Machine Ab Coaster Oblique Crunch', url: '',
   aliases: ['Ab coaster oblique crunch', 'Ab coaster twist', 'Kneeling ab coaster knee raise to the side'],
   oneSide: false,
   exercise: { laterality: 'Unilateral (one side per set)', authoredSide: 'right', plane: 'Multiplanar', secondaryBodyParts: ['Hip flexors', 'Abdominals'] },
@@ -51,4 +51,4 @@ for (const [nm, p0] of Object.entries(ex.poses)) {
 const Wt = L.fk(ex.poses.top), Wb = L.fk(ex.poses.bottom);
 F.K9.setKin(ex, 'Hip rotation', 'setup', 'Hips square'); F.K9.setKin(ex, 'Hip rotation', 'peak', `Pelvis turned ${YAW}° with the knees high; spine turned ${Math.abs(r1(ex.poses.bottom.ch.spine_l5.rot + ex.poses.bottom.ch.spine_t12.rot + ex.poses.bottom.ch.spine_t6.rot))}° the other way; knees ${r1(Math.abs(V.scale(V.add(Wb.knee_r.p, Wb.knee_l.p), 0.5)[2]))} cm to the side`);
 console.log(`  upper trunk held within ${worst.toFixed(2)} (cm / deg)`);
-F.finishVariant(ex, 'Lever Ab Coaster Oblique Crunch', { measurePad: 4, extra: [worst > 1 ? `upper trunk moves ${worst.toFixed(2)}` : null] });
+F.finishVariant(ex, 'Machine Ab Coaster Oblique Crunch', { measurePad: 4, extra: [worst > 1 ? `upper trunk moves ${worst.toFixed(2)}` : null] });

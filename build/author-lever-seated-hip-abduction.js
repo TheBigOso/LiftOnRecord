@@ -1,4 +1,4 @@
-// Lever Seated Hip Abduction:
+// Machine Seated Hip Abduction:
 // seated on a selectorized hip abduction machine (prop kind 'lever_machine', type hip_abduction: two lever arms on
 // vertical axles, axis 'y'), back on the pad, hands on the side handles, knees bent about 90 degrees. Each arm's axle is
 // put under its hip joint, so the knee pad (on the outside of the knee) and the footrest (under the foot) turn with the
@@ -54,4 +54,4 @@ set('Hip flexion', 'setup', `${d(armed.ch.hip_r.flex)}, knees ${d(H.kneeOf(Wc, '
 set('Lever', 'setup', `Axles under the hips (${M.P.pivot[0]}, ±${M.P.pivot[2]} cm)`); set('Lever', 'peak', `Arms turn ${-rep.arms.arm_r.range[0]}°; pads within ${rep.arms.arm_r.offArc} cm of the knees' arc`);
 set('Muscles', 'setup', '–'); set('Muscles', 'peak', 'Gluteus medius working hardest at the open position (illustrative)');
 set('Tempo', 'setup', 'Pause 0.5 s with the knees together'); set('Tempo', 'peak', '1.2 s out, 0.6 s hold, 2.3 s back');
-console.log(`Lever Seated Hip Abduction: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} kneeOut ${kneeOut}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Seated Hip Abduction: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} kneeOut ${kneeOut}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

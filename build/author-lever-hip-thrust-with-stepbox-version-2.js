@@ -1,4 +1,4 @@
-// Lever Hip Thrust (with stepbox) (VERSION 2):
+// Machine Hip Thrust (with stepbox) (VERSION 2):
 // hip thrust under a plate-loaded lever (prop kind 'lever_machine', a single lever arm running outside the athlete, its
 // roller pad across the front of the hips, pivot level with the support edge), the shoulder blades on the edge of a long
 // 42 cm step box, arms spread on the box top (planted), feet flat about hip width. The hips drop toward the floor, then
@@ -8,7 +8,7 @@
 const F = require('./families/b8-06');
 const ID = 'lever-hip-thrust-with-stepbox-version-2';
 F.meta({
-  id: ID, name: 'Lever Hip Thrust (with stepbox) (VERSION 2)', base: 'hip-thrusts', url: F.gv('animated-gifs', 6090, 'lever-hip-thrust-with-stepbox-version-2-female'),
+  id: ID, name: 'Machine Hip Thrust (with stepbox) (VERSION 2)', base: 'hip-thrusts', url: F.gv('animated-gifs', 6090, 'lever-hip-thrust-with-stepbox-version-2-female'),
   aliases: ['Lever hip thrust on a step box', 'Plate-loaded lever hip thrust, back on a box', 'Hip thrust lever with step box'],
   equipment: ['Plate-loaded hip thrust lever (hip roller)', 'Step box (about knee height)', 'Weight plates'],
   cues: ['Shoulder blades on the edge of the step box, arms spread on the box, feet flat about hip width; the lever roller across the front of the hips.', 'Breathe out and drive through the heels to lift the hips and the lever.', 'Hips level with the shoulders, shins vertical, chin tucked. Squeeze the glutes.', 'Breathe in and lower the hips toward the floor under control, the lever riding down with you.', 'Stay on the box edge and repeat.'],

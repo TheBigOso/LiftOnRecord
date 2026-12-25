@@ -1,4 +1,4 @@
-// Lever Gravitron Assisted Wide Pull-up: kneeling on the
+// Machine Gravitron Assisted Wide Pull-up: kneeling on the
 // counterweighted lever knee pad of an assisted pull-up ("Gravitron") machine (pull-up bar for the top handles,
 // lever_machine arm with the knee pad and stack), overhand grip well outside the shoulders (76 cm between the grip
 // points). From a hang with the arms nearly straight the athlete sets the shoulder blades down and pulls, elbows driving
@@ -11,7 +11,7 @@ const C = require('./families/eq-cable');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-gravitron-assisted-wide-pull-up', name: 'Lever Gravitron Assisted Wide Pull-up', base: 'assisted-pull-up',
+  id: 'lever-gravitron-assisted-wide-pull-up', name: 'Machine Gravitron Assisted Wide Pull-up', base: 'assisted-pull-up',
   url: '',
   aliases: ['Gravitron wide-grip pull-up', 'Machine assisted wide-grip pull-up', 'Counterweight assisted wide pull-up'],
   set: { 'exercise.equipment': ['Assisted pull-up machine ("Gravitron": counterweighted knee pad, overhead handles)'] },
@@ -33,4 +33,4 @@ set('Body path', 'setup', `Kneeling on the pad, knees ${d(R.poses.hang.ch.knee_r
 set('Assistance', 'setup', `Knee pad on a lever from a pivot ${r1(Wh.knee_r.p[0] - M.toWorld(M.P.pivot)[0])} cm behind the knees`); set('Assistance', 'peak', `Lever swings ${Math.abs(R.A1)}°; pad within ${G3.offArcOf(rep)} cm of the shins`);
 set('Tempo', 'setup', 'Hang 0.5 s'); set('Tempo', 'peak', '1.3 s up, 0.4 s hold, 2 s down');
 G3.fillDash(R.ex);
-console.log(`Lever Gravitron Assisted Wide Pull-up: wrote ${L.write(R.ex)}\n  pivot ${M.P.pivot} A1 ${R.A1} chin ${r1(R.chin)} slide ${R.slide} bar ${r1(R.barMin)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Gravitron Assisted Wide Pull-up: wrote ${L.write(R.ex)}\n  pivot ${M.P.pivot} A1 ${R.A1} chin ${r1(R.chin)} slide ${R.slide} bar ${r1(R.barMin)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

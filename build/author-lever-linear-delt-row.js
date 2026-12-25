@@ -1,10 +1,10 @@
-// Lever Linear Delt Row: seated on a lever row machine (prop kind
+// Machine Linear Delt Row: seated on a lever row machine (prop kind
 // 'lever_machine', type seated_row re-fitted: iso-lateral arms on a pivot ahead of the athlete, chest pad), feet flat, chest
 // on the pad. Palms down on horizontal handles at shoulder height; the long levers make the handle path nearly straight and level. The elbows stay out at about shoulder level and the handles are rowed straight back until the upper arms are in line with the shoulders, then returned.
 // Bilateral, right arm solved on the arc and mirrored. Family build/families/b8-05.js (row).
 const B = require('./families/b8-05');
 const m = B.meta({
-  id: 'lever-linear-delt-row', name: "Lever Linear Delt Row", base: 'cable-dual-handle-elbows-out-row',
+  id: 'lever-linear-delt-row', name: "Machine Linear Delt Row", base: 'cable-dual-handle-elbows-out-row',
   url: '',
   aliases: ["Linear rear delt row machine","Plate-loaded linear delt row","Iso-lateral linear high-elbow row"],
   equipment: ["Plate-loaded linear delt row machine (long iso-lateral lever arms for a nearly straight handle path, chest pad, horizontal handles)","Weight plates"],

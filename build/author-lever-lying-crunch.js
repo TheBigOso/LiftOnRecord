@@ -1,4 +1,4 @@
-// Lever Lying Crunch: lying on a flat bench (lying base
+// Machine Lying Crunch: lying on a flat bench (lying base
 // of the bench press: buttocks and back on the pad, knees bent, feet planted) under a lever crunch arm (prop kind
 // 'lever_machine', type chest_press re-fitted: one lever, a pad on the upper chest with a handle each side). The upper
 // back curls off the bench (thoracic and lumbar flexion, chin tucked) while the pelvis stays down; the lever follows the
@@ -48,4 +48,4 @@ set('Pelvis', 'setup', 'On the bench, feet flat'); set('Pelvis', 'peak', 'Unchan
 set('Lever', 'setup', `Pivot ${r1(cc[2])} cm from the chest pad, level with the lower back`); set('Lever', 'peak', `Lever turns ${Math.abs(A1)}°; pad within ${rep.arms.arm.offArc} cm of the sternum`);
 set('Tempo', 'setup', 'Pause 0.5 s flat'); set('Tempo', 'peak', '1.3 s up, 0.5 s hold, 2 s down');
 G3.fillDash(ex);
-console.log(`Lever Lying Crunch: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} r ${r1(cc[2])} A1 ${A1} grip ${Math.max(...arms.map((a) => a.err))}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Lying Crunch: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} r ${r1(cc[2])} A1 ${A1} grip ${Math.max(...arms.map((a) => a.err))}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

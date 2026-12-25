@@ -1,4 +1,4 @@
-// Lever Overhand Triceps Dip:
+// Machine Overhand Triceps Dip:
 // seated dip machine (prop kind 'lever_machine', chest_press preset
 // re-fitted as in author-lever-triceps-dip-plate-loaded.js: iso-lateral arms pivoting low in front, plates on the horns),
 // back on the pad, feet flat. Unlike the neutral-grip version the handles run straight across (side to side) and are held
@@ -11,8 +11,8 @@ const G3 = require('./families/gear-g3m');
 const F = require('./families/b8-32');
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = F.meta({
-  id: 'lever-overhand-triceps-dip', name: 'Lever Overhand Triceps Dip', aliases: ['Seated dip machine, overhand grip', 'Machine triceps dip (pronated grip)', 'Overhand-grip seated dip'],
-  ref: F.gv(2088, 'lever-overhand-triceps-dip', 'Lever Overhand Triceps Dip', 'animated-gifs'),
+  id: 'lever-overhand-triceps-dip', name: 'Machine Overhand Triceps Dip', aliases: ['Seated dip machine, overhand grip', 'Machine triceps dip (pronated grip)', 'Overhand-grip seated dip'],
+  ref: F.gv(2088, 'lever-overhand-triceps-dip', 'Machine Overhand Triceps Dip', 'animated-gifs'),
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest (lower)', 'Shoulders (front deltoid)'], equipment: ['Seated dip machine (lever arms with straight cross handles)'],
   difficulty: 'Beginner', mechanics: 'Compound (elbow extension with shoulder extension, seated)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',
   muscles: { target: ['triceps*'], synergist: ['pec*', 'ant_deltoid*'], stabilizer: ['lats*', 'core', 'forearm_flexors*', 'forearm_extensors*'], lengthened: ['pec*'] },
@@ -44,5 +44,5 @@ const R = G3.arcPress(meta, {
 });
 G3.kinPress(R, { grip: 'Overhand (palms down) on cross handles', top: 'with the arms straight', bottom: 'at the top of the arc', rows: { 'Shoulder extension': ['Upper arms beside the trunk', `Elbows ${r1(R.S[0] - R.Wb.elbow_r.p[0])} cm behind the shoulders`] }, tempo: ['Pause 0.5 s with the arms straight', '2 s up, 0.3 s pause, 1.3 s press'] });
 F.setMeasure(R.ex, 'hipFlexion');
-console.log(G3.summary('Lever Overhand Triceps Dip', R));
+console.log(G3.summary('Machine Overhand Triceps Dip', R));
 console.log('  wrist top', JSON.stringify(R.poses.top.ch.wrist_r), 'bottom', JSON.stringify(R.poses.bottom.ch.wrist_r));

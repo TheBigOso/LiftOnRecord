@@ -1,4 +1,4 @@
-// Lever Belt Deadlift: the authored dumbbell-deadlift
+// Machine Belt Deadlift: the authored dumbbell-deadlift
 // movement (hips back and knees bent together to mid-shin, flat back) on a plate-loaded belt squat machine (prop kind
 // 'lever_machine', calf_raise preset re-fitted): the load hangs from a hip belt (held item kind 'sled', item 'belt',
 // mounted on the pelvis) whose front ring rides the end of a lever pivoting low in front; the arms hang free. The base loop

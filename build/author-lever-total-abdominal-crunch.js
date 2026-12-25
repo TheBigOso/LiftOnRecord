@@ -1,4 +1,4 @@
-// Lever Total Abdominal Crunch: seated ab crunch machine.
+// Machine Total Abdominal Crunch: seated ab crunch machine.
 // Seated upright on the machine seat (gear-lever seated: feet flat on the floor, knees about 90 degrees) under a lever
 // crunch arm (prop kind 'lever_machine', type chest_press re-fitted as in author-lever-lying-crunch.js: one lever, a pad on
 // the upper chest with a handle each side). The trunk curls forward and down (lumbar and thoracic flexion, chin tucked,
@@ -15,7 +15,7 @@ const GL = require('./families/gear-lever');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-total-abdominal-crunch', name: 'Lever Total Abdominal Crunch', base: 'lever-lying-crunch',
+  id: 'lever-total-abdominal-crunch', name: 'Machine Total Abdominal Crunch', base: 'lever-lying-crunch',
   url: '',
   aliases: ['Seated ab crunch machine', 'Machine abdominal crunch', 'Seated lever crunch'],
   set: {
@@ -69,4 +69,4 @@ set('Pelvis', 'setup', 'On the seat, feet flat'); set('Pelvis', 'peak', 'Unchang
 set('Lever', 'setup', `Pivot ${r1(cc[2])} cm from the chest pad`); set('Lever', 'peak', `Lever turns ${Math.abs(A1)}°; pad within ${rep.arms.arm.offArc} cm of the sternum`);
 set('Tempo', 'setup', 'Pause 0.5 s sitting tall'); set('Tempo', 'peak', '1.3 s down, 0.5 s hold, 2 s up');
 G3.fillDash(ex);
-console.log(`Lever Total Abdominal Crunch: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} r ${r1(cc[2])} A1 ${A1} grip ${Math.max(...arms.map((a) => a.err))}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Total Abdominal Crunch: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} r ${r1(cc[2])} A1 ${A1} grip ${Math.max(...arms.map((a) => a.err))}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

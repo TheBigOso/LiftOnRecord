@@ -1,4 +1,4 @@
-// Lever Single Arm Bicep Curl:
+// Machine Single Arm Bicep Curl:
 // the seated arm-curl machine of author-lever-bicep-curl.js (backs of the upper
 // arms on a pad sloping about 40 degrees down and forward, one lever per side pivoting at the elbow, palms up) worked one
 // arm at a time: the right arm curls from nearly straight to full elbow flexion and lowers under control while the left
@@ -6,7 +6,7 @@
 // build/families/b8-29.js.
 const F = require('./families/b8-29');
 const meta = F.meta('lever-bicep-curl', {
-  id: 'lever-single-arm-bicep-curl', name: 'Lever Single Arm Bicep Curl', url: '',
+  id: 'lever-single-arm-bicep-curl', name: 'Machine Single Arm Bicep Curl', url: '',
   aliases: ['Machine one-arm biceps curl', 'Single-arm machine curl', 'Iso-lateral arm-curl machine, one arm'],
   oneSide: true,
   exercise: { laterality: 'Unilateral', authoredSide: 'right' },
@@ -26,4 +26,4 @@ require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-single-a
 const ex = F.rebaseFrom('lever-bicep-curl', meta);
 F.K9.parkArm(ex, 'l', 'top');
 F.K9.setKin(ex, 'Grip', 'peak', 'Right palm up on the handle; left arm long on the pad, holding its handle at the stop');
-F.finishVariant(ex, 'Lever Single Arm Bicep Curl');
+F.finishVariant(ex, 'Machine Single Arm Bicep Curl');

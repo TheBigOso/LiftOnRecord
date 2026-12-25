@@ -1,4 +1,4 @@
-// Lever Reverse Grip Preacher Curl: two-arm curl on a
+// Machine Reverse Grip Preacher Curl: two-arm curl on a
 // lever preacher machine (prop kind 'lever_machine', type chest_press re-fitted: no back pad, an arm pad under each upper arm sloping 50
 // degrees, one lever per arm with a horizontal handle). Seated, armpits over the top of the pad, the upper arms straight
 // down it; the lever pivots are lined up with the elbows, so each handle swings about its elbow. Overhand (pronated) grip,
@@ -27,4 +27,4 @@ const R = G3.arcPress(meta, {
   partSkip: { seat: /^(hand|thumb|forearm)_/, pad0: /^(hand|thumb|forearm|upperarm|triceps|biceps|elbow)_(r|l)$/, pad1: /^(hand|thumb|forearm|upperarm|triceps|biceps|elbow)_(r|l)$/ },
 });
 G3.kinPress(R, { grip: 'Overhand, palms down on both handles', top: 'with the arms nearly straight', bottom: 'at the top of the curl', rows: { 'Upper arm': [`Down the pad, sloping ${SLOPE}°`, `Elbows within ${r1(V.len(V.sub(R.Wb.elbow_r.p, E)))} cm of the pivot`] }, tempo: ['Pause 0.5 s with the arms long', '1.3 s up, 0.4 s squeeze, 2 s down'] });
-console.log(G3.summary('Lever Reverse Grip Preacher Curl', R));
+console.log(G3.summary('Machine Reverse Grip Preacher Curl', R));

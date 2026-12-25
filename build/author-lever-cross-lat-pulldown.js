@@ -1,4 +1,4 @@
-// Lever Cross Lat Pulldown: seated, thighs under the
+// Machine Cross Lat Pulldown: seated, thighs under the
 // roller, in a lever pulldown whose two arms swing in the frontal plane (prop kind 'lever_machine' with params.axis 'x',
 // src/gear/g3-machines-frontal.js: each arm on a fore-aft axle above and outside its shoulder). The handles start high
 // and close together over the head (almost crossing) and travel down and out on their arcs to beside the shoulders,
@@ -44,4 +44,4 @@ set('Grip', 'setup', 'Palms forward on horizontal handles'); set('Grip', 'peak',
 set('Lever', 'setup', `Axles ${r1(piv[1] - S[1])} cm above and ${r1(piv[2] - S[2])} cm outside the shoulders`); set('Lever', 'peak', `Arms swing ${Math.abs(A1)}°; hands within ${Math.max(rep.arms.arm_r.offArc, rep.arms.arm_l.offArc)} cm of the arc`);
 set('Tempo', 'setup', 'Pause 0.5 s with the arms long'); set('Tempo', 'peak', '1.3 s down, 0.4 s squeeze, 2 s up');
 G3.fillDash(ex);
-console.log(`Lever Cross Lat Pulldown: wrote ${L.write(ex)}\n  pivot ${piv} A1 ${A1} grip ${arms.worstGrip}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Cross Lat Pulldown: wrote ${L.write(ex)}\n  pivot ${piv} A1 ${A1} grip ${arms.worstGrip}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

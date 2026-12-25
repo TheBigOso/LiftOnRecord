@@ -1,4 +1,4 @@
-// Lever Single Arm Reverse grip Lateral Pulldown (plate loaded):
+// Machine Single Arm Reverse grip Lateral Pulldown (plate loaded):
 // seated in a plate-loaded iso-lateral pulldown (prop kind 'lever_machine', type pulldown, pivot high behind the
 // athlete), thighs under the roller pad, feet flat. Only the right lever is worked with an underhand grip: palm facing
 // back on the handle about in line with the shoulder, from the arm long overhead the handle rides the lever arc down
@@ -8,7 +8,7 @@ const L = require('./lib');
 const { V, r1 } = L;
 const F = require('./families/b8-02');
 F.onePull({
-  id: 'lever-single-arm-reverse-grip-lateral-pulldown-plate-loaded', name: 'Lever Single Arm Reverse grip Lateral Pulldown (plate loaded)',
+  id: 'lever-single-arm-reverse-grip-lateral-pulldown-plate-loaded', name: 'Machine Single Arm Reverse grip Lateral Pulldown (plate loaded)',
   url: '',
   aliases: ['One-arm underhand machine pulldown', 'Iso-lateral reverse-grip pulldown, one arm', 'Plate-loaded supinated single-arm pulldown'],
   equipment: ['Plate-loaded pulldown machine (iso-lateral lever arms, thigh roller)', 'Weight plates'],

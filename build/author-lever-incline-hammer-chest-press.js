@@ -1,4 +1,4 @@
-// Lever Incline Hammer Chest Press: seated on a
+// Machine Incline Hammer Chest Press: seated on a
 // plate-loaded incline press (prop kind 'lever_machine', type chest_press, load 'plates', back pad reclined 35 degrees,
 // vertical neutral handles), feet flat. From beside the upper chest the handles ride the lever arc up and forward to the
 // arms extended. Bilateral, right arm solved on the arc and mirrored. Family build/families/gear-g3m.js (arcPress).
@@ -18,4 +18,4 @@ const R = G3.arcPress(meta, {
   elbow1: (W0, S, Fr, G0, G1) => V.add(S, V.scale(V.norm(V.sub(V.add(G1, V.scale(Fr.u, -6)), S)), L.UA)),
 });
 G3.kinPress(R, { grip: 'Neutral (palms facing) on vertical handles', bottom: 'with the hands beside the upper chest', rows: { Incline: [`Back pad reclined ${R.M.P.back.angle}°`, 'Hands finish above the shoulders'] } });
-console.log(G3.summary('Lever Incline Hammer Chest Press', R));
+console.log(G3.summary('Machine Incline Hammer Chest Press', R));

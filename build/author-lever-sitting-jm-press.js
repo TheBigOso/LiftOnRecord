@@ -1,4 +1,4 @@
-// Lever Sitting JM Press: seated on a selectorized
+// Machine Sitting JM Press: seated on a selectorized
 // press machine (prop kind 'lever_machine', type chest_press, iso-lateral arms hanging from a pivot above), back on the 10
 // degree pad, feet flat. Palms down on handles set narrow (hands inside the shoulders), elbows tucked and pointing forward
 // and down: from the arms extended in front at chest height the elbows bend and drift down so the handles come back along
@@ -12,7 +12,7 @@ const C = require('./families/eq-cable');
 const G3 = require('./families/gear-g3m');
 const F = require('./families/b8-06');
 const meta = F.meta({
-  id: 'lever-sitting-jm-press', name: 'Lever Sitting JM Press', base: 'dumbbell-jm-press', url: F.gv('videos', 21613, 'lever-sitting-jm-press-male'),
+  id: 'lever-sitting-jm-press', name: 'Machine Sitting JM Press', base: 'dumbbell-jm-press', url: F.gv('videos', 21613, 'lever-sitting-jm-press-male'),
   aliases: ['Machine JM press', 'Seated JM press machine', 'Lever seated JM press'],
   equipment: ['Selectorized press machine (weight stack, lever arms, horizontal handles)'], camera: 'side', measure: { name: 'hipFlexion', min: 65, max: 95 },
   cues: ['Sit with the back on the pad and the feet flat; palms down on the handles, hands a little inside shoulder width, arms extended in front at chest height, elbows tucked.',
@@ -40,4 +40,4 @@ const R = G3.arcPress(meta, {
 const { set, Wt, Wb } = R, d = G3.deg;
 G3.kinPress(R, { grip: `Palms down, hands ${r1(2 * R.arc.G0[2])} cm apart (inside the shoulders)`, bottom: 'with the handles in front of the upper chest',
   rows: { 'Upper arm angle': [`${d(V.angle(V.sub(Wt.elbow_r.p, Wt.shoulder_r.p), [0, -1, 0]))} from vertical with the arms extended`, `${d(V.angle(V.sub(Wb.elbow_r.p, Wb.shoulder_r.p), [0, -1, 0]))} from vertical, elbows pointing forward and down`] } });
-console.log(G3.summary('Lever Sitting JM Press', R));
+console.log(G3.summary('Machine Sitting JM Press', R));

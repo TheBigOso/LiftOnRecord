@@ -1,4 +1,4 @@
-// Lever One Arm Lateral Wide Pulldown (plate loaded):
+// Machine One Arm Lateral Wide Pulldown (plate loaded):
 // seated in a plate-loaded iso-lateral wide pulldown (prop kind 'lever_machine', type pulldown, pivot high behind the
 // athlete, plates on the horns), thighs under the roller pad, feet flat. Only the right lever is worked: palm forward on a
 // handle set well outside the shoulder, from the arm long overhead and wide the handle rides the lever arc down to about
@@ -8,7 +8,7 @@ const L = require('./lib');
 const { V, r1 } = L;
 const F = require('./families/b8-02');
 F.onePull({
-  id: 'lever-one-arm-lateral-wide-pulldown-plate-loaded', name: 'Lever One Arm Lateral Wide Pulldown (plate loaded)',
+  id: 'lever-one-arm-lateral-wide-pulldown-plate-loaded', name: 'Machine One Arm Lateral Wide Pulldown (plate loaded)',
   url: '',
   aliases: ['Iso-lateral wide pulldown, one arm', 'Plate-loaded one-arm wide lat pulldown', 'Single-arm wide machine pulldown'],
   equipment: ['Plate-loaded wide pulldown machine (iso-lateral lever arms, thigh roller)', 'Weight plates'],

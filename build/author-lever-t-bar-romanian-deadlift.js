@@ -1,4 +1,4 @@
-// Lever T-bar Romanian Deadlift: standing facing
+// Machine T-bar Romanian Deadlift: standing facing
 // a plate-loaded T-bar lever (prop kind 'lever_machine', type seated_row re-fitted: one arm from a floor pivot in front of
 // the athlete rising to a cross handle with two neutral grips beside the thighs, plates on a horn part-way along the arm),
 // feet about hip width (planted leg contacts). The body motion is the authored dumbbell Romanian deadlift (hips back,
@@ -12,7 +12,7 @@ const { r1 } = require('./lib');
 
 const ID = 'lever-t-bar-romanian-deadlift';
 K.writeMeta({
-  id: ID, name: 'Lever T-bar Romanian Deadlift', url: '', noCable: true,
+  id: ID, name: 'Machine T-bar Romanian Deadlift', url: '', noCable: true,
   aliases: ['T-bar machine Romanian deadlift', 'Plate-loaded lever RDL', 'Landmine-style T-bar RDL'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Lower back', 'Forearms (grip)'], equipment: ['Plate-loaded T-bar lever', 'Weight plates'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip hinge)', plane: 'Sagittal', camera: 'side',

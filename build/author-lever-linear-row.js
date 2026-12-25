@@ -1,4 +1,4 @@
-// Lever Linear Row: seated, chest against the pad
+// Machine Linear Row: seated, chest against the pad
 // of a plate-loaded linear row machine (prop kind 'lever_machine', type seated_row, iso-lateral arms hanging from a pivot
 // far above, so the handles travel on an almost straight, level line), feet flat. Palms facing in on vertical handles: from
 // the arms long in front at chest height, the handles are rowed straight back to beside the lower ribs, elbows close to the
@@ -6,7 +6,7 @@
 // (gear-g3m.js arcPress).
 const F = require('./families/b8-06');
 const meta = F.meta({
-  id: 'lever-linear-row', name: 'Lever Linear Row', base: 'lever-lying-t-bar-row', url: F.gv('videos', 24317, 'lever-linear-row-male'),
+  id: 'lever-linear-row', name: 'Machine Linear Row', base: 'lever-lying-t-bar-row', url: F.gv('videos', 24317, 'lever-linear-row-male'),
   aliases: ['Linear row machine', 'Plate-loaded chest-supported row (linear path)', 'Seated linear lever row'],
   equipment: ['Plate-loaded linear row machine (chest pad, iso-lateral arms, vertical handles)', 'Weight plates'],
   set: F.ROW_SET('Plate'),

@@ -1,4 +1,4 @@
-// Lever Seated Single Arm Row: seated on a plate-loaded
+// Machine Seated Single Arm Row: seated on a plate-loaded
 // iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: arms hanging from a pivot high above, chest pad),
 // feet flat, chest against the pad. Only the right lever is worked: from the arm reaching forward the vertical handle
 // (neutral grip) is rowed back along the lever arc to beside the lower ribs, elbow travelling back close to the body,
@@ -10,7 +10,7 @@ const C = require('./families/eq-cable');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-seated-single-arm-row', name: 'Lever Seated Single Arm Row', base: 'lever-lying-t-bar-row',
+  id: 'lever-seated-single-arm-row', name: 'Machine Seated Single Arm Row', base: 'lever-lying-t-bar-row',
   url: '',
   aliases: ['Iso-lateral seated row, one arm', 'Machine one-arm seated row', 'Plate-loaded single-arm row'],
   uni: true, addStab: ['obliques_r', 'obliques_l', 'core'], keepLeft: ['obliques_l'],
@@ -55,4 +55,4 @@ set('Lever', 'setup', `Pivot ${M.P.pivot[1]} cm high, ${r1(M.P.pivot[0] - R.S[0]
 set('Trunk', 'setup', 'Upright, chest on the pad'); set('Trunk', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the arm long'); set('Tempo', 'peak', '1.3 s back, 0.4 s squeeze, 2 s forward');
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Seated Single Arm Row', R));
+console.log(G3.summary('Machine Seated Single Arm Row', R));

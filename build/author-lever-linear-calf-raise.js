@@ -1,4 +1,4 @@
-// Lever Linear Calf Raise: standing calf raise on a linear calf machine, modelled with the hack squat sled set near vertical (rails and back pad 8 degrees back from vertical), both feet (prop kind
+// Machine Linear Calf Raise: standing calf raise on a linear calf machine, modelled with the hack squat sled set near vertical (rails and back pad 8 degrees back from vertical), both feet (prop kind
 // 'sled', type hack_squat, src/gear/g3lower-sled.js). Back on the carriage pad, shoulders under the shoulder pads, hands on
 // the carriage handles; the ball of each working foot on the rear edge of a short flat foot block, heel hanging free. The
 // knees stay nearly straight and the trunk keeps its recline: each foot pivots about a fixed point under its ball, from

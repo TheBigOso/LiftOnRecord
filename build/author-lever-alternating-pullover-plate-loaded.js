@@ -1,4 +1,4 @@
-// Lever Alternating Pullover (plate loaded):
+// Machine Alternating Pullover (plate loaded):
 // seated on a plate-loaded iso-lateral pullover machine (prop kind
 // 'lever_machine', type chest_press re-fitted: seat and slightly reclined back pad, one lever per side whose pivot sits on
 // the shoulder axis, a vertical handle on each lever end), feet flat. Each handle rides an arc about the shoulder: from the
@@ -14,7 +14,7 @@ const G3 = require('./families/gear-g3m');
 const F = require('./families/b8-29');
 const ENV = (k, d) => +(process.env[k] ?? d);
 const m0 = F.meta('lever-lying-t-bar-row', {
-  id: 'lever-alternating-pullover-plate-loaded', name: 'Lever Alternating Pullover (plate loaded)', url: '',
+  id: 'lever-alternating-pullover-plate-loaded', name: 'Machine Alternating Pullover (plate loaded)', url: '',
   aliases: ['Iso-lateral pullover machine, alternating', 'Plate-loaded alternating pullover', 'Machine pullover, one arm at a time'],
   exercise: { equipment: ['Plate-loaded iso-lateral pullover machine (seat, back pad, levers pivoting at shoulder height)', 'Weight plates'], laterality: 'Bilateral (alternating)', mechanics: 'Isolation (shoulder extension)', bodyPart: 'Back (latissimus dorsi)', secondaryBodyParts: ['Chest (lower)', 'Triceps (long head)', 'Core'] },
   cues: [
@@ -68,4 +68,4 @@ ex.timeline = Object.assign({}, ex.timeline, { phases: am.timeline.phases }); ex
 ex.guides = [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.5, to: 1.8, label: 'Right handle sweeps down' }];
 const mm = clone(meta); mm.camera = ex.camera; mm.timeline = ex.timeline; mm.activation = ex.activation; mm.guides = ex.guides;
 require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-pullover-plate-loaded.json'), JSON.stringify(require('./clean-meta')(mm), null, 1));
-F.finishVariant(ex, 'Lever Alternating Pullover (plate loaded)', { measurePad: 5 });
+F.finishVariant(ex, 'Machine Alternating Pullover (plate loaded)', { measurePad: 5 });

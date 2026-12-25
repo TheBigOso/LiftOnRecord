@@ -1,4 +1,4 @@
-// Lever Isometric Squat Hip Abduction:
+// Machine Isometric Squat Hip Abduction:
 // the "hover" abduction on the seated hip abduction machine (prop kind
 // 'lever_machine', type hip_abduction: two lever arms on vertical axles under the hips, pads on the outside of the knees,
 // footrests on the arms). The athlete lifts the hips a few centimetres off the seat and holds that half-squat (knees about
@@ -15,7 +15,7 @@ const EQ = require('./families/equip');
 const GL = require('./families/gear-lever');
 const B8 = require('./families/b8-29');
 const meta = B8.meta('lever-glute-abductors-press', {
-  id: 'lever-isometric-squat-hip-abduction', name: 'Lever Isometric Squat Hip Abduction', url: '',
+  id: 'lever-isometric-squat-hip-abduction', name: 'Machine Isometric Squat Hip Abduction', url: '',
   aliases: ['Hover hip abduction machine', 'Hip abduction machine, hips off the seat', 'Squat-hold machine abduction'],
   exercise: { difficulty: 'Intermediate', secondaryBodyParts: ['Thighs (quadriceps, isometric)', 'Gluteus maximus'] },
   cues: [
@@ -77,4 +77,4 @@ set('Hips off the seat', 'setup', `Buttocks ${r1(Math.min(H.bottomOf(Wc, 'buttoc
 set('Lever', 'setup', `Axles under the hips (${M.P.pivot[0]}, ±${M.P.pivot[2]} cm)`); set('Lever', 'peak', `Arms turn ${-rep.arms.arm_r.range[0]}°; pads within ${rep.arms.arm_r.offArc} cm of the knees' arc`);
 set('Muscles', 'setup', '–'); set('Muscles', 'peak', 'Gluteus medius and upper gluteus maximus working hardest at the open position (illustrative)');
 set('Tempo', 'setup', 'Pause 0.5 s with the knees together'); set('Tempo', 'peak', '1.2 s out, 0.6 s hold, 2.3 s back');
-console.log(`Lever Isometric Squat Hip Abduction: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} kneeOut ${kneeOut}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Isometric Squat Hip Abduction: wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} kneeOut ${kneeOut}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

@@ -1,10 +1,10 @@
-// Lever Reverse Grip Vertical Row: seated on a lever row machine (prop kind
+// Machine Reverse Grip Vertical Row: seated on a lever row machine (prop kind
 // 'lever_machine', type seated_row re-fitted: iso-lateral arms on a pivot ahead of the athlete, chest pad), feet flat, chest
 // on the pad. Palms up on horizontal handles set at shoulder height: from the arms reaching forward both handles are rowed back and slightly down along the lever arc to the lower chest, elbows close to the body, shoulder blades squeezed, then returned.
 // Bilateral, right arm solved on the arc and mirrored. Family build/families/b8-05.js (row).
 const B = require('./families/b8-05');
 const m = B.meta({
-  id: 'lever-reverse-grip-vertical-row', name: "Lever Reverse Grip Vertical Row", base: 'cable-seated-supine-grip-row',
+  id: 'lever-reverse-grip-vertical-row', name: "Machine Reverse Grip Vertical Row", base: 'cable-seated-supine-grip-row',
   url: '',
   aliases: ["Machine vertical row, underhand grip","Selectorized vertical row (palms up)","Lever chest-supported underhand row"],
   equipment: ["Selectorized vertical row machine (iso-lateral lever arms, chest pad, horizontal handles, weight stack)"],

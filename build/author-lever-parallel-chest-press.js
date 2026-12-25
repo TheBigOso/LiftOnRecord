@@ -1,4 +1,4 @@
-// Lever Parallel Chest Press: seated on a selectorized
+// Machine Parallel Chest Press: seated on a selectorized
 // chest press (prop kind 'lever_machine', type chest_press, back pad 10 degrees) with vertical parallel handles, palms
 // facing each other (neutral grip), feet flat. From beside the chest, elbows close to the sides, the handles ride the lever
 // arc forward and a little up to the arms nearly straight, then return. Bilateral, right arm solved on the arc and
@@ -19,4 +19,4 @@ const R = G3.arcPress(meta, {
   elbow1: (W0, S, Fr, G0, G1) => V.add(S, V.scale(V.norm(V.sub(V.add(G1, V.scale(Fr.u, -6)), S)), L.UA)),
 });
 G3.kinPress(R, { grip: 'Neutral (palms facing) on vertical handles', bottom: 'with the hands beside the chest', rows: { Trunk: [`Back on the ${R.M.P.back.angle}° pad`, 'Unchanged'] } });
-console.log(G3.summary('Lever Parallel Chest Press', R));
+console.log(G3.summary('Machine Parallel Chest Press', R));

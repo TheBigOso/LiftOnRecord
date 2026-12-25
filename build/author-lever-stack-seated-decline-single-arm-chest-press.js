@@ -1,4 +1,4 @@
-// Lever Stack Seated Decline Single Arm Chest Press:
+// Machine Stack Seated Decline Single Arm Chest Press:
 // seated on a selectorized decline press (prop kind 'lever_machine', type chest_press, weight stack behind the seat), back
 // on the pad, feet flat. The lever pivot sits high behind the athlete, so the handle travels on a decline arc. Only the
 // right lever is worked: from the arm extended forward and down (hand well below the shoulder) the handle comes back to
@@ -10,7 +10,7 @@ const CH = require('./families/b3-chest');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-stack-seated-decline-single-arm-chest-press', name: 'Lever Stack Seated Decline Single Arm Chest Press', base: 'lever-stack-seated-single-arm-chest-press',
+  id: 'lever-stack-seated-decline-single-arm-chest-press', name: 'Machine Stack Seated Decline Single Arm Chest Press', base: 'lever-stack-seated-single-arm-chest-press',
   url: '',
   aliases: ['Selectorized single-arm decline chest press', 'One-arm machine decline press (weight stack)', 'Iso-lateral decline press, one arm'],
   set: { 'exercise.equipment': ['Selectorized decline chest press (iso-lateral lever arms, high rear pivot, weight stack)'] },
@@ -36,4 +36,4 @@ const R = G3.arcPress(meta, {
   uni: (p) => { const q = clone(p); for (const j of ['shoulder', 'elbow', 'wrist']) q.ch[`${j}_l`] = clone(rest.ch[`${j}_l`]); return q; },
 });
 G3.kinPress(R, { grip: 'Right palm down on the handle; left hand on the left thigh', bottom: 'with the hand beside the lower chest', rows: { Lever: [`Pivot ${R.M.P.pivot[1]} cm high behind the athlete`, `Hand ends ${r1(R.S[1] - R.arc.G1[1])} cm below the shoulder; within ${G3.offArcOf({ arms: { arm_r: R.rep.arms.arm_r } })} cm of the arc`], 'Anti-rotation': ['Both shoulder blades on the pad', 'Trunk square, hips level'] } });
-console.log(G3.summary('Lever Stack Seated Decline Single Arm Chest Press', R));
+console.log(G3.summary('Machine Stack Seated Decline Single Arm Chest Press', R));

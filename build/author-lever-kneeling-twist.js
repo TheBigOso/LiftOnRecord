@@ -1,4 +1,4 @@
-// Lever Kneeling Twist: kneeling tall on a pad facing a
+// Machine Kneeling Twist: kneeling tall on a pad facing a
 // rotary torso lever (prop kind 'lever_machine', type hip_abduction re-fitted: one arm on a vertical axle hung from an
 // overhead frame, lined up with the spine, a riser down to a pair of vertical handles in front of the chest). Hips square
 // and still, arms held in front of the chest; the upper trunk turns about 40 degrees to the right (lumbar, lower and upper
@@ -49,4 +49,4 @@ set('Arms', 'setup', `Hands on vertical handles ${2 * HZ} cm apart in front of t
 set('Lever', 'setup', 'Axle above the head, lined up with the spine'); set('Lever', 'peak', `Arm turns ${Math.abs(A1)}°; handles within ${rep.arms.arm.offArc} cm of the hands`);
 set('Tempo', 'setup', 'Pause 0.5 s facing forward'); set('Tempo', 'peak', '1.3 s across, 0.5 s hold, 2 s back');
 G3.fillDash(ex);
-console.log(`Lever Kneeling Twist: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} grip ${q.__err ? q.__err.grip : ''}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Kneeling Twist: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} grip ${q.__err ? q.__err.grip : ''}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

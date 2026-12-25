@@ -1,4 +1,4 @@
-// Lever Incline Prone Row: chest-supported incline row
+// Machine Incline Prone Row: chest-supported incline row
 // machine: face down on a 40 degree incline pad (body set-up of author-lever-lying-t-bar-row.js), overhand grip on the
 // horizontal handles of a plate-loaded iso-lateral lever (one arm per side, pivot ahead of the pad), a little wider than
 // the shoulders (handles 8 cm outside each shoulder joint). From the arms hanging straight the handles are rowed up along
@@ -6,7 +6,7 @@
 // the arc (sequential keys) and mirrored. Family build/families/b7-01.js proneRow.
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-incline-prone-row', name: 'Lever Incline Prone Row', base: 'lever-lying-t-bar-row',
+  id: 'lever-incline-prone-row', name: 'Machine Incline Prone Row', base: 'lever-lying-t-bar-row',
   url: '',
   aliases: ['Chest-supported machine row, overhand grip', 'Incline lever row', 'Iso-lateral incline row, palms down'],
   set: {
@@ -26,4 +26,4 @@ const meta = B7.metaFrom({
 });
 const RR = B7.proneRow(meta, { maxOffArc: 1.2, NK: +(process.env.NK ?? 20), ease: (f) => Math.sin((f * Math.PI) / 2), ANG: 40, handles: 'pronated', GZ: +(process.env.GZ ?? 8), G0: [+(process.env.GU ?? -17), +(process.env.GV ?? 0), +(process.env.GZ ?? 8)], elbow0: [-0.2, -0.5, 0.85], g1: { plane: 85, elev: 55, axial: 0, pron: +(process.env.P1 ?? 170), flex: 8 }, g0: { plane: 75, elev: 75, axial: +(process.env.AX ?? 0), pron: +(process.env.P1 ?? 170), flex: 100 } });
 B7.rowKin(RR, { grip: `Overhand handles ${Math.round(2 * RR.arc.G1[2])} cm apart` });
-console.log(require('./families/gear-g3m').summary('Lever Incline Prone Row', RR));
+console.log(require('./families/gear-g3m').summary('Machine Incline Prone Row', RR));

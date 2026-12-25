@@ -1,4 +1,4 @@
-// Lever Torso Rotation:
+// Machine Torso Rotation:
 // seated on a rotary torso machine (prop kind 'lever_machine', type hip_abduction re-fitted as
 // in author-lever-kneeling-twist.js: one arm on a vertical axle hung from an overhead frame, lined up with the spine, a
 // riser down to a pair of vertical handles in front of the chest; a seat pad). Feet flat, hips square and still on the
@@ -16,7 +16,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-03');
 const ID = 'lever-torso-rotation';
 const meta = B7.meta({
-  id: ID, name: 'Lever Torso Rotation', url: B7.gv(ID, 22060), aliases: ['Rotary torso machine', 'Seated torso twist machine', 'Machine trunk rotation'],
+  id: ID, name: 'Machine Torso Rotation', url: B7.gv(ID, 22060), aliases: ['Rotary torso machine', 'Seated torso twist machine', 'Machine trunk rotation'],
   bodyPart: 'Waist (obliques)', secondary: ['Abdominals'], equipment: ['Lever (rotary torso machine)'], difficulty: 'Beginner',
   mechanics: 'Isolation (trunk rotation)', plane: 'Transverse', laterality: 'Unilateral (twist to the right authored; mirrored for the left)', side: 'right',
   muscles: { target: ['obliques*'], synergist: ['core'], stabilizer: ['spinal_extensors*', 'glute_max*', 'forearm_flexors*'], lengthened: ['obliques*'] },
@@ -76,4 +76,4 @@ set('Arms', 'setup', `Hands on vertical handles ${2 * HZ} cm apart in front of t
 set('Lever', 'setup', 'Axle above the head, lined up with the spine'); set('Lever', 'peak', `Arm turns ${Math.abs(A1)}°; handles within ${rep.arms.arm.offArc} cm of the hands`);
 set('Tempo', 'setup', 'Pause 0.5 s facing forward'); set('Tempo', 'peak', '1.3 s across, 0.5 s hold, 2 s back');
 G3.fillDash(ex);
-console.log(`Lever Torso Rotation: wrote ${L.write(ex)}\n  seat ${SEATY} pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} grip ${q.__err ? q.__err.grip : ''}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Torso Rotation: wrote ${L.write(ex)}\n  seat ${SEATY} pivot ${M.P.pivot} end ${M.P.end} A1 ${A1} grip ${q.__err ? q.__err.grip : ''}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

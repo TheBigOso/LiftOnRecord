@@ -1,4 +1,4 @@
-// Lever Incline Chest Supported Reverse Delt Fly (plate loaded):
+// Machine Incline Chest Supported Reverse Delt Fly (plate loaded):
 // face down on the incline chest pad of a plate-loaded rear delt machine (pad at 40 degrees, drawn as an incline
 // bench; feet on the floor behind; body set-up of b7-01.js proneRow), each hand on a fore-aft handle of a lever that turns
 // about a fore-aft axle lined up with its shoulder joint (prop kind 'lever_machine' with params.axis 'x',

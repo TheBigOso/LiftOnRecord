@@ -1,4 +1,4 @@
-// Lever Assisted Neutral Grip Chin-up: kneeling on the
+// Machine Assisted Neutral Grip Chin-up: kneeling on the
 // counterweighted lever knee pad of an assisted pull-up machine, hands on its parallel (neutral) handles at pull-up height,
 // 52 cm apart, palms facing each other. From a hang with the arms nearly straight the athlete pulls, elbows travelling down
 // in front of the body, until the chin rises above the handles (face between them), then lowers under control; the knee
@@ -11,7 +11,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const { assistedNeutral } = require('./families/b7-01-assist');
 const meta = B7.metaFrom({
-  id: 'lever-assisted-neutral-grip-chin-up', name: 'Lever Assisted Neutral Grip Chin-up', base: 'lever-assisted-chin-up',
+  id: 'lever-assisted-neutral-grip-chin-up', name: 'Machine Assisted Neutral Grip Chin-up', base: 'lever-assisted-chin-up',
   url: '',
   aliases: ['Machine assisted hammer-grip chin-up', 'Assisted parallel-grip pull-up', 'Counterweight assisted neutral-grip chin-up'],
   set: { 'exercise.equipment': ['Assisted pull-up machine (counterweighted lever knee pad, parallel neutral handles)'] },
@@ -33,4 +33,4 @@ set('Body path', 'setup', `Kneeling on the pad, knees ${d(R.poses.hang.ch.knee_r
 set('Assistance', 'setup', `Knee pad on a lever from a pivot ${r1(Wh.knee_r.p[0] - M.toWorld(M.P.pivot)[0])} cm behind the knees`); set('Assistance', 'peak', `Lever swings ${Math.abs(R.A1)}°; pad within ${G3.offArcOf(rep)} cm of the shins`);
 set('Tempo', 'setup', 'Hang 0.5 s'); set('Tempo', 'peak', '1.3 s up, 0.4 s hold, 2 s down');
 G3.fillDash(R.ex);
-console.log(`Lever Assisted Neutral Grip Chin-up: wrote ${L.write(R.ex)}\n  pivot ${M.P.pivot} A1 ${R.A1} chin ${r1(R.chin)} slide ${R.slide} bar ${r1(R.barMin)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Assisted Neutral Grip Chin-up: wrote ${L.write(R.ex)}\n  pivot ${M.P.pivot} A1 ${R.A1} chin ${r1(R.chin)} slide ${R.slide} bar ${r1(R.barMin)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

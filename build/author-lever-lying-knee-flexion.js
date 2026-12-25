@@ -1,4 +1,4 @@
-// Lever Lying Knee Flexion: the lying leg curl. Face down
+// Machine Lying Knee Flexion: the lying leg curl. Face down
 // on a lying leg curl machine (prop kind 'lever_machine', type leg_curl_lying: a prone bench, a single lever on the knee
 // axis with a heel roller across both legs), knees just off the end of the pad, hands on the front handles beside the pad.
 // The lever pivot is put on the knee joint axis and the roller behind both lower calves, so it swings with the shins and
@@ -59,4 +59,4 @@ set('Roller', 'setup', `Behind both calves, ${Math.round(ROLLER_T * 100)}% of th
 set('Hip', 'setup', `Prone on the ${TOP} cm pad, hips extended; knees just off its end`); set('Hip', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the legs long'); set('Tempo', 'peak', '1.2 s up, 0.6 s squeeze, 2.3 s down');
 G3.fillDash(ex);
-console.log(`Lever Lying Knee Flexion: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} off ${calfOff} grip ${armed.__err ? '' : r1(V.len(V.sub(grip, G)))}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Lying Knee Flexion: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${M.P.end} off ${calfOff} grip ${armed.__err ? '' : r1(V.len(V.sub(grip, G)))}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

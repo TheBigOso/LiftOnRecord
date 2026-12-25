@@ -1,4 +1,4 @@
-// Lever Standing Lateral Raise: standing facing a
+// Machine Standing Lateral Raise: standing facing a
 // lateral raise machine with the chest on its pad, feet planted (prop kind 'lever_machine' with params.axis 'x',
 // src/gear/g3-machines-frontal.js: each lever turns about a fore-aft axle lined up with its shoulder joint; the lever arm
 // runs behind the athlete's arm and carries a pad on the outside of the upper arm above the elbow). Elbows bent 90
@@ -70,4 +70,4 @@ set('Elbow', 'setup', `${d(C.elbowAng(Wd))}, forearms forward`); set('Elbow', 'p
 set('Lever', 'setup', `Axles level with the shoulder joints (y ${M.P.pivot[1]}, z ±${M.P.pivot[2]} cm), pads on the outside of the arms`); set('Lever', 'peak', `Levers turn ${Math.abs(A1)}°; pads within ${Math.max(rep.arms.arm_r.offArc, rep.arms.arm_l.offArc)} cm of the arms`);
 set('Tempo', 'setup', 'Pause 0.5 s with the arms down'); set('Tempo', 'peak', '1.3 s up, 0.5 s hold, 2 s down');
 G3.fillDash(ex);
-console.log(`Lever Standing Lateral Raise: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${end} A1 ${A1}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Standing Lateral Raise: wrote ${L.write(ex)}\n  pivot ${M.P.pivot} end ${end} A1 ${A1}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

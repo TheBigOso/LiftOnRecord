@@ -1,10 +1,10 @@
-// Lever Supinated Grip Seated Row: seated on a lever row machine (prop kind
+// Machine Supinated Grip Seated Row: seated on a lever row machine (prop kind
 // 'lever_machine', type seated_row re-fitted: iso-lateral arms on a pivot ahead of the athlete, chest pad), feet flat, chest
 // on the pad. Palms up on low horizontal handles: from the arms reaching forward and down both handles are rowed back along the lever arc to the waist, elbows close to the body, shoulder blades squeezed, then returned.
 // Bilateral, right arm solved on the arc and mirrored. Family build/families/b8-05.js (row).
 const B = require('./families/b8-05');
 const m = B.meta({
-  id: 'lever-supinated-grip-seated-row', name: "Lever Supinated Grip Seated Row", base: 'cable-seated-supine-grip-row',
+  id: 'lever-supinated-grip-seated-row', name: "Machine Supinated Grip Seated Row", base: 'cable-seated-supine-grip-row',
   url: '',
   aliases: ["Machine underhand seated row","Selectorized seated row, palms up","Lever underhand low row"],
   equipment: ["Selectorized seated row machine (iso-lateral lever arms, chest pad, horizontal handles, weight stack)"],
