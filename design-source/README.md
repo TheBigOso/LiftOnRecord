@@ -1,6 +1,6 @@
 # Design source
 
-The files that build the gymbro mockup and the wire diagram. Both are published as Claude artifacts; these are the sources, kept here so they can be changed later.
+The files that build the Lift On Record mockup and the wire diagram. Both are published as Claude artifacts; these are the sources, kept here so they can be changed later.
 
 ## mockup/
 
