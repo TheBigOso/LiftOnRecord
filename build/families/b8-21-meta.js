@@ -1,11 +1,10 @@
 // b8-21 meta generator: node build/families/b8-21-meta.js [id ...] (all when no ids)
 const { mk } = require('./b8-21');
-const GV = '';
 const want = new Set(process.argv.slice(2));
 const E = [];
 const add = (model, o) => E.push([model, o]);
 
-add('dumbbell-front-raise', { id: 'dumbbell-standing-neutral-grip-front-raises', name: 'Dumbbell Standing Neutral Grip Front Raises', url: GV + 'videos/21595-dumbbell-standing-neutral-grip-front-raises.html',
+add('dumbbell-front-raise', { id: 'dumbbell-standing-neutral-grip-front-raises', name: 'Dumbbell Standing Neutral Grip Front Raises', url: '',
   aliases: ['Neutral-grip dumbbell front raise', 'Hammer-grip front raise', 'Thumbs-up front raise', 'Palms-in front raise'],
   cues: { setup: 'Stand tall, feet about hip width, knees soft. Dumbbells beside the front of the thighs, palms facing each other (thumbs forward).',
     raise: 'Raise both arms straight forward, thumbs up and palms facing in, elbows soft, to shoulder height.',
@@ -13,7 +12,7 @@ add('dumbbell-front-raise', { id: 'dumbbell-standing-neutral-grip-front-raises',
     lower: 'Lower in about 2 s along the same path, keeping the thumbs up.', reset: 'Dumbbells back beside the thighs; reset and repeat.' },
   mistakes: [['Swinging the trunk back to lift the weight', 'Brace, knees soft, lighter dumbbells.'], ['Letting the palms turn down', 'Keep the thumbs pointing up and the palms facing each other the whole rep.'], ['Raising above the shoulders with a shrug', 'Stop at shoulder height with the shoulders down.'], ['Dropping the dumbbells fast', 'Take about 2 s to lower.']] });
 
-add('dumbbell-front-raise', { id: 'dumbbell-standing-neutral-grip-to-pronated-grip-front-raises', name: 'Dumbbell Standing Neutral Grip to Pronated Grip Front Raises', url: GV + 'videos/21887-dumbbell-standing-neutral-grip-to-pronated-grip-front-raises.html',
+add('dumbbell-front-raise', { id: 'dumbbell-standing-neutral-grip-to-pronated-grip-front-raises', name: 'Dumbbell Standing Neutral Grip to Pronated Grip Front Raises', url: '',
   aliases: ['Rotating front raise', 'Neutral-to-pronated dumbbell front raise', 'Hammer-to-overhand front raise', 'Twisting-grip front raise'],
   cues: { setup: 'Stand tall, feet about hip width, knees soft. Dumbbells beside the front of the thighs, palms facing each other.',
     raise: 'Raise both arms forward and turn the palms down as they rise, so the grip is overhand by shoulder height.',
@@ -22,7 +21,7 @@ add('dumbbell-front-raise', { id: 'dumbbell-standing-neutral-grip-to-pronated-gr
   mistakes: [['Rotating late at the top only', 'Turn the palms steadily through the whole raise.'], ['Leaning back', 'Brace the trunk and keep the knees soft.'], ['Shrugging at the top', 'Stop at shoulder height, shoulders down.'], ['Bending the elbows a lot', 'Keep a small, fixed elbow bend.']],
   edit: (m, e) => { e.kinematics.find((k) => k.measure === 'Grip').norm = 'Neutral (palms in) at the bottom, turning to pronated (palms down) by shoulder height (clinical opinion)'; } });
 
-add('dumbbell-lateral-raise', { id: 'dumbbell-lateral-raise-hold', name: 'Dumbbell Lateral Raise Hold', url: GV + 'videos/22052-dumbbell-lateral-raise-hold-male.html',
+add('dumbbell-lateral-raise', { id: 'dumbbell-lateral-raise-hold', name: 'Dumbbell Lateral Raise Hold', url: '',
   aliases: ['Isometric dumbbell lateral raise', 'Lateral raise iso hold', 'Static side raise hold', 'Dumbbell side raise hold'],
   remap: [[2.4, 2.4], [2.8, 6.4]],
   cues: { setup: 'Stand tall, feet about hip width, knees soft, dumbbells beside the thighs, palms in.',
@@ -38,30 +37,30 @@ const L2F = { phases: [['setup', 'Dumbbells at the sides', 0, 0.6, 'inhale'], ['
   cues: { raise: 'Raise both arms out to the sides, elbows soft, to shoulder height.', sweep: 'Keep the hands at shoulder height and sweep them forward until they are in front of the shoulders, palms down.',
     lower: 'Lower the dumbbells in front of you in about 1.5 s.', reset: 'Bring the dumbbells back beside the thighs, palms in, and repeat.' },
   mistakes: [['Dropping the arms during the sweep', 'Keep the hands at shoulder height while they travel to the front.'], ['Swinging the trunk', 'Brace, knees soft, lighter dumbbells.'], ['Shrugging', 'Shoulders down, neck long.'], ['Rushing the lowering', 'About 1.5 s down from the front.']] };
-add('dumbbell-lateral-raise', { id: 'dumbbell-lateral-to-front-raise', name: 'Dumbbell Lateral to Front Raise', url: GV + 'videos/11587-dumbbell-lateral-to-front-raise.html',
+add('dumbbell-lateral-raise', { id: 'dumbbell-lateral-to-front-raise', name: 'Dumbbell Lateral to Front Raise', url: '',
   aliases: ['Lateral-to-front raise', 'Side-to-front dumbbell raise', 'Lateral raise front sweep', 'Dumbbell L-to-front raise'], ...L2F,
   cues: { setup: 'Stand tall, feet about hip width, knees soft, dumbbells beside the thighs with palms in.', ...L2F.cues },
   edit: (m, e) => { e.kinematics.find((k) => k.measure.startsWith('Plane')).norm = 'Arms in the scapular plane on the way up, then horizontally adducted to the front (about 80-90 degrees) at shoulder height (clinical opinion)'; } });
-add('seated-dumbbell-lateral-raise', { id: 'dumbbell-seated-lateral-to-front-raise', name: 'Dumbbell Seated Lateral to Front Raise', url: GV + 'animated-gifs/10268-dumbbell-seated-lateral-to-front-raise.html',
+add('seated-dumbbell-lateral-raise', { id: 'dumbbell-seated-lateral-to-front-raise', name: 'Dumbbell Seated Lateral to Front Raise', url: '',
   aliases: ['Seated lateral-to-front raise', 'Seated side-to-front dumbbell raise', 'Seated lateral raise front sweep'], ...L2F,
   cues: { setup: 'Sit tall on the end of a flat bench, feet flat, dumbbells hanging beside the bench with palms in.', ...L2F.cues },
   edit: (m, e) => { e.kinematics.find((k) => k.measure.startsWith('Plane')).norm = 'Arms in the scapular plane on the way up, then horizontally adducted to the front (about 80-90 degrees) at shoulder height (clinical opinion)'; } });
 
-add('standing-dumbbell-overhead-press', { id: 'dumbbell-standing-palms-in-press', name: 'Dumbbell Standing Palms In Press', url: GV + 'videos/13770-dumbbell-standing-palms-in-press.html',
+add('standing-dumbbell-overhead-press', { id: 'dumbbell-standing-palms-in-press', name: 'Dumbbell Standing Palms In Press', url: '',
   aliases: ['Standing neutral-grip dumbbell press', 'Standing hammer-grip shoulder press', 'Palms-in overhead press', 'Standing DB neutral press'],
   cues: { setup: 'Stand tall, feet about hip width, knees soft, ribs down. Dumbbells at the shoulders with the palms facing each other and the elbows forward, under the wrists.',
     press: 'Breathe out and press straight up, palms still facing in; keep the ribs down.', top: 'Arms nearly straight over the shoulders, palms facing each other.',
     lower: 'Lower in about 2 s to the front of the shoulders, elbows forward.', reset: 'Brace again and repeat.' },
   mistakes: [['Leaning back and arching the low back', 'Squeeze the glutes and brace; lighter dumbbells.'], ['Letting the elbows flare out to the sides', 'Keep the elbows forward with the palms facing in.'], ['Using the legs', 'Knees stay soft and still.'], ['Half reps', 'Lower to the shoulders and press to nearly straight arms.']],
   edit: (m, e) => { e.kinematics.find((k) => k.measure.startsWith('Plane')).norm = 'Elbows well in front of the body (about 50-70 degrees) with the neutral grip (clinical opinion)'; } });
-add('seated-dumbbell-shoulder-press', { id: 'dumbbell-seated-shoulder-press-parallel-grip', name: 'Dumbbell Seated Shoulder Press (parallel grip)', url: GV + 'videos/13767-dumbbell-seated-shoulder-press-parallel-grip.html',
+add('seated-dumbbell-shoulder-press', { id: 'dumbbell-seated-shoulder-press-parallel-grip', name: 'Dumbbell Seated Shoulder Press (parallel grip)', url: '',
   aliases: ['Seated neutral-grip dumbbell press', 'Seated hammer-grip shoulder press', 'Seated palms-in dumbbell press', 'Parallel-grip seated DB press'],
   cues: { setup: 'Sit on the bench with the back pad nearly upright, back and buttocks on the pad, feet flat. Dumbbells at the shoulders, palms facing each other, elbows forward.',
     press: 'Breathe out and press straight up, palms still facing in.', top: 'Arms nearly straight overhead, dumbbells over the shoulders, palms in.',
     lower: 'Lower in about 2 s to the front of the shoulders.', reset: 'Brace and repeat.' },
   mistakes: [['Arching off the back pad', 'Keep the back and buttocks on the pad, ribs down.'], ['Elbows flaring out', 'Keep the elbows forward under the wrists.'], ['Bouncing out of the bottom', 'Pause briefly at the shoulders.'], ['Locking the elbows hard', 'Stop just short of lockout.']],
   edit: (m, e) => { e.kinematics.find((k) => k.measure.startsWith('Plane')).norm = 'Elbows well in front of the body (about 50-70 degrees) with the neutral grip (clinical opinion)'; } });
-add('standing-dumbbell-overhead-press', { id: 'dumbbell-half-kneeling-military-press', name: 'Dumbbell Half Kneeling Military Press', url: GV + 'videos/22583-dumbbell-half-kneeling-military-press.html',
+add('standing-dumbbell-overhead-press', { id: 'dumbbell-half-kneeling-military-press', name: 'Dumbbell Half Kneeling Military Press', url: '',
   aliases: ['Half-kneeling dumbbell shoulder press (two arms)', 'Half-kneeling double dumbbell press', 'Kneeling DB military press'],
   laterality: 'Bilateral (staggered half-kneeling stance)', authoredSide: 'right',
   cues: { setup: 'Kneel on the right knee with the toes tucked, left foot flat in front, both knees about 90 degrees; squeeze the right glute. Dumbbells at the shoulders, palms forward.',
@@ -70,48 +69,48 @@ add('standing-dumbbell-overhead-press', { id: 'dumbbell-half-kneeling-military-p
   mistakes: [['Arching the low back', 'Squeeze the glute of the down leg and keep the ribs down.'], ['Leaning or twisting over the front leg', 'Keep the hips square and the trunk vertical.'], ['Elbows flaring behind the body', 'Elbows a little in front of the shoulders.'], ['Half reps', 'Lower to the shoulders, press to nearly straight arms.']],
   edit: (m, e) => { m.checks.measure = { name: 'kneeFlexion', min: 80, max: 115 }; const t = e.kinematics.find((k) => k.measure === 'Trunk'); t.measure = 'Trunk and stance'; t.norm = 'Down thigh about vertical, both knees about 90 degrees, trunk upright (clinical opinion)'; e.safety.modify[1] = 'Knee discomfort: put a folded mat under the down knee.'; } });
 
-add('dumbbell-shrug', { id: 'dumbbell-leaning-forward-shrug', name: 'Dumbbell Leaning Forward Shrug', url: GV + 'videos/22913-dumbbell-leaning-forward-shrug-male.html',
+add('dumbbell-shrug', { id: 'dumbbell-leaning-forward-shrug', name: 'Dumbbell Leaning Forward Shrug', url: '',
   aliases: ['Bent-forward dumbbell shrug', 'Hinged dumbbell shrug', 'Forward-lean shrug', 'Incline-trunk dumbbell shrug'],
   cues: { setup: 'Hinge forward at the hips about 30-35 degrees with a flat back and soft knees; dumbbells hang straight down from the shoulders, palms facing in.',
     raise: 'Shrug the shoulders up toward the ears (and slightly back toward the spine), arms long.', hold: 'Squeeze for 1 s at the top without bending the elbows.',
     lower: 'Lower the shoulders slowly to a slight stretch.', reset: 'Keep the hinge and repeat.' },
   mistakes: [['Rolling the shoulders in circles', 'Lift straight up along the spine and lower the same way.'], ['Bending the elbows to pull', 'Arms stay long; only the shoulder blades move.'], ['Rounding the back', 'Hold a flat back from the hips.'], ['Standing up out of the lean', 'Keep the trunk angle fixed through the set.']],
   edit: (m, e) => { e.secondaryBodyParts = Array.from(new Set([...(e.secondaryBodyParts || []), 'Middle back (rhomboids)'])); const t = e.kinematics.find((k) => k.measure.startsWith('Arm')); t.norm = 'Arms hang straight down from the shoulders with the trunk leaning about 30-35 degrees forward (clinical opinion)'; } });
-add('dumbbell-shrug', { id: 'dumbbell-seated-gittleson-shrug', name: 'Dumbbell Seated Gittleson Shrug', url: GV + 'animated-gifs/10120-dumbbell-seated-gittleson-shrug.html',
+add('dumbbell-shrug', { id: 'dumbbell-seated-gittleson-shrug', name: 'Dumbbell Seated Gittleson Shrug', url: '',
   aliases: ['Seated Gittleson shrug', 'Seated dumbbell shrug (Gittleson)', 'Bench-end dumbbell shrug'], equipment: ['Dumbbell', 'Flat bench'],
   cues: { setup: 'Sit tall on the end of a flat bench, feet flat, trunk leaning very slightly forward; dumbbells hang straight down beside the bench, palms facing in.',
     raise: 'Shrug the shoulders straight up toward the ears, arms long.', hold: 'Squeeze for 1 s at the top.',
     lower: 'Lower slowly to a slight stretch.', reset: 'Stay seated tall and repeat.' },
   mistakes: [['Rolling the shoulders', 'Lift straight up and lower straight down.'], ['Bending the elbows', 'Arms stay long; the hands only rise with the shoulders.'], ['Slumping on the bench', 'Sit tall with the chest up.'], ['Jerking the weight up', 'About 1 s up, 1.5 s down.']],
   edit: (m, e) => { const t = e.kinematics.find((k) => k.measure.startsWith('Arm')); t.norm = 'Arms hang straight down beside the bench (clinical opinion)'; } });
-add('barbell-lying-seal-row-on-rack', { id: 'dumbbell-lying-neutral-grip-row-on-rack', name: 'Dumbbell Lying Neutral Grip Row on Rack', url: GV + 'videos/19813-dumbbell-lying-neutral-grip-row-on-rack.html',
+add('barbell-lying-seal-row-on-rack', { id: 'dumbbell-lying-neutral-grip-row-on-rack', name: 'Dumbbell Lying Neutral Grip Row on Rack', url: '',
   aliases: ['Dumbbell seal row', 'Neutral-grip dumbbell seal row', 'Dumbbell lying row on a raised bench', 'Prone dumbbell row on rack'], equipment: ['Dumbbell', 'Flat bench', 'Power rack'],
   cues: { setup: 'Lie face down on a high flat bench set up in a rack, chest and thighs on the pad, chin past the end, legs straight. Dumbbells hang straight down, palms facing each other.',
     pull: 'Row both dumbbells up, elbows close to the sides, until the dumbbells reach the sides of the bench.', squeeze: 'Squeeze the shoulder blades together for a moment; chest stays on the pad.',
     lower: 'Lower slowly to long arms.', reset: 'Let the shoulder blades spread slightly and repeat.' },
   mistakes: [['Lifting the chest off the pad', 'Keep the chest and thighs on the bench; only the arms move.'], ['Flaring the elbows wide', 'Keep the palms facing in and the elbows close to the body.'], ['Short pulls', 'Row until the dumbbells reach the bench sides.'], ['Dropping the weights', 'Lower in about 2 s.']] });
-add('dumbbell-bent-over-row', { id: 'dumbbell-head-supported-row', name: 'Dumbbell Head Supported Row', url: GV + 'videos/16195-dumbbell-head-supported-row.html',
+add('dumbbell-bent-over-row', { id: 'dumbbell-head-supported-row', name: 'Dumbbell Head Supported Row', url: '',
   aliases: ['Head-supported dumbbell row', 'Forehead-on-bench bent-over row', 'Supported bent-over dumbbell row'], equipment: ['Dumbbell', 'Adjustable bench'],
   cues: { setup: 'Stand behind an incline bench, hinge forward with a flat back and rest the forehead on the top of the pad. Dumbbells hang straight down, palms facing in.',
     pull: 'Row both dumbbells to the lower ribs, elbows driving up and back close to the body.', squeeze: 'Squeeze the shoulder blades together; the forehead stays lightly on the pad.',
     lower: 'Lower slowly to straight arms.', reset: 'Hold the hinge and repeat.' },
   mistakes: [['Pushing hard into the pad with the head', 'Rest the forehead lightly; the hips and back hold the hinge.'], ['Rounding the back', 'Hinge from the hips with a flat back.'], ['Jerking with the legs or trunk', 'The trunk stays still; only the arms move.'], ['Flaring the elbows', 'Elbows close to the sides.']] });
 
-add('incline-dumbbell-fly', { id: 'dumbbell-incline-twisted-fly', name: 'Dumbbell Incline Twisted Fly', url: GV + 'videos/13761-dumbbell-incline-twisted-fly.html',
+add('incline-dumbbell-fly', { id: 'dumbbell-incline-twisted-fly', name: 'Dumbbell Incline Twisted Fly', url: '',
   aliases: ['Incline twisting dumbbell fly', 'Incline fly with a twist', 'Incline rotating fly', 'Incline pronated-to-neutral fly'],
   cues: { setup: 'Lie on the bench with the back pad at about 30 degrees, feet planted. Dumbbells over the upper chest with the palms toward the feet and the handles in line.',
     lower: 'Open the arms in a wide arc with soft elbows, turning the palms to face each other and then up as the dumbbells lower.', bottom: 'Pause in the stretch with the upper arms about level with the pad.',
     press: 'Sweep back up along the arc, turning the palms back toward the feet as the dumbbells meet over the chest.', reset: 'Squeeze the chest at the top and repeat.' },
   mistakes: [['Turning the hands only at the very top', 'Rotate steadily through the first half of the arc.'], ['Bending the elbows into a press', 'Keep the same soft elbow bend all the way.'], ['Going too deep', 'Stop with the upper arms about level with the pad.'], ['Clanging the dumbbells together', 'Stop with the inner ends a few centimetres apart.']],
   edit: (m, e) => { e.kinematics.find((k) => k.measure === 'Grip').norm = 'Pronated (palms toward the feet) over the chest, turning to neutral and palms up in the stretch (clinical opinion)'; } });
-add('dumbbell-lying-on-floor-hammer-press', { id: 'dumbbell-reverse-press-on-floor', name: 'Dumbbell Reverse Press on Floor', url: GV + 'videos/15698-dumbbell-reverse-press-on-floor.html',
+add('dumbbell-lying-on-floor-hammer-press', { id: 'dumbbell-reverse-press-on-floor', name: 'Dumbbell Reverse Press on Floor', url: '',
   aliases: ['Reverse-grip dumbbell floor press', 'Underhand dumbbell floor press', 'Supinated dumbbell floor press'],
   cues: { setup: 'Lie on the floor, knees bent and feet flat. Dumbbells over the chest with an underhand grip: palms toward the head, handles across the body.',
     lower: 'Lower the dumbbells toward the lower chest, elbows tight to the sides, until the upper arms touch the floor.', bottom: 'Pause briefly with the upper arms resting on the floor.',
     press: 'Press straight back up over the chest, keeping the palms toward the head.', reset: 'Arms nearly straight; repeat.' },
   mistakes: [['Flaring the elbows wide', 'Keep the elbows tight to the sides with the underhand grip.'], ['Bouncing the elbows off the floor', 'Touch and pause briefly.'], ['Bending the wrists back', 'Stack the wrists over the forearms.'], ['Arching off the floor', 'Keep the ribs down and the back flat.']],
   edit: (m, e) => { const t = e.kinematics.find((k) => k.measure === 'Elbow tuck'); t.norm = 'Elbows about 15-25 degrees from the trunk with the supinated grip (clinical opinion)'; } });
-add('band-decline-close-grip-press', { id: 'dumbbell-decline-hammer-press', name: 'Dumbbell Decline Hammer Press', url: GV + 'videos/14579-dumbbell-decline-hammer-press.html',
+add('band-decline-close-grip-press', { id: 'dumbbell-decline-hammer-press', name: 'Dumbbell Decline Hammer Press', url: '',
   aliases: ['Decline neutral-grip dumbbell press', 'Decline dumbbell hammer press', 'Decline palms-in dumbbell press'], equipment: ['Dumbbell', 'Decline bench'],
   cues: { setup: 'Lie on a decline bench, feet hooked under the rollers. Dumbbells over the lower chest with a neutral grip (palms facing each other).',
     lower: 'Lower the dumbbells beside the lower chest, elbows tucked about 30 degrees from the trunk.', bottom: 'Pause briefly with the dumbbells beside the chest.',
@@ -119,7 +118,7 @@ add('band-decline-close-grip-press', { id: 'dumbbell-decline-hammer-press', name
   mistakes: [['Flaring the elbows wide', 'Keep the palms facing in and the elbows close to the body.'], ['Bouncing the dumbbells off the chest', 'Pause briefly at the bottom.'], ['Lifting the hips off the bench', 'Keep the hips and back on the pad, feet hooked.'], ['Sitting up fast at the end of the set', 'Bring the dumbbells to the chest and sit up slowly.']],
   edit: (m, e) => { const g = e.kinematics.find((k) => k.measure === 'Grip width'); g.measure = 'Grip'; g.norm = 'Neutral grip, dumbbells about shoulder width apart (clinical opinion)'; } });
 
-add('dumbbell-military-press-russian-twist-with-legs-floor-off', { id: 'dumbbell-seated-military-press-in-out-leg-raise-on-floor', name: 'Dumbbell Seated Military Press In Out Leg Raise on Floor', url: GV + 'videos/16923-dumbbell-seated-military-press-in-out-leg-raise-on-floor.html',
+add('dumbbell-military-press-russian-twist-with-legs-floor-off', { id: 'dumbbell-seated-military-press-in-out-leg-raise-on-floor', name: 'Dumbbell Seated Military Press In Out Leg Raise on Floor', url: '',
   aliases: ['V-sit dumbbell press with leg in-and-out', 'Seated press and tuck', 'Dumbbell press in-and-out (feet off the floor)'],
   phases: [['setup', 'Brace in the V-sit', 0, 0.8, 'inhale'], ['press', 'Press up, legs out', 0.8, 2.3, 'exhale'], ['top', 'Arms up, legs long', 2.3, 2.7, 'hold'], ['lower', 'Lower, knees in', 2.7, 4.5, 'inhale'], ['reset', 'Knees in, dumbbells at the shoulders', 4.5, 5.2, 'hold']],
   cues: { setup: 'Sit on the mat, lean back about 45 degrees with a long spine, knees bent and both feet just off the floor. Dumbbells at the shoulders, palms forward.',
@@ -134,7 +133,7 @@ add('dumbbell-military-press-russian-twist-with-legs-floor-off', { id: 'dumbbell
     m.guides = (m.guides || []).filter((g) => g.from == null || g.to <= 5.2);
   } });
 
-add('decline-cross-sit-up', { id: 'dumbbell-decline-overhead-sit-up', name: 'Dumbbell Decline Overhead Sit-up', url: GV + 'videos/14325-dumbbell-decline-overhead-sit-up.html',
+add('decline-cross-sit-up', { id: 'dumbbell-decline-overhead-sit-up', name: 'Dumbbell Decline Overhead Sit-up', url: '',
   aliases: ['Decline sit-up with dumbbell overhead', 'Weighted decline overhead sit-up', 'Decline arms-overhead dumbbell sit-up'], equipment: ['Dumbbell', 'Decline bench (slant board with ankle roller)'], difficulty: 'Advanced',
   cues: { lie: 'Lie on the decline bench with the feet hooked under the roller. Hold one dumbbell by its ends with both hands, arms straight overhead, angled up past the face.',
     up: 'Curl the chin and chest up, then sit up toward the thighs, keeping the arms straight and the dumbbell overhead.', top: 'Pause at the top with the dumbbell held above the head, arms by the ears.',
@@ -142,7 +141,7 @@ add('decline-cross-sit-up', { id: 'dumbbell-decline-overhead-sit-up', name: 'Dum
   mistakes: [['Swinging the arms forward to throw the body up', 'Keep the arms fixed overhead; the trunk does the work.'], ['Letting the dumbbell drop toward the face', 'Lock the elbows and hold the dumbbell over the head.'], ['Dropping back fast', 'Lower for about 2-3 s.'], ['Pulling with the hip flexors only, back flat', 'Curl the spine up one segment at a time.']],
   edit: (m, e) => { e.muscles.stabilizer = Array.from(new Set([...(e.muscles.stabilizer || []), 'ant_deltoid_r', 'ant_deltoid_l', 'triceps_r', 'triceps_l', 'serratus_r', 'serratus_l'])); for (const k of ['ant_deltoid_r', 'ant_deltoid_l', 'triceps_r', 'triceps_l', 'serratus_r', 'serratus_l']) m.activation[k] = [[0, 0.3], [2.4, 0.4], [5.5, 0.35], [6.4, 0.3]]; e.safety.cautions = [...e.safety.cautions, 'Hold the dumbbell firmly by both ends; use a light weight and never let it travel over the face.']; } });
 
-add('dumbbell-front-raise', { id: 'dumbbell-kneeling-low-fly', name: 'Dumbbell Kneeling Low Fly', url: GV + 'videos/22916-dumbbell-kneeling-low-fly-male.html',
+add('dumbbell-front-raise', { id: 'dumbbell-kneeling-low-fly', name: 'Dumbbell Kneeling Low Fly', url: '',
   aliases: ['Tall-kneeling dumbbell low-to-high fly', 'Kneeling dumbbell upward fly', 'Kneeling low fly'], bodyPart: 'Chest (upper pectorals)', secondary: ['Shoulders (front deltoid)', 'Core'], equipment: ['Dumbbell', 'Mat'],
   cues: { setup: 'Kneel tall on a mat, knees under the hips, glutes squeezed. Dumbbells low and a little out to the sides, palms facing forward, elbows soft.',
     raise: 'Sweep both arms forward, up and in, palms up, until the dumbbells meet in front of the upper chest.', top: 'Squeeze the chest for a moment with the hands at chest height, elbows soft.',
@@ -159,7 +158,7 @@ add('dumbbell-front-raise', { id: 'dumbbell-kneeling-low-fly', name: 'Dumbbell K
     e.kinematics.find((k) => k.measure === 'Trunk').norm = 'Tall kneeling, hips over the knees (clinical opinion)';
   } });
 
-add('dumbbell-pronate-grip-triceps-extension', { id: 'dumbbell-lying-elbow-press', name: 'Dumbbell Lying Elbow Press', url: GV + 'videos/22771-dumbbell-lying-elbow-press.html',
+add('dumbbell-pronate-grip-triceps-extension', { id: 'dumbbell-lying-elbow-press', name: 'Dumbbell Lying Elbow Press', url: '',
   aliases: ['Dumbbell Tate press', 'Tate press', 'Elbows-out dumbbell triceps press', 'Lying elbow-out extension'],
   cues: { setup: 'Lie on a flat bench, feet flat. Hold the dumbbells over the chest with an overhand grip, palms toward the feet, handles in one line.',
     lower: 'Bend the elbows and let them flare out to the sides, folding the forearms in until the inner ends of the dumbbells nearly touch the chest.', bottom: 'Pause just above the chest; keep the wrists firm.',
@@ -167,7 +166,7 @@ add('dumbbell-pronate-grip-triceps-extension', { id: 'dumbbell-lying-elbow-press
   mistakes: [['Turning it into a bench press', 'Let the elbows flare and bend; the upper arms do not drive the weight.'], ['Dropping the dumbbells onto the chest', 'Lower slowly and stop just above the chest.'], ['Wrists bending back', 'Keep the wrists straight and the grip firm.'], ['Going too heavy', 'Use light to moderate dumbbells you can control at the elbows.']],
   edit: (m, e) => { e.kinematics.find((k) => k.measure === 'Upper arm angle').norm = 'From vertical at the top to about 50-60 degrees out to the side at the bottom, elbows flared (clinical opinion)'; e.kinematics.find((k) => k.measure === 'Dumbbell clearance').norm = 'Inner dumbbell ends stop just above the chest (common coaching)'; e.muscles.lengthened = []; } });
 
-add('cable-forearm-pronation', { id: 'dumbbell-lying-pronation-on-floor', name: 'Dumbbell Lying Pronation on Floor', url: GV + 'videos/14641-dumbbell-lying-pronation-on-floor.html',
+add('cable-forearm-pronation', { id: 'dumbbell-lying-pronation-on-floor', name: 'Dumbbell Lying Pronation on Floor', url: '',
   aliases: ['Lying dumbbell forearm pronation', 'Supine dumbbell pronation', 'Floor forearm pronation with dumbbell'], equipment: ['Dumbbell', 'Mat'],
   cues: { setup: 'Lie on your back on the mat, knees bent and feet flat. Right upper arm resting on the floor beside the body, elbow bent so the forearm points straight up; dumbbell in the hand, palm turned toward your head.',
     turn: 'Keeping the elbow and upper arm still on the floor, turn the forearm so the palm rotates through facing in to facing your feet.', hold: 'Pause with the palm turned fully down toward the feet.',
