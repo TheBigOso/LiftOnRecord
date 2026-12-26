@@ -16,8 +16,8 @@ import { body, clay, files, red } from './new-model-files';
 import type { ModelFrame } from './top50';
 
 type View = [number, number, number];
-/** File, place in the file, clip seconds, height to center on, height to fit, sideways and depth to look at, views. */
-type Row = [number, number, number, number, number, number, number, [View, View, View]];
+/** File, place in the file, clip seconds, height to center on, height to fit, sideways and depth to look at, views, and per view the parts that hide the athlete. */
+type Row = [number, number, number, number, number, number, number, [View, View, View], [string[], string[], string[]]?];
 const rows = list as unknown as Record<string, Row>;
 const MASK = 512;
 
@@ -27,7 +27,7 @@ export const newModels: Record<string, number> = Object.fromEntries(Object.entri
 export function newFrameFor(id: string): ModelFrame | undefined {
   const row = rows[id];
   if (!row) return undefined;
-  const [, , clipSeconds, mid, h, x, z, [front, side, back]] = row;
+  const [, , clipSeconds, mid, h, x, z, [front, side, back], hiding] = row;
   const angle = ([yaw, pitch]: View) => ({ yaw, pitch });
   return {
     min: [x - 0.5, mid - h / 2, z - 0.5],
@@ -35,6 +35,8 @@ export function newFrameFor(id: string): ModelFrame | undefined {
     clipSeconds,
     lying: false,
     views: { front: angle(front), side: angle(side), back: angle(back) },
+    // A wall, a rack or a machine in front of the athlete is drawn see-through in that view.
+    seeThrough: hiding ? { front: hiding[0], side: hiding[1], back: hiding[2] } : undefined,
     fit: { center: [x, mid, z], height: h, width: { front: front[2], side: side[2], back: back[2] } },
   };
 }

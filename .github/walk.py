@@ -153,7 +153,7 @@ def walk(label, picks):
 
 def play(label):
     """Press Play on the model, look twice, and note the memory the app uses."""
-    if tap('model-play', scrolls=18, must=False, wait=2, low=1900):
+    if tap('model-play', scrolls=18, must=False, wait=2, low=1750):
         shot(f'{label}-play-a'); time.sleep(2); shot(f'{label}-play-b')
         print(label, [t for t in texts() if ' view, ' in t], re.findall(r'TOTAL PSS:\s+\d+', adb('shell', 'dumpsys', 'meminfo', APP)))
         alive('pressing Play')
