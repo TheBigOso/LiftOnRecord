@@ -35,7 +35,7 @@ FRAME = {'phone': 'bottom-bar', 'tablet': 'rail', 'desktop': 'side-menu'}
 WAIT = 10_000
 
 # Tickets for bugs that are open today. Take one out as soon as its fix is merged.
-KNOWN_BUGS = {'GYM-363'}
+KNOWN_BUGS = set()
 
 FIRST = [(135, 8), (140, 6)]
 SECOND = [(95, 12)]
