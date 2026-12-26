@@ -7,6 +7,7 @@ import type { Href } from 'expo-router';
 
 import type { IconName } from '@/components/icon';
 import { PRO_FREE_FOR_NOW } from '@/plan/everyone-pro';
+import { pickFirstPage } from '@/pick/first-page-switch';
 import { mainPlaceHidden, menuLineHidden } from '@/slim/slim-loop';
 
 /**
@@ -227,6 +228,9 @@ export function pathForMainButton(button: MainButton, workoutInProgress: boolean
   return button.path;
 }
 
+/** Where Saved workouts is: Home, scrolled to them, or the first page of Pick exercises when that is on (GYM-362). */
+export const savedWorkoutsPath = pickFirstPage() ? screens.pickExercises.path : `${screens.home.path}?part=saved`;
+
 export type MenuLine = {
   key: string;
   label: string;
@@ -255,7 +259,7 @@ export const allMenuLines: MenuLine[] = [
     icon: 'gear',
     path: screens.workoutSettings.path,
   },
-  { key: 'saved-workouts', label: 'Saved workouts', icon: 'save', path: screens.pickExercises.path },
+  { key: 'saved-workouts', label: 'Saved workouts', icon: 'save', path: savedWorkoutsPath },
   { key: 'coach', label: 'AI coach', icon: 'coach', path: screens.coach.path },
   // Social left the bottom bar for the Menu (Ryan, 2026-12-14, GYM-307). It sits before Friends, so it is the line lit on Social.
   { key: 'social', label: 'Social', icon: 'social', path: screens.social.path },

@@ -30,7 +30,7 @@ async def to_exercises(pg):
     if await pg.locator(T('next-pick')).count(): await pg.click(T('next-pick')); await pg.wait_for_timeout(300)
 
 async def one(pg, size):
-    go = lambda q: pg.goto(BASE + '/pick-exercises?noAds=1&step=exercises' + q, wait_until='networkidle')
+    go = lambda q: pg.goto(BASE + '/pick-exercises?pickFirst=on&noAds=1&step=exercises' + q, wait_until='networkidle')
     await go('&selected=Chest,Back'); await pg.wait_for_timeout(500)
     ok(await pg.locator(T('step-switch')).count() == 0, f'{size} the step line is still there')
     day, change, back = await box(pg, 'today-bar-line'), await box(pg, 'today-bar-change'), await box(pg, 'today-bar-back')

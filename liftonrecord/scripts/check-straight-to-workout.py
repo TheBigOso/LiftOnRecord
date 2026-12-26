@@ -38,7 +38,8 @@ async def on(pg, p):
     try: await pg.wait_for_function('p=>location.pathname===p', arg=p, timeout=4000); return True
     except Exception: return False
 async def go(pg, q='', path='/pick-exercises'):
-    await pg.goto(BASE + path + q, wait_until='networkidle'); await pg.wait_for_timeout(500)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + path + q + ('&' if '?' in path + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(500)
 async def text(pg, sel):
     e = await pg.query_selector(sel); return (await e.inner_text()).strip() if e else ''
 async def shot(pg, name, size):

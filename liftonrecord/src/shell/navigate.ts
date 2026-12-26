@@ -1,6 +1,7 @@
 import { router, usePathname } from 'expo-router';
 import { useCallback } from 'react';
 
+import { pickFirstPage } from '@/pick/first-page-switch';
 import { signOut } from '@/server/auth';
 import { getSession, setSession } from '@/state/session';
 
@@ -44,6 +45,11 @@ export function goTo(path: string, fromPath: string) {
   // Muscle group page (GYM-308). The page's own Next sets the exercise step before it comes here.
   if (screenForPath(path)?.path === screens.pickExercises.path) {
     const session = getSession();
+    // Its first page is hidden (GYM-362), so whatever opens that page opens the Muscle group page.
+    if (session.pickStep === 'groups' && !pickFirstPage()) {
+      move(screens.muscleGroup.path, fromPath);
+      return;
+    }
     if (session.pickStep === 'groups' && session.exercisesFrom !== 'groups') setSession({ exercisesFrom: 'groups' });
   }
   move(path, fromPath);

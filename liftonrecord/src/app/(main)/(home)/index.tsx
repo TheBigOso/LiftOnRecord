@@ -19,18 +19,19 @@
  * search box is hidden, not deleted: `homeSearch` in src/slim/slim-loop.ts brings it back. Pick exercises keeps its own.
  */
 
-import { useFocusEffect, usePathname } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams, usePathname } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
 import { DaySheet } from '@/home/day-sheet';
-import { RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
+import { RecentWorkouts } from '@/home/exercise-lists';
 import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
 import { SearchBox } from '@/home/search-box';
+import { SavedOnHome } from '@/home/saved-on-home';
 import { TodayCard } from '@/home/today-card';
 import { RecentDays, useWeek, WeekStrip } from '@/home/week-strip';
 import { homeLayout } from '@/home/home-layout';
@@ -54,6 +55,16 @@ export default function Screen() {
     if (pathname !== screens.home.path) setSession({ todayMessage: '' });
   }, [pathname]);
   const [width, setWidth] = useState(0);
+  // Saved workouts in the Menu and on the page after Finish open Home scrolled to them (GYM-362). The part then leaves
+  // the address, so the same line works again.
+  const { part } = useLocalSearchParams<{ part?: string }>();
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [listsTop, setListsTop] = useState(0);
+  useEffect(() => {
+    if (part !== 'saved' || listsTop === 0) return;
+    scroller.current?.scrollTo({ y: listsTop, animated: false });
+    router.setParams({ part: undefined });
+  }, [part, listsTop]);
   const wide = size !== 'phone';
   const { twoColumns } = homeLayout(size, width);
   const week = useWeek();
@@ -99,7 +110,7 @@ export default function Screen() {
   // its own empty line, so the order never changes from person to person. Side by side on a tablet and a computer,
   // one column on a phone. Stars still work; starred exercises are found in Pick exercises and the search.
   const lists = (
-    <View style={twoColumns ? styles.row : styles.section} testID="home-lists">
+    <View style={twoColumns ? styles.row : styles.section} testID="home-lists" onLayout={(event) => setListsTop(event.nativeEvent.layout.y)}>
       <View style={twoColumns ? styles.part : undefined}><SavedOnHome /></View>
       <View style={twoColumns ? styles.part : undefined}><RecentWorkouts onOpenDay={week.show} /></View>
     </View>
@@ -127,7 +138,7 @@ export default function Screen() {
       style={styles.root}
       testID={`screen-${screens.home.number}`}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
+      <ScrollView ref={scroller} contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
           {size === 'phone' && !areaHidden('homeSearch') ? <SearchBox /> : null}
           {body}

@@ -15,7 +15,7 @@ import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open, useGoTo } from '@/shell/navigate';
-import { screens } from '@/shell/routes';
+import { savedWorkoutsPath, screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 import { exerciseName } from '@/workout/store';
@@ -45,7 +45,7 @@ export function SavedMissing({ testID }: { testID: string }) {
         This workout is not in your saved workouts
       </Text>
       <Text style={type.body}>It may have been removed. Removed workouts stay in Profile, under Recently removed workouts, for 30 days.</Text>
-      <Button label="See saved workouts" variant="primary" testID="saved-detail-to-list" onPress={() => goTo(screens.pickExercises.path)} />
+      <Button label="See saved workouts" variant="primary" testID="saved-detail-to-list" onPress={() => goTo(savedWorkoutsPath)} />
     </View>
   );
 }
@@ -97,7 +97,7 @@ export function SavedDetailScreen() {
       setAsking(false);
       setMessage('');
       markStarted(id);
-      // loadSaved has already opened the Workout page (GYM-327).
+      // loadSaved has already opened the next page (GYM-327, GYM-362).
       if (yourWorkoutPage()) goTo(screens.pickExercises.path);
     }
   };

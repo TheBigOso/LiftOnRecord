@@ -24,7 +24,7 @@ import { openLeaderboardAfterWorkout } from '@/leaderboard/leaderboard-screen';
 import { areaHidden } from '@/slim/slim-loop';
 import { open, useGoBack, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
-import { screens } from '@/shell/routes';
+import { savedWorkoutsPath, screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { statsFocusKey } from '@/workout/sheet-rules';
@@ -112,10 +112,10 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     setShareMessage('');
     void shareFinished(shown).then((result) => setShareMessage(result.message));
   };
-  // Saved workouts is the list on Pick exercises; its rows open the saved workout detail screen (GYM-249).
+  // Saved workouts is on Home (GYM-362).
   const openSaved = () => {
     setSession({ pickStep: 'groups' });
-    goTo(screens.pickExercises.path);
+    goTo(savedWorkoutsPath);
   };
   const saveBlock = shown ? (
     <SaveAsWorkout

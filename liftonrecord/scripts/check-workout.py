@@ -131,7 +131,7 @@ async def run(size, reps):
             await go(pg, '/workout')
             ok(await shown(pg, 'workout-empty'), f'{size} no empty card with nothing picked')
             ok(await shown(pg, 'open-6'), f'{size} no test-only open-6')
-            await tap(pg, 'empty-pick'); ok(await on(pg, '/pick-exercises'), f'{size} empty Pick went to {await path(pg)}')
+            await tap(pg, 'empty-pick'); ok(await on(pg, '/muscle-group'), f'{size} empty Pick went to {await path(pg)}')
             await go(pg, '/workout', '?workout=1')
             ok(await shown(pg, 'empty-finish'), f'{size} no Finish on an empty workout in progress')
             await tap(pg, 'empty-finish'); ok(await on(pg, '/stats'), f'{size} empty Finish went to {await path(pg)}')
@@ -473,7 +473,7 @@ async def run(size, reps):
             # Free sees the coach's locked card (no message box); check-joining.py checks the About text on Pro.
             ok(box is None or box.startswith('About '), f'{size} Ask the coach did not start the message with About: {box!r}')
             await tap(pg, 'workout-sheet-close', root=False); ok(not await shown(pg, 'workout-sheet-coach', 300, root=False), f'{size} coach sheet did not close')
-            await tap(pg, 'change-groups'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'next-bar', root=False), f'{size} Change groups went to {await path(pg)}')
+            await tap(pg, 'change-groups'); ok(await on(pg, '/muscle-group') and await shown(pg, 'next-bar', root=False), f'{size} Change groups went to {await path(pg)}')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
             await tap(pg, 'tiles-edit'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'pick-exercises-step', root=False), f'{size} Edit did not open the exercise step')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
@@ -492,7 +492,7 @@ async def run(size, reps):
             ok((await checked_count(pg), await text(pg, 'strip-count')) == before, f'{size} Undo after the floating Finish changed the workout')
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish after Undo went to {await path(pg)}')
             await tap(pg, 'main-workout', root=False)
-            ok(await on(pg, '/pick-exercises'), f'{size} after Finish the Workout button went to {await path(pg)}')
+            ok(await on(pg, '/muscle-group'), f'{size} after Finish the Workout button went to {await path(pg)}')
             ok(await start_from_home(pg), f'{size} Home Start workout did not open the workout')
             ok(await checked_count(pg) == 0, f'{size} new workout starts with checked sets')
             # Ryan 2026-12-07: the swapped-out exercise's checked sets count in the finished workout

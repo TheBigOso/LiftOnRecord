@@ -32,7 +32,8 @@ async def on(pg, p, wait=3000):
         await pg.wait_for_timeout(120); waited += 120
     return True
 async def go(pg, p, q=''):
-    await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(700)
 async def el(pg, scope, tid):
     for e in reversed(await pg.query_selector_all(f'{scope} [data-testid="{tid}"]')):
         if await e.is_visible(): return e

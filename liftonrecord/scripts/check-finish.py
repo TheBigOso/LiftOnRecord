@@ -208,15 +208,13 @@ async def run(size, reps, shots):
             box = await el(pg, 'stats-save-name', S)
             ok(box is not None and await box.input_value() == name, f'{size} the name box went away or changed after saving')
             await tap(pg, 'stats-open-saved', S)
-            ok(await on(pg, '/pick-exercises'), f'{size} Open Saved workouts went to {await path(pg)}')
-            rows = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="saved-row-"]')].map(e=>e.innerText).join(' | ')""")
-            ok(name in rows, f'{size} the saved workout is not in Saved workouts: {rows[:200]!r}')
-            # Its row opens the GYM-249 detail screen
-            opened = await pg.evaluate("""(n)=>{const r=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="saved-load-"]')].find(e=>e.innerText.includes(n));if(!r)return false;r.scrollIntoView();r.click();return true}""", name)
-            if opened:
-                ok(await on(pg, '/saved-workout'), f'{size} the saved row went to {await path(pg)}')
-            else:
-                ok(False, f'{size} no row to open for the saved workout')
+            ok(await on(pg, '/'), f'{size} Open Saved workouts went to {await path(pg)}')
+            # GYM-362: Home lists it, and its row opens in place
+            row = pg.locator('[data-testid^="home-saved-saved-"]:visible', has_text=name).first
+            ok(await row.count() == 1, f'{size} the saved workout is not in Saved workouts')
+            if await row.count():
+                await row.click(); await pg.wait_for_timeout(300)
+                ok(await pg.locator('[data-testid="saved-open-load"]:visible').count() == 1, f'{size} its row does not open')
 
             # 3b GYM-344 (Ryan, 2026-12-22): a name without saving. Done keeps it, Home lists it, its day shows it.
             for typed in ('Leg back glutes day', ''):

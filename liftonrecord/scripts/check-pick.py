@@ -50,7 +50,8 @@ async def on(pg, p, wait=2500):
     return True
 
 async def go(pg, p, q=''):
-    await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(700)
 async def selected(pg, tab):
     part = {'groups': 'muscle-groups', 'exercises': 'pick-exercises-step'}[tab]
     if not await shown(pg, part, 800): return 'false'
@@ -211,15 +212,15 @@ async def run(size, reps):
             await tap(pg, 'picked-only')
             ids = [x['id'] for x in (await rows(pg))[:3]]
             for i in ids: await tap(pg, f'ex-pick-{i}')
-            await tap(pg, 'filter-group'); await tap(pg, 'filter-group-Chest')
+            await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-Back')  # leaves Chest checked (GYM-347)
             await tap(pg, 'picked-only')
             got = [x['id'] for x in await rows(pg)]
             ok(sorted(got) == sorted(ids), f'{size} picked only shows {len(got)} not 3 (group filter must not hide picks)')
             await tap(pg, 'picked-only')
             # group filter
-            await tap(pg, 'filter-group'); await tap(pg, 'filter-group-Back')
+            await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-Back'); await tap(pg, 'filter-group-Chest')
             ok(all('Back' in x['label'] for x in await rows(pg)) and len(await rows(pg)) > 0, f'{size} group filter')
-            await tap(pg, 'filter-group'); await tap(pg, 'filter-group-all')
+            await tap(pg, 'filter-group-Chest'); await tap(pg, 'filter-groups')
             # equipment filter
             await tap(pg, 'filter-equipment'); await tap(pg, 'filter-equipment-0')
             rr = await rows(pg)

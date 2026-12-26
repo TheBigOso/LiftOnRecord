@@ -267,7 +267,7 @@ async def run(size, reps):
             ok('3 exercises: Back, Legs, Glutes' in (await text(pg, 'home-saved-saved-back-legs') or ''), f'{size} saved line {await text(pg,"home-saved-saved-back-legs")!r}')
             ok(not await shown(pg, 'home-saved-all', 0), f'{size} See all on two saved workouts')
             await click(pg, 'home-saved-saved-push-day')
-            ok(await on(pg, '/pick-exercises') and await shown(pg, 'saved-workouts'), f'{size} saved row went to {await path(pg)} without the list')
+            ok(await on(pg, '/') and await shown(pg, 'saved-open-load'), f'{size} saved row went to {await path(pg)} without opening in place (GYM-362)')
             # The AI coach is hidden (GYM-314), so its saved row never fills, not even with ?coach=1.
             await home(pg, '?noAds=1&coach=1')
             saved_rows = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid^=\"home-saved-\"]')].filter(e=>e.offsetParent&&e.getAttribute('role')==='button').map(e=>e.dataset.testid)")
