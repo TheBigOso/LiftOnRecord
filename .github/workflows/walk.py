@@ -100,8 +100,9 @@ def figure():
     return Image.open(io.BytesIO(raw)).convert('L').crop((b[0] + 20, b[1] + 20, b[2] - 20, b[3] - 20)).resize((120, 90))
 still = figure(); light = sum(p > 150 for p in still.getdata()) / 10800; print(f'light part of the figure box: {light:.1%}')
 ok(0.02 < light < 0.6, 'the 3D figure is really drawn, not a blank box')
+box = find('model-drag')[2]  # before Play: a moving figure makes screen readings slow
 x, y = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2; sh('shell', 'input', 'tap', str(x), str(y))
-moved = 0; box = find('model-drag')[2]
+moved = 0
 for _ in range(6):
     time.sleep(1.5); raw = subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout
     now = Image.open(io.BytesIO(raw)).convert('L').crop((box[0] + 20, box[1] + 20, box[2] - 20, box[3] - 20)).resize((120, 90))
