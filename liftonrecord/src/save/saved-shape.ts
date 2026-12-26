@@ -13,14 +13,16 @@
  * - five fields of the session: a workout in progress (GYM-92.3), today's picks (without them a workout in
  *   progress cannot be carried on), and the planned days and planned saved workout (GYM-280.4);
  * - three fields of the saved workouts store: the saved workouts, the recently removed ones and "Last done"
- *   (GYM-249, which the store itself already records as living on the device only).
+ *   (GYM-249, which the store itself already records as living on the device only);
+ * - the body weight log from Profile (GYM-361), so a logged weight is still there after the app closes.
  *
- * WHAT IS NOT KEPT, on purpose: who is signed in, the plan, the profile, favorites, the stand-in history, every
+ * WHAT IS NOT KEPT, on purpose: who is signed in, the plan, the rest of the profile, favorites, the stand-in history, every
  * navigation field (the trail, the last screen, which step Pick exercises is on), and every open question or
  * message. None of them is the loop, and the ticket says to keep it to the loop.
  */
 
 import type { SavedStore } from '@/pick/saved/saved-store';
+import type { Profile } from '@/profile/store';
 import type { Session } from '@/state/session';
 import type { TodayWorkout } from '@/state/today-workout';
 
@@ -43,6 +45,9 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
 /** The saved workouts store's kept fields. `asking`, `loaded` and `viewing` are about the screen, not the data. */
 export type SavedSavedPart = Pick<SavedStore, 'saved' | 'removed' | 'lastDone'>;
 
+/** The body weight log (GYM-361), oldest first. */
+export type SavedWeighIns = Profile['weighIns'];
+
 export type SavedLoop = {
   schema: number;
   /** When this copy was written (Date.getTime()). For the developer panel and for a later merge. */
@@ -58,6 +63,8 @@ export type SavedLoop = {
   workout: SavedWorkoutPart;
   session: SavedSessionPart;
   saved: SavedSavedPart;
+  /** Not in a copy written before GYM-361. */
+  weighIns?: SavedWeighIns;
 };
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -77,7 +84,7 @@ export function migrate(raw: Record<string, unknown>): Record<string, unknown> |
 }
 
 /** The copy to write for the three stores as they are now. */
-export function packLoop(parts: { workout: SavedWorkoutPart; session: SavedSessionPart; saved: SavedSavedPart; forUser: string; savedAt: number }): SavedLoop {
+export function packLoop(parts: { workout: SavedWorkoutPart; session: SavedSessionPart; saved: SavedSavedPart; weighIns?: SavedWeighIns; forUser: string; savedAt: number }): SavedLoop {
   return {
     schema: savedSchema,
     savedAt: parts.savedAt,
@@ -85,6 +92,7 @@ export function packLoop(parts: { workout: SavedWorkoutPart; session: SavedSessi
     workout: parts.workout,
     session: parts.session,
     saved: parts.saved,
+    ...(parts.weighIns ? { weighIns: parts.weighIns } : {}),
   };
 }
 
@@ -119,6 +127,19 @@ export function workoutAtStart(loop: SavedLoop, now: number): SavedWorkoutPart {
   const olderCopy = !Array.isArray(loop.session.starredExercises);
   if (!olderCopy && sessionAtStart(loop, now).pickedExercises.length > 0) return loop.workout;
   return { ...loop.workout, name: '' };
+}
+
+/**
+ * The body weight log to start with, or null when the copy has none (it was written before GYM-361). An entry that does
+ * not look right is left out on its own: a bad weigh-in must never cost anyone their workouts.
+ */
+export function weighInsAtStart(loop: SavedLoop): SavedWeighIns | null {
+  if (!Array.isArray(loop.weighIns)) return null;
+  return loop.weighIns.filter((entry: unknown) => {
+    if (!isObject(entry) || !isObject(entry.weight)) return false;
+    const { unit, value } = entry.weight;
+    return Number.isInteger(entry.day) && (unit === 'lb' || unit === 'kg') && typeof value === 'number' && Number.isFinite(value) && value > 0;
+  });
 }
 
 export type ReadResult =

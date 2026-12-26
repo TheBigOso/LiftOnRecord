@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { migrate, packLoop, savedSchema, sessionAtStart, trimLoop, unpackLoop, workoutAtStart, type SavedLoop } from './saved-shape';
+import { migrate, packLoop, savedSchema, sessionAtStart, trimLoop, unpackLoop, weighInsAtStart, workoutAtStart, type SavedLoop } from './saved-shape';
 
 const aSet = (weight: number, reps: number, done = true) => ({ weight, reps, done });
 
@@ -180,4 +180,32 @@ test('stars come back, and a copy from before they were saved does not touch the
   assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredGroups, ['Legs']);
   assert.equal('starredGroups' in sessionAtStart(loop, loop.savedAt), false);
   assert.equal('starredExercises' in sessionAtStart(loop, loop.savedAt), false);
+});
+
+test('logged weights come back as typed, and a copy from before they were saved still gives its workouts (GYM-361)', () => {
+  const weighIns = [
+    { day: 20444, weight: { unit: 'lb' as const, value: 204.5 } },
+    { day: 20445, weight: { unit: 'kg' as const, value: 92.8 } },
+  ];
+  const read = unpackLoop(JSON.stringify(packLoop({ ...aLoop(), weighIns })), '');
+  assert.ok(read.ok);
+  assert.deepEqual(weighInsAtStart(read.loop), weighIns);
+
+  const older = unpackLoop(JSON.stringify(aLoop()), '');
+  assert.ok(older.ok);
+  assert.equal(weighInsAtStart(older.loop), null);
+  assert.equal(older.loop.workout.finished.length, 3);
+});
+
+test('a weigh-in that is not readable is left out and never costs the workouts (GYM-361)', () => {
+  const good = { day: 20444, weight: { unit: 'lb', value: 204.5 } };
+  const bad = [null, 7, {}, { day: 20444 }, { day: 'x', weight: good.weight }, { day: 1, weight: { unit: 'st', value: 14 } }, { day: 1, weight: { unit: 'lb', value: 0 } }];
+  const read = unpackLoop(JSON.stringify({ ...aLoop(), weighIns: [...bad, good] }), '');
+  assert.ok(read.ok);
+  assert.deepEqual(weighInsAtStart(read.loop), [good]);
+  assert.equal(read.loop.workout.finished.length, 3);
+
+  const wrong = unpackLoop(JSON.stringify({ ...aLoop(), weighIns: 'lots' }), '');
+  assert.ok(wrong.ok);
+  assert.equal(weighInsAtStart(wrong.loop), null);
 });
