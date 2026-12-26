@@ -46,12 +46,16 @@ def find(want, tries=8, scroll=False):
         if scroll and i: sh('shell', 'input', 'swipe', '540', '1700', '540', '900', '300')
         time.sleep(2)
     print('NOT FOUND', want, [(r, t[:30]) for r, t, b in nodes() if r or t][:80]); print(sh('logcat', '-d', '-s', 'ReactNativeJS:V')[-2000:]); sys.exit(2)
+BARS = ('finish-workout', 'lets-go', 'next-pick', 'stats-reopen', 'bottom-bar')
 def tap(want, **k):
     rid, text, b = find(want, **k)
-    for _ in range(5):  # never tap something through a bar that floats over it
-        over = [x for r, t, x in nodes() if r in ('finish-workout', 'lets-go', 'next-pick', 'stats-reopen') and r != want]
-        if not any(x[1] - 10 < (b[1] + b[3]) // 2 for x in over if x[1] > 900) or want in ('stats-reopen', 'stats-done'): break
-        sh('shell', 'input', 'swipe', '540', '1500', '540', '1150', '400'); time.sleep(1.5); rid, text, b = find(want)
+    for _ in range(8):  # still, and clear of every bar that floats over the page
+        now = nodes(); again = next((x for r, t, x in now if r == rid or (not rid and t == text)), None)
+        tops = [x[1] for r, t, x in now if r in BARS and x[1] > 700] if rid not in BARS + ('stats-done', 'sets-gear') and not rid.startswith('main-') else []
+        if again == b and (not tops or b[3] < min(tops) - 12): break
+        if again and tops and again[3] >= min(tops) - 12: sh('shell', 'input', 'swipe', '540', '1300', '540', '1000', '600')
+        time.sleep(1.2); rid, text, b = find(want)
+    print('at', b, 'bars from', tops)
     if 1: sh('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); print('tapped', rid or text); time.sleep(2.5)
     if not alive(): crash(f'after {want}')
 def say(want, words): tap(want); sh('shell', 'input', 'text', words); sh('shell', 'input', 'keyevent', '111'); time.sleep(1)
