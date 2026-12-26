@@ -689,3 +689,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
   - Finish workout hides while the keyboard is open: fine (GYM-355).
   - "Finish: see your stats" waits until every set is checked: good (GYM-356).
   - The mockups are updated to the new Workout page before the merge.
+
+## 2026-12-26 (chat: the Android download)
+- Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
+- After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
