@@ -6,8 +6,9 @@ import { swipeOffset, swipeStarts, swipeStep } from './swipe-exercise';
 test('only a clearly sideways drag starts a swipe, so the page still scrolls', () => {
   assert.equal(swipeStarts(-20, 3), true);
   assert.equal(swipeStarts(20, -3), true);
-  assert.equal(swipeStarts(-8, 0), false, 'a tap that slips a little');
-  assert.equal(swipeStarts(-20, 18), false, 'a slanted scroll');
+  assert.equal(swipeStarts(-6, 0), false, 'a tap that slips a little');
+  assert.equal(swipeStarts(-20, 15), true, 'a thumb that slants a little (GYM-381)');
+  assert.equal(swipeStarts(-20, 19), false, 'a slanted scroll');
 });
 
 test('right to left is the next exercise, left to right the one before', () => {
@@ -25,7 +26,9 @@ test('at the first and last exercise nothing opens and the page only tugs', () =
 });
 
 test('a short slow drag stays, a short flick goes, and pulling back at the end stays', () => {
-  assert.equal(swipeStep(-50, -0.1, 390, 0, 3), 0);
+  assert.equal(swipeStep(-40, -0.1, 390, 0, 3), 0);
+  assert.equal(swipeStep(-55, -0.1, 390, 0, 3), 1);
+  assert.equal(swipeStep(-25, -0.3, 390, 0, 3), 1, 'a small quick flick (GYM-381)');
   assert.equal(swipeStep(-50, -0.9, 390, 0, 3), 1);
   assert.equal(swipeStep(-50, 0.9, 390, 0, 3), 0);
 });

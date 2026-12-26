@@ -5793,6 +5793,31 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-368.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-368.2 Function review: go through each function review line and record the result.
 
+---
+
+## GYM-370 Bug: the installed Android app closes when the Exercise page opens
+**Layer:** 0 (setup)
+**Skills:** `skill:devops`, `skill:3d-player`, `skill:qa`
+**Storyboard step:** 5 (Exercise)
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, trying the Android download on his phone): "After I press let's go to the workout, the app shuts down and closes."
+- Cause: an installable Android build runs R8, which removes code it thinks nobody uses. expo-gl, which draws the 3D figure, ships no rules for R8. `GLView`'s constructor and `GLContext.flush()` are only found by name, so they were removed. Expo Go does not run R8, so it never showed there.
+- How to build it: `liftonrecord/plugins/with-3d-view-kept.js` adds one rule to the Android project, `-keep class expo.modules.gl.** { *; }`. `app.json` lists the plugin.
+- Open point: whether a walk on an installable Android build should run before every release. Today it runs only on the branch `claude/android-test-download`.
+**Testing**
+- On an installable (release) build: pick two exercises, Let's go to the workout, and the page stays open.
+- The 3D figure is drawn, and swiping to the next exercise draws the next one.
+- A star, a typed weight with the keyboard closed first, and Finish workout.
+**Function review** (each is checked before release, per GYM-80)
+- The rule is in `android/app/proguard-rules.pro` after `npx expo prebuild`.
+**Acceptance**
+- [ ] Does the Workout page open and stay open on Ryan's phone?
+- [ ] Does the 3D figure play there?
+- [ ] Nothing in this ticket ships to production until GYM-370.1 has passed.
+**Skill tasks**
+- [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-370.2 Function review: go through each function review line and record the result.
+
 ## GYM-373 Workout page: the orange button after the last set says Add workout
 **Layer:** 1 (Core loop)
 **Skills:** `skill:expo-app`, `skill:qa`
@@ -5979,30 +6004,6 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-380.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-380.2 Function review: go through each function review line and record the result.
----
-
-## GYM-370 Bug: the installed Android app closes when the Exercise page opens
-**Layer:** 0 (setup)
-**Skills:** `skill:devops`, `skill:3d-player`, `skill:qa`
-**Storyboard step:** 5 (Exercise)
-**Build**
-- Asked for by Ryan on 2026-12-26 (chat, trying the Android download on his phone): "After I press let's go to the workout, the app shuts down and closes."
-- Cause: an installable Android build runs R8, which removes code it thinks nobody uses. expo-gl, which draws the 3D figure, ships no rules for R8. `GLView`'s constructor and `GLContext.flush()` are only found by name, so they were removed. Expo Go does not run R8, so it never showed there.
-- How to build it: `liftonrecord/plugins/with-3d-view-kept.js` adds one rule to the Android project, `-keep class expo.modules.gl.** { *; }`. `app.json` lists the plugin.
-- Open point: whether a walk on an installable Android build should run before every release. Today it runs only on the branch `claude/android-test-download`.
-**Testing**
-- On an installable (release) build: pick two exercises, Let's go to the workout, and the page stays open.
-- The 3D figure is drawn, and swiping to the next exercise draws the next one.
-- A star, a typed weight with the keyboard closed first, and Finish workout.
-**Function review** (each is checked before release, per GYM-80)
-- The rule is in `android/app/proguard-rules.pro` after `npx expo prebuild`.
-**Acceptance**
-- [ ] Does the Workout page open and stay open on Ryan's phone?
-- [ ] Does the 3D figure play there?
-- [ ] Nothing in this ticket ships to production until GYM-370.1 has passed.
-**Skill tasks**
-- [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
-- [ ] GYM-370.2 Function review: go through each function review line and record the result.
 
 ## GYM-381 Workout page: swiping between exercises works the first time
 **Layer:** 1 (Core loop)
@@ -6026,3 +6027,48 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-381.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-381.2 Function review: go through each function review line and record the result.
+
+## GYM-382 Workout page: no Close set button
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket there should be a closed set button just clock away" (with a picture of Set 5 open).
+- Our reading: there should not be a "Close set 5" button, because tapping away closes the set (GYM-377). "Set 5 done" stays and takes the whole line.
+- The button is hidden with its code kept, one line in `src/slim/slim-loop.ts`, as Ryan asked on 2026-12-23: "We don't want to remove anything yet."
+- `src/workout/sets-card.tsx`.
+**Testing**
+- An open set shows "Set done" and no Close button. An open set that is already done shows no buttons, and closes with a tap on it or beside it.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- An open set shows "Set done" and no Close button. An open set that is already done shows no buttons, and closes with a tap on it or beside it.
+**Acceptance**
+- [ ] Is the Close set button gone?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-382.1 has passed.
+**Skill tasks**
+- [ ] GYM-382.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-382.2 Function review: go through each function review line and record the result.
+
+## GYM-383 Workout page: an Add a set button under the last set
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "I might want to add another set can we add a button to the bottom set indicating to add a set"
+- A button "Add a set" under the last set does the same as the plus beside the count of sets, which stays. The new set starts with the weight and reps of the set before it, and it opens when every other set is done.
+- `src/workout/sets-card.tsx`.
+**Testing**
+- It adds one set with the numbers of the last one, up to 10; at 10 it says the most is 10 sets.
+- With every set done, the new set opens and Add workout goes away until it is done.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- It adds one set with the numbers of the last one, up to 10; at 10 it says the most is 10 sets.
+- With every set done, the new set opens and Add workout goes away until it is done.
+**Acceptance**
+- [ ] Can I add a set right under my last one?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-383.1 has passed.
+**Skill tasks**
+- [ ] GYM-383.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-383.2 Function review: go through each function review line and record the result.

@@ -530,6 +530,8 @@ export function WorkoutScreen() {
           testID="workout-swipe"
           {...swipe.handlers}
           {...tapAwayArea}
+          // A swipe can start in the margin at either side of the page too (GYM-381).
+          hitSlop={wide ? spacing.xl : spacing.lg}
           style={[styles.stack, !wide && styles.stackPhone, { transform: [{ translateX: swipe.x }] }]}
           onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {strip}

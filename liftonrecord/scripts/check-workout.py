@@ -201,7 +201,7 @@ async def run(size, reps):
             n0 = len(await rows_text(pg))
             await tap(pg, 'set-1'); ok(await shown(pg, 'set-editor-1'), f'{size} set editor did not open')
             await tap(pg, 'set-2'); ok(await shown(pg, 'set-editor-2') and not await shown(pg, 'set-editor-1', 200), f'{size} two editors open')
-            await tap(pg, 'set-close-2'); ok(not await shown(pg, 'set-editor-2', 200), f'{size} Close set did not close')
+            ok(not await shown(pg, 'set-close-2', 200), f'{size} Close set is back (GYM-382)'); await tap(pg, 'sets-for'); ok(not await shown(pg, 'set-editor-2', 200), f'{size} tapping away did not close the set')
             await tap(pg, 'set-1')
             await typein(pg, 'set-weight-1', '100')
             await tap(pg, 'set-weight-more-1'); ok((await rows_text(pg))[0].startswith('105 lb'), f'{size} More weight: {(await rows_text(pg))[0]}')
@@ -256,7 +256,7 @@ async def run(size, reps):
             ok(not await shown(pg, 'record-message', 300), f'{size} record message did not close on tap')
             await tap(pg, 'set-1'); ok(not await shown(pg, 'set-done-1', 200), f'{size} a checked set can be checked again')
             await tap(pg, 'set-weight-more-1'); ok((await rows_text(pg))[0].startswith('140 lb') and await checked_count(pg) == 1, f'{size} correcting a checked set')
-            await tap(pg, 'set-close-1')
+            await tap(pg, 'sets-for')
 
             # 8 One fewer and one more set; a removed checked set comes back as it was
             n = len(await rows_text(pg))

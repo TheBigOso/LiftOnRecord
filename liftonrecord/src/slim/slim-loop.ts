@@ -38,6 +38,7 @@ export type SlimArea =
   | 'exerciseComments'
   | 'exercisePicked'
   | 'exerciseLogBar'
+  | 'exerciseCloseSet'
   | 'finishRecords'
   | 'finishNote'
   | 'finishShare'
@@ -84,6 +85,8 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   exercisePicked: true,
   /** The phone's bar that came up while scrolling: Log set, "All 4 sets done" and Next (GYM-355). */
   exerciseLogBar: true,
+  /** "Close set 5" on an open set: tapping away closes it (Ryan, 2026-12-26, GYM-382). */
+  exerciseCloseSet: true,
   // Five parts of the page after Finish (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog
   // ticket. Stats opened any other way keeps Where you left off and Not trained lately.
   /** Records: the new bests this workout set (GYM-335). */

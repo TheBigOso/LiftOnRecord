@@ -77,15 +77,18 @@ async def run(size, reps, shots):
             done = [await numbers(n) for n in (1, 2, 3)]
             ok(done == ['115 lb × 20', '120 lb × 20', '100 lb × 10'], f'{size} the done sets read {done}')
 
+            # Add a set, under the last one (GYM-383)
+            await tap('sets-add-below')
+            ok(await numbers(5) == await numbers(4) and not await is_open(5), f'{size} Add a set gave {await numbers(5)}, open {await is_open(5)}')
+            ok(not await seen('set-close-4').count(), f'{size} Close set shows (GYM-382)')
             # Finished, closed, opened, picked again: the three done sets come back one by one (GYM-376)
             await to_last_exercise(pg); await tap('finish-workout'); await pg.wait_for_timeout(1200)
             await pg.goto(f'{BASE}/?save=on&noAds=1', wait_until='networkidle'); await pg.wait_for_timeout(500)
             await pg.locator('[data-testid="main-muscle"]').locator('visible=true').first.click(); await pg.wait_for_timeout(400)
             await pg.locator('[data-testid="group-Shoulders"]').locator('visible=true').first.click(); await pg.wait_for_timeout(200)
             await pg.locator('[data-testid="next-pick"]').locator('visible=true').first.click(); await pg.wait_for_timeout(700)
-            find = pg.locator('[data-testid="screen-4"] input').locator('visible=true').first
-            await find.fill('dumbbell lateral raise'); await pg.wait_for_timeout(700)
-            await pg.locator(f'[data-testid="screen-4"] [data-testid="ex-pick-{FIRST}"]').locator('visible=true').first.click(); await pg.wait_for_timeout(300)
+            row = pg.locator(f'[data-testid="screen-4"] [data-testid="ex-pick-{FIRST}"]')
+            await row.locator('visible=true').first.click(); await pg.wait_for_timeout(300)
             await pg.locator('[data-testid="screen-4"] [data-testid="lets-go"]').locator('visible=true').first.click(); await pg.wait_for_timeout(800)
             n = await seen('sets-card').locator('[data-testid^="set-row-"]').count()
             again = [await numbers(i + 1) for i in range(n)]

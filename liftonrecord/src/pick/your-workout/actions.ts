@@ -9,6 +9,7 @@ import { screens } from '@/shell/routes';
 import { setPicked } from '@/pick/picks';
 import { getSession, setSession, type Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, setsFor, type PlannedSet, type TodayWorkout } from '@/state/today-workout';
+import { lastFinished } from '@/workout/sets';
 import { finishWorkout } from '@/workout/store';
 
 import { lastTimeFor, resize, toStandard } from './numbers';
@@ -19,7 +20,8 @@ import { getView, setView } from './store';
  * from useTodayWorkout, so the React Compiler sees the record as an input and does not keep an old answer.
  */
 export function rowsFor(id: string, history: HistoryEntry[], workout: TodayWorkout = getTodayWorkout()): PlannedSet[] {
-  return setsFor(id, lastTimeFor(history, id, workout.units), workout);
+  // The workouts finished on this device first, set by set (GYM-376), the same as the Workout page.
+  return setsFor(id, lastFinished(workout.finished, id) ?? lastTimeFor(history, id, workout.units), workout);
 }
 
 function writeRows(id: string, rows: PlannedSet[]) {

@@ -79,7 +79,8 @@ export function useExerciseSwipe({
       onPanResponderGrant: () => latest.current.begin(),
       onPanResponderMove: (_event, g) => latest.current.move(g.dx),
       onPanResponderRelease: (_event, g) => latest.current.end(g.dx, g.vx),
-      onPanResponderTerminate: () => latest.current.cancel(),
+      // Taken over by the page's own scrolling: what was swiped so far still counts (GYM-381).
+      onPanResponderTerminate: (_event, g) => latest.current.end(g.dx, g.vx),
       onPanResponderTerminationRequest: () => false,
     })
   );

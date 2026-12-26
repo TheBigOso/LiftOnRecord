@@ -234,7 +234,8 @@ async def run(size, reps, shots):
             taken = [f'ex-pick-{i}' for i in IDS]
             fresh = next(t for t in [await rows.nth(i).get_attribute('data-testid') for i in range(await rows.count())] if t not in taken)
             await pg.locator(f'[data-testid="screen-4"] [data-testid="{fresh}"]').locator('visible=true').first.click(); await pg.wait_for_timeout(300)
-            await pg.locator('[data-testid="screen-4"] [data-testid="lets-go"]').locator('visible=true').first.click(); await pg.wait_for_timeout(700)
+            await pg.locator('[data-testid="screen-4"] [data-testid="lets-go"]').locator('visible=true').first.click(); await pg.wait_for_timeout(400)
+            await pg.locator('[data-testid="screen-4"] [data-testid="start-ask-add"]').locator('visible=true').first.click(); await pg.wait_for_timeout(700)
             ok((await count()).endswith('of 4'), f'{size} the added exercise is not in the workout: {await count()}')
             while not (await count()).startswith('Exercise 3 '): await pg.click(T('strip-next')); await pg.wait_for_timeout(400)
             ok(await shown(T('sets-next')) and not await shown(T('sets-add')) and not await shown(T('finish-workout')), f'{size} the third exercise still ends the workout')

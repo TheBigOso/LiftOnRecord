@@ -138,6 +138,15 @@ export function SetsCard({
     setMessage(comeBack ? `Set ${result.index + 1} is back exactly as it was.` : `Set ${result.index + 1} added.`);
   };
 
+  // Add a set, under the last one (Ryan, 2026-12-26, GYM-383): the same as plus, and with every other set done it opens.
+  const addBelow = () => {
+    more();
+    if (upNext === -1 && setCount(rows) + 1 <= 10) {
+      setOpen(rows[rows.length - 1]?.half ? rows.length - 1 : rows.length);
+      setTypeIn(false);
+    }
+  };
+
   const commitCount = () => {
     if (countDraft === null) return;
     const parsed = parseCount(countDraft);
@@ -246,6 +255,7 @@ export function SetsCard({
             onMessage={setMessage}
           />
         ))}
+        <Button label="Add a set" variant="secondary" testID="sets-add-below" onPress={addBelow} />
       </View>
 
       {/* Only once every set is checked (Ryan, 2026-12-23, GYM-356). Before that, Previous, Next and swiping move on. */}
@@ -410,10 +420,11 @@ function SetRow({
               moreLabel="More reps"
             />
           </View>
-          <View style={styles.editorButtons}>
+          {row.done && areaHidden('exerciseCloseSet') ? null : <View style={styles.editorButtons}>
             {!row.done ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
-            <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />
-          </View>
+            {/* Hidden (GYM-382): one line in src/slim/slim-loop.ts brings it back. */}
+            {areaHidden('exerciseCloseSet') ? null : <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />}
+          </View>}
         </View>
       ) : null}
     </View>
