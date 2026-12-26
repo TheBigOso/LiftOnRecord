@@ -76,9 +76,13 @@ After the solid star, the merge of main and the typed-weight fix, workout, check
 - `check-workout-top.py` had only run at phone size. On tablet and desktop its swipe started on the 3D figure, which turns the figure instead. It now swipes across the sets there.
 - That turned up a small bug: on a computer, a mouse swipe that started on a picture or an icon did nothing, because the browser dragged the picture. Fixed in `use-exercise-swipe.ts`. Phones were not affected.
 - Every check above, and the gate, passed once at phone, tablet and desktop.
-- Full 10 runs: TENRUNS
+- The independent check found that Add more exercises opened an empty list when the app had been closed and opened mid-workout, because the chosen muscle groups are not kept. It now opens on the groups of the exercises already picked (`navigate.ts`, [picture](add-more-reopened-phone.png)). A chosen group with nothing picked from it is not remembered.
+- `check-save-on-device.py` could not repeat: each repeat left a workout going, so the app asked about it. Each repeat now starts on a clean device. Main's copy stopped the same way.
+- Full 10 runs: all 19 checks and the gate pass 10 of 10, the ones with sizes at phone, tablet and desktop. The gate, workout-top, save-on-device, pick-top, find-box and exercise-order ran on the final code. RERUNS
+- Independent validation: [PASS on web](../../validation/GYM-349.md). Not on a real phone.
 
 ## Not done yet
+- Found by the independent check, and already on main: dragging the 3D figure does not turn it properly in a desktop browser. It needs its own ticket.
 - GYM-353: on an Android 14 emulator the star already turned orange in main, so Ryan's bug was not reproduced. "On" was only a thin outline; it is now solid, and he should see on his Pixel whether that settles it.
 - An earlier emulator run on this branch, phone size, was 8 of 8: star, swipe and its end stops, scrolling, Finish workout and the keyboard, and a typed 45 lb kept. It has not been repeated since the merge of main.
 - No iPhone, Edge or Safari run.
