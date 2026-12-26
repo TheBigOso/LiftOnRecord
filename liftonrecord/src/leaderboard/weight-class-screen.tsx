@@ -9,7 +9,7 @@ import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from '@/components/icon';
+import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useGoBack, useOpenGoPro } from '@/shell/navigate';
@@ -142,7 +142,7 @@ export function WeightClassScreen() {
                       testID={`wc-star-${top}`}
                       onPress={() => setLeaderboard({ starredClasses: toggledNumber(getLeaderboard().starredClasses, top) })}
                       style={({ pressed }) => [styles.star, pressed && shared.pressed]}>
-                      <Icon name="star" size={22} color={star ? colors.accent : colors.textMuted} />
+                      <Star on={star} size={22} />
                     </Pressable>
                   </View>
                 );

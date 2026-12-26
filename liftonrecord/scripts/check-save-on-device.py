@@ -260,7 +260,7 @@ async def run(size, reps, shots):
             # ---- 1 a finished workout, and its day in the Home calendar, survive closing the app -------------
             ids = await pick_and_start(pg, 2)
             await log_set(pg, '135', '8')
-            await tap(pg, 'sets-next', W)
+            await tap(pg, 'strip-next', W)
             await pg.wait_for_timeout(300)
             await log_set(pg, '95', '12')
             await tap(pg, 'finish-workout', W)

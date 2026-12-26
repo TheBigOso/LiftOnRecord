@@ -5,8 +5,8 @@
  * set so One more set brings it back exactly as it was.
  */
 
-import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
@@ -90,6 +90,13 @@ export function SetsCard({
   const moved = done.reduce((sum, row) => sum + row.weight * row.reps, 0);
 
   const save = (next: PlannedSet[]) => saveRows(id, next);
+
+  // Closing Android's keyboard with its own button leaves the box "being typed in", and a typed count was not used.
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const hidden = Keyboard.addListener('keyboardDidHide', () => Keyboard.dismiss());
+    return () => hidden.remove();
+  }, []);
 
   const fewer = () => {
     const result = removeOne(rows);
@@ -219,7 +226,8 @@ export function SetsCard({
         ))}
       </View>
 
-      {nextName ? (
+      {/* Only once every set is checked (Ryan, 2026-12-23, GYM-356). Before that, Previous, Next and swiping move on. */}
+      {upNext !== -1 ? null : nextName ? (
         <Button label={`Next: ${nextName}`} variant="primary" testID="sets-next" onPress={onNext} lines={3} />
       ) : inProgress ? (
         <Button label="Finish: see your stats" variant="primary" testID="sets-finish" onPress={onFinish} lines={2} />
@@ -379,6 +387,30 @@ function NumberLine({
   moreLabel: string;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  // Going into the box or typing clears the old line, so a refusal never sits over a good number (GYM-283 validation,
+  // problem 1). Not on leaving it: the page then moved up under a finger already on "Set 2 done", and the tap was
+  // lost (GYM-355).
+  // A good number counts as it is typed: on Android neither closing the keyboard nor tapping "Set 1 done" leaves the
+  // box, so a number kept until then was lost. Nothing typed, or a refused number, puts back the one before.
+  const before = useRef(value);
+  const typeNumber = (typed: string) => {
+    if (draft === null) before.current = value;
+    onMessage('');
+    setDraft(typed);
+    const parsed = parse(typed);
+    const next = parsed && 'value' in parsed ? parsed.value : before.current;
+    if (next !== value) onValue(next);
+  };
+  const enter = () => {
+    before.current = value;
+    onMessage('');
+    setDraft(String(value));
+  };
+  // Plus and minus go on from the saved number, also while the box is still being typed in.
+  const step = (direction: 1 | -1) => {
+    setDraft(null);
+    onStep(direction);
+  };
   const commit = () => {
     if (draft === null) return;
     const parsed = parse(draft);
@@ -388,21 +420,19 @@ function NumberLine({
       onMessage(parsed.error);
       return;
     }
-    // An accepted number clears the old line, so a refusal message never sits over a good number (GYM-283 validation, problem 1).
-    onMessage('');
     onValue(parsed.value);
   };
   return (
     <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
       <Text style={[type.label, styles.numberLabel]}>{label}</Text>
       <View style={styles.numberControls}>
-        <StepButton sign="-" label={lessLabel} testID={`set-${what}-less-${index + 1}`} onPress={() => onStep(-1)} />
+        <StepButton sign="-" label={lessLabel} testID={`set-${what}-less-${index + 1}`} onPress={() => step(-1)} />
         <TextInput
           accessibilityLabel={`${label}, set ${index + 1}`}
           testID={`set-${what}-${index + 1}`}
           value={draft ?? String(value)}
-          onChangeText={setDraft}
-          onFocus={() => setDraft(String(value))}
+          onChangeText={typeNumber}
+          onFocus={enter}
           onBlur={commit}
           onSubmitEditing={commit}
           inputMode="decimal"
@@ -410,7 +440,7 @@ function NumberLine({
           selectTextOnFocus
           style={styles.numberBox}
         />
-        <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => onStep(1)} />
+        <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => step(1)} />
       </View>
     </View>
   );
@@ -445,8 +475,9 @@ const styles = StyleSheet.create({
   rowOpen: { backgroundColor: '#202020' },
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 10, paddingVertical: 6, minHeight: touchTarget },
   check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
-  checkOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  checkMark: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.onAccent },
+  // Green once the set is done (Ryan, 2026-12-23, GYM-354).
+  checkOn: { backgroundColor: colors.done, borderColor: colors.done },
+  checkMark: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.background },
   checkNumber: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.accent },
   setLabel: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.accent },
   setNumbers: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.text },

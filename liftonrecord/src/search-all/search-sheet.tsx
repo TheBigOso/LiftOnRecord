@@ -10,7 +10,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
-import { Icon } from '@/components/icon';
+import { Icon, Star } from '@/components/icon';
 import type { TextFieldHandle } from '@/components/text-field';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
@@ -73,7 +73,7 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
         testID={`sa-star-${exercise.id}`}
         onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, exercise.id) })}
         style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-        <Icon name="star" size={22} color={starred ? colors.accent : colors.textMuted} />
+        <Star on={starred} size={22} />
       </Pressable>
     </View>
   );

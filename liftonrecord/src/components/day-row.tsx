@@ -14,6 +14,7 @@ export function DayRow({
   onChange,
   onBack,
   testID,
+  plain,
 }: {
   /** Today's muscles in words, from todayPlanLine. */
   line: string;
@@ -24,9 +25,11 @@ export function DayRow({
   onBack: () => void;
   /** The row's id; its parts add -line, -change and -back. */
   testID: string;
+  /** No box around the row, so the words read as text and only the button looks like one (GYM-351). */
+  plain?: boolean;
 }) {
   return (
-    <View style={styles.row} testID={testID}>
+    <View style={[styles.row, plain && styles.rowPlain]} testID={testID}>
       {/* No line limit, so all nine muscle groups read in full on the narrowest phone (GYM-281). */}
       <Text style={styles.line} testID={`${testID}-line`} accessibilityRole="header">
         {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
@@ -68,6 +71,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
+  rowPlain: { paddingLeft: 0, paddingRight: 0, borderWidth: 0, backgroundColor: 'transparent' },
   line: { flex: 1, minWidth: 0, fontFamily: fonts.bodyBold, fontSize: 16, color: colors.text },
   prefix: { color: colors.accent },
   button: {

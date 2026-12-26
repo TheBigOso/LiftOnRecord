@@ -27,6 +27,8 @@ export type Bar = {
   spoken: string;
   /** Set on any bar to mark today's bar(s) orange and draw the rest grey (GYM-61.2). */
   highlight?: boolean;
+  /** Nothing logged here: the label stays and no bar is drawn (GYM-358). */
+  blank?: boolean;
 };
 
 const HEIGHT = 150;
@@ -155,7 +157,7 @@ export function BarChart({
               return (
                 <View
                   key={bar.key}
-                  style={styles.column}
+                  style={[styles.column, bars.length > 20 && styles.columnThin]}
                   testID={`${testID}-bar`}
                   aria-label={marking ? bar.spoken : spokenWithTone(bar.spoken, tones[index], split)}>
                   <Text numberOfLines={1} style={[styles.value, latest && styles.valueLatest]} testID={`${testID}-value`}>
@@ -163,7 +165,7 @@ export function BarChart({
                   </Text>
                   <View
                     testID={marking && bar.highlight ? `${testID}-bar-today` : `${testID}-bar-fill`}
-                    style={[styles.bar, older && styles.barOlder, { height: Math.max(2, (bar.value / max) * (HEIGHT - 28)) }]}
+                    style={[styles.bar, older && styles.barOlder, { height: bar.blank ? 0 : Math.max(2, (bar.value / max) * (HEIGHT - 28)) }]}
                   />
                 </View>
               );
@@ -201,6 +203,8 @@ const styles = StyleSheet.create({
   lineBand: { height: LINE_BAND },
   plot: { height: HEIGHT, flexDirection: 'row', alignItems: 'flex-end', borderBottomWidth: 1, borderBottomColor: colors.line },
   column: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'flex-end', gap: 2, paddingHorizontal: 3 },
+  // Many bars: no space of their own, or they would have no width left (GYM-358).
+  columnThin: { paddingHorizontal: 0 },
   value: { fontFamily: fonts.bodySemiBold, fontSize: textSize.label, color: colors.textMuted, maxWidth: '100%' },
   valueLatest: { fontFamily: fonts.bodyBold, color: colors.text },
   bar: { width: '70%', maxWidth: 48, borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: colors.accent },

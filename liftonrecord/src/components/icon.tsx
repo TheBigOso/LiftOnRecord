@@ -19,12 +19,18 @@ const sources = {
   shield: require('@/assets/icons/shield.svg'),
   social: require('@/assets/icons/social.svg'),
   star: require('@/assets/icons/star.svg'),
+  starOn: require('@/assets/icons/star-on.svg'),
   trophy: require('@/assets/icons/trophy.svg'),
   user: require('@/assets/icons/user.svg'),
   workout: require('@/assets/icons/workout.svg'),
 } as const;
 
 export type IconName = keyof typeof sources;
+
+/** The star of something you can star: solid orange when it is on (Ryan, 2026-12-25, GYM-353), an outline when not. */
+export function Star({ on, size, offColor = colors.textMuted }: { on: boolean; size: number; offColor?: string }) {
+  return <Icon name={on ? 'starOn' : 'star'} size={size} color={on ? colors.accent : offColor} />;
+}
 
 export function Icon({
   name,
@@ -36,7 +42,10 @@ export function Icon({
   color?: string;
 }) {
   return (
+    // A new image for each color: on Android a drawn icon may keep its old color when only the tint changes.
+    // A precaution from reading expo-image; build 1.1's star worked on the emulator (GYM-353).
     <Image
+      key={color}
       source={sources[name]}
       style={{ width: size, height: size }}
       tintColor={color}
