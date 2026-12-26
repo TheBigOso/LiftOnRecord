@@ -1,0 +1,9 @@
+{
+  "shots": [
+    { "name": "top", "path": "/workout?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row,dumbbell-floor-fly&selected=Chest,Back&noAds=1", "sizes": ["phone", "tablet", "desktop"], "settle": 2500 },
+    { "name": "one-set-done", "path": "/workout?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row,dumbbell-floor-fly&selected=Chest,Back&noAds=1", "sizes": ["phone", "tablet", "desktop"], "settle": 2500, "steps": [ {"click": "set-done-1"} ] },
+    { "name": "every-set-done", "path": "/workout?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row,dumbbell-floor-fly&selected=Chest,Back&noAds=1", "sizes": ["phone", "tablet", "desktop"], "settle": 2500, "steps": [ {"click": "set-done-1"}, {"click": "set-done-2"}, {"click": "set-done-3"}, {"click": "set-done-4"}, {"scroll": "sets-next"} ] },
+    { "name": "stats", "path": "/workout?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row,dumbbell-floor-fly&selected=Chest,Back&noAds=1", "sizes": ["phone", "tablet", "desktop"], "settle": 2500, "steps": [ {"scroll": "stats-chart"}, {"wait": 500} ] },
+    { "name": "swipe", "path": "/workout?workout=1&exercises=barbell-bench-press,dumbbell-pendlay-row,dumbbell-floor-fly&selected=Chest,Back&noAds=1", "sizes": ["phone", "tablet", "desktop"], "settle": 2500, "record": true, "steps": [ {"drag": ["set-2", -160], "wait": 1200}, {"drag": ["set-2", -160], "wait": 1200}, {"drag": ["set-2", -160], "wait": 1200}, {"drag": ["set-2", 160], "wait": 1200} ] }
+  ]
+}

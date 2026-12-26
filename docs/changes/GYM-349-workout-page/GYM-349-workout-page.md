@@ -22,12 +22,47 @@ Nothing is deleted: the hidden parts are `exercisePicked` and `exerciseLogBar` i
 ## Why
 Ryan, by voice on 2026-12-23, trying build 1.1 on the Pixel. His words are in each ticket.
 
-## Screenshots (phone, 390 wide, after)
-![](after-phone.jpg)
+## Screenshots
+Each picture shows before, after, and the differences in orange.
+
+**Top of the page**
+
+![Top of the page, phone](top-before-after-changed-phone.jpg)
+
+![Top of the page, tablet](top-before-after-changed-tablet.jpg)
+
+![Top of the page, desktop](top-before-after-changed-desktop.jpg)
+
+**One set done**
+
+![One set done, phone](one-set-done-before-after-changed-phone.jpg)
+
+![One set done, tablet](one-set-done-before-after-changed-tablet.jpg)
+
+![One set done, desktop](one-set-done-before-after-changed-desktop.jpg)
+
+**Every set done**
+
+![Every set done, phone](every-set-done-before-after-changed-phone.jpg)
+
+![Every set done, tablet](every-set-done-before-after-changed-tablet.jpg)
+
+![Every set done, desktop](every-set-done-before-after-changed-desktop.jpg)
+
+**Your stats**
+
+![Your stats, phone](stats-before-after-changed-phone.jpg)
+
+![Your stats, tablet](stats-before-after-changed-tablet.jpg)
+
+![Your stats, desktop](stats-before-after-changed-desktop.jpg)
+
+**The solid star on Pick exercises**
 
 ![](solid-star-phone.jpg)
 
-The page before is the right side of [GYM-343's picture](../GYM-343-compact-workout-page/before-after-phone.jpg).
+## Recording
+Swiping on to the last exercise, the tug at the end, and back: [phone](swipe-phone.mp4), [tablet](swipe-tablet.mp4), [desktop](swipe-desktop.mp4). `shots.json` lists the steps.
 
 ## How it was tested (phone, one run each)
 New: `check-workout-top.py`, also at 320 wide. All pass: exercise-order, workout, finish, joining, slim, back, nav, find-box, save-on-device, your-workout, straight-to-workout, pick-top, today-plan, stats-server, model-turn, back-trail and a11y. workout and your-workout were corrected and run again; the last wording change in the sets card came after the other runs. TypeScript and lint are clean.
@@ -36,10 +71,17 @@ Checks that changed with the page: workout, finish, joining, slim, back, save-on
 
 After the solid star, the merge of main and the typed-weight fix, workout, check-workout-top, pick-top and slim ran again and pass; the others have not run on the merged branch.
 
+## Before the merge (2026-12-25)
+- main was merged in, with the core loop gate (GYM-368). GYM-363 left the gate's list of known bugs, so the gate now fails if a typed weight is lost again.
+- `check-workout-top.py` had only run at phone size. On tablet and desktop its swipe started on the 3D figure, which turns the figure instead. It now swipes across the sets there.
+- That turned up a small bug: on a computer, a mouse swipe that started on a picture or an icon did nothing, because the browser dragged the picture. Fixed in `use-exercise-swipe.ts`. Phones were not affected.
+- Every check above, and the gate, passed once at phone, tablet and desktop.
+- Full 10 runs: TENRUNS
+
 ## Not done yet
-- Owed before the merge: tablet and desktop checks, the full 10 runs, proof at all three sizes with highlighted diffs and a recording, and the independent validation.
 - GYM-353: on an Android 14 emulator the star already turned orange in main, so Ryan's bug was not reproduced. "On" was only a thin outline; it is now solid, and he should see on his Pixel whether that settles it.
-- The same emulator run on this branch, phone size, 8 of 8: star, swipe and its end stops, scrolling, Finish workout and the keyboard, and a typed 45 lb kept. Main loses the typed weight there (GYM-363).
+- An earlier emulator run on this branch, phone size, was 8 of 8: star, swipe and its end stops, scrolling, Finish workout and the keyboard, and a typed 45 lb kept. It has not been repeated since the merge of main.
+- No iPhone, Edge or Safari run.
 - The mockups still show the old page.
 - `src/hooks/use-keyboard-open.ts` is the same file as on `claude/gym-360-keyboard`.
 
