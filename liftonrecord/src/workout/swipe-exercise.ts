@@ -39,7 +39,9 @@ export function swipeOffset(dx: number, index: number, count: number): number {
 export function swipeStep(dx: number, speed: number, width: number, index: number, count: number): 1 | -1 | 0 {
   const step = direction(dx);
   if (dx === 0 || !exists(index, count, step)) return 0;
-  const far = Math.abs(dx) >= Math.min(50, width * 0.13);
+  // A short drag flicked back the other way at the end was taken back.
+  const takenBack = Math.abs(dx) < 90 && Math.abs(speed) > 0.4 && Math.sign(speed) !== Math.sign(dx);
+  const far = Math.abs(dx) >= Math.min(50, width * 0.13) && !takenBack;
   const flick = Math.abs(dx) >= 18 && Math.abs(speed) > 0.2 && Math.sign(speed) === Math.sign(dx);
   return far || flick ? step : 0;
 }

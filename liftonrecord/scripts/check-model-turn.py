@@ -1,5 +1,5 @@
 """Runs the drag-to-turn (GYM-52.1) and swipe-between-exercises (GYM-349) unit tests: compiles turn.test.ts and
-swipe-exercise.test.ts in src/workout, and what they import, to plain
+swipe-exercise.test.ts in src/workout, and sets.test.ts (last time, set by set, GYM-376), and what they import, to plain
 JavaScript in a temporary folder and runs the test with `node --test`, `times` times (default 10, per GYM-100).
 
 Usage (from liftonrecord/):  python3 scripts/check-model-turn.py [times]
@@ -9,7 +9,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-TESTS = ['turn', 'swipe-exercise']
+TESTS = ['turn', 'swipe-exercise', 'sets']
 
 
 def main():

@@ -1,0 +1,38 @@
+# GYM-373 to GYM-384: the Workout page after Ryan's notes from build 1.3
+
+**Tickets:** GYM-373 to GYM-384 (issues 1107 to 1118) · **Skill lane:** `skill:expo-app` · **Branch:** `claude/gym-373-workout-page-december-26`
+**Date:** 2026-12-26
+
+## What changed
+- **GYM-373** The orange button after the last set says Add workout and opens the exercise list for the same workout.
+- **GYM-374** Finish workout shows on the last exercise only.
+- **GYM-375** The open set and its button move above the Android keyboard.
+- **GYM-376** Each set starts with its own weight and reps from last time. With no last time, a set just done fills in the ones after it.
+- **GYM-377, GYM-382** Tapping away closes the open set, so the Close set button is hidden.
+- **GYM-378** Tapping a set puts the cursor in its weight with the keyboard up.
+- **GYM-379, GYM-380** Tapping the 3D model plays or pauses it, with a switch in Workout settings.
+- **GYM-381** Shorter, quicker and slightly slanted swipes move to the next exercise.
+- **GYM-383** Add a set, under the last set.
+- **GYM-384** The count of sets says "Number of sets" and has its own look.
+
+## Pictures (phone)
+| Opening | A set being typed in | Tapped away |
+|---|---|---|
+| ![](0-top-phone.png) | ![](1-typing-phone.png) | ![](2-closed-phone.png) |
+
+| Set 1 fills in the rest | The next workout | Last exercise, all done |
+|---|---|---|
+| ![](3-filled-in-phone.png) | ![](4-next-time-phone.png) | ![](7-last-exercise-done-phone.png) |
+
+| 3D model playing after a tap | The switch in Workout settings |
+|---|---|
+| ![](5-model-playing-phone.png) | ![](6-setting-phone.png) |
+
+## How it was tested
+- One run each at phone size in Chrome: set rows (new, `scripts/check-set-rows.py`), workout top, workout, finish, joining, slim, saving on the device, your workout, straight to workout, workout settings, core loop, accessibility, navigation, back and exercise order.
+- Unit tests for the swipe rules and for last time, set by set: `scripts/check-model-turn.py`.
+- Android emulator: ANDROID_RESULT
+
+## Not done
+- Tablet, desktop, the full 10 runs, the independent validation, Steve's review and the mockups. They come before the merge.
+- iPhone has not been tried.
