@@ -53,7 +53,7 @@ def tap(want, **k):
         now = nodes(); again = next((x for r, t, x in now if r == rid or (not rid and t == text)), None)
         tops = [x[1] for r, t, x in now if r in BARS and x[1] > 700] if rid not in BARS + ('stats-done', 'sets-gear') and not rid.startswith('main-') else []
         if again == b and (not tops or b[3] < min(tops) - 12): break
-        if again and tops and again[3] >= min(tops) - 12: sh('shell', 'input', 'swipe', '540', '1300', '540', '1000', '600')
+        if again and tops and again[3] >= min(tops) - 12: sh('shell', 'input', 'swipe', '22', '1500', '22', '900', '400')
         time.sleep(1.2); rid, text, b = find(want)
     print('at', b, 'bars from', tops)
     if 1: sh('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); print('tapped', rid or text); time.sleep(2.5)
