@@ -5792,3 +5792,28 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-368.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-368.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-370 Bug: the installed Android app closes when the Exercise page opens
+**Layer:** 0 (setup)
+**Skills:** `skill:devops`, `skill:3d-player`, `skill:qa`
+**Storyboard step:** 5 (Exercise)
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, trying the Android download on his phone): "After I press let's go to the workout, the app shuts down and closes."
+- Cause: an installable Android build runs R8, which removes code it thinks nobody uses. expo-gl, which draws the 3D figure, ships no rules for R8. `GLView`'s constructor and `GLContext.flush()` are only found by name, so they were removed. Expo Go does not run R8, so it never showed there.
+- How to build it: `liftonrecord/plugins/with-3d-view-kept.js` adds one rule to the Android project, `-keep class expo.modules.gl.** { *; }`. `app.json` lists the plugin.
+- Open point: whether a walk on an installable Android build should run before every release. Today it runs only on the branch `claude/android-test-download`.
+**Testing**
+- On an installable (release) build: pick two exercises, Let's go to the workout, and the page stays open.
+- The 3D figure is drawn, and swiping to the next exercise draws the next one.
+- A star, a typed weight with the keyboard closed first, and Finish workout.
+**Function review** (each is checked before release, per GYM-80)
+- The rule is in `android/app/proguard-rules.pro` after `npx expo prebuild`.
+**Acceptance**
+- [ ] Does the Workout page open and stay open on Ryan's phone?
+- [ ] Does the 3D figure play there?
+- [ ] Nothing in this ticket ships to production until GYM-370.1 has passed.
+**Skill tasks**
+- [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-370.2 Function review: go through each function review line and record the result.
