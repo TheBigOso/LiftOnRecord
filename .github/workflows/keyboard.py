@@ -95,13 +95,22 @@ def keyboard_top():
     m = re.findall(r'type=ime[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', sh('shell', 'dumpsys', 'window'))
     tops = [int(t[1]) for t in m if int(t[3]) > int(t[1])]
     return min(tops) if tops else None
+def close_keyboard():
+    """The phone's own way: Back closes the keyboard and nothing else."""
+    if 'mInputShown=true' in sh('shell', 'dumpsys', 'input_method'): sh('shell', 'input', 'keyevent', '4')
+    time.sleep(2)
 def box(want): return next((b for r, t, b in nodes() if r == want), None)
 last = 4
 for n in (last, 1):
     r = f'set-weight-{n}'
     if box(r) is None: tap(f'set-{n}', scroll=(n == last)); time.sleep(1)
+    for _ in range(6):  # as low as it goes with its weight box still in sight, like Ryan's picture
+        b = box(f'set-weight-{n}'); 
+        if b is None or b[3] > 1700: break
+        sh('shell', 'input', 'swipe', '22', '900', '22', '1150', '500'); time.sleep(1.5)
+    print(f'set {n} starts with its weight box at', box(f'set-weight-{n}'))
     for what in ('weight', 'reps'):
-        find(f'set-{what}-{n}', scroll=True); tap(f'set-{what}-{n}'); time.sleep(2)
+        tap(f'set-{what}-{n}'); time.sleep(2)
         top = keyboard_top(); b, d = box(f'set-{what}-{n}'), box(f'set-done-{n}'); print(f'set {n} {what}: keyboard top {top}, box {b}, done {d}')
         ok(top is not None, f'set {n} {what}: the real keyboard is up')
         if top:
@@ -114,7 +123,7 @@ for n in (last, 1):
         sh('shell', 'input', 'tap', str((d[0] + d[2]) // 2), str((d[1] + d[3]) // 2)); time.sleep(2.5)
         got = text(f'set-numbers-{n}'); print('after one tap on Set done:', got, '| boxes open:', box(f'set-done-{n}'))
         ok(box(f'set-done-{n}') is None and '145' in (got or ''), f'set {n}: one tap on Set done, keyboard still up, logs 145')
-    sh('shell', 'input', 'keyevent', '111'); time.sleep(1.5); 
+    close_keyboard()
     if n == last:
         for _ in range(4): sh('shell', 'input', 'swipe', '540', '900', '540', '1900', '200')
 shot('keyboard-down'); ok(box('finish-workout') is not None, 'Finish workout is back when the keyboard is down')
@@ -126,9 +135,9 @@ for _ in range(4): sh('shell', 'input', 'swipe', '540', '900', '540', '1900', '2
 time.sleep(1); tap('sets-gear'); time.sleep(2); g = [r for r in ids() if r.startswith('standard-')]; print('gear panel', g)
 v = next((r for r in g if r in ('standard-reps-value', 'standard-reps-box', 'standard-reps-number', 'standard-reps')), None)
 if v: tap(v); check(v, 'gear panel reps')
-sh('shell', 'input', 'keyevent', '111'); time.sleep(1.5); tap('standard-done')
-sh('shell', 'input', 'keyevent', '111'); tap('finish-workout'); time.sleep(5)
+close_keyboard(); tap('standard-done')
+tap('finish-workout'); time.sleep(5)
 tap('stats-save-name', scroll=True); check('stats-save-name', 'workout name')
 sh('shell', 'input', 'text', 'ChestDay'); time.sleep(1); ok('ChestDay' in (text('stats-save-name') or ''), 'the workout name takes what is typed')
-sh('shell', 'input', 'keyevent', '111'); time.sleep(2); ok(box('bottom-bar') is not None and box('stats-reopen') is not None, 'the bottom buttons are back when the keyboard is down')
+close_keyboard(); ok(box('bottom-bar') is not None and box('stats-reopen') is not None, 'the bottom buttons are back when the keyboard is down')
 print('FAILED: ' + '; '.join(bad) if bad else 'ALL PASSED'); sys.exit(1 if bad else 0)
