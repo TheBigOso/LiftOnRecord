@@ -698,3 +698,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - The Search and filters bar becomes the search box itself. Ryan: "The search where it says search and filter . The bar should be a search bar when you click on it it allows you to type and the filters alsobexplains and the + button will collapse it back  if you would like." "alsobexplains" is read as "also expands". The button is a + while closed and a minus while open (our choice). (GYM-371, #1105)
 - Muscles can be taken off the day on the page, and no muscle picked means every exercise. Ryan: "Sometimes I want to change up the workout I should be able to remove the chest back groups and click nothing to select everything." This replaces "Pick a muscle group first." (GYM-308). (GYM-372, #1106)
 - Ryan wants tickets named by their GitHub issue number: "should show the git ticket number".
+
+## 2026-12-26 (chat: the Android download)
+- Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
+- After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
