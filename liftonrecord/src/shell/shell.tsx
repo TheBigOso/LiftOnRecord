@@ -105,10 +105,12 @@ export function Shell({ children }: { children: ReactNode }) {
           {children}
         </Coverable>
         {/* Between the page and the bottom bar, so it never lies over a page's own bottom bar (GYM-92). */}
-        <Coverable covered={covered || isMenu}>
-          <ResumeBar />
-        </Coverable>
-        {/* Not while typing: it would sit on the keyboard and take the room the page needs (GYM-360). */}
+        {/* Neither bar while typing: they would sit on the keyboard and take the room the page needs (GYM-360). */}
+        {keyboardSpace === 0 && (
+          <Coverable covered={covered || isMenu}>
+            <ResumeBar />
+          </Coverable>
+        )}
         {size === 'phone' && keyboardSpace === 0 && <BottomBar {...frameProps} />}
       </View>
       {isMenu && <MenuOverlay screen={shown} part={shownPart} />}
