@@ -62,8 +62,15 @@ async def run(size, reps, shots):
                 return got
 
             async def sets_y(): return (await pg.locator(T('sets-card')).bounding_box())['y'] + 24
-            left = lambda y, mid=None: drag(w * .8, y, w * .3, y + 6, mid)
-            right = lambda y, mid=None: drag(w * .3, y, w * .8, y + 6, mid)
+            async def ends():
+                """Where a swipe starts and stops: across the sets, because on a wide screen the 3D figure is beside them."""
+                if size in ('phone', 'narrow'): return w * .3, w * .8
+                card = await pg.locator(T('sets-card')).bounding_box()
+                return card['x'] + card['width'] * .1, card['x'] + card['width'] * .9
+            async def left(y, mid=None):
+                a, z = await ends(); return await drag(z, y, a, y + 6, mid)
+            async def right(y, mid=None):
+                a, z = await ends(); return await drag(a, y, z, y + 6, mid)
 
             await pg.goto(f'{BASE}/workout?exercises={",".join(IDS)}&selected=Chest,Back&noAds=1', wait_until='networkidle')
             await pg.wait_for_timeout(700)
@@ -89,7 +96,7 @@ async def run(size, reps, shots):
             ok(0 < tug <= 36, f'{size} the tug at the first exercise is {tug}')
             ok(await count() == 'Exercise 1 of 3' and abs(await shift()) < 1, f'{size} swiping back from the first went to {await count()}')
             follow = await left(y, shift)
-            ok(follow < -w * .4, f'{size} the page does not follow the finger: {follow}')
+            a, z = await ends(); ok(follow < -(z - a) * .8, f'{size} the page does not follow the finger: {follow}')
             ok(await count() == 'Exercise 2 of 3' and abs(await shift()) < 1, f'{size} right to left went to {await count()}, page at {await shift()}')
             await left(await sets_y()); ok(await count() == 'Exercise 3 of 3', f'{size} a second swipe went to {await count()}')
             tug = await left(await sets_y(), shift)
@@ -108,7 +115,8 @@ async def run(size, reps, shots):
             ok((await pg.inner_text(T('set-numbers-1'))).startswith('185 lb'), f'{size} the typed weight became {await pg.inner_text(T("set-numbers-1"))}')
             # The mouse, on a computer
             y = await sets_y()
-            await pg.mouse.move(w * .8, y); await pg.mouse.down(); await pg.mouse.move(w * .3, y, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(700)
+            a, z = await ends()
+            await pg.mouse.move(z, y); await pg.mouse.down(); await pg.mouse.move(a, y, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(700)
             ok(await count() == 'Exercise 2 of 3', f'{size} a mouse drag went to {await count()}')
             await pg.click(T('strip-previous')); await pg.wait_for_timeout(300)
             # The 3D figure keeps its own drag

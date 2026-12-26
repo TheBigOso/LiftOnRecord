@@ -130,9 +130,13 @@ export function useExerciseSwipe({
       event.stopPropagation();
       event.preventDefault();
     };
+    // A mouse drag that starts on a picture would drag the picture instead, and the swipe would stop.
+    const onDragStart = (event: DragEvent) => event.preventDefault();
+    node.addEventListener('dragstart', onDragStart);
     node.addEventListener('pointerdown', onDown);
     node.addEventListener('click', onClick, true);
     return () => {
+      node.removeEventListener('dragstart', onDragStart);
       node.removeEventListener('pointerdown', onDown);
       node.removeEventListener('click', onClick, true);
     };
