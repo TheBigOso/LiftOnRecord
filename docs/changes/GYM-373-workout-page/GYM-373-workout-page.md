@@ -31,8 +31,9 @@
 ## How it was tested
 - One run each at phone size in Chrome: set rows (new, `scripts/check-set-rows.py`), workout top, workout, finish, joining, slim, saving on the device, your workout, straight to workout, workout settings, core loop, accessibility, navigation, back and exercise order.
 - Unit tests for the swipe rules and for last time, set by set: `scripts/check-model-turn.py`.
-- Android emulator: ANDROID_RESULT
+- Android emulator: still running when this was written.
 
 ## Not done
-- Tablet, desktop, the full 10 runs, the independent validation, Steve's review and the mockups. They come before the merge.
+- Tablet, desktop, the full 10 runs, the independent validation and Steve's review. They come before the merge.
+- The mockup's source (`design-source/mockup/gen/workout_now.py`) has the new page, but it has not been looked at in the canvas or published there yet.
 - iPhone has not been tried.
