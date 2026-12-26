@@ -111,7 +111,7 @@ for _ in range(30):
     if find('home-start-workout'): break
 start_pid = pid()
 tap('home-start-workout'); tap('group-Chest'); tap('next-pick')
-for i in range(3):
+for i in range(4):
     got = None
     for _ in range(8):
         got = next((a for a in nodes() if a.get('resource-id', '').startswith('ex-pick-') and a.get('checked') != 'true' and a.get('selected') != 'true'
@@ -123,39 +123,57 @@ for i in range(3):
     adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
 picks = [r[len('ex-pick-'):] for r in rows]
 print('picked', rows); rows.clear()
-for i in (0, 2):
-    a = find('ex-star-' + picks[i])
-    l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
-shot('picked'); tap('lets-go'); time.sleep(6); shot('workout')
-print('strip', strip())
-# Starred on the list (first and third), then shown here while moving between exercises
-listed = [(strip(), orange_star(), words('exercise-star'))]
-for button in ('strip-next', 'strip-next', 'strip-previous', 'strip-previous'):
-    tap(button, wait=2); listed.append((strip(), orange_star(), words('exercise-star')))
-print('LISTED', listed)
-ok(all((share > .01) == label.startswith('Remove') for _, share, label in listed) and {l.split()[0] for _, _, l in listed} == {'Add', 'Remove'}, f'the star matches what was starred on the list: {[(a, b) for a, b, _ in listed]}')
-# The star: off and on again, and it must look different each time.
-seen = [orange_star()]
-for i in range(3):
-    tap('exercise-star', wait=2); seen.append(orange_star())
-print('STAR orange share after each tap', seen, words('exercise-star'))
-ok(min(seen) >= 0 and all(abs(a - b) > .01 for a, b in zip(seen, seen[1:])), f'the star changes color on every tap: {seen}')
-# The swipe
+
+def keyboard_top():
+    """The top edge of the keyboard on screen, or None when it is closed."""
+    out = adb('shell', 'dumpsys', 'window')
+    for m in re.finditer(r'type=ime[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\][^\n]*?visible=true', out):
+        if int(m[4]) - int(m[2]) > 300: return int(m[2])
+    return None
+
+shot('picked'); tap('lets-go'); time.sleep(8); shot('workout')
 if find('workout-start'): tap('workout-start', must=False)
-first = strip()
-got = [first, swipe(900, 250, 'swipe-next'), swipe(900, 250, 'swipe-next-2'), swipe(900, 250, 'swipe-past-the-end'), swipe(250, 900, 'swipe-back')]
-ok(got == [f'Exercise {n} of 3' for n in (1, 2, 3, 3, 2)], f'swiping: {got}')
-adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '400'); time.sleep(1.5)
-ok(strip() in (None, 'Exercise 2 of 3'), 'scrolling does not change the exercise'); shot('scrolled')
-adb('shell', 'input', 'swipe', '540', '900', '540', '1700', '400'); time.sleep(1.5)
-# Typing a weight, then the done button
-if tap('set-weight-1', must=False, wait=2, low=1700):
-    adb('shell', 'input', 'text', '45'); time.sleep(1.5); shot('keyboard')
-    keys = 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method')
-    ok(not keys or not find('finish-workout'), f'Finish workout hides while the keyboard is up (keyboard up: {keys})')
-    adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
-    ok(find('finish-workout'), 'Finish workout is back when the keyboard goes')
-    tap('set-done-1', must=False, wait=2, low=1900); shot('set-1-done')
-    ok(find('Set 1 done.*|sets-message'), 'set 1 is done')
-    ok(find('45 lb × 10'), 'set 1 kept the typed 45 lb: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+print('strip', strip())
+# Ten short, quick swipes that slant, from different places (GYM-381)
+want, got, at = [], [], 1
+plan = [(-1, 820, 1500), (-1, 700, 1250), (-1, 1050, 1350), (1, 300, 1500), (1, 420, 1250), (1, 30, 1350), (-1, 760, 1700), (-1, 640, 1100), (1, 500, 1600), (-1, 900, 1300)]
+for side, x, y in plan:
+    dx = 150 * side
+    adb('shell', 'input', 'swipe', str(x), str(y), str(max(5, x + dx)), str(y + 90), '110'); time.sleep(3)
+    at += -side; want.append(f'Exercise {at} of 4'); got.append(strip())
+    if got[-1] != want[-1] and got[-1]: at = int(got[-1].split()[1])
+ok(got == want, f'ten short slanted swipes: {got}, expected {want}'); shot('swiped')
+before = strip()
+adb('shell', 'input', 'swipe', '540', '1500', '600', '900', '300'); time.sleep(2)
+adb('shell', 'input', 'swipe', '540', '900', '600', '1700', '300'); time.sleep(2)
+ok(strip() == before, f'scrolling does not change the exercise: {strip()}')
+# The lowest set: a tap goes to its weight with the keyboard up, and its button stays above the keyboard (GYM-375, GYM-378)
+tap('set-4', wait=4, low=2050)
+top = keyboard_top(); print('keyboard top', top); shot('set-4-keyboard')
+ok(top, 'the keyboard opens when set 4 is tapped')
+def clear(what):
+    a = find('set-done-4')
+    ok(a and top and a['b'][3] <= top and a['b'][3] - a['b'][1] > 90, f'{what}: Set 4 done at {a and a["b"]}, keyboard at {top}')
+clear('typing the weight')
+adb('shell', 'input', 'text', '95'); time.sleep(1.5); shot('typed-95')
+tap('set-reps-4', wait=3); clear('typing the reps')
+adb('shell', 'input', 'text', '12'); time.sleep(1.5); shot('typed-12')
+tap('set-done-4', wait=3)
+ok(find('95 lb × 12'), 'set 4 kept 95 lb x 12, done with one tap: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+# Tapping away closes the open set and the keyboard, and the number is kept (GYM-377)
+if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
+adb('shell', 'input', 'swipe', '540', '900', '540', '1900', '300'); time.sleep(2)
+if not find('set-editor-2'): tap('set-2', wait=3, low=1950)
+top = keyboard_top(); adb('shell', 'input', 'text', '60'); time.sleep(1.5)
+ok(find('set-editor-2|set-done-2'), 'set 2 is open')
+tap('sets-for|sets-count-label', wait=3); shot('tapped-away')
+ok(not find('set-done-2') and not find('set-done-1'), 'tapping away closed the set')
+ok(find('60 lb × 10'), 'the typed 60 lb is kept: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
+# The 3D model plays with a tap and pauses with a second one (GYM-379)
+if tap('model-drag', must=False, wait=3, low=1900):
+    said = [words('model-status')]; shot('model-tapped')
+    tap('model-drag', must=False, wait=3, low=1900); said.append(words('model-status'))
+    ok('playing' in (said[0] or '') and 'paused' in (said[1] or ''), f'tapping the model: {said}')
+else: ok(False, 'the 3D model is not there')
 finish(0 if rows and all(rows) else 1, f'{sum(rows)} of {len(rows)} right')
