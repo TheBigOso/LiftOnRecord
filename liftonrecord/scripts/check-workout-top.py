@@ -175,6 +175,10 @@ async def run(size, reps, shots):
 
             # Your stats on an exercise with no history (GYM-358)
             await pg.click(T('strip-previous')); await pg.wait_for_timeout(300)
+            week = await pg.locator('[data-testid="screen-5"] [data-testid="stats-chart-label"]').all_inner_texts()
+            ok(len(week) == 7 and week[6] == 'Today' and not any('reps' in d for d in week), f'{size} 7 days with nothing logged shows {week}')
+            ok(not await shown(T('stats-chart-empty')), f'{size} 7 days with nothing logged shows words, not a blank')
+            await pg.locator(T('your-stats')).scroll_into_view_if_needed(); await shot('3-stats-empty-week')
             for i in (1, 2):
                 await pg.fill(T(f'set-weight-{i}'), str(20 + 5 * i)); await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
             labels = lambda: pg.locator('[data-testid="screen-5"] [data-testid="stats-chart-label"]').all_inner_texts()
@@ -190,6 +194,14 @@ async def run(size, reps, shots):
                 ok(not await shown(T('sets-finish')), f'{size} Finish: see your stats shows before set {i} is done')
                 await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
             ok(await shown(T('sets-finish')), f'{size} no Finish: see your stats with every set done')
+            # It finishes the workout, and Undo on Stats reopens it with its sets (moved here from check-workout.py)
+            await pg.click(T('sets-finish')); await pg.wait_for_timeout(900)
+            ok(pg.url.split('?')[0].endswith('/stats'), f'{size} Finish: see your stats went to {pg.url}')
+            await pg.locator('[data-testid="stats-undo"]').locator('visible=true').first.click(); await pg.wait_for_timeout(900)
+            ok(await shown(T('finish-workout')), f'{size} Undo did not reopen the workout, at {pg.url}')
+            # With sets left it opens at the first exercise that has some; the last exercise still has every set done
+            while await count() != 'Exercise 3 of 3': await pg.click(T('strip-next')); await pg.wait_for_timeout(400)
+            ok(await shown(T('sets-finish')), f'{size} the sets of the last exercise were lost by Finish and Undo')
             # An exercise with history: one bar for every time it was done, more of them on a longer range
             await pg.click(T('strip-next')); await pg.wait_for_timeout(300)
             many = []

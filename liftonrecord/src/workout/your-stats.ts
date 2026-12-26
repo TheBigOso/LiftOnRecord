@@ -86,10 +86,9 @@ export function dayLabel(daysAgo: number, now: Date = new Date()): string {
   return `${months[date.getMonth()]} ${date.getDate()}${year === now.getFullYear() ? '' : ` '${String(year).slice(2)}`}`;
 }
 
-/** The bars for a range of `days`, oldest first; none when nothing was logged in it. */
+/** The bars for a range of `days`, oldest first. The 7 days always show, blank when nothing was logged (GYM-358). */
 export function barsFor(sessions: readonly Session[], days: number, now: Date = new Date()): StatsBar[] {
   const inRange = sessions.filter((session) => session.daysAgo >= 0 && session.daysAgo < days && session.sets.length > 0);
-  if (inRange.length === 0) return [];
   if (days <= 1) {
     return inRange
       .flatMap((session) => session.sets)
@@ -143,6 +142,6 @@ export function rangeStats(sessions: readonly Session[], days: number, units: 'l
     sessions: inRange.length,
     comparison: enoughHistory ? comparisonLine(sessions, days, units) : null,
     enoughHistory,
-    bodyweight: bars.length > 0 && bars.every((bar) => bar.weight === 0),
+    bodyweight: sets.length > 0 && bars.every((bar) => bar.weight === 0),
   };
 }

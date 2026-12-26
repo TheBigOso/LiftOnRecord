@@ -75,8 +75,14 @@ test('longer ranges: one bar for every time the exercise was done; older session
   assert.equal(barsFor(sessionsFor(tenTimes, BENCH, []), 90, NOW).length, 10);
 });
 
-test('a range with nothing logged has no bars', () => {
-  assert.deepEqual(barsFor(sessionsFor([workout(40, BENCH, [row(140, 8)])], BENCH, []), 7, NOW), []);
+test('with nothing logged, 7 days shows seven blank days and the other ranges have no bars', () => {
+  const longAgo = sessionsFor([workout(40, BENCH, [row(140, 8)])], BENCH, []);
+  const week = barsFor(longAgo, 7, NOW);
+  assert.equal(week.length, 7);
+  assert.ok(week.every((bar) => bar.blank) && week[6].label === 'Today');
+  assert.equal(rangeStats(longAgo, 7, 'lb', NOW).bodyweight, false);
+  assert.deepEqual(barsFor(longAgo, 1, NOW), []);
+  assert.deepEqual(barsFor(longAgo, 30, NOW), []);
 });
 
 test('checking off a set moves today\'s bar and its reps together', () => {
