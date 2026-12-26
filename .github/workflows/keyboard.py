@@ -1,0 +1,112 @@
+"""Walks from sign in to the Workout page on an emulator, by test id, and prints the crash if the app closes."""
+import base64, io, re, subprocess, sys, time
+from PIL import Image
+T0 = time.time()
+_print = print
+def print(*a): _print(f'[{time.time() - T0:4.0f}s]', *a, flush=True)
+APP = 'com.liftonrecord.test'
+def sh(*a, t=90): return subprocess.run(['adb', *a], capture_output=True, text=True, timeout=t).stdout
+def alive(): return bool(sh('shell', 'pidof', APP).strip()) and f'ANR in {APP}' not in sh('logcat', '-d', '-s', 'ActivityManager:E')
+def nodes():
+    t0 = time.time()
+    for _ in range(3):  # a moving 3D figure can stop Android giving a reading: never fall back on an old one
+        sh('shell', 'rm', '-f', '/sdcard/u.xml'); said = sh('shell', 'uiautomator', 'dump', '/sdcard/u.xml'); x = sh('shell', 'cat', '/sdcard/u.xml')
+        if '<node' in x: break
+        print('no reading:', said.strip()[:120]); alive() or crash('reading the screen')
+    if time.time() - t0 > 6: print(f'slow reading {time.time() - t0:.0f} s')
+    out = []
+    for n in re.findall(r'<node [^>]*>', x):
+        g = lambda k: (re.search(rf' {k}="([^"]*)"', n) or [0, ''])[1]
+        b = list(map(int, re.findall(r'\d+', g('bounds'))))
+        if len(b) == 4 and b[2] > b[0] and b[3] > b[1]: out.append((g('resource-id'), g('text') or g('content-desc'), b))
+    wait = next((b for r, t, b in out if r == 'android:id/aerr_wait'), None)
+    if wait:  # Android's "isn't responding" box. Say whose it is: one about our own app is a real failure.
+        title = next((t for r, t, b in out if r == 'android:id/alertTitle'), ''); print('box on screen:', title)
+        if 'Lift On Record' in title: crash('it stopped responding')
+        sh('shell', 'input', 'tap', str((wait[0] + wait[2]) // 2), str((wait[1] + wait[3]) // 2)); time.sleep(4); return nodes()
+    return out
+def lost():
+    """True when the emulator itself does not answer: then nothing can be said about the app."""
+    for _ in range(4):
+        if subprocess.run(['adb', 'shell', 'echo', 'here'], capture_output=True, text=True, timeout=60).stdout.strip() == 'here': return False
+        time.sleep(4)
+    return True
+def crash(where):
+    print('adb says:', subprocess.run(['adb', 'devices'], capture_output=True, text=True).stdout.split())
+    if lost(): print(f'EMULATOR LOST: {where}'); sys.exit(3)
+    if alive(): print(f'answered again, app still open: {where}'); return
+    print('last lines:', sh('logcat', '-d', '-t', '150')[-9000:])
+    print(f'== THE APP CLOSED: {where}'); print(sh('logcat', '-d', '-b', 'crash')[-7000:])
+    print(sh('logcat', '-d', '-s', 'ReactNativeJS:V', 'AndroidRuntime:E', 'ReactNative:W', 'unknown:ReactNative:W', 'libc:F', 'DEBUG:F')[-7000:]); sys.exit(1)
+def find(want, tries=8, scroll=False):
+    for i in range(tries):
+        if not alive(): crash(f'looking for {want}')
+        for rid, text, b in nodes():
+            if re.fullmatch(want, rid) or re.fullmatch(want, text): return rid, text, b
+        if scroll and i: sh('shell', 'input', 'swipe', '540', '1700', '540', '900', '300')
+        time.sleep(2)
+    print('NOT FOUND', want, [(r, t[:30]) for r, t, b in nodes() if r or t][:80]); print(sh('logcat', '-d', '-s', 'ReactNativeJS:V')[-2000:]); sys.exit(2)
+def tap(want, **k):
+    rid, text, b = find(want, **k); sh('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); print('tapped', rid or text); time.sleep(2.5)
+    if not alive(): crash(f'after {want}')
+def say(want, words): tap(want); sh('shell', 'input', 'text', words); sh('shell', 'input', 'keyevent', '111'); time.sleep(1)
+for k in range(12):  # wait for a working emulator first; a sick one is no test of the app
+    if sh('shell', 'getprop', 'sys.boot_completed').strip() == '1' and 'mCurrentFocus' in sh('shell', 'dumpsys', 'window'): break
+    time.sleep(5)
+sh('logcat', '-c'); sh('shell', 'am', 'start', '-n', f'{APP}/.MainActivity'); time.sleep(12)
+ids = lambda: [r for r, t, b in nodes()]
+if 'email' in ids(): say('email', 'a@b.co'); say('password', 'testing123'); tap('sign-in', scroll=True); time.sleep(4)
+for step in ('home-start-workout', 'group-Chest', 'next-pick'): tap(step, scroll=True)
+time.sleep(3)
+picks = [r for r in ids() if r.startswith('ex-pick-')][:2]; print('picking', picks)
+for p in picks: tap(re.escape(p), scroll=True)
+tap('lets-go', scroll=True)
+def shot(name):
+    """A small picture in the log, since the log is the only thing that can be read back from here."""
+    raw = subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout; open('s.png', 'wb').write(raw)
+    from PIL import Image; im = Image.open('s.png').convert('RGB'); im.resize((360, im.height * 360 // im.width)).save('s.jpg', quality=55)
+    d = base64.b64encode(open('s.jpg', 'rb').read()).decode(); print(f'@@{name}@@' + d + '@@end@@')
+def text(want): return next((t for r, t, b in nodes() if r == want), None)
+bad = []
+def ok(cond, what): print(('ok   ' if cond else 'FAIL ') + what); cond or bad.append(what)
+for i in range(15):
+    time.sleep(2)
+    if not alive(): crash(f'{2 * i + 4} s after Let\'s go to the workout')
+shot('workout')
+first = None
+def top():
+    for _ in range(4): sh('shell', 'input', 'swipe', '540', '900', '540', '1900', '200')
+    time.sleep(1)
+
+# GYM-360: with the real keyboard up, the open set's boxes and its Set done button must sit above the keyboard.
+def keyboard_top():
+    """Where the keyboard starts, from Android itself, or None when it is down."""
+    d = sh('shell', 'dumpsys', 'window', 'InputMethod'); d2 = sh('shell', 'dumpsys', 'input_method')
+    if 'mInputShown=true' not in d2: return None
+    m = re.findall(r'type=ime[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', sh('shell', 'dumpsys', 'window'))
+    tops = [int(t[1]) for t in m if int(t[3]) > int(t[1])]
+    return min(tops) if tops else None
+def box(want): return next((b for r, t, b in nodes() if r == want), None)
+last = 4
+for n in (last, 1):
+    r = f'set-weight-{n}'
+    if box(r) is None: tap(f'set-{n}', scroll=(n == last)); time.sleep(1)
+    for what in ('weight', 'reps'):
+        find(f'set-{what}-{n}', scroll=True); tap(f'set-{what}-{n}'); time.sleep(2)
+        top = keyboard_top(); b, d = box(f'set-{what}-{n}'), box(f'set-done-{n}'); print(f'set {n} {what}: keyboard top {top}, box {b}, done {d}')
+        ok(top is not None, f'set {n} {what}: the real keyboard is up')
+        if top:
+            ok(b is not None and b[3] <= top, f'set {n} {what}: the box is above the keyboard')
+            ok(d is not None and d[3] <= top and d[3] - d[1] > 80, f'set {n} {what}: all of Set done is above the keyboard')
+        shot(f'keyboard-set{n}-{what}')
+        if what == 'weight': sh('shell', 'input', 'text', '145'); time.sleep(1)
+    d = box(f'set-done-{n}')
+    if d:
+        sh('shell', 'input', 'tap', str((d[0] + d[2]) // 2), str((d[1] + d[3]) // 2)); time.sleep(2.5)
+        got = text(f'set-numbers-{n}'); print('after one tap on Set done:', got, '| boxes open:', box(f'set-done-{n}'))
+        ok(box(f'set-done-{n}') is None and '145' in (got or ''), f'set {n}: one tap on Set done, keyboard still up, logs 145')
+    sh('shell', 'input', 'keyevent', '111'); time.sleep(1.5); 
+    if n == last:
+        for _ in range(4): sh('shell', 'input', 'swipe', '540', '900', '540', '1900', '200')
+shot('keyboard-down'); ok(box('finish-workout') is not None, 'Finish workout is back when the keyboard is down')
+print('FAILED: ' + '; '.join(bad) if bad else 'ALL PASSED'); sys.exit(1 if bad else 0)
