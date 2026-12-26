@@ -45,3 +45,12 @@ export function swipeStep(dx: number, speed: number, width: number, index: numbe
   const flick = Math.abs(dx) >= 18 && Math.abs(speed) > 0.2 && Math.sign(speed) === Math.sign(dx);
   return far || flick ? step : 0;
 }
+
+/**
+ * Android can start scrolling the page before the swipe is noticed: a quick swipe that slants. The finger is then lost
+ * to the page, and where it was at that moment decides (GYM-381).
+ */
+export function swipeTaken(dx: number, dy: number, index: number, count: number): 1 | -1 | 0 {
+  const step = direction(dx);
+  return swipeStarts(dx, dy) && exists(index, count, step) ? step : 0;
+}

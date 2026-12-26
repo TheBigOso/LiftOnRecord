@@ -5944,7 +5944,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Build**
 - Asked for by Ryan on 2026-12-26 (chat): "When I pick a set it should put me on the weight with the key board opened ready to type in a weight"
 - Tapping a closed set opens it, puts the cursor in the Weight box, selects the old number so typing replaces it, and opens the number keyboard.
-- Only for a tap on a set. When the page opens, or the next set opens by itself after "Set done", the keyboard stays closed. That is our choice.
+- Also when "Set done" opens the next set (GYM-388). When the page opens, the keyboard stays closed. That is our choice.
 - `src/workout/sets-card.tsx`. Goes together with GYM-375.
 **Testing**
 - Tap set 3 and type 95 without another tap: set 3 reads 95 lb.
@@ -6093,3 +6093,27 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-384.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-384.2 Function review: go through each function review line and record the result.
+
+## GYM-388 Workout page: one tap on Set done saves the set and opens the next one, ready to type its weight
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket when I hit set done it should close the keyboard and set and move me to the next set. Currently i click it and it minimizes the keyboard and then I clik it again it closes the set."
+- One tap on "Set 1 done" while typing keeps the number, checks the set off and closes it, then opens the next set with the cursor in its weight and the number keyboard up.
+- Ryan, a minute later: "When I close a set it should bring me to the next set with the keyboard up asking what is my desired weight". After the last set there is nothing to type, so the keyboard closes; that is our reading. It replaces our choice in GYM-378 that the keyboard stays closed on a set that opens by itself.
+- `src/workout/sets-card.tsx`, `src/workout/workout-screen.tsx`.
+**Testing**
+- On an Android emulator, with the keyboard open: one tap on "Set 1 done" keeps the typed number, checks set 1 and opens set 2, with the cursor in its weight and its button above the keyboard.
+- On the last set, one tap closes the keyboard and the set, and no other set opens.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- On an Android emulator, with the keyboard open: one tap on "Set 1 done" keeps the typed number, checks set 1 and opens set 2, with the cursor in its weight and its button above the keyboard.
+- On the last set, one tap closes the keyboard and the set, and no other set opens.
+**Acceptance**
+- [ ] Does one tap on Set done finish the set and take me to the next one?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-388.1 has passed.
+**Skill tasks**
+- [ ] GYM-388.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-388.2 Function review: go through each function review line and record the result.

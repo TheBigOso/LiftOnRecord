@@ -16,7 +16,7 @@ let inside = false;
 const listeners = new Set<() => () => void>();
 
 /** Phones: on the part of the page where a tap closes the open set. */
-export const tapAwayArea =
+export const tapAwayArea: { onTouchStart?: (e: GestureResponderEvent) => void; onTouchEnd?: (e: GestureResponderEvent) => void } =
   Platform.OS === 'web'
     ? {}
     : {

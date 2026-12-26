@@ -24,6 +24,7 @@ import { useAppTeamAdmin } from './app-team';
 import { appTeamDraft, appTeamPostedText, appTeamReply, canReplyAsAppTeam, commentThreads } from './comment-threads';
 import { addWaiting, commentsFor, newCommentId, setComments, toggleLike, useCommunity } from './community';
 import { timeText, youTubeId, type Comment } from './stand-in';
+import { hasOwnDrag } from './use-exercise-swipe';
 import { suggestionKinds } from './suggestion-limit';
 import { saveSuggestion } from './suggestions';
 import { Chip, LinkButton, Note, Section, styles as ui } from './ui';
@@ -100,7 +101,9 @@ export function YourStats({
           {stats.comparison}
         </Text>
       ) : null}
-      <RangeSlider value={stop} onChange={setStop} rangeWord={rangeWord} ids={rangeIds} />
+      <View {...hasOwnDrag}>
+        <RangeSlider value={stop} onChange={setStop} rangeWord={rangeWord} ids={rangeIds} />
+      </View>
       <View style={styles.numbers} testID="stats-numbers">
         <Stat label="Best set" testID="stats-best" value={best ? (best.weight > 0 ? `${formatNumber(best.weight)} ${units} × ${formatNumber(best.reps)}` : `Bodyweight × ${formatNumber(best.reps)}`) : 'None yet'} />
         <Stat label="Est. one-rep max" testID="stats-one-rep-max" value={stats.oneRepMax > 0 ? `${formatNumber(stats.oneRepMax)} ${units}` : 'None yet'} />

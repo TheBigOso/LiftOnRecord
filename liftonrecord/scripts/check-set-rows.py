@@ -76,7 +76,7 @@ async def run(size, reps, shots):
             await seen('set-reps-1').first.click(); await pg.wait_for_timeout(100); await pg.keyboard.type('20', delay=40)
             await tap('set-done-1')
             ok([await numbers(n) for n in (1, 2, 3, 4)] == ['115 lb × 20', '115 lb × 20', '100 lb × 10', '115 lb × 20'], f'{size} after set 1: {[await numbers(n) for n in (1, 2, 3, 4)]}')
-            ok(await is_open(2) and await cursor() != 'set-weight-2', f'{size} the next set opened with the cursor in {await cursor()}')
+            ok(await is_open(2) and not await is_open(1) and await cursor() == 'set-weight-2', f'{size} Set 1 done: set 2 open {await is_open(2)}, the cursor in {await cursor()} (GYM-388)')
             await shot('3-filled-in')
             await tap('set-weight-more-2'); await tap('set-done-2'); await tap('set-done-3')
             done = [await numbers(n) for n in (1, 2, 3)]

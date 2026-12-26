@@ -38,6 +38,7 @@ import type { ModelFrame } from '@/exercises/top50';
 import type { ModelState } from './model-box';
 import { tapInside } from './tap-away';
 import { cameraYaw, isSidewaysDrag, nearestView, turnAfterDrag } from './turn';
+import { hasOwnDrag } from './use-exercise-swipe';
 
 /** A loaded model: the scene graph and its one animation clip (both from three.js, typed loosely). */
 type Loaded = { scene: object; clip: unknown; duration: number };
@@ -372,7 +373,10 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
     Platform.OS === 'web'
       ? {}
       : {
-          onTouchStart: (event: GestureResponderEvent) => dragDown(event.nativeEvent.pageX, event.nativeEvent.pageY),
+          onTouchStart: (event: GestureResponderEvent) => {
+            hasOwnDrag.onTouchStart?.();
+            dragDown(event.nativeEvent.pageX, event.nativeEvent.pageY);
+          },
           onTouchEnd: (event: GestureResponderEvent) => {
             dragTap(event.nativeEvent.pageX, event.nativeEvent.pageY);
             tapInside.onTouchEnd?.();

@@ -92,8 +92,8 @@ export function SetsCard({
     setSeenRequest(openRequest.stamp);
     if (openRequest.index < rows.length) setOpen(openRequest.index);
   }
-  // A set the person taps opens with the cursor in its weight and the keyboard up (Ryan, 2026-12-26, GYM-378). A set
-  // that opens by itself does not.
+  // A set the person taps opens with the cursor in its weight and the keyboard up (Ryan, 2026-12-26, GYM-378). The set
+  // that is open when the page opens does not.
   const [typeIn, setTypeIn] = useState(false);
   const pickSet = (index: number) => {
     setOpen(open === index ? -1 : index);
@@ -101,6 +101,8 @@ export function SetsCard({
   };
   const [message, setMessage] = useState('');
   const [countDraft, setCountDraft] = useState<string | null>(null);
+  /** Set done has just opened the next set: the keyboard may blink as the cursor moves over. */
+  const movedOn = useRef(false);
   const upNext = upNextIndex(rows);
   const done = rows.filter((row) => row.done);
   const moved = done.reduce((sum, row) => sum + row.weight * row.reps, 0);
@@ -110,7 +112,9 @@ export function SetsCard({
   // Closing Android's keyboard with its own button leaves the box "being typed in", and a typed count was not used.
   useEffect(() => {
     if (Platform.OS !== 'android') return;
-    const hidden = Keyboard.addListener('keyboardDidHide', () => Keyboard.dismiss());
+    const hidden = Keyboard.addListener('keyboardDidHide', () => {
+      if (!movedOn.current) Keyboard.dismiss();
+    });
     return () => hidden.remove();
   }, []);
 
@@ -173,14 +177,21 @@ export function SetsCard({
     save(next);
     onChecked?.(index + 1);
     const after = upNextIndex(next);
+    // The next set opens ready for its weight, with the keyboard up; after the last one the keyboard closes (Ryan,
+    // 2026-12-26, GYM-388).
+    movedOn.current = true;
+    setTimeout(() => {
+      movedOn.current = false;
+    }, 800);
     setOpen(after);
-    setTypeIn(false);
-    // The Done button goes away, so keyboard focus moves on: the next set, else Next or Finish (validation, GYM-88).
+    setTypeIn(after !== -1);
+    if (after === -1) Keyboard.dismiss();
+    // The Done button goes away, so keyboard focus moves on: the next set's weight, else Next or Finish (validation, GYM-88).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
         const root = document.querySelector('[data-testid="screen-5"]');
         const pick = (tid: string) => root?.querySelector<HTMLElement>(`[data-testid="${tid}"]`) ?? null;
-        (after !== -1 ? pick(`set-${after + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
+        (after !== -1 ? pick(`set-weight-${after + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
       }, 50);
     }
     setMessage(after === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${after + 1} is up next.`);
@@ -303,7 +314,7 @@ function SetRow({
   suggestion?: Suggestion;
   upNext: boolean;
   open: boolean;
-  /** Opened by a tap: the cursor goes to the weight. */
+  /** Opened by a tap or by Set done: the cursor goes to the weight. */
   typeIn: boolean;
   onReveal: (row: React.ComponentRef<typeof View>) => void;
   onToggle: () => void;

@@ -51,7 +51,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - On the phone, weight and reps sit side by side, in a different color from the sets.
 - Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). A short, quick or slightly slanted swipe counts (GYM-381). The big Finish workout button is white, shows on the last exercise only (GYM-374) and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
 - The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356). On the last exercise that button is Add workout (GYM-373).
-- Tapping a set opens it with the cursor in its weight and the keyboard up (GYM-378), and tapping away closes it (GYM-377), so there is no Close set button (GYM-382). Add a set sits under the last set (GYM-383). The count of sets says "Number of sets" (GYM-384).
+- Tapping a set opens it with the cursor in its weight and the keyboard up (GYM-378), Set done does the same for the next set (GYM-388), and tapping away closes it (GYM-377), so there is no Close set button (GYM-382). Add a set sits under the last set (GYM-383). The count of sets says "Number of sets" (GYM-384).
 - Tapping the 3D model plays it, unless that is switched off in Workout settings (GYM-379, GYM-380).
 - Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).

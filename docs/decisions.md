@@ -700,9 +700,10 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "When you select the lower set the button and sets get covered". The open set and its button move above the keyboard. (GYM-375)
 - "It should remember my lift weights and number of reps". Each set starts with its own weight and reps from last time. Claude's call: with no last time, a set just done fills in the ones after it. (GYM-376)
 - "When I click away from the expansed set it should collapse and when I click it again it will expand". (GYM-377) So there is no Close set button: "there should be a closed set button just clock away", read as "shouldn't". (GYM-382)
-- "When I pick a set it should put me on the weight with the key board opened ready to type in a weight". Claude's call: a set that opens by itself keeps the keyboard closed. (GYM-378)
+- "When I pick a set it should put me on the weight with the key board opened ready to type in a weight". The keyboard stays closed when the page opens. (GYM-378)
 - "When I tape the 3d rendering it should start playing. There should be a setting to turn this off this is two separate tickets". Claude's call: a second tap pauses, and the switch is in Workout settings, on to begin with. (GYM-379, GYM-380)
 - "Sometimes I try to swipe and nothing happens. I need to swipe a few times to get it to work. It should be more sensitive". (GYM-381)
 - "I might want to add another set can we add a button to the bottom set indicating to add a set". The plus at the top stays. (GYM-383)
 - "i need some separation or indicator to tell me that's set and not rep". The words, the box and the round white buttons are our proposal. (GYM-384)
+- "when I hit set done it should close the keyboard and set and move me to the next set", then "When I close a set it should bring me to the next set with the keyboard up asking what is my desired weight". After the last set the keyboard closes: our reading. (GYM-388)
 - "Make all these into tickets", with the GitHub number shown to him, then "Start working on these tickets I'm giving you".

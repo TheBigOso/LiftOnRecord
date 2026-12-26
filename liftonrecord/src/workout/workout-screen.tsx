@@ -9,7 +9,7 @@
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type GestureResponderEvent } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
@@ -170,6 +170,14 @@ export function WorkoutScreen() {
     width,
     onStep: (direction) => show(picks[index + direction]),
   });
+  // Both the swipe and tapping away need to know where a finger comes down.
+  const onTouchStart =
+    Platform.OS === 'web'
+      ? undefined
+      : (e: GestureResponderEvent) => {
+          swipe.handlers.onTouchStart?.(e);
+          tapAwayArea.onTouchStart?.(e);
+        };
   const step = (direction: 1 | -1) => {
     if (picks.length === 0) return;
     const at = index < 0 ? 0 : (index + direction + picks.length) % picks.length;
@@ -530,6 +538,7 @@ export function WorkoutScreen() {
           testID="workout-swipe"
           {...swipe.handlers}
           {...tapAwayArea}
+          onTouchStart={onTouchStart}
           // A swipe can start in the margin at either side of the page too (GYM-381).
           hitSlop={wide ? spacing.xl : spacing.lg}
           style={[styles.stack, !wide && styles.stackPhone, { transform: [{ translateX: swipe.x }] }]}

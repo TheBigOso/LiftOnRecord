@@ -1,6 +1,6 @@
-# GYM-373 to GYM-384: the Workout page after Ryan's notes from build 1.3
+# GYM-373 to GYM-384 and GYM-388: the Workout page after Ryan's notes from build 1.3
 
-**Tickets:** GYM-373 to GYM-384 (issues 1107 to 1118) · **Skill lane:** `skill:expo-app` · **Branch:** `claude/gym-373-workout-page-december-26`
+**Tickets:** GYM-373 to GYM-384 and GYM-388 (issues 1107 to 1118 and 1122) · **Skill lane:** `skill:expo-app` · **Branch:** `claude/gym-373-workout-page-december-26`
 **Date:** 2026-12-26
 
 ## What changed
@@ -13,6 +13,7 @@
 - **GYM-379, GYM-380** Tapping the 3D model plays or pauses it, with a switch in Workout settings.
 - **GYM-381** Shorter, quicker and slightly slanted swipes move to the next exercise.
 - **GYM-383** Add a set, under the last set.
+- **GYM-388** One tap on Set done finishes the set and opens the next one with the keyboard up in its weight.
 - **GYM-384** The count of sets says "Number of sets" and has its own look.
 
 ## Pictures (phone)
