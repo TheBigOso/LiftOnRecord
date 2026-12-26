@@ -9,6 +9,8 @@ import type { HistoryEntry, PastWorkout } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
+export { inRange } from './in-range';
+
 export type Units = 'lb' | 'kg';
 
 export type StatsSet = { weight: number; reps: number; done: boolean; half?: boolean };
@@ -199,11 +201,6 @@ export function withPastWorkouts(all: StatsWorkout[], past: PastWorkout[], units
 /** Total workout and the exercises of one workout, for the "Show stats for" drop-down. */
 export function showForOptions(workout: StatsWorkout): { key: string; label: string }[] {
   return [{ key: 'total', label: 'Total workout' }, ...workout.exercises.map((exercise) => ({ key: exercise.id, label: exercise.name }))];
-}
-
-/** The workouts inside the range, counted back from the day of the workout shown (oldest first). */
-export function inRange(workouts: StatsWorkout[], anchorDaysAgo: number, days: number): StatsWorkout[] {
-  return workouts.filter((workout) => workout.daysAgo >= anchorDaysAgo && workout.daysAgo < anchorDaysAgo + days).sort((a, b) => b.daysAgo - a.daysAgo);
 }
 
 function doneSets(exercise: StatsExercise): StatsSet[] {

@@ -22,12 +22,14 @@ import { SearchBox } from '@/home/search-box';
 import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
+import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
 import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
 
 import { useFrameCovered } from './frame-cover';
+import { KeyboardRoom } from './keyboard-room';
 import { MenuOverlay } from './menu-overlay';
 import { Divider, MainNavButtons, MenuLines } from './nav-buttons';
 import { backToExerciseList, open, useGoBack, useGoTo } from './navigate';
@@ -42,6 +44,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const coveredByScreen = useFrameCovered();
   const screen = screenForPath(pathname);
   const hydrated = useHydrated();
+  const keyboardOpen = useKeyboardOpen();
   const [underMenu, setUnderMenu] = useState<ScreenInfo | undefined>(undefined);
   // The part a screen is open at (Profile's settings or privacy part), so the right menu line is lit (GYM-252).
   const { part: partParam } = useGlobalSearchParams<{ part?: string }>();
@@ -86,13 +89,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const covered = showFrame && (mode === 'sheet' || coveredByScreen);
 
   if (!showFrame) {
-    return <View style={styles.root}>{children}</View>;
+    return <KeyboardRoom style={styles.root}>{children}</KeyboardRoom>;
   }
 
   const frameProps = { screen: shown, part: shownPart, size, covered: covered || isMenu };
 
   return (
-    <View style={[styles.root, size !== 'phone' && styles.rootWide]}>
+    <KeyboardRoom style={[styles.root, size !== 'phone' && styles.rootWide]}>
       {size === 'desktop' && <SideMenu {...frameProps} />}
       {size === 'tablet' && <Rail {...frameProps} />}
       <View style={styles.main}>
@@ -101,13 +104,16 @@ export function Shell({ children }: { children: ReactNode }) {
           {children}
         </Coverable>
         {/* Between the page and the bottom bar, so it never lies over a page's own bottom bar (GYM-92). */}
-        <Coverable covered={covered || isMenu}>
-          <ResumeBar />
-        </Coverable>
-        {size === 'phone' && <BottomBar {...frameProps} />}
+        {/* Both step aside for the keyboard, which leaves little enough room for the page (GYM-360). */}
+        {keyboardOpen ? null : (
+          <Coverable covered={covered || isMenu}>
+            <ResumeBar />
+          </Coverable>
+        )}
+        {size === 'phone' && !keyboardOpen && <BottomBar {...frameProps} />}
       </View>
       {isMenu && <MenuOverlay screen={shown} part={shownPart} />}
-    </View>
+    </KeyboardRoom>
   );
 }
 

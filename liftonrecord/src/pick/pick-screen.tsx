@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'rea
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
+import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { Button } from '@/components/button';
 import { NextBar } from '@/home/next-bar';
@@ -36,6 +37,8 @@ function stepShown(step: Session['pickStep']): Session['pickStep'] {
 
 export function PickScreen() {
   const size = useScreenSize();
+  // The bar floats over the page, so it steps aside while the search box is being typed in (GYM-360).
+  const keyboardOpen = useKeyboardOpen();
   const wide = size !== 'phone';
   const session = useSession();
   // Your workout (GYM-327) and the first page (GYM-362) are off: anything still asking for one gets the exercise step.
@@ -100,7 +103,7 @@ export function PickScreen() {
           )}
         </View>
       </ScrollView>
-      {pickStep === 'groups' && session.searchText.trim() === '' && !savedAsking ? (
+      {keyboardOpen ? null : pickStep === 'groups' && session.searchText.trim() === '' && !savedAsking ? (
         <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
           <NextBar onPick={next} />
         </View>

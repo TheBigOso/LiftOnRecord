@@ -44,7 +44,8 @@ export type SlimArea =
   | 'finishLeftOff'
   | 'finishNotTrained'
   | 'finishCloseEmpty'
-  | 'homeSearch';
+  | 'homeSearch'
+  | 'statsMovedBars';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
@@ -101,6 +102,8 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   finishCloseEmpty: true,
   /** The search box on Home, in the page on a phone and in the top bar on tablet and computer (GYM-346, Ryan, 2026-12-23). */
   homeSearch: true,
+  /** Stats, Total workout: the "Weight moved, by exercise" bars. The progress lines took their place (GYM-359). */
+  statsMovedBars: true,
 };
 
 /**
