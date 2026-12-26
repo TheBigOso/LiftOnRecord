@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
+import { useKeyboardSpace } from '@/hooks/use-keyboard-open';
 import { useRestoreFocus } from '@/hooks/use-restore-focus';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
@@ -32,6 +33,8 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
   const session = useSession();
   const size = useScreenSize();
   const insets = useSafeAreaInsets();
+  // This panel is a window of its own, so the app's frame cannot make room for the keyboard here (GYM-360).
+  const keyboardSpace = useKeyboardSpace();
   const { height } = useWindowDimensions();
   const [message, setMessage] = useState('');
   const [done, setDone] = useState('');
@@ -61,7 +64,7 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
           aria-modal
           role="dialog"
           aria-label="Standard sets and reps"
-          style={[styles.sheet, size === 'phone' ? [styles.sheetPhone, { paddingTop: insets.top, paddingBottom: insets.bottom }] : [styles.sheetWide, { maxHeight: Math.min(height - 48, 700) }]]}
+          style={[styles.sheet, size === 'phone' ? [styles.sheetPhone, { paddingTop: insets.top, paddingBottom: keyboardSpace || insets.bottom }] : [styles.sheetWide, { maxHeight: Math.min(height - 48, 700) }]]}
           testID="standard-panel">
           <View style={styles.header}>
             <Text accessibilityRole="header" style={[type.title, styles.title]}>
