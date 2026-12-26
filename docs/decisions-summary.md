@@ -25,7 +25,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Profile name plus #tag, 1 to 9999, unique together (GYM-66).
 
 ## Home
-- Order: week calendar (the last two days, and future days can be planned), muscle groups, today, favorites, recents (GYM-280).
+- Order: week calendar (future days can be planned), Build a workout, Stats, Yesterday and Today, Saved workouts, Recent workouts (GYM-328, GYM-340, GYM-345). No Favorites list, no muscle group picker (GYM-302) and the search box is hidden, not deleted (GYM-346).
 - Nine muscle groups: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio, Stretching. Several can be picked at once; tapping one only selects it (GYM-86).
 - The app never plans which muscle groups a day is for: no push, pull or leg days (GYM-118). The tag reads "Your goal: muscle size" with Change (GYM-195).
 - Nothing picked: "Build today's workout" and no Start button. Tiles ticked but not added: Start asks first (GYM-119).

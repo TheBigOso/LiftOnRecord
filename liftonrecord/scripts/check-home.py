@@ -14,7 +14,8 @@ Saved workouts, Recent workouts.
 - GYM-344: Recent workouts lists whole workouts; a row opens its day. Naming one is in check-finish.py.
 - GYM-306: tapping a calendar day opens it in a sheet: a day gone by shows its workouts, today and days still to
   come can be scheduled with a saved workout plus muscle groups.
-Also what Home kept: the search box, the Resume card (workout in progress, unfinished workout), the banner ad on
+- GYM-345 (Ryan, 2026-12-23): Yesterday and Today sit under Stats and above Saved workouts. GYM-346: the search box is hidden.
+Also what Home kept: the Resume card (workout in progress, unfinished workout), the banner ad on
 Free and the Pro ends card.
 
 Build a TEST build and serve it first:
@@ -79,8 +80,8 @@ GONE = ['muscle-groups', 'group-Chest', 'next-bar', 'next-pick', 'groups-count',
         'favorites', 'favorites-all', 'favorites-empty']
 # The sections Home shows in the slim app (GYM-314), and the whole GYM-304 order with ?slim=off.
 # GYM-97 (Ryan, 2026-12-19) put a Start workout button back on Home, right under the week calendar.
-ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-saved', 'recent-workouts']
-FULL_ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-leaderboard', 'home-saved', 'recent-workouts']
+ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'recent-days', 'home-saved', 'recent-workouts']
+FULL_ORDER = ['week-strip', 'home-start-workout', 'home-stats', 'home-leaderboard', 'recent-days', 'home-saved', 'recent-workouts']
 # Hidden on Home while the slim app is on (GYM-314). Their code stays and ?slim=off brings each one back.
 SLIM_GONE = ['home-leaderboard', 'home-leaderboard-note', 'banner-ad', 'remove-ads', 'pro-ends-card', 'home-saved-coach']
 BOX = """(t)=>{const e=[...document.querySelectorAll('[data-testid="'+t+'"]')].find(x=>x.offsetParent);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]}"""
@@ -124,7 +125,7 @@ async def run(size, reps):
             for words in ('No workout yet', 'Muscle groups', 'Tap one muscle group', 'pick your exercises', 'Give me a workout', 'Favorites', 'Start workout'):
                 ok(words not in page_text, f'{size} Home still says {words!r}')
             ok(await text(pg, 'home-start-workout') == 'Build a workout', f'{size} the Home button says {await text(pg, "home-start-workout")!r} (GYM-328)')
-            # The slim order: week calendar, Build a workout, Stats, Saved workouts, Recent workouts
+            # The slim order: week calendar, Build a workout, Stats, Yesterday and Today, Saved workouts, Recent workouts
             # (GYM-314, with GYM-97's button). Sections are read by name, so adding one does not shift the rest.
             boxes = [await box(pg, tid) for tid in ORDER]
             ok(all(boxes), f'{size} a section is missing: {dict(zip(ORDER, boxes))}')
@@ -132,9 +133,10 @@ async def run(size, reps):
                 at = dict(zip(ORDER, boxes))
                 for i in range(len(ORDER) - 1):
                     ok(before(boxes[i], boxes[i + 1]), f'{size} {ORDER[i]} is not before {ORDER[i + 1]}: {boxes[i]} {boxes[i + 1]}')
-                # the calendar is the first thing on Home (under the search box on a phone), full width
+                # the calendar is the first thing on Home, full width
                 ok(at['week-strip'][1] < at['home-stats'][1], f'{size} the calendar is not above Stats')
-                ok(at['home-stats'][1] + at['home-stats'][3] <= at['home-saved'][1] + 1, f'{size} Saved workouts is not under Stats')
+                ok(at['home-stats'][1] + at['home-stats'][3] <= at['recent-days'][1] + 1, f'{size} Yesterday and Today are not under Stats')
+                ok(at['recent-days'][1] + at['recent-days'][3] <= at['home-saved'][1] + 1, f'{size} Yesterday and Today are not above Saved workouts')
                 if size == 'phone':
                     tops = [bx[1] for bx in boxes]
                     ok(tops == sorted(tops) and len(set(tops)) == len(tops), f'{size} the phone is not one column: {tops}')
@@ -419,20 +421,15 @@ async def run(size, reps):
             pe = await box(pg, 'pro-ends-card'); sv = await box(pg, 'home-saved')
             ok(pe and sv and pe[1] >= sv[1] + sv[3] - 1, f'{size} the Pro ends card is not after the lists')
 
-            # 11 the search box stays: exercises open, a group opens Pick exercises
+            # 11 GYM-346 (Ryan, 2026-12-23): the search box is hidden on Home, in the page or the top bar. The search itself is
+            # checked on Pick exercises (check-pick.py, check-find-box.py).
             await home(pg, '?noAds=1')
-            sbox = '[data-testid="home-search"]'
-            ok(await shown(pg, 'home-search'), f'{size} no search box')
-            await pg.fill(sbox, 'che'); await pg.wait_for_timeout(300)
-            ok(await shown(pg, 'result-group-Chest'), f'{size} Chest not found for che')
-            await click(pg, 'result-group-Chest')
-            ok(await on(pg, '/pick-exercises'), f'{size} a group result went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(600)
-            ok(await pg.input_value(sbox) == '', f'{size} box not empty after coming back')
-            await pg.fill(sbox, 'curl')
-            ex = await pg.query_selector('[data-testid^="result-exercise-"]')
-            await ex.click(); await pg.wait_for_timeout(400)
-            ok(await on(pg, '/workout'), f'{size} exercise result went to {await path(pg)}')
+            ok(not await shown(pg, 'home-search', 300), f'{size} the search box is still on Home')
+            # hidden, not deleted: with the slim switch put aside it is back and finds a muscle group
+            await home(pg, '?noAds=1', slim_off=True)
+            ok(await shown(pg, 'home-search'), f'{size} ?slim=off does not bring the Home search box back')
+            await pg.fill('[data-testid="home-search"]', 'che'); await pg.wait_for_timeout(300)
+            ok(await shown(pg, 'result-group-Chest'), f'{size} Chest not found for che on Home with ?slim=off')
         # every width: nothing cut off, the order holds, and the sheet fits
         for rw in (360, 390, 600, 640, 700, 768, 820, 900, 1024, 1100, 1280, 1440):
             await pg.set_viewport_size({'width': rw, 'height': 800}); await home(pg, '?noAds=1')
