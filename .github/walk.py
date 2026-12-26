@@ -73,7 +73,7 @@ def tap(pattern, scrolls=8, must=True, wait=3, low=2400):
             alive(f'tapping {pattern}')
             return True
         alive(f'looking for {pattern}')
-        if i < scrolls: adb('shell', 'input', 'swipe', '540', '1400', '540', '1050', '400'); time.sleep(1)
+        if i < scrolls: adb('shell', 'input', 'swipe', '100', '1400', '100', '1050', '400'); time.sleep(1)
     print('not found', pattern)
     shot('missing')
     if must:
@@ -101,7 +101,7 @@ def launch(again=True):
 
 def scroll(times, up=False):
     y = ('900', '1500') if up else ('1500', '900')
-    for _ in range(times): adb('shell', 'input', 'swipe', '540', y[0], '540', y[1], '300'); time.sleep(0.7)
+    for _ in range(times): adb('shell', 'input', 'swipe', '100', y[0], '100', y[1], '300'); time.sleep(0.7)
 
 def texts(): return [a.get('text') or a.get('content-desc') for a in nodes() if a.get('text') or a.get('content-desc')]
 
@@ -159,6 +159,8 @@ def play(label):
         alive('pressing Play')
         tap('model-play', scrolls=0, must=False, wait=1, low=1900)
 
+def strip(): return next((a['text'] for a in nodes() if re.match(r'Exercise \d+ of \d+', a.get('text', ''))), None)
+
 def tour():
     """Exercises that never had a model in the app: pick from far down the list and play each one."""
     tap('Build a workout|home-start-workout|start-workout')
@@ -179,7 +181,11 @@ def tour():
         play(f'tour-{e + 1}')
         print('tour', e + 1, 'error shown:', bool(find('model-error')), '| stand-in:', bool(find('model-stand-in')))
         scroll(16, up=True)
-        if e < seen - 1: tap('strip-next', scrolls=0, wait=5)
+        if e < seen - 1:
+            # From one exercise to the next with a finger, as Ryan does it.
+            before = strip(); adb('shell', 'input', 'swipe', '900', '1250', '250', '1270', '250'); time.sleep(5)
+            print('swiped', before, '->', strip()); alive('swiping')
+            if strip() == before: finish(3, 'the swipe did not change the exercise')
 
 def saved(label, want):
     """Home's Recent workouts must list this many finished today with three exercises."""
@@ -203,6 +209,7 @@ if mode == 'update': adb('install', sys.argv[1], check=True)
 else: adb('install', sys.argv[2], check=True)
 adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
 adb('logcat', '-b', 'all', '-c')
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 print('installed', version())
 time.sleep(20)  # let the emulator settle
 if mode == 'update':
