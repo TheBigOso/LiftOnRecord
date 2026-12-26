@@ -32,7 +32,8 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "./plugins/with-3d-view-kept"
     ],
     "experiments": {
       "typedRoutes": true,
