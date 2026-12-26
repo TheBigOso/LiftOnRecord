@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { barsFor, comparisonLine, epley, partFor, partOf, rangeStats, sessionsFor, topSet, type LoggedSet, type PastWorkout } from './your-stats';
+import { barsFor, comparisonLine, dayLabel, epley, rangeStats, sessionsFor, topSet, type LoggedSet, type PastWorkout } from './your-stats';
 
 const NOW = new Date(2026, 11, 11, 18, 0); // Friday Dec 11 2026, evening
 const row = (weight: number, reps: number, done = true): LoggedSet => ({ weight, reps, done });
@@ -37,24 +37,8 @@ test('sessions: oldest first, only this exercise, only checked sets, the workout
   assert.equal(sessionsFor(history, BENCH, [row(160, 8, false)]).length, 5);
 });
 
-test('each range has its part size', () => {
-  assert.deepEqual(
-    [1, 7, 30, 90, 180, 275, 365, 730, 1095, 1460, 1825].map(partFor),
-    ['set', 'day', 'day', 'week', 'week', 'month', 'month', 'quarter', 'quarter', 'year', 'year']
-  );
-});
-
-test('part labels fit each range and mark the part holding today', () => {
-  assert.deepEqual(partOf('day', 0, NOW), { key: 'd0', label: 'Today', today: true });
-  assert.equal(partOf('day', 1, NOW).label, 'Dec 10');
-  assert.deepEqual(partOf('week', 6, NOW), { key: 'w0', label: 'This week', today: true });
-  assert.equal(partOf('week', 7, NOW).label, 'Nov 28');
-  assert.equal(partOf('month', 0, NOW).label, 'Dec');
-  assert.equal(partOf('month', 20, NOW).label, 'Nov');
-  assert.equal(partOf('month', 400, NOW).label, "Nov '25");
-  assert.deepEqual(partOf('quarter', 0, NOW), { key: 'q2026-4', label: 'Q4', today: true });
-  assert.equal(partOf('quarter', 500, NOW).label, "Q3 '25");
-  assert.deepEqual(partOf('year', 500, NOW), { key: 'y2025', label: '2025', today: false });
+test('a day reads Today, its date, or its date with the year when it is another year', () => {
+  assert.deepEqual([dayLabel(0, NOW), dayLabel(1, NOW), dayLabel(400, NOW)], ['Today', 'Dec 10', "Nov 6 '25"]);
 });
 
 test('1 day: one bar per set checked off today, every bar today, pounds and reps from that set', () => {
@@ -66,32 +50,39 @@ test('1 day: one bar per set checked off today, every bar today, pounds and reps
   ]);
 });
 
-test('7 days: one bar per day with the top set of that day, today last and highlighted', () => {
+test('7 days: seven days with the top set of each, the empty ones blank, today last and highlighted', () => {
   const sessions = sessionsFor(history, BENCH, [row(155, 10), row(165, 6)]);
   const bars = barsFor(sessions, 7, NOW);
   assert.deepEqual(bars.map((b) => [b.label, b.weight, b.reps, b.today]), [
+    ['Dec 5', 0, 0, false],
     ['Dec 6', 150, 8, false],
+    ['Dec 7', 0, 0, false],
+    ['Dec 8', 0, 0, false],
+    ['Dec 9', 0, 0, false],
     ['Dec 10', 155, 8, false],
     ['Today', 165, 6, true],
   ]);
+  assert.deepEqual(bars.map((b) => !!b.blank), [true, false, true, true, true, false, false]);
 });
 
-test('longer ranges group into weeks, months, quarters and years; older sessions drop out', () => {
+test('longer ranges: one bar for every time the exercise was done; older sessions drop out', () => {
   const sessions = sessionsFor(history, BENCH, [row(165, 6)]);
-  assert.deepEqual(barsFor(sessions, 90, NOW).map((b) => [b.label, b.weight]), [
-    ['Oct 31', 140],
-    ['This week', 165],
-  ]);
-  assert.deepEqual(barsFor(sessions, 365, NOW).map((b) => b.label), ['May', 'Nov', 'Dec']);
-  assert.deepEqual(barsFor(sessions, 1095, NOW).map((b) => [b.label, b.weight]), [
-    ["Q3 '25", 115],
-    ['Q2', 130],
-    ['Q4', 165],
-  ]);
-  assert.deepEqual(barsFor(sessions, 1825, NOW).map((b) => [b.label, b.weight, b.today]), [
-    ['2025', 115, false],
-    ['2026', 165, true],
-  ]);
+  assert.deepEqual(barsFor(sessions, 30, NOW).map((b) => [b.label, b.weight]), [['Dec 6', 150], ['Dec 10', 155], ['Today', 165]]);
+  assert.deepEqual(barsFor(sessions, 90, NOW).map((b) => b.weight), [140, 150, 155, 165]);
+  assert.deepEqual(barsFor(sessions, 365, NOW).map((b) => b.weight), [130, 140, 150, 155, 165]);
+  assert.deepEqual(barsFor(sessions, 1825, NOW).map((b) => b.weight), [115, 130, 140, 150, 155, 165]);
+  const tenTimes = Array.from({ length: 10 }, (_, i) => workout(i * 8, BENCH, [row(200 - i, 5)]));
+  assert.equal(barsFor(sessionsFor(tenTimes, BENCH, []), 90, NOW).length, 10);
+});
+
+test('with nothing logged, 7 days shows seven blank days and the other ranges have no bars', () => {
+  const longAgo = sessionsFor([workout(40, BENCH, [row(140, 8)])], BENCH, []);
+  const week = barsFor(longAgo, 7, NOW);
+  assert.equal(week.length, 7);
+  assert.ok(week.every((bar) => bar.blank) && week[6].label === 'Today');
+  assert.equal(rangeStats(longAgo, 7, 'lb', NOW).bodyweight, false);
+  assert.deepEqual(barsFor(longAgo, 1, NOW), []);
+  assert.deepEqual(barsFor(longAgo, 30, NOW), []);
 });
 
 test('checking off a set moves today\'s bar and its reps together', () => {
@@ -112,37 +103,40 @@ test('best set, one-rep max (Epley) and sessions count the range only, the worko
   assert.equal(rangeStats(sessionsFor(history, BENCH, []), 1825, 'lb', NOW).sessions, 5);
 });
 
-test('the comparison line is against the first part of the range', () => {
+test('the comparison line is against the first session of the range', () => {
   const sessions = sessionsFor(history, BENCH, [row(160, 8)]);
-  assert.equal(comparisonLine(sessions, 7, 'lb', NOW), 'Today you are 10 lb above where this range started.');
-  assert.equal(comparisonLine(sessions, 1825, 'lb', NOW), 'Today you are 45 lb above where this range started.');
-  assert.equal(comparisonLine(sessionsFor(history, BENCH, [row(150, 8)]), 7, 'lb', NOW), 'Today you are level with where this range started.');
-  assert.equal(comparisonLine(sessionsFor(history, BENCH, [row(135, 8)]), 7, 'kg', NOW), 'Today you are 15 kg below where this range started.');
-  assert.equal(comparisonLine(sessionsFor(history, BENCH, []), 7, 'lb', NOW), 'Check off a set to see where today stands.');
-  assert.equal(comparisonLine(sessionsFor(history, BENCH, []), 1, 'lb', NOW), null);
+  assert.equal(comparisonLine(sessions, 7, 'lb'), 'Today you are 10 lb above where this range started.');
+  assert.equal(comparisonLine(sessions, 1825, 'lb'), 'Today you are 45 lb above where this range started.');
+  assert.equal(comparisonLine(sessionsFor(history, BENCH, [row(150, 8)]), 7, 'lb'), 'Today you are level with where this range started.');
+  assert.equal(comparisonLine(sessionsFor(history, BENCH, [row(135, 8)]), 7, 'kg'), 'Today you are 15 kg below where this range started.');
+  assert.equal(comparisonLine(sessionsFor(history, BENCH, []), 7, 'lb'), 'Check off a set to see where today stands.');
+  assert.equal(comparisonLine(sessionsFor(history, BENCH, []), 1, 'lb'), null);
 });
 
-test('1 day compares with today\'s first set; one part holding today compares with its first session', () => {
+test('1 day compares with today\'s first set; longer ranges with their first session', () => {
   const sessions = sessionsFor(history, BENCH, [row(155, 8), row(165, 6)]);
-  assert.equal(comparisonLine(sessions, 1, 'lb', NOW), 'Today you are 10 lb above where this range started.');
-  // 90 days: the week holding today also holds Dec 6 and Dec 10, but the first part is the week of Oct 31 (140 lb).
-  assert.equal(comparisonLine(sessions, 90, 'lb', NOW), 'Today you are 25 lb above where this range started.');
+  assert.equal(comparisonLine(sessions, 1, 'lb'), 'Today you are 10 lb above where this range started.');
+  // 90 days: the first session is 40 days ago (140 lb).
+  assert.equal(comparisonLine(sessions, 90, 'lb'), 'Today you are 25 lb above where this range started.');
   const onlyToday = sessionsFor([workout(30, BENCH, [row(100, 5)])], BENCH, [row(110, 5)]);
-  assert.equal(comparisonLine(onlyToday, 7, 'lb', NOW), 'Today is your only session in this range.');
+  assert.equal(comparisonLine(onlyToday, 7, 'lb'), 'Today is your only session in this range.');
   const sameWeek = sessionsFor([workout(2, BENCH, [row(100, 5)])], BENCH, [row(110, 5)]);
-  assert.equal(comparisonLine(sameWeek, 90, 'lb', NOW), 'Today you are 10 lb above where this range started.');
+  assert.equal(comparisonLine(sameWeek, 90, 'lb'), 'Today you are 10 lb above where this range started.');
 });
 
 test('bodyweight compares reps', () => {
   const pushUps = sessionsFor([workout(1, 'push-up', [row(0, 15), row(0, 12)])], 'push-up', [row(0, 16)]);
-  assert.equal(comparisonLine(pushUps, 7, 'lb', NOW), 'Today you are 1 rep above where this range started.');
+  assert.equal(comparisonLine(pushUps, 7, 'lb'), 'Today you are 1 rep above where this range started.');
   const stats = rangeStats(pushUps, 7, 'lb', NOW);
   assert.equal(stats.bodyweight, true);
-  assert.deepEqual(stats.bars.map((b) => b.reps), [15, 16]);
+  assert.deepEqual(stats.bars.filter((b) => !b.blank).map((b) => b.reps), [15, 16]);
 });
 
-test('not enough history: a new exercise shows today\'s sets at any range and no comparison line', () => {
-  const stats = rangeStats(sessionsFor(history, 'dumbbell-lateral-raise', [row(20, 12), row(20, 10)]), 90, 'lb', NOW);
+test('not enough history: a new exercise follows the range (GYM-358) and has no comparison line', () => {
+  const sessions = sessionsFor(history, 'dumbbell-lateral-raise', [row(20, 12), row(20, 10)]);
+  assert.deepEqual(rangeStats(sessions, 7, 'lb', NOW).bars.filter((b) => !b.blank).map((b) => [b.label, b.weight, b.reps]), [['Today', 20, 12]]);
+  assert.deepEqual(rangeStats(sessions, 90, 'lb', NOW).bars.map((b) => b.label), ['Today']);
+  const stats = rangeStats(sessions, 1, 'lb', NOW);
   assert.equal(stats.enoughHistory, false);
   assert.deepEqual(stats.bars.map((b) => [b.label, b.weight, b.reps]), [
     ['Set 1', 20, 12],

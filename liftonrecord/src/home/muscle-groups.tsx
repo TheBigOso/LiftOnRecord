@@ -8,7 +8,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Icon } from '@/components/icon';
+import { Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { setSession, useSession } from '@/state/session';
 
@@ -85,7 +85,7 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
                 hitSlop={4}
                 onPress={() => setSession({ starredGroups: toggled(session.starredGroups, group) })}
                 style={styles.starButton}>
-                <Icon name="star" size={20} color={starred ? colors.accent : colors.text} />
+                <Star on={starred} size={20} offColor={colors.text} />
               </Pressable>
             </View>
           );

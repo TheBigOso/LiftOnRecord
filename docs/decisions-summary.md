@@ -47,9 +47,11 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Set checks start unchecked; checking the first one starts the workout (GYM-88).
 
 ## Exercise page
-- Order: sets and reps, picked for today, the 3D model, how to, why it works, your stats (GYM-283). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
+- Order: sets and reps, today's muscles, the 3D model, how to, why it works, your stats (GYM-283, GYM-351). Picked for today is hidden (GYM-357). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
 - On the phone, weight and reps sit side by side, in a different color from the sets.
-- Previous and Next go round in a circle. The big Finish workout button always floats above the bottom bar (GYM-72).
+- Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). The big Finish workout button is white and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
+- The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356).
+- Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).
 - Videos play inside the page (GYM-56).
 

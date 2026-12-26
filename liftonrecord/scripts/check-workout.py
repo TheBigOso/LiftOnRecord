@@ -153,7 +153,7 @@ async def run(size, reps):
             await tap(pg, 'workout-start')
             ok(await text(pg, 'workout-message') == 'Workout started.', f'{size} start message')
             ok(await shown(pg, 'finish-workout'), f'{size} no floating Finish after start')
-            ok(await shown(pg, 'strip-finish'), f'{size} no strip Finish after start')
+            ok(not await shown(pg, 'strip-finish', 300), f'{size} Finish is back in the Previous and Next row (GYM-352)')
 
             # 3 strip: Next and Previous go in a circle, tiles switch and move Now
             first = await text(pg, 'exercise-name')
@@ -290,20 +290,18 @@ async def run(size, reps):
             # 9 leaving and coming back keeps checked sets (GYM-88), Next names the next exercise
             await tap(pg, f'tile-{ids[1]}'); await tap(pg, f'tile-{ids[0]}')
             ok(await checked_count(pg) == 1, f'{size} checked sets lost after switching')
-            nxt = await text(pg, 'sets-next')
-            cut = await pg.evaluate("""()=>{const b=[...document.querySelectorAll('[data-testid="screen-5"] [data-testid="sets-next"]')].find(e=>e.getBoundingClientRect().height>0);if(!b)return null;const t=b.querySelector('div[dir], div')||b;return t.scrollWidth>t.clientWidth+1||t.scrollHeight>t.clientHeight+1}""")
-            ok(not cut, f'{size} Next button label is cut off')
-            ok(nxt and nxt.startswith('Next: '), f'{size} no Next button {nxt!r}')
-            await tap(pg, 'sets-next'); ok(await text(pg, 'strip-count') == 'Exercise 2 of 3', f'{size} Next: did not go on')
-            await tap(pg, f'tile-{ids[2]}'); ok(await shown(pg, 'sets-finish'), f'{size} no Finish: see your stats on the last exercise')
-            # Ryan 2026-12-08: Finish: see your stats can be undone on Stats; Undo reopens the workout as it was
+            # GYM-356: Next: (name) and Finish: see your stats wait for every set; check-workout-top.py checks them all off
+            ok(not await shown(pg, 'sets-next', 300), f'{size} Next: shown with sets left')
+            await tap(pg, 'strip-next'); ok(await text(pg, 'strip-count') == 'Exercise 2 of 3', f'{size} Next did not go on')
+            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-finish', 300), f'{size} Finish: see your stats shown with sets left')
+            # Ryan 2026-12-08: Finish can be undone on Stats; Undo reopens the workout as it was
             before = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
-            await tap(pg, 'sets-finish'); ok(await on(pg, '/stats'), f'{size} Finish: see your stats went to {await path(pg)}')
+            await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
             ok(await shown(pg, 'stats-undo-bar', root=False) and 'unfinished' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no unfinished sets bar after Finish: see your stats')
             await tap(pg, 'stats-undo', root=False); ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
             after = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             ok(after == before, f'{size} Undo did not reopen the workout as it was: {before} then {after}')
-            ok(await shown(pg, 'finish-workout') and await shown(pg, 'sets-finish'), f'{size} workout not in progress after Undo')
+            ok(await shown(pg, 'finish-workout'), f'{size} workout not in progress after Undo')
             # validation GYM-144: keyboard focus lands on the reopened workout's first set
             await pg.wait_for_timeout(600)
             fid = await pg.evaluate("document.activeElement&&document.activeElement.closest('[data-testid=\"screen-5\"]')?document.activeElement.dataset.testid:null")
@@ -500,7 +498,7 @@ async def run(size, reps):
             # Ryan 2026-12-07: the swapped-out exercise's checked sets count in the finished workout
             saved = await text(pg, 'test-last-finished') or ''
             ok(f'{ids[0]}:1/1' in saved.split(), f'{size} swapped-out checked set not in the finished workout: {saved!r}')
-            await tap(pg, 'strip-finish'); ok(await on(pg, '/stats'), f'{size} strip Finish went to {await path(pg)}')
+            await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
 
             # 16 an exercise opened from How to do it, not picked: view only, Add it
             await go(pg, '/pick-exercises', '?selected=Back&step=exercises&noAds=1')
@@ -515,10 +513,10 @@ async def run(size, reps):
             hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-how-"]');return e&&e.dataset.testid.slice(7)}""")
             el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{hid}"]'); await el.click(); await on(pg, '/workout')
             ok(await shown(pg, 'stats-numbers') and not await shown(pg, 'stats-locked', 200), f'{size} Pro stats')
-            # GYM-61, GYM-65.5: the shared eleven-stop slider opens on 90 days; a tap moves it
-            ok(await attr(pg, 'range-slider', 'aria-valuetext') == 'Last 90 days', f'{size} Your stats does not open on 90 days')
+            # GYM-61, GYM-65.5: the shared eleven-stop slider opens on 7 days (GYM-358); a tap moves it
+            ok(await attr(pg, 'range-slider', 'aria-valuetext') == 'Last 7 days', f'{size} Your stats does not open on 7 days')
             ok(len(await pg.query_selector_all(f'{ROOT} [data-testid="your-stats"] [data-testid^="range-"][aria-pressed]')) == 11, f'{size} Your stats slider does not have eleven stops')
-            await tap(pg, 'range-1y'); ok(await attr(pg, 'range-1y', 'aria-pressed') == 'true' and await attr(pg, 'range-90d', 'aria-pressed') == 'false', f'{size} range button')
+            await tap(pg, 'range-1y'); ok(await attr(pg, 'range-1y', 'aria-pressed') == 'true' and await attr(pg, 'range-7d', 'aria-pressed') == 'false', f'{size} range button')
             ok(await attr(pg, 'range-slider', 'aria-valuenow') == '6', f'{size} 1y stop did not move the slider')
             ok(not await shown(pg, 'banner-ad', 300), f'{size} banner on Pro')
             await tap(pg, 'all-stats'); ok(await on(pg, '/stats'), f'{size} All your stats went to {await path(pg)}')

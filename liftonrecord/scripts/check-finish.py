@@ -117,11 +117,11 @@ async def run(size, reps, shots):
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
         for rep in range(reps):
-            # 1 Finish on the strip lands on the summary, with the unfinished sets counted on the bar (GYM-72)
+            # 1 Finish lands on the summary, with the unfinished sets counted on the bar (GYM-72)
             await start(pg, '?selected=Chest&step=exercises&noAds=1')
-            ok(await shown(pg, 'strip-finish', W), f'{size} no Finish on the workout strip')
-            await tap(pg, 'strip-finish', W)
-            ok(await on(pg, '/stats'), f'{size} Finish on the strip went to {await path(pg)}')
+            ok(await absent(pg, 'strip-finish', W), f'{size} Finish is back in the Previous and Next row (GYM-352)')
+            await tap(pg, 'finish-workout', W)
+            ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
             undo = await text(pg, 'stats-undo-text', S) or ''
             ok(re.fullmatch(r'\d+ sets? unfinished', undo), f'{size} the bar does not count the unfinished sets: {undo!r}')
             ok(await text(pg, 'stats-undo', S) == 'Back to the workout', f'{size} the bar button reads {await text(pg, "stats-undo", S)!r}')
@@ -158,7 +158,7 @@ async def run(size, reps, shots):
                 seen = []
                 for how in ('stats-undo', 'stats-reopen', 'late'):
                     await start(pg, '?selected=Chest&step=exercises&noAds=1')
-                    await tap(pg, 'sets-next', W); await pg.wait_for_timeout(400)
+                    await tap(pg, 'strip-next', W); await pg.wait_for_timeout(400)
                     second = await text(pg, 'sets-for', W)
                     n = 1
                     while finish_all and await shown(pg, f'set-{n}', W, 500):
@@ -177,7 +177,7 @@ async def run(size, reps, shots):
 
             # 2b The hidden parts are kept: with ?slim=off they are all back, and Share still works
             await start(pg, '?selected=Chest&step=exercises&noAds=1&slim=off')
-            await tap(pg, 'strip-finish', W); await on(pg, '/stats')
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
             for t in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
                 ok(await shown(pg, t, S), f'{size} {t} is gone, not hidden')
             # 900 lb beats the stand-in history, so it is a new record
@@ -189,7 +189,7 @@ async def run(size, reps, shots):
 
             # 3 Save as a workout with a name, then Open Saved workouts lists it
             await start(pg, '?selected=Chest&step=exercises&noAds=1')
-            await tap(pg, 'strip-finish', W); await on(pg, '/stats')
+            await tap(pg, 'finish-workout', W); await on(pg, '/stats')
             name = f'Finish check {size} {rep}'
             box = await el(pg, 'stats-save-name', S)
             ok(box is not None, f'{size} no name box above Save as a workout')
@@ -330,7 +330,7 @@ async def run(size, reps, shots):
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
             await tap(pg, 'stats-back-to-workout', S)
-            ok(await on(pg, '/workout') and await shown(pg, 'strip-finish', W), f'{size} Back to the workout did not continue it')
+            ok(await on(pg, '/workout') and await shown(pg, 'finish-workout', W), f'{size} Back to the workout did not continue it')
 
             # 8 Free (test builds only, #936): the short summary with the name box, Done goes Home (GYM-314)
             await start(pg, '?selected=Chest&step=exercises&noAds=1&plan=free')

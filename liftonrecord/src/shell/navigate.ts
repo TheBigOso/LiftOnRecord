@@ -1,6 +1,7 @@
 import { router, usePathname } from 'expo-router';
 import { useCallback } from 'react';
 
+import { exerciseById } from '@/pick/library';
 import { signOut } from '@/server/auth';
 import { getSession, setSession } from '@/state/session';
 
@@ -75,6 +76,18 @@ export function goBack(path: string, fromPath: string) {
     setSession({ pickStep: session.pickStepLeft });
   }
   move(path, fromPath);
+}
+
+/**
+ * Goes back to the exercise step of Pick exercises, whichever step it was left on (Add more exercises, GYM-350).
+ * The muscle groups are not kept when the app closes, and with none the list is empty. Then it opens on the groups of
+ * the exercises already picked.
+ */
+export function backToExerciseList(fromPath: string) {
+  const { selectedGroups, pickedExercises } = getSession();
+  const pickedGroups = new Set(pickedExercises.flatMap((id) => exerciseById(id)?.group ?? []));
+  setSession({ pickStepLeft: 'exercises', selectedGroups: selectedGroups.length > 0 ? selectedGroups : [...pickedGroups] });
+  goBack(screens.pickExercises.path, fromPath);
 }
 
 export function openMenuLine(line: MenuLine, fromPath: string) {

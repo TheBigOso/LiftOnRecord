@@ -9,14 +9,15 @@
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { Icon } from '@/components/icon';
+import { Star } from '@/components/icon';
 import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { pictureFor } from '@/exercises/top50';
 import { BannerAd } from '@/home/banner-ad';
 import { openCoach, prepareCoach } from '@/coach/actions';
+import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { exerciseById } from '@/pick/library';
 import { StandardPanel } from '@/pick/your-workout/standard-panel';
@@ -45,6 +46,7 @@ import { todayPlanLine } from './today-plan-line';
 import { TodayTiles, HowTo } from './today-tiles';
 import { Chip, Note, Section } from './ui';
 import { opensAsSheet } from './sheet-rules';
+import { useExerciseSwipe } from './use-exercise-swipe';
 import { WorkoutSheet, type WorkoutSheetKind } from './workout-sheet';
 
 const showTestButtons = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
@@ -62,6 +64,7 @@ const jumps: { key: Jump; label: string }[] = [
 
 export function WorkoutScreen() {
   const session = useSession();
+  const keyboardOpen = useKeyboardOpen();
   const today = useTodayWorkout();
   const size = useScreenSize();
   const wide = size !== 'phone';
@@ -146,6 +149,14 @@ export function WorkoutScreen() {
     setMessage('');
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
+  const { width } = useWindowDimensions();
+  const swipe = useExerciseSwipe({
+    page: content,
+    index: viewing ? -1 : index,
+    count: picks.length,
+    width,
+    onStep: (direction) => show(picks[index + direction]),
+  });
   const step = (direction: 1 | -1) => {
     if (picks.length === 0) return;
     const at = index < 0 ? 0 : (index + direction + picks.length) % picks.length;
@@ -153,7 +164,7 @@ export function WorkoutScreen() {
   };
   // Stats reads the newest finished workout and can reopen it (reopenWorkout in src/stats/actions.ts).
   const finish = () => {
-    // Every Finish here (floating Finish, the strip, Finish: see your stats) can be undone on Stats (Ryan, 2026-12-08).
+    // Every Finish here (floating Finish, Finish: see your stats) can be undone on Stats (Ryan, 2026-12-08).
     if (!finishWorkout(session, { undo: true })) return;
     // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
     openAfterFinish(`${screens.stats.path}?from=finish`);
@@ -245,7 +256,6 @@ export function WorkoutScreen() {
           <Chip label="Next" accessibilityLabel="Next exercise" testID="strip-next" onPress={() => step(1)} />
         </View>
       ) : null}
-      {inProgress ? <Chip label="Finish" accessibilityLabel="Finish the workout" testID="strip-finish" selected onPress={finish} /> : null}
     </View>
   );
 
@@ -268,7 +278,7 @@ export function WorkoutScreen() {
         testID="exercise-star"
         onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, current) })}
         style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-        <Icon name="star" size={26} color={starred ? colors.accent : colors.textMuted} />
+        <Star on={starred} size={26} />
       </Pressable>
     </View>
   );
@@ -313,7 +323,8 @@ export function WorkoutScreen() {
     </Section>
   ) : null;
 
-  // Today's groups and Back to muscle groups at the top of the page in a workout (Ryan, 2026-12-11, GYM-281 #971).
+  // Today's groups and Back to muscle groups (Ryan, 2026-12-11, GYM-281 #971), right above Picked for today's place since
+  // GYM-351 (Ryan, 2026-12-23).
   const todayPlan = !viewing && picks.length > 0 ? (
     <TodayPlan line={todayPlanLine(session.selectedGroups, picks.map((id) => exerciseById(id)?.group))} onBack={() => toPick('groups')} />
   ) : null;
@@ -330,7 +341,8 @@ export function WorkoutScreen() {
   );
   // Save for offline (GYM-241): only in builds that download models; renders nothing in test builds.
   const saveOffline = !viewing && picks.length > 0 ? <SaveOffline ids={picks} /> : null;
-  const tiles = !viewing && picks.length > 0 ? (
+  // Off the page for now (Ryan, 2026-12-23, GYM-357): Today: Shoulders sits in its place.
+  const tiles = !viewing && picks.length > 0 && !areaHidden('exercisePicked') ? (
     <TodayTiles ids={picks} names={names} current={current} doneCounts={doneCounts} onPick={show} onEdit={() => toPick('exercises')} onAddMore={() => toPick('exercises')} />
   ) : null;
   const howTo = (
@@ -416,8 +428,9 @@ export function WorkoutScreen() {
     </View>
   );
 
-  // Phone: the pinned logger shows while the Sets and reps card is mostly out of view (GYM-250).
-  const showLogBar = !wide && !viewing && index >= 0 && setsOut;
+  // Phone: the pinned logger shows while the Sets and reps card is mostly out of view (GYM-250). Off for now, so only
+  // Finish workout sits at the bottom and it never moves (Ryan, 2026-12-23, GYM-355). It only makes room for the keyboard.
+  const showLogBar = !areaHidden('exerciseLogBar') && !keyboardOpen && !wide && !viewing && index >= 0 && setsOut;
   const logBar = showLogBar ? (
     <View style={styles.logBarSlot}>
       <LogBar
@@ -447,6 +460,7 @@ export function WorkoutScreen() {
           <View style={styles.column} testID="workout-column-first">
             {sets}
             {startCard}
+            {todayPlan}
             {tiles}
             {saveOffline}
           </View>
@@ -469,6 +483,7 @@ export function WorkoutScreen() {
       <>
         {sets}
         {startCard}
+        {todayPlan}
         {tiles}
         {saveOffline}
         {modelBox}
@@ -492,22 +507,26 @@ export function WorkoutScreen() {
         onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
         onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
         contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
-        <View ref={content} style={[styles.stack, !wide && styles.stackPhone]} onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
-          {todayPlan}
+        <Animated.View
+          ref={content}
+          testID="workout-swipe"
+          {...swipe.handlers}
+          style={[styles.stack, !wide && styles.stackPhone, { transform: [{ translateX: swipe.x }] }]}
+          onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {strip}
           {heading}
           <Note text={message} testID="workout-message" onPress={() => setMessage('')} />
           {page}
           <TestButtons />
-        </View>
+        </Animated.View>
       </ScrollView>
       {logBar}
-      {inProgress || canStart ? (
+      {(inProgress || canStart) && !keyboardOpen ? (
         <View
           style={wide ? styles.finishSlotWide : [styles.finishSlot, showLogBar && styles.finishSlotAboveLogBar]}
           pointerEvents="box-none">
           {inProgress ? (
-            <Button label="Finish workout" variant="primary" testID="finish-workout" onPress={finish} style={styles.finishButton} />
+            <Button label="Finish workout" variant="white" testID="finish-workout" onPress={finish} style={styles.finishButton} />
           ) : (
             <Button
               label="Start workout"
@@ -557,7 +576,14 @@ const styles = StyleSheet.create({
   bodyPhone: { paddingTop: spacing.sm },
   bodyWide: { padding: spacing.xl, paddingBottom: spacing.xxl },
   bodyWithFinish: { paddingBottom: 120 },
-  stack: { gap: spacing.lg, width: '100%', maxWidth: 1180, alignSelf: 'center' },
+  stack: {
+    gap: spacing.lg,
+    width: '100%',
+    maxWidth: 1180,
+    alignSelf: 'center',
+    // On the web the browser keeps up-and-down scrolling and leaves sideways drags to the swipe (GYM-349).
+    ...Platform.select({ web: { touchAction: 'pan-y' } as object, default: {} }),
+  },
   // Less space between the parts on a phone, so the sets sit higher (GYM-343).
   stackPhone: { gap: spacing.sm },
   strip: {
@@ -571,7 +597,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
-  // Narrow enough that Previous, Next and Finish stay on the same line on a phone (GYM-343).
+  // Narrow enough that Previous and Next stay on the same line on a phone (GYM-343, GYM-352).
   stripCount: { flexGrow: 1, flexBasis: 100, gap: spacing.xs },
   stripButtons: { flexDirection: 'row', gap: spacing.sm },
   dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },

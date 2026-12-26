@@ -1,4 +1,5 @@
-"""Runs the drag-to-turn unit test (GYM-52.1): compiles src/workout/turn.ts and turn.test.ts to plain
+"""Runs the drag-to-turn (GYM-52.1) and swipe-between-exercises (GYM-349) unit tests: compiles turn.test.ts and
+swipe-exercise.test.ts in src/workout, and what they import, to plain
 JavaScript in a temporary folder and runs the test with `node --test`, `times` times (default 10, per GYM-100).
 
 Usage (from liftonrecord/):  python3 scripts/check-model-turn.py [times]
@@ -8,6 +9,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
+TESTS = ['turn', 'swipe-exercise']
 
 
 def main():
@@ -20,7 +22,7 @@ def main():
                 'target': 'es2022', 'module': 'nodenext', 'moduleResolution': 'nodenext', 'rootDir': SRC, 'outDir': out,
                 'noCheck': True, 'isolatedModules': True, 'skipLibCheck': True, 'esModuleInterop': True,
             },
-            'files': [os.path.join(SRC, 'workout', 'turn.test.ts')],
+            'files': [os.path.join(SRC, 'workout', f'{name}.test.ts') for name in TESTS],
         }
         path = os.path.join(out, 'tsconfig.json')
         with open(path, 'w') as f:
@@ -30,9 +32,9 @@ def main():
         if r.returncode != 0:
             fails.append('compile failed: ' + r.stdout[-2000:] + r.stderr[-2000:])
         else:
-            test_file = os.path.join(out, 'workout', 'turn.test.js')
+            test_files = [os.path.join(out, 'workout', f'{name}.test.js') for name in TESTS]
             for i in range(times):
-                r = subprocess.run(['node', '--test', '--test-reporter=tap', test_file], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
+                r = subprocess.run(['node', '--test', '--test-reporter=tap', *test_files], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
                 passed = int((re.search(r'^# pass (\d+)', r.stdout, re.M) or [0, 0])[1])
                 failed = int((re.search(r'^# fail (\d+)', r.stdout, re.M) or [0, 0])[1])
                 passed_total += passed

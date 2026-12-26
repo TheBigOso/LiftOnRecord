@@ -36,6 +36,8 @@ export type SlimArea =
   | 'exerciseVideos'
   | 'exerciseSuggestions'
   | 'exerciseComments'
+  | 'exercisePicked'
+  | 'exerciseLogBar'
   | 'finishRecords'
   | 'finishNote'
   | 'finishShare'
@@ -45,7 +47,7 @@ export type SlimArea =
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
- * These are the areas Ryan named, on 2026-12-19 and 2026-12-21. Everything not listed here is part of the core loop and is never hidden.
+ * These are the areas Ryan named, on 2026-12-19, 2026-12-21 and 2026-12-23. Everything not listed here is part of the core loop and is never hidden.
  */
 const hiddenAreas: Record<SlimArea, boolean> = {
   /** The banner ad on Home and the Free plan ad screen (screen 2). */
@@ -77,6 +79,11 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   exerciseSuggestions: true,
   /** Comments (GYM-334). */
   exerciseComments: true,
+  // Two more parts of the Exercise page (Ryan, 2026-12-23).
+  /** "Picked for today": the tiles of today's exercises, Edit and Add more exercises (GYM-357). */
+  exercisePicked: true,
+  /** The phone's bar that came up while scrolling: Log set, "All 4 sets done" and Next (GYM-355). */
+  exerciseLogBar: true,
   // Five parts of the page after Finish (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog
   // ticket. Stats opened any other way keeps Where you left off and Not trained lately.
   /** Records: the new bests this workout set (GYM-335). */

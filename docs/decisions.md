@@ -662,9 +662,20 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-23 (merging what he tried in Expo Go)
 - After trying the Expo Go build, Ryan: "ok that was some good updates". Offered to finish the tablet and computer checks and get them ready to merge, he said "Let's merge them, okay?" This covers GYM-327 to GYM-344 and the Android half of GYM-248.3, not PR 1054 (folder rename) or PR 1055 (Coaches).
 
+## 2026-12-23 (voice, walking through build 1.1 on the Pixel: the Workout page)
+- Ryan wants to swipe between today's exercises: "right to left, and I go to the next workout", with "the jerk like you can't do it" at the end, and "you can press those buttons and you can swipe." (GYM-349)
+- The Exercises button at the top says "add more exercises" in orange, "With the back arrow." The word Workout moves down "because it's not a button and it looks like a button." (GYM-350) Claude's call: the button is there for every workout, also one opened from Home, because the list has no other way in.
+- "Today: Shoulders" goes "above picked for today" (GYM-351). "Let's remove that finish from the button from the exercises. It should just say previous and next." (GYM-352) The star must show as on (GYM-353). "The check mark that once I do a set that's done needs to be green." (GYM-354)
+- "I want to get rid of all four set done and next button, it should just show you finish workout", in white. (GYM-355) The next exercise's button "should only show up after I've check marked all the sets." (GYM-356) "let's remove the pick for today because it gets kind of confusing." (GYM-357) This replaces the Picked for today part of GYM-283's order and the pinned logger.
+- Your stats: all eleven ranges stay, "It's just the default is 7 days." "If it doesn't have any data, it should just show a blank." "I've done 10 times, and it should show up 10 different little bars, and it should show me my progression." This replaces GYM-61's 90 days and its week, month and year bars on this page. (GYM-358)
+- "We don't want to remove anything yet." What comes off is hidden with its code kept.
+
 ## 2026-12-25 (chat, then a tap: the exercises are his own work)
 - Ryan: "The examples I gave you were from a website and you attached the website to the examples. Since we created them from a motion and put them in 3d these are mine and not something we barrowee because we build them one by one from scratch". Asked whether to take the GymVisual name and links out of the exercise library, he tapped "Yes, take them out". They come out of the exercise records, their source files and the scripts that build them. The list in `visual-catalog/` is not part of this. Later the same day, on the call: "we have a spreadsheet and we want to make sure that the links to the models are saved. They're just just for reference for the names." The names and links are kept in a spreadsheet in the project files, outside this public repo. (GYM-365)
 - Voice, looking through the 3D demo at names that start with "Lever": "Let's change them to machine." So "Lever Seated Fly" is now "Machine Seated Fly", in 154 names. This is his one exception to "never rename library exercises". Ids stay the same, and the original names stay in his reference spreadsheet. (GYM-367)
 - Voice, asked whether to fix the other eight exercises with the timing fault found on the sled hack squat: "Yeah, there's yes." (GYM-366)
 - Voice, on when the new 3D models go into the phone app: "Once they're fixed, we're probably gonna have to fix some more. When you do the 200 or the 2000. So let's just group them up." So they go in together, later. Then a tap: build the next 200 first and let him look.
 - Chat, then a tap, after asking how a software factory could work for this app: he approved building only the core loop gate first, as one pull request with no helpers (GYM-368). Nothing merges without him.
+
+## 2026-12-25 (a tap: the star)
+- Asked whether to fill the star in solid orange when an exercise is starred: "Yes, fill it everywhere". Claude's call: starred muscle groups match. (GYM-353)

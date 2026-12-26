@@ -197,6 +197,8 @@ async def type_into(pg, sel, value):
         return False
     await e.scroll_into_view_if_needed()
     await e.click()
+    # The box selects its text a moment after the tap; nobody types within 20 ms of it.
+    await pg.wait_for_timeout(60)
     await e.fill('')
     await e.type(value)
     await pg.keyboard.press('Tab')
@@ -300,10 +302,12 @@ async def run(size, reps):
             ok(await type_into(pg, S('set-reps-1', 'screen-5'), '8'), f'{size} 6 no reps box on set 1')
             numbers = await text(pg, S('set-numbers-1', 'screen-5')) or ''
             ok('135' in numbers and '8' in numbers, f'{size} 6 set 1 did not keep the reps and weight: {numbers!r}')
+            for gone in ('today-tiles', 'logbar', 'strip-finish', 'sets-next'):
+                ok(await pg.query_selector(S(gone, 'screen-5')) is None, f'{size} 6 {gone} is on the Exercise page (GYM-352 to GYM-357)')
             await shot(pg, size, '07-reps-and-weights', rep)
             ok(await tap(pg, S('set-done-1', 'screen-5')), f'{size} 6 no done button on set 1')
             # on to the next exercise
-            ok(await tap(pg, S('sets-next', 'screen-5')), f'{size} 6 no Next exercise button')
+            ok(await tap(pg, S('strip-next', 'screen-5')), f'{size} 6 no Next exercise button')
             await pg.wait_for_timeout(500)
             second_name = await text(pg, S('sets-for', 'screen-5'))
             ok(second_name is not None and second_name != first_name, f'{size} 6 Next stayed on {first_name!r}')

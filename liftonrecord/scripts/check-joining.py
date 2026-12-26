@@ -164,6 +164,7 @@ async def run(size, reps):
             # 2 Resume bar from another screen, and Ask the coach fills About
             await go(pg, '/muscle-group', '?plan=pro')
             await tap(pg, S('group-Back', 'screen-14')); await tap(pg, S('next-pick'))
+            await pg.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]').locator('visible=true').first.wait_for()  # a busy computer draws the list late
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')
@@ -270,25 +271,25 @@ async def run(size, reps):
             await tap(pg, S('line-privacy'))
             ok(await on(pg, '/profile') and 'part=privacy' in await search(pg), f'{size} Privacy line went to {await path(pg)}{await search(pg)}')
 
-            # 9 Ryan 2026-12-08: Free gets the Undo too, from the strip Finish, and it goes away after about 8 seconds
+            # 9 Ryan 2026-12-08: Free gets the Undo too, from the Finish, and it goes away after about 8 seconds
             await go(pg, '/muscle-group', '?noAds=1&plan=free')
             await tap(pg, S('group-Chest', 'screen-14')); await tap(pg, S('next-pick')); await on(pg, '/pick-exercises')
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')
-            ok(await tap(pg, S('strip-finish', 'screen-5')), f'{size} Free: no strip Finish')
-            ok(await on(pg, '/stats'), f'{size} Free: strip Finish went to {await path(pg)}')
-            ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the strip Finish')
+            ok(await tap(pg, S('finish-workout', 'screen-5')), f'{size} Free: no Finish')
+            ok(await on(pg, '/stats'), f'{size} Free: Finish went to {await path(pg)}')
+            ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the Finish')
             await pg.wait_for_timeout(5000)
             ok(await shown(pg, S('stats-undo', 'screen-6'), 200), f'{size} Free: Undo gone before 8 seconds')
             await pg.wait_for_timeout(3600)
             ok(not await shown(pg, S('stats-undo-bar', 'screen-6'), 200), f'{size} Free: Undo still shown after 8 seconds')
-            # Free: Undo from the strip Finish reopens the workout; leaving Stats ends the Undo
+            # Free: Undo from the Finish reopens the workout; leaving Stats ends the Undo
             ok(await tap(pg, S('stats-back-to-workout', 'screen-6')) and await on(pg, '/workout'), f'{size} Free: Back to the workout went to {await path(pg)}')
-            await tap(pg, S('strip-finish', 'screen-5')); await on(pg, '/stats')
+            await tap(pg, S('finish-workout', 'screen-5')); await on(pg, '/stats')
             ok(await tap(pg, S('stats-undo', 'screen-6')) and await on(pg, '/workout'), f'{size} Free: Undo went to {await path(pg)}')
-            ok(await shown(pg, S('strip-finish', 'screen-5')), f'{size} Free: workout not in progress after Undo')
-            await tap(pg, S('strip-finish', 'screen-5')); await on(pg, '/stats')
+            ok(await shown(pg, S('finish-workout', 'screen-5')), f'{size} Free: workout not in progress after Undo')
+            await tap(pg, S('finish-workout', 'screen-5')); await on(pg, '/stats')
             ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the second Finish')
             await tap(pg, S('main-home')); await on(pg, '/')
             # See all beside Recent workouts opens Workout history (GYM-305, 2026-12-14); it opened Stats before

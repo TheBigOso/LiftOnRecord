@@ -11,7 +11,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { DayRow } from '@/components/day-row';
-import { Icon } from '@/components/icon';
+import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
@@ -100,7 +100,7 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
           testID={`ex-star-${exercise.id}`}
           onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, exercise.id) })}
           style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-          <Icon name="star" size={22} color={starred ? colors.accent : colors.textMuted} />
+          <Star on={starred} size={22} />
         </Pressable>
         <Pressable
           accessibilityRole="button"

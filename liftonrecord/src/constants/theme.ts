@@ -24,6 +24,8 @@ export const colors = {
   /** The border of a card that came from the AI coach. */
   accentLine: 'rgba(255,122,26,0.55)',
   onAccent: '#000000',
+  /** A finished set's check mark (GYM-354): 9 to 1 with the black tick on it, 7 to 1 on a raised card. */
+  done: '#34C76A',
   /** An icon drawn on a photo tile (#262626): 3.3 to 1, the WCAG AA floor for an icon is 3 to 1. */
   iconOnTile: '#757575',
   scrim: 'rgba(0,0,0,0.6)',
