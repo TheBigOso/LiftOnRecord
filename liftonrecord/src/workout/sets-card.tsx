@@ -208,8 +208,18 @@ export function SetsCard({
         </Pressable>
       </View>
 
+      {/* The count of sets has its words first, a box of its own and round white buttons, so it does not read as reps
+          (Ryan, 2026-12-26, GYM-384). */}
       <View style={styles.countRow}>
-        <StepButton sign="-" label="One fewer set" testID="sets-fewer" onPress={fewer} />
+        <View style={styles.countText}>
+          <Text style={[type.bodyBold, styles.countWord]} testID="sets-count-label">
+            Number of sets
+          </Text>
+          <Text style={styles.summary} testID="sets-summary">
+            {done.length === 0 ? 'No sets done yet.' : `${done.length} of ${rows.length} sets done, ${formatNumber(moved)} ${units} moved.`}
+          </Text>
+        </View>
+        <StepButton round sign="-" label="One fewer set" testID="sets-fewer" onPress={fewer} />
         <TextInput
           accessibilityLabel="Count of sets"
           testID="sets-count"
@@ -223,16 +233,11 @@ export function SetsCard({
           selectTextOnFocus
           style={styles.countBox}
         />
-        <StepButton sign="+" label="One more set" testID="sets-more" onPress={more} />
-        <View style={styles.countText}>
-          <Text style={[type.bodyBold, styles.countWord]}>sets</Text>
-          <Text style={styles.summary} testID="sets-summary">
-            {done.length === 0 ? 'No sets done yet.' : `${done.length} of ${rows.length} sets done, ${formatNumber(moved)} ${units} moved.`}
-          </Text>
-        </View>
+        <StepButton round sign="+" label="One more set" testID="sets-more" onPress={more} />
       </View>
       <Note text={message} testID="sets-message" onPress={() => setMessage('')} />
 
+      <Text style={styles.rowsTitle}>Weight and reps for each set</Text>
       <View style={styles.rows}>
         {rows.map((row, index) => (
           <SetRow
@@ -527,22 +532,31 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   headText: { flex: 1, minWidth: 0 },
   forName: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
-  countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  countRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    padding: spacing.sm,
+    paddingLeft: spacing.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.background,
+  },
   countBox: {
-    width: 60,
+    width: 48,
     minHeight: touchTarget + 4,
     textAlign: 'center',
     fontFamily: fonts.bodyBold,
-    fontSize: 20,
-    color: colors.accent,
+    fontSize: 24,
+    color: colors.text,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.accent,
+    borderColor: colors.line,
     backgroundColor: colors.background,
   },
   countText: { flex: 1, minWidth: 0 },
-  countWord: { color: colors.accent },
+  countWord: { color: colors.text },
   summary: { ...type.small, fontSize: 13 },
+  rowsTitle: { ...type.label, marginTop: spacing.xs },
   rows: { gap: 6 },
   row: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceRaised, overflow: 'hidden' },
   rowDone: { borderColor: '#3A3A3A' },

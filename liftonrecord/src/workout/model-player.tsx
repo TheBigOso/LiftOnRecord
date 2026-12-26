@@ -339,6 +339,8 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
     const handlers = () => dragRef.current;
     const onDown = (down: PointerEvent) => {
       if (down.pointerType === 'mouse' && down.button !== 0) return;
+      // Measured here too: on the web the first layout can come before the box is there.
+      drag.current.width = node.clientWidth || drag.current.width;
       handlers().dragDown(down.clientX, down.clientY);
       const onMove = (move: PointerEvent) => {
         if (move.pointerId !== down.pointerId) return;

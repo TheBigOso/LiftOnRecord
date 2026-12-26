@@ -44,6 +44,11 @@ async def run(size, reps, shots):
             await pg.wait_for_timeout(600)
             ok(await is_open(1) and await cursor() != 'set-weight-1', f'{size} the page opens with the cursor in {await cursor()}')
 
+            # The count of sets says what it is, in words beside its buttons, with nothing cut off (GYM-384)
+            label = seen('sets-count-label'); lb, bb = await label.bounding_box(), await seen('sets-fewer').bounding_box()
+            ok((await label.inner_text()).strip() == 'Number of sets' and lb['x'] + lb['width'] <= bb['x'] and await label.evaluate('e => e.scrollWidth <= e.clientWidth + 1'), f'{size} the words beside the count of sets: {lb}, buttons {bb}')
+            await shot('0-top')
+
             # Picking a set: straight into its weight, and typing replaces the old number (GYM-378)
             await tap('set-3')
             ok(await is_open(3) and not await is_open(1), f'{size} set 3 did not open')

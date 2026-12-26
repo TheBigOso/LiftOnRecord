@@ -6072,3 +6072,24 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-383.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-383.2 Function review: go through each function review line and record the result.
+
+## GYM-384 Workout page: the number of sets looks different from weight and reps
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket i need some separation or indicator to tell me that's set and not rep" (with a picture of the minus, 5 and plus row at the top).
+- The row that counts sets gets the words "Number of sets" in front of its buttons, in a box of its own, with white round buttons, so it does not look like the orange Weight and Reps rows. A line separates it from the list of sets. The look is our proposal.
+- `src/workout/sets-card.tsx`, `src/workout/ui.tsx`.
+**Testing**
+- The words show beside the buttons at 320 pixels wide and up, nothing is cut off, and the buttons still work.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- The words show beside the buttons at 320 pixels wide and up, nothing is cut off, and the buttons still work.
+**Acceptance**
+- [ ] Can I tell at a glance that the top number is sets and not reps?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-384.1 has passed.
+**Skill tasks**
+- [ ] GYM-384.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-384.2 Function review: go through each function review line and record the result.
