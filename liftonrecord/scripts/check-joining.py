@@ -164,6 +164,7 @@ async def run(size, reps):
             # 2 Resume bar from another screen, and Ask the coach fills About
             await go(pg, '/muscle-group', '?plan=pro')
             await tap(pg, S('group-Back', 'screen-14')); await tap(pg, S('next-pick'))
+            await pg.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]').locator('visible=true').first.wait_for()  # a busy computer draws the list late
             first = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].find(e=>e.getBoundingClientRect().height>0);return e?e.dataset.testid:null}""")
             if first: await tap(pg, S(first, 'screen-4'))
             await tap(pg, S('lets-go', 'screen-4')); await on(pg, '/workout')

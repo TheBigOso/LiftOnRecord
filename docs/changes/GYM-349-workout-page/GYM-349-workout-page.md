@@ -79,7 +79,16 @@ Checks that changed with the page: workout, finish, joining, slim, back, save-on
 - The independent check found that Add more exercises opened an empty list when the app had been closed and opened mid-workout, because the chosen muscle groups are not kept. It now opens on the groups of the exercises already picked (`navigate.ts`, [picture](add-more-reopened-phone.png)). A chosen group with nothing picked from it is not remembered.
 - `check-save-on-device.py` could not repeat: each repeat left a workout going, so the app asked about it. Each repeat now starts on a clean device. Main's copy stopped the same way.
 - `check-workout.py` had stopped pressing "Finish: see your stats". `check-workout-top.py` now presses it and then Undo.
-- Full 10 runs: RUNSLINE
+- `check-joining.py` failed once at desktop on a busy computer: it looked for an exercise before the list had drawn. It now waits for the list. It passed 15 more desktop runs as it was.
+- Full 10 runs: every check passes 10 of 10, the ones with sizes at phone, tablet and desktop. Two small fixes came late (the empty list after reopening, then the blank week), so not all of the 10 were on the final code:
+
+| Checks | On the final code |
+|---|---|
+| The gate, workout-top, workout, stats-server, model-turn, today-plan, back-trail | Full 10 runs |
+| finish, your-workout, joining, nav, a11y | Once at each size |
+| save-on-device, pick-top, exercise-order | Once at phone size |
+| slim, back, straight-to-workout, find-box | Not run. Their 10 runs came before the blank week (find-box, slim, back and straight-to-workout after the list fix) |
+
 - Independent validation: [PASS on web](../../validation/GYM-349.md). Not on a real phone.
 
 ## Not done yet
