@@ -5769,3 +5769,26 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [x] GYM-367.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [x] GYM-367.2 Function review: go through each function review line and record the result.
+
+## GYM-368 The core loop gate: no pull request passes if a logged workout is wrong or lost
+**Layer:** 0 (Foundation)
+**Skills:** `skill:qa`
+**Storyboard step:** none (it walks Home, Muscle group, Pick exercises, Exercise, Finish and the Home calendar)
+**Build**
+- Asked for by Ryan on 2026-12-25 (chat, then a tap): after asking how a software factory could work for Lift On Record, he tapped "Approve" on building the core loop gate as one pull request, with no helpers, and nothing merged without him.
+- How to build it: `liftonrecord/scripts/check-core-loop.py` logs one whole workout by tapping and typing, closes and opens the app twice, and compares every number. `.github/workflows/core-loop.yml` runs it on every pull request, and fails when it fails.
+- Bugs already ticketed go in `KNOWN_BUGS` in the script. They are tried and printed, and do not fail the job. When the fix is merged, take the ticket out. The first one is GYM-363.
+- Open point: whether GitHub refuses the merge while the gate is red. That is a repository setting only Ryan can change (require the check "Core loop gate" on main).
+**Testing**
+- The walk passes on main 10 times at phone, tablet and desktop.
+- It fails when saving on the phone is switched off, and when a typed weight is dropped.
+- It passes on the Workout page branch (GYM-349), so a moved button alone does not fail it.
+**Function review** (each is checked before release, per GYM-80)
+- The job turns red when the script fails, and keeps a picture of where it stopped.
+**Acceptance**
+- [ ] Does every pull request show a "Core loop gate" result?
+- [ ] Does it turn red when a weight, a rep or a finished workout is wrong or missing?
+- [ ] Nothing in this ticket ships to production until GYM-368.1 has passed.
+**Skill tasks**
+- [ ] GYM-368.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-368.2 Function review: go through each function review line and record the result.

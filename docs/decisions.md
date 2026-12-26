@@ -675,6 +675,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Voice, looking through the 3D demo at names that start with "Lever": "Let's change them to machine." So "Lever Seated Fly" is now "Machine Seated Fly", in 154 names. This is his one exception to "never rename library exercises". Ids stay the same, and the original names stay in his reference spreadsheet. (GYM-367)
 - Voice, asked whether to fix the other eight exercises with the timing fault found on the sled hack squat: "Yeah, there's yes." (GYM-366)
 - Voice, on when the new 3D models go into the phone app: "Once they're fixed, we're probably gonna have to fix some more. When you do the 200 or the 2000. So let's just group them up." So they go in together, later. Then a tap: build the next 200 first and let him look.
+- Chat, then a tap, after asking how a software factory could work for this app: he approved building only the core loop gate first, as one pull request with no helpers (GYM-368). Nothing merges without him.
 
 ## 2026-12-25 (a tap: the star)
 - Asked whether to fill the star in solid orange when an exercise is starred: "Yes, fill it everywhere". Claude's call: starred muscle groups match. (GYM-353)
