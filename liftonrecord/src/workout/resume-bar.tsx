@@ -35,7 +35,7 @@ export function ResumeBar() {
   const current = picks.includes(today.currentExercise) ? today.currentExercise : picks[0];
   let line = 'Workout in progress';
   if (current) {
-    const rows = setsFor(current, lastTime(session, current, today.units), today);
+    const rows = setsFor(current, lastTime(session, current, today.units, today.finished), today);
     const next = upNextIndex(rows);
     line = next === -1 ? `${exerciseName(current)}, all sets done` : `${exerciseName(current)}, set ${next + 1} of ${rows.length}`;
   }

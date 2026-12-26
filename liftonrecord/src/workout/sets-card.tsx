@@ -12,10 +12,11 @@ import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { areaHidden } from '@/slim/slim-loop';
-import type { PlannedSet } from '@/state/today-workout';
+import type { LastTime, PlannedSet } from '@/state/today-workout';
 
 import {
   addOne,
+  carryOn,
   countText,
   formatNumber,
   parseCount,
@@ -30,6 +31,7 @@ import {
 } from './sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
+import { tapInside, useTapAway } from './tap-away';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
 function rowName(rows: PlannedSet[], index: number) {
@@ -42,10 +44,12 @@ export function SetsCard({
   rows,
   units,
   last,
+  carry,
+  onReveal,
   nextName,
   onBeforeLog,
   onNext,
-  onFinish,
+  onAddWorkout,
   onGear,
   onAskCoach,
   inProgress,
@@ -57,16 +61,21 @@ export function SetsCard({
   name: string;
   rows: PlannedSet[];
   units: 'lb' | 'kg';
-  last?: { sets: number; reps: number; weight: number };
+  last?: LastTime;
+  /** With no last time in use, a set just done fills in the ones after it (GYM-376): weight and reps, or only the weight. */
+  carry?: 'both' | 'weight';
+  /** Brings the open set, with its buttons, above the phone's keyboard (GYM-375). */
+  onReveal: (row: React.ComponentRef<typeof View>) => void;
   /** The next exercise's name, or undefined on the last exercise. */
   nextName?: string;
   /** Called before a set is checked: starts the workout when none is in progress. */
   onBeforeLog: () => void;
   onNext: () => void;
-  onFinish: () => void;
+  /** Add workout: back to the exercise list, to pick another one for this workout (Ryan, 2026-12-26, GYM-373). */
+  onAddWorkout: () => void;
   onGear: () => void;
   onAskCoach: () => void;
-  /** A workout is going. Finish shows only then (validation, GYM-88). */
+  /** A workout is going. Add workout shows only then (validation, GYM-88). */
   inProgress: boolean;
   /** After a set is checked off, with its number from 1 (the record message, GYM-203). */
   onChecked?: (setNumber: number) => void;
@@ -83,6 +92,13 @@ export function SetsCard({
     setSeenRequest(openRequest.stamp);
     if (openRequest.index < rows.length) setOpen(openRequest.index);
   }
+  // A set the person taps opens with the cursor in its weight and the keyboard up (Ryan, 2026-12-26, GYM-378). A set
+  // that opens by itself does not.
+  const [typeIn, setTypeIn] = useState(false);
+  const pickSet = (index: number) => {
+    setOpen(open === index ? -1 : index);
+    setTypeIn(open !== index);
+  };
   const [message, setMessage] = useState('');
   const [countDraft, setCountDraft] = useState<string | null>(null);
   const upNext = upNextIndex(rows);
@@ -143,17 +159,19 @@ export function SetsCard({
 
   const checkOff = (index: number) => {
     onBeforeLog();
-    const next = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
+    const checked = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
+    const next = carry && !rows[index].done ? carryOn(checked, index, carry === 'weight') : checked;
     save(next);
     onChecked?.(index + 1);
     const after = upNextIndex(next);
     setOpen(after);
+    setTypeIn(false);
     // The Done button goes away, so keyboard focus moves on: the next set, else Next or Finish (validation, GYM-88).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
         const root = document.querySelector('[data-testid="screen-5"]');
         const pick = (tid: string) => root?.querySelector<HTMLElement>(`[data-testid="${tid}"]`) ?? null;
-        (after !== -1 ? pick(`set-${after + 1}`) : (pick('sets-next') ?? pick('sets-finish') ?? pick(`set-${index + 1}`)))?.focus();
+        (after !== -1 ? pick(`set-${after + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
       }, 50);
     }
     setMessage(after === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${after + 1} is up next.`);
@@ -214,11 +232,15 @@ export function SetsCard({
             row={row}
             rows={rows}
             units={units}
-            last={last}
+            last={last?.rows?.[index] ?? last}
             suggestion={suggested?.[index]}
             upNext={index === upNext}
             open={open === index}
-            onToggle={() => setOpen(open === index ? -1 : index)}
+            typeIn={typeIn}
+            onReveal={onReveal}
+            onToggle={() => pickSet(index)}
+            // When the tap opened another set, that one stays open.
+            onAway={() => setOpen((now) => (now === index ? -1 : now))}
             onChange={(patch) => change(index, patch)}
             onDone={() => checkOff(index)}
             onMessage={setMessage}
@@ -230,7 +252,7 @@ export function SetsCard({
       {upNext !== -1 ? null : nextName ? (
         <Button label={`Next: ${nextName}`} variant="primary" testID="sets-next" onPress={onNext} lines={3} />
       ) : inProgress ? (
-        <Button label="Finish: see your stats" variant="primary" testID="sets-finish" onPress={onFinish} lines={2} />
+        <Button label="Add workout" variant="primary" testID="sets-add" onPress={onAddWorkout} />
       ) : null}
       {/* The slim app (GYM-314) hides the AI coach, so the Exercise page does not offer it. One line in
           src/slim/slim-loop.ts brings this link and its sheet back. */}
@@ -250,7 +272,10 @@ function SetRow({
   suggestion,
   upNext,
   open,
+  typeIn,
+  onReveal,
   onToggle,
+  onAway,
   onChange,
   onDone,
   onMessage,
@@ -259,21 +284,50 @@ function SetRow({
   row: PlannedSet;
   rows: PlannedSet[];
   units: 'lb' | 'kg';
-  last?: { sets: number; reps: number; weight: number };
+  last?: { reps: number; weight: number };
   suggestion?: Suggestion;
   upNext: boolean;
   open: boolean;
+  /** Opened by a tap: the cursor goes to the weight. */
+  typeIn: boolean;
+  onReveal: (row: React.ComponentRef<typeof View>) => void;
   onToggle: () => void;
+  onAway: () => void;
   onChange: (patch: Partial<PlannedSet>) => void;
   onDone: () => void;
   onMessage: (text: string) => void;
 }) {
   const label = rowName(rows, index);
+  const box = useRef<React.ComponentRef<typeof View>>(null);
+  // A tap anywhere else closes the open set (GYM-377). A set scrolled out of sight stays as it is, because closing it
+  // would move the page under the finger.
+  useTapAway(open ? `set-row-${index + 1}` : '', () => {
+    box.current?.measureInWindow((_x, y, _w, height) => {
+      if (y + height > 100) onAway();
+    });
+  });
+  // While the keyboard is up the open set stays above it: when it opens, and when another box is tapped (GYM-375).
+  const reveal = () => {
+    if (Platform.OS !== 'android') return;
+    // After the page has made room for the keyboard and Android has brought the box itself into view.
+    setTimeout(() => {
+      if (box.current) onReveal(box.current);
+    }, 150);
+  };
+  const latestReveal = useRef(reveal);
+  useEffect(() => {
+    latestReveal.current = reveal;
+  });
+  useEffect(() => {
+    if (!open || Platform.OS !== 'android') return;
+    const shown = Keyboard.addListener('keyboardDidShow', () => latestReveal.current());
+    return () => shown.remove();
+  }, [open]);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
   // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
   const lastLine = lastTimeText(row, units, last);
   return (
-    <View style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
+    <View ref={box} {...(open ? tapInside : {})} style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
@@ -330,6 +384,8 @@ function SetRow({
           <View style={styles.numberPair} testID={`set-number-pair-${index + 1}`}>
             <NumberLine
               what="weight"
+              autoFocus={typeIn}
+              onEnter={reveal}
               label={`Weight, ${units}`}
               value={row.weight}
               index={index}
@@ -342,6 +398,7 @@ function SetRow({
             />
             <NumberLine
               what="reps"
+              onEnter={reveal}
               label="Reps"
               value={row.reps}
               index={index}
@@ -368,6 +425,8 @@ function NumberLine({
   label,
   value,
   index,
+  autoFocus,
+  onEnter,
   onStep,
   parse,
   onValue,
@@ -379,6 +438,9 @@ function NumberLine({
   label: string;
   value: number;
   index: number;
+  autoFocus?: boolean;
+  /** The cursor went into the box. */
+  onEnter: () => void;
   onStep: (direction: 1 | -1) => void;
   parse: (typed: string) => { value: number } | { error: string } | null;
   onValue: (value: number) => void;
@@ -405,6 +467,7 @@ function NumberLine({
     before.current = value;
     onMessage('');
     setDraft(String(value));
+    onEnter();
   };
   // Plus and minus go on from the saved number, also while the box is still being typed in.
   const step = (direction: 1 | -1) => {
@@ -431,6 +494,7 @@ function NumberLine({
           accessibilityLabel={`${label}, set ${index + 1}`}
           testID={`set-${what}-${index + 1}`}
           value={draft ?? String(value)}
+          autoFocus={autoFocus}
           onChangeText={typeNumber}
           onFocus={enter}
           onBlur={commit}

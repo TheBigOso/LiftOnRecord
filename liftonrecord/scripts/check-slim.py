@@ -34,6 +34,7 @@ import os
 import sys
 
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8321')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
@@ -96,6 +97,7 @@ async def el(pg, sel, wait=3000):
 
 
 async def tap(pg, sel, wait=3000):
+    if 'finish-workout' in sel: await to_last_exercise(pg)
     e = await el(pg, sel, wait)
     if not e:
         return False
@@ -314,7 +316,7 @@ async def run(size, reps):
             ok(await tap(pg, S('set-1', 'screen-5')), f'{size} 6 set 1 of the second exercise did not open')
             ok(await tap(pg, S('set-done-1', 'screen-5')), f'{size} 6 no done button on the second exercise')
             # Finish and the summary
-            ok(await tap(pg, S('sets-finish', 'screen-5')) or await tap(pg, S('finish-workout', 'screen-5')), f'{size} 6 no Finish')
+            ok(await tap(pg, S('finish-workout', 'screen-5')), f'{size} 6 no Finish')
             ok(await on(pg, '/stats') and await shown(pg, S('screen-6')), f'{size} 6 Finish went to {await path(pg)}')
             await shot(pg, size, '08-summary', rep)
             # GYM-335 to GYM-339: five parts are off the page after Finish; Save as a workout and its name box stay

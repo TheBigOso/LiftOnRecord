@@ -38,6 +38,8 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
   /** Starred exercises and muscle groups (GYM-341). Not in a copy written before then. */
   starredExercises?: string[];
   starredGroups?: string[];
+  /** Tapping the 3D model plays it (GYM-380). Not in a copy written before then. */
+  tapToPlay?: boolean;
 };
 
 /** The saved workouts store's kept fields. `asking`, `loaded` and `viewing` are about the screen, not the data. */

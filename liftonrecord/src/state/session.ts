@@ -102,6 +102,8 @@ export type Session = {
   exercisesFrom: 'groups' | 'muscle-group';
   /** Workout settings: show Push, Pull, Legs tags on workouts (GYM-933). Off by default; kept on sign out. */
   showPplTags: boolean;
+  /** Workout settings: tapping the 3D model plays or pauses it (GYM-379, GYM-380). Kept on the device. */
+  tapToPlay: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
   /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
@@ -176,6 +178,7 @@ function startingSession(): Session {
     startWorkoutFlow: false,
     exercisesFrom: 'groups',
     showPplTags: false,
+    tapToPlay: true,
     plannedDays: {},
     plannedSaved: {},
   };

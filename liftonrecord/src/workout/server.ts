@@ -264,7 +264,7 @@ async function saveSnapshot({ session, today, swappedOut }: Snapshot) {
   const sets: Record<string, PlannedSetInput[]> = {};
   const toInput = (rows: PlannedSet[]): PlannedSetInput[] =>
     rows.map((row) => ({ weight: row.weight, unit: today.units, reps: row.reps, done: row.done, ...(row.half ? { half: true } : {}) }));
-  for (const exerciseId of order) sets[exerciseId] = toInput(setsFor(exerciseId, lastTime(session, exerciseId, today.units), today));
+  for (const exerciseId of order) sets[exerciseId] = toInput(setsFor(exerciseId, lastTime(session, exerciseId, today.units, today.finished), today));
   for (const exerciseId of swappedOut) if (!order.includes(exerciseId)) sets[exerciseId] = toInput((today.sets[exerciseId] ?? []).filter((row) => row.done));
   const groups = Array.from(new Set([...order, ...swappedOut].map((e) => exerciseById(e)?.group).filter((g): g is string => Boolean(g))));
   await saveWorkoutInProgress(sync, id, {

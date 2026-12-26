@@ -5792,3 +5792,190 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-368.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-368.2 Function review: go through each function review line and record the result.
+
+## GYM-373 Workout page: the orange button after the last set says Add workout
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Finish see stats should change to add workout we already have a finish button."
+- The orange "Finish: see your stats" button on the last exercise, shown once every set is done, says "Add workout" and opens the exercise list of the same workout, the same as "Add more exercises" at the top. The exercises already picked and their sets stay.
+- `src/workout/sets-card.tsx`, `src/workout/workout-screen.tsx`, `backToExerciseList` in `src/shell/navigate.ts`.
+**Testing**
+- Add workout shows only on the last exercise, only when every set is done, and only while a workout is going.
+- An exercise picked there joins the same workout, and the sets already done are kept.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Add workout shows only on the last exercise, only when every set is done, and only while a workout is going.
+- An exercise picked there joins the same workout, and the sets already done are kept.
+**Acceptance**
+- [ ] Does the orange button say Add workout, and does it let me pick another exercise for the same workout?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-373.1 has passed.
+**Skill tasks**
+- [ ] GYM-373.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-373.2 Function review: go through each function review line and record the result.
+
+## GYM-374 Workout page: Finish workout shows on the last exercise only
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "The finish button should be shown at the last workout"
+- The white "Finish workout" button shows on the last exercise of the workout, and not on the ones before it. This replaces the part of GYM-355 that kept it on every exercise.
+- Our reading: "the last workout" means the last exercise. To finish early, go to the last exercise; Previous on the first one goes straight there.
+- `src/workout/workout-screen.tsx`. The checks that press Finish go to the last exercise first (`scripts/last_exercise.py`).
+**Testing**
+- With three exercises it is not on the first or second, and it is on the third. With one exercise it shows at once.
+- After another exercise is added, it moves to the new last one.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- With three exercises it is not on the first or second, and it is on the third. With one exercise it shows at once.
+- After another exercise is added, it moves to the new last one.
+**Acceptance**
+- [ ] Is Finish workout only on the last exercise?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-374.1 has passed.
+**Skill tasks**
+- [ ] GYM-374.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-374.2 Function review: go through each function review line and record the result.
+
+## GYM-375 Workout page: the keyboard no longer covers the buttons of the set being typed in
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When you select the lower set the button and sets get covered" (with a picture of Set 5 open on their Pixel and the keyboard over "Set 5 done").
+- When the keyboard opens for a set, the page scrolls until the whole open set, with its two buttons, is above the keyboard.
+- GYM-360 (not merged) makes room for the keyboard in the whole app, but Android then only scrolls to the box being typed in, not to the buttons under it. This works with and without that fix.
+- `src/workout/sets-card.tsx`, `src/workout/workout-screen.tsx`. Android only; the iPhone keyboard has not been tried.
+**Testing**
+- On an Android emulator: the lowest set, weight box and reps box, "Set done" is above the keyboard and one tap presses it.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- On an Android emulator: the lowest set, weight box and reps box, "Set done" is above the keyboard and one tap presses it.
+**Acceptance**
+- [ ] With the keyboard open, can I see and press the button of the lowest set?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-375.1 has passed.
+**Skill tasks**
+- [ ] GYM-375.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-375.2 Function review: go through each function review line and record the result.
+
+## GYM-376 Workout page: weights and reps are remembered, set by set
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "It should remember my lift weights and number of reps"
+- The next time an exercise is done, each set starts with the weight and reps of that same set last time. The workouts finished on the phone were kept, but the Workout page never read them.
+- In an exercise with no last time, finishing a set gives its weight and reps to the sets after it that have not been filled in. A style with different reps per set, like a pyramid, keeps its own reps.
+- Only sets that were checked off count (GYM-257). "Use what I did last time" in the gear still switches it off (GYM-89).
+- `src/workout/store.ts`, `src/workout/sets.ts`, `src/state/today-workout.ts`.
+**Testing**
+- Three sets at different weights come back in a new workout, also after closing the app.
+- Set 1 done at 115 lb x 20 fills sets 2 to 4; changing set 2 to 130 fills 3 and 4; a set typed by hand is not changed.
+- With "Use what I did last time" off, the standard is used.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Three sets at different weights come back in a new workout, also after closing the app.
+- Set 1 done at 115 lb x 20 fills sets 2 to 4; changing set 2 to 130 fills 3 and 4; a set typed by hand is not changed.
+- With "Use what I did last time" off, the standard is used.
+**Acceptance**
+- [ ] When I do an exercise again, are my weights and reps from last time there, set by set?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-376.1 has passed.
+**Skill tasks**
+- [ ] GYM-376.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-376.2 Function review: go through each function review line and record the result.
+
+## GYM-377 Workout page: tapping away from an open set closes it
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When I click away from the expansed set it should collapse and when I click it again it will expand"
+- A tap anywhere else on the Workout page closes the open set. A tap on the set opens it again. A number being typed is kept. Scrolling and swiping do not close it.
+- `src/workout/tap-away.ts`, `src/workout/sets-card.tsx`.
+**Testing**
+- Tap beside the set: it closes and the typed weight stays. Tap it: it opens.
+- Tapping another set opens that one. A scroll or a swipe closes nothing.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Tap beside the set: it closes and the typed weight stays. Tap it: it opens.
+- Tapping another set opens that one. A scroll or a swipe closes nothing.
+**Acceptance**
+- [ ] Does the open set close when I tap somewhere else, and open again when I tap it?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-377.1 has passed.
+**Skill tasks**
+- [ ] GYM-377.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-377.2 Function review: go through each function review line and record the result.
+
+## GYM-378 Workout page: picking a set puts you in the weight box with the keyboard open
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When I pick a set it should put me on the weight with the key board opened ready to type in a weight"
+- Tapping a closed set opens it, puts the cursor in the Weight box, selects the old number so typing replaces it, and opens the number keyboard.
+- Only for a tap on a set. When the page opens, or the next set opens by itself after "Set done", the keyboard stays closed. That is our choice.
+- `src/workout/sets-card.tsx`. Goes together with GYM-375.
+**Testing**
+- Tap set 3 and type 95 without another tap: set 3 reads 95 lb.
+- The keyboard does not open when the page opens.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Tap set 3 and type 95 without another tap: set 3 reads 95 lb.
+- The keyboard does not open when the page opens.
+**Acceptance**
+- [ ] When I tap a set, can I type the weight right away?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-378.1 has passed.
+**Skill tasks**
+- [ ] GYM-378.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-378.2 Function review: go through each function review line and record the result.
+
+## GYM-379 Workout page: tapping the 3D model plays it
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When I tape the 3d rendering it should start playing."
+- A tap on the 3D model starts it, the same as the Play button. A second tap pauses it, which is our choice. Dragging sideways still turns it, and dragging up and down still scrolls the page.
+- `src/workout/model-player.tsx`, `src/workout/model-box.tsx`.
+**Testing**
+- Tap: it plays and the button says Pause. Tap again: it pauses.
+- A sideways drag turns the model and a scroll moves the page, and neither starts it.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Tap: it plays and the button says Pause. Tap again: it pauses.
+- A sideways drag turns the model and a scroll moves the page, and neither starts it.
+**Acceptance**
+- [ ] Does the 3D model play when I tap it?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-379.1 has passed.
+**Skill tasks**
+- [ ] GYM-379.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-379.2 Function review: go through each function review line and record the result.
+
+## GYM-380 Workout settings: a switch for tapping the 3D model to play it
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "There should be a setting to turn this off this is two separate tickets"
+- Workout settings gets a switch, "Tap the 3D model to play it", on to begin with. Off: a tap on the model does nothing, and the Play button still works. The choice is remembered on the phone. It goes with GYM-379.
+- `src/workout-settings/workout-settings-screen.tsx`, `src/state/session.ts`, `src/save/saved-shape.ts`, `src/save/saved-loop.ts`.
+**Testing**
+- On to begin with. Off: a tap on the model does nothing. The choice is still there after closing the app.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- On to begin with. Off: a tap on the model does nothing. The choice is still there after closing the app.
+**Acceptance**
+- [ ] Can I turn tap to play off, and does it stay off?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-380.1 has passed.
+**Skill tasks**
+- [ ] GYM-380.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-380.2 Function review: go through each function review line and record the result.

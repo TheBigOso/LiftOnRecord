@@ -3,7 +3,7 @@
  * Pure functions only: the screen reads and writes the rows through src/state/today-workout.ts.
  */
 
-import type { PlannedSet } from '@/state/today-workout';
+import type { FinishedWorkout, LastTime, PlannedSet } from '@/state/today-workout';
 
 export const maxSets = 10;
 export const maxReps = 999;
@@ -54,6 +54,39 @@ export function addOne(rows: PlannedSet[], comeBack?: PlannedSet): { rows: Plann
   const last = rows[full - 1] ?? rows[rows.length - 1] ?? { weight: 0, reps: 10, done: false };
   const added: PlannedSet = comeBack ? { ...comeBack, half: undefined } : { weight: last.weight, reps: last.reps, done: false };
   return { rows: [...rows.slice(0, full), added, ...rows.slice(full)], index: full };
+}
+
+/** The newest finished workout with a checked set of this exercise, set by set (GYM-376). Sets not checked off never count (GYM-257). */
+export function lastFinished(finished: FinishedWorkout[], id: string): LastTime | undefined {
+  let newest: { at: number; rows: PlannedSet[] } | undefined;
+  for (const workout of finished) {
+    if (newest && workout.finishedAt <= newest.at) continue;
+    const rows = workout.exercises.filter((item) => item.id === id).flatMap((item) => item.sets.filter((row) => row.done));
+    if (rows.length > 0) newest = { at: workout.finishedAt, rows };
+  }
+  if (!newest) return undefined;
+  const rows = newest.rows.map(({ weight, reps, half }) => ({ weight, reps, ...(half ? { half } : {}) }));
+  const top = rows.reduce((a, b) => (b.weight > a.weight || (b.weight === a.weight && b.reps > a.reps) ? b : a));
+  return { sets: rows.reduce((n, row) => n + (row.half ? 0.5 : 1), 0), reps: top.reps, weight: top.weight, rows };
+}
+
+/**
+ * With no last time to start from, the set just done fills in the sets after it (GYM-376): those still at no weight,
+ * and those still holding the numbers of the set before it. Other sets were typed by hand and stay. `keepReps` is for
+ * a style with its own reps on each set, like a pyramid: only the weight goes on.
+ */
+export function carryOn(rows: PlannedSet[], index: number, keepReps: boolean): PlannedSet[] {
+  const done = rows[index];
+  const before = rows[index - 1];
+  // A loaded workout can also ask for different reps on each set.
+  const rest = rows.slice(index + 1).filter((row) => !row.done);
+  const ownReps = keepReps || rest.some((row) => row.weight === 0 && row.reps !== rest[0].reps);
+  return rows.map((row, i) => {
+    if (i <= index || row.done) return row;
+    const same = before && row.weight === before.weight && (ownReps || row.reps === before.reps);
+    if (row.weight !== 0 && !same) return row;
+    return { ...row, weight: done.weight, reps: ownReps ? row.reps : done.reps };
+  });
 }
 
 /** What the count of sets box accepts: a whole number or a half, 1 to 10 (GYM-138). */
