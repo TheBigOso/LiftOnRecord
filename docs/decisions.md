@@ -693,3 +693,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-23 (voice, trying build 1.1 on the Pixel: Pick exercises)
 - The Muscle group filter is a drop-down of checkboxes with today's muscles checked. Ryan: "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise." (GYM-347)
 - Picking an exercise adds its muscle to the day. Ryan: "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day." Our choice: taking off the last chest exercise takes Chest off again, unless it was chosen by hand. (GYM-348)
+
+## 2026-12-26 (chat with a screenshot from the Pixel: Pick exercises)
+- The Search and filters bar becomes the search box itself. Ryan: "The search where it says search and filter . The bar should be a search bar when you click on it it allows you to type and the filters alsobexplains and the + button will collapse it back  if you would like." "alsobexplains" is read as "also expands". The button is a + while closed and a minus while open (our choice). (GYM-371, #1105)
+- Muscles can be taken off the day on the page, and no muscle picked means every exercise. Ryan: "Sometimes I want to change up the workout I should be able to remove the chest back groups and click nothing to select everything." This replaces "Pick a muscle group first." (GYM-308). (GYM-372, #1106)
+- Ryan wants tickets named by their GitHub issue number: "should show the git ticket number".

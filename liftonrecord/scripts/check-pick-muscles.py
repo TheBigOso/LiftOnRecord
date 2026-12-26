@@ -3,7 +3,7 @@ into the day (GYM-348), in a real browser.
 
   1 Today's muscles start checked. Checking another adds its exercises to the list and does not change the day.
   2 Picking one of them makes the day both, in the top row and on the Muscle groups step; taking it off undoes that.
-  3 Nothing checked, all checked, closing the filters, and a search with the checks untouched and changed.
+  3 Unchecking takes a muscle off the day unless it has a pick; nothing checked is every exercise (GYM-372); closing the filters, and a search with the checks untouched and changed.
   4 The finished workout is recorded under both muscles, and Home shows it.
 
 Build a TEST build and serve it first (see check-your-workout.py), then once per size:
@@ -60,11 +60,27 @@ async def one(pg, size):
     ok(await day(pg) == 'Shoulders', f'{size} taking it off left the day at {await day(pg)}')
     await chest.click(); await pg.locator(row('Shoulders')).first.click(); await pg.wait_for_timeout(250)
     await tap(pg, 'clear-picks'); ok(await day(pg) == 'Shoulders', f'{size} Clear left the day at {await day(pg)}')
-    # none, all
-    await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-all')
-    ok(await checked(pg) == SEVEN and await listed(pg) == set(SEVEN), f'{size} All muscle groups lists {await listed(pg)}')
-    await tap(pg, 'filter-group-all')
-    ok(await checked(pg) == [] and 'No muscle group checked' in await pg.inner_text(T('nothing-matches')), f'{size} none checked')
+    # unchecking takes a muscle off the day, checking it again puts it back; a picked one stays (GYM-372)
+    await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-Shoulders')
+    ok(await day(pg) == 'No muscle groups picked yet' and await listed(pg) == {'Chest'}, f'{size} unchecking Shoulders: day {await day(pg)}')
+    await tap(pg, 'filter-group-Shoulders'); ok(await day(pg) == 'Shoulders', f'{size} checking it again: day {await day(pg)}')
+    await pg.locator(row('Shoulders')).first.click(); await tap(pg, 'filter-group-Shoulders')
+    ok(await day(pg) == 'Shoulders', f'{size} a muscle with a picked exercise left the day')
+    await tap(pg, 'clear-picks')
+    # nothing checked is everything
+    await tap(pg, 'filter-group-Shoulders'); await tap(pg, 'filter-group-Shoulders'); await tap(pg, 'filter-group-Chest')
+    ok(await checked(pg) == [] and await pg.get_attribute(T('filter-group-all'), 'aria-checked') == 'true', f'{size} nothing checked does not check All muscle groups')
+    ok(await day(pg) == 'All muscle groups' and await listed(pg) >= set(SEVEN), f'{size} nothing checked: day {await day(pg)}, lists {await listed(pg)}')
+    await shot(pg, 'muscles-none', size)
+    await tap(pg, 'filter-group-Back'); await tap(pg, 'filter-group-all')
+    ok(await checked(pg) == [] and await listed(pg) >= set(SEVEN), f'{size} All muscle groups does not uncheck the rest')
+    # with no muscle from the start, a pick names the day and the list stays whole
+    await pg.goto(BASE + '/pick-exercises?noAds=1&step=exercises', wait_until='networkidle'); await pg.wait_for_timeout(500)
+    ok(await day(pg) == 'All muscle groups', f'{size} no muscle picked: day {await day(pg)}')
+    await shot(pg, 'muscles-everything', size)
+    await pg.locator(row('Chest')).first.click(); await pg.wait_for_timeout(250)
+    ok(await day(pg) == 'Chest' and await listed(pg) >= set(SEVEN), f'{size} a pick from everything: day {await day(pg)}')
+    await tap(pg, 'filters-toggle'); await tap(pg, 'filter-groups')
     # a search keeps to the checks once they are changed
     await tap(pg, 'filter-group-Back'); await pg.fill(T('find-exercise'), 'row'); await pg.wait_for_timeout(300)
     ok(await listed(pg) == {'Back'}, f'{size} search ignores the checks: {await listed(pg)}')

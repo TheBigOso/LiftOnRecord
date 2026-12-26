@@ -93,9 +93,11 @@ async def run(size, reps):
             ok(order == GROUPS, f'{size} tile order {order}')
             ok(await boxes(pg) == 1, f'{size} search boxes shown: {await boxes(pg)}')
             ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} count {await text(pg,"groups-count")!r}')
-            # 2 Next with nothing picked
+            # 2 Next with nothing picked shows every exercise (GYM-372)
+            ok(await text(pg, 'groups-none') == 'Next shows every exercise', f'{size} no word on what Next does with none')
             await click(pg, 'next-pick')
-            ok(await text(pg, 'pick-message') == 'Pick a muscle group first.' and await selected(pg, 'groups') == 'true', f'{size} Next with none: {await text(pg,"pick-message")!r}')
+            ok(await selected(pg, 'exercises') == 'true' and await text(pg, 'today-bar-line') == 'All muscle groups', f'{size} Next with none: {await text(pg,"today-bar-line")!r}')
+            await click(pg, 'today-bar-back')
             # 3 select, star, clear
             await click(pg, 'group-Legs'); await click(pg, 'group-Core')
             ok(await checked(pg, 'Legs') == 'true' and await checked(pg, 'Core') == 'true', f'{size} select')
@@ -133,12 +135,11 @@ async def run(size, reps):
             await on(pg, '/'); await click(pg, 'main-workout')
             ok(await on(pg, '/pick-exercises') and await selected(pg, 'groups') == 'true', f'{size} Workout button did not open the first step')
             ok(await checked(pg, 'Legs') == 'true', f'{size} group lost after leaving')
-            # 8 Next with no group stays on the Muscle group page and asks for one (GYM-308; Home's own Next bar
+            # 8 Next with no group on the Muscle group page shows every exercise (GYM-372; Home's own Next bar
             # went with the picker in GYM-302). Search and Add exercises still open the exercise step.
             await go(pg, '/muscle-group')
             await click(pg, 'next-pick')
-            msg = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="muscle-group-message"]')].find(n=>n.getBoundingClientRect().height>0);return e?e.innerText.trim():null}""")
-            ok(await on(pg, '/muscle-group') and 'Pick a muscle group first' in (msg or ''), f'{size} Next with none: {await path(pg)} {msg!r}')
+            ok(await on(pg, '/pick-exercises') and await shown(pg, 'today-bar-line') and await text(pg, 'today-bar-line') == 'All muscle groups', f'{size} Next with none: {await path(pg)} {await text(pg, "today-bar-line")!r}')
             await go(pg, '/', '?selected=Chest')
             await pg.fill('[data-testid="home-search"]', 'back'); await click(pg, 'result-group-Back')
             ok(await on(pg, '/pick-exercises') and await selected(pg, 'exercises') == 'true', f'{size} group result did not open the exercise step')

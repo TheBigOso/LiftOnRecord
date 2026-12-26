@@ -39,6 +39,26 @@ export function dayAfterPicks(selected: string[], joined: string[], picked: Reco
   };
 }
 
+/**
+ * The day's muscle groups after the checkboxes on Pick exercises change (GYM-372). Unchecking one takes it off the day,
+ * unless an exercise of it is picked. Checking it again puts back one that was taken off this way; checking any other
+ * group only lists its exercises, and it joins the day with its first pick (dayAfterPicks).
+ */
+export function dayAfterChecks(
+  selected: string[],
+  before: string[],
+  after: string[],
+  takenOff: string[],
+  picked: Record<string, number>
+): { selected: string[]; takenOff: string[] } {
+  const off = selected.filter((group) => before.includes(group) && !after.includes(group) && !(picked[group] > 0));
+  const back = takenOff.filter((group) => after.includes(group) && !selected.includes(group));
+  return {
+    selected: [...selected.filter((group) => !off.includes(group)), ...back],
+    takenOff: [...takenOff.filter((group) => !after.includes(group)), ...off],
+  };
+}
+
 export function pickedCount(picked: Record<string, number>): number {
   return Object.values(picked).reduce((sum, n) => sum + n, 0);
 }

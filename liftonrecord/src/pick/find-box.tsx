@@ -1,5 +1,6 @@
 /**
- * The search box on the exercise step of Pick exercises (GYM-329; Ryan, 2026-12-21), right above Search all exercises.
+ * The search bar on the exercise step of Pick exercises (GYM-329). Always in sight (Ryan, 2026-12-26, GYM-371): tapping
+ * it types and opens the filters under it; the + opens them without typing, and as a minus closes them again.
  * Typing narrows the list under it to matching exercises from the whole library, so they are picked in place.
  */
 
@@ -12,7 +13,20 @@ import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 
 const label = 'Search exercises by name';
 
-export function FindBox({ value, onChange }: { value: string; onChange: (text: string) => void }) {
+export function FindBox({
+  value,
+  onChange,
+  filtersOpen,
+  onFilters,
+  filtersOn,
+}: {
+  value: string;
+  onChange: (text: string) => void;
+  filtersOpen: boolean;
+  onFilters: (open: boolean) => void;
+  /** How many filters are set, so closing them never hides that they still work. */
+  filtersOn: number;
+}) {
   const [focused, setFocused] = useState(false);
   const input = useRef<TextFieldHandle>(null);
   return (
@@ -32,7 +46,10 @@ export function FindBox({ value, onChange }: { value: string; onChange: (text: s
         onKeyPress={(event) => {
           if (event.nativeEvent.key === 'Escape') onChange('');
         }}
-        onFocus={() => setFocused(true)}
+        onFocus={() => {
+          setFocused(true);
+          onFilters(true);
+        }}
         onBlur={() => setFocused(false)}
         style={styles.input}
       />
@@ -49,6 +66,24 @@ export function FindBox({ value, onChange }: { value: string; onChange: (text: s
           <Text style={styles.clearMark}>✕</Text>
         </Pressable>
       ) : null}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${filtersOpen ? 'Close' : 'Open'} the filters${filtersOn > 0 ? `, ${filtersOn} on` : ''}`}
+        accessibilityState={{ expanded: filtersOpen }}
+        aria-expanded={filtersOpen}
+        testID="filters-toggle"
+        onPress={() => {
+          // Closing puts the keyboard away too, and the next tap on the bar opens the filters again.
+          if (filtersOpen) input.current?.blur();
+          onFilters(!filtersOpen);
+        }}
+        style={({ pressed }) => [styles.toggle, pressed && styles.pressed]}>
+        {filtersOn > 0 ? <Text style={styles.count}>{filtersOn} on</Text> : null}
+        <View style={styles.sign}>
+          <View style={styles.signLine} />
+          {filtersOpen ? null : <View style={[styles.signLine, styles.signUp]} />}
+        </View>
+      </Pressable>
     </View>
   );
 }
@@ -69,5 +104,11 @@ const styles = StyleSheet.create({
   // The field draws its own focus ring, so the browser's box inside it is turned off.
   input: { flex: 1, minWidth: 0, height: '100%', color: colors.text, fontFamily: fonts.body, fontSize: 16, outlineStyle: 'none' } as object,
   clear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
+  toggle: { minWidth: touchTarget + 4, height: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, paddingHorizontal: spacing.md },
+  count: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accentText },
+  sign: { width: 18, height: 18, alignItems: 'center', justifyContent: 'center' },
+  signLine: { position: 'absolute', width: 18, height: 2.5, borderRadius: 2, backgroundColor: colors.text },
+  signUp: { transform: [{ rotate: '90deg' }] },
+  pressed: { opacity: 0.7 },
   clearMark: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.textMuted },
 });

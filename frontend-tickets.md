@@ -5834,3 +5834,47 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-348.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-348.2 Function review: go through each function review line and record the result.
+
+## GYM-371 Pick exercises: the bar is a search box, and a + button opens and closes the filters
+**Issue:** #1105
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, with a screenshot from the Pixel): "The search where it says search and filter . The bar should be a search bar when you click on it it allows you to type and the filters alsobexplains and the + button will collapse it back  if you would like."
+- How to build it: `src/pick/find-box.tsx` is always in sight in place of the Search and filters bar. Tapping it types and opens the filters under it. The button at its end is a + while they are closed and a minus while they are open; closing also puts the keyboard away. This replaces the closed bar of GYM-341.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: tap to type, close, tap again, the + alone, clear, Escape, filters on while closed. `scripts/check-find-box.py` and `scripts/check-pick-top.py` cover them.
+- Edge cases: a real Android keyboard: the first tap on a filter or a result counts, and closing puts it away.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Search bar: one tap types and opens the filters; closing keeps what is typed and set.
+**Acceptance**
+- [ ] Can I type with one tap, and close the filters with one tap?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-371.1 has passed.
+**Skill tasks**
+- [ ] GYM-371.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-371.2 Function review: go through each function review line and record the result.
+
+## GYM-372 Pick exercises: take muscles off the day, and no muscle picked shows every exercise
+**Issue:** #1106
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, with a screenshot from the Pixel): "Sometimes I want to change up the workout I should be able to remove the chest back groups and click nothing to select everything."
+- How to build it: unchecking a muscle takes it off the day (`dayAfterChecks`, src/home/groups.ts) and checking it again puts it back. Nothing checked lists every exercise, and so does Next with no muscle group picked, in place of "Pick a muscle group first." (GYM-308). Our choice, not Ryan's words: a muscle whose exercise is already picked stays in the day.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: uncheck, check again, uncheck all, All muscle groups, Next with none. `src/home/day-after-picks.test.ts`, `scripts/check-pick-muscles.py`, `scripts/check-pick.py` and `scripts/check-nav.py` cover them.
+- Edge cases: a picked exercise of the unchecked muscle, only Cardio picked, a search with nothing checked.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Muscle group: the top row, the checkboxes and the list always agree.
+**Acceptance**
+- [ ] Can I take Chest and Back off, and do I see every exercise with nothing picked?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-372.1 has passed.
+**Skill tasks**
+- [ ] GYM-372.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-372.2 Function review: go through each function review line and record the result.
