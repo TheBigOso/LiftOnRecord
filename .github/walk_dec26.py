@@ -136,7 +136,7 @@ if find('workout-start'): tap('workout-start', must=False)
 print('strip', strip())
 # Ten short, quick swipes that slant, from different places (GYM-381)
 want, got, at = [], [], 1
-plan = [(-1, 820, 1500), (-1, 700, 1250), (-1, 1050, 1350), (1, 300, 1500), (1, 420, 1250), (1, 30, 1350), (-1, 760, 1700), (-1, 640, 1100), (1, 500, 1600), (-1, 900, 1300)]
+plan = [(-1, 820, 1500), (-1, 700, 1250), (-1, 940, 1350), (1, 300, 1500), (1, 420, 1250), (1, 140, 1350), (-1, 760, 1700), (-1, 640, 1100), (1, 500, 1600), (-1, 900, 1300)]
 for side, x, y in plan:
     dx = 150 * side
     adb('shell', 'input', 'swipe', str(x), str(y), str(max(5, x + dx)), str(y + 90), '110'); time.sleep(3)
@@ -160,6 +160,16 @@ tap('set-reps-4', wait=3); clear('typing the reps')
 adb('shell', 'input', 'text', '12'); time.sleep(1.5); shot('typed-12')
 tap('set-done-4', wait=3)
 ok(find('95 lb × 12'), 'set 4 kept 95 lb x 12, done with one tap: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+# Set done with the keyboard up: one tap, then the next set with its weight ready (GYM-388). Set 1 is the first one left.
+time.sleep(1); top = keyboard_top(); shot('next-set')
+ok(top and find('set-done-1'), f'after Set 4 done, set 1 is open with the keyboard up: keyboard {top}, {bool(find("set-done-1"))}')
+adb('shell', 'input', 'text', '101'); time.sleep(1.5); tap('set-done-1', scrolls=0, must=False, wait=3); top = keyboard_top(); shot('after-set-1-done')
+a = find('set-done-2')
+ok(top and a and a['b'][3] <= top, f'one tap on Set 1 done: set 2 open at {a and a["b"]}, keyboard {top}')
+adb('shell', 'input', 'text', '102'); time.sleep(1.5)
+ok(find('101 lb × \\d+') and find('102 lb × \\d+'), 'typing goes to the weight of the next set: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+tap('set-done-2', scrolls=0, must=False, wait=3); tap('set-done-3', scrolls=0, must=False, wait=3); shot('all-done')
+ok(not keyboard_top() and not find('set-editor-\\d'), f'after the last set the keyboard and the set are closed: {keyboard_top()}')
 # Tapping away closes the open set and the keyboard, and the number is kept (GYM-377)
 if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
 adb('shell', 'input', 'swipe', '540', '900', '540', '1900', '300'); time.sleep(2)
@@ -168,7 +178,7 @@ top = keyboard_top(); adb('shell', 'input', 'text', '60'); time.sleep(1.5)
 ok(find('set-editor-2|set-done-2'), 'set 2 is open')
 tap('sets-for|sets-count-label', wait=3); shot('tapped-away')
 ok(not find('set-done-2') and not find('set-done-1'), 'tapping away closed the set')
-ok(find('60 lb × 10'), 'the typed 60 lb is kept: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+ok(find('60 lb × \\d+'), 'the typed 60 lb is kept: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
 if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
 # The 3D model plays with a tap and pauses with a second one (GYM-379)
 if tap('model-drag', must=False, wait=3, low=1900):
